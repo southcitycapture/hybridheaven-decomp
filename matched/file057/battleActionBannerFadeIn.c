@@ -31,12 +31,12 @@ struct battleActionBannerFadeIn_Table {
 };
 
 extern void battleActionBannerResetLines();
-extern s32 func_8037D320(void *, u8);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 battleActionBannerText(void *, u8);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern void gobjSetMidProc(void *, s32);
 extern void battleActionBannerComboWait();
 extern void battleActionBannerHold();
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void battleActionBannerFadeIn(void *arg0, s32 arg1) {
     struct battleActionBannerFadeIn_Struct *obj = arg0;
@@ -44,22 +44,22 @@ void battleActionBannerFadeIn(void *arg0, s32 arg1) {
     s32 temp;
 
     battleActionBannerResetLines(obj, obj->unk90);
-    temp = func_8037D320(obj, obj->unk90);
+    temp = battleActionBannerText(obj, obj->unk90);
 
-    entry = ((struct battleActionBannerFadeIn_Table *) *(u8 **) &D_8008DA88)->unk30;
-    func_8001B204(obj->unkA9, (s16) (entry->unk0 + 0x468), (s16) (entry->unk2 - obj->unk9A + 3), "%a%m%s",
+    entry = ((struct battleActionBannerFadeIn_Table *) *(u8 **) &gProcDobjs)->unk30;
+    msgPrintf(obj->unkA9, (s16) (entry->unk0 + 0x468), (s16) (entry->unk2 - obj->unk9A + 3), "%a%m%s",
         (obj->unkB0 * 0xFF) / 4, obj->unk98, temp);
 
-    temp = func_8037D320(obj, (obj->unk90 ^ 1) & 0xFF);
+    temp = battleActionBannerText(obj, (obj->unk90 ^ 1) & 0xFF);
 
-    entry = ((struct battleActionBannerFadeIn_Table *) ((u8 **) &D_8008DA88)[1])->unk30;
-    func_8001B204(obj->unkAA, (s16) (entry->unk0 + 0x468), (s16) (entry->unk2 - obj->unk9B + 3), "%a%m%s",
+    entry = ((struct battleActionBannerFadeIn_Table *) ((u8 **) &gProcDobjs)[1])->unk30;
+    msgPrintf(obj->unkAA, (s16) (entry->unk0 + 0x468), (s16) (entry->unk2 - obj->unk9B + 3), "%a%m%s",
         (obj->unkB0 * 0xFF) / 4, obj->unk99, temp);
 
     obj->unkB0 = obj->unkB0 + 1;
     if (obj->unkB0 >= 5) {
-        obj->unkA0 = *(u16 *) &D_801BBBF0[0x4E6];
-        obj->unkA2 = *(u16 *) &D_801BBBF0[0x882];
+        obj->unkA0 = *(u16 *) &gGameWork[0x4E6];
+        obj->unkA2 = *(u16 *) &gGameWork[0x882];
         if (obj->unk93 == 0xA) {
             obj->unkB0 = 0xA;
             gobjSetMidProc(obj, battleActionBannerComboWait);

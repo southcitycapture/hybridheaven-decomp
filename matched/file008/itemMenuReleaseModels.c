@@ -7,21 +7,21 @@ s32 itemMenuReleaseModels(void) {
     u8 sp26;
 
     sp26 = 0xB;
-    sum = func_80126E88(0x114);
-    sum += func_80126E88(0x115);
-    sum += func_80126E88(0x116);
-    sum += func_80126E88(0x117);
-    sum += func_80126E88(0x118);
-    sum += func_80126E88(0x119);
-    sum += func_80126E88(0x11A);
-    sum += func_80126E88(0x11B);
-    sum += func_80126E88(0x11C);
-    sum += func_80126E88(0x11D);
-    sum += func_80126E88(0x121);
-    if (func_80126944() != 1) {
-        sum += func_80126E88(0x11E);
-        sum += func_80126E88(0x11F);
-        sum += func_80126E88(0x120);
+    sum = fileRelease(0x114);
+    sum += fileRelease(0x115);
+    sum += fileRelease(0x116);
+    sum += fileRelease(0x117);
+    sum += fileRelease(0x118);
+    sum += fileRelease(0x119);
+    sum += fileRelease(0x11A);
+    sum += fileRelease(0x11B);
+    sum += fileRelease(0x11C);
+    sum += fileRelease(0x11D);
+    sum += fileRelease(0x121);
+    if (battleIsActive() != 1) {
+        sum += fileRelease(0x11E);
+        sum += fileRelease(0x11F);
+        sum += fileRelease(0x120);
         sp26 = 0xE;
     }
     itemMenuSetLoaded(0);

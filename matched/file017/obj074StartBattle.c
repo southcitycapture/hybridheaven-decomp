@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801270C0(s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 battleStartFromField(s32);
 extern s32 func_801C2F0C(u16, void *);
-extern s32 func_801FA2E0(void);
+extern s32 encounterBannerShow(void);
 extern f32 D_8025CFF8;
 extern s32 D_8025DDE0;
 extern f64 D_8025CFF0;
@@ -23,16 +23,16 @@ extern s32 randInt();
         sp44 = (f32)randInt(0x2000);
         sp40 = (f32)(((f64)randInt(0x1E) / 10.0) + 2.0);
         ang = sp44;
-        fxPoolSpawn((f32)((f64)(func_8001EAD0(ang) * sp40) + -128.0), 14.0f,
-                      (f32)((f64)(func_8001EB64(ang) * sp40) + 150.0), 0.0f, 0.400000006f, 0.0f, 5);
+        fxPoolSpawn((f32)((f64)(mathSinTbl13(ang) * sp40) + -128.0), 14.0f,
+                      (f32)((f64)(mathCosTbl13(ang) * sp40) + 150.0), 0.0f, 0.400000006f, 0.0f, 5);
     }
     if (s < 0x78) {
         func_801C4058(arg0, -0.15f, -0.25f, 0);
     }
     if (s == 0x78) {
-        func_801FA2E0();
+        encounterBannerShow();
     }
-    if (s >= 0x96 && func_801270C0(D_8025DDE0) != 0) {
+    if (s >= 0x96 && battleStartFromField(D_8025DDE0) != 0) {
         func_801C2F0C(1, 0);
         gobjSetMidProc((s32)arg0, obj074Sound2);
     }

@@ -43,9 +43,9 @@ void obj010Kind2Idle(s32 arg0, s32 arg1);
 void obj010Init(obj010Init_Struct *arg0, obj010Init_Holder **arg1) {
     s32 t;
     f32 k;
-    dobjCreate(arg0, D_80164F30);
+    dobjCreate(arg0, gNdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
+    objSetDobjFromPlacement(arg0, 0);
     k = (0.009999999776482582f);
     arg0->unk2C |= 0x20;
     (*arg1)->unk2C->unk18 = k;

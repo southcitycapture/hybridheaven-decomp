@@ -1,10 +1,10 @@
 #include "common.h"
 typedef struct obj064WaitFlag79_StructV { s32 w[4]; } obj064WaitFlag79_StructV;
-extern obj064WaitFlag79_StructV D_80164F40;
+extern obj064WaitFlag79_StructV gSdataModelDobjDesc;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct obj064ChildBWaitFlag7B_Struct_Obj {
     u8 pad[0x12];
     s16 unk12;
@@ -17,7 +17,7 @@ typedef struct obj064ChildBWaitFlag7B_Struct_Ref {
 } obj064ChildBWaitFlag7B_Struct_Ref;
 void obj064ChildBWaitFlag7B(s32 arg0, obj064ChildBWaitFlag7B_Struct_Ref **arg1);
 
-extern void func_8012D814(void *, s32, s32, f32, s32);
+extern void objTexAnimStartRoot(void *, s32, s32, f32, s32);
 extern f32 D_8025A238;
 extern f64 D_8025A240;
 extern f32 D_8025A248;
@@ -36,15 +36,15 @@ typedef struct obj064ChildBInit_StructO { u8 pad[0x30]; obj064ChildBInit_StructI
 void obj064ChildBInit(obj064ChildBInit_StructP *arg0, obj064ChildBInit_StructO **arg1)
 {
   obj064WaitFlag79_StructV v;
-  v = D_80164F40;
+  v = gSdataModelDobjDesc;
   v.w[1] = 0x80000600;
   dobjCreate(arg0, &v);
   gobjCollectDobjs(arg0);
   arg0->x90 = 1.0f;
   arg0->x94 = 0.800000012f;
   arg0->x98 = 1.0f;
-  func_8012C89C(arg0, 0, 0x225, 1);
-  func_8012D814(arg0, 0x225, 0, 1.0f, 1);
+  objSetDobjKindModel(arg0, 0, 0x225, 1);
+  objTexAnimStartRoot(arg0, 0x225, 0, 1.0f, 1);
   ((obj064ChildBInit_StructJ *) (*arg1)->p)->flags24 |= 0x300;
   ((obj064ChildBInit_StructJ *) (*arg1)->p)->ptr30 = ((u32) D_80254C78) | 0x40000000;
   (*arg1)->p->x4 = -192.7f;

@@ -19,8 +19,8 @@ typedef struct demoBlinkAdd_Struct {
     s32 unk40;
 } demoBlinkAdd_Struct;
 extern demoBlinkAdd_Struct gDemoBlinks[];
-extern void func_8012D844(void *, s32, s32);
-extern void func_8012D894(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
+extern void objSetSeg10FromKind(void *, s32, s32);
 typedef struct demoBlinkEnable_Struct {
     u8 pad[0x24];
     s32 unk24;
@@ -60,9 +60,9 @@ void demoBlinkStep(s32 arg0) {
             s32 kind;
 
             if (s->unk24 == 1) {
-                callback = func_8012D844;
+                callback = objSetSeg9FromKind;
             } else {
-                callback = (s->unk24 == 2) ? func_8012D894 : callback;
+                callback = (s->unk24 == 2) ? objSetSeg10FromKind : callback;
             }
             kind = s->unk3C;
             switch (kind) {

@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(void *arg0, s32 arg1);
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -39,8 +39,8 @@ typedef struct efKind40Main_Struct {
     u16 unk92;
     u8 unk94;
 } efKind40Main_Struct;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void efKind40Main(efKind40Main_Struct *arg0, efKind40Main_StructC **arg1) {
     u8 i;
@@ -69,9 +69,9 @@ void efKind40Main(efKind40Main_Struct *arg0, efKind40Main_StructC **arg1) {
         offset = (s32)(4096.0f * fv1);
         s2 = (s16)(arg0->unk92 * 0x30) + offset;
         fs4 = (f32)(fs0 * 0.2 + 1.0);
-        s0->unk4 = func_8001EAD0(s2) * fs4 + arg0->unk6C;
-        s0->unkC = func_8001EB64(s2) * fs4 + arg0->unk74;
-        s0->unk4B = func_801CD500((u32)((1.0 - fs2) * 255.0), 0, sp60);
+        s0->unk4 = mathSinTbl13(s2) * fs4 + arg0->unk6C;
+        s0->unkC = mathCosTbl13(s2) * fs4 + arg0->unk74;
+        s0->unk4B = efLerpU8((u32)((1.0 - fs2) * 255.0), 0, sp60);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);

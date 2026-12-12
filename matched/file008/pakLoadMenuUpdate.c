@@ -6,8 +6,8 @@ extern s8 D_801BEBCC;
 extern s8 D_801BEC03;
 extern s8 D_801BEC04;
 extern void joyResetRepeat(s32);
-s32 func_800178E8();                                /* extern */
-extern void func_80017990(void *);
+s32 msgIsDone();                                /* extern */
+extern void msgStartIfIdle(void *);
 void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2);
 s32 pakSelectedSlotEmpty(void);
 s32 pakLoadSelectedSlot(void);
@@ -26,7 +26,7 @@ extern u8 D_8018071C[];
 s32 pakLoadMenuUpdate(void)
 {
 
-    if (func_800178E8() == 0) return 0;
+    if (msgIsDone() == 0) return 0;
     if (*(u8 *)&D_801BEC03 == 1U) {
         pakSlotUnhighlightAll();
         if (pakScrollStep() != 0) D_801BEC03 = 0;
@@ -46,10 +46,10 @@ s32 pakLoadMenuUpdate(void)
     case 2:
         if (D_80089474[2] & 0xB000) {
             if (pakSelectedSlotEmpty() != 0) {
-                func_80017990(D_80180668);
+                msgStartIfIdle(D_80180668);
             } else {
                 D_801BEBCC = 3;
-                func_80017990(D_80180598);
+                msgStartIfIdle(D_80180598);
             }
         }
         pakCursorMoveLeft(0, 4, (s32)D_801BEB84);
@@ -62,10 +62,10 @@ s32 pakLoadMenuUpdate(void)
     case 4:
         if (pakLoadSelectedSlot() == 0) {
             D_801BEBCC = 5;
-            func_80017990(D_801806E4);
+            msgStartIfIdle(D_801806E4);
         } else {
             D_801BEBCC = 1;
-            func_80017990(D_8018071C);
+            msgStartIfIdle(D_8018071C);
         }
         return 0;
     case 5:

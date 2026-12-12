@@ -7,7 +7,7 @@ typedef struct cpuHunterAttackThink_Glob {
     u8 pad2[0x49D];
     u8 unk1031;
 } cpuHunterAttackThink_Glob;
-extern cpuHunterAttackThink_Glob D_801BBBF0;
+extern cpuHunterAttackThink_Glob gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 extern void gobjSetMidProc(void *, s32);
@@ -55,8 +55,8 @@ typedef struct cpuHunterAttackThink_Ctl {
     s16 unk0; s16 unk2; u8 pad4[0x2C]; u16 unk30;
     u8 pad32[6]; cpuHunterAttackThink_Bits38 unk38;
 } cpuHunterAttackThink_Ctl;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 #define CALL() cpuHunterChooseAttack((cpuHunterChooseAttack_StructA *)arg0, (cpuHunterChooseAttack_StructB *)a, b)
 
 void cpuHunterAttackThink(cpuHunterAttackThink_Struct *arg0, s32 arg1) {
@@ -64,28 +64,28 @@ void cpuHunterAttackThink(cpuHunterAttackThink_Struct *arg0, s32 arg1) {
     cpuHunterChooseAttack_StructC *b;
     u32 sub;
 
-    a = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHunterAttackThink_Ctl *)&D_801BC03C : (cpuHunterAttackThink_Ctl *)&D_801BC3D8;
-    b = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHunterChooseAttack_StructC *)&D_801BC3D8 : (cpuHunterChooseAttack_StructC *)&D_801BC03C;
+    a = (gGameWork.unkDC == arg0->unkC) ? (cpuHunterAttackThink_Ctl *)&D_801BC03C : (cpuHunterAttackThink_Ctl *)&D_801BC3D8;
+    b = (gGameWork.unkDC == arg0->unkC) ? (cpuHunterChooseAttack_StructC *)&D_801BC3D8 : (cpuHunterChooseAttack_StructC *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL(); arg0->unkA8 = 0; return;
     }
-    if (((a->unk30 & 7) != 0) || (D_801BBBF0.unk1031 == 6)) {
+    if (((a->unk30 & 7) != 0) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1; return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = (s32)cpuHunterAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0); return;
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain); return;
     }
     if ((a->unk2 < a->unk0 / 5) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20)) {
         CALL(); return;
     }
-    if (func_8022AB58() != 0) {
+    if (battleCpuLimbBreakChanged() != 0) {
         arg0->unk91 = 0; CALL(); return;
     }
     sub = b->unk30.b;
     if (sub != 0 && !(arg0->unk9A & 8)) { CALL(); return; }
-    if (D_801BBBF0.unkB90 > 25.0f && arg0->unk9A == 0) { CALL(); return; }
-    if (D_801BBBF0.unkB90 <= 20.0f) {
+    if (gGameWork.unkB90 > 25.0f && arg0->unk9A == 0) { CALL(); return; }
+    if (gGameWork.unkB90 <= 20.0f) {
         s32 f = arg0->unk9A;
         if (f & 0x100) { arg0->unk9A = f ^ 0x100; CALL(); return; }
     }

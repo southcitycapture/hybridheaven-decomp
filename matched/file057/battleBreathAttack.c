@@ -5,8 +5,8 @@ extern void *battleBreathCreate(void *, void **);
 void battleBreathAttack(void *arg0, s32 arg1) {
     u8 *s;
     battleShotCommandFire_Obj *o;
-    extern s32 func_80010550();
-    extern void func_802237B0();
+    extern s32 motionPlay();
+    extern void battleFighterSetCamFollow();
 
     if ((s32)arg0 == D_801BBCCC) {
         s = D_801BC03C;
@@ -15,7 +15,7 @@ void battleBreathAttack(void *arg0, s32 arg1) {
     }
     o = ((battleShotCommandFire_Arg *)arg0)->unk5C;
     s[0x392] = 0;
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     if (o->anim.frame == 0) {
         s[0x2DA] = 0;
         if (((u16 *)arg0)[0x36 / 2] == 0x11D) {
@@ -31,11 +31,11 @@ void battleBreathAttack(void *arg0, s32 arg1) {
         battleBreathCreate(arg0, arg1);
         *(s16 *)(s + 0x312) = 0x3C;
     }
-    func_80010550(arg1, o);
+    motionPlay(arg1, o);
     *(s16 *)(s + 0x312) -= 1;
     if (*(s16 *)(s + 0x312) == 0) {
         if (o->unkC >= 0x16) {
-            func_8013A1B4(arg1, modelGetExtraMotion(arg0), 0x180000);
+            humanoidSetNodesMotion(arg1, modelGetExtraMotion(arg0), 0x180000);
         }
         gobjSetMidProc(arg0, battleShotWaitEnd);
     }

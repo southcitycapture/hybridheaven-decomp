@@ -28,8 +28,8 @@ typedef struct efKind42Main_Struct {
     u16 unk92;
     u8 unk94;
 } efKind42Main_Struct;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void efKind42Main(efKind42Main_Struct *arg0, efKind42Main_StructC **arg1) {
     s32 i;
@@ -38,8 +38,8 @@ void efKind42Main(efKind42Main_Struct *arg0, efKind42Main_StructC **arg1) {
     efKind42Main_StructB *p;
 
     {
-        extern void func_801CD878();
-        func_801CD878();
+        extern void efFadeColorsByAge();
+        efFadeColorsByAge();
     }
     i = 0;
     j = 0;
@@ -47,8 +47,8 @@ void efKind42Main(efKind42Main_Struct *arg0, efKind42Main_StructC **arg1) {
         do {
             ang = arg0->unk92 * 0x180 + (j << 13) / arg0->unk94;
             p = arg1[i]->unk30;
-            p->unk4 = func_8001EAD0(ang) * 5.0 + arg0->unk6C;
-            p->unkC = func_8001EB64(ang) * 5.0 + arg0->unk74;
+            p->unk4 = mathSinTbl13(ang) * 5.0 + arg0->unk6C;
+            p->unkC = mathCosTbl13(ang) * 5.0 + arg0->unk74;
             i = (i + 1) & 0xFF;
             p->unk14 = p->unk14 + 4096.0 * ((j - arg0->unk94 / 2) - 0.5);
             j = i;

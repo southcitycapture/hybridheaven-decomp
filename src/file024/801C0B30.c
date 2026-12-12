@@ -3,8 +3,8 @@
 extern f32 D_801CF260;
 extern f32 D_801CF290;
 extern f32 D_801CF294;
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
 extern s32 D_80006214(void *);
 extern s32 D_801BBC2C;
 extern s32 D_801C11BC(s32);
@@ -17,12 +17,12 @@ extern s32 D_801CC8B8;
 extern s32 D_801CC8BC;
 extern s32 D_801CC8C0;
 extern s32 gobjCreateChild(s32, void *);
-extern s32 func_8000C3B0(void *);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80126A0C(s32, s32, s32);
-extern s32 func_8012FE50();
-extern s32 func_80130290();
-extern s32 func_801302CC();
+extern s32 dobjFlagsToDisplayList(void *);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 fileLoadThrottled(s32, s32, s32);
+extern s32 roomRequestChange();
+extern s32 gfxIsHiResVariant0();
+extern s32 gfxIsHiResVariant1();
 extern void pakPromptConnect(void);
 extern s32 pakMsgIdle(void);
 extern void pakLoadMenuInit(void);
@@ -151,19 +151,19 @@ extern void joyResetRepeat(s32);
 extern void joyResetRepeatAll(void);
 extern void gobjDestroy(s32);
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
-extern void func_800179B0(s32);
-extern void func_8001B204();
+extern void msgStart(s32);
+extern void msgPrintf();
 extern void sndPlay(s32);
-extern void func_800208C4(s32);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D918(s32, s32, s32, u8, s32);
-extern void func_8012FFCC(s32);
+extern void sndPlayMusic(s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
+extern void doorSetCodeKeyLevel(s32);
 extern void flagAClearAll();
 extern void flagBClearAll();
 extern void evtFlagClearAll();
 extern void pakBattleLoadInit();
 extern void pakEditMenuInit();
-extern void func_80142570();
+extern void pakScreenClear();
 extern void dobjSetPaletteColor(void *, s32);
 extern void dobjSetPaletteColors(void *, s32, s32);
 extern void gobjSetLastDobjColors(u8 *, s32, s32);
@@ -228,17 +228,17 @@ extern void obj167Idle();
 extern void titleStartLoopDemo();
 
 #define D_80005E44 D_80005E44__titleTilesInit
-#define D_80164F40 D_80164F40__titleTilesInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__titleTilesInit
 #define D_801CC858 D_801CC858__titleTilesInit
 #define resSegToAddr resSegToAddr__titleTilesInit
 #define gobjSetMidProc gobjSetMidProc__titleTilesInit
 #define gobjCollectDobjs gobjCollectDobjs__titleTilesInit
-#define func_8001F430 func_8001F430__titleTilesInit
+#define heapMallocClear heapMallocClear__titleTilesInit
 #define camera_create camera_create__titleTilesInit
 #define titleTilesIdle titleTilesIdle__titleTilesInit
 #define titleIntroPartsInit_V titleIntroPartsInit_V__titleTilesInit
 typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
-extern titleIntroPartsInit_V D_80164F40;
+extern titleIntroPartsInit_V gSdataModelDobjDesc;
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 
@@ -255,7 +255,7 @@ typedef struct titleTilesInit_StructOuter {
     titleTilesInit_StructInner *unk30;
 } titleTilesInit_StructOuter;
 extern s32 camera_create(u16);
-extern void *func_8001F430(s32);
+extern void *heapMallocClear(s32);
 extern u32 resSegToAddr(s32, s32);
 extern s32 D_801CC858[][5];
 extern s32 D_80005E44(s32, void *);
@@ -269,13 +269,13 @@ void titleTilesInit(s32 arg0, titleTilesInit_StructOuter **arg1) {
     titleTilesInit_StructGfx *p;
 
     camera_create(0x80);
-    if (D_80005E44(arg0, &D_80164F40) != 0) {
+    if (D_80005E44(arg0, &gSdataModelDobjDesc) != 0) {
         s32 i;
         s32 j;
 
         gobjCollectDobjs((void *)arg0);
         (*arg1)->unk28 = 0x80;
-        p = func_8001F430(0x1000);
+        p = heapMallocClear(0x1000);
         (*arg1)->unk30->unk28 = p;
         (*arg1)->unk30->unk0 = 0;
         (*arg1)->unk24 = 0x80000600;
@@ -313,12 +313,12 @@ void titleTilesInit(s32 arg0, titleTilesInit_StructOuter **arg1) {
 #undef LTB
 #undef TRECT
 #undef D_80005E44
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CC858
 #undef resSegToAddr
 #undef gobjSetMidProc
 #undef gobjCollectDobjs
-#undef func_8001F430
+#undef heapMallocClear
 #undef camera_create
 #undef titleTilesIdle
 #undef titleIntroPartsInit_V
@@ -351,10 +351,10 @@ extern void obj081Idle();
 
 void obj081Main(obj081Main_Struct *arg0, s32 arg1) {
     arg0->unk90 = 150.0f;
-    func_8001B204(1, 0x7D0, 0x50, D_801CE978);
-    func_8001B204(2, 0x7D0, 0x5A, D_801CE994);
-    func_8001B204(3, 0x7D0, 0x64, D_801CE9B0);
-    func_8001B204(4, 0x7D0, 0x6E, D_801CE9CC);
+    msgPrintf(1, 0x7D0, 0x50, D_801CE978);
+    msgPrintf(2, 0x7D0, 0x5A, D_801CE994);
+    msgPrintf(3, 0x7D0, 0x64, D_801CE9B0);
+    msgPrintf(4, 0x7D0, 0x6E, D_801CE9CC);
     gobjSetMidProc((s32)arg0, obj081Idle);
 }
 #undef obj081Idle
@@ -487,13 +487,13 @@ struct titleFadeOutStart_Struct {
 };
 
 extern struct titleFadeOutStart_Struct D_801CC9D0;
-s32 func_8012C4D0(s32, struct titleFadeOutStart_Struct, s32);
+s32 objCreate(s32, struct titleFadeOutStart_Struct, s32);
 
 s32 titleFadeOutStart(arg0)
 s8 arg0;
 {
     if (gTitleFadeObj == 0) {
-        gTitleFadeObj = func_8012C4D0(D_801BBC2C, D_801CC9D0, 3);
+        gTitleFadeObj = objCreate(D_801BBC2C, D_801CC9D0, 3);
         if (gTitleFadeObj != 0) {
             ((s8 *)gTitleFadeObj)[0x90] = arg0;
             return 1;
@@ -550,7 +550,7 @@ typedef struct titleNewGameStart_Struct {
     u8 pad4[0xEF2 - 0x3A4];
     u16 unkEF2;
 } titleNewGameStart_Struct;
-extern titleNewGameStart_Struct D_801BBBF0;
+extern titleNewGameStart_Struct gGameWork;
 
 typedef struct titleInitGwBytes17_Struct {
     u8 pad[0x17];
@@ -563,7 +563,7 @@ typedef struct titleInitGwBytes17_Struct {
 } titleInitGwBytes17_Struct;
 
 void titleInitGwBytes17(void) {
-    titleInitGwBytes17_Struct *p = (titleInitGwBytes17_Struct *)&D_801BBBF0;
+    titleInitGwBytes17_Struct *p = (titleInitGwBytes17_Struct *)&gGameWork;
 
     p->unk17 = 0;
     p->unk18 = 1;
@@ -597,7 +597,7 @@ typedef struct obj057Init_Struct {
 } obj057Init_Struct;
 
 #undef obj057Main
-#define D_801BBBF0 D_801BBBF0__obj057Init_e68f2e7c
+#define gGameWork gGameWork__obj057Init_e68f2e7c
 #define gobjSetMidProc gobjSetMidProc__obj057Init_e68f2e7c
 #define camera_create camera_create__obj057Init_e68f2e7c
 #define titleFadeInStart titleFadeInStart__obj057Init_e68f2e7c
@@ -617,7 +617,7 @@ typedef struct titleNewGameStart_Struct {
     u8 pad4[0xEF2 - 0x3A4];
     u16 unkEF2;
 } titleNewGameStart_Struct;
-extern titleNewGameStart_Struct D_801BBBF0;
+extern titleNewGameStart_Struct gGameWork;
 extern void gobjSetMidProc(s32, void *);
 extern s32 camera_create(u16);
 s32 titleFadeInStart(s8 arg0);
@@ -645,8 +645,8 @@ void obj057Init(void *arg0, s32 arg1) {
     f32 sp5C;
     f32 v;
 
-    v = func_8001EAD0(0x266);
-    temp = func_8001EB64(0x266);
+    v = mathSinTbl13(0x266);
+    temp = mathCosTbl13(0x266);
     gTitleObj = arg0;
     sp5C = v / temp;
     D_801C11BC(0x64);
@@ -658,10 +658,10 @@ void obj057Init(void *arg0, s32 arg1) {
         t = 10.0f;
         z = 0.0f;
         v = (t < 0.0f) ? -t : t;
-        func_8011AAF4(D_801CEAE0, 0x205, (s32)arg0, 0, 1, 3.0f, t, z, 2.0f, 3.0f, z, v * sp5C + z, 2.0f, z, 30.0f, -1, 0xFFFFFFFF);
+        camera_changeEX(D_801CEAE0, 0x205, (s32)arg0, 0, 1, 3.0f, t, z, 2.0f, 3.0f, z, v * sp5C + z, 2.0f, z, 30.0f, -1, 0xFFFFFFFF);
         titleFadeInStart(-3);
         ((obj057Init_Struct *)arg0)->unk3C = 0;
-        flags = (titleInitGwBytes17_Struct *)&D_801BBBF0;
+        flags = (titleInitGwBytes17_Struct *)&gGameWork;
         flags->unk17 = 0;
         flags->unk18 = 1;
         flags->unk19 = 1;
@@ -669,11 +669,11 @@ void obj057Init(void *arg0, s32 arg1) {
         flags->unk1B = 1;
         flags->unk1C = 1;
         joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-        func_800208C4(0x87);
+        sndPlayMusic(0x87);
         gobjSetMidProc((s32)arg0, obj057Main);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef camera_create
 #undef titleFadeInStart
@@ -787,7 +787,7 @@ void obj057Main(obj057Main_StructP *arg0, s32 arg1) {
     if (titlePadPressed() & 0xB000) {
         gobjSetMidProc((s32)arg0, (void *)titleSkipFadeOut);
     }
-    func_8011AAF4(D_801CEB18, 0x219, (s32)arg0, 0, 1, 3.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk44 + (0.05f), 3.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44 + (0.05f), 0.0f, 30.0f, -1, -1);
+    camera_changeEX(D_801CEB18, 0x219, (s32)arg0, 0, 1, 3.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk44 + (0.05f), 3.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44 + (0.05f), 0.0f, 30.0f, -1, -1);
     arg0->unk3C++;
     if (arg0->unk3C == 0x1C2) {
         titleFadeOutStart(3);
@@ -873,7 +873,7 @@ void titleShowLogo(s32 arg0, s32 arg1) {
     gobjDestroy(D_801CC8B0);
     D_801CC8AC = 0;
     D_801CC8B0 = 0;
-    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/titlescreen.c", 0x22B, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
+    camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/titlescreen.c", 0x22B, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
     D_801CC8B4 = gobjCreateChild(arg0, D_801CC9F8);
     D_801CC8B8 = gobjCreateChild(arg0, D_801CCA20);
     titleFadeInStart(-3);
@@ -955,7 +955,7 @@ void titleWaitPressStart(titleWaitPressStart_Struct *arg0, s32 arg1) {
     arg0->unk3C = temp_v0 - 1;
     if (temp_v0 == 0) {
         arg0->unk3C = 0x384;
-        func_8001B204(0, 0x7D0, 0xA2, D_801CEB88);
+        msgPrintf(0, 0x7D0, 0xA2, D_801CEB88);
         gobjSetMidProc((s32) arg0, titlePressStart);
     }
 }
@@ -987,7 +987,7 @@ void titlePressStart(struct titlePressStart_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     if (titlePadPressed() & 0xB000) {
-        func_8001B204(0, 0x7D0, 0xA2, D_801CEB9C, 4);
+        msgPrintf(0, 0x7D0, 0xA2, D_801CEB9C, 4);
         gobjSetMidProc(gTitleLogoObj, (void *) titleLogoSlideUp);
         gobjSetMidProc((s32) arg0, (void *) titleMenuOpen);
         arg0->unk3C = 0x1E;
@@ -1049,15 +1049,15 @@ void titleMenuOpen(titleMenuOpen_Struct *arg0, s32 arg1) {
     arg0->unk3C = (u16) (temp_v0 - 1);
     if (temp_v0 == 0) {
         arg0->unk3C = 0x384;
-        func_8001B204(0, 0x7D0, (s16) ((gTitleCursor * 0xA) + 0x76), D_801CEBB4);
-        func_8001B204(1, 0x7D0, 0x76, D_801CEBC4);
-        func_8001B204(2, 0x7D0, 0x80, D_801CEBD4);
-        func_8001B204(3, 0x7D0, 0x8A, D_801CEBE4);
-        func_8001B204(4, 0x7D0, 0x94, D_801CEBF4);
+        msgPrintf(0, 0x7D0, (s16) ((gTitleCursor * 0xA) + 0x76), D_801CEBB4);
+        msgPrintf(1, 0x7D0, 0x76, D_801CEBC4);
+        msgPrintf(2, 0x7D0, 0x80, D_801CEBD4);
+        msgPrintf(3, 0x7D0, 0x8A, D_801CEBE4);
+        msgPrintf(4, 0x7D0, 0x94, D_801CEBF4);
         if (gExpansionPak == 1) {
-            func_8001B204(5, 0x7D0, 0x9E, D_801CEC04);
+            msgPrintf(5, 0x7D0, 0x9E, D_801CEC04);
         } else {
-            func_8001B204(5, 0x7D0, 0x9E, D_801CEC14, 6);
+            msgPrintf(5, 0x7D0, 0x9E, D_801CEC14, 6);
         }
         gobjSetMidProc((s32) arg0, titleMenuMain);
     }
@@ -1103,7 +1103,7 @@ const u8 D_801CEC34[0x38] =
 
 void titleSkipSetup(s32 arg0, s32 arg1) {
     if (gTitleFadeState == 2) {
-        func_8011AAF4(D_801CEC34, 0x280, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
+        camera_changeEX(D_801CEC34, 0x280, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
         if (D_801CC8B4 == 0) {
             D_801CC8B4 = gobjCreateChild(arg0, D_801CC9F8);
         }
@@ -1173,15 +1173,15 @@ void titleSkipMenuDraw(s32 arg0, s32 arg1) {
 
     *p = *p + 1;
     if (*p >= 0x1E) {
-        func_8001B204(0, 0x7D0, (s16) ((gTitleCursor * 0xA) + 0x76), D_801CEC6C);
-        func_8001B204(1, 0x7D0, 0x76, D_801CEC7C);
-        func_8001B204(2, 0x7D0, 0x80, D_801CEC8C);
-        func_8001B204(3, 0x7D0, 0x8A, D_801CEC9C);
-        func_8001B204(4, 0x7D0, 0x94, D_801CECAC);
+        msgPrintf(0, 0x7D0, (s16) ((gTitleCursor * 0xA) + 0x76), D_801CEC6C);
+        msgPrintf(1, 0x7D0, 0x76, D_801CEC7C);
+        msgPrintf(2, 0x7D0, 0x80, D_801CEC8C);
+        msgPrintf(3, 0x7D0, 0x8A, D_801CEC9C);
+        msgPrintf(4, 0x7D0, 0x94, D_801CECAC);
         if (gExpansionPak == 1) {
-            func_8001B204(5, 0x7D0, 0x9E, D_801CECBC);
+            msgPrintf(5, 0x7D0, 0x9E, D_801CECBC);
         } else {
-            func_8001B204(5, 0x7D0, 0x9E, D_801CECCC, 6);
+            msgPrintf(5, 0x7D0, 0x9E, D_801CECCC, 6);
         }
         gobjSetMidProc(arg0, titleSkipWaitFade);
     }
@@ -1248,7 +1248,7 @@ s32 arg1;
 
     if (D_801BBD54 == 0) {
         if (((D_800892B0[0xE3] & 0xF) == 0xF) && ((D_800892B0[0xF3] & 0xF) == 0xF) && ((D_800892B0[0x103] & 0xF) == 0xF)) {
-            func_8001B204(0xA, 0x14, 0x14, D_801CECEC);
+            msgPrintf(0xA, 0x14, 0x14, D_801CECEC);
         }
         if (titleStickPressed() & 0x800) {
             if (gTitleCursor == 0) {
@@ -1266,7 +1266,7 @@ s32 arg1;
             }
             arg0->unk3C = 0x384;
         }
-        func_8001B204(0, 0x7D0, (s16) ((gTitleCursor * 10) + 0x76), D_801CECFC);
+        msgPrintf(0, 0x7D0, (s16) ((gTitleCursor * 10) + 0x76), D_801CECFC);
         if (titlePadPressed() & 0xB000) {
             switch (gTitleCursor) {
             case 0:
@@ -1292,7 +1292,7 @@ s32 arg1;
             case 5:
                 var_s0 = 0;
                 do {
-                    func_8001B204(var_s0 & 0xFF, 0, 0, D_801CED0C);
+                    msgPrintf(var_s0 & 0xFF, 0, 0, D_801CED0C);
                     var_s0++;
                 } while (var_s0 != 6);
                 func_801BF1A0();
@@ -1708,7 +1708,7 @@ void titleLogoPlaced(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define D_80164F40 D_80164F40__titleSceneInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__titleSceneInit
 #define D_801CC8D8 D_801CC8D8__titleSceneInit
 #define gobjSetMidProc gobjSetMidProc__titleSceneInit
 #define gobjCollectDobjs gobjCollectDobjs__titleSceneInit
@@ -1719,7 +1719,7 @@ void titleLogoPlaced(s32 arg0, s32 arg1) {
 #define titleSceneScroll_Struct_Mid titleSceneScroll_Struct_Mid__titleSceneInit
 #define titleIntroPartsInit_V titleIntroPartsInit_V__titleSceneInit
 typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
-extern titleIntroPartsInit_V D_80164F40;
+extern titleIntroPartsInit_V gSdataModelDobjDesc;
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 struct titleSceneScroll_Struct_Arg0 {
@@ -1793,12 +1793,12 @@ extern void *dobjCreate(s32, void *);
 void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     titleIntroPartsInit_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((s32)arg0, 0, 0x228, 0x2B);
+    objSetDobjKindModel((s32)arg0, 0, 0x228, 0x2B);
     arg1->unk0->unk30->unk24 = 0x14;
-    arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);
+    arg1->unk0->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk0);
     arg1->unk0->unk30->unk4 = 0;
     arg1->unk0->unk30->unk8 = 0;
     arg1->unk0->unk30->unkC = 0;
@@ -1808,9 +1808,9 @@ void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     arg1->unk0->unk30->unk12 = 0;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((s32)arg0, 1, 0x228, 0x2C);
+    objSetDobjKindModel((s32)arg0, 1, 0x228, 0x2C);
     arg1->unk4->unk30->unk24 = 0x14;
-    arg1->unk4->unk30->unk30 = func_8000C3B0(arg1->unk4);
+    arg1->unk4->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk4);
     arg1->unk4->unk30->unk4 = -500.0f;
     arg1->unk4->unk30->unk8 = 200.0f;
     arg1->unk4->unk30->unkC = 0.0f;
@@ -1820,8 +1820,8 @@ void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     arg1->unk4->unk30->unk12 = 0x1800;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((s32)arg0, 2, 0x228, 0x2D);
-    func_8012D918((s32)arg0, 0x228, 0x2E, 2, 0);
+    objSetDobjKindModel((s32)arg0, 2, 0x228, 0x2D);
+    dobjSetSegFromKind((s32)arg0, 0x228, 0x2E, 2, 0);
     arg1->unk8->unk30->unk24 |= 0x4100;
     arg1->unk8->unk30->unk30 = (u32)D_801CC8D8 | 0x40000000;
     arg1->unk8->unk30->unk4 = -500.0f;
@@ -1847,7 +1847,7 @@ void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
 #undef D_801CF284
 #undef D_801CF288
 #undef D_801CF28C
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CC8D8
 #undef gobjSetMidProc
 #undef gobjCollectDobjs
@@ -1931,7 +1931,7 @@ typedef struct titleIntroPartsInit_P {
 } titleIntroPartsInit_P;
 typedef struct titleIntroPartsInit_O { u8 pad[0x30]; titleIntroPartsInit_P *unk30; } titleIntroPartsInit_O;
 
-extern titleIntroPartsInit_V D_80164F40;
+extern titleIntroPartsInit_V gSdataModelDobjDesc;
 extern titleIntroPartsInit_Tab D_801CCA48;
 
 extern void *dobjCreate(s32, void *);
@@ -1941,17 +1941,17 @@ void titleIntroPartsInit(s32 arg0, titleIntroPartsInit_O **A) {
     titleIntroPartsInit_Tab sp5C;
     u8 i;
 
-    spE8 = D_80164F40;
+    spE8 = gSdataModelDobjDesc;
     sp5C = D_801CCA48;
-    if (func_80126A0C(arg0, 0x74, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x74, 0) != 0) {
         i = 0;
         do {
             dobjCreate((void *)arg0, &spE8);
             gobjCollectDobjs((void *)arg0);
-            func_8012C89C(arg0, i, 3, 4);
-            func_8012D918(arg0, 0x228, 0x2F, i, 0);
+            objSetDobjKindModel(arg0, i, 3, 4);
+            dobjSetSegFromKind(arg0, 0x228, 0x2F, i, 0);
             A[i]->unk30->unk24 = 0x12;
-            A[i]->unk30->unk30 = func_8000C3B0(A[i]);
+            A[i]->unk30->unk30 = dobjFlagsToDisplayList(A[i]);
             A[i]->unk30->unk4 = sp5C.r[i].f[0];
             A[i]->unk30->unk8 = sp5C.r[i].f[1];
             A[i]->unk30->unkC = sp5C.r[i].f[2];
@@ -2019,13 +2019,13 @@ void titleBackdropInit(s32 arg0, titleBackdropInit_Obj **arg1) {
     u8 i;
     f32 k;
 
-    sp60 = D_80164F40;
+    sp60 = gSdataModelDobjDesc;
     for (i = 0, k = (0.10000000149011612f); i < 3; i++) {
         dobjCreate((void *)arg0, &sp60);
         gobjCollectDobjs((void *)arg0);
-        func_8012C89C(arg0, i, 0x228, 0x2A);
+        objSetDobjKindModel(arg0, i, 0x228, 0x2A);
         arg1[i]->unk30->unk24 = 0x15;
-        arg1[i]->unk30->unk30 = func_8000C3B0(arg1[i]);
+        arg1[i]->unk30->unk30 = dobjFlagsToDisplayList(arg1[i]);
         arg1[i]->unk30->unk4 = 0.0f;
         arg1[i]->unk30->unk8 = -(i * 0xA0);
         arg1[i]->unk30->unkC = 0.0f;
@@ -2035,9 +2035,9 @@ void titleBackdropInit(s32 arg0, titleBackdropInit_Obj **arg1) {
         arg1[i]->unk30->unk10 = 0;
         arg1[i]->unk30->unk12 = 0;
         arg1[i]->unk30->unk14 = 0;
-        arg1[i]->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        arg1[i]->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        arg1[i]->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
+        arg1[i]->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        arg1[i]->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        arg1[i]->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
         arg1[i]->unk30->unk4F = 0x61;
     }
     gobjSetMidProc(arg0, titleBackdropScroll);
@@ -2233,13 +2233,13 @@ const u8 D_801CED4C[0x4] =
 
 void titleNewGameMenuInit(s32 arg0, s32 arg1) {
     gTitleSubCursor = 0;
-    func_8001B204(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CED10);
-    func_8001B204(1, 0x7D0, 0x8A, D_801CED20);
-    func_8001B204(2, 0x7D0, 0x94, D_801CED2C);
-    func_8001B204(3, 0x7D0, 0x9E, D_801CED38);
-    func_8001B204(4, 0, 0, D_801CED44);
-    func_8001B204(5, 0, 0, D_801CED48);
-    func_8001B204(6, 0, 0, D_801CED4C);
+    msgPrintf(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CED10);
+    msgPrintf(1, 0x7D0, 0x8A, D_801CED20);
+    msgPrintf(2, 0x7D0, 0x94, D_801CED2C);
+    msgPrintf(3, 0x7D0, 0x9E, D_801CED38);
+    msgPrintf(4, 0, 0, D_801CED44);
+    msgPrintf(5, 0, 0, D_801CED48);
+    msgPrintf(6, 0, 0, D_801CED4C);
     gobjSetMidProc(arg0, titleNewGameMenuMain);
 }
 
@@ -2275,7 +2275,7 @@ void titleNewGameMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CED50);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CED50);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C56B8);
     }
@@ -2340,17 +2340,17 @@ extern void titleInitGwBytes17();
 void titleNewGameStart(s32 arg0, s32 arg1) {
     joyResetRepeat(0);
     sndPlay(8);
-    D_801BBBF0.unkA = 0;
-    D_801BBBF0.unkC = 0;
-    func_8012FE50(0x15, (u16)(D_801BBBF0.unk4 = 0x104), 0, 1, 0);
-    D_801BBBF0.unk3A2 = 0;
-    D_801BBBF0.unk2 = 1;
+    gGameWork.unkA = 0;
+    gGameWork.unkC = 0;
+    roomRequestChange(0x15, (u16)(gGameWork.unk4 = 0x104), 0, 1, 0);
+    gGameWork.unk3A2 = 0;
+    gGameWork.unk2 = 1;
     flagAClearAll();
     flagBClearAll();
     evtFlagClearAll();
     itemObjClearSaved();
-    D_801BBBF0.unkEF2 = 0;
-    func_8012FFCC(0);
+    gGameWork.unkEF2 = 0;
+    doorSetCodeKeyLevel(0);
     titleInitGwBytes17();
     paramInitAll();
     gobjSetMidProc(arg0, &titleNewGameIdle);
@@ -2414,14 +2414,14 @@ void titleContinueLoadMenu(s32 arg0, s32 arg1) {
     temp_v0 = pakLoadMenuUpdate();
     sp27 = temp_v0;
     if (temp_v0 & 0xFF) {
-        func_80142570();
-        func_800179B0(0);
+        pakScreenClear();
+        msgStart(0);
         if (sp27 == 1) {
             titleFadeOutStart(0xA);
             gobjSetMidProc(arg0, &titleContinueShowArea);
         }
         if (sp27 == 2) {
-            func_8012FE50(0x17, 0x73, 1, 1, 0);
+            roomRequestChange(0x17, 0x73, 1, 1, 0);
             gobjSetMidProc(arg0, &titleContinueIdle);
         }
     }
@@ -2443,7 +2443,7 @@ void titleContinueShowArea(s32 arg0, titleContinueShowArea_S2 **arg1) {
     sp40 = D_801CCAD4;
     if (gTitleFadeState == 2) {
         if (pakSelectedArea() == 0xFF) {
-            func_8012FE50(0x15, 0x10D, 6, 1, 0);
+            roomRequestChange(0x15, 0x10D, 6, 1, 0);
             gobjSetMidProc(arg0, titleContinueIdle);
             return;
         }
@@ -2549,7 +2549,7 @@ void titleContinueAreaFadeIn(titleContinueAreaFadeIn_StructArg *arg0, titleConti
     (*arg1)->inner->alpha = alpha;
     value = ((u8 *)&table)[pakSelectedArea()];
     if (value != 0) {
-        func_8001B204(0, 0x7D0, 0x55, D_801CED98, 0, alpha, value);
+        msgPrintf(0, 0x7D0, 0x55, D_801CED98, 0, alpha, value);
     }
 }
 #undef D_801CCAE0
@@ -2605,7 +2605,7 @@ void titleContinueAreaHold(struct titleContinueAreaHold_Struct *arg0, s32 arg1) 
 
 
 void titleContinueEnter(s32 arg0, s32 arg1) {
-    func_8012FE50(0x18, D_801BBBF4, 6, 1, 2);
+    roomRequestChange(0x18, D_801BBBF4, 6, 1, 2);
     itemObjInit();
     if (D_801CC8BC != 0) {
         gobjDestroy(D_801CC8BC);
@@ -2656,13 +2656,13 @@ extern void gobjSetMidProc(s32, void *);
 
 void titleBattleMenuInit(s32 arg0, s32 arg1) {
     gTitleSubCursor = 0;
-    func_8001B204(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEDA4);
-    func_8001B204(1, 0x7D0, 0x8A, D_801CEDB8);
-    func_8001B204(2, 0x7D0, 0x94, D_801CEDCC);
-    func_8001B204(3, 0x7D0, 0x9E, D_801CEDE0);
-    func_8001B204(4, 0x7D0, 0xA8, D_801CEDF4);
-    func_8001B204(5, 0, 0, D_801CEE08);
-    func_8001B204(6, 0, 0, D_801CEE0C);
+    msgPrintf(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEDA4);
+    msgPrintf(1, 0x7D0, 0x8A, D_801CEDB8);
+    msgPrintf(2, 0x7D0, 0x94, D_801CEDCC);
+    msgPrintf(3, 0x7D0, 0x9E, D_801CEDE0);
+    msgPrintf(4, 0x7D0, 0xA8, D_801CEDF4);
+    msgPrintf(5, 0, 0, D_801CEE08);
+    msgPrintf(6, 0, 0, D_801CEE0C);
     paramInitAll();
     gobjSetMidProc(arg0, titleBattleMenuMain);
 }
@@ -2701,7 +2701,7 @@ void titleBattleMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CEE10);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CEE10);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C56B8);
     }
@@ -2714,7 +2714,7 @@ void titleBattleMenuMain(s32 arg0, s32 arg1) {
 case0:
         joyResetRepeat(0);
         sndPlay(10);
-        func_8012FE50(20, 190, 1, 1, 0);
+        roomRequestChange(20, 190, 1, 1, 0);
         gobjSetMidProc(arg0, titleBattleVsIdle);
         return;
 case1:
@@ -2783,13 +2783,13 @@ extern void titleCreatureMenuMain();
 
 void titleCreatureMenuInit(s32 arg0, s32 arg1) {
     gTitleSubCursor = 0;
-    func_8001B204(0, 0x7D0, 0x8A, D_801CEE24, 2);
-    func_8001B204(1, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x94), D_801CEE38);
-    func_8001B204(2, 0x7D0, 0x94, D_801CEE44);
-    func_8001B204(3, 0x7D0, 0x9E, D_801CEE50);
-    func_8001B204(4, 0, 0, D_801CEE5C);
-    func_8001B204(5, 0, 0, D_801CEE60);
-    func_8001B204(6, 0, 0, D_801CEE64);
+    msgPrintf(0, 0x7D0, 0x8A, D_801CEE24, 2);
+    msgPrintf(1, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x94), D_801CEE38);
+    msgPrintf(2, 0x7D0, 0x94, D_801CEE44);
+    msgPrintf(3, 0x7D0, 0x9E, D_801CEE50);
+    msgPrintf(4, 0, 0, D_801CEE5C);
+    msgPrintf(5, 0, 0, D_801CEE60);
+    msgPrintf(6, 0, 0, D_801CEE64);
     gobjSetMidProc(arg0, titleCreatureMenuMain);
 }
 #undef gobjSetMidProc
@@ -2817,7 +2817,7 @@ void titleCreatureMenuMain(s32 arg0, s32 arg1) {
     if ((titleStickPressed() & 0x400) && (gTitleSubCursor == 0)) {
         gTitleSubCursor = 1;
     }
-    func_8001B204(1, 0x7D0, (s16) (gTitleSubCursor * 10 + 0x94), D_801CEE68);
+    msgPrintf(1, 0x7D0, (s16) (gTitleSubCursor * 10 + 0x94), D_801CEE68);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, titleMenuRedraw);
     }
@@ -2871,8 +2871,8 @@ void titleCreatureStart(s32 arg0, s32 arg1) {
     u8 sp27;
 
     if ((sp27 = pakTitleLoadUpdate()) == 1) {
-        func_80142570();
-        func_800179B0(0);
+        pakScreenClear();
+        msgStart(0);
         if (D_801CC8BC != 0) {
             gobjDestroy(D_801CC8BC);
             D_801CC8BC = 0;
@@ -2893,11 +2893,11 @@ void titleCreatureStart(s32 arg0, s32 arg1) {
         battleModeSetNextOpponent();
         sndPlay(0xA);
         arg1 = battleModeGetOpponentRoom();
-        func_8012FE50(0x20, arg1 & 0xFFFF, 1, 1, 0);
+        roomRequestChange(0x20, arg1 & 0xFFFF, 1, 1, 0);
         gobjSetMidProc(arg0, titleCreatureIdle);
     }
     if (sp27 == 2) {
-        func_8012FE50(0x17, 0x73, 1, 1, 0);
+        roomRequestChange(0x17, 0x73, 1, 1, 0);
         gobjSetMidProc(arg0, titleCreatureIdle);
     }
 }
@@ -2951,8 +2951,8 @@ extern void titleDataEditIdle();
 
 void titleDataEditMain(s32 arg0, s32 arg1) {
     if (pakEditMenuUpdate() & 0xFF) {
-        func_80142570();
-        func_800179B0(0);
+        pakScreenClear();
+        msgStart(0);
         if (D_801CC8BC != 0) {
             gobjDestroy(D_801CC8BC);
             D_801CC8BC = 0;
@@ -2962,7 +2962,7 @@ void titleDataEditMain(s32 arg0, s32 arg1) {
             D_801CC8C0 = 0;
         }
         joyResetRepeat(0);
-        func_8012FE50(0x17, 0x73, 1, 1, 0);
+        roomRequestChange(0x17, 0x73, 1, 1, 0);
         gobjSetMidProc(arg0, titleDataEditIdle);
     }
 }
@@ -3020,13 +3020,13 @@ void titleSoundMenuInit(s32 arg0, s32 arg1) {
         var_v1 = 2;
         gTitleSubCursor = 1;
     }
-    func_8001B204(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEE74);
-    func_8001B204(1, 0x7D0, 0x8A, D_801CEE80, var_v0);
-    func_8001B204(2, 0x7D0, 0x94, D_801CEE8C, var_v1);
-    func_8001B204(3, 0x7D0, 0x9E, D_801CEE98);
-    func_8001B204(4, 0, 0, D_801CEEA4);
-    func_8001B204(5, 0, 0, D_801CEEA8);
-    func_8001B204(6, 0, 0, D_801CEEAC);
+    msgPrintf(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEE74);
+    msgPrintf(1, 0x7D0, 0x8A, D_801CEE80, var_v0);
+    msgPrintf(2, 0x7D0, 0x94, D_801CEE8C, var_v1);
+    msgPrintf(3, 0x7D0, 0x9E, D_801CEE98);
+    msgPrintf(4, 0, 0, D_801CEEA4);
+    msgPrintf(5, 0, 0, D_801CEEA8);
+    msgPrintf(6, 0, 0, D_801CEEAC);
     gobjSetMidProc(arg0, titleSoundMenuMain);
 }
 
@@ -3086,7 +3086,7 @@ void titleSoundMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 0xA + 0x8A), D_801CEEB0);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 0xA + 0x8A), D_801CEEB0);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C56B8);
     }
@@ -3097,14 +3097,14 @@ void titleSoundMenuMain(s32 arg0, s32 arg1) {
         if (1) goto c2;
 c0:
         sndPlay(5);
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEEBC, 2);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEEC8, 6);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEEBC, 2);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEEC8, 6);
         D_801BBF0A[0x32] = 0;
         goto end;
 c1:
         sndPlay(6);
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEED4, 6);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEEE0, 2);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEED4, 6);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEEE0, 2);
         D_801BBF0A[0x32] = 1;
         goto end;
 c2:
@@ -3180,27 +3180,27 @@ void titleDifficultyMenuInit(s32 arg0, s32 arg1) {
     if (D_801BBC0D != 0) {
         if (D_801BBC0D != 1) {
             if (D_801BBC0D == 2) {
-                func_8001B204(1, 0x7D0, 0x8A, D_801CEEEC, 2);
-                func_8001B204(2, 0x7D0, 0x94, D_801CEEF8, 6);
-                func_8001B204(3, 0x7D0, 0x9E, D_801CEF04, 6);
+                msgPrintf(1, 0x7D0, 0x8A, D_801CEEEC, 2);
+                msgPrintf(2, 0x7D0, 0x94, D_801CEEF8, 6);
+                msgPrintf(3, 0x7D0, 0x9E, D_801CEF04, 6);
                 gTitleSubCursor = 0;
             }
         } else {
-            func_8001B204(1, 0x7D0, 0x8A, D_801CEF10, 6);
-            func_8001B204(2, 0x7D0, 0x94, D_801CEF1C, 2);
-            func_8001B204(3, 0x7D0, 0x9E, D_801CEF28, 6);
+            msgPrintf(1, 0x7D0, 0x8A, D_801CEF10, 6);
+            msgPrintf(2, 0x7D0, 0x94, D_801CEF1C, 2);
+            msgPrintf(3, 0x7D0, 0x9E, D_801CEF28, 6);
             gTitleSubCursor = 1;
         }
     } else {
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEF34, 6);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEF40, 6);
-        func_8001B204(3, 0x7D0, 0x9E, D_801CEF4C, 2);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEF34, 6);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEF40, 6);
+        msgPrintf(3, 0x7D0, 0x9E, D_801CEF4C, 2);
         gTitleSubCursor = 2;
     }
-    func_8001B204(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEF58);
-    func_8001B204(4, 0x7D0, 0xA8, D_801CEF64);
-    func_8001B204(5, 0, 0, D_801CEF70);
-    func_8001B204(6, 0, 0, D_801CEF74);
+    msgPrintf(0, 0x7D0, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEF58);
+    msgPrintf(4, 0x7D0, 0xA8, D_801CEF64);
+    msgPrintf(5, 0, 0, D_801CEF70);
+    msgPrintf(6, 0, 0, D_801CEF74);
     gobjSetMidProc(arg0, titleDifficultyMenuMain);
 }
 
@@ -3283,7 +3283,7 @@ void titleDifficultyMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CEF78);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CEF78);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C3940);
     }
@@ -3294,21 +3294,21 @@ void titleDifficultyMenuMain(s32 arg0, s32 arg1) {
         if (gTitleSubCursor != 3) goto end;
         goto c3;
 c0:
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEF84, 2);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEF90, 6);
-        func_8001B204(3, 0x7D0, 0x9E, D_801CEF9C, 6);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEF84, 2);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEF90, 6);
+        msgPrintf(3, 0x7D0, 0x9E, D_801CEF9C, 6);
         D_801BBC0D = 2;
         goto end;
 c1:
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEFA8, 6);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEFB4, 2);
-        func_8001B204(3, 0x7D0, 0x9E, D_801CEFC0, 6);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEFA8, 6);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEFB4, 2);
+        msgPrintf(3, 0x7D0, 0x9E, D_801CEFC0, 6);
         D_801BBC0D = 1;
         goto end;
 c2:
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEFCC, 6);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEFD8, 6);
-        func_8001B204(3, 0x7D0, 0x9E, D_801CEFE4, 2);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEFCC, 6);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEFD8, 6);
+        msgPrintf(3, 0x7D0, 0x9E, D_801CEFE4, 2);
         D_801BBC0D = 0;
         goto end;
 c3:
@@ -3385,17 +3385,17 @@ const u8 D_801CF084[0x4] =
 
 void titleResolutionMenuInit(s32 arg0, s32 arg1) {
     gTitleSubCursor = 0;
-    if (func_801302CC() != 0) {
+    if (gfxIsHiResVariant1() != 0) {
         gTitleSubCursor = 1;
-    } else if (func_80130290() != 0) {
+    } else if (gfxIsHiResVariant0() != 0) {
         gTitleSubCursor = 0;
     } else {
         gTitleSubCursor = 2;
     }
-    func_8001B204(0, 0x6B, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEFF0);
-    func_8001B204(1, 0, 0, D_801CEFF4);
+    msgPrintf(0, 0x6B, (s16) ((gTitleSubCursor * 0xA) + 0x8A), D_801CEFF0);
+    msgPrintf(1, 0, 0, D_801CEFF4);
     D_801CFD0E = mainIsHiRes();
-    if (func_801302CC() != 0) {
+    if (gfxIsHiResVariant1() != 0) {
         D_801CFD0E = 2;
     }
     if (D_801CFD0E == 0) goto case0;
@@ -3403,22 +3403,22 @@ void titleResolutionMenuInit(s32 arg0, s32 arg1) {
     if (D_801CFD0E != 2) goto done;
     goto case2;
 case0:
-    func_8001B204(2, 0x73, 0x8A, D_801CEFF8, 6);
-    func_8001B204(3, 0x73, 0x94, D_801CF008, 6);
-    func_8001B204(4, 0x73, 0x9E, D_801CF01C, 2);
+    msgPrintf(2, 0x73, 0x8A, D_801CEFF8, 6);
+    msgPrintf(3, 0x73, 0x94, D_801CF008, 6);
+    msgPrintf(4, 0x73, 0x9E, D_801CF01C, 2);
     goto done;
 case1:
-    func_8001B204(2, 0x73, 0x8A, D_801CF024, 2);
-    func_8001B204(3, 0x73, 0x94, D_801CF034, 6);
-    func_8001B204(4, 0x73, 0x9E, D_801CF048, 6);
+    msgPrintf(2, 0x73, 0x8A, D_801CF024, 2);
+    msgPrintf(3, 0x73, 0x94, D_801CF034, 6);
+    msgPrintf(4, 0x73, 0x9E, D_801CF048, 6);
     goto done;
 case2:
-    func_8001B204(2, 0x73, 0x8A, D_801CF050, 6);
-    func_8001B204(3, 0x73, 0x94, D_801CF060, 2);
-    func_8001B204(4, 0x73, 0x9E, D_801CF074, 6);
+    msgPrintf(2, 0x73, 0x8A, D_801CF050, 6);
+    msgPrintf(3, 0x73, 0x94, D_801CF060, 2);
+    msgPrintf(4, 0x73, 0x9E, D_801CF074, 6);
 done:
-    func_8001B204(5, 0x73, 0xA8, D_801CF07C);
-    func_8001B204(6, 0, 0, D_801CF084);
+    msgPrintf(5, 0x73, 0xA8, D_801CF07C);
+    msgPrintf(6, 0, 0, D_801CF084);
     gobjSetMidProc(arg0, titleResolutionMenuMain);
 }
 
@@ -3474,7 +3474,7 @@ const u8 D_801CF108[0x8] =
 #define D_801CF0F4 D_801CF0F4__titleResolutionMenuMain
 #define D_801CF108 D_801CF108__titleResolutionMenuMain
 #define gfxSetHiResVariant gfxSetHiResVariant__titleResolutionMenuMain
-#define func_80130264 func_80130264__titleResolutionMenuMain
+#define gfxIsHiRes gfxIsHiRes__titleResolutionMenuMain
 #define titleResolutionIdle titleResolutionIdle__titleResolutionMenuMain
 #define titleMenuRedraw titleMenuRedraw__titleResolutionMenuMain
 #define titleMenuRedraw_Struct titleMenuRedraw_Struct__titleResolutionMenuMain
@@ -3484,7 +3484,7 @@ struct titleMenuRedraw_Struct {
 };
 extern void titleMenuRedraw(struct titleMenuRedraw_Struct *arg0, s32 arg1);
 extern void gfxSetHiResVariant(s32);
-extern s32 func_80130264(void);
+extern s32 gfxIsHiRes(void);
 extern s16 D_80037750;
 extern const u8 D_801CF088[];
 extern const u8 D_801CF08C[];
@@ -3513,37 +3513,37 @@ void titleResolutionMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x6B, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CF088);
+    msgPrintf(0, 0x6B, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CF088);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, titleMenuRedraw);
     }
     if (titlePadPressed() & 0xB000) {
       switch (gTitleSubCursor) {
         case 0: {
-            func_8001B204(2, 0x73, 0x8A, D_801CF08C, 2);
-            func_8001B204(3, 0x73, 0x94, D_801CF09C, 6);
-            func_8001B204(4, 0x73, 0x9E, D_801CF0B0, 6);
+            msgPrintf(2, 0x73, 0x8A, D_801CF08C, 2);
+            msgPrintf(3, 0x73, 0x94, D_801CF09C, 6);
+            msgPrintf(4, 0x73, 0x9E, D_801CF0B0, 6);
             D_801CFD0E = 1;
             break;
         }
         case 1: {
-            func_8001B204(2, 0x73, 0x8A, D_801CF0B8, 6);
-            func_8001B204(3, 0x73, 0x94, D_801CF0C8, 2);
-            func_8001B204(4, 0x73, 0x9E, D_801CF0DC, 6);
+            msgPrintf(2, 0x73, 0x8A, D_801CF0B8, 6);
+            msgPrintf(3, 0x73, 0x94, D_801CF0C8, 2);
+            msgPrintf(4, 0x73, 0x9E, D_801CF0DC, 6);
             D_801CFD0E = 2;
             break;
         }
         case 2: {
-            func_8001B204(2, 0x73, 0x8A, D_801CF0E4, 6);
-            func_8001B204(3, 0x73, 0x94, D_801CF0F4, 6);
-            func_8001B204(4, 0x73, 0x9E, D_801CF108, 2);
+            msgPrintf(2, 0x73, 0x8A, D_801CF0E4, 6);
+            msgPrintf(3, 0x73, 0x94, D_801CF0F4, 6);
+            msgPrintf(4, 0x73, 0x9E, D_801CF108, 2);
             D_801CFD0E = 0;
             break;
         }
         case 3: {
-            if (((D_801CFD0E == 1) && func_80130290()) ||
-                ((D_801CFD0E == 2) && func_801302CC()) ||
-                ((D_801CFD0E == 0) && !func_80130264())) {
+            if (((D_801CFD0E == 1) && gfxIsHiResVariant0()) ||
+                ((D_801CFD0E == 2) && gfxIsHiResVariant1()) ||
+                ((D_801CFD0E == 0) && !gfxIsHiRes())) {
                 gobjSetMidProc(arg0, titleMenuRedraw);
                 return;
             }
@@ -3572,7 +3572,7 @@ void titleResolutionMenuMain(s32 arg0, s32 arg1) {
 #undef D_801CF0F4
 #undef D_801CF108
 #undef gfxSetHiResVariant
-#undef func_80130264
+#undef gfxIsHiRes
 #undef titleResolutionIdle
 #undef titleMenuRedraw
 #undef titleMenuRedraw_Struct
@@ -3619,15 +3619,15 @@ const u8 D_801CF170[0x20] =
 
 void titleMenuRedraw(struct titleMenuRedraw_Struct *arg0, s32 arg1) {
     arg0->unk3C = 0x384;
-    func_8001B204(0, 0x7D0, (s16) ((gTitleCursor * 0xA) + 0x76), D_801CF110);
-    func_8001B204(1, 0x7D0, 0x76, D_801CF120);
-    func_8001B204(2, 0x7D0, 0x80, D_801CF130);
-    func_8001B204(3, 0x7D0, 0x8A, D_801CF140);
-    func_8001B204(4, 0x7D0, 0x94, D_801CF150);
+    msgPrintf(0, 0x7D0, (s16) ((gTitleCursor * 0xA) + 0x76), D_801CF110);
+    msgPrintf(1, 0x7D0, 0x76, D_801CF120);
+    msgPrintf(2, 0x7D0, 0x80, D_801CF130);
+    msgPrintf(3, 0x7D0, 0x8A, D_801CF140);
+    msgPrintf(4, 0x7D0, 0x94, D_801CF150);
     if (gExpansionPak == 1) {
-        func_8001B204(5, 0x7D0, 0x9E, D_801CF160);
+        msgPrintf(5, 0x7D0, 0x9E, D_801CF160);
     } else {
-        func_8001B204(5, 0x7D0, 0x9E, D_801CF170, 6);
+        msgPrintf(5, 0x7D0, 0x9E, D_801CF170, 6);
     }
     gobjSetMidProc(arg0, titleMenuMain);
 }
@@ -3660,7 +3660,7 @@ void obj167WaitFadeIn(s32 arg0, s32 arg1);
 
 void obj167Main(s32 arg0, s32 arg1) {
     if (gTitleFadeState == 2) {
-        func_8011AAF4(&D_801CF190, 0x833, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
+        camera_changeEX(&D_801CF190, 0x833, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
         pakBattleLoadInit();
         D_801CC8B4 = gobjCreateChild(arg0, D_801CC9F8);
         titleFadeInStart(-0x14);
@@ -3689,15 +3689,15 @@ void obj167LoadMenu(s32 arg0, s32 arg1) {
 
     sp24 = pakBattleLoadUpdate();
     if (sp24 == 1) {
-        func_80142570();
-        func_800179B0(0);
-        func_8012FE50(0x20, 0xC0, 1, 1, 0);
+        pakScreenClear();
+        msgStart(0);
+        roomRequestChange(0x20, 0xC0, 1, 1, 0);
         gobjSetMidProc(arg0, obj167Idle);
     }
     if (sp24 == 2) {
-        func_80142570();
-        func_800179B0(0);
-        func_8012FE50(0x17, 0x73, 1, 1, 0);
+        pakScreenClear();
+        msgStart(0);
+        roomRequestChange(0x17, 0x73, 1, 1, 0);
         gobjSetMidProc(arg0, obj167Idle);
     }
 }
@@ -3757,13 +3757,13 @@ void titleStartLoopDemo(void) {
     u16 var_t0;
     titleStartLoopDemo_StructEntry *temp_v0;
 
-    var_t0 = ((titleStartLoopDemo_StructState *)&D_801BBBF0)->unk178;
+    var_t0 = ((titleStartLoopDemo_StructState *)&gGameWork)->unk178;
     if ((s32)var_t0 >= 4) {
-        var_t0 = ((titleStartLoopDemo_StructState *)&D_801BBBF0)->unk178 = 0;
+        var_t0 = ((titleStartLoopDemo_StructState *)&gGameWork)->unk178 = 0;
     }
     temp_v0 = &D_801CC988[var_t0];
-    func_8012FE50(temp_v0->unk1, D_801BBBF0.unk4 = temp_v0->unk2, temp_v0->unk5, 1, (s32)temp_v0->unk6);
-    ((titleStartLoopDemo_StructState *)&D_801BBBF0)->unk178++;
+    roomRequestChange(temp_v0->unk1, gGameWork.unk4 = temp_v0->unk2, temp_v0->unk5, 1, (s32)temp_v0->unk6);
+    ((titleStartLoopDemo_StructState *)&gGameWork)->unk178++;
     flagAClearAll();
     flagBClearAll();
     evtFlagClearAll();

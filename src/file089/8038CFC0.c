@@ -2,36 +2,36 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuHorseManMoveInit();
 extern void cpuHorseManAttackThinkInit();
-u32 D_8038DD30[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuHorseManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuHorseManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DD30[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuHorseManMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuHorseManAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuHorseManMove();
 
 void cpuHorseManMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuHorseManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuHorseManMove
+#define gGameWork gGameWork__cpuHorseManMove
 #define D_801BBC20 D_801BBC20__cpuHorseManMove
 #define D_801BBC8C D_801BBC8C__cpuHorseManMove
 #define D_801BBCAC D_801BBCAC__cpuHorseManMove
 #define D_801BC03C D_801BC03C__cpuHorseManMove
 #define D_801BC3D8 D_801BC3D8__cpuHorseManMove
-#define func_8001EAD0 func_8001EAD0__cpuHorseManMove
-#define func_8001EB64 func_8001EB64__cpuHorseManMove
-#define func_8010843C func_8010843C__cpuHorseManMove
+#define mathSinTbl13 mathSinTbl13__cpuHorseManMove
+#define mathCosTbl13 mathCosTbl13__cpuHorseManMove
+#define colLineTest colLineTest__cpuHorseManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuHorseManMove
-#define func_80228D90 func_80228D90__cpuHorseManMove
-#define func_80229260 func_80229260__cpuHorseManMove
-#define func_802292D0 func_802292D0__cpuHorseManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuHorseManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuHorseManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuHorseManMove
 #define cpuHorseManAttackThink_StructG cpuHorseManAttackThink_StructG__cpuHorseManMove
 typedef struct cpuHorseManAttackThink_StructG {
     u8 pad0[0xDC];
@@ -39,7 +39,7 @@ typedef struct cpuHorseManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuHorseManAttackThink_StructG;
-extern cpuHorseManAttackThink_StructG D_801BBBF0;
+extern cpuHorseManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -120,45 +120,45 @@ typedef struct cpuHorseManMove_T {
 } cpuHorseManMove_T;
 #define unk32 u30.b[2]
 
-#define GG (*(cpuHorseManMove_G *)&D_801BBBF0)
+#define GG (*(cpuHorseManMove_G *)&gGameWork)
 extern u16 D_801BBC20;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90(void *);
-extern s32 func_80229260();
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent(void *);
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC20
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef GG
-#undef func_8001EAD0
-#undef func_8010843C
+#undef mathSinTbl13
+#undef colLineTest
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuHorseManAttackThink_StructG
 #undef unk32
-#define D_801BBBF0 D_801BBBF0__cpuHorseManMove_75aff3e7
+#define gGameWork gGameWork__cpuHorseManMove_75aff3e7
 #define D_801BBC20 D_801BBC20__cpuHorseManMove_75aff3e7
 #define D_801BBC8C D_801BBC8C__cpuHorseManMove_75aff3e7
 #define D_801BBCAC D_801BBCAC__cpuHorseManMove_75aff3e7
 #define D_801BC03C D_801BC03C__cpuHorseManMove_75aff3e7
 #define D_801BC3D8 D_801BC3D8__cpuHorseManMove_75aff3e7
-#define func_8001EAD0 func_8001EAD0__cpuHorseManMove_75aff3e7
-#define func_8010843C func_8010843C__cpuHorseManMove_75aff3e7
+#define mathSinTbl13 mathSinTbl13__cpuHorseManMove_75aff3e7
+#define colLineTest colLineTest__cpuHorseManMove_75aff3e7
 #define battleAngleToOpponent battleAngleToOpponent__cpuHorseManMove_75aff3e7
-#define func_80228D90 func_80228D90__cpuHorseManMove_75aff3e7
-#define func_80229260 func_80229260__cpuHorseManMove_75aff3e7
-#define func_802292D0 func_802292D0__cpuHorseManMove_75aff3e7
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuHorseManMove_75aff3e7
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuHorseManMove_75aff3e7
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuHorseManMove_75aff3e7
 #define cpuHorseManAttackThink_StructG cpuHorseManAttackThink_StructG__cpuHorseManMove_75aff3e7
 #define cpuHorseManAttackThink_StructO cpuHorseManAttackThink_StructO__cpuHorseManMove_75aff3e7
 typedef struct cpuHorseManAttackThink_StructG {
@@ -167,7 +167,7 @@ typedef struct cpuHorseManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuHorseManAttackThink_StructG;
-extern cpuHorseManAttackThink_StructG D_801BBBF0;
+extern cpuHorseManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 typedef struct cpuHorseManAttackThink_StructO {
@@ -211,16 +211,16 @@ typedef struct cpuHorseManMove_StructT {
     u8 pad2FD[0x312-0x2FD]; s16 unk312;
 } T;
 #define unk32 u30.b[2]
-#define GG (*(G *)&D_801BBBF0)
+#define GG (*(G *)&gGameWork)
 extern u16 D_801BBC20;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16), func_8001EB64(s16);
-extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
+extern f32 mathSinTbl13(s16), mathCosTbl13(s16);
+extern s32 colLineTest(f32,f32,f32,f32,f32,f32);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90(void *);
-extern s32 func_80229260();
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent(void *);
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 void cpuHorseManMove(Obj *arg0, s32 arg1) {
     s32 v, w;
@@ -241,7 +241,7 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
     if (((sp48->u30.w << 9) >> 30) != 0 && ((sp48->u30.w << 3) >> 28) != 1) {
         if (GG.unk1031 >= 7 && GG.unk1031 != 0xF) arg0->unk92 = arg0->unk95 = 0;
         if (GG.unk1031 == 5 && !sp48->u30.bf.f) {
-            if (func_80229260(arg0, sp48, sp4C, 0xA) != 0) return;
+            if (battleCpuMashRWhenGrabbed(arg0, sp48, sp4C, 0xA) != 0) return;
             if (arg0->unk92 == 0) {
                 if (arg0->unk91 == 1) arg0->unk91 = 2;
                 if (sp48->unk6 >= 0x46 && GG.unkB94 < 15.0) {
@@ -249,23 +249,23 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                         if (sp48->unk6 >= 0x64) sp4C->unk4 = 0x8000;
                         return;
                     } else {
-                        sp52 = (s16)(battleAngleToOpponent(arg0, &D_801BBBF0) + sp50) & 0x1FFF;
-                        sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 80.0f);
-                        sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 80.0f);
+                        sp52 = (s16)(battleAngleToOpponent(arg0, &gGameWork) + sp50) & 0x1FFF;
+                        sp4C->unk6 = (s32)(-mathCosTbl13(sp52) * 80.0f);
+                        sp4C->unk8 = (s32)(mathSinTbl13(sp52) * 80.0f);
                         arg0->unk92 = 1;
                         arg0->unk90 = 0;
                     }
                 } else {
                     arg0->unk92 = 0;
                     if (GG.unkB94 > 20.0f) {
-                        sp52 = (s16)(battleAngleToOpponent(arg0, &D_801BBBF0) + sp50) & 0x1FFF;
+                        sp52 = (s16)(battleAngleToOpponent(arg0, &gGameWork) + sp50) & 0x1FFF;
                         if (arg0->unk98 == 0) {
                             sp4C->unk2 = 0x2000;
-                            sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 40.0f);
-                            sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 40.0f);
+                            sp4C->unk6 = (s32)(-mathCosTbl13(sp52) * 40.0f);
+                            sp4C->unk8 = (s32)(mathSinTbl13(sp52) * 40.0f);
                         } else {
-                            sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 80.0f);
-                            sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 80.0f);
+                            sp4C->unk6 = (s32)(-mathCosTbl13(sp52) * 80.0f);
+                            sp4C->unk8 = (s32)(mathSinTbl13(sp52) * 80.0f);
                             arg0->unk98--;
                         }
                     } else {
@@ -273,17 +273,17 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                         if (GG.unkB94 > 14.0 && GG.unk30 % 10 == 0) sp54 = 0.0f; else sp54 = 1.0f;
 #define ANG(x) ((s16)((s16)(s32)(x) & 0x1FFF))
                         if (GG.unk30 & 0x100) {
-                            if (func_8010843C(p->unk4, p->unk8, p->unkC, p->unk4 + func_8001EB64(ANG((f32)battleAngleToOpponent(arg0, &D_801BBBF0) + 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + func_8001EAD0(ANG((f32)battleAngleToOpponent(arg0) + 2048.0f * sp54)) * 20.0f) == 0)
+                            if (colLineTest(p->unk4, p->unk8, p->unkC, p->unk4 + mathCosTbl13(ANG((f32)battleAngleToOpponent(arg0, &gGameWork) + 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + mathSinTbl13(ANG((f32)battleAngleToOpponent(arg0) + 2048.0f * sp54)) * 20.0f) == 0)
                                 sp52 = (s16)(s32)((f32)battleAngleToOpponent(arg0) + 2048.0f * sp54 + (f32)sp50) & 0x1FFF;
                         } else {
-                            if (func_8010843C(p->unk4, p->unk8, p->unkC, p->unk4 + func_8001EB64(ANG((f32)battleAngleToOpponent(arg0, &D_801BBBF0) - 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + func_8001EAD0(ANG((f32)battleAngleToOpponent(arg0) - 2048.0f * sp54)) * 20.0f) == 0)
+                            if (colLineTest(p->unk4, p->unk8, p->unkC, p->unk4 + mathCosTbl13(ANG((f32)battleAngleToOpponent(arg0, &gGameWork) - 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + mathSinTbl13(ANG((f32)battleAngleToOpponent(arg0) - 2048.0f * sp54)) * 20.0f) == 0)
                                 sp52 = (s16)(s32)((f32)battleAngleToOpponent(arg0) + (-2048.0f * sp54) + (f32)sp50) & 0x1FFF;
                         }
                         arg1 = (s32)GG.unk30 % 256;
                         if (arg1 >= 0x91 && arg1 < 0x99) sp4C->unk4 = 0x4000;
                         else {
-                            sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 80.0f);
-                            sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 80.0f);
+                            sp4C->unk6 = (s32)(-mathCosTbl13(sp52) * 80.0f);
+                            sp4C->unk8 = (s32)(mathSinTbl13(sp52) * 80.0f);
                         }
                     }
                 }
@@ -302,7 +302,7 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                         return;
                     }
                     if (arg0->unk91 != v) {
-                        func_802292D0(sp4C, sp48);
+                        battleCpuPadHoldTechButtons(sp4C, sp48);
                         arg0->unk91 = 1;
                         arg0->unk92 = 2;
                         return;
@@ -313,14 +313,14 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                     if ((sp48->unk38 >> 31) != 0) { arg0->unk90 = 0x14; arg0->unk92 = 3; }
                     if ((sp48->unk32 & 3) == 2U) {
                         sp52 = (s16)(battleAngleToOpponent(arg0) + sp50) & 0x1FFF;
-                        sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 80.0f);
-                        sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 80.0f);
+                        sp4C->unk6 = (s32)(-mathCosTbl13(sp52) * 80.0f);
+                        sp4C->unk8 = (s32)(mathSinTbl13(sp52) * 80.0f);
                         arg0->unk92 = 3;
                     }
                     if ((sp48->unk32 & 3) == 0) arg0->unk92 = 1;
                 } else if (w == 3U) {
                     if (*(f32 *)((u8 *)&D_801BC3D8 + 0x3AC) > 20.0) { arg0->unk92 = 0; return; }
-                    if (sp48->unk6 >= 0x64 && func_80228D90(arg0) != 0 && arg0->unk90 == 0) {
+                    if (sp48->unk6 >= 0x64 && battleCpuFacingOpponent(arg0) != 0 && arg0->unk90 == 0) {
                         sp48->unk32 &= 0xFFFC;
                         sp4C->unk4 = 0x8000;
                         arg0->unk91 = 0;
@@ -336,51 +336,51 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
 #undef GG
 #undef p
 #undef ANG
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC20
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8010843C
+#undef mathSinTbl13
+#undef colLineTest
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuHorseManAttackThink_StructG
 #undef cpuHorseManAttackThink_StructO
-#define D_801BBBF0 D_801BBBF0__cpuHorseManMove
+#define gGameWork gGameWork__cpuHorseManMove
 #define D_801BBC20 D_801BBC20__cpuHorseManMove
 #define D_801BBC8C D_801BBC8C__cpuHorseManMove
 #define D_801BBCAC D_801BBCAC__cpuHorseManMove
 #define D_801BC03C D_801BC03C__cpuHorseManMove
 #define D_801BC3D8 D_801BC3D8__cpuHorseManMove
-#define GG (*(cpuHorseManMove_G *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__cpuHorseManMove
-#define func_8010843C func_8010843C__cpuHorseManMove
+#define GG (*(cpuHorseManMove_G *)&gGameWork)
+#define mathSinTbl13 mathSinTbl13__cpuHorseManMove
+#define colLineTest colLineTest__cpuHorseManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuHorseManMove
-#define func_80228D90 func_80228D90__cpuHorseManMove
-#define func_80229260 func_80229260__cpuHorseManMove
-#define func_802292D0 func_802292D0__cpuHorseManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuHorseManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuHorseManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuHorseManMove
 #define cpuHorseManAttackThink_StructG cpuHorseManAttackThink_StructG__cpuHorseManMove
 #define unk32 u30.b[2]
 #undef unk32
 #undef GG
 #undef p
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC20
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8010843C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef colLineTest
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuHorseManAttackThink_StructG
 
 
@@ -408,13 +408,13 @@ typedef struct cpuHorseManChooseAttack_StructC {
 } cpuHorseManChooseAttack_StructC;
 
 extern s32 randInt(s32);
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
 void cpuHorseManChooseAttack(cpuHorseManChooseAttack_StructA *arg0, cpuHorseManChooseAttack_StructC *arg1, cpuHorseManChooseAttack_StructB *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = (s16) (arg0->unk9A | 8);
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
@@ -507,9 +507,9 @@ typedef struct cpuHorseManAttackThink_StructP {
     } unk38;
 } cpuHorseManAttackThink_StructP;
 
-extern cpuHorseManAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern cpuHorseManAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038DA8C[];
 
 #define CALL() cpuHorseManChooseAttack((cpuHorseManChooseAttack_StructA *)arg0, (cpuHorseManChooseAttack_StructC *)a3, (cpuHorseManChooseAttack_StructB *)a2)
@@ -518,23 +518,23 @@ void cpuHorseManAttackThink(cpuHorseManAttackThink_StructO *arg0, s32 arg1) {
     cpuHorseManAttackThink_StructP *a3;
     cpuHorseManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC03C : (cpuHorseManAttackThink_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC3D8 : (cpuHorseManAttackThink_StructP *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC03C : (cpuHorseManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC3D8 : (cpuHorseManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if ((a3->unk30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a3->unk30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038DA8C;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
@@ -579,7 +579,7 @@ struct cpuHorseManChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuHorseManChooseDefense(struct cpuHorseManChooseDefense_StructA *arg0, struct cpuHorseManChooseDefense_StructB *arg1)
 {
@@ -609,7 +609,7 @@ void cpuHorseManChooseDefense(struct cpuHorseManChooseDefense_StructA *arg0, str
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8012D7A8(void);
+extern void objTexAnimStep(void);
 extern void func_801CD878(void *, void **);
 extern void func_801CD994(u8, u8, u8, u8);
 extern void effectDestroy();
@@ -56,12 +56,12 @@ void effectAuraMain(struct effectAuraMain_Ctx *arg0, void **arg1) {
     u8 tmp[4];
 
     temp_v1 = ((struct effectAuraMain_Msg *) *arg1)->unk30;
-    func_8012D7A8();
+    objTexAnimStep();
     func_801CD878(arg0, arg1);
-    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4C] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4C;
-    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4D] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4D;
-    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4E] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4E;
-    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4F] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4F;
+    ((struct effectAuraMain_Glob *) &gGameWork)->unkDC->unk24->unk2C[0x4C] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4C;
+    ((struct effectAuraMain_Glob *) &gGameWork)->unkDC->unk24->unk2C[0x4D] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4D;
+    ((struct effectAuraMain_Glob *) &gGameWork)->unkDC->unk24->unk2C[0x4E] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4E;
+    ((struct effectAuraMain_Glob *) &gGameWork)->unkDC->unk24->unk2C[0x4F] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4F;
     func_801CD994(temp_v1->unk48, temp_v1->unk49, temp_v1->unk4A, temp_v1->unk4B);
     if ((arg0->unk92++ > arg0->unk90 - 1) || (arg0->unkC->unk2C & 0x8000)) {
         for (i = 0; i < 4; i++) {

@@ -18,9 +18,9 @@ s32 demo00Cut1Task0Thread0Act6CameraWait(s32 arg0, s32 arg1) {
             return 7;
         }
         delta = (-0.009259259f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk34 = p->unk34 + delta;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk40 = p->unk40 + delta;
         return 6;
     }

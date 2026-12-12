@@ -2,7 +2,7 @@
 
 extern f32 D_801CD094[];
 extern f32 D_801CF3D4;
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern f64 D_801CF3B8;
 extern f64 D_801CF3E0;
 extern s16 randInt(s32);
@@ -11,7 +11,7 @@ extern const u8 D_801CF2A0[];
 extern s32 D_801CFDB8[];
 extern s32 mainIsHiRes(s32);
 extern s32 gobjCollectDobjs(s32);
-extern s32 func_80126A0C(void *, u16, s32);
+extern s32 fileLoadThrottled(void *, u16, s32);
 extern s32 vsSelectTakenByOther(u8);
 extern s8 D_801CFDA6[];
 extern u16 **gKindTable[];
@@ -47,11 +47,11 @@ extern void *gobjCreateChild(s32, void *);
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
-extern void func_8001B204(s32, s32, s32, void *);
-extern void func_800208C4(s32);
+extern void msgPrintf(s32, s32, s32, void *);
+extern void sndPlayMusic(s32);
 extern s32 camera_create(u16);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern void *modelCreateEx(void *, u16, u8, u8, void *, u16);
 extern void gobjSetLastDobjColors(s32, s32, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
@@ -122,7 +122,7 @@ void vsTextSlotsClear(void)
 {
   s32 var_s0;
   u8 *var_s1;
- var_s0 = 0; var_s1 = D_801CF2A0; do { func_8001B204(var_s0 & 0xFF, 0, 0, var_s1); var_s0 = (var_s0 + 1) & 0xFF; } while (var_s0 < 0xA);
+ var_s0 = 0; var_s1 = D_801CF2A0; do { msgPrintf(var_s0 & 0xFF, 0, 0, var_s1); var_s0 = (var_s0 + 1) & 0xFF; } while (var_s0 < 0xA);
 }
 
 
@@ -158,26 +158,26 @@ void vsLightAimAt(f32 *arg0, f32 *arg1, u8 *arg2) {
 }
 
 #define D_801CFDA4 D_801CFDA4__vsPanelSetImage
-#define func_8012D918 func_8012D918__vsPanelSetImage
-#define func_801C659C_Ret func_801C659C_Ret__vsPanelSetImage
+#define dobjSetSegFromKind dobjSetSegFromKind__vsPanelSetImage
+#define obj170Init_Ret obj170Init_Ret__vsPanelSetImage
 extern u8 D_801CFDA4[];
 extern void (*D_801CCB04)(void *, s32, u8);
-extern void func_8012D918(s32, s32, s32, u8, s32);
-typedef struct func_801C659C_Ret {
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
+} obj170Init_Ret;
 
 
 void vsPanelSetImage(arg0, arg1)
 void *arg0;
 u8 arg1;
 {
-    func_8012D918((s32) arg0, 0x229, arg1 + 6, D_801CFDA4[((func_801C659C_Ret *) arg0)->unk90], 0);
+    dobjSetSegFromKind((s32) arg0, 0x229, arg1 + 6, D_801CFDA4[((obj170Init_Ret *) arg0)->unk90], 0);
 }
 #undef D_801CFDA4
-#undef func_8012D918
-#undef func_801C659C_Ret
+#undef dobjSetSegFromKind
+#undef obj170Init_Ret
 
 void func_801C5DA4(void) {
 }
@@ -285,10 +285,10 @@ void vsPanelColorEntries(void *arg0) {
 #undef vsPanelSetAlphaFromTurn
 #define D_801CFD80 D_801CFD80__vsPanelSetAlphaFromTurn
 #define D_801CFD88 D_801CFD88__vsPanelSetAlphaFromTurn
-#define func_8001EB64 func_8001EB64__vsPanelSetAlphaFromTurn
+#define mathCosTbl13 mathCosTbl13__vsPanelSetAlphaFromTurn
 #define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelSetAlphaFromTurn
-#define func_801C659C_Obj func_801C659C_Obj__vsPanelSetAlphaFromTurn
-#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelSetAlphaFromTurn
+#define obj170Init_Obj obj170Init_Obj__vsPanelSetAlphaFromTurn
+#define obj170Init_Obj30 obj170Init_Obj30__vsPanelSetAlphaFromTurn
 #define ZQ(a, l) a##_##l
 #define ZP(a, l) ZQ(a, l)
 typedef struct vsPanelColorEntries_StructNode {
@@ -298,7 +298,7 @@ typedef struct vsPanelColorEntries_StructNode {
     u8 active;
 } vsPanelColorEntries_StructNode;
 extern vsPanelColorEntries_StructNode *D_801CFD88[];
-typedef struct func_801C659C_Obj30 {
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -311,11 +311,11 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
-typedef struct func_801C659C_Obj {
+} obj170Init_Obj30;
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
 extern void (*D_801CCB04)(void *, s32, u8);
 
 #undef ZP
@@ -343,8 +343,8 @@ typedef struct vsPanelSetAlphaFromTurn_StructD {
     vsPanelSetAlphaFromTurn_StructC *unk30;
 } vsPanelSetAlphaFromTurn_StructD;
 
-extern struct func_801C659C_Obj *D_801CFD80[];
-extern f32 func_8001EB64(s16, s32);
+extern struct obj170Init_Obj *D_801CFD80[];
+extern f32 mathCosTbl13(s16, s32);
 
 void vsPanelSetAlphaFromTurn(u8 arg0) {
     s32 a1;
@@ -363,7 +363,7 @@ void vsPanelSetAlphaFromTurn(u8 arg0) {
     if (v0 < 0x800) {
         a0 = 0;
     } else {
-        a0 = (u32)(-func_8001EB64(a1, a1) * 255.0f);
+        a0 = (u32)(-mathCosTbl13(a1, a1) * 255.0f);
     }
     p = (vsPanelSetAlphaFromTurn_StructA *)D_801CFD88[arg0];
     i = 0;
@@ -383,10 +383,10 @@ void vsPanelSetAlphaFromTurn(u8 arg0) {
 }
 #undef D_801CFD80
 #undef D_801CFD88
-#undef func_8001EB64
+#undef mathCosTbl13
 #undef vsPanelColorEntries_StructNode
-#undef func_801C659C_Obj
-#undef func_801C659C_Obj30
+#undef obj170Init_Obj
+#undef obj170Init_Obj30
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
 
 
@@ -402,35 +402,35 @@ void vsPanelsSetAlpha(void) {
 }
 
 
-typedef struct func_801C659C_Struct16 {
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
+} obj170Init_Struct16;
 
-typedef struct func_801C659C_Copy16 {
+typedef struct obj170Init_Copy16 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_801C659C_Copy16;
+} obj170Init_Copy16;
 
-typedef struct func_801C659C_Arg20 {
+typedef struct obj170Init_Arg20 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801C659C_Arg20;
+} obj170Init_Arg20;
 
-typedef struct func_801C659C_Inner {
+typedef struct obj170Init_Inner {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     s16 unk6;
-    func_801C659C_Copy16 unk8;
+    obj170Init_Copy16 unk8;
     u8 pad18[4];
     f32 unk1C;
     u8 pad20[8];
@@ -442,21 +442,21 @@ typedef struct func_801C659C_Inner {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801C659C_Inner;
+} obj170Init_Inner;
 
-typedef struct func_801C659C_Mid {
+typedef struct obj170Init_Mid {
     u8 pad[0x2C];
-    func_801C659C_Inner *unk2C;
-} func_801C659C_Mid;
+    obj170Init_Inner *unk2C;
+} obj170Init_Mid;
 
-typedef struct func_801C659C_Glob {
+typedef struct obj170Init_Glob {
     u8 pad[0x3C];
     s32 unk3C;
     u8 pad40[0x28C - 0x40];
-    func_801C659C_Mid *unk28C[2];
-} func_801C659C_Glob;
+    obj170Init_Mid *unk28C[2];
+} obj170Init_Glob;
 
-typedef struct func_801C659C_Obj30 {
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -469,68 +469,68 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
+} obj170Init_Obj30;
 
-typedef struct func_801C659C_Obj {
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
 
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
+} obj170Init_Ret;
 
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
-extern func_801C659C_Struct16 D_80164F30;
-extern func_801C659C_Struct16 D_80164F40;
-extern func_801C659C_Glob D_801BBBF0;
-extern func_801C659C_Copy16 D_801CCF28[];
-extern func_801C659C_Copy16 D_801CCF48[];
-extern func_801C659C_Arg20 D_801CD114;
+extern obj170Init_Ret *objCreate(s32, obj170Init_Arg20, s32);
+extern obj170Init_Struct16 gNdataModelDobjDesc;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
+extern obj170Init_Glob gGameWork;
+extern obj170Init_Copy16 D_801CCF28[];
+extern obj170Init_Copy16 D_801CCF48[];
+extern obj170Init_Arg20 D_801CD114;
 
-#define D_80164F30 D_80164F30__func_801C659C
-#define D_80164F40 D_80164F40__func_801C659C
-#define D_801BBBF0 D_801BBBF0__func_801C659C
-#define D_801CCF28 D_801CCF28__func_801C659C
-#define D_801CCF48 D_801CCF48__func_801C659C
-#define D_801CD114 D_801CD114__func_801C659C
-#define gobjSetMidProc gobjSetMidProc__func_801C659C
-#define func_8012C4D0 func_8012C4D0__func_801C659C
-#define func_801C659C_Arg20 func_801C659C_Arg20__func_801C659C
-#define func_801C659C_Copy16 func_801C659C_Copy16__func_801C659C
-#define func_801C659C_Glob func_801C659C_Glob__func_801C659C
-#define func_801C659C_Inner func_801C659C_Inner__func_801C659C
-#define func_801C659C_Mid func_801C659C_Mid__func_801C659C
-#define func_801C659C_Obj func_801C659C_Obj__func_801C659C
-#define func_801C659C_Obj30 func_801C659C_Obj30__func_801C659C
-#define func_801C659C_Ret func_801C659C_Ret__func_801C659C
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C659C
-#define obj170Main obj170Main__func_801C659C
-typedef struct func_801C659C_Struct16 {
+#define gNdataModelDobjDesc gNdataModelDobjDesc__obj170Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj170Init
+#define gGameWork gGameWork__obj170Init
+#define D_801CCF28 D_801CCF28__obj170Init
+#define D_801CCF48 D_801CCF48__obj170Init
+#define D_801CD114 D_801CD114__obj170Init
+#define gobjSetMidProc gobjSetMidProc__obj170Init
+#define objCreate objCreate__obj170Init
+#define obj170Init_Arg20 obj170Init_Arg20__obj170Init
+#define obj170Init_Copy16 obj170Init_Copy16__obj170Init
+#define obj170Init_Glob obj170Init_Glob__obj170Init
+#define obj170Init_Inner obj170Init_Inner__obj170Init
+#define obj170Init_Mid obj170Init_Mid__obj170Init
+#define obj170Init_Obj obj170Init_Obj__obj170Init
+#define obj170Init_Obj30 obj170Init_Obj30__obj170Init
+#define obj170Init_Ret obj170Init_Ret__obj170Init
+#define obj170Init_Struct16 obj170Init_Struct16__obj170Init
+#define obj170Main obj170Main__obj170Init
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
-extern u8 D_801BBBF0[];
-typedef struct func_801C659C_Arg20 {
+} obj170Init_Struct16;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
+extern u8 gGameWork[];
+typedef struct obj170Init_Arg20 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801C659C_Arg20;
-extern func_801C659C_Arg20 D_801CD114;
+} obj170Init_Arg20;
+extern obj170Init_Arg20 D_801CD114;
 extern void gobjSetMidProc(void *, void *);
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
-typedef struct func_801C659C_Obj30 {
+} obj170Init_Ret;
+extern obj170Init_Ret *objCreate(s32, obj170Init_Arg20, s32);
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -543,27 +543,27 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
-typedef struct func_801C659C_Obj {
+} obj170Init_Obj30;
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
 void obj170Main(void *arg0, s32 arg1);
 
 
-typedef struct func_801C659C_Copy16 {
+typedef struct obj170Init_Copy16 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_801C659C_Copy16;
+} obj170Init_Copy16;
 
-typedef struct func_801C659C_Inner {
+typedef struct obj170Init_Inner {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     s16 unk6;
-    func_801C659C_Copy16 unk8;
+    obj170Init_Copy16 unk8;
     u8 pad18[4];
     f32 unk1C;
     u8 pad20[8];
@@ -575,36 +575,36 @@ typedef struct func_801C659C_Inner {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801C659C_Inner;
+} obj170Init_Inner;
 
-typedef struct func_801C659C_Mid {
+typedef struct obj170Init_Mid {
     u8 pad[0x2C];
-    func_801C659C_Inner *unk2C;
-} func_801C659C_Mid;
+    obj170Init_Inner *unk2C;
+} obj170Init_Mid;
 
-typedef struct func_801C659C_Glob {
+typedef struct obj170Init_Glob {
     u8 pad[0x3C];
     s32 unk3C;
     u8 pad40[0x28C - 0x40];
-    func_801C659C_Mid *unk28C[2];
-} func_801C659C_Glob;
-extern func_801C659C_Struct16 D_80164F30;
-extern func_801C659C_Copy16 D_801CCF28[];
-extern func_801C659C_Copy16 D_801CCF48[];
+    obj170Init_Mid *unk28C[2];
+} obj170Init_Glob;
+extern obj170Init_Struct16 gNdataModelDobjDesc;
+extern obj170Init_Copy16 D_801CCF28[];
+extern obj170Init_Copy16 D_801CCF48[];
 
-void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
+void obj170Init(s32 arg0, obj170Init_Obj **arg1) {
     s32 n;
-    func_801C659C_Struct16 sp7C;
-    func_801C659C_Struct16 sp6C;
+    obj170Init_Struct16 sp7C;
+    obj170Init_Struct16 sp6C;
     s16 sp6A;
     u8 i;
     u8 idx;
     s8 v;
-    func_801C659C_Ret *r;
+    obj170Init_Ret *r;
 
-    sp7C = D_80164F30;
-    sp6C = D_80164F40;
-    func_800208C4(0x5C);
+    sp7C = gNdataModelDobjDesc;
+    sp6C = gSdataModelDobjDesc;
+    sndPlayMusic(0x5C);
     for (i = 0; i < 2; i++) {
         D_801CFDB0[i] = battleModeCountCreatures(i);
         D_801CFDA8[i] = 0;
@@ -626,36 +626,36 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     arg1[1]->unk30->unk30 = (s32)D_801CCBF8;
     for (i = 0; i < 2; i++) {
         v = i * 2 - 1;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk0 = (f64)(v * 70 + 160) - 60.0;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk2 = 20;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk4 = ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk0 + 120;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk6 = ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk2 + 100;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk30 = v * 25 + 100;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk34 = 6.0f;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk38 = 25.0f;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk3C = 100.0f;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk40 = 16.0f;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk44 = 0.0f;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk1C = 40.0f;
-        ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk28 = 50.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk0 = (f64)(v * 70 + 160) - 60.0;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk2 = 20;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk4 = ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk0 + 120;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk6 = ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk2 + 100;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk30 = v * 25 + 100;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk34 = 6.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk38 = 25.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk3C = 100.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk40 = 16.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk44 = 0.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk1C = 40.0f;
+        ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk28 = 50.0f;
         if (mainIsHiRes(i) != 0) {
-            ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk0 *= 2;
-            ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk2 *= 2;
-            ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk4 *= 2;
-            ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk6 *= 2;
-            ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk8 = D_801CCF48[i];
+            ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk0 *= 2;
+            ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk2 *= 2;
+            ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk4 *= 2;
+            ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk6 *= 2;
+            ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk8 = D_801CCF48[i];
         } else {
-            ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk8 = D_801CCF28[i];
+            ((obj170Init_Glob *)gGameWork)->unk28C[(s32)i]->unk2C->unk8 = D_801CCF28[i];
         }
     }
     for (i = 0; i < 2; i++) {
         D_801CFD78[i] = gobjCreateChild(arg0, D_801CD100);
         if (D_801CFD78[i] != NULL) {
-            ((func_801C659C_Ret *)D_801CFD78[i])->unk90 = i;
+            ((obj170Init_Ret *)D_801CFD78[i])->unk90 = i;
         }
     }
     for (i = 0; i < 2; i++) {
-        r = (func_801C659C_Ret *)func_8012C4D0(((func_801C659C_Glob *)D_801BBBF0)->unk3C, D_801CD114, 3);
+        r = (obj170Init_Ret *)objCreate(((obj170Init_Glob *)gGameWork)->unk3C, D_801CD114, 3);
         if (r != NULL) {
             r->unk90 = i;
         }
@@ -674,7 +674,7 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     dobjCreate(arg0, &sp6C);
     n = gobjCollectDobjs(arg0) - 1;
     idx = n;
-    func_8012C89C(arg0, idx, 0x229, 2);
+    objSetDobjKindModel(arg0, idx, 0x229, 2);
     arg1[idx]->unk30->unk24 = 0x101;
     arg1[idx]->unk30->unk30 = (s32)D_801CCD10 | 0x40000000;
     arg1[idx]->unk30->unk4 = 160.0f;
@@ -687,23 +687,23 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     dobjSetRGBA(arg1[idx], 0, 0, 0, 0);
     gobjSetMidProc(arg0, obj170Main);
 }
-#undef D_80164F30
-#undef D_80164F40
-#undef D_801BBBF0
+#undef gNdataModelDobjDesc
+#undef gSdataModelDobjDesc
+#undef gGameWork
 #undef D_801CCF28
 #undef D_801CCF48
 #undef D_801CD114
 #undef gobjSetMidProc
-#undef func_8012C4D0
-#undef func_801C659C_Arg20
-#undef func_801C659C_Copy16
-#undef func_801C659C_Glob
-#undef func_801C659C_Inner
-#undef func_801C659C_Mid
-#undef func_801C659C_Obj
-#undef func_801C659C_Obj30
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef objCreate
+#undef obj170Init_Arg20
+#undef obj170Init_Copy16
+#undef obj170Init_Glob
+#undef obj170Init_Inner
+#undef obj170Init_Mid
+#undef obj170Init_Obj
+#undef obj170Init_Obj30
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef obj170Main
 
 #define D_800058DC D_800058DC__obj170Main
@@ -714,7 +714,7 @@ extern void battleModeSetCreature(u8, u16);
 #define vsStageSelectInit vsStageSelectInit__decl572
 extern void vsStageSelectInit(s32, void *);
 extern s8 D_801CD0C8[];
-extern func_801C659C_Obj *D_801CFD80[];
+extern obj170Init_Obj *D_801CFD80[];
 
 void obj170Main(void *arg0, s32 arg1) {
     u8 i;
@@ -745,28 +745,28 @@ void obj170Main(void *arg0, s32 arg1) {
 #undef D_800058DC
 
 #define D_800058DC D_800058DC__vsStageSelectInit
-#define D_80164F40 D_80164F40__vsStageSelectInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__vsStageSelectInit
 #define D_801CCE00 D_801CCE00__vsStageSelectInit
 #define D_801CD0D0 D_801CD0D0__vsStageSelectInit
 #define D_801CF2E4 D_801CF2E4__vsStageSelectInit
 #define dobjCreateSprite2Tex dobjCreateSprite2Tex__vsStageSelectInit
-#define func_801C659C_Ret func_801C659C_Ret__vsStageSelectInit
-#define func_801C659C_Struct16 func_801C659C_Struct16__vsStageSelectInit
+#define obj170Init_Ret obj170Init_Ret__vsStageSelectInit
+#define obj170Init_Struct16 obj170Init_Struct16__vsStageSelectInit
 #define vsStageSelectMain vsStageSelectMain__vsStageSelectInit
 extern void D_800058DC(void *, void *);
-typedef struct func_801C659C_Struct16 {
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
+} obj170Init_Struct16;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_801CD0D0;
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
+} obj170Init_Ret;
 void vsStageSelectMain(void *arg0, s32 arg1);
 
 
@@ -796,39 +796,39 @@ extern u8 D_801CCE00[];
 extern const u8 D_801CF2E4[];
 
 #undef D_800058DC
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CCE00
 #undef D_801CD0D0
 #undef D_801CF2E4
 #undef dobjCreateSprite2Tex
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef vsStageSelectMain
 #define D_800058DC D_800058DC__vsStageSelectInit_1814c1a3
-#define D_80164F40 D_80164F40__vsStageSelectInit_1814c1a3
+#define gSdataModelDobjDesc gSdataModelDobjDesc__vsStageSelectInit_1814c1a3
 #define D_801CCE00 D_801CCE00__vsStageSelectInit_1814c1a3
 #define D_801CD0D0 D_801CD0D0__vsStageSelectInit_1814c1a3
 #define D_801CF2E4 D_801CF2E4__vsStageSelectInit_1814c1a3
 #define dobjCreateSprite2Tex dobjCreateSprite2Tex__vsStageSelectInit_1814c1a3
-#define func_801C659C_Ret func_801C659C_Ret__vsStageSelectInit_1814c1a3
-#define func_801C659C_Struct16 func_801C659C_Struct16__vsStageSelectInit_1814c1a3
+#define obj170Init_Ret obj170Init_Ret__vsStageSelectInit_1814c1a3
+#define obj170Init_Struct16 obj170Init_Struct16__vsStageSelectInit_1814c1a3
 #define vsStageSelectInit_Struct vsStageSelectInit_Struct__vsStageSelectInit_1814c1a3
 #define vsStageSelectInit_Struct30 vsStageSelectInit_Struct30__vsStageSelectInit_1814c1a3
 #define vsStageSelectMain vsStageSelectMain__vsStageSelectInit_1814c1a3
 extern void D_800058DC(void *, void *);
-typedef struct func_801C659C_Struct16 {
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
+} obj170Init_Struct16;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_801CD0D0;
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
+} obj170Init_Ret;
 void vsStageSelectMain(void *arg0, s32 arg1);
 
 
@@ -859,13 +859,13 @@ extern u8 D_801CCE00[];
 extern const u8 D_801CF2E4[];
 
 void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
-    func_801C659C_Struct16 spA0;
+    obj170Init_Struct16 spA0;
     u8 i;
     u8 temp_s4;
     u8 k;
 #define temp_fs0 0.2f
 
-    spA0 = D_80164F40;
+    spA0 = gSdataModelDobjDesc;
     for (i = 0; i <= 1; i++) {
         k = i;
         if (D_801CFD78[(u32)k] == 0) {
@@ -873,7 +873,7 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
         }
         gobjDestroy(D_801CFD78[(u32)k]);
     }
-    func_8001B204(0, 0x7D0, 0x7C, D_801CF2E4);
+    msgPrintf(0, 0x7D0, 0x7C, D_801CF2E4);
     dobjCreateSprite2Tex(arg0, 0x2004, 0x80, 0x8D, 0x20, 0x20, 0x20, 0x20, 0, 0, 0, 0x229, 0xD, 0x229, 0xE);
     D_801CFDA0 = arg1[gobjCollectDobjs(arg0) - 1];
     ((vsStageSelectInit_Struct *)D_801CFDA0)->unk30->unk34 = 2.0f;
@@ -883,7 +883,7 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
         spA0.unk8 = 0x10;
         dobjCreate(arg0, &spA0);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, temp_s4 + i, 0x229, 3);
+        objSetDobjKindModel(arg0, temp_s4 + i, 0x229, 3);
 #define p (&arg1[temp_s4 + i])
         (*p)->unk30->unk24 |= 0x300;
         (*p)->unk30->unk30 = (s32)D_801CCE00 | 0x40000000;
@@ -899,41 +899,41 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
         dobjSetRGBA2(*p, 0xFF, 0x20, 0x20, 0xFF);
     }
     D_801CFD90[0] = (u8 *)arg1[temp_s4];
-    ((func_801C659C_Ret *)arg0)->unk90 = 1 - D_801CD0D0;
+    ((obj170Init_Ret *)arg0)->unk90 = 1 - D_801CD0D0;
     D_800058DC((void *)arg0, vsStageSelectMain);
 }
 #undef p
 #undef temp_fs0
 #undef D_800058DC
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CCE00
 #undef D_801CD0D0
 #undef D_801CF2E4
 #undef dobjCreateSprite2Tex
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef vsStageSelectInit_Struct
 #undef vsStageSelectInit_Struct30
 #undef vsStageSelectMain
 #define D_800058DC D_800058DC__vsStageSelectInit
-#define D_80164F40 D_80164F40__vsStageSelectInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__vsStageSelectInit
 #define D_801CCE00 D_801CCE00__vsStageSelectInit
 #define D_801CD0D0 D_801CD0D0__vsStageSelectInit
 #define D_801CF2E4 D_801CF2E4__vsStageSelectInit
 #define dobjCreateSprite2Tex dobjCreateSprite2Tex__vsStageSelectInit
-#define func_801C659C_Ret func_801C659C_Ret__vsStageSelectInit
-#define func_801C659C_Struct16 func_801C659C_Struct16__vsStageSelectInit
+#define obj170Init_Ret obj170Init_Ret__vsStageSelectInit
+#define obj170Init_Struct16 obj170Init_Struct16__vsStageSelectInit
 #define vsStageSelectMain vsStageSelectMain__vsStageSelectInit
 #undef p
 #undef temp_fs0
 #undef D_800058DC
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CCE00
 #undef D_801CD0D0
 #undef D_801CF2E4
 #undef dobjCreateSprite2Tex
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef vsStageSelectMain
 
 #define vsStageSelectSwap vsStageSelectSwap__vsStageSelectMain
@@ -943,7 +943,7 @@ extern u8 D_800892B0[];
 extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void sndPlay(s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void vsStageSelectGo();
 extern void D_800058DC(void *, void *);
 extern s32 D_8001B204(s32, s32, s32, void *, ...);
@@ -975,14 +975,14 @@ void vsStageSelectMain(vsStageSelectMain_Arg0 *arg0, s32 arg1) {
         }
         var_a2 = 1;
     } else if (temp_a3 & 0x8000) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         arg0->unk3C = 0x14;
         sndPlay(7);
         D_800058DC(arg0, vsStageSelectGo);
         return;
     }
     if (var_a2 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         D_801CCB04(D_801CFDA0, 0x229, D_801CD0E4[D_801CFDC0]);
         D_800058DC(arg0, vsStageSelectSwap);
     }
@@ -1027,12 +1027,12 @@ void vsStageSelectGo(vsStageSelectGo_Struct *arg0, s32 arg1) {
         arg0->unk3C = arg0->unk3C - 1;
         return;
     }
-    ((u16 *)&D_801BBBF0)[2] = D_801CD0D4[D_801CFDC0];
-    func_8012FE50(0x1B, ((u16 *)&D_801BBBF0)[2], 1, 1, 0);
+    ((u16 *)&gGameWork)[2] = D_801CD0D4[D_801CFDC0];
+    roomRequestChange(0x1B, ((u16 *)&gGameWork)[2], 1, 1, 0);
 }
 
 #undef vsPanelSetAlphaFromTurn
-#define D_80164F40 D_80164F40__vsPanelInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__vsPanelInit
 #define D_801CCD78 D_801CCD78__vsPanelInit
 #define D_801CCE00 D_801CCE00__vsPanelInit
 #define D_801CCF68 D_801CCF68__vsPanelInit
@@ -1048,26 +1048,26 @@ void vsStageSelectGo(vsStageSelectGo_Struct *arg0, s32 arg1) {
 #define joySetRepeat joySetRepeat__vsPanelInit
 #define gobjSetMidProc gobjSetMidProc__vsPanelInit
 #define dobjCreateChild dobjCreateChild__vsPanelInit
-#define func_8012D918 func_8012D918__vsPanelInit
+#define dobjSetSegFromKind dobjSetSegFromKind__vsPanelInit
 #define vsPanelColorModeRows vsPanelColorModeRows__vsPanelInit
 #define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelInit
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit
-#define func_801C659C_Obj func_801C659C_Obj__vsPanelInit
-#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit
-#define func_801C659C_Ret func_801C659C_Ret__vsPanelInit
-#define func_801C659C_Struct16 func_801C659C_Struct16__vsPanelInit
+#define obj170Init_Obj obj170Init_Obj__vsPanelInit
+#define obj170Init_Obj30 obj170Init_Obj30__vsPanelInit
+#define obj170Init_Ret obj170Init_Ret__vsPanelInit
+#define obj170Init_Struct16 obj170Init_Struct16__vsPanelInit
 #define vsPanelTurnIn vsPanelTurnIn__vsPanelInit
-typedef struct func_801C659C_Struct16 {
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
+} obj170Init_Struct16;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_801CCE00[];
 extern f32 D_801CCF68[][3];
-typedef struct func_801C659C_Obj30 {
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1080,12 +1080,12 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
-typedef struct func_801C659C_Obj {
+} obj170Init_Obj30;
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
-extern struct func_801C659C_Obj *D_801CFD80[];
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
+extern struct obj170Init_Obj *D_801CFD80[];
 typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
     struct vsPanelColorEntries_StructNode *next;
@@ -1096,11 +1096,11 @@ extern vsPanelColorEntries_StructNode *D_801CFD88[];
 extern vsPanelColorEntries_StructNode *D_801CFD98[];
 void vsPanelColorModeRows(u8 *arg0);
 void vsPanelSetAlphaFromTurn(u8 arg0);
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1);
+} obj170Init_Ret;
+void vsPanelTurnIn(obj170Init_Ret *arg0, s32 arg1);
 
 
 typedef struct vsPanelInit_StructInner {
@@ -1119,7 +1119,7 @@ typedef struct vsPanelInit_StructObj {
 } vsPanelInit_StructObj;
 extern void joySetRepeat(s32, s32, s32, s32);
 extern void *dobjCreateChild(s32, void *, void *);
-extern void func_8012D918(s32, s32, s32, u8, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_801CCD78[];
 extern u8 D_801CCF80[][3];
@@ -1129,7 +1129,7 @@ extern Vec3f D_801CD000[];
 extern Vec3f D_801CD064[];
 extern u8 D_801CFDA4[];
 
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CCD78
 #undef D_801CCE00
 #undef D_801CCF68
@@ -1145,16 +1145,16 @@ extern u8 D_801CFDA4[];
 #undef joySetRepeat
 #undef gobjSetMidProc
 #undef dobjCreateChild
-#undef func_8012D918
+#undef dobjSetSegFromKind
 #undef vsPanelColorModeRows
 #undef vsPanelColorEntries_StructNode
 #undef vsPanelSetAlphaFromTurn
-#undef func_801C659C_Obj
-#undef func_801C659C_Obj30
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef obj170Init_Obj
+#undef obj170Init_Obj30
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef vsPanelTurnIn
-#define D_80164F40 D_80164F40__vsPanelInit_343c7755
+#define gSdataModelDobjDesc gSdataModelDobjDesc__vsPanelInit_343c7755
 #define D_801CCD78 D_801CCD78__vsPanelInit_343c7755
 #define D_801CCE00 D_801CCE00__vsPanelInit_343c7755
 #define D_801CCF68 D_801CCF68__vsPanelInit_343c7755
@@ -1170,28 +1170,28 @@ extern u8 D_801CFDA4[];
 #define joySetRepeat joySetRepeat__vsPanelInit_343c7755
 #define gobjSetMidProc gobjSetMidProc__vsPanelInit_343c7755
 #define dobjCreateChild dobjCreateChild__vsPanelInit_343c7755
-#define func_8012D918 func_8012D918__vsPanelInit_343c7755
+#define dobjSetSegFromKind dobjSetSegFromKind__vsPanelInit_343c7755
 #define vsPanelColorModeRows vsPanelColorModeRows__vsPanelInit_343c7755
 #define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelInit_343c7755
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit_343c7755
-#define func_801C659C_Obj func_801C659C_Obj__vsPanelInit_343c7755
-#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit_343c7755
-#define func_801C659C_Ret func_801C659C_Ret__vsPanelInit_343c7755
-#define func_801C659C_Struct16 func_801C659C_Struct16__vsPanelInit_343c7755
+#define obj170Init_Obj obj170Init_Obj__vsPanelInit_343c7755
+#define obj170Init_Obj30 obj170Init_Obj30__vsPanelInit_343c7755
+#define obj170Init_Ret obj170Init_Ret__vsPanelInit_343c7755
+#define obj170Init_Struct16 obj170Init_Struct16__vsPanelInit_343c7755
 #define vsPanelInit_StructInner vsPanelInit_StructInner__vsPanelInit_343c7755
 #define vsPanelInit_StructObj vsPanelInit_StructObj__vsPanelInit_343c7755
 #define vsPanelTurnIn vsPanelTurnIn__vsPanelInit_343c7755
-typedef struct func_801C659C_Struct16 {
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
+} obj170Init_Struct16;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_801CCE00[];
 extern f32 D_801CCF68[][3];
-typedef struct func_801C659C_Obj30 {
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1204,12 +1204,12 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
-typedef struct func_801C659C_Obj {
+} obj170Init_Obj30;
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
-extern struct func_801C659C_Obj *D_801CFD80[];
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
+extern struct obj170Init_Obj *D_801CFD80[];
 typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
     struct vsPanelColorEntries_StructNode *next;
@@ -1220,11 +1220,11 @@ extern vsPanelColorEntries_StructNode *D_801CFD88[];
 extern vsPanelColorEntries_StructNode *D_801CFD98[];
 void vsPanelColorModeRows(u8 *arg0);
 void vsPanelSetAlphaFromTurn(u8 arg0);
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1);
+} obj170Init_Ret;
+void vsPanelTurnIn(obj170Init_Ret *arg0, s32 arg1);
 
 
 
@@ -1244,7 +1244,7 @@ typedef struct vsPanelInit_StructObj {
 } vsPanelInit_StructObj;
 extern void joySetRepeat(s32, s32, s32, s32);
 extern void *dobjCreateChild(s32, void *, void *);
-extern void func_8012D918(s32, s32, s32, u8, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_801CCD78[];
 extern u8 D_801CCF80[][3];
@@ -1254,9 +1254,9 @@ extern Vec3f D_801CD000[];
 extern Vec3f D_801CD064[];
 extern u8 D_801CFDA4[];
 
-void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
-    func_801C659C_Struct16 a = D_80164F40;
-    func_801C659C_Struct16 b = D_80164F40;
+void vsPanelInit(obj170Init_Ret *arg0, vsPanelInit_StructObj **arg1) {
+    obj170Init_Struct16 a = gSdataModelDobjDesc;
+    obj170Init_Struct16 b = gSdataModelDobjDesc;
     u8 *ps;
     u8 i;
     u8 index;
@@ -1269,7 +1269,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     dobjCreate((s32)arg0, &a);
     gobjCollectDobjs((s32)arg0);
     index = 0;
-    func_8012C89C((s32)arg0, index, 0x229, 0);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 0);
     (*arg1)->inner->flags |= 0x300;
     (*arg1)->inner->data = (s32)D_801CCD78 | 0x40000000;
     (*arg1)->inner->x = D_801CCF68[arg0->unk90][0];
@@ -1286,7 +1286,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     for (i = 0; i < 5; i++) {
         dobjCreateChild((s32)arg0, *arg1, &b);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, index, 0x229, 2);
+        objSetDobjKindModel((s32)arg0, index, 0x229, 2);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
         arg1[index]->inner->x = D_801CCFC4[i].x * 100.0f;
@@ -1298,7 +1298,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
         index++;
         dobjCreateChild((s32)arg0, *arg1, &b);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, index, 0x229, 1);
+        objSetDobjKindModel((s32)arg0, index, 0x229, 1);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
         arg1[index]->inner->x = D_801CCFC4[i].x * 100.0f;
@@ -1314,7 +1314,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     for (i = 0; i < 4; i++) {
         dobjCreateChild((s32)arg0, *arg1, &b);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, index, 0x229, 3);
+        objSetDobjKindModel((s32)arg0, index, 0x229, 3);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
         arg1[index]->inner->x = D_801CD064[i].x * 100.0f;
@@ -1329,7 +1329,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     D_801CFD90[arg0->unk90] = (void *)arg1[*ps];
     dobjCreateChild((s32)arg0, *arg1, &b);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, index, 0x229, 8);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 8);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
     arg1[index]->inner->x = arg1[index]->inner->y = arg1[index]->inner->z = 0.0f;
@@ -1341,7 +1341,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     index++;
     dobjCreateChild((s32)arg0, *arg1, &b);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, index, 0x229, 4);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 4);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
     arg1[index]->inner->x = arg1[index]->inner->y = arg1[index]->inner->z = 0.0f;
@@ -1354,8 +1354,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     *ps = index;
     dobjCreateChild((s32)arg0, *arg1, &b);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, index, 0x229, 5);
-    func_8012D918((s32)arg0, 0x229, 6, index, 0);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 5);
+    dobjSetSegFromKind((s32)arg0, 0x229, 6, index, 0);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
     arg1[index]->inner->x = arg1[index]->inner->y = arg1[index]->inner->z = 0.0f;
@@ -1371,7 +1371,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     vsPanelSetAlphaFromTurn(arg0->unk90);
     gobjSetMidProc(arg0, vsPanelTurnIn);
 }
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CCD78
 #undef D_801CCE00
 #undef D_801CCF68
@@ -1387,18 +1387,18 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
 #undef joySetRepeat
 #undef gobjSetMidProc
 #undef dobjCreateChild
-#undef func_8012D918
+#undef dobjSetSegFromKind
 #undef vsPanelColorModeRows
 #undef vsPanelColorEntries_StructNode
 #undef vsPanelSetAlphaFromTurn
-#undef func_801C659C_Obj
-#undef func_801C659C_Obj30
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef obj170Init_Obj
+#undef obj170Init_Obj30
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef vsPanelInit_StructInner
 #undef vsPanelInit_StructObj
 #undef vsPanelTurnIn
-#define D_80164F40 D_80164F40__vsPanelInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__vsPanelInit
 #define D_801CCD78 D_801CCD78__vsPanelInit
 #define D_801CCE00 D_801CCE00__vsPanelInit
 #define D_801CCF68 D_801CCF68__vsPanelInit
@@ -1414,16 +1414,16 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
 #define joySetRepeat joySetRepeat__vsPanelInit
 #define gobjSetMidProc gobjSetMidProc__vsPanelInit
 #define dobjCreateChild dobjCreateChild__vsPanelInit
-#define func_8012D918 func_8012D918__vsPanelInit
+#define dobjSetSegFromKind dobjSetSegFromKind__vsPanelInit
 #define vsPanelColorModeRows vsPanelColorModeRows__vsPanelInit
 #define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelInit
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit
-#define func_801C659C_Obj func_801C659C_Obj__vsPanelInit
-#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit
-#define func_801C659C_Ret func_801C659C_Ret__vsPanelInit
-#define func_801C659C_Struct16 func_801C659C_Struct16__vsPanelInit
+#define obj170Init_Obj obj170Init_Obj__vsPanelInit
+#define obj170Init_Obj30 obj170Init_Obj30__vsPanelInit
+#define obj170Init_Ret obj170Init_Ret__vsPanelInit
+#define obj170Init_Struct16 obj170Init_Struct16__vsPanelInit
 #define vsPanelTurnIn vsPanelTurnIn__vsPanelInit
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_801CCD78
 #undef D_801CCE00
 #undef D_801CCF68
@@ -1439,14 +1439,14 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
 #undef joySetRepeat
 #undef gobjSetMidProc
 #undef dobjCreateChild
-#undef func_8012D918
+#undef dobjSetSegFromKind
 #undef vsPanelColorModeRows
 #undef vsPanelColorEntries_StructNode
 #undef vsPanelSetAlphaFromTurn
-#undef func_801C659C_Obj
-#undef func_801C659C_Obj30
-#undef func_801C659C_Ret
-#undef func_801C659C_Struct16
+#undef obj170Init_Obj
+#undef obj170Init_Obj30
+#undef obj170Init_Ret
+#undef obj170Init_Struct16
 #undef vsPanelTurnIn
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
 
@@ -1456,9 +1456,9 @@ extern f32 D_801CCF68[][3];
 extern const u8 D_801CF300[];
 
 
-void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1) {
+void vsPanelTurnIn(obj170Init_Ret *arg0, s32 arg1) {
     s32 var_s0;
-    func_801C659C_Obj30 *temp_v0;
+    obj170Init_Obj30 *temp_v0;
     s16 val;
 
     temp_v0 = D_801CFD80[arg0->unk90]->unk30;
@@ -1520,7 +1520,7 @@ void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
     s32 confirm;
     u8 index;
     vsPanelMain_StructInput *input;
-extern void func_8001B204();
+extern void msgPrintf();
 extern void gobjSetMidProc();
 
     index = arg0->unk90;
@@ -1565,24 +1565,24 @@ extern void gobjSetMidProc();
         color = 0x78;
     }
     if (D_801CD0C8[index] > 0) {
-        func_8001B204((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF30C, color, D_801CD0C8[index]);
+        msgPrintf((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF30C, color, D_801CD0C8[index]);
     } else {
-        func_8001B204((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF314, color, D_801CD0C8[index]);
+        msgPrintf((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF314, color, D_801CD0C8[index]);
     }
     vsPanelColorEntries(arg0);
     if (changed) {
         vsPanelColorModeRows((u8 *)arg0);
         if (D_801CFDB8[arg0->unk90] != 0) {
-            func_80020744(0x104);
+            sndPlay2(0x104);
             gobjSetMidProc(arg0, vsPanelConfirmed);
             return;
         }
-        func_80020744(0x300);
+        sndPlay2(0x300);
         return;
     }
     if ((D_801CFDA6[arg0->unk90] == 4) && (pressed & 0x8000)) {
         D_801CD0CC = 1;
-        func_80020744(0x104);
+        sndPlay2(0x104);
         arg0->unk3C = 0x14;
         sndPlay(7);
         gobjSetMidProc(arg0, vsSelectLeave);
@@ -1631,7 +1631,7 @@ void vsSelectLeave(vsSelectLeave_Struct *arg0, s32 arg1) {
     if ((s32)temp_v0 > 0) {
         arg0->unk3C = temp_v0 - 1;
     } else {
-        func_8012FE50(0x1C, (*(u16 *)((u8 *)&D_801BBBF0 + 4) = 0xBE), 1, 1, 0);
+        roomRequestChange(0x1C, (*(u16 *)((u8 *)&gGameWork + 4) = 0xBE), 1, 1, 0);
     }
 }
 
@@ -1672,7 +1672,7 @@ void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
     u16 saved;
 
     saved = D_801CFDAC[arg0->unk90] = battleModeGetCreature(arg0->unk90, D_801CFDA8[arg0->unk90]);
-    ok = func_80126A0C(arg0, **gKindTable[saved], 0);
+    ok = fileLoadThrottled(arg0, **gKindTable[saved], 0);
     if (ok) {
         modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], vsModelOnCreate, D_801CD0C0[arg0->unk90]);
     }
@@ -1750,16 +1750,16 @@ void vsModelOnCreate(vsModelOnCreate_Struct *arg0, s32 arg1) {
     arg0->unk94 = arg0->unk98;
     arg0->unk9A = arg0->unk98;
     t = sp2C->unk50 - 18.0f;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk34 = 6.0f + t;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk40 = 16.0f + t;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk34 = 6.0f + t;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk40 = 16.0f + t;
     if (D_801CFDAC[arg0->unk90] == 0xFA) {
         v = 2.0f;
     } else {
         v = 0.0f;
     }
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk44 = v;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk38 = 25.0f + v;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk44 = v;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk38 = 25.0f + v;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
     {
         extern void gobjSetMidProc();
         gobjSetMidProc(arg0, vsModelMain);
@@ -1774,28 +1774,28 @@ void vsModelOnCreate(vsModelOnCreate_Struct *arg0, s32 arg1) {
 #define D_801CF340 D_801CF340__vsModelMain
 #define D_801CF348 D_801CF348__vsModelMain
 #define gobjSetMidProc gobjSetMidProc__vsModelMain
-#define func_8001B204 func_8001B204__vsModelMain
-#define func_80127014 func_80127014__vsModelMain
-#define func_8012C4D0 func_8012C4D0__vsModelMain
+#define msgPrintf msgPrintf__vsModelMain
+#define objCommonHumanDestruct objCommonHumanDestruct__vsModelMain
+#define objCreate objCreate__vsModelMain
 #define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain
 #define vsFlagD0CCIsSet vsFlagD0CCIsSet__vsModelMain
 #define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain
 #define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain
-#define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain
-#define func_801C659C_Ret func_801C659C_Ret__vsModelMain
-typedef struct func_801C659C_Arg20 {
+#define obj170Init_Arg20 obj170Init_Arg20__vsModelMain
+#define obj170Init_Ret obj170Init_Ret__vsModelMain
+typedef struct obj170Init_Arg20 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801C659C_Arg20;
-extern func_801C659C_Arg20 D_801CD114;
-typedef struct func_801C659C_Ret {
+} obj170Init_Arg20;
+extern obj170Init_Arg20 D_801CD114;
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
+} obj170Init_Ret;
+extern obj170Init_Ret *objCreate(s32, obj170Init_Arg20, s32);
 s32 vsFlagD0CCIsSet(void);
 s32 vsSelectTakenByOther(u8 arg0);
 s32 vsSelectBothConfirmed(void);
@@ -1805,9 +1805,9 @@ extern const u8 D_801CF340[];
 extern const u8 D_801CF348[];
 extern u8 D_801CD128[];
 extern s32 D_801BBC2C;
-extern u8 func_80127014[];
+extern u8 objCommonHumanDestruct[];
 extern s32 battleModeGetCreatureName(u16);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern void gobjSetMidProc(void *, void *);
 
 typedef struct vsModelMain_Obj {
@@ -1836,47 +1836,47 @@ typedef struct vsModelMain_M { u8 pad[0x2C]; vsModelMain_I *unk2C; } vsModelMain
 #undef D_801CF340
 #undef D_801CF348
 #undef gobjSetMidProc
-#undef func_8001B204
-#undef func_80127014
-#undef func_8012C4D0
+#undef msgPrintf
+#undef objCommonHumanDestruct
+#undef objCreate
 #undef battleModeGetCreatureName
 #undef vsFlagD0CCIsSet
 #undef vsSelectTakenByOther
 #undef vsSelectBothConfirmed
-#undef func_801C659C_Arg20
-#undef func_801C659C_Ret
+#undef obj170Init_Arg20
+#undef obj170Init_Ret
 #define D_801BBC2C D_801BBC2C__vsModelMain_09cca872
 #define D_801CD114 D_801CD114__vsModelMain_09cca872
 #define D_801CD128 D_801CD128__vsModelMain_09cca872
 #define D_801CF340 D_801CF340__vsModelMain_09cca872
 #define D_801CF348 D_801CF348__vsModelMain_09cca872
 #define gobjSetMidProc gobjSetMidProc__vsModelMain_09cca872
-#define func_8001B204 func_8001B204__vsModelMain_09cca872
-#define func_80127014 func_80127014__vsModelMain_09cca872
-#define func_8012C4D0 func_8012C4D0__vsModelMain_09cca872
+#define msgPrintf msgPrintf__vsModelMain_09cca872
+#define objCommonHumanDestruct objCommonHumanDestruct__vsModelMain_09cca872
+#define objCreate objCreate__vsModelMain_09cca872
 #define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain_09cca872
 #define vsFlagD0CCIsSet vsFlagD0CCIsSet__vsModelMain_09cca872
 #define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain_09cca872
 #define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain_09cca872
-#define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain_09cca872
-#define func_801C659C_Ret func_801C659C_Ret__vsModelMain_09cca872
+#define obj170Init_Arg20 obj170Init_Arg20__vsModelMain_09cca872
+#define obj170Init_Ret obj170Init_Ret__vsModelMain_09cca872
 #define vsModelMain_I vsModelMain_I__vsModelMain_09cca872
 #define vsModelMain_M vsModelMain_M__vsModelMain_09cca872
 #define vsModelMain_Obj vsModelMain_Obj__vsModelMain_09cca872
-typedef struct func_801C659C_Arg20 {
+typedef struct obj170Init_Arg20 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801C659C_Arg20;
-extern func_801C659C_Arg20 D_801CD114;
+} obj170Init_Arg20;
+extern obj170Init_Arg20 D_801CD114;
 extern void gobjSetMidProc(void *, void *);
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
+} obj170Init_Ret;
+extern obj170Init_Ret *objCreate(s32, obj170Init_Arg20, s32);
 s32 vsFlagD0CCIsSet(void);
 s32 vsSelectTakenByOther(u8 arg0);
 s32 vsSelectBothConfirmed(void);
@@ -1885,9 +1885,9 @@ extern const u8 D_801CF340[];
 extern const u8 D_801CF348[];
 extern u8 D_801CD128[];
 extern s32 D_801BBC2C;
-extern u8 func_80127014[];
+extern u8 objCommonHumanDestruct[];
 extern s32 battleModeGetCreatureName(u16);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
 typedef struct vsModelMain_Obj {
     u8 pad0[8];
@@ -1916,7 +1916,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
     s16 w;
     s32 t;
     u8 *p;
-    func_801C659C_Ret *r;
+    obj170Init_Ret *r;
     void *q;
 
     L.sp46 = *(u16 *)(D_80089474 + arg0->unk90 * 32 + 0xC);
@@ -1924,9 +1924,9 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
     if (vsSelectBothConfirmed() == 0) {
         t = battleModeGetCreatureName(D_801CFDAC[arg0->unk90]);
         if (D_801CFDA6[arg0->unk90] == 1) {
-            func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF340, 0xDD, t);
+            msgPrintf(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF340, 0xDD, t);
         } else {
-            func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF348, 0x78, t);
+            msgPrintf(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF348, 0x78, t);
         }
     }
     if (D_801CFDA6[arg0->unk90] == 1 && vsFlagD0CCIsSet() == 0) {
@@ -1951,8 +1951,8 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
         }
     }
     if (L.sp45 != 0) {
-        func_80020744(0x300);
-        r = func_8012C4D0(D_801BBC2C, D_801CD114, 3);
+        sndPlay2(0x300);
+        r = objCreate(D_801BBC2C, D_801CD114, 3);
         if (r != NULL) {
             r->unk90 = arg0->unk90;
         }
@@ -1960,7 +1960,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
             arg0->unk24[0x22] = 0;
             gobjDestroy(arg0->unk8);
         }
-        gobjSetMidProc(arg0, func_80127014);
+        gobjSetMidProc(arg0, objCommonHumanDestruct);
         return;
     }
     if (vsSelectTakenByOther(arg0->unk90) != 0) {
@@ -2005,15 +2005,15 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
 #undef D_801CF340
 #undef D_801CF348
 #undef gobjSetMidProc
-#undef func_8001B204
-#undef func_80127014
-#undef func_8012C4D0
+#undef msgPrintf
+#undef objCommonHumanDestruct
+#undef objCreate
 #undef battleModeGetCreatureName
 #undef vsFlagD0CCIsSet
 #undef vsSelectTakenByOther
 #undef vsSelectBothConfirmed
-#undef func_801C659C_Arg20
-#undef func_801C659C_Ret
+#undef obj170Init_Arg20
+#undef obj170Init_Ret
 #undef vsModelMain_I
 #undef vsModelMain_M
 #undef vsModelMain_Obj
@@ -2023,30 +2023,30 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
 #define D_801CF340 D_801CF340__vsModelMain
 #define D_801CF348 D_801CF348__vsModelMain
 #define gobjSetMidProc gobjSetMidProc__vsModelMain
-#define func_8001B204 func_8001B204__vsModelMain
-#define func_80127014 func_80127014__vsModelMain
-#define func_8012C4D0 func_8012C4D0__vsModelMain
+#define msgPrintf msgPrintf__vsModelMain
+#define objCommonHumanDestruct objCommonHumanDestruct__vsModelMain
+#define objCreate objCreate__vsModelMain
 #define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain
 #define vsFlagD0CCIsSet vsFlagD0CCIsSet__vsModelMain
 #define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain
 #define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain
-#define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain
-#define func_801C659C_Ret func_801C659C_Ret__vsModelMain
+#define obj170Init_Arg20 obj170Init_Arg20__vsModelMain
+#define obj170Init_Ret obj170Init_Ret__vsModelMain
 #undef D_801BBC2C
 #undef D_801CD114
 #undef D_801CD128
 #undef D_801CF340
 #undef D_801CF348
 #undef gobjSetMidProc
-#undef func_8001B204
-#undef func_80127014
-#undef func_8012C4D0
+#undef msgPrintf
+#undef objCommonHumanDestruct
+#undef objCreate
 #undef battleModeGetCreatureName
 #undef vsFlagD0CCIsSet
 #undef vsSelectTakenByOther
 #undef vsSelectBothConfirmed
-#undef func_801C659C_Arg20
-#undef func_801C659C_Ret
+#undef obj170Init_Arg20
+#undef obj170Init_Ret
 #define vsModelMain vsModelMain__decl
 
 #undef vsLightMove
@@ -2146,7 +2146,7 @@ void vsModelRingInit(vsModelOnCreate_Struct *arg0, vsModelRingInit_StructOuter *
     sp28.unk4 = 0x800008FF;
     dobjCreate((s32)arg0, &sp28);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, 0, 0x229, 9);
+    objSetDobjKindModel((s32)arg0, 0, 0x229, 9);
     (*arg1)->unk30->unk24 |= 0x100;
     (*arg1)->unk30->unk30 = (s32)D_8017B7F8 | 0x40000000;
     (*arg1)->unk30->unk48 = 0;
@@ -2210,9 +2210,9 @@ void vsModelRingRise(vsModelRingRise_Arg *arg0, vsModelRingRise_Outer **arg1) {
     arg0->unk94 = arg0->unk94 + 0x64;
     arg0->unk96 = arg0->unk96 + 0x96;
     arg0->unk98 = arg0->unk98 + 0xC8;
-    (*arg1)->unk30->unk48 = (u32) ((f64) ((func_8001EAD0(arg0->unk94) + 1.0f) * 255.0f) * 0.5);
-    (*arg1)->unk30->unk49 = (u32) ((f64) ((func_8001EAD0(arg0->unk96) + 1.0f) * 255.0f) * 0.5);
-    (*arg1)->unk30->unk4A = (u32) ((f64) ((func_8001EAD0(arg0->unk98) + 1.0f) * 255.0f) * 0.5);
+    (*arg1)->unk30->unk48 = (u32) ((f64) ((mathSinTbl13(arg0->unk94) + 1.0f) * 255.0f) * 0.5);
+    (*arg1)->unk30->unk49 = (u32) ((f64) ((mathSinTbl13(arg0->unk96) + 1.0f) * 255.0f) * 0.5);
+    (*arg1)->unk30->unk4A = (u32) ((f64) ((mathSinTbl13(arg0->unk98) + 1.0f) * 255.0f) * 0.5);
     if (sp24 > 30.0f) {
         gobjDestroy(arg0);
     }
@@ -2298,7 +2298,7 @@ extern void gobjSetMidProc();
     sp.w[1] = 0x80000901;
     dobjCreate((s32)arg0, &sp);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, 0, 0x229, 1);
+    objSetDobjKindModel((s32)arg0, 0, 0x229, 1);
     arg1->b[0]->c->flags |= 0x100;
     arg1->b[0]->c->s30 = (s32)D_801CCE68 | 0x40000000;
     arg1->b[0]->c->b48 = 0;
@@ -2311,7 +2311,7 @@ extern void gobjSetMidProc();
     sp.w[1] = 0x800008FF;
     dobjCreate((s32)arg0, &sp);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, 1, 0x229, 1);
+    objSetDobjKindModel((s32)arg0, 1, 0x229, 1);
     arg1->b[1]->c->flags |= 0x100;
     arg1->b[1]->c->s30 = (s32)D_801CCED0 | 0x40000000;
     arg1->b[0]->c->f4 = 100.0f;

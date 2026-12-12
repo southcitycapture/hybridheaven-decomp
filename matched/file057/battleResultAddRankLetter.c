@@ -9,7 +9,7 @@ struct battleResultAddRankLetter_StructGlobal {
 };
 extern struct battleResultAddRankLetter_StructGlobal *D_8017257C;
 extern u8 D_80389BB4[];
-extern void func_80146088(void *, void *, s8 *);
+extern void dobjCreateCount(void *, void *, s8 *);
 
 
 struct battleResultAddRankLetter_StructLocal {
@@ -51,5 +51,5 @@ void battleResultAddRankLetter(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4,
     l.s52 = arg6 * 0x10;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg7);
+    dobjCreateCount(arg0, D_80389BB4, arg7);
 }

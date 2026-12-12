@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-void func_80152230(void) {
+void debugSelectHook(void) {
 }
 
 void func_80152238(void) {

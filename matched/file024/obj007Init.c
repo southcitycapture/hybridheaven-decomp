@@ -4,9 +4,9 @@ extern void obj007Main();
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C784(void *, s32, s32);
-extern u8 D_80164F30[];
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
+extern u8 gNdataModelDobjDesc[];
 extern u8 D_8017BA00[];
 typedef struct obj007Init_Cam {
     u8 pad[0x4];
@@ -45,14 +45,14 @@ void obj007Init(void *arg0, void **arg1) {
     obj007Init_Props *temp_v0;
     f32 temp_f0;
 
-    dobjCreate(arg0, D_80164F30);
+    dobjCreate(arg0, gNdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
+    objSetDobjFromPlacement(arg0, 0);
     temp_f0 = (0.01f);
     ((obj007Init_Holder *) *arg1)->unk2C->unk18 = temp_f0;
     ((obj007Init_Holder *) *arg1)->unk2C->unk1C = temp_f0;
     ((obj007Init_Holder *) *arg1)->unk2C->unk20 = temp_f0;
-    func_8012C784(arg0, 0, 2);
+    objSetDobjOwnKindModel(arg0, 0, 2);
     gobjSetMidProc((s32) arg0, (void *) obj007Main);
     ((obj007Init_Arg0 *) arg0)->unk24->unk2C->unk4 = 0.0f;
     ((obj007Init_Arg0 *) arg0)->unk24->unk2C->unk8 = 15.0f;

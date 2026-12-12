@@ -38,7 +38,7 @@ typedef struct battleGrabSettle_Obj {
     battleGrabSettle_Sub *unk5C;
 } battleGrabSettle_Obj;
 
-extern s32 func_80225540(void *);
+extern s32 battleFighterRumbleStop(void *);
 extern void battleGrappleMoveStart(void *, s32);
 extern void D_8035DF80(void *, s32);
 extern void D_8013A28C(s32, battleGrabSettle_Vec);
@@ -78,26 +78,26 @@ void battleGrabSettle(battleGrabSettle_Obj *arg0, s32 arg1) {
     if (t0->unk2 <= 0 || t0->m30 != 0) {
         battleFighterStartKnockOut(arg0, arg1);
         gobjCollectDobjs(sp4C);
-        battleFighterStartBattleEnd(sp4C, (s32)D_8008DA88);
+        battleFighterStartBattleEnd(sp4C, (s32)gProcDobjs);
         gobjCollectDobjs(arg0);
         return;
     }
     if (a2->unk2 <= 0 || a2->m30 != 0) {
         gobjCollectDobjs(sp4C);
-        battleFighterStartKnockOut(sp4C, D_8008DA88);
+        battleFighterStartKnockOut(sp4C, gProcDobjs);
         gobjCollectDobjs(arg0);
         battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (GL->unk1031 != 0xF) {
-        sp33 = func_80010550(arg1, (s32)sp48);
+        sp33 = motionPlay(arg1, (s32)sp48);
         gobjCollectDobjs(sp4C);
-        v1 = (battleGrabSettle_Vec *)func_80010550((u32)D_8008DA88, (s32)sp44);
+        v1 = (battleGrabSettle_Vec *)motionPlay((u32)gProcDobjs, (s32)sp44);
         sp33 += (s32)v1;
         battleGrappleAlign(sp4C, 1);
         gobjCollectDobjs(arg0);
         if (sp33 == 2) {
-            func_80225540(sp4C);
+            battleFighterRumbleStop(sp4C);
             t0->m38 = 0;
             a2->m38 = t0->m38;
             t0->f32 = 0;
@@ -116,7 +116,7 @@ void battleGrabSettle(battleGrabSettle_Obj *arg0, s32 arg1) {
             }
             D_8013A28C(arg1, *v1);
             gobjCollectDobjs(sp4C);
-            D_8013A28C((s32)D_8008DA88, *t1);
+            D_8013A28C((s32)gProcDobjs, *t1);
             gobjCollectDobjs(arg0);
             if (D_801BCC21 == 7 && t0->unk2D8 == 2) {
                 t0->unk2DA = 1;

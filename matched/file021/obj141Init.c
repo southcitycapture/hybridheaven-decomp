@@ -1,13 +1,13 @@
 #include "context.h"
 
 /* Exact context.h declarations for names used before the file declares them. */
-extern void func_8001F74C();
+extern void gobjSetPausable();
 extern void gobjSetMidProc(s32, void *);
-extern u8 D_80164F40[];
-extern void *func_80005F6C(s32, void *);
+extern u8 gSdataModelDobjDesc[];
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, u32);
-void func_8012C89C(void *, s32, s32, s32);
+void objSetDobjKindModel(void *, s32, s32, s32);
 extern void obj141Main();
 
 extern u8 D_80251040[];
@@ -32,13 +32,13 @@ struct obj141Init_Outer {
     struct obj141Init_Inner *unk30;
 };
 
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 void obj141Init(s32 arg0, struct obj141Init_Outer **arg1) {
-    func_8001F74C();
-    func_80005F6C((void *) arg0, D_80164F40);
+    gobjSetPausable();
+    dobjCreateWrapper((void *) arg0, gSdataModelDobjDesc);
     gobjCollectDobjs((void *) arg0);
-    func_8012C89C((void *) arg0, 0, 0x501, 8);
-    func_8012D8C8(arg0, 0x501, 9, 0.5f, 1, 0);
+    objSetDobjKindModel((void *) arg0, 0, 0x501, 8);
+    objTexAnimStart(arg0, 0x501, 9, 0.5f, 1, 0);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x300;
     dobjSetPriority(*arg1, 0x800003FF);
     (*arg1)->unk30->unk30 = ((u32) D_80251040 | 0x40000000);

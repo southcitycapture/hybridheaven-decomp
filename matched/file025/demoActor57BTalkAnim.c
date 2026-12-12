@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801DAFC0;
 extern s32 D_801E1300;
-extern void func_8012D844(void *a0, s32 a1, s32 a2);
+extern void objSetSeg9FromKind(void *a0, s32 a1, s32 a2);
 
 extern u64 demoTimeGetMicros(void);
 extern s32 D_801DAFE0;
@@ -16,6 +16,6 @@ void demoActor57BTalkAnim(s32 arg0) {
         D_801E1318 = demoTimeGetMicros();
         D_801E1320 = 0;
     } else {
-        func_8012D844((void *) D_801E1300, 0x57, 0);
+        objSetSeg9FromKind((void *) D_801E1300, 0x57, 0);
     }
 }

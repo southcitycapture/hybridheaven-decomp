@@ -9,7 +9,7 @@ typedef struct battleGrappleMoveGetUp_Struct {
     u8 unk2FA;
 } battleGrappleMoveGetUp_Struct;
 
-extern void func_80225540();
+extern void battleFighterRumbleStop();
 extern void gobjSetMidProc(s32, void *);
 extern void battleGetUpStart(s32, s32);
 extern void battleFighterDownWaitEnd();
@@ -29,7 +29,7 @@ void battleGrappleMoveGetUp(s32 arg0, s32 arg1) {
     } else {
         var_v1 = (battleGrappleMoveGetUp_Struct *) &D_801BC3D8;
     }
-    func_80225540();
+    battleFighterRumbleStop();
     if ((var_v0->unk2 <= 0) || (((var_v0->unk30 * 2) >> 0x1E) != 0)) {
         if (((var_v0->unk30 * 2) >> 0x1E) == 0) {
             *(u8 *) &var_v0->unk30 = (u8) ((*(u8 *) &var_v0->unk30 & 0xFF9F) | 0x20);

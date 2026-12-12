@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern u8 D_80164F40[];
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF38[];
 extern void obj158Main();
 
@@ -43,19 +43,19 @@ void obj158Init(void *arg0, void **arg1) {
     f32 temp_fv0;
     obj158Init_Inner *temp_v0;
 
-    func_80005F6C((s32) arg0, D_80164F40);
+    dobjCreateWrapper((s32) arg0, gSdataModelDobjDesc);
     gobjCollectDobjs((s32) arg0);
     dobjSetPriority(*arg1, 0x80000C00);
     ((obj158Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
     ((obj158Init_Outer *) *arg1)->unk30->unk24 = 0x400;
-    ((obj158Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &D_801BBBF0)[0xF32];
-    ((obj158Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &D_801BBBF0)[0xF33];
-    ((obj158Init_Outer *) *arg1)->unk30->unk4E = ((u8 *) &D_801BBBF0)[0xF34];
-    ((obj158Init_Outer *) *arg1)->unk30->unk4F = ((u8 *) &D_801BBBF0)[0xF35];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4E = ((u8 *) &gGameWork)[0xF34];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4F = ((u8 *) &gGameWork)[0xF35];
     if (((((obj158Init_Arg0 *) arg0)->unk38->unk10) >> 0x18) != 0) {
-        func_8012C89C((s32) arg0, 0, 0x52E, 3);
+        objSetDobjKindModel((s32) arg0, 0, 0x52E, 3);
     } else {
-        func_8012C89C((s32) arg0, 0, 0x52E, 4);
+        objSetDobjKindModel((s32) arg0, 0, 0x52E, 4);
     }
     ((obj158Init_Outer *) *arg1)->unk30->unk20 = 1.0f;
     temp_v0 = ((obj158Init_Outer *) *arg1)->unk30;

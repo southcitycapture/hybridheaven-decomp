@@ -1,10 +1,10 @@
 #include "context.h"
-extern void func_8001F75C(s32);
-extern void func_8001F6E4();
-extern s32 func_800113D0(s32 *, u16 *);
-extern void func_80011198(s32, s32);
-extern void func_80011140();
-extern s32 func_80126A0C(s32, s32, s32);
+extern void gobjClearPausable(s32);
+extern void gobjPauseOn();
+extern s32 motionClearHold(s32 *, u16 *);
+extern void motionResetBlend(s32, s32);
+extern void motionBlendToAll();
+extern s32 fileLoadThrottled(s32, s32, s32);
 extern s32 camera_create(u16);
 extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxGetStyle(u16);
@@ -13,7 +13,7 @@ extern s32 gobjCreateChild(s32, void *);
 extern void savePointStart();
 extern void playerItemReach();
 extern u8 D_80388954[];
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 extern struct playerItemWaitMotion_Struct2 D_80216B90;
 extern struct playerItemWaitMotion_Struct2 D_8038897C;
 extern struct playerItemWaitMotion_Struct2 D_80388994;
@@ -40,7 +40,7 @@ typedef struct playerItemStart_Vec {
     s32 unk8;
 } playerItemStart_Vec;
 
-#define G ((u8 *)&D_801BBBF0)
+#define G ((u8 *)&gGameWork)
 extern u16 D_80011140(s32, s32, playerItemStart_Vec, s32);
 #define CALL_80011140 D_80011140
 #define VEC(p) (*(playerItemStart_Vec *)(p))
@@ -51,8 +51,8 @@ void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
 
     sp = arg0->unk5C;
     if (G[0x182] == 0 && G[0x187] == 0) {
-        func_8001F75C(*(s32 *)(G + 0xDC));
-        func_8001F6E4();
+        gobjClearPausable(*(s32 *)(G + 0xDC));
+        gobjPauseOn();
         arg0->unk48 = 0.0f;
         arg0->unk2C |= 0xE0;
         arg0->unk44 = 0.0f;
@@ -62,10 +62,10 @@ void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
         D_8038A900 = 0;
         D_8038A908 = 0;
         D_8038A90A = 0;
-        if (func_80126A0C((s32)arg0, 0xC1, 0) != 0) {
-            func_800113D0(arg1, sp + 0x22);
+        if (fileLoadThrottled((s32)arg0, 0xC1, 0) != 0) {
+            motionClearHold(arg1, sp + 0x22);
             camera_create(0x10);
-            func_80011198(arg1, sp);
+            motionResetBlend(arg1, sp);
             if (itemObjIsBox(*(u16 *)(G + 0x244)) != 0) {
                 v = itemObjBoxGetStyle(*(u16 *)(G + 0x244));
                 if (v != 0) {

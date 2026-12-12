@@ -184,12 +184,12 @@ void humanoidMeasureBody(humanoidMeasureBody_StructA *arg0, humanoidMeasureBody_
 #undef N
 #undef func_8002FC20
 
-#define D_8008DA88 D_8008DA88__humanoidBuildSkeleton
+#define gProcDobjs gProcDobjs__humanoidBuildSkeleton
 #define gKindTable gKindTable__humanoidBuildSkeleton
 #define D_80171D8C D_80171D8C__humanoidBuildSkeleton
 #define D_8017BC50 D_8017BC50__humanoidBuildSkeleton
 #define D_8017BC58 D_8017BC58__humanoidBuildSkeleton
-#define D_801BBBF0 D_801BBBF0__humanoidBuildSkeleton
+#define gGameWork gGameWork__humanoidBuildSkeleton
 #define gHumanoidNodeDescs gHumanoidNodeDescs__humanoidBuildSkeleton
 #define D_801BCEA4 D_801BCEA4__humanoidBuildSkeleton
 #define gHumanoidNodeCmds gHumanoidNodeCmds__humanoidBuildSkeleton
@@ -198,7 +198,7 @@ void humanoidMeasureBody(humanoidMeasureBody_StructA *arg0, humanoidMeasureBody_
 #define gobjCollectDobjs gobjCollectDobjs__humanoidBuildSkeleton
 #define dobjCreateTree dobjCreateTree__humanoidBuildSkeleton
 #define motionReadJointKey motionReadJointKey__humanoidBuildSkeleton
-#define func_80126944 func_80126944__humanoidBuildSkeleton
+#define battleIsActive battleIsActive__humanoidBuildSkeleton
 #define humanoidFillTreeList humanoidFillTreeList__humanoidBuildSkeleton
 #define humanoidFillTreeList_Struct humanoidFillTreeList_Struct__humanoidBuildSkeleton
 #define humanoidInitNodeMotions humanoidInitNodeMotions__humanoidBuildSkeleton
@@ -300,15 +300,15 @@ typedef struct humanoidBuildSkeleton_StructGlobal {
 } humanoidBuildSkeleton_StructGlobal;
 extern humanoidBuildSkeleton_StructModel *gKindTable[];
 extern humanoidBuildSkeleton_StructModel *D_80171D8C;
-extern u8 D_801BBBF0[];
-#define G (*(humanoidBuildSkeleton_StructGlobal *)D_801BBBF0)
+extern u8 gGameWork[];
+#define G (*(humanoidBuildSkeleton_StructGlobal *)gGameWork)
 extern humanoidBuildSkeleton_StructCmd gHumanoidNodeCmds[];
 extern humanoidFillTreeList_Struct gHumanoidTreeList[];
 extern u8 D_8017BC50[];
 extern u8 D_8017BC58[];
 extern f32 D_801BCEA4;
-extern humanoidBuildSkeleton_StructObject *D_8008DA88[];
-extern s32 func_80126944(void);
+extern humanoidBuildSkeleton_StructObject *gProcDobjs[];
+extern s32 battleIsActive(void);
 extern void motionReadJointKey(humanoidInitNodeMotions_StructVector, u32, humanoidBuildSkeleton_StructOut *);
 extern void *resSegToAddr(u16, void *);
 extern s32 dobjCreateTree(s32, void *);
@@ -362,7 +362,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
         input->flags = 0x1000;
         break;
     default:
-        state = func_80126944();
+        state = battleIsActive();
         if (state != 0 && state == 1) {
             input->flags = 0x1000;
         } else {
@@ -441,7 +441,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
         return 1;
     }
     gobjCollectDobjs(arg0);
-    objs = D_8008DA88;
+    objs = gProcDobjs;
     objs[1]->p2C->flags |= 0x40000000;
     if (input->index14 == 0xFFFF) {
         values = NULL;
@@ -487,12 +487,12 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
 #undef DPRINT
 #undef input
 #undef i
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gKindTable
 #undef D_80171D8C
 #undef D_8017BC50
 #undef D_8017BC58
-#undef D_801BBBF0
+#undef gGameWork
 #undef gHumanoidNodeDescs
 #undef D_801BCEA4
 #undef gHumanoidNodeCmds
@@ -501,7 +501,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
 #undef gobjCollectDobjs
 #undef dobjCreateTree
 #undef motionReadJointKey
-#undef func_80126944
+#undef battleIsActive
 #undef humanoidFillTreeList
 #undef humanoidFillTreeList_Struct
 #undef humanoidInitNodeMotions
@@ -519,43 +519,43 @@ void humanoidBuildSkeletonDefault(s32 a0, s32 a1, s32 a2) {
 #undef humanoidBuildSkeleton
 
 
-typedef struct func_8013A1B4_StructVec {
+typedef struct humanoidSetNodesMotion_StructVec {
     s32 x, y, z;
-} func_8013A1B4_StructVec;
+} humanoidSetNodesMotion_StructVec;
 
-typedef struct func_8013A1B4_StructState {
+typedef struct humanoidSetNodesMotion_StructState {
     u8 pad0[0xD];
     u8 count;
     u8 padE[0xE];
-    func_8013A1B4_StructVec pos;
+    humanoidSetNodesMotion_StructVec pos;
     u8 pad28[0x4E];
     u8 flag;
-} func_8013A1B4_StructState;
+} humanoidSetNodesMotion_StructState;
 
-typedef struct func_8013A1B4_StructSub {
+typedef struct humanoidSetNodesMotion_StructSub {
     u8 pad0[0x5C];
-    func_8013A1B4_StructState *state;
-} func_8013A1B4_StructSub;
+    humanoidSetNodesMotion_StructState *state;
+} humanoidSetNodesMotion_StructSub;
 
-typedef struct func_8013A1B4_StructTransform {
+typedef struct humanoidSetNodesMotion_StructTransform {
     u8 pad0[0x5C];
-    func_8013A1B4_StructVec pos;
-} func_8013A1B4_StructTransform;
+    humanoidSetNodesMotion_StructVec pos;
+} humanoidSetNodesMotion_StructTransform;
 
-typedef struct func_8013A1B4_StructObject {
+typedef struct humanoidSetNodesMotion_StructObject {
     u8 pad0[0x18];
-    func_8013A1B4_StructSub *sub;
+    humanoidSetNodesMotion_StructSub *sub;
     u8 pad1C[0x10];
-    func_8013A1B4_StructTransform *transform;
-} func_8013A1B4_StructObject;
+    humanoidSetNodesMotion_StructTransform *transform;
+} humanoidSetNodesMotion_StructObject;
 
-void func_8013A1B4(arg0, arg1, arg4)
-    func_8013A1B4_StructObject **arg0;
-    func_8013A1B4_StructVec arg1;
+void humanoidSetNodesMotion(arg0, arg1, arg4)
+    humanoidSetNodesMotion_StructObject **arg0;
+    humanoidSetNodesMotion_StructVec arg1;
     u32 arg4;
 {
-    func_8013A1B4_StructSub *sub;
-    func_8013A1B4_StructState *state;
+    humanoidSetNodesMotion_StructSub *sub;
+    humanoidSetNodesMotion_StructState *state;
     u8 count;
     u8 i;
 
@@ -578,16 +578,16 @@ void func_8013A1B4(arg0, arg1, arg4)
 }
 
 
-typedef struct func_8013A28C_Struct {
+typedef struct humanoidSetBodyMotion_Struct {
     s32 x;
     s32 y;
     s32 z;
-} func_8013A28C_Struct;
+} humanoidSetBodyMotion_Struct;
 
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 
-void func_8013A28C(s32 a0, func_8013A28C_Struct a1) {
-    func_8013A1B4(a0, a1, 0x3FFFF);
+void humanoidSetBodyMotion(s32 a0, humanoidSetBodyMotion_Struct a1) {
+    humanoidSetNodesMotion(a0, a1, 0x3FFFF);
 }
 
 typedef struct modelDebugMotionKeys_Struct {
@@ -597,45 +597,45 @@ typedef struct modelDebugMotionKeys_Struct {
     f32 unk8;
 } modelDebugMotionKeys_Struct;
 
-typedef struct func_8013A2E0_Struct {
+typedef struct humanoidSetAllMotion_Struct {
     s32 x;
     s32 y;
     s32 z;
-} func_8013A2E0_Struct;
+} humanoidSetAllMotion_Struct;
 
 
-void func_8013A2E0(s32 a0, struct modelDebugMotionKeys_Struct arg1) {
-    func_8013A1B4(a0, *(func_8013A2E0_Struct *)&arg1, 0xFFFFFF);
+void humanoidSetAllMotion(s32 a0, struct modelDebugMotionKeys_Struct arg1) {
+    humanoidSetNodesMotion(a0, *(humanoidSetAllMotion_Struct *)&arg1, 0xFFFFFF);
 }
 
-#define gKindTable gKindTable__func_8013A334
-#define D_8017BCC0 D_8017BCC0__func_8013A334
-#define resSegToAddr resSegToAddr__func_8013A334
-#define mathMtxLToF mathMtxLToF__func_8013A334
+#define gKindTable gKindTable__humanoidGetNodePos
+#define D_8017BCC0 D_8017BCC0__humanoidGetNodePos
+#define resSegToAddr resSegToAddr__humanoidGetNodePos
+#define mathMtxLToF mathMtxLToF__humanoidGetNodePos
 
 
-typedef struct func_8013A334_StructObj {
+typedef struct humanoidGetNodePos_StructObj {
     u8 pad[0x1C];
     f32 *matrix;
     u8 pad20[0xC];
     f32 *position;
-} func_8013A334_StructObj;
-typedef struct func_8013A334_StructInput {
+} humanoidGetNodePos_StructObj;
+typedef struct humanoidGetNodePos_StructInput {
     u8 pad[0xE];
     u16 id;
     s32 index;
-} func_8013A334_StructInput;
-typedef struct func_8013A334_StructData {
+} humanoidGetNodePos_StructInput;
+typedef struct humanoidGetNodePos_StructData {
     u16 *id;
     Vec3f **vectors;
-} func_8013A334_StructData;
-extern func_8013A334_StructData *gKindTable[];
+} humanoidGetNodePos_StructData;
+extern humanoidGetNodePos_StructData *gKindTable[];
 extern Vec3f D_8017BCC0;
 extern Vec3f *resSegToAddr(u16, Vec3f *, Vec3f *, u16);
 extern void mathMtxLToF(void *, f32 *);
 
-Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
-    func_8013A334_StructData *data;
+Vec3f *humanoidGetNodePos(Vec3f *arg0, humanoidGetNodePos_StructObj **arg1, humanoidGetNodePos_StructInput *arg2, u16 arg3) {
+    humanoidGetNodePos_StructData *data;
     Vec3f **vecs;
     Vec3f *base;
     f32 matrix[4][4];
@@ -678,12 +678,12 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
 
 #define D_800692B0 D_800692B0__modelDebugStickMove
 #define D_801BBE22 D_801BBE22__modelDebugStickMove
-#define func_8001EAD0 func_8001EAD0__modelDebugStickMove
-#define func_8001EB64 func_8001EB64__modelDebugStickMove
-#define func_8001EF38 func_8001EF38__modelDebugStickMove
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+#define mathSinTbl13 mathSinTbl13__modelDebugStickMove
+#define mathCosTbl13 mathCosTbl13__modelDebugStickMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__modelDebugStickMove
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern u8 D_800692B0[];
 extern s16 D_801BBE22;
 
@@ -704,19 +704,19 @@ typedef struct modelDebugStickMove_Struct2 {
 
 #undef D_800692B0
 #undef D_801BBE22
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #define D_800692B0 D_800692B0__modelDebugStickMove_71600716
 #define D_801BBE22 D_801BBE22__modelDebugStickMove_71600716
-#define func_8001EAD0 func_8001EAD0__modelDebugStickMove_71600716
-#define func_8001EB64 func_8001EB64__modelDebugStickMove_71600716
-#define func_8001EF38 func_8001EF38__modelDebugStickMove_71600716
+#define mathSinTbl13 mathSinTbl13__modelDebugStickMove_71600716
+#define mathCosTbl13 mathCosTbl13__modelDebugStickMove_71600716
+#define mathAtan2Tbl13 mathAtan2Tbl13__modelDebugStickMove_71600716
 #define modelDebugStickMove_Struct modelDebugStickMove_Struct__modelDebugStickMove_71600716
 #define modelDebugStickMove_Struct2 modelDebugStickMove_Struct2__modelDebugStickMove_71600716
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32, s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32, s16);
 extern u8 D_800692B0[];
 extern s16 D_801BBE22;
 
@@ -752,10 +752,10 @@ void modelDebugStickMove(s32 arg0, u16 arg1) {
     fa0 = -p->unk1CA / 20;
     fa1 = p->unk1CC / 20;
     if (((fa0 < 0.0f) ? -fa0 : fa0) >= 1.0 || ((fa1 < 0.0f) ? -fa1 : fa1) >= 1.0) {
-    v1->unk12 = func_8001EF38(fa0, fa1, a2);
+    v1->unk12 = mathAtan2Tbl13(fa0, fa1, a2);
     v1->unk12 = v1->unk12 + a2;
-    s = func_8001EAD0(a2);
-    fv0 = func_8001EB64(a2);
+    s = mathSinTbl13(a2);
+    fv0 = mathCosTbl13(a2);
     x = (fa1 * s + fa0 * fv0) / 1.0f;
     y = (fa1 * fv0 - fa0 * s) / 1.0f;
     v1->unk4 = v1->unk4 + x;
@@ -764,21 +764,21 @@ void modelDebugStickMove(s32 arg0, u16 arg1) {
 }
 #undef D_800692B0
 #undef D_801BBE22
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef modelDebugStickMove_Struct
 #undef modelDebugStickMove_Struct2
 #define D_800692B0 D_800692B0__modelDebugStickMove
 #define D_801BBE22 D_801BBE22__modelDebugStickMove
-#define func_8001EAD0 func_8001EAD0__modelDebugStickMove
-#define func_8001EB64 func_8001EB64__modelDebugStickMove
-#define func_8001EF38 func_8001EF38__modelDebugStickMove
+#define mathSinTbl13 mathSinTbl13__modelDebugStickMove
+#define mathCosTbl13 mathCosTbl13__modelDebugStickMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__modelDebugStickMove
 #undef D_800692B0
 #undef D_801BBE22
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 
 
 
@@ -821,7 +821,7 @@ extern u8 D_8018DF68[];
 #define D_801636B0 D_801636B0__modelDebugMotionKeys
 #define D_801636E6 D_801636E6__modelDebugMotionKeys
 #define D_801636EC D_801636EC__modelDebugMotionKeys
-#define func_8013A2E0 func_8013A2E0__modelDebugMotionKeys
+#define humanoidSetAllMotion humanoidSetAllMotion__modelDebugMotionKeys
 #define modelDebugMotionKeys_Arg0 modelDebugMotionKeys_Arg0__modelDebugMotionKeys
 #define modelDebugMotionKeys_Entry modelDebugMotionKeys_Entry__modelDebugMotionKeys
 #define modelDebugMotionKeys_Input modelDebugMotionKeys_Input__modelDebugMotionKeys
@@ -854,7 +854,7 @@ typedef struct modelDebugMotionKeys_Arg0 {
     s32 unk0;
     modelDebugMotionKeys_Sub1 *unk4;
 } modelDebugMotionKeys_Arg0;
-extern void func_8013A2E0();
+extern void humanoidSetAllMotion();
 extern modelDebugMotionKeys_Input D_80089474;
 extern modelDebugMotionKeys_Entry D_801636B0[];
 extern modelDebugMotionKeys_Entry D_801636E6[];
@@ -864,7 +864,7 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
     u16 count;
     s32 i;
     modelDebugMotionKeys_Entry *p;
-extern void func_8013A28C();
+extern void humanoidSetBodyMotion();
 
     id = (u16)((arg1->x & 0xFFFF0000) >> 16);
     if (D_80089474.buttons & 0x1000) {
@@ -880,7 +880,7 @@ extern void func_8013A28C();
         }
         arg1->x = D_801636B0[i].id << 16;
         arg1->unk4 = 0;
-        func_8013A28C(arg0, *arg1);
+        humanoidSetBodyMotion(arg0, *arg1);
         id = (u16)((arg1->x & 0xFFFF0000) >> 16);
     }
     p = D_801636B0;
@@ -897,7 +897,7 @@ extern void func_8013A28C();
             arg1->x = (id << 16) | (count - 1);
         }
         arg1->unk4 = 0;
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     } else if (D_80089474.buttons & 0x400) {
         if ((arg1->x & 0xFFFF) < count - 1) {
             arg1->x++;
@@ -905,7 +905,7 @@ extern void func_8013A28C();
             arg1->x = id << 16;
         }
         arg1->unk4 = 0;
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 0x10) {
         arg1->unk6 ^= 2;
@@ -930,44 +930,44 @@ extern void func_8013A28C();
         } else if (D_80089474.buttons & 0x100) {
             arg1->unk4++;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 2) {
         if (arg1->unk8 > 0.0f) {
             arg1->unk8 -= 0.015625;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     } else if (D_80089474.buttons & 1) {
         if (arg1->unk8 <= 0.0f) {
             arg1->unk8 = 0.00390625f;
         } else if (arg1->unk8 > 0.0f) {
             arg1->unk8 += 0.015625;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 8) {
         if (arg1->unk8 > 0.0f) {
             arg1->unk8 *= 0.5;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     } else if (D_80089474.buttons & 4) {
         if (arg1->unk8 <= 0.0f) {
             arg1->unk8 = 0.00390625f;
         } else if (arg1->unk8 > 0.0f) {
             arg1->unk8 = 2.0 * arg1->unk8;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 0x2000) {
         arg1->unk8 = 1.0f;
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
 }
 #undef D_80089474
 #undef D_801636B0
 #undef D_801636E6
 #undef D_801636EC
-#undef func_8013A2E0
+#undef humanoidSetAllMotion
 #undef modelDebugMotionKeys_Arg0
 #undef modelDebugMotionKeys_Entry
 #undef modelDebugMotionKeys_Input
@@ -975,7 +975,7 @@ extern void func_8013A28C();
 #undef modelDebugMotionKeys_Sub2
 
 
-extern u16 func_80010550(u32 **, void *);
+extern u16 motionPlay(u32 **, void *);
 #define modelDebugStickMove modelDebugStickMove__decl413
 extern void modelDebugStickMove(s32, s32);
 
@@ -988,7 +988,7 @@ void modelDebugMain(modelDebugMain_Struct *arg0, s32 arg1) {
     s32 temp_a2;
 
     temp_a2 = arg0->unk5C;
-    func_80010550(arg1, temp_a2);
+    motionPlay(arg1, temp_a2);
     modelDebugMotionKeys((modelDebugMotionKeys_Arg0 *)arg1, (modelDebugMotionKeys_Struct *)(temp_a2 + 0x1C));
     modelDebugStickMove(arg1, 0);
 }

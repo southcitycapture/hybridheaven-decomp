@@ -7,8 +7,8 @@ typedef struct obj022InitMotion_Struct {
     s32 unk8;
 } obj022InitMotion_Struct;
 extern obj022InitMotion_Struct D_8021B018;
-extern s32 func_80010550();
-extern s32 func_8013A1B4();
+extern s32 motionPlay();
+extern s32 humanoidSetNodesMotion();
 extern void (*D_80216D10[])(void *, s32);
 s32 func_801DBE94(void *arg0, s32 arg1);
 typedef struct obj022SetTargetHome_SubStruct {
@@ -212,8 +212,8 @@ void obj022Kind4Setup(obj022Kind4Setup_Struct *arg0, s32 arg1)
         break;
     case 7:
         arg0->field93 = 0;
-        func_8013A1B4(arg1, D_80216E7C, 0x1FFFFF);
-        func_80010550(arg1, sub);
+        humanoidSetNodesMotion(arg1, D_80216E7C, 0x1FFFFF);
+        motionPlay(arg1, sub);
         arg0->callback = obj022Kind4Stand;
         break;
     case 8:

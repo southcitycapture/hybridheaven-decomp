@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF38[];
 extern struct a05S04DemoWaitBattle_StructGlobal *D_8025DDB0;
 struct obj085Init_StructG {
@@ -19,7 +19,7 @@ struct obj085Init_StructG {
     u8 padF2F[3];
     u8 unkF32, unkF33, unkF34, unkF35;
 };
-extern struct obj085Init_StructG D_801BBBF0;
+extern struct obj085Init_StructG gGameWork;
 struct obj084Init_StructG {
     u8 pad0[0x32];
     s16 unk32;
@@ -38,17 +38,17 @@ struct obj084Init_StructG {
     u8 padF2F[3];
     u8 unkF32, unkF33, unkF34, unkF35;
 };
-#define G (*(struct obj084Init_StructG *)&D_801BBBF0)
+#define G (*(struct obj084Init_StructG *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_80126CC0(void *, void *);
-extern u8 func_80126EAC[];
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_801339D0(s32);
-extern s32 func_80133A24(u16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 objStructStart(void *, void *);
+extern u8 objCommonDestruct[];
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void evtFlagClear(s32);
+extern s32 evtFlagTest(u16);
 extern void *a05DemoCreateChild(f32, f32, f32, s32, s32, s32, s32, s32);
 struct obj084Init_Sq { s32 a, b, c, d; };
 struct obj084Init_StructO {
@@ -80,15 +80,15 @@ extern void a05S04DemoIdle(s32 arg0, s32 arg1);
 void obj086Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1) {
     struct obj084Init_Sq sp38;
 
-    if (func_80133A24(0x12A) != 0) {
-        func_801339D0(0x12A);
+    if (evtFlagTest(0x12A) != 0) {
+        evtFlagClear(0x12A);
         G.unk32 = 0x12AA;
         G.unk198 = -260.0f;
         G.unk19C = 0.0f;
         G.unk1A0 = -452.0f;
     }
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        sp38 = *(struct obj084Init_Sq *)D_80164F40;
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        sp38 = *(struct obj084Init_Sq *)gSdataModelDobjDesc;
         sp38.b = 0x80000900;
         dobjCreate(arg0, &sp38);
         gobjCollectDobjs(arg0);
@@ -96,12 +96,12 @@ void obj086Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unk94 = 0.0f;
         arg0->unk98 = (-349.0f);
         arg0->unk9C = 0x12AA;
-        func_8012C89C(arg0, 0, 0x30A, 0);
+        objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
         arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
-        arg1->unk0->unk30->unk4 = func_8001EB64(arg0->unk9C) * 46.0 + arg0->unk90;
+        arg1->unk0->unk30->unk4 = mathCosTbl13(arg0->unk9C) * 46.0 + arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
-        arg1->unk0->unk30->unkC = arg0->unk98 - func_8001EAD0(arg0->unk9C) * 46.0;
+        arg1->unk0->unk30->unkC = arg0->unk98 - mathSinTbl13(arg0->unk9C) * 46.0;
         arg1->unk0->unk30->unk12 = arg0->unk9C;
         arg1->unk0->unk30->unk4C = G.unkF32;
         arg1->unk0->unk30->unk4D = G.unkF33;
@@ -131,7 +131,7 @@ void obj086Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unkA4 = -205.0f;
         arg0->unkA8 = (-355.0f);
         D_8025DDB0 = a05DemoCreateChild(-264.0f, 0.0f, -459.0f, 0x12AA, 0x11A, 0x12A, 0x116, 0x2A);
-        if (func_80133A24(0x11A) == 0) {
+        if (evtFlagTest(0x11A) == 0) {
             gobjSetMidProc(arg0, a05S04DemoCamLine227);
             return;
         }

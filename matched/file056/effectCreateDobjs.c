@@ -72,8 +72,8 @@ typedef struct {
 } effectCreateDobjs_Node;
 
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_80146088();
-extern effectCreateDobjs_Node *D_8008DA88[];
+extern s32 dobjCreateCount();
+extern effectCreateDobjs_Node *gProcDobjs[];
 extern u8 D_80388770[];
 extern effectCreateDobjs_Struct10 D_80388814;
 extern u8 D_80388878[];
@@ -127,7 +127,7 @@ s32 effectCreateDobjs(effectCreateDobjs_Obj *arg0, u16 arg1, s32 arg2, s32 arg3)
         *s3 = D_80388814;
         s3->unk8 = 0x1000;
         s3->unkC = s0;
-        ret += func_80146088(arg0, s3, arg3);
+        ret += dobjCreateCount(arg0, s3, arg3);
         i++;
         s0++;
         s3++;
@@ -135,7 +135,7 @@ s32 effectCreateDobjs(effectCreateDobjs_Obj *arg0, u16 arg1, s32 arg2, s32 arg3)
     }
     gobjCollectDobjs(arg0);
     for (i = 0; i < arg0->unk94; i++) {
-        effectCreateDobjs_Gfx *g = D_8008DA88[i]->unk30;
+        effectCreateDobjs_Gfx *g = gProcDobjs[i]->unk30;
 
         g->unk30 = a3;
         g->unk48 = arg0->unk78;

@@ -15,7 +15,7 @@ struct roomGetAreaRoomCode_StructC {
     u8 pad6[0x4A];
     struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern struct roomGetAreaRoomCode_StructC gGameWork;
 s32 colFilterCamAvoid(s32 arg0);
 extern void (*gColSurfaceFilter)(void);
 extern void colFilterAnyHit();
@@ -77,7 +77,7 @@ typedef struct colPointTestMovingCore_StructG {
     colPointTestMovingCore_StructN *unk38C;
 } colPointTestMovingCore_StructG;
 
-#define G_ ((colPointTestMovingCore_StructG *)&D_801BBBF0)
+#define G_ ((colPointTestMovingCore_StructG *)&gGameWork)
 
 extern f32 D_801BBF50;
 extern f32 D_801BBF54;
@@ -87,8 +87,8 @@ extern f32 D_801BBF6C;
 extern f32 D_801BBF70;
 extern f32 D_801BBF74;
 extern f32 D_801BBF78;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void colPushOutOfPlane(colHitPointBackoff_Struct *, f32 *, f32 *, f32 *);
 
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
@@ -157,12 +157,12 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
                 px = n->px;
                 py = n->py;
                 pz = n->pz;
-                sx = func_8001EAD0(-n->rx);
-                cx = func_8001EB64(-n->rx);
-                sy = func_8001EAD0(-n->ry);
-                cy = func_8001EB64(-n->ry);
-                sz = func_8001EAD0(-n->rz);
-                cz = func_8001EB64(-n->rz);
+                sx = mathSinTbl13(-n->rx);
+                cx = mathCosTbl13(-n->rx);
+                sy = mathSinTbl13(-n->ry);
+                cy = mathCosTbl13(-n->ry);
+                sz = mathSinTbl13(-n->rz);
+                cz = mathCosTbl13(-n->rz);
                 m00 = cz * cy;
                 m01 = -sz * cy;
                 m10 = sz * cx + cz * sy * sx;
@@ -178,25 +178,25 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
                 ly = dx * m10 + dy * m11 + dz * m12;
                 lz = dx * m20 + dy * m21 + dz * m22;
 
-                sx = func_8001EAD0(rx);
-                cx = func_8001EB64(rx);
-                sy = func_8001EAD0(ry);
-                cy = func_8001EB64(ry);
-                sz = func_8001EAD0(rz);
-                cz = func_8001EB64(rz);
+                sx = mathSinTbl13(rx);
+                cx = mathCosTbl13(rx);
+                sy = mathSinTbl13(ry);
+                cy = mathCosTbl13(ry);
+                sz = mathSinTbl13(rz);
+                cz = mathCosTbl13(rz);
                 wx = cy * cz * lx + (sx * sy * cz - cx * sz) * ly + (cx * sy * cz + sx * sz) * lz + bx;
                 wy = cy * sz * lx + (sx * sy * sz + cx * cz) * ly + (cx * sy * sz - sx * cz) * lz + by;
                 wz = -sy * lx + sx * cy * ly + cx * cy * lz + bz;
 
                 t = -rx;
-                sx = func_8001EAD0(t);
-                cx = func_8001EB64(t);
+                sx = mathSinTbl13(t);
+                cx = mathCosTbl13(t);
                 t = -ry;
-                sy = func_8001EAD0(t);
-                cy = func_8001EB64(t);
+                sy = mathSinTbl13(t);
+                cy = mathCosTbl13(t);
                 t = -rz;
-                sz = func_8001EAD0(t);
-                cz = func_8001EB64(t);
+                sz = mathSinTbl13(t);
+                cz = mathCosTbl13(t);
 
                 *(s32 *)s1.pad0 = n->unk74;
                 m00 = cz * cy;
@@ -246,12 +246,12 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
                         nz = s2.f2C;
                         colHitPointBackoff(&s1, &ox, &oy, &oz);
                     }
-                    sx = func_8001EAD0(rx);
-                    cx = func_8001EB64(rx);
-                    sy = func_8001EAD0(ry);
-                    cy = func_8001EB64(ry);
-                    sz = func_8001EAD0(rz);
-                    cz = func_8001EB64(rz);
+                    sx = mathSinTbl13(rx);
+                    cx = mathCosTbl13(rx);
+                    sy = mathSinTbl13(ry);
+                    cy = mathCosTbl13(ry);
+                    sz = mathSinTbl13(rz);
+                    cz = mathCosTbl13(rz);
 
                     m00 = cy * cz;
                     m01 = sx * sy * cz - cx * sz;

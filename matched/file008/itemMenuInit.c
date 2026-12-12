@@ -60,7 +60,7 @@ void itemMenuInit(itemMenuInit_Obj *arg0, pauseMenuUpdateHighlight_Struct **arg1
         dobjCreateSprite(arg0, &sp4F, 0x66, 0x4C, 0x1E, 8, 8, 0, 0, 0xFF, 0x209, 6);
         gobjSetLastDobjColors(arg0, 0x1A, 3);
         dobjCreateSprite(arg0, &sp4F, 0x26, 0x57, 0x1E, 0x10, 8, 0, 0, 0xFF, 0x21C, 7);
-        func_8001B204(2, 0x69, 0x19, D_8018FB1C);
+        msgPrintf(2, 0x69, 0x19, D_8018FB1C);
         dobjCreateFillRect(arg0, &sp4F, 0xA0, 0x8F, 0x84, 0x3D, 2, 0, 0, 0, 0x50);
         D_801BBD58 = 2;
         itemMenuApplyLightDir();

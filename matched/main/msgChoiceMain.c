@@ -1,6 +1,6 @@
 #include "common.h"
 #ifndef LP
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 #endif
 extern void *D_80044124[];

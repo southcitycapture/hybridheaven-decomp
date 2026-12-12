@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void battleShowStatusMarks(void) {
-    D_801BBBF0[0x71C] = D_801BBBF0[0x71C] & 0xEF;
-    D_801BBBF0[0xAB8] = D_801BBBF0[0xAB8] & 0xEF;
+    gGameWork[0x71C] = gGameWork[0x71C] & 0xEF;
+    gGameWork[0xAB8] = gGameWork[0xAB8] & 0xEF;
 }

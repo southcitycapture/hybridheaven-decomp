@@ -7,7 +7,7 @@ typedef struct {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuMachineMan1AttackThink_StructG;
-extern cpuMachineMan1AttackThink_StructG D_801BBBF0;
+extern cpuMachineMan1AttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -47,31 +47,31 @@ typedef struct {
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
 } cpuMachineMan1AttackThink_StructA;
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 
 void cpuMachineMan1AttackThink(cpuMachineMan1AttackThink_StructA *arg0, s32 arg1) {
     cpuMachineMan1AttackThink_StructP *p;
     cpuMachineMan1AttackThink_StructP *q;
     u32 f;
 
-    p = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuMachineMan1AttackThink_StructP *)D_801BC03C : (cpuMachineMan1AttackThink_StructP *)D_801BC3D8;
-    q = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuMachineMan1AttackThink_StructP *)D_801BC3D8 : (cpuMachineMan1AttackThink_StructP *)D_801BC03C;
+    p = (gGameWork.unkDC == arg0->unkC) ? (cpuMachineMan1AttackThink_StructP *)D_801BC03C : (cpuMachineMan1AttackThink_StructP *)D_801BC3D8;
+    q = (gGameWork.unkDC == arg0->unkC) ? (cpuMachineMan1AttackThink_StructP *)D_801BC3D8 : (cpuMachineMan1AttackThink_StructP *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuMachineMan1ChooseAttack(arg0, p, q);
         arg0->unkA8 = 0;
         return;
     }
-    if ((p->u30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((p->u30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuMachineMan1AttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, p, q) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, p, q) != 0) {
         arg0->unk91 = 0;
         cpuMachineMan1ChooseAttack(arg0, p, q);
         return;
@@ -89,14 +89,14 @@ void cpuMachineMan1AttackThink(cpuMachineMan1AttackThink_StructA *arg0, s32 arg1
         cpuMachineMan1ChooseAttack(arg0, p, q);
         return;
     }
-    if (D_801BBBF0.unkB90 > 30.0f) {
+    if (gGameWork.unkB90 > 30.0f) {
         if ((arg0->unk9A == 0) && (q->unk396 == 0)) {
             arg0->unk9A |= 0x100;
             cpuMachineMan1ChooseAttack(arg0, p, q);
             return;
         }
     }
-    if (D_801BBBF0.unkB90 <= 25.0f) {
+    if (gGameWork.unkB90 <= 25.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A ^= 0x100;
             cpuMachineMan1ChooseAttack(arg0, p, q);

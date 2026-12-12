@@ -18,13 +18,13 @@ struct cpuAceKillerChooseAttack_Struct {
     u8 unk2D9;
 };
 
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, u8);
 extern s32 battleRand(s32);
 
 void cpuAceKillerChooseAttack(struct cpuAceKillerChooseAttack_Struct *arg0, struct cpuAceKillerChooseAttack_Struct *arg1, struct cpuAceKillerChooseAttack_Struct *arg2) {
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = arg0->unk9A | 8;
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;

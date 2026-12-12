@@ -9,17 +9,17 @@ typedef struct { u8 pad[0x94]; f32 f94; f32 f98; f32 f9C; } fxPoolType28Init_Str
 
 extern u8 D_80388E98[];
 extern f32 D_80389B28;
-extern void func_8012D918();
+extern void dobjSetSegFromKind();
 
 void fxPoolType28Init(fxPoolType28Init_StructC *arg0, fxPoolType28Init_StructA **arg1) {
     struct fxPoolType6Init_Struct16 sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.b = 0x80000600;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x4B4, 0);
-    func_8012D918(arg0, 0x4B4, 1, 0, 0);
+    objSetDobjKindModel(arg0, 0, 0x4B4, 0);
+    dobjSetSegFromKind(arg0, 0x4B4, 1, 0, 0);
     (*arg1)->p30->i24 = 0x300;
     (*arg1)->p30->i30 = (s32)D_80388E98 | 0x40000000;
     (*arg1)->p30->f4 = arg0->f94;

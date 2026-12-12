@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80133A24(u32);
+extern s32 evtFlagTest(u32);
 
 typedef struct obj022CounterIsSet_SubStruct {
     u8 pad0[0x10];
@@ -13,7 +13,7 @@ typedef struct obj022CounterIsSet_Struct {
 } obj022CounterIsSet_Struct;
 
 s32 obj022CounterIsSet(obj022CounterIsSet_Struct *arg0) {
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10) != 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10) != 0) {
         return 1;
     }
     return 0;

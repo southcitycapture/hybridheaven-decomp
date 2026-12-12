@@ -11,7 +11,7 @@ struct demo20Cut0Task3Thread3Act2_StructOuter {
 extern struct demo20Cut0Task3Thread3Act2_StructOuter *D_8038D8D0;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 void *demoGetTask(s32 arg0);
 extern u8 func_8038D830[];
 
@@ -79,15 +79,15 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     anim = func_8038D830 + 0x5C;
     dobjCreate(HANDLE, anim);
     gobjCollectDobjs(HANDLE);
-    func_8012C89C(HANDLE, 0, 0x466, 2);
-    func_8012C89C(HANDLE, 1, 0x466, 3);
-    func_8012C89C(HANDLE, 2, 0x466, 4);
-    func_8012C89C(HANDLE, 3, 0x466, 5);
-    func_8012C89C(HANDLE, 4, 0x469, 0);
-    func_8012C89C(HANDLE, 5, 0x469, 0);
-    func_8012C89C(HANDLE, 6, 0x468, 0);
-    func_8012C89C(HANDLE, 7, 0x465, 0);
-    func_8012C89C(HANDLE, 8, 0x466, 6);
+    objSetDobjKindModel(HANDLE, 0, 0x466, 2);
+    objSetDobjKindModel(HANDLE, 1, 0x466, 3);
+    objSetDobjKindModel(HANDLE, 2, 0x466, 4);
+    objSetDobjKindModel(HANDLE, 3, 0x466, 5);
+    objSetDobjKindModel(HANDLE, 4, 0x469, 0);
+    objSetDobjKindModel(HANDLE, 5, 0x469, 0);
+    objSetDobjKindModel(HANDLE, 6, 0x468, 0);
+    objSetDobjKindModel(HANDLE, 7, 0x465, 0);
+    objSetDobjKindModel(HANDLE, 8, 0x466, 6);
     ITEMS[0]->unk30->unk4 = 0.0f;
     ITEMS[0]->unk30->unk8 = 0.0f;
     ITEMS[0]->unk30->unkC = 0.0f;

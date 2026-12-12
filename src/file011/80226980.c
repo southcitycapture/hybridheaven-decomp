@@ -38,11 +38,11 @@ u8 battleGaugeOpponentVisible(void) {
 }
 
 
-s32 func_80126944();                                /* extern */
+s32 battleIsActive();                                /* extern */
 extern u16 D_801BBC1C;
 
 void battleGaugeUpdateOpponentVisible(void) {
-    if (func_80126944() == 1) {
+    if (battleIsActive() == 1) {
         D_802407DA = 0;
     }
     if ((D_801BBC1C == 0xA) || (D_801BBC1C == 0xB)) {
@@ -79,7 +79,7 @@ const u8 D_8023F070[0x20] =
     "err = %d\n\000\000\000"
     "gauge objects %d\n\000\000";
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 extern u8 gobjCollectDobjs(s32);
 extern void dobjSetPaletteColor(void *, s32);
@@ -143,10 +143,10 @@ u8 battleGaugeCreateParts(s32 arg0, s32 *arg1, u8 *arg2) {
     } while (i < 4);
     if (gameIsBattleMode() == 0) {
         g[6] = *arg2;
-        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(D_801BBBF0 + 0x44E), 0x193, 0x2D);
+        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(gGameWork + 0x44E), 0x193, 0x2D);
         *arg2 = *arg2 + 4;
         g[7] = *arg2;
-        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(D_801BBBF0 + 0x44C), 0x1BB, 0x2D);
+        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(gGameWork + 0x44C), 0x1BB, 0x2D);
         *arg2 += 4;
     }
     if (gameIsBattleMode() != 0) {
@@ -338,7 +338,7 @@ typedef struct battleGaugeUpdatePowerStocks_Ent {
     u8 unk22;
 } battleGaugeUpdatePowerStocks_Ent;
 
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 D_802407D0[][5];
 #define T2 ((u8 (*)[4])D_802407C8)
 
@@ -350,7 +350,7 @@ void battleGaugeUpdatePowerStocks(u8 *arg0, battleGaugeUpdatePowerStocks_Ent **a
     u16 *sp4C;
     s8 i;
 
-    if (arg2 == (battleGaugeUpdatePowerStocks_Struct *)(D_801BBBF0 + 0x44C)) {
+    if (arg2 == (battleGaugeUpdatePowerStocks_Struct *)(gGameWork + 0x44C)) {
         s7 = ((u8 *)&gHudGaugeEased)[0x22];
         sp54 = arg0 + 0x98;
         sp50 = arg0 + 0x9A;
@@ -367,9 +367,9 @@ void battleGaugeUpdatePowerStocks(u8 *arg0, battleGaugeUpdatePowerStocks_Ent **a
     if (arg2->unk4C >= i * 0x64 + 0x64) {
         if (D_802407D0[s5][i] == 0) {
             if (s5 == 0) {
-                func_80020744(0x3BE);
+                sndPlay2(0x3BE);
             } else if (s5 == 1 && (D_801BBC1C == 0xA || D_801BBC1C == 0xB)) {
-                func_80020744(0x3BE);
+                sndPlay2(0x3BE);
             }
             D_802407D0[s5][i] = 1;
         }
@@ -566,7 +566,7 @@ void battleGaugeUpdateFighter(void *arg0, void *arg1, void *arg2) {
     s8 sp2D;
     u8 *table;
 
-    if (arg2 == (void *)((s32) D_801BBBF0 + 0x44C)) {
+    if (arg2 == (void *)((s32) gGameWork + 0x44C)) {
         table = TABLE_80227D44;
         sp3C = list[table[1]];
         sp38 = list[table[2]];
@@ -726,7 +726,7 @@ void battleGaugeSyncPowerStocks(void *arg0) {
     u8 i;
     s32 k;
 
-    if (arg0 == D_801BBBF0 + 0x44C) {
+    if (arg0 == gGameWork + 0x44C) {
         k = 0;
     } else {
         k = 1;
@@ -773,17 +773,17 @@ void battleGaugeShowPowerStocks(u8 *arg0, u8 *arg1) {
     u8 *d;
 
     d = arg1 - 0x44C;
-    if (d == D_801BBBF0) {
+    if (d == gGameWork) {
         a2 = ((u8 *)&D_801BEC68)[0x1A];
     } else {
         a2 = ((u8 *)&D_801BEC68)[0x1B];
     }
-    if (d == D_801BBBF0) {
+    if (d == gGameWork) {
         t0 = ((u8 *)&D_801BEC68)[0x1C];
     } else {
         t0 = ((u8 *)&D_801BEC68)[0x1D];
     }
-    if (d == D_801BBBF0) {
+    if (d == gGameWork) {
         a1 = 1;
     } else {
         a1 = battleGaugeOpponentVisible();
@@ -831,7 +831,7 @@ extern u8 battleGaugeCreateParts(void *, s32, s8 *);
 extern void battleGaugeSyncPowerStocks(void *);
 extern u8 battleGaugeDelay[];
 
-#define H(o) (*(s16 *)(D_801BBBF0 + (o)))
+#define H(o) (*(s16 *)(gGameWork + (o)))
 
 #undef gHudGaugeEased
 #undef battleGaugeSetOpponentPartsVisible
@@ -878,7 +878,7 @@ struct battleGaugeInit_StructState {
     u8 pad[0x44C];
     struct battleGaugeInit_StructFighter fighter[2];
 };
-#define BS ((struct battleGaugeInit_StructState *)D_801BBBF0)
+#define BS ((struct battleGaugeInit_StructState *)gGameWork)
 
 void battleGaugeInit(u8 *arg0, s32 arg1)
 {
@@ -1113,7 +1113,7 @@ void battleGaugeSlideIn(struct battleGaugeSlideIn_Struct *arg0, struct battleGau
 
 #define gHudGaugeEased gHudGaugeEased__battleGaugeMain
 #define battleGaugeShowPowerStocks battleGaugeShowPowerStocks__battleGaugeMain
-extern s32 func_80236BA4();
+extern s32 battleIsOutsideItemScreen();
 extern void dobjListSetVisible(s32, s32);
 extern void battleGaugeShowPowerStocks(u8 *, u8 *);
 extern u8 gHudGaugeEased[];
@@ -1131,7 +1131,7 @@ void battleGaugeMain(battleGaugeMain_Struct *arg0, u8 *arg1)
   arg0->u94 = arg0->u94 + 1;
   arg0->u96 = arg0->u96 + 1;
   battleGaugeUpdate(arg0, (void *) arg1);
-  if (func_80236BA4() == 0)
+  if (battleIsOutsideItemScreen() == 0)
   {
     dobjListSetVisible(arg0->u24, 0);
     battleGaugeSetShown(0);

@@ -10,7 +10,7 @@ extern void obj058Actor30Message5();
 
 void obj058Actor30Delay(obj058Actor30Delay_Struct *arg0, s32 arg1) {
     if (arg0->unk90++ >= 0x1E) {
-        func_8013A1B4((void **) arg1, D_802520E0, 0xFFFFFF);
+        humanoidSetNodesMotion((void **) arg1, D_802520E0, 0xFFFFFF);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, &obj058Actor30Message5);
     }

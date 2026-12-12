@@ -3,7 +3,7 @@ void gobjSetMidProc(void *, s32);                    /* extern */
 void dobjSetPriority(s32, s32);
 extern void (*D_80216D10[])(void *, s32);
 
-extern void func_8001F74C(void *);
+extern void gobjSetPausable(void *);
 extern void gobjSaveDobjFlags(void *p);
 extern void gobjOverrideDobjDls(void *p, s32 v);
 extern s32 obj022GlowSpawn(void *);
@@ -32,7 +32,7 @@ void obj022TintInit(struct obj022TintInit_Obj *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unkC->unkA8;
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     arg0->unkC->unkAD = 1;
     gobjSaveDobjFlags(arg0->unkC);
     dobjSetPriority(arg0->unkC->unk24, 0x800002FE);

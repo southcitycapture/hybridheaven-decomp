@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct battleGrappleMoveLandByTech_Struct {
     u8 pad0;
     u8 unk1;
@@ -16,9 +16,9 @@ typedef struct battleGrappleMoveImpact_Struct {
     s32 unk4;
     s32 unk8;
 } battleGrappleMoveImpact_Struct;
-extern void *func_8013A334(void *, void *, void *, u16);
-extern void func_802237B0();
-extern s32 func_802254F8(s32, s32, s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern void battleFighterSetCamFollow();
+extern s32 battleFighterRumblePlay(s32, s32, s32);
 extern void battleStrikeReturn();
 void battleGrappleMoveImpact(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4, u16 arg5);
 void battleGrappleMoveImpactHeavy(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
@@ -76,7 +76,7 @@ typedef struct battleGrappleMovePlay_Glob { u8 pad0[0xDC]; s32 unkDC; u8 padE0[0
 typedef struct battleGrappleMovePlay_StructRot { u8 pad[0x12]; s16 angle; } battleGrappleMovePlay_StructRot;
 typedef struct battleGrappleMovePlay_StructNode { u8 pad[0x2C]; battleGrappleMovePlay_StructRot *rot; } battleGrappleMovePlay_StructNode;
 extern void battleHitPatternEffect();
-extern void func_802264D0(s32, s32);
+extern void battleFighterPlaySound(s32, s32);
 extern void battleMultiHitAdvance(s32, s32);
 extern void battleSlamImpactEffect(s32, s32);
 extern void modelPlayVoiceResetExtra(s32, s32, s32);
@@ -98,24 +98,24 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
     battleGrappleMoveImpact_Struct *pos;
     s32 id;
 
-    if (arg0 != ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC) {
-        other = ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC) {
+        other = ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC;
     } else {
-        other = ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkEC;
+        other = ((battleGrappleMovePlay_Glob *)gGameWork)->unkEC;
     }
     state = ((battleGrappleMovePlay_StructActor *)arg0)->state;
     otherstate = ((battleGrappleMovePlay_StructActor *)other)->state;
-    if (arg0 == ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC) {
         work = (battleGrappleMovePlay_StructWork *)&D_801BC03C;
     } else {
         work = (battleGrappleMovePlay_StructWork *)&D_801BC3D8;
     }
-    if (arg0 != ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC) {
+    if (arg0 != ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC) {
         ow = (battleGrappleMovePlay_StructWork *)&D_801BC03C;
     } else {
         ow = (battleGrappleMovePlay_StructWork *)&D_801BC3D8;
     }
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     if (work->active == 1) {
         data = (battleGrappleMovePlay_StructData *)D_803677B0(ow->id);
         if (state->busy == 0) {
@@ -130,8 +130,8 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                     if (otherstate->anim == 0x190008D || otherstate->anim == 0x190008E) {
                         work->flag2FA = 1;
                         battleHitPatternEffect(arg0, ow->pos, 2);
-                        func_802264D0(other, 0x3B4);
-                        func_802254F8(arg0, 10, 6);
+                        battleFighterPlaySound(other, 0x3B4);
+                        battleFighterRumblePlay(arg0, 10, 6);
                         if (otherstate->anim == 0x190008D) {
                             battleMultiHitAdvance(arg0, arg1);
                         }
@@ -164,15 +164,15 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                 case 0x4F:
                     work->flag2FA = 1;
                     battleHitPatternEffect(arg0, ow->pos, 3);
-                    func_802264D0(other, 0x3B8);
-                    func_802254F8(arg0, 10, 7);
+                    battleFighterPlaySound(other, 0x3B8);
+                    battleFighterRumblePlay(arg0, 10, 7);
                     modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 default:
                     work->flag2FA = 1;
                     battleSlamImpactEffect(arg0, arg1);
                     battleLandingThud((battleLandingThud_StructActor *)arg0, arg1, 1);
-                    func_802254F8(arg0, 30, 5);
+                    battleFighterRumblePlay(arg0, 30, 5);
                     modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 }
@@ -181,7 +181,7 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                 work->flag2F8 = 1;
                 battleSlamImpactEffect(arg0, arg1);
                 battleLandingThud((battleLandingThud_StructActor *)arg0, arg1, 0);
-                func_802254F8(arg0, 20, 3);
+                battleFighterRumblePlay(arg0, 20, 3);
                 modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if (state->anim == 0x1900116 && state->frame == D_80011590(0x19)) {
                 battleGrappleMoveImpactHeavy(arg0, arg1, (s32)state, work, 6);
@@ -218,7 +218,7 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
         }
         pos = &work->pos;
         if (work->id == 0x4D) {
-            func_8013A334(pos, arg1, (s32)state, work->side == 3 ? 0x11 : 0xE);
+            humanoidGetNodePos(pos, arg1, (s32)state, work->side == 3 ? 0x11 : 0xE);
             if (state->anim == 0x190008E && D_80011590(2) == state->frame) {
                 modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
@@ -227,7 +227,7 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                 modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
         } else if (work->id == 0x4F) {
-            func_8013A334(pos, arg1, (s32)state, work->side == 3 ? 8 : 11);
+            humanoidGetNodePos(pos, arg1, (s32)state, work->side == 3 ? 8 : 11);
             if (state->frame == D_80011590(((battleGrappleMovePlay_StructData *)D_803677B0(work->id))->u.h.id2)) {
                 modelPlayVoiceResetExtra(arg0, arg1, 4);
             }

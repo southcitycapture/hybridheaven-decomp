@@ -33,7 +33,7 @@ typedef struct obj066ChildACamLine27D_StructArg {
     u16 unk90;
 } obj066ChildACamLine27D_StructArg;
 
-#define obj066ChildACamLine27D_G ((obj066ChildACamLine27D_Struct *)&D_801BBBF0)
+#define obj066ChildACamLine27D_G ((obj066ChildACamLine27D_Struct *)&gGameWork)
 
 void obj066ChildACamLine27D(obj066ChildACamLine27D_StructArg *arg0, s32 arg1) {
     if (arg0->unk90++ >= 0x19) {
@@ -52,12 +52,12 @@ void obj066ChildACamLine27D(obj066ChildACamLine27D_StructArg *arg0, s32 arg1) {
         obj066ChildACamLine27D_G->unk1F4 = (-760.5f);
         obj066ChildACamLine27D_G->unk1F8 = 12.5f;
         obj066ChildACamLine27D_G->unk1FC = -6.0f;
-        func_8011AAF4(D_80259578, 0x27D, arg0, 0, 1, 0.0f, obj066ChildACamLine27D_G->unk1E8, obj066ChildACamLine27D_G->unk1EC,
+        camera_changeEX(D_80259578, 0x27D, arg0, 0, 1, 0.0f, obj066ChildACamLine27D_G->unk1E8, obj066ChildACamLine27D_G->unk1EC,
                       obj066ChildACamLine27D_G->unk1F0, 0.0f, obj066ChildACamLine27D_G->unk1F4, obj066ChildACamLine27D_G->unk1F8,
                       obj066ChildACamLine27D_G->unk1FC, 0.0f, 35.0f, -1, -1);
         D_80089354 = 0;
-        func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
-        func_8015115C(D_8025A2D8, D_802539B0);
+        fadeStart(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
+        motionModelPlay(D_8025A2D8, D_802539B0);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj066ChildACamLine295);
     }

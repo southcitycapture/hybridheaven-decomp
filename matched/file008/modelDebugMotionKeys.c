@@ -29,7 +29,7 @@ typedef struct modelDebugMotionKeys_Arg0 {
 
 extern void dobjTreeSetMotionFlags(s32, s32, s32, s32);
 extern void dbgPrintf(u8, s16, s16, u8 *, ...);
-extern void func_8013A2E0();
+extern void humanoidSetAllMotion();
 extern modelDebugMotionKeys_Input D_80089474;
 extern modelDebugMotionKeys_Entry D_801636B0[];
 extern modelDebugMotionKeys_Entry D_801636E6[];
@@ -39,7 +39,7 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
     u16 count;
     s32 i;
     modelDebugMotionKeys_Entry *p;
-    extern void func_8013A28C();
+    extern void humanoidSetBodyMotion();
 
     id = (u16)((arg1->x & 0xFFFF0000) >> 16);
     if (D_80089474.buttons & 0x1000) {
@@ -55,7 +55,7 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
         }
         arg1->x = D_801636B0[i].id << 16;
         arg1->unk4 = 0;
-        func_8013A28C(arg0, *arg1);
+        humanoidSetBodyMotion(arg0, *arg1);
         id = (u16)((arg1->x & 0xFFFF0000) >> 16);
     }
     p = D_801636B0;
@@ -72,7 +72,7 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
             arg1->x = (id << 16) | (count - 1);
         }
         arg1->unk4 = 0;
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     } else if (D_80089474.buttons & 0x400) {
         if ((arg1->x & 0xFFFF) < count - 1) {
             arg1->x++;
@@ -80,7 +80,7 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
             arg1->x = id << 16;
         }
         arg1->unk4 = 0;
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 0x10) {
         arg1->unk6 ^= 2;
@@ -105,36 +105,36 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
         } else if (D_80089474.buttons & 0x100) {
             arg1->unk4++;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 2) {
         if (arg1->unk8 > 0.0f) {
             arg1->unk8 -= 0.015625;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     } else if (D_80089474.buttons & 1) {
         if (arg1->unk8 <= 0.0f) {
             arg1->unk8 = 0.00390625f;
         } else if (arg1->unk8 > 0.0f) {
             arg1->unk8 += 0.015625;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 8) {
         if (arg1->unk8 > 0.0f) {
             arg1->unk8 *= 0.5;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     } else if (D_80089474.buttons & 4) {
         if (arg1->unk8 <= 0.0f) {
             arg1->unk8 = 0.00390625f;
         } else if (arg1->unk8 > 0.0f) {
             arg1->unk8 = 2.0 * arg1->unk8;
         }
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
     if (D_80089474.buttons & 0x2000) {
         arg1->unk8 = 1.0f;
-        func_8013A2E0(arg0, *arg1);
+        humanoidSetAllMotion(arg0, *arg1);
     }
 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -30,8 +30,8 @@ void cpuMachineMan3ChooseAttack(struct cpuMachineMan3ChooseAttack_StructA *arg0,
 
 struct cpuMachineMan3AttackThink_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0x9A-0x92]; s16 unk9A; u8 pad5[0xA8-0x9C]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
 struct cpuMachineMan3AttackThink_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
-extern void func_8022B3E0(void *, s32);
-extern s32 func_8022AB58();
+extern void battleCpuThinkCommitAtMain(void *, s32);
+extern s32 battleCpuLimbBreakChanged();
 void cpuMachineMan3AttackThink(struct cpuMachineMan3AttackThink_StructA *arg0, s32 arg1);
 
 void cpuMachineMan3AttackThink(struct cpuMachineMan3AttackThink_StructA *arg0, s32 arg1) {
@@ -40,23 +40,23 @@ void cpuMachineMan3AttackThink(struct cpuMachineMan3AttackThink_StructA *arg0, s
     u32 v;
     s32 t;
 
-    a1 = (arg0->unkC == ((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unkDC) ? (struct cpuMachineMan3AttackThink_StructB *)D_801BC03C : (struct cpuMachineMan3AttackThink_StructB *)D_801BC3D8;
-    a2 = (arg0->unkC == ((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unkDC) ? (struct cpuMachineMan3AttackThink_StructB *)D_801BC3D8 : (struct cpuMachineMan3AttackThink_StructB *)D_801BC03C;
+    a1 = (arg0->unkC == ((struct cpuMachineMan3Move_StructG *)gGameWork)->unkDC) ? (struct cpuMachineMan3AttackThink_StructB *)D_801BC03C : (struct cpuMachineMan3AttackThink_StructB *)D_801BC3D8;
+    a2 = (arg0->unkC == ((struct cpuMachineMan3Move_StructG *)gGameWork)->unkDC) ? (struct cpuMachineMan3AttackThink_StructB *)D_801BC3D8 : (struct cpuMachineMan3AttackThink_StructB *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuMachineMan3ChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->unk30.h & 7) || ((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk1031 == 6) {
+    if ((a1->unk30.h & 7) || ((struct cpuMachineMan3Move_StructG *)gGameWork)->unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk1031 == 7) {
+    if (((struct cpuMachineMan3Move_StructG *)gGameWork)->unk1031 == 7) {
         arg0->unkB0 = (void *)cpuMachineMan3AttackThink;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuMachineMan3ChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         return;

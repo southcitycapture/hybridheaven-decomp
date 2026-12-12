@@ -33,7 +33,7 @@ void battlePartLevelUpMain(void *arg0, void *arg1) {
     self = arg0;
     hp = self->unkB0;
     self->unkB0 = hp - 1;
-    if (hp <= 0 || func_80236BA4((s32) arg0, t) == 0) {
+    if (hp <= 0 || battleIsOutsideItemScreen((s32) arg0, t) == 0) {
         self->unkC[0xAF] = 0;
         gobjDestroy(arg0);
         return;
@@ -47,7 +47,7 @@ void battlePartLevelUpMain(void *arg0, void *arg1) {
                 off = off << 2;
                 count = (count + 1) & 0xFF;
                 val = ((s32) (self->unkB0 * 0xFF) / 40) & 0xFF;
-                tbl = (battlePartLevelUpMain_Entry *) ((u8 *) &D_8008DA88 + off);
+                tbl = (battlePartLevelUpMain_Entry *) ((u8 *) &gProcDobjs + off);
                 tbl->unk4->unk30[0xB] = val;
                 tbl->unk0->unk30[0xB] = val;
                 idx = count;

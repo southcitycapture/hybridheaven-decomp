@@ -1,7 +1,7 @@
 #include "common.h"
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF90[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
@@ -29,12 +29,12 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_80133A24(u16);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 evtFlagTest(u16);
 struct a05DemoCamLine17E_Struct {
     u8 pad[0x90];
     f32 unk90;
@@ -56,22 +56,22 @@ struct a05DemoChild2Init_StructP { u8 pad9E[0x9E]; u16 unk9E; u16 unkA0; u16 unk
 void a05DemoChild2Init(struct a05DemoChild2Init_StructP *arg0, struct a05DemoChild2Init_StructR **arg1) {
     struct a05DemoChild2Init_Struct sp28;
 
-    sp28 = *(struct a05DemoChild2Init_Struct *)D_80164F40;
+    sp28 = *(struct a05DemoChild2Init_Struct *)gSdataModelDobjDesc;
     sp28.a[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
-    (*arg1)->unk30->unk4C = D_801BBBF0.unkF32;
-    (*arg1)->unk30->unk4D = D_801BBBF0.unkF33;
-    (*arg1)->unk30->unk4E = D_801BBBF0.unkF34;
-    (*arg1)->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 0, arg0->unk9E, arg0->unkA0);
-    if (func_80133A24(arg0->unkA2) == 0) {
-        func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
+    (*arg1)->unk30->unk4C = gGameWork.unkF32;
+    (*arg1)->unk30->unk4D = gGameWork.unkF33;
+    (*arg1)->unk30->unk4E = gGameWork.unkF34;
+    (*arg1)->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 0, arg0->unk9E, arg0->unkA0);
+    if (evtFlagTest(arg0->unkA2) == 0) {
+        dobjSetSegFromKind(arg0, 0x2F8, 0x10, 0, 0);
         gobjSetMidProc(arg0, a05DemoCamLine17E);
         return;
     }
-    func_8012D918(arg0, 0x2F8, 9, 0, 0);
+    dobjSetSegFromKind(arg0, 0x2F8, 9, 0, 0);
     gobjSetMidProc(arg0, a05DemoIdle2);
 }

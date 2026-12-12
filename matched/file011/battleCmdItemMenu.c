@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
 extern void gobjSetMidProc();
-void func_80020744(s32);
+void sndPlay2(s32);
 typedef struct battleCmdComboSlotSelect_Part {
     u8 pad0[4];
     u16 unk4;
@@ -89,12 +89,12 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
         dobjListSetVisible(arg0->unk24, 1);
         if (D_80235D48((battleCmdMoveCursor_Struct *)arg0) == 0) {
             if ((input->unkC & 0x100) || (input->unk4 & 0x4000)) {
-                func_80020744(0x300);
+                sndPlay2(0x300);
                 arg0->unkA2 = -1;
                 arg0->unkA1 = 0;
                 battleCmdBuildTopRow((battleCmdBuildTopRow_Struct *)arg0, arg1);
             } else if (input->unk4 & 0x8000) {
-                func_80020744(0x300);
+                sndPlay2(0x300);
                 arg0->unkA2 = 1;
                 state = arg0->unkA5;
                 switch (state) {

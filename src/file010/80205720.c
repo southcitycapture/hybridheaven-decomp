@@ -18,7 +18,7 @@ struct obj169Init_Struct {
 };
 
 extern void gobjDestroy(void *);
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 #define obj169Main obj169Main__decl
 extern u8 obj169Main[];
 
@@ -26,7 +26,7 @@ void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
     void **pa1;
 
     pa1 = &arg1;
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10, *pa1) != 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10, *pa1) != 0) {
         gobjDestroy(arg0);
         return;
     }
@@ -34,15 +34,15 @@ void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
 }
 
 #undef obj169Main
-#define D_80164F40 D_80164F40__obj169Main
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj169Main
 #define D_80217978 D_80217978__obj169Main
 #define D_802179D8 D_802179D8__obj169Main
 #define dobjCreate dobjCreate__obj169Main
 #define gobjCollectDobjs gobjCollectDobjs__obj169Main
-#define func_80126CC0 func_80126CC0__obj169Main
-#define func_80126EAC func_80126EAC__obj169Main
-#define func_8012C89C func_8012C89C__obj169Main
-#define func_8012C97C func_8012C97C__obj169Main
+#define objStructStart objStructStart__obj169Main
+#define objCommonDestruct objCommonDestruct__obj169Main
+#define objSetDobjKindModel objSetDobjKindModel__obj169Main
+#define kindGetAddr kindGetAddr__obj169Main
 #define obj169Glow obj169Glow__obj169Main
 
 struct obj169Main_Struct1 { u8 pad[0x30]; struct obj169Main_Struct2 *unk30; };
@@ -57,14 +57,14 @@ struct obj169Main_Obj {
     s16 unk3C; u8 pad4[0x74 - 0x3E]; s32 unk74; f32 unk78; f32 unk7C; f32 unk80;
     s16 unk84; s16 unk86; s16 unk88;
 };
-extern s32 func_80126CC0(void *, void *);
+extern s32 objStructStart(void *, void *);
 struct obj169Main_V { s32 a, b, c, d; };
-extern void func_80126EAC();
+extern void objCommonDestruct();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012C97C(s32, s32);
-extern struct obj169Main_V D_80164F40;
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetAddr(s32, s32);
+extern struct obj169Main_V gSdataModelDobjDesc;
 extern u8 D_80217978[];
 extern u8 D_802179D8[];
 extern void obj169Glow();
@@ -72,12 +72,12 @@ extern void obj169Glow();
 void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
     struct obj169Main_V sp20;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        sp20 = D_80164F40;
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        sp20 = gSdataModelDobjDesc;
         sp20.b = 0x80000400;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x4DA, 0);
+        objSetDobjKindModel(arg0, 0, 0x4DA, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80217978 | 0x40000000;
         (*arg1)->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;
@@ -94,7 +94,7 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         (*arg1)->unk30->unk4D = (*arg1)->unk30->unk49;
         (*arg1)->unk30->unk4E = (*arg1)->unk30->unk4A;
         arg0->unk2C |= 0x800;
-        arg0->unk74 = func_8012C97C(0x4DA, 1);
+        arg0->unk74 = kindGetAddr(0x4DA, 1);
         arg0->unk78 = (f32)arg0->unk38->unk6 / 10.0;
         arg0->unk7C = (f32)arg0->unk38->unk8 / 10.0;
         arg0->unk80 = (f32)arg0->unk38->unkA / 10.0;
@@ -105,20 +105,20 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         gobjSetMidProc(arg0, obj169Glow);
     }
 }
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_80217978
 #undef D_802179D8
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_80126CC0
-#undef func_80126EAC
-#undef func_8012C89C
-#undef func_8012C97C
+#undef objStructStart
+#undef objCommonDestruct
+#undef objSetDobjKindModel
+#undef kindGetAddr
 #undef obj169Glow
 #define obj169Main obj169Main__decl
 
 #define D_802179D8 D_802179D8__obj169Glow
-#define func_8001EAD0 func_8001EAD0__obj169Glow
+#define mathSinTbl13 mathSinTbl13__obj169Glow
 #define sndPlayAtRange sndPlayAtRange__obj169Glow
 #define obj169FadeOut obj169FadeOut__obj169Glow
 extern void obj169FadeOut(void *arg0, void **arg1);
@@ -128,16 +128,16 @@ struct obj169Glow_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
 struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
 struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern u8 D_802179D8[];
 extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
 #undef D_802179D8
-#undef func_8001EAD0
+#undef mathSinTbl13
 #undef sndPlayAtRange
 #undef obj169FadeOut
 #define D_802179D8 D_802179D8__obj169Glow_7938ba68
-#define func_8001EAD0 func_8001EAD0__obj169Glow_7938ba68
+#define mathSinTbl13 mathSinTbl13__obj169Glow_7938ba68
 #define sndPlayAtRange sndPlayAtRange__obj169Glow_7938ba68
 #define obj169Glow_Inner obj169Glow_Inner__obj169Glow_7938ba68
 #define obj169Glow_Mid obj169Glow_Mid__obj169Glow_7938ba68
@@ -153,7 +153,7 @@ struct obj169Glow_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
 struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
 struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern u8 D_802179D8[];
 extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
@@ -163,7 +163,7 @@ void obj169Glow(struct obj169Glow_Obj *arg0, struct obj169Glow_Mid **arg1) {
     u8 sp2D;
     s32 idx;
     u8 *p;
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 
     idx = arg0->unk38->unk10 & 0xFFFF;
     if (idx != 0) {
@@ -171,26 +171,26 @@ extern s32 func_80133A24();
         sp2E = p[1];
         sp2D = p[2];
         sp2F = p[0];
-        (*arg1)->unk30->c0 = (u32)((func_8001EAD0((s16)(arg0->unk3C * 40) & 0x1FFF) * 0.3 + 0.3) * (f64)(0xFF - sp2F) + (f64)(u32)sp2F);
-        (*arg1)->unk30->c1 = (u32)((func_8001EAD0((s16)(arg0->unk3C * 40) & 0x1FFF) * 0.3 + 0.3) * (f64)(0xFF - sp2E) + (f64)(u32)sp2E);
-        (*arg1)->unk30->c2 = (u32)((func_8001EAD0((s16)(arg0->unk3C * 40) & 0x1FFF) * 0.3 + 0.3) * (f64)(0xFF - sp2D) + (f64)(u32)sp2D);
+        (*arg1)->unk30->c0 = (u32)((mathSinTbl13((s16)(arg0->unk3C * 40) & 0x1FFF) * 0.3 + 0.3) * (f64)(0xFF - sp2F) + (f64)(u32)sp2F);
+        (*arg1)->unk30->c1 = (u32)((mathSinTbl13((s16)(arg0->unk3C * 40) & 0x1FFF) * 0.3 + 0.3) * (f64)(0xFF - sp2E) + (f64)(u32)sp2E);
+        (*arg1)->unk30->c2 = (u32)((mathSinTbl13((s16)(arg0->unk3C * 40) & 0x1FFF) * 0.3 + 0.3) * (f64)(0xFF - sp2D) + (f64)(u32)sp2D);
     } else {
-        (*arg1)->unk30->c0 = (u32)(func_8001EAD0((s16)(arg0->unk3C * 100) & 0x1FFF) * 127.0f + 128.0f);
-        (*arg1)->unk30->c1 = (u32)(func_8001EAD0((s16)(arg0->unk3C * 120) & 0x1FFF) * 127.0f + 128.0f);
-        (*arg1)->unk30->c2 = (u32)(func_8001EAD0((s16)(arg0->unk3C * 140) & 0x1FFF) * 127.0f + 128.0f);
+        (*arg1)->unk30->c0 = (u32)(mathSinTbl13((s16)(arg0->unk3C * 100) & 0x1FFF) * 127.0f + 128.0f);
+        (*arg1)->unk30->c1 = (u32)(mathSinTbl13((s16)(arg0->unk3C * 120) & 0x1FFF) * 127.0f + 128.0f);
+        (*arg1)->unk30->c2 = (u32)(mathSinTbl13((s16)(arg0->unk3C * 140) & 0x1FFF) * 127.0f + 128.0f);
     }
     (*arg1)->unk30->d0 = (*arg1)->unk30->c0;
     (*arg1)->unk30->d1 = (*arg1)->unk30->c1;
     (*arg1)->unk30->d2 = (*arg1)->unk30->c2;
     arg0->unk3C = arg0->unk3C + 1;
-    if (func_80133A24(arg0->unk38->unk10 >> 16)) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 16)) {
         struct obj169Glow_Pos *q = (void *)(*arg1)->unk30;
         sndPlayAtRange(q->x, q->y, q->z, 600.0f, 0x154);
         gobjSetMidProc(arg0, (void *)obj169FadeOut);
     }
 }
 #undef D_802179D8
-#undef func_8001EAD0
+#undef mathSinTbl13
 #undef sndPlayAtRange
 #undef obj169Glow_Inner
 #undef obj169Glow_Mid
@@ -199,11 +199,11 @@ extern s32 func_80133A24();
 #undef obj169Glow_Pos
 #undef obj169FadeOut
 #define D_802179D8 D_802179D8__obj169Glow
-#define func_8001EAD0 func_8001EAD0__obj169Glow
+#define mathSinTbl13 mathSinTbl13__obj169Glow
 #define sndPlayAtRange sndPlayAtRange__obj169Glow
 #define obj169FadeOut obj169FadeOut__obj169Glow
 #undef D_802179D8
-#undef func_8001EAD0
+#undef mathSinTbl13
 #undef sndPlayAtRange
 #undef obj169FadeOut
 

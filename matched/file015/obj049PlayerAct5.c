@@ -10,10 +10,10 @@ struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
     struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 extern void *D_8025A2B0;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 struct obj049CamLine169_Arg {
     u8 pad[0x2C];
@@ -59,7 +59,7 @@ extern f32 D_80259134;
 extern f32 D_80259138;
 extern const u8 D_80258E40[];
 extern const u8 D_80258E80[];
-void func_80248E18(void *arg0, s32 arg1);
+void obj049WaitCueCamLine208(void *arg0, s32 arg1);
 
 union obj049PlayerAct5_U { f32 f; s32 w; struct { s16 x, y; } h; };
 struct obj049PlayerAct5_Struct {
@@ -68,11 +68,11 @@ struct obj049PlayerAct5_Struct {
 
 void obj049PlayerAct5(struct obj049CamLine169_Arg *arg0, s32 arg1) {
     struct obj049PlayerAct5_Struct s;
-#define gv ((struct obj049CamLine169_Struct *)&D_801BBBF0)
+#define gv ((struct obj049CamLine169_Struct *)&gGameWork)
     s32 t;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80258E40, 0x1BC, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80258E40, 0x1BC, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
     gv->unk1EC = gv->unk1EC + 0.06;
     if (t == 0) {
         s.a.h.x = 0x1000;
@@ -99,9 +99,9 @@ void obj049PlayerAct5(struct obj049CamLine169_Arg *arg0, s32 arg1) {
         gv->unk1F4 = 111.199997f;
         gv->unk1F8 = (-189.100006f);
         gv->unk1FC = (-429.200012f);
-        func_8011AAF4(D_80258E80, 0x1E8, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80258E80, 0x1E8, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
         arg0->unk2C &= ~0x800;
         arg0->unk3C = 0;
-        gobjSetMidProc(arg0, func_80248E18);
+        gobjSetMidProc(arg0, obj049WaitCueCamLine208);
     }
 }

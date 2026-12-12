@@ -1,13 +1,13 @@
 #include "common.h"
 extern void D_800062F8(void *, s32);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 typedef struct obj114ChildCInit_StructGlobal {
     u8 pad0[0x104];
     u16 unk104;
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
 } obj114ChildCInit_StructGlobal;
-extern obj114ChildCInit_StructGlobal D_801BBBF0;
+extern obj114ChildCInit_StructGlobal gGameWork;
 extern u8 D_80258FE0[];
 extern u8 *D_8025C6F0;
 typedef struct obj114ChildAHit_StructTbl {
@@ -17,14 +17,14 @@ typedef struct obj114ChildAHit_StructTbl {
 extern struct obj114ChildAHit_StructTbl D_8025C728[];
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80005F6C(void *, void *);
+extern s32 dobjCreateWrapper(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern void func_8001F74C();
-extern s32 func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012CF8C(void *, s32, s32, s32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern void gobjSetPausable();
+extern s32 objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetSegAddr(void *, s32, s32, s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -147,12 +147,12 @@ void obj114ChildBInit(obj114ChildBInit_StructArg *arg0, obj114ChildBInit_StructO
     s32 value;
     f32 scale;
 
-    func_8001F74C();
+    gobjSetPausable();
     i = 0;
-    arg0->unk35 = D_801BBBF0.unk104;
-    D_801BBBF0.unk104++;
+    arg0->unk35 = gGameWork.unk104;
+    gGameWork.unk104++;
 loop:
-    if (func_80005F6C(arg0, D_80164F40) == 0) {
+    if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
         gobjDestroy(arg0);
         D_8025C728[arg0->unk90].unk0 = 0;
         return;
@@ -167,34 +167,34 @@ loop:
     switch (arg0->unk92) {
     case 0:
         angle = base + -256.0;
-        arg0->unk40 = func_8001EAD0(angle) * 10.0;
-        arg0->unk48 = func_8001EB64(angle) * 10.0;
+        arg0->unk40 = mathSinTbl13(angle) * 10.0;
+        arg0->unk48 = mathCosTbl13(angle) * 10.0;
         break;
     case 1:
         angle = base + -128.0;
-        arg0->unk40 = func_8001EAD0(angle) * 10.0;
-        arg0->unk48 = func_8001EB64(angle) * 10.0;
+        arg0->unk40 = mathSinTbl13(angle) * 10.0;
+        arg0->unk48 = mathCosTbl13(angle) * 10.0;
         break;
     case 2:
         angle = base + 128.0;
-        arg0->unk40 = func_8001EAD0(angle) * 10.0;
-        arg0->unk48 = func_8001EB64(angle) * 10.0;
+        arg0->unk40 = mathSinTbl13(angle) * 10.0;
+        arg0->unk48 = mathCosTbl13(angle) * 10.0;
         break;
     case 3:
         angle = base + 0x100;
-        arg0->unk40 = func_8001EAD0(angle) * 10.0;
-        arg0->unk48 = func_8001EB64(angle) * 10.0;
+        arg0->unk40 = mathSinTbl13(angle) * 10.0;
+        arg0->unk48 = mathCosTbl13(angle) * 10.0;
         break;
     }
     arg0->unk2C |= 0x60;
     if (D_8025C6F0 != NULL) {
         value = ((obj114ChildBInit_StructGlobal *)D_8025C6F0)->unk5C;
         gobjCollectDobjs(D_8025C6F0);
-        func_8013A334(pos, (s32)arg1, value, 6);
+        humanoidGetNodePos(pos, (s32)arg1, value, 6);
         gobjCollectDobjs(arg0);
     }
-    func_8012C89C(arg0, 0, 3, 4);
-    func_8012CF8C(arg0, (s32)(*arg1)->unk30->unk40, 0x3D0, 6);
+    objSetDobjKindModel(arg0, 0, 3, 4);
+    kindGetSegAddr(arg0, (s32)(*arg1)->unk30->unk40, 0x3D0, 6);
     (*arg1)->unk30->unk3A = 0;
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;

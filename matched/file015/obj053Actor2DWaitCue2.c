@@ -15,11 +15,11 @@ struct obj053Actor30Place_Vec {
 };
 extern struct obj053Actor30Place_Vec D_802529B8;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550();
+extern s32 motionPlay();
 extern void sndPlay(s32);
-extern void func_801339D0(s32);
-extern s32 func_80133A24(s32);
-extern s32 func_8013A1B4();
+extern void evtFlagClear(s32);
+extern s32 evtFlagTest(s32);
+extern s32 humanoidSetNodesMotion();
 struct obj053Actor2DWaitCue2_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
@@ -36,19 +36,19 @@ extern void obj053BlendMotion();
 void obj053Actor2DWaitCue2(struct obj053Actor2DWaitCue2_Struct *arg0, s32 arg1) {
     s32 value = arg0->unk5C;
 
-    if (func_80010550(arg1, value) != 0) {
+    if (motionPlay(arg1, value) != 0) {
         if (arg0->unk92++ >= 2) {
             gobjSetMidProc(arg0, obj053Actor2DWaitCue3);
         } else {
             arg0->unk3C = 0;
-            func_8013A1B4(arg1, D_802529B8, 0xFFFFFF);
+            humanoidSetNodesMotion(arg1, D_802529B8, 0xFFFFFF);
         }
     }
     if ((arg0->unk3C++ == 0x13) && (D_801BBCD8->unk2C->unk38 < 500.0f)) {
         sndPlay(0x1B6);
     }
-    if (func_80133A24(0x77) != 0) {
-        func_801339D0(0x77);
+    if (evtFlagTest(0x77) != 0) {
+        evtFlagClear(0x77);
         gobjSetMidProc(arg0, obj053BlendMotion);
     }
 }

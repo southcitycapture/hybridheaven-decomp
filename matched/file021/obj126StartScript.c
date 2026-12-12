@@ -12,16 +12,16 @@ struct obj126StartScript_Struct {
     s32 unk10A0;
 };
 
-extern struct obj126StartScript_Struct D_801BBBF0;
+extern struct obj126StartScript_Struct gGameWork;
 extern u8 D_80245DFC[];
 extern void obj126ScriptBegin(u64 arg0);
-extern s32 func_80203830(void *, s32);
+extern s32 kugutuScriptInit(void *, s32);
 
 void obj126StartScript(s32 arg0, s32 arg1) {
-    if (D_801BBBF0.unk196 == 1) {
-        func_80203830(arg0, D_80245DFC);
-        D_801BBBF0.unk1088 = arg0;
-        D_801BBBF0.unk10A0 = D_801BBBF0.unk40;
+    if (gGameWork.unk196 == 1) {
+        kugutuScriptInit(arg0, D_80245DFC);
+        gGameWork.unk1088 = arg0;
+        gGameWork.unk10A0 = gGameWork.unk40;
         gobjSetMidProc(arg0, obj126ScriptBegin);
     }
 }

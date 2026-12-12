@@ -1,9 +1,9 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 
 
 typedef struct playerDeflectOffWall_StructP {
@@ -41,7 +41,7 @@ extern f32 func_8002FC20(f32);
 extern void func_801C3B7C(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 
-#define G ((playerDeflectOffWall_StructG *)&D_801BBBF0)
+#define G ((playerDeflectOffWall_StructG *)&gGameWork)
 #define MAG(x) func_8002FC20(x[0] * x[0] + x[1] * x[1] + x[2] * x[2])
 #define DOT (v[0] * -u[0] + v[1] * -u[1] + v[2] * -u[2])
 

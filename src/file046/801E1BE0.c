@@ -87,7 +87,7 @@ extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern void *gobjCreateChild(void *, s32 *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 demoCopyTask(s32, void *);
 extern void demoFrameTimerStart(s32, s32);
 extern void demoFrameTimerStop(s32, s32);
@@ -561,7 +561,7 @@ void demo20LightFlashReset(void) {
 }
 
 #define D_80006214 D_80006214__demo20LightFlash
-#define D_8008DA88 D_8008DA88__demo20LightFlash
+#define gProcDobjs gProcDobjs__demo20LightFlash
 #define demoGetTask demoGetTask__demo20LightFlash
 #define func_8038D8B8 func_8038D8B8__demo20LightFlash
 void *demoGetTask(s32 arg0);
@@ -584,16 +584,16 @@ typedef struct demo20LightFlash_StructG {
     /* 0x20 */ demo20LightFlash_StructA *p20;
 } demo20LightFlash_StructG;
 
-extern demo20LightFlash_StructG D_8008DA88;
+extern demo20LightFlash_StructG gProcDobjs;
 extern u8 func_8038D8B8[];
 extern s32 D_80006214(s32);
 
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef demoGetTask
 #undef func_8038D8B8
 #define D_80006214 D_80006214__demo20LightFlash_fd5f5dc3
-#define D_8008DA88 D_8008DA88__demo20LightFlash_fd5f5dc3
+#define gProcDobjs gProcDobjs__demo20LightFlash_fd5f5dc3
 #define demoGetTask demoGetTask__demo20LightFlash_fd5f5dc3
 #define demo20LightFlash_StructA demo20LightFlash_StructA__demo20LightFlash_fd5f5dc3
 #define demo20LightFlash_StructB demo20LightFlash_StructB__demo20LightFlash_fd5f5dc3
@@ -620,19 +620,19 @@ typedef struct demo20LightFlash_StructG {
     /* 0x20 */ demo20LightFlash_StructA *p20;
 } demo20LightFlash_StructG;
 
-extern demo20LightFlash_StructG D_8008DA88;
+extern demo20LightFlash_StructG gProcDobjs;
 extern u8 func_8038D8B8[];
 extern s32 D_80006214(s32);
 
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef demoGetTask
 #undef demo20LightFlash_StructA
 #undef demo20LightFlash_StructB
 #undef demo20LightFlash_StructG
 #undef func_8038D8B8
 #define D_80006214 D_80006214__demo20LightFlash_a3827437
-#define D_8008DA88 D_8008DA88__demo20LightFlash_a3827437
+#define gProcDobjs gProcDobjs__demo20LightFlash_a3827437
 #define demoGetTask demoGetTask__demo20LightFlash_a3827437
 #define demo20LightFlash_StructA demo20LightFlash_StructA__demo20LightFlash_a3827437
 #define demo20LightFlash_StructB demo20LightFlash_StructB__demo20LightFlash_a3827437
@@ -660,7 +660,7 @@ typedef struct demo20LightFlash_StructG {
     /* 0x20 */ demo20LightFlash_StructA *p20;
 } demo20LightFlash_StructG;
 
-extern demo20LightFlash_StructG D_8008DA88;
+extern demo20LightFlash_StructG gProcDobjs;
 extern u8 func_8038D8B8[];
 extern s32 D_80006214(s32);
 
@@ -734,16 +734,16 @@ s32 demo20LightFlash() {
         switch (sw) {
         case 0:
         D_801EA630 = 0;
-        D_8008DA88.p20->b22 = 0;
+        gProcDobjs.p20->b22 = 0;
         break;
         case 1:
         case 2:
         f3 = (f32)D_801EA630 / 50.0f;
-        if (D_8008DA88.p20->p30 != NULL) {
-            D_8008DA88.p20->p30->f8 = LERP(30.0f, 0.0f, f3);
+        if (gProcDobjs.p20->p30 != NULL) {
+            gProcDobjs.p20->p30->f8 = LERP(30.0f, 0.0f, f3);
         }
         D_801EA630++;
-        D_8008DA88.p20->b22 = 1;
+        gProcDobjs.p20->b22 = 1;
         break;
         }
     }
@@ -751,32 +751,32 @@ s32 demo20LightFlash() {
 #undef LERP
 #undef CH
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef demoGetTask
 #undef demo20LightFlash_StructA
 #undef demo20LightFlash_StructB
 #undef demo20LightFlash_StructG
 #undef func_8038D8B8
 #define D_80006214 D_80006214__demo20LightFlash_fd5f5dc3
-#define D_8008DA88 D_8008DA88__demo20LightFlash_fd5f5dc3
+#define gProcDobjs gProcDobjs__demo20LightFlash_fd5f5dc3
 #define demoGetTask demoGetTask__demo20LightFlash_fd5f5dc3
 #define demo20LightFlash_StructA demo20LightFlash_StructA__demo20LightFlash_fd5f5dc3
 #define demo20LightFlash_StructB demo20LightFlash_StructB__demo20LightFlash_fd5f5dc3
 #define demo20LightFlash_StructG demo20LightFlash_StructG__demo20LightFlash_fd5f5dc3
 #define func_8038D8B8 func_8038D8B8__demo20LightFlash_fd5f5dc3
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef demoGetTask
 #undef demo20LightFlash_StructA
 #undef demo20LightFlash_StructB
 #undef demo20LightFlash_StructG
 #undef func_8038D8B8
 #define D_80006214 D_80006214__demo20LightFlash
-#define D_8008DA88 D_8008DA88__demo20LightFlash
+#define gProcDobjs gProcDobjs__demo20LightFlash
 #define demoGetTask demoGetTask__demo20LightFlash
 #define func_8038D8B8 func_8038D8B8__demo20LightFlash
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef demoGetTask
 #undef func_8038D8B8
 
@@ -887,7 +887,7 @@ extern struct demo20Cut0Task2Thread0Act1_StructP *func_8038D854;
 s32 demo20Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x466, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x466, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -1120,15 +1120,15 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     anim = func_8038D830 + 0x5C;
     dobjCreate(HANDLE, anim);
     gobjCollectDobjs(HANDLE);
-    func_8012C89C(HANDLE, 0, 0x466, 2);
-    func_8012C89C(HANDLE, 1, 0x466, 3);
-    func_8012C89C(HANDLE, 2, 0x466, 4);
-    func_8012C89C(HANDLE, 3, 0x466, 5);
-    func_8012C89C(HANDLE, 4, 0x469, 0);
-    func_8012C89C(HANDLE, 5, 0x469, 0);
-    func_8012C89C(HANDLE, 6, 0x468, 0);
-    func_8012C89C(HANDLE, 7, 0x465, 0);
-    func_8012C89C(HANDLE, 8, 0x466, 6);
+    objSetDobjKindModel(HANDLE, 0, 0x466, 2);
+    objSetDobjKindModel(HANDLE, 1, 0x466, 3);
+    objSetDobjKindModel(HANDLE, 2, 0x466, 4);
+    objSetDobjKindModel(HANDLE, 3, 0x466, 5);
+    objSetDobjKindModel(HANDLE, 4, 0x469, 0);
+    objSetDobjKindModel(HANDLE, 5, 0x469, 0);
+    objSetDobjKindModel(HANDLE, 6, 0x468, 0);
+    objSetDobjKindModel(HANDLE, 7, 0x465, 0);
+    objSetDobjKindModel(HANDLE, 8, 0x466, 6);
     ITEMS[0]->unk30->unk4 = 0.0f;
     ITEMS[0]->unk30->unk8 = 0.0f;
     ITEMS[0]->unk30->unkC = 0.0f;

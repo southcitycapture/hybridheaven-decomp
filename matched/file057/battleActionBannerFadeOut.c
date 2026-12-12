@@ -31,26 +31,26 @@ struct battleActionBannerFadeOut_Obj {
     s16 unkB0;
 };
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-s32 func_8037D320(void *, u8);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+s32 battleActionBannerText(void *, u8);
 extern void gobjDestroy();
 void battleActionBannerFadeOut(struct battleActionBannerFadeOut_Obj *arg0, s32 arg1) {
 
-    ((struct battleActionBannerFadeOut_Table **)&D_8008DA88)[0]->unk30->unkB = (s8)((s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4);
-    ((struct battleActionBannerFadeOut_Table **)&D_8008DA88)[1]->unk30->unkB = (s8)((s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4);
+    ((struct battleActionBannerFadeOut_Table **)&gProcDobjs)[0]->unk30->unkB = (s8)((s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4);
+    ((struct battleActionBannerFadeOut_Table **)&gProcDobjs)[1]->unk30->unkB = (s8)((s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4);
 
-    func_8001B204(arg0->unkA9, (s16)(((struct battleActionBannerFadeOut_Table **)&D_8008DA88)[0]->unk30->unk0 + 0x468),
-        (s16)((((struct battleActionBannerFadeOut_Table **)&D_8008DA88)[0]->unk30->unk2 - arg0->unk9A) + 3), "%a%m%s",
-        (s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4, arg0->unk98, func_8037D320(arg0, arg0->unk90));
+    msgPrintf(arg0->unkA9, (s16)(((struct battleActionBannerFadeOut_Table **)&gProcDobjs)[0]->unk30->unk0 + 0x468),
+        (s16)((((struct battleActionBannerFadeOut_Table **)&gProcDobjs)[0]->unk30->unk2 - arg0->unk9A) + 3), "%a%m%s",
+        (s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4, arg0->unk98, battleActionBannerText(arg0, arg0->unk90));
 
-    func_8001B204(arg0->unkAA, (s16)(((struct battleActionBannerFadeOut_Table **)&D_8008DA88)[1]->unk30->unk0 + 0x468),
-        (s16)((((struct battleActionBannerFadeOut_Table **)&D_8008DA88)[1]->unk30->unk2 - arg0->unk9B) + 3), "%a%m%s",
-        (s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4, arg0->unk99, func_8037D320(arg0, (arg0->unk90 ^ 1) & 0xFF));
+    msgPrintf(arg0->unkAA, (s16)(((struct battleActionBannerFadeOut_Table **)&gProcDobjs)[1]->unk30->unk0 + 0x468),
+        (s16)((((struct battleActionBannerFadeOut_Table **)&gProcDobjs)[1]->unk30->unk2 - arg0->unk9B) + 3), "%a%m%s",
+        (s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4, arg0->unk99, battleActionBannerText(arg0, (arg0->unk90 ^ 1) & 0xFF));
 
     arg0->unkB0 = (s16)(arg0->unkB0 - 1);
     if (arg0->unkB0 < 0) {
-        func_8001B204(arg0->unkA9, 0, 0x64, "");
-        func_8001B204(arg0->unkAA, 0, 0x64, "");
+        msgPrintf(arg0->unkA9, 0, 0x64, "");
+        msgPrintf(arg0->unkAA, 0, 0x64, "");
         arg0->unkC[0xAE] = 1;
         gobjDestroy(arg0);
     }

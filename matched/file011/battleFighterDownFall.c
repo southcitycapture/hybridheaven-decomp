@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -22,7 +22,7 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 struct battleFighterQuickStep_Actor {
     u8 pad0[0x5C];
     s32 unk5C;
@@ -35,7 +35,7 @@ struct battleFighterQuickStep_Dev {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern void func_802237B0(s32, s32);
+extern void battleFighterSetCamFollow(s32, s32);
 
 struct battleFighterDownFall_Struct {
     u8 pad0[0x1C];
@@ -54,7 +54,7 @@ struct battleFighterDownFall_Bits {
     } f;
 };
 extern void battleFighterDownWaitEnd();
-extern u16 func_80011590(s32);
+extern u16 motionScaleFrames(s32);
 extern void battleLandingThud(s32, s32, s32);
 
 void battleFighterDownFall(struct battleFighterQuickStep_Actor *arg0, s32 arg1) {
@@ -63,19 +63,19 @@ void battleFighterDownFall(struct battleFighterQuickStep_Actor *arg0, s32 arg1) 
     u16 sp26;
 
     s0 = (struct battleFighterDownFall_Struct *)arg0->unk5C;
-    if ((s32)arg0 == ((struct battleFighterQuickStep_Dev *)&D_801BBBF0)->unkDC) {
+    if ((s32)arg0 == ((struct battleFighterQuickStep_Dev *)&gGameWork)->unkDC) {
         v0 = (struct battleFighterDownFall_Bits *)&D_801BC03C;
     } else {
         v0 = (struct battleFighterDownFall_Bits *)&D_801BC3D8;
     }
-    if (((struct battleFighterQuickStep_Dev *)&D_801BBBF0)->unk1031 != 0xF) {
-        func_802237B0((s32)arg0, 1);
+    if (((struct battleFighterQuickStep_Dev *)&gGameWork)->unk1031 != 0xF) {
+        battleFighterSetCamFollow((s32)arg0, 1);
         v0->f.b = 1;
         v0->f.c = 1;
         v0->f.a = 1;
-        sp26 = func_80010550(arg1, (s32)s0);
+        sp26 = motionPlay(arg1, (s32)s0);
         if (s0->unk1C == 0x0190006F) {
-            if (s0->unk20 == func_80011590((u32)(s0->unk24 * 6.0f) & 0xFFFF)) {
+            if (s0->unk20 == motionScaleFrames((u32)(s0->unk24 * 6.0f) & 0xFFFF)) {
                 battleLandingThud((s32)arg0, arg1, 2);
             }
         }

@@ -13,10 +13,10 @@ struct obj112Choose_Outer {
 extern struct obj112Choose_Outer *D_801BBCD0;
 extern void obj112CamWest();
 extern void obj112CamEast();
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 
 void obj112Choose(void *arg0, void *arg1) {
-    if (func_80150584() == 0) {
+    if (doorIsPassing() == 0) {
         if (D_801BBCD0->unk2C->unk4 < 0.0f) {
             gobjSetMidProc(arg0, obj112CamWest);
             return;

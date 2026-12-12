@@ -1,50 +1,50 @@
 #include "common.h"
 
-#undef func_801DB480
-#define func_80010550 func_80010550__func_801DB480
-#define func_80011140 func_80011140__func_801DB480
-#define func_80011590 func_80011590__func_801DB480
-#define func_8013A1B4 func_8013A1B4__func_801DB480
+#undef motionSeqStep
+#define motionPlay motionPlay__motionSeqStep
+#define motionBlendToAll motionBlendToAll__motionSeqStep
+#define motionScaleFrames motionScaleFrames__motionSeqStep
+#define humanoidSetNodesMotion humanoidSetNodesMotion__motionSeqStep
 
-typedef struct func_801DB480_StructV {
+typedef struct motionSeqStep_StructV {
     s32 a;
     u16 b;
     u16 c;
     f32 d;
-} func_801DB480_StructV;
-typedef struct func_801DB480_StructI {
+} motionSeqStep_StructV;
+typedef struct motionSeqStep_StructI {
     s32 unk0;
     u16 unk4;
     u16 unk6;
-    struct func_801DB480_StructI *unk8;
+    struct motionSeqStep_StructI *unk8;
     u16 unkC;
-} func_801DB480_StructI;
-typedef struct func_801DB480_StructS {
+} motionSeqStep_StructI;
+typedef struct motionSeqStep_StructS {
     u8 pad[0x1C];
-    func_801DB480_StructV v;
+    motionSeqStep_StructV v;
     u8 pad2[0x7C - 0x28];
-    func_801DB480_StructI *unk7C;
+    motionSeqStep_StructI *unk7C;
     u16 unk80;
     u16 unk82;
-} func_801DB480_StructS;
-typedef struct func_801DB480_StructO {
+} motionSeqStep_StructS;
+typedef struct motionSeqStep_StructO {
     u8 pad[0x5C];
-    func_801DB480_StructS *unk5C;
-} func_801DB480_StructO;
-extern s32 func_80010550(s32, void *);
-extern s32 func_80011140(s32, void *, func_801DB480_StructV, s32);
-extern s16 func_80011590(u16);
-extern void func_8013A1B4(s32, func_801DB480_StructV, s32);
+    motionSeqStep_StructS *unk5C;
+} motionSeqStep_StructO;
+extern s32 motionPlay(s32, void *);
+extern s32 motionBlendToAll(s32, void *, motionSeqStep_StructV, s32);
+extern s16 motionScaleFrames(u16);
+extern void humanoidSetNodesMotion(s32, motionSeqStep_StructV, s32);
 
-s32 func_801DB480(s32 arg0, s32 arg1, f32 arg2, u8 arg3) {
-    func_801DB480_StructS *s0;
-    func_801DB480_StructI *s1;
-    func_801DB480_StructV loc;
+s32 motionSeqStep(s32 arg0, s32 arg1, f32 arg2, u8 arg3) {
+    motionSeqStep_StructS *s0;
+    motionSeqStep_StructI *s1;
+    motionSeqStep_StructV loc;
     u16 st;
-    func_801DB480_StructI *t0;
-    func_801DB480_StructV *v;
+    motionSeqStep_StructI *t0;
+    motionSeqStep_StructV *v;
 
-    s0 = ((func_801DB480_StructO *)arg0)->unk5C;
+    s0 = ((motionSeqStep_StructO *)arg0)->unk5C;
     st = s0->unk80;
     s1 = s0->unk7C;
     t0 = s1->unk8;
@@ -52,17 +52,17 @@ s32 func_801DB480(s32 arg0, s32 arg1, f32 arg2, u8 arg3) {
 #define ARG3 (*(u8 *)&arg3)
     if (st == 2) {
         v->a = s1->unk0;
-        v->b = func_80011590(s1->unkC);
+        v->b = motionScaleFrames(s1->unkC);
         v->c = s1->unk4;
         if (ARG3 != 0) {
             v->c ^= 0x10;
         }
         v->d = arg2;
-        func_8013A1B4(arg1, *v, 0xE3FFFF);
+        humanoidSetNodesMotion(arg1, *v, 0xE3FFFF);
         st = s0->unk80 = 0;
     }
     if (st == 0) {
-        if (func_80010550(arg1, s0) != 0) {
+        if (motionPlay(arg1, s0) != 0) {
             if (t0 == 0) {
                 return 1;
             }
@@ -75,25 +75,25 @@ s32 func_801DB480(s32 arg0, s32 arg1, f32 arg2, u8 arg3) {
         }
     } else if (st == 3) {
         loc.a = s1->unk0;
-        loc.b = func_80011590(s1->unkC);
+        loc.b = motionScaleFrames(s1->unkC);
         loc.c = s1->unk4;
         if (ARG3 != 0) {
             loc.c ^= 0x10;
         }
         loc.d = arg2;
-        if (func_80011140(arg1, s0, loc, s0->unk82) != 0) {
+        if (motionBlendToAll(arg1, s0, loc, s0->unk82) != 0) {
             s0->unk7C = s1;
             s0->unk80 = 0;
         }
     } else {
         loc.a = t0->unk0;
-        loc.b = func_80011590(t0->unkC);
+        loc.b = motionScaleFrames(t0->unkC);
         loc.c = t0->unk4;
         if (ARG3 != 0) {
             loc.c ^= 0x10;
         }
         loc.d = arg2;
-        if (func_80011140(arg1, s0, loc, s1->unk6) != 0) {
+        if (motionBlendToAll(arg1, s0, loc, s1->unk6) != 0) {
             s0->unk7C = t0;
             s0->unk80 = 0;
         }
@@ -101,28 +101,28 @@ s32 func_801DB480(s32 arg0, s32 arg1, f32 arg2, u8 arg3) {
     return 0;
 }
 #undef ARG3
-#undef func_80010550
-#undef func_80011140
-#undef func_80011590
-#undef func_8013A1B4
-#define func_801DB480 func_801DB480__decl
+#undef motionPlay
+#undef motionBlendToAll
+#undef motionScaleFrames
+#undef humanoidSetNodesMotion
+#define motionSeqStep motionSeqStep__decl
 
 
-typedef struct func_801DB6B8_StructA {
+typedef struct motionSeqStepFighter_StructA {
     u8 pad[0x10];
     f32 unk10;
     u8 pad2[0x1C];
     u32 unk30;
-} func_801DB6B8_StructA;
+} motionSeqStepFighter_StructA;
 
-#define func_801DB480 func_801DB480__decl
-extern s32 func_801DB480(s32, s32, f32, s32);
+#define motionSeqStep motionSeqStep__decl
+extern s32 motionSeqStep(s32, s32, f32, s32);
 extern s32 D_801BBCCC;
-extern func_801DB6B8_StructA D_801BC03C;
-extern func_801DB6B8_StructA D_801BC3D8;
+extern motionSeqStepFighter_StructA D_801BC03C;
+extern motionSeqStepFighter_StructA D_801BC3D8;
 
-s32 func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
-    func_801DB6B8_StructA *var_v0;
+s32 motionSeqStepFighter(s32 arg0, s32 arg1, u8 arg2) {
+    motionSeqStepFighter_StructA *var_v0;
     s32 var_a3;
     f32 var_fv0;
 
@@ -137,7 +137,7 @@ s32 func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
     } else {
         var_a3 = 0;
     }
-    return func_801DB480(arg0, arg1, var_fv0, var_a3);
+    return motionSeqStep(arg0, arg1, var_fv0, var_a3);
 }
 
 
@@ -225,21 +225,21 @@ typedef struct humanoidCalcBounds_StructGlobal {
     u8 unk1031;
 } humanoidCalcBounds_StructGlobal;
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
-s32 func_80126944(void);
-extern void *func_8013A334(void *, void *, void *, u16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
+s32 battleIsActive(void);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 #define humanoidBoundsAddPoint humanoidBoundsAddPoint__decl102
 void humanoidBoundsAddPoint(Vec3f, humanoidCalcBounds_StructObj *, f32, f32, s32);
 extern s32 battleFighterFitHitWidths(void *, void *);
-extern humanoidCalcBounds_StructGlobal D_801BBBF0;
+extern humanoidCalcBounds_StructGlobal gGameWork;
 
 #undef humanoidBoundsAddPoint
-#define D_801BBBF0 D_801BBBF0__humanoidCalcBounds
+#define gGameWork gGameWork__humanoidCalcBounds
 #define D_801BC03C D_801BC03C__humanoidCalcBounds
 #define D_801BC3D8 D_801BC3D8__humanoidCalcBounds
-#define func_8013A334 func_8013A334__humanoidCalcBounds
-#define func_801DB6B8_StructA func_801DB6B8_StructA__humanoidCalcBounds
+#define humanoidGetNodePos humanoidGetNodePos__humanoidCalcBounds
+#define motionSeqStepFighter_StructA motionSeqStepFighter_StructA__humanoidCalcBounds
 #define humanoidBoundsAddPoint humanoidBoundsAddPoint__humanoidCalcBounds
 #define humanoidCalcBounds_StructElem humanoidCalcBounds_StructElem__humanoidCalcBounds
 #define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidCalcBounds
@@ -252,15 +252,15 @@ typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
 } humanoidCalcBounds_StructGlobal;
-extern humanoidCalcBounds_StructGlobal D_801BBBF0;
-typedef struct func_801DB6B8_StructA {
+extern humanoidCalcBounds_StructGlobal gGameWork;
+typedef struct motionSeqStepFighter_StructA {
     u8 pad[0x10];
     f32 unk10;
     u8 pad2[0x1C];
     u32 unk30;
-} func_801DB6B8_StructA;
-extern func_801DB6B8_StructA D_801BC03C;
-extern func_801DB6B8_StructA D_801BC3D8;
+} motionSeqStepFighter_StructA;
+extern motionSeqStepFighter_StructA D_801BC03C;
+extern motionSeqStepFighter_StructA D_801BC3D8;
 typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
@@ -292,25 +292,25 @@ typedef struct humanoidCalcBounds_StructElem {
     humanoidCalcBounds_StructModel *unk2C;
 } humanoidCalcBounds_StructElem;
 
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 battleFighterFitHitWidths(void *, void *);
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8013A334
-#undef func_801DB6B8_StructA
+#undef humanoidGetNodePos
+#undef motionSeqStepFighter_StructA
 #undef humanoidBoundsAddPoint
 #undef humanoidCalcBounds_StructElem
 #undef humanoidCalcBounds_StructGlobal
 #undef humanoidCalcBounds_StructModel
 #undef humanoidCalcBounds_StructObj
 #undef battleFighterFitHitWidths
-#define D_801BBBF0 D_801BBBF0__humanoidCalcBounds_43f99332
+#define gGameWork gGameWork__humanoidCalcBounds_43f99332
 #define D_801BC03C D_801BC03C__humanoidCalcBounds_43f99332
 #define D_801BC3D8 D_801BC3D8__humanoidCalcBounds_43f99332
-#define func_8013A334 func_8013A334__humanoidCalcBounds_43f99332
-#define func_801DB6B8_StructA func_801DB6B8_StructA__humanoidCalcBounds_43f99332
+#define humanoidGetNodePos humanoidGetNodePos__humanoidCalcBounds_43f99332
+#define motionSeqStepFighter_StructA motionSeqStepFighter_StructA__humanoidCalcBounds_43f99332
 #define humanoidBoundsAddPoint humanoidBoundsAddPoint__humanoidCalcBounds_43f99332
 #define humanoidCalcBounds_StructElem humanoidCalcBounds_StructElem__humanoidCalcBounds_43f99332
 #define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidCalcBounds_43f99332
@@ -323,15 +323,15 @@ typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
 } humanoidCalcBounds_StructGlobal;
-extern humanoidCalcBounds_StructGlobal D_801BBBF0;
-typedef struct func_801DB6B8_StructA {
+extern humanoidCalcBounds_StructGlobal gGameWork;
+typedef struct motionSeqStepFighter_StructA {
     u8 pad[0x10];
     f32 unk10;
     u8 pad2[0x1C];
     u32 unk30;
-} func_801DB6B8_StructA;
-extern func_801DB6B8_StructA D_801BC03C;
-extern func_801DB6B8_StructA D_801BC3D8;
+} motionSeqStepFighter_StructA;
+extern motionSeqStepFighter_StructA D_801BC03C;
+extern motionSeqStepFighter_StructA D_801BC3D8;
 typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
@@ -368,7 +368,7 @@ typedef struct humanoidCalcBounds_StructUnit {
     u8 unk392;
 } humanoidCalcBounds_StructUnit;
 
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 battleFighterFitHitWidths(void *, void *);
 
 void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds_StructObj *arg1) {
@@ -385,8 +385,8 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
 
     raw = arg0[0]->unk2C->unk12;
     angle = -raw;
-    c = func_8001EAD0(angle);
-    s = func_8001EB64(angle);
+    c = mathSinTbl13(angle);
+    s = mathCosTbl13(angle);
     arg1->unkB0.x = arg1->unkB0.y = arg1->unkB0.z = 0.0f;
     arg1->unkD4 = arg1->unkC8 = arg1->unkBC = arg1->unkB0;
     for (i = 7; i < arg1->unkC; i++) {
@@ -396,7 +396,7 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
                 arg1->unkD4 = arg1->unkC8 = arg1->unkBC = arg1->unkB0;
                 return;
             }
-            func_8013A334(&v, arg0, arg1, i);
+            humanoidGetNodePos(&v, arg0, arg1, i);
             if (i == 9 || i == 12 || i == 15 || i == 18 || i == 19 || i == 20 || i == 21) {
                 flag = 0;
             } else {
@@ -405,9 +405,9 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
             humanoidBoundsAddPoint(v, arg1, c, s, flag);
         }
     }
-    func_8013A334(&v, arg0, arg1, 26);
+    humanoidGetNodePos(&v, arg0, arg1, 26);
     humanoidBoundsAddPoint(v, arg1, c, s, 1);
-    func_8013A334(&v, arg0, arg1, 27);
+    humanoidGetNodePos(&v, arg0, arg1, 27);
     humanoidBoundsAddPoint(v, arg1, c, s, 1);
     v = arg0[9]->unk2C->unkA4;
     humanoidBoundsAddPoint(v, arg1, c, s, 0);
@@ -425,10 +425,10 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
         v = arg0[24]->unk2C->unkA4;
         humanoidBoundsAddPoint(v, arg1, c, s, 0);
     }
-    state = func_80126944();
-    if (state == 1 && arg1->unk74 != 4 && D_801BBBF0.unk1031 > 0 && D_801BBBF0.unk1031 < 14) {
+    state = battleIsActive();
+    if (state == 1 && arg1->unk74 != 4 && gGameWork.unk1031 > 0 && gGameWork.unk1031 < 14) {
         id = arg0[0]->unk18;
-        if (id == D_801BBBF0.unkDC) {
+        if (id == gGameWork.unkDC) {
             unit = (humanoidCalcBounds_StructUnit *)&D_801BC03C;
         } else {
             unit = (humanoidCalcBounds_StructUnit *)&D_801BC3D8;
@@ -437,33 +437,33 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
         battleFighterFitHitWidths(id, arg0);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8013A334
-#undef func_801DB6B8_StructA
+#undef humanoidGetNodePos
+#undef motionSeqStepFighter_StructA
 #undef humanoidBoundsAddPoint
 #undef humanoidCalcBounds_StructElem
 #undef humanoidCalcBounds_StructGlobal
 #undef humanoidCalcBounds_StructModel
 #undef humanoidCalcBounds_StructObj
 #undef battleFighterFitHitWidths
-#define D_801BBBF0 D_801BBBF0__humanoidCalcBounds
+#define gGameWork gGameWork__humanoidCalcBounds
 #define D_801BC03C D_801BC03C__humanoidCalcBounds
 #define D_801BC3D8 D_801BC3D8__humanoidCalcBounds
-#define func_8013A334 func_8013A334__humanoidCalcBounds
-#define func_801DB6B8_StructA func_801DB6B8_StructA__humanoidCalcBounds
+#define humanoidGetNodePos humanoidGetNodePos__humanoidCalcBounds
+#define motionSeqStepFighter_StructA motionSeqStepFighter_StructA__humanoidCalcBounds
 #define humanoidBoundsAddPoint humanoidBoundsAddPoint__humanoidCalcBounds
 #define humanoidCalcBounds_StructElem humanoidCalcBounds_StructElem__humanoidCalcBounds
 #define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidCalcBounds
 #define humanoidCalcBounds_StructModel humanoidCalcBounds_StructModel__humanoidCalcBounds
 #define humanoidCalcBounds_StructObj humanoidCalcBounds_StructObj__humanoidCalcBounds
 #define battleFighterFitHitWidths battleFighterFitHitWidths__humanoidCalcBounds
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8013A334
-#undef func_801DB6B8_StructA
+#undef humanoidGetNodePos
+#undef motionSeqStepFighter_StructA
 #undef humanoidBoundsAddPoint
 #undef humanoidCalcBounds_StructElem
 #undef humanoidCalcBounds_StructGlobal
@@ -514,7 +514,7 @@ const u8 D_801E3BD0[0x140] =
     "kind = %d  Error  \263\272\305\366\244\271\244\353 kind \244\254\244\242\244\352\244\336\244\273\244\363\241\243\271\275\244\250\244\313\244\267\244\306\244\252\244\255\244\336\244\271\n\000\000\000"
     "mot_type = %d  Error  \263\272\305\366\244\271\244\353 type \244\254\244\242\244\352\244\336\244\273\244\363\241\243\245\316\241\274\245\336\245\353\245\277\245\244\245\327\244\313\244\267\244\306\244\252\244\255\244\336\244\271\n";
 
-#define D_801BBBF0 D_801BBBF0__humanoidPushOutOfWalls
+#define gGameWork gGameWork__humanoidPushOutOfWalls
 #define D_801E3D10 D_801E3D10__humanoidPushOutOfWalls
 #define D_801E3D18 D_801E3D18__humanoidPushOutOfWalls
 #define func_8002FC20 func_8002FC20__humanoidPushOutOfWalls
@@ -526,7 +526,7 @@ typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
 } humanoidCalcBounds_StructGlobal;
-extern humanoidCalcBounds_StructGlobal D_801BBBF0;
+extern humanoidCalcBounds_StructGlobal gGameWork;
 
 
 typedef struct humanoidPushOutOfWalls_StructObj {
@@ -576,11 +576,11 @@ s32 humanoidPushOutOfWalls(humanoidPushOutOfWalls_StructArg *arg0, humanoidPushO
     obj = arg0->obj;
     model = (*arg1)->model;
     pos = obj->pos;
-    sine = func_8001EAD0(model->angle);
-    cosine = func_8001EB64(model->angle);
+    sine = mathSinTbl13(model->angle);
+    cosine = mathCosTbl13(model->angle);
     hit = 0;
     i = 0;
-    if (D_801BBBF0.unk1031 < 5) return 0;
+    if (gGameWork.unk1031 < 5) return 0;
     maxdist = 0.0f;
     do {
         pos = obj->pos;
@@ -617,10 +617,10 @@ s32 humanoidPushOutOfWalls(humanoidPushOutOfWalls_StructArg *arg0, humanoidPushO
         test = colLineTestBattle(pos.x, pos.y, pos.z, x, y, z);
         i++;
         if (test) {
-            ex = *(f32 *)((u8 *)&D_801BBBF0 + 0x380) - pos.x;
-            ey = *(f32 *)((u8 *)&D_801BBBF0 + 0x384) - pos.y;
+            ex = *(f32 *)((u8 *)&gGameWork + 0x380) - pos.x;
+            ey = *(f32 *)((u8 *)&gGameWork + 0x384) - pos.y;
             hit = 1;
-            delta.z = *(f32 *)((u8 *)&D_801BBBF0 + 0x388) - pos.z;
+            delta.z = *(f32 *)((u8 *)&gGameWork + 0x388) - pos.z;
             delta.y = ey;
             delta.x = ex;
             dist = ex*ex + ey*ey + delta.z*delta.z;
@@ -641,7 +641,7 @@ s32 humanoidPushOutOfWalls(humanoidPushOutOfWalls_StructArg *arg0, humanoidPushO
 }
 #undef ex
 #undef ey
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E3D10
 #undef D_801E3D18
 #undef func_8002FC20

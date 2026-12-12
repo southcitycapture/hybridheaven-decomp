@@ -1,7 +1,7 @@
 #include "context.h"
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern void obj082ChildAEffects();
 extern u8 D_8017AD28[];
 
@@ -43,19 +43,19 @@ struct obj082ChildAInit_Struct0 {
 void obj082ChildAInit(struct obj082ChildAInit_Struct3 *arg0, struct obj082ChildAInit_Struct1 **arg1) {
     struct obj082ChildAInit_Struct0 sp20;
 
-    sp20 = *(struct obj082ChildAInit_Struct0 *) D_80164F40;
+    sp20 = *(struct obj082ChildAInit_Struct0 *) gSdataModelDobjDesc;
     sp20.unk4 = 0x80000900;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x2FA, 7);
+    objSetDobjKindModel(arg0, 0, 0x2FA, 7);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x400;
     (*arg1)->unk30->unk30 = (s32) D_8017AD28 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
-    (*arg1)->unk30->unk4C = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF32);
-    (*arg1)->unk30->unk4D = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF33);
-    (*arg1)->unk30->unk4E = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF34);
-    (*arg1)->unk30->unk4F = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF35);
+    (*arg1)->unk30->unk4C = *(u8 *) ((u8 *) &gGameWork + 0xF32);
+    (*arg1)->unk30->unk4D = *(u8 *) ((u8 *) &gGameWork + 0xF33);
+    (*arg1)->unk30->unk4E = *(u8 *) ((u8 *) &gGameWork + 0xF34);
+    (*arg1)->unk30->unk4F = *(u8 *) ((u8 *) &gGameWork + 0xF35);
     gobjSetMidProc(arg0, (void *) obj082ChildAEffects);
 }

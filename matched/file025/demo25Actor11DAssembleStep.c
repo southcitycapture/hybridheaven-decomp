@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801D9360[];
 extern u8 D_801D93B8[];
 extern s32 D_801DBAEC;
@@ -48,9 +48,9 @@ struct demo25Actor11DMtxDecompose_Struct;
 void demo25Actor11DMtxDecompose(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3, u16 *arg4, u16 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, struct demo25Actor11DMtxDecompose_Struct *arg9);
 
 #define ROOT ((demo25Actor11DAssembleStep_StructObject *)D_801E17B0)
-#define OBJS ((demo25Actor11DAssembleStep_StructObject **)D_8008DA88)
-#define OBJB0 (*(demo25Actor11DAssembleStep_StructObject **)(D_8008DA88 + i0))
-#define OBJB(n) (*(demo25Actor11DAssembleStep_StructObject **)(D_8008DA88 + (n) * 4))
+#define OBJS ((demo25Actor11DAssembleStep_StructObject **)gProcDobjs)
+#define OBJB0 (*(demo25Actor11DAssembleStep_StructObject **)(gProcDobjs + i0))
+#define OBJB(n) (*(demo25Actor11DAssembleStep_StructObject **)(gProcDobjs + (n) * 4))
 
 
 

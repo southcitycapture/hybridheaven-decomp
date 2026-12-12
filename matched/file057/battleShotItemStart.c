@@ -12,7 +12,7 @@ typedef struct battleShotItemAim_Obj {
     battleShotItemAim_Inner *unk5C;
 } battleShotItemAim_Obj;
 void battleShotItemAim(battleShotItemAim_Obj *arg0, s32 arg1);
-extern s32 func_80224AC4();
+extern s32 battleFighterRotateToOpponent();
 
 typedef struct battleShotItemStart_StructInner {
     u8 pad[0x22];
@@ -44,7 +44,7 @@ void battleShotItemStart(battleShotItemStart_StructArg *arg0, void *arg1) {
     } else {
         flags = (battleShotItemStart_StructFlags *)D_801BC3D8;
     }
-    func_80224AC4(arg0, 0);
+    battleFighterRotateToOpponent(arg0, 0);
     D_801BCC25 = 0;
     flags->low31 = 0;
     flags->high30 = 1;
@@ -53,11 +53,11 @@ void battleShotItemStart(battleShotItemStart_StructArg *arg0, void *arg1) {
     D_8038CC10 = NULL;
     D_8038CC14 = 0;
     {
-        extern void func_80011198();
-        func_80011198(arg1, inner);
+        extern void motionResetBlend();
+        motionResetBlend(arg1, inner);
     }
     if (inner->unk22 & 1) {
-        func_800113D0(arg1, &inner->unk22);
+        motionClearHold(arg1, &inner->unk22);
     }
     gobjSetMidProc(arg0, (void *)battleShotItemAim);
 }

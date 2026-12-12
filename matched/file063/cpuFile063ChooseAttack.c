@@ -24,7 +24,7 @@ struct cpuFile063ChooseAttack_Struct2 {
     s32 unk30;
 };
 
-void func_80229404(void *arg0);
+void battleCpuPickTechByFacing(void *arg0);
 void battleCpuPickTechnique(void *arg0, void *arg1, s32 arg2);
 s32 battleRand(s32 arg0);
 
@@ -35,7 +35,7 @@ void cpuFile063ChooseAttack(struct cpuFile063ChooseAttack_Struct0 *arg0, struct 
         arg0->unkA0 = (u8) (arg0->unkA0 - 1);
         arg0->unk9A = (s16) (arg0->unk9A | 0x20);
     } else if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = (s16) (arg0->unk9A | 8);
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg0->unk9A = (s16) (arg0->unk9A | 2);

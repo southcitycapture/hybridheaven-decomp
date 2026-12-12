@@ -44,7 +44,7 @@ void battlePullUpApproachStart(s32 arg0, s32 arg1) {
             gobjSetMidProc(arg0, battleFighterControl);
             return;
         }
-        if (func_80224F5C(arg0, arg1) == 0) {
+        if (battleFighterFaceOpponentStep(arg0, arg1) == 0) {
             battleApproachStartWalk(arg0, arg1, sp24[0], sp24[2]);
             gobjSetMidProc(arg0, battlePullUpApproachWalk);
         }

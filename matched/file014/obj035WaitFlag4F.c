@@ -29,11 +29,11 @@ struct obj035Motion3_Child {
 extern s32 D_80010550(s32, void *);
 extern u16 D_801BBBF4;
 extern void gobjSetMidProc(void *, void *);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012A564(void *, f32);
-extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
-extern s32 func_80133A24(s32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
+extern s32 objPlayerWithinXZ(void *, f32);
+extern s32 objTurnToPlayer(s32, s16);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
+extern s32 evtFlagTest(s32);
 extern void obj035Think();
 
 struct obj035WaitFlag4F_Struct_Sub { u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; };
@@ -61,7 +61,7 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
     if (obj035CheckEvents((struct obj035CheckEvents_Struct_Obj *)arg0) != 0) {
         return;
     }
-    if (func_8012CE9C(arg1, sp2C, D_802484F4, 0xA) != 0) {
+    if (objMotionStep(arg1, sp2C, D_802484F4, 0xA) != 0) {
         return;
     }
     D_80010550(arg1, sp2C);
@@ -77,24 +77,24 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk30 & 0x80) {
         sp2C->unk78 = 1;
-        if ((func_80133A24(0x4F) != 0) && (D_801BBBF4 == 0x10)) {
+        if ((evtFlagTest(0x4F) != 0) && (D_801BBBF4 == 0x10)) {
             gobjSetMidProc(arg0, obj035BlendMotion9);
             return;
         }
         gobjSetMidProc(arg0, obj035BlendMotion8);
         return;
     }
-    if (func_8012A564(arg0, 72.0f) != 0) {
+    if (objPlayerWithinXZ(arg0, 72.0f) != 0) {
         struct obj035WaitFlag4F_Struct_Sub *t;
         sp2C->unk78 = 1;
         *(u16 *)&arg0->unk94 = 1;
         t = arg0->unk24->unk2C;
-        func_80127430(t->unk4, t->unk8, t->unkC, 0x66D, 1.2f, 1.0f);
+        sndPlayPositional(t->unk4, t->unk8, t->unkC, 0x66D, 1.2f, 1.0f);
         gobjSetMidProc(arg0, obj035WaitFlag4F2);
     } else {
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
-    if (func_8012A564(arg0, 180.0f) == 0) {
+    if (objPlayerWithinXZ(arg0, 180.0f) == 0) {
         sp2C->unk78 = 1;
         gobjSetMidProc(arg0, obj035Think);
     }

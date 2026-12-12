@@ -1,19 +1,19 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 D_80230DD4(s32, u16, s32, void *);
-typedef struct func_80232008_Inner {
+typedef struct battleNoExcludedKind_Inner {
     u8 pad0[0x36];
     u16 unk36;
-} func_80232008_Inner;
-typedef struct func_80232008_Struct {
+} battleNoExcludedKind_Inner;
+typedef struct battleNoExcludedKind_Struct {
     u8 pad0[0xDC];
-    func_80232008_Inner *unkDC;
+    battleNoExcludedKind_Inner *unkDC;
     u8 pad1[0xEC - 0xE0];
-    func_80232008_Inner *unkEC;
-} func_80232008_Struct;
-#define G (*(func_80232008_Struct *)D_801BBBF0)
+    battleNoExcludedKind_Inner *unkEC;
+} battleNoExcludedKind_Struct;
+#define G (*(battleNoExcludedKind_Struct *)gGameWork)
 typedef struct battleCalcAttackPower_Ent { s16 v; u8 pad[4]; } battleCalcAttackPower_Ent;
 typedef struct battleCalcAttackPower_StructB {
     u8 pad0[7];
@@ -106,7 +106,7 @@ typedef struct battleApplyHit_G {
 
 
 #undef G
-#define G ((battleApplyHit_G *)D_801BBBF0)
+#define G ((battleApplyHit_G *)gGameWork)
 extern s32 battleUseItem();
 extern s32 battleApplyVsSpecial();
 

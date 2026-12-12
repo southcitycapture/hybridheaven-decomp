@@ -5,13 +5,13 @@ typedef struct playerItemWaitMotion_Struct2 {
     s32 unk4;
     s32 unk8;
 } playerItemWaitMotion_Struct2;
-extern s32 func_80010550(s32, s32);
-extern u16 func_80011140(s32, s32, playerItemWaitMotion_Struct2, s32);
+extern s32 motionPlay(s32, s32);
+extern u16 motionBlendToAll(s32, s32, playerItemWaitMotion_Struct2, s32);
 typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern playerItemEnd_Globals D_801BBBF0;
+extern playerItemEnd_Globals gGameWork;
 
 typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
@@ -32,15 +32,15 @@ void playerItemReach(playerItemReach_S0 *arg0, s32 arg1) {
     u32 a;
 
     if (s->unk1C == 0x0168003C || *p == 0x0168002D) {
-        a = func_80010550(arg1, (s32)s) & 0xFFFF;
+        a = motionPlay(arg1, (s32)s) & 0xFFFF;
     } else {
-        func_80011140(arg1, (s32)s, *D_8038A904, 5);
+        motionBlendToAll(arg1, (s32)s, *D_8038A904, 5);
         a = 0;
     }
     if (*p == 0x0168003C || *p == 0x0168002D) {
         if (a != 0) {
-            if (itemObjIsBox(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
-                itemObjBoxOpen(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
+            if (itemObjIsBox(*(u16 *)((u8 *)&gGameWork + 0x244)) != 0) {
+                itemObjBoxOpen(*(u16 *)((u8 *)&gGameWork + 0x244));
                 gobjSetMidProc((s32)arg0, playerItemWaitBox);
             } else {
                 gobjSetMidProc((s32)arg0, playerItemTake);

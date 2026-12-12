@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_80020744(s32);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void sndPlay2(s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct obj018Part2Slide_Struct_C {
     u8 pad[0xC];
     f32 unkC;
@@ -63,10 +63,10 @@ void obj018CamLine582(obj018CamLine582_Struct_Self *arg0, obj018CamLine582_Struc
     dx = (677.0f) - pos->unk4;
     dz = 332.0f - pos->unkC;
     if (!((dx * dx) + (dz * dz) > 100.0f)) {
-        if (func_8011AAF4(D_80249A54, 0x246, (s32)arg0, 0, 1, 0.0f, (681.0f), 25.0f, 294.0f, 0.0f, 672.0f, 22.0f, (363.0f), 0.0f, 35.0f, -1, -1) == 0) {
+        if (camera_changeEX(D_80249A54, 0x246, (s32)arg0, 0, 1, 0.0f, (681.0f), 25.0f, 294.0f, 0.0f, 672.0f, 22.0f, (363.0f), 0.0f, 35.0f, -1, -1) == 0) {
             arg0->unk94 = 0x12;
             arg1->unk8->unk30->unk12 = 0x1000;
-            func_80020744(0x1BD);
+            sndPlay2(0x1BD);
             gobjSetMidProc(arg0, obj018Part2Slide);
         }
     }

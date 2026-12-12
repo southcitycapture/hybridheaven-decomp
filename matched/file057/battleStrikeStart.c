@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 gTechTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
@@ -26,8 +26,8 @@ typedef struct battleStrikePrepare_Arg {
 } battleStrikePrepare_Arg;
 void battleStrikePrepare(battleStrikePrepare_Arg *arg0, s32 arg1);
 
-extern void func_80011198(s32, void *);
-extern void func_8021B790(void);
+extern void motionResetBlend(s32, void *);
+extern void battleUpdateFighterDistance(void);
 
 typedef struct battleStrikeStart_StructFlags {
     u8 pad0[2];
@@ -91,7 +91,7 @@ typedef struct battleStrikeStart_StructGlobals {
     u8 unk1030;
 } battleStrikeStart_StructGlobals;
 
-#define G_80360818 ((battleStrikeStart_StructGlobals *)D_801BBBF0)
+#define G_80360818 ((battleStrikeStart_StructGlobals *)gGameWork)
 #define ARG_80360818 ((battleStrikeStart_StructArg *)arg0)
 
 void battleStrikeStart(s32 arg0, s32 arg1) {
@@ -143,8 +143,8 @@ void battleStrikeStart(s32 arg0, s32 arg1) {
         }
     }
     state->unk2F4 = 0.0f;
-    func_80011198(arg1, data);
-    func_8021B790();
+    motionResetBlend(arg1, data);
+    battleUpdateFighterDistance();
     if (other->unk393 != 0 || other->unk2D8 == 0xC) {
         if (ARG_80360818 != G_80360818->unkDC) {
             G_80360818->unk1030 = 0;

@@ -14,16 +14,16 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern u8 D_8022560C(void *);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
-extern s32 func_80011258(s32 *, u16 *);
-extern void func_800112B0();
-extern void func_8013A28C();
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern s32 motionClearLoop(s32 *, u16 *);
+extern void motionSetReverse();
+extern void humanoidSetBodyMotion();
 typedef struct {
     u8 pad0[0xE];
     u16 unkE;
@@ -58,10 +58,10 @@ struct battleFighterStartStanceSwitch_Struct0 {
     struct battleFighterStartStanceSwitch_Struct2C *unk2C;
 };
 void battleFighterStartStanceSwitch(battleFighterControl_Actor *arg0, struct battleFighterStartStanceSwitch_Struct0 **arg1);
-extern void func_802237B0(s32, s32);
-extern void func_80224E00(s32, s16);
+extern void battleFighterSetCamFollow(s32, s32);
+extern void battleFighterRotateHitBox(s32, s16);
 
-extern struct battleFighterTurnToOpponent_Struct func_802256E4(s32 arg0, s32 arg1);
+extern struct battleFighterTurnToOpponent_Struct battleFighterMotionRequestIdx(s32 arg0, s32 arg1);
 
 struct battleFighterControlWalk_StructActor {
     u8 pad[0x5C];
@@ -134,8 +134,8 @@ void battleFighterControlWalk(void *arg0, s32 arg1, s16 arg2, f32 arg3)
         case 8:
         case 9:
             {
-extern void func_800112B0();
-                func_800112B0(arg1, &pos->flags);
+extern void motionSetReverse();
+                motionSetReverse(arg1, &pos->flags);
             }
         case 4:
         case 5:
@@ -156,8 +156,8 @@ extern void func_800112B0();
         case 26:
         case 27:
         case 28:
-            func_802237B0((s32)arg0, 1);
-            if (func_80010550(arg1, (s32)data)) {
+            battleFighterSetCamFollow((s32)arg0, 1);
+            if (motionPlay(arg1, (s32)data)) {
                 turn = 0;
                 if (state == 6) {
                     turn = 0x1000;
@@ -183,13 +183,13 @@ extern void func_800112B0();
                 }
                 (*(struct battleFighterControlWalk_StructObj **)arg1)->rot->angle += turn;
                 (*(struct battleFighterControlWalk_StructObj **)arg1)->rot->angle &= 0x1FFF;
-                func_80224E00((s32)arg0, turn);
+                battleFighterRotateHitBox((s32)arg0, turn);
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }
-                *(struct battleFighterTurnToOpponent_Struct *)pos = func_802256E4((s32)arg0, D_8023C280[direction]);
-                func_8013A28C(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
-                func_80010550(arg1, (s32)data);
+                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, D_8023C280[direction]);
+                humanoidSetBodyMotion(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
+                motionPlay(arg1, (s32)data);
                 if (flags->unk4 & 0x4000) {
                     battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
                 } else if (arg3 < 10.0) {
@@ -206,7 +206,7 @@ extern void func_800112B0();
             break;
         case 2:
         case 3:
-            func_80011258(arg1, &pos->flags);
+            motionClearLoop(arg1, &pos->flags);
         case 0:
             if (flags->unk4 & 0x4000) {
                 battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
@@ -214,8 +214,8 @@ extern void func_800112B0();
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }
-                *(struct battleFighterTurnToOpponent_Struct *)pos = func_802256E4((s32)arg0, D_8023C280[direction]);
-                func_8013A28C(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
+                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, D_8023C280[direction]);
+                humanoidSetBodyMotion(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
                 if (arg3 < 10.0) {
                     mode->bits.action = 1;
                 } else {
@@ -226,7 +226,7 @@ extern void func_800112B0();
         case 255:
         default:
         {
-            if (func_80011140(arg1, (s32)data, func_802256E4((s32)arg0, 0), 10)) {
+            if (motionBlendToAll(arg1, (s32)data, battleFighterMotionRequestIdx((s32)arg0, 0), 10)) {
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }

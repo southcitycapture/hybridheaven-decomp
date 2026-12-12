@@ -34,7 +34,7 @@ void efKind16Main(efKind16Main_Struct *arg0, efKind16Main_Obj **arg1) {
     f32 f;
     u32 t;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (arg0->unk92 >= 0x15) {
         i = 0;
         if (arg0->unk94 > 0) {

@@ -12,8 +12,8 @@ extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *D_8038D8D0;
 typedef struct { s32 words[4]; } demo09Cut0Task2Thread0Act1_Config;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern s32 func_8012CF8C(s32, void *, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern s32 kindGetSegAddr(s32, void *, s32, s32);
 
 typedef struct demo09Cut0Task3Thread0Act1_StructT {
     u8 pad0[4];
@@ -91,13 +91,13 @@ s32 demo09Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, &c2.cfg);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x259, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x25D, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x43F, 0);
-    func_8012C89C(D_8038D8CC, 3, 0xA4, 0);
-    func_8012C89C(D_8038D8CC, 4, 0xA7, 0);
-    func_8012C89C(D_8038D8CC, 5, 0xA7, 0);
-    func_8012C89C(D_8038D8CC, 6, 0xA7, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x259, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x25D, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x43F, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0xA4, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0xA7, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0xA7, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0xA7, 0);
     GG->unk0->unk30->unk4 = 0.0f;
     GG->unk0->unk30->unk8 = 0.0f;
     GG->unk0->unk30->unkC = 900.0f;
@@ -138,7 +138,7 @@ s32 demo09Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     GG->unk10->unk30->unk1C = 0.25f;
     GG->unk10->unk30->unk20 = 0.2f;
     GG->unk10->unk30->unk30 = (u32)D_801D9408 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, &GG->unk10->unk30->unk40, 0x441, 0);
+    kindGetSegAddr(D_8038D8CC, &GG->unk10->unk30->unk40, 0x441, 0);
     GG->unk10->unk30->unk24 |= 0x100;
     GG->unk10->unk30->unk48 = 0x75;
     GG->unk10->unk30->unk49 = 0xC7;
@@ -153,7 +153,7 @@ s32 demo09Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     GG->unk14->unk30->unk1C = 11.0f;
     GG->unk14->unk30->unk20 = 1.0f;
     GG->unk14->unk30->unk30 = (u32)D_801D9408 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, &GG->unk14->unk30->unk40, 0x440, 0);
+    kindGetSegAddr(D_8038D8CC, &GG->unk14->unk30->unk40, 0x440, 0);
     GG->unk14->unk30->unk24 |= 0x100;
     GG->unk14->unk30->unk48 = 0xFF;
     GG->unk14->unk30->unk49 = 0xFF;
@@ -167,7 +167,7 @@ s32 demo09Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     GG->unk18->unk30->unk1C = 8.0f;
     GG->unk18->unk30->unk20 = 1.0f;
     GG->unk18->unk30->unk30 = (u32)D_801D9408 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, &GG->unk18->unk30->unk40, 0x440, 0);
+    kindGetSegAddr(D_8038D8CC, &GG->unk18->unk30->unk40, 0x440, 0);
     GG->unk18->unk30->unk24 |= 0x100;
     GG->unk18->unk30->unk48 = 0xFF;
     GG->unk18->unk30->unk49 = 0xFF;

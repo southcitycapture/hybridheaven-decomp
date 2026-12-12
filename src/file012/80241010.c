@@ -140,7 +140,7 @@ void vsColorSeqEnd(s32 arg0, s32 arg1) {
 }
 
 void obj177Idle(s32 arg0, s32 arg1);
-extern struct obj180Main_Struct D_801BBBF0;
+extern struct obj180Main_Struct gGameWork;
 struct obj180Main_Struct {
     u8 pad[0xF26];
     s8 unkF26;
@@ -162,7 +162,7 @@ typedef struct obj177Init_Struct {
 void obj177Init(s32 arg0, s32 arg1)
 {
   obj177Init_Struct *g;
-  g = (obj177Init_Struct *) (&D_801BBBF0);
+  g = (obj177Init_Struct *) (&gGameWork);
  g->unkF26 = 0x40; g->unkF28 = -0xF;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;
@@ -196,7 +196,7 @@ typedef struct obj178Init_Struct {
 void obj178Init(s32 arg0, s32 arg1)
 {
   obj178Init_Struct *g;
-  g = (obj178Init_Struct *) (&D_801BBBF0);
+  g = (obj178Init_Struct *) (&gGameWork);
  g->unkF26 = 0x40; g->unkF28 = -0x1A;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;
@@ -222,7 +222,7 @@ typedef struct obj179Init_Struct {
 void obj179Init(s32 arg0, s32 arg1)
 {
   obj179Init_Struct *g;
-  g = (obj179Init_Struct *) (&D_801BBBF0);
+  g = (obj179Init_Struct *) (&gGameWork);
  g->unkF26 = 0x40; g->unkF28 = -0x1A;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;
@@ -234,9 +234,9 @@ void obj179Init(s32 arg0, s32 arg1)
 void obj180Main(s32 arg0, s32 arg1);
 
 void obj180Init(s32 arg0, s32 arg1) {
-    ((u8 *)&D_801BBBF0)[0xF26] = 0x10;
-    ((u8 *)&D_801BBBF0)[0xF27] = 0;
-    ((u8 *)&D_801BBBF0)[0xF28] = 0;
+    ((u8 *)&gGameWork)[0xF26] = 0x10;
+    ((u8 *)&gGameWork)[0xF27] = 0;
+    ((u8 *)&gGameWork)[0xF28] = 0;
     gobjSetMidProc((void *)arg0, (void *)obj180Main);
 }
 
@@ -244,9 +244,9 @@ void obj180Init(s32 arg0, s32 arg1) {
 
 
 void obj180Main(s32 arg0, s32 arg1) {
-    D_801BBBF0.unkF26 = D_801BBBF0.unkF26 + 4;
-    if (D_801BBBF0.unkF26 >= 0x70) {
-        D_801BBBF0.unkF26 = 0x10;
+    gGameWork.unkF26 = gGameWork.unkF26 + 4;
+    if (gGameWork.unkF26 >= 0x70) {
+        gGameWork.unkF26 = 0x10;
     }
 }
 

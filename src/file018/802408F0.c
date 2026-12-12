@@ -29,79 +29,79 @@ void obj071ScriptCbClearD4Flag(void) {
 }
 
 
-extern void *func_801505AC(s32);
+extern void *doorGetByIndex(s32);
 extern void func_801C3B7C(void *);
 
 void obj071ScriptCbDoors6And7(void) {
     u8 *temp_v0;
 
-    temp_v0 = func_801505AC(6);
+    temp_v0 = doorGetByIndex(6);
     temp_v0[0x92] = temp_v0[0x92] | 0x40;
-    func_801C3B7C(func_801505AC(7));
+    func_801C3B7C(doorGetByIndex(7));
 }
 
-#define func_802409B4 func_802409B4__obj071Init
+#define obj071Main obj071Main__obj071Init
 
-s32 func_80133A24(s32);
-s32 func_80126CC0(s32, void *);
+s32 evtFlagTest(s32);
+s32 objStructStart(s32, void *);
 extern void gobjSetMidProc(s32, void *);
-extern u8 func_80127014[];
-extern void func_802409B4();
+extern u8 objCommonHumanDestruct[];
+extern void obj071Main();
 
 void obj071Init(s32 arg0, s32 arg1) {
-    if ((func_80133A24(0x147) == 0) && (func_80126CC0(arg0, func_80127014) != 0)) {
-        gobjSetMidProc(arg0, func_802409B4);
+    if ((evtFlagTest(0x147) == 0) && (objStructStart(arg0, objCommonHumanDestruct) != 0)) {
+        gobjSetMidProc(arg0, obj071Main);
     }
 }
-#undef func_802409B4
+#undef obj071Main
 
-#define obj071ScriptBegin obj071ScriptBegin__func_802409B4
-/* line 3 only when compiled alone: context.h then already has obj070Main_Struct2 and the func_8012C4D0 prototype, which the real file declares later */
-typedef struct func_802409B4_Arg {
+#define obj071ScriptBegin obj071ScriptBegin__obj071Main
+/* line 3 only when compiled alone: context.h then already has obj070Main_Struct2 and the objCreate prototype, which the real file declares later */
+typedef struct obj071Main_Arg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_802409B4_Arg;
-extern s32 func_8012C4D0();
+} obj071Main_Arg;
+extern s32 objCreate();
 
 extern s32 gobjCreateChild();
-extern void func_8001F74C();
-extern void func_8012E5B0(void *, s32);
-extern void func_8012E6BC(void *, s32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern s32 func_80203830(void *, s32);
+extern void gobjSetPausable();
+extern void humanoidPre(void *, s32);
+extern void humanoidAft(void *, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern s32 kugutuScriptInit(void *, s32);
 void obj071ScriptBegin(s32 arg0, s32 arg1);
-extern struct obj072StartScript_Struct D_801BBBF0;
-extern func_802409B4_Arg D_8024F740;
-extern func_802409B4_Arg D_8024F754;
+extern struct obj072StartScript_Struct gGameWork;
+extern obj071Main_Arg D_8024F740;
+extern obj071Main_Arg D_8024F754;
 extern u8 D_8024F718[];
 extern u8 D_8024F72C[];
 extern u8 D_8024FAC4[];
 
-typedef struct func_802409B4_Struct {
+typedef struct obj071Main_Struct {
     u8 pad0[0x18];
     void *unk18;
     u8 pad1[0x4];
     void *unk20;
     u8 pad2[0x38 - 0x24];
-    struct func_802409B4_Sub {
+    struct obj071Main_Sub {
         u8 pad0[2];
         u16 unk2;
     } *unk38;
     u8 pad3[0x72 - 0x3C];
     u16 unk72;
-} func_802409B4_Struct;
+} obj071Main_Struct;
 
-typedef struct func_802409B4_Obj {
+typedef struct obj071Main_Obj {
     u8 pad0[0x35];
     u8 unk35;
     u8 pad1[0x90 - 0x36];
     u16 unk90;
-} func_802409B4_Obj;
+} obj071Main_Obj;
 
-typedef struct func_802409B4_Globals {
+typedef struct obj071Main_Globals {
     u8 pad0[0x40];
     s32 unk40;
     s32 unk44;
@@ -118,23 +118,23 @@ typedef struct func_802409B4_Globals {
     u8 pad6[0x1100 - 0x10D4];
     s32 unk1100;
     s32 unk1104;
-} func_802409B4_Globals;
+} obj071Main_Globals;
 
-#define G ((func_802409B4_Globals *)&D_801BBBF0)
-#define O(x) ((func_802409B4_Obj *)(x))
-void func_802409B4(func_802409B4_Struct *arg0, s32 arg1) {
-    func_8001F74C();
-    func_80203830((s32)arg0, D_8024FAC4);
-    arg0->unk18 = func_8012E5B0;
-    arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, arg0->unk38->unk2, 2, 3, obj071ScriptBegin);
+#define G ((obj071Main_Globals *)&gGameWork)
+#define O(x) ((obj071Main_Obj *)(x))
+void obj071Main(obj071Main_Struct *arg0, s32 arg1) {
+    gobjSetPausable();
+    kugutuScriptInit((s32)arg0, D_8024FAC4);
+    arg0->unk18 = humanoidPre;
+    arg0->unk20 = humanoidAft;
+    modelCreate(arg0, arg0->unk38->unk2, 2, 3, obj071ScriptBegin);
     G->unk10B8 = arg0;
     G->unk10A0 = G->unk40;
-    G->unk1088 = func_8012C4D0((s32)arg0, D_8024F740, 3);
+    G->unk1088 = objCreate((s32)arg0, D_8024F740, 3);
     O(G->unk1088)->unk35 = G->unk104;
     G->unk104++;
     O(G->unk1088)->unk90 = arg0->unk72;
-    G->unk10D0 = func_8012C4D0((s32)arg0, D_8024F754, 3);
+    G->unk10D0 = objCreate((s32)arg0, D_8024F754, 3);
     O(G->unk10D0)->unk90 = arg0->unk72;
     O(G->unk10D0)->unk35 = G->unk104;
     G->unk104++;
@@ -148,10 +148,10 @@ void func_802409B4(func_802409B4_Struct *arg0, s32 arg1) {
 }
 #undef obj071ScriptBegin
 
-#define func_8012C4D0 func_8012C4D0__obj071ScriptBegin
+#define objCreate objCreate__obj071ScriptBegin
 #define obj071ScriptRun obj071ScriptRun__obj071ScriptBegin
 void obj071ScriptRun(s32 arg0);
-extern s32 func_8020394C();
+extern s32 kugutuActorsReady();
 typedef struct obj070Main_Struct2 {
     s32 unk0;
     s32 unk4;
@@ -159,26 +159,26 @@ typedef struct obj070Main_Struct2 {
     s32 unkC;
     s32 unk10;
 } obj070Main_Struct2;
-extern s32 func_8012C4D0(s32, obj070Main_Struct2, s32);
+extern s32 objCreate(s32, obj070Main_Struct2, s32);
 extern obj070Main_Struct2 D_8024F6A0;
 extern u8 obj071ScriptRun_dummy;
 
 void obj071ScriptBegin(s32 arg0, s32 arg1) {
-    if (func_8020394C() != 0) {
-        func_8012C4D0(arg0, D_8024F6A0, 3);
+    if (kugutuActorsReady() != 0) {
+        objCreate(arg0, D_8024F6A0, 3);
         gobjSetMidProc(arg0, obj071ScriptRun);
     }
 }
-#undef func_8012C4D0
+#undef objCreate
 #undef obj071ScriptRun
 
 #define obj071Idle obj071Idle__obj071ScriptRun
 
-extern s32 func_802039B0();
+extern s32 kugutuScriptRun();
 extern void obj071Idle();
 
 void obj071ScriptRun(s32 arg0) {
-    if (func_802039B0() != 0) {
+    if (kugutuScriptRun() != 0) {
         gobjSetMidProc(arg0, obj071Idle);
     }
 }
@@ -199,11 +199,11 @@ typedef struct obj071Model2EWaitLoad_Struct {
     u16 unk90;
 } obj071Model2EWaitLoad_Struct;
 
-extern s32 func_80126B14(void *, void *, u16, s32);
+extern s32 objStructStartSelfSet(void *, void *, u16, s32);
 extern void obj071Model2ESetup();
 
 void obj071Model2EWaitLoad(obj071Model2EWaitLoad_Struct *arg0, s32 arg1) {
-    if (func_80126B14(arg0, func_80127014, arg0->unk90, 0x2E) != 0) {
+    if (objStructStartSelfSet(arg0, objCommonHumanDestruct, arg0->unk90, 0x2E) != 0) {
         gobjSetMidProc((s32)arg0, obj071Model2ESetup);
     }
 }
@@ -221,10 +221,10 @@ typedef struct obj071Model2ESetup_Struct {
 extern void obj071Model2EWaitFlag147(void *arg0, s32 arg1);
 
 void obj071Model2ESetup(obj071Model2ESetup_Struct *arg0, s32 arg1) {
-    func_8001F74C();
-    arg0->unk18 = func_8012E5B0;
-    arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, 0x2E, 0, 4, obj071Model2EWaitFlag147);
+    gobjSetPausable();
+    arg0->unk18 = humanoidPre;
+    arg0->unk20 = humanoidAft;
+    modelCreate(arg0, 0x2E, 0, 4, obj071Model2EWaitFlag147);
 }
 #undef obj071Model2EWaitFlag147
 
@@ -237,7 +237,7 @@ typedef struct obj071Model2EWaitFlag147_Arg0 {
     u16 unk92;
 } obj071Model2EWaitFlag147_Arg0;
 void obj071Model2EWaitFlag147(obj071Model2EWaitFlag147_Arg0 *arg0, s32 arg1) {
-    if (func_80133A24(0x147) != 0) {
+    if (evtFlagTest(0x147) != 0) {
         arg0->unk92 = 8;
         D_801BCC78 = 0;
         gobjSetMidProc((s32)arg0, (void *)obj071Model2ECountdown);
@@ -258,7 +258,7 @@ void obj071Model2ECountdown(obj071Model2ECountdown_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unk92;
     arg0->unk92 = temp_v0 - 1;
     if (temp_v0 == 0) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
 }
 
@@ -272,7 +272,7 @@ typedef struct obj071Model32WaitLoad_Struct {
 extern void obj071Model32Setup();
 
 void obj071Model32WaitLoad(obj071Model32WaitLoad_Struct *arg0, s32 arg1) {
-    if (func_80126B14(arg0, func_80127014, arg0->unk90, 0x32) != 0) {
+    if (objStructStartSelfSet(arg0, objCommonHumanDestruct, arg0->unk90, 0x32) != 0) {
         gobjSetMidProc((s32)arg0, obj071Model32Setup);
     }
 }
@@ -290,10 +290,10 @@ typedef struct obj071Model32Setup_Struct {
 extern void obj071Model32InitParts(void *arg0, s32 arg1);
 
 void obj071Model32Setup(obj071Model32Setup_Struct *arg0, s32 arg1) {
-    func_8001F74C();
-    arg0->unk18 = func_8012E5B0;
-    arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, 0x32, 0, 4, obj071Model32InitParts);
+    gobjSetPausable();
+    arg0->unk18 = humanoidPre;
+    arg0->unk20 = humanoidAft;
+    modelCreate(arg0, 0x32, 0, 4, obj071Model32InitParts);
 }
 #undef obj071Model32InitParts
 
@@ -561,7 +561,7 @@ void obj071Model32Countdown(obj071Model32Countdown_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unk92;
     arg0->unk92 = temp_v0 - 1;
     if (temp_v0 == 0) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
 }
 
@@ -573,12 +573,12 @@ typedef struct obj071Model9WaitLoad_Struct {
     u16 unk92;
 } obj071Model9WaitLoad_Struct;
 
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 extern u8 obj071Model9Setup[];
 
 void obj071Model9WaitLoad(obj071Model9WaitLoad_Struct *arg0, s32 arg1) {
     if (arg0->unk92 != 0) {
-        if (func_80126B14(arg0, func_80126EAC, arg0->unk90, 9) != 0) {
+        if (objStructStartSelfSet(arg0, objCommonDestruct, arg0->unk90, 9) != 0) {
             gobjSetMidProc((s32)arg0, obj071Model9Setup);
         }
     }
@@ -620,28 +620,28 @@ typedef struct obj071Model9Setup_Arg {
     u16 unk92;
 } obj071Model9Setup_Arg;
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80254470[];
 extern u8 D_80254520[];
 extern u8 D_80254580[];
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority();
-extern void func_80020744(s32);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void sndPlay2(s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 extern void obj071Model9FadeIn();
 
 void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1) {
     s32 i;
 
-    func_8001F74C();
+    gobjSetPausable();
     for (i = 0; i < 7; i++) {
-        func_80005F6C((s32)arg0, D_80164F40);
+        dobjCreateWrapper((s32)arg0, gSdataModelDobjDesc);
     }
     gobjCollectDobjs((s32)arg0);
     for (i = 0; i < 5; i++) {
-        func_8012C89C((s32)arg0, i, 9, 1);
+        objSetDobjKindModel((s32)arg0, i, 9, 1);
         dobjSetPriority(arg1[i], 0x80000500);
         arg1[i]->unk30->unk24 |= 0x100;
         arg1[i]->unk30->unk30 = (s32)D_80254470 | 0x40000000;
@@ -656,8 +656,8 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
         arg1[i]->unk30->unk1C = 0.01f;
         arg1[i]->unk30->unk20 = 0.005f;
     }
-    func_8012C89C((s32)arg0, 5, 9, 3);
-    func_8012D8C8((s32)arg0, 9, 0, 1.0f, 1, 5);
+    objSetDobjKindModel((s32)arg0, 5, 9, 3);
+    objTexAnimStart((s32)arg0, 9, 0, 1.0f, 1, 5);
     arg1[5]->unk30->unk24 |= 0x300;
     arg1[5]->unk30->unk30 = (s32)D_80254520 | 0x40000000;
     arg1[5]->unk30->unk48 = 0;
@@ -673,7 +673,7 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
     arg1[5]->unk30->unk18 = 0.0001f;
     arg1[5]->unk30->unk1C = 0.0f;
     arg1[5]->unk30->unk20 = 0.0001f;
-    func_8012C89C((s32)arg0, 6, 9, 4);
+    objSetDobjKindModel((s32)arg0, 6, 9, 4);
     arg1[6]->unk30->unk24 |= 0x100;
     dobjSetPriority(arg1[6], 0x80000A0A);
     arg1[6]->unk30->unk30 = (s32)D_80254580 | 0x40000000;
@@ -687,7 +687,7 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
     arg1[6]->unk30->unk4 = 185.1f;
     arg1[6]->unk30->unk8 = 300.11f;
     arg1[6]->unk30->unkC = -259.88f;
-    func_80020744(0x233);
+    sndPlay2(0x233);
     arg0->unk92 = 0x14;
     gobjSetMidProc((s32)arg0, obj071Model9FadeIn);
 }
@@ -786,7 +786,7 @@ void obj071Model9GrowY(obj071Model9GrowY_Struct *arg0, obj071Model9GrowY_Struct2
         return;
     }
     arg0->unk92 = 0x14;
-    func_80020744(0x234);
+    sndPlay2(0x234);
     gobjSetMidProc((s32) arg0, &obj071Model9GrowXZ);
 }
 #undef obj071Model9GrowXZ
@@ -906,7 +906,7 @@ void obj071Model9Rise(obj071Model9Rise_S0 *arg0, obj071Model9Rise_S2 **arg1) {
         }
         ((obj071Model9Rise_S0 *)D_801BCCC0)->unk92 = 1;
         arg0->unk92 = 0x14;
-        func_80020744(0x64F);
+        sndPlay2(0x64F);
         gobjSetMidProc((s32)arg0, (void *)obj071Model9FadeOut);
     }
 }
@@ -966,7 +966,7 @@ void obj071Model9FadeOut(obj071Model9FadeOut_Struct0 *arg0, obj071Model9FadeOut_
         return;
     }
     arg1->unk14->unk30->unk4B = 0;
-    gobjSetMidProc(arg0, &func_80126EAC, temp_a2, arg1);
+    gobjSetMidProc(arg0, &objCommonDestruct, temp_a2, arg1);
 }
 #undef obj071Model9FadeOut_Struct0
 #undef obj071Model9FadeOut_Struct1
@@ -1019,10 +1019,10 @@ void obj071LightSetup(obj071LightSetup_StructC *arg0, obj071LightSetup_StructA *
     f32 k;
 
     if (arg0->unk92 != 0) {
-        func_8001F74C();
-        func_80005F6C((s32)arg0, D_80164F40);
+        gobjSetPausable();
+        dobjCreateWrapper((s32)arg0, gSdataModelDobjDesc);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, 0, 9, 2);
+        objSetDobjKindModel((s32)arg0, 0, 9, 2);
         dobjSetPriority(*arg1, 0x80000A00);
         k = 0.00999999978f;
         (*arg1)->unk30->unk24 |= 0x60300;
@@ -1065,12 +1065,12 @@ void obj071LightFadeIn(void *arg0, obj071LightFadeIn_Struct1 **arg1) {
 
     temp_v0 = (*arg1)->unk30;
     temp_v0[0x4B] = (u8) (temp_v0[0x4B] + 2);
-    tmp = ((u8 *) &D_801BBBF0)[0xF21];
+    tmp = ((u8 *) &gGameWork)[0xF21];
     if (tmp < 0xFF) {
-        ((u8 *) &D_801BBBF0)[0xF20] = (u8) (((u8 *) &D_801BBBF0)[0xF20] + 1);
+        ((u8 *) &gGameWork)[0xF20] = (u8) (((u8 *) &gGameWork)[0xF20] + 1);
     }
-    if (((u8 *) &D_801BBBF0)[0xF22] < 0xFF) {
-        ((u8 *) &D_801BBBF0)[0xF21] = (u8) (tmp + 1);
+    if (((u8 *) &gGameWork)[0xF22] < 0xFF) {
+        ((u8 *) &gGameWork)[0xF21] = (u8) (tmp + 1);
     }
     temp_v0_2 = ((u8 *) arg0)[0x94];
     ((u8 *) arg0)[0x94] = (u8) (temp_v0_2 - 1);
@@ -1091,7 +1091,7 @@ void obj071LightFlicker(obj071LightSetup_StructC *arg0, obj071LightSetup_StructA
     (*arg1)->unk30->unk49 = ((arg0->unk94 & 1) * 4) + 0xFB;
     (*arg1)->unk30->unk4A = ((arg0->unk94 & 1) * 4) + 0xFB;
     if (arg0->unk92 == 0) {
-        g = (u8 *)&D_801BBBF0;
+        g = (u8 *)&gGameWork;
         g[0xF20] = g[0xF36];
         g[0xF21] = g[0xF37];
         gobjDestroy();
@@ -1099,10 +1099,10 @@ void obj071LightFlicker(obj071LightSetup_StructC *arg0, obj071LightSetup_StructA
 }
 
 
-extern void func_8001E978(s32, u8, u8, u8, u16, u16, u8, u8);
+extern void fadeStart(s32, u8, u8, u8, u16, u16, u8, u8);
 
 void obj069ChildAFade(void) {
-    func_8001E978(D_801BCC78, 0, 0, 0, 0xF, 0, 2, 0);
+    fadeStart(D_801BCC78, 0, 0, 0, 0xF, 0, 2, 0);
 }
 
 #define obj069Main obj069Main__obj069Init
@@ -1112,14 +1112,14 @@ extern u8 *D_801BBCCC;
 extern u8 obj069Main[];
 
 void obj069Init(s32 arg0, s32 arg1) {
-    if (D_801BBCCC[0x63] != 0 && func_80126CC0(arg0, func_80127014) != 0) {
+    if (D_801BBCCC[0x63] != 0 && objStructStart(arg0, objCommonHumanDestruct) != 0) {
         sndPlay(0x54);
         gobjSetMidProc(arg0, obj069Main);
     }
 }
 #undef obj069Main
 
-#define func_802409B4_Globals func_802409B4_Globals__obj069Main
+#define obj071Main_Globals obj071Main_Globals__obj069Main
 #define obj069ScriptBegin obj069ScriptBegin__obj069Main
 struct obj072StartScript_Struct {
     u8 pad0[0x40];
@@ -1129,7 +1129,7 @@ struct obj072StartScript_Struct {
     u8 pad2[0x10A0 - 0x108C];
     s32 unk10A0;
 };
-typedef struct func_802409B4_Globals {
+typedef struct obj071Main_Globals {
     u8 pad0[0x40];
     s32 unk40;
     s32 unk44;
@@ -1146,8 +1146,8 @@ typedef struct func_802409B4_Globals {
     u8 pad6[0x1100 - 0x10D4];
     s32 unk1100;
     s32 unk1104;
-} func_802409B4_Globals;
-#define G ((func_802409B4_Globals *)&D_801BBBF0)
+} obj071Main_Globals;
+#define G ((obj071Main_Globals *)&gGameWork)
 void obj069ScriptBegin(s32 arg0, s32 arg1);
 
 typedef struct obj069Main_Struct {
@@ -1161,15 +1161,15 @@ typedef struct obj069Main_Struct {
 extern u8 D_802545D0[];
 
 void obj069Main(obj069Main_Struct *arg0, s32 arg1) {
-    func_8001F74C();
-    func_80203830((s32)arg0, D_802545D0);
-    arg0->unk18 = func_8012E5B0;
-    arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj069ScriptBegin);
+    gobjSetPausable();
+    kugutuScriptInit((s32)arg0, D_802545D0);
+    arg0->unk18 = humanoidPre;
+    arg0->unk20 = humanoidAft;
+    modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj069ScriptBegin);
     G->unk1088 = (s32)arg0;
     G->unk10A0 = G->unk40;
 }
-#undef func_802409B4_Globals
+#undef obj071Main_Globals
 #undef obj069ScriptBegin
 
 #define gobjSetMidProc gobjSetMidProc__obj069ScriptBegin
@@ -1178,12 +1178,12 @@ extern void gobjSetMidProc(void *, s32);
 extern void obj069ScriptRun();
 
 void obj069ScriptBegin(s32 arg0, s32 arg1) {
-    func_8020394C();
+    kugutuActorsReady();
     gobjSetMidProc(arg0, &obj069ScriptRun);
 }
 #undef gobjSetMidProc
 
-#define D_801BBBF0 D_801BBBF0__obj069ScriptRun
+#define gGameWork gGameWork__obj069ScriptRun
 #define D_8025C6F0 D_8025C6F0__obj069ScriptRun
 #define D_8025C71C D_8025C71C__obj069ScriptRun
 #define D_8025C720 D_8025C720__obj069ScriptRun
@@ -1197,7 +1197,7 @@ struct obj072StartScript_Struct {
     u8 pad2[0x10A0 - 0x108C];
     s32 unk10A0;
 };
-extern struct obj072StartScript_Struct D_801BBBF0;
+extern struct obj072StartScript_Struct gGameWork;
 
 
 typedef struct obj069ScriptRun_Struct {
@@ -1213,20 +1213,20 @@ extern f32 D_8025C720;
 extern f32 D_8025C724;
 
 void obj069ScriptRun(s32 arg0) {
-    if (func_802039B0() != 0) {
-        gobjSetMidProc(arg0, func_80127014);
+    if (kugutuScriptRun() != 0) {
+        gobjSetMidProc(arg0, objCommonHumanDestruct);
     }
     if (D_8025C6F0 == 0) {
         return;
     } else {
-        ((obj069ScriptRun_Struct *)&D_801BBBF0)->unk1064 = (s32)(D_8025C71C * 1000.0f);
-        ((obj069ScriptRun_Struct *)&D_801BBBF0)->unk1068 = (s32)(D_8025C720 * 1000.0f);
-        ((obj069ScriptRun_Struct *)&D_801BBBF0)->unk106C = (s32)(D_8025C724 * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk1064 = (s32)(D_8025C71C * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk1068 = (s32)(D_8025C720 * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk106C = (s32)(D_8025C724 * 1000.0f);
         return;
     }
     return;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8025C6F0
 #undef D_8025C71C
 #undef D_8025C720
@@ -1238,8 +1238,8 @@ void func_80241D7C(void) {
 
 
 void obj070ScriptCbA(void) {
-    *(s16 *)((u8 *)*(s32 *)((u8 *)&D_801BBBF0 + 0x1100) + 0x90) = 1;
-    *(s32 *)((u8 *)*(s32 *)((u8 *)&D_801BBBF0 + 0x10A0) + 0x54) = 0;
+    *(s16 *)((u8 *)*(s32 *)((u8 *)&gGameWork + 0x1100) + 0x90) = 1;
+    *(s32 *)((u8 *)*(s32 *)((u8 *)&gGameWork + 0x10A0) + 0x54) = 0;
 }
 
 
@@ -1251,10 +1251,10 @@ void obj070ScriptCbB(void) {
 
 
 void obj070ScriptCbDoor10(void) {
-    func_801C3B7C(func_801505AC(0xA));
+    func_801C3B7C(doorGetByIndex(0xA));
 }
 
-#define func_8012C4D0 func_8012C4D0__obj070Main
+#define objCreate objCreate__obj070Main
 #define obj070StartScript obj070StartScript__obj070Main
 
 typedef struct obj070Main_Struct1 {
@@ -1274,21 +1274,21 @@ typedef struct obj070Main_Struct {
 
 extern obj070Main_Struct2 D_8024F768;
 extern void obj070StartScript();
-extern s32 func_8012C4D0(s32, obj070Main_Struct2, s32);
+extern s32 objCreate(s32, obj070Main_Struct2, s32);
 
 void obj070Main(s32 arg0, s32 arg1) {
     obj070Main_Struct *self;
 
     self = (obj070Main_Struct *)arg0;
-    func_8001F74C();
-    if (func_80126CC0(arg0, &func_80127014) != 0) {
-        D_801BCCF0 = func_8012C4D0(arg0, D_8024F768, 5);
-        self->unk18 = (void *)func_8012E5B0;
-        self->unk20 = (void *)func_8012E6BC;
-        func_8013B570(arg0, self->unk38->unk2, 2, 4, (void *)obj070StartScript);
+    gobjSetPausable();
+    if (objStructStart(arg0, &objCommonHumanDestruct) != 0) {
+        D_801BCCF0 = objCreate(arg0, D_8024F768, 5);
+        self->unk18 = (void *)humanoidPre;
+        self->unk20 = (void *)humanoidAft;
+        modelCreate(arg0, self->unk38->unk2, 2, 4, (void *)obj070StartScript);
     }
 }
-#undef func_8012C4D0
+#undef objCreate
 #undef obj070StartScript
 
 #define obj070ScriptRun obj070ScriptRun__obj070StartScript
@@ -1299,11 +1299,11 @@ extern void obj070ScriptRun();
 void obj070StartScript(s32 arg0, s32 arg1) {
     u8 *base;
 
-    func_80203830(arg0, D_80255FFC);
-    base = (u8 *) &D_801BBBF0;
+    kugutuScriptInit(arg0, D_80255FFC);
+    base = (u8 *) &gGameWork;
     *(s32 *) (base + 0x1088) = arg0;
     *(s32 *) (base + 0x10A0) = *(s32 *) (base + 0x40);
-    func_8020394C();
+    kugutuActorsReady();
     gobjSetMidProc(arg0, &obj070ScriptRun);
 }
 #undef obj070ScriptRun
@@ -1313,7 +1313,7 @@ void obj070StartScript(s32 arg0, s32 arg1) {
 extern void obj070Idle();
 
 void obj070ScriptRun(s32 arg0) {
-    if (func_802039B0() != 0) {
+    if (kugutuScriptRun() != 0) {
         gobjSetMidProc(arg0, obj070Idle);
     }
 }
@@ -1350,14 +1350,14 @@ typedef struct obj070ChildDInit_Struct0 {
 extern void obj070ChildDWait();
 
 void obj070ChildDInit(s32 arg0, obj070ChildDInit_Struct0 *arg1) {
-    func_80005F6C(arg0, D_80164F40);
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x3C8, 2);
+    objSetDobjKindModel(arg0, 0, 0x3C8, 2);
     arg1->unk0->unk30->unk4 = 50.0f;
     arg1->unk0->unk30->unk8 = 397.0f;
     arg1->unk0->unk30->unkC = -20.0f;
-    func_8012C89C(arg0, 1, 0x3C8, 3);
+    objSetDobjKindModel(arg0, 1, 0x3C8, 3);
     arg1->unk4->unk30->unk4 = 50.0f;
     arg1->unk4->unk30->unk8 = 397.0f;
     arg1->unk4->unk30->unkC = 20.0f;
@@ -1384,7 +1384,7 @@ void obj070ChildDWait(obj070ChildDWait_Struct *arg0, s32 arg1) {
 
 
 extern s16 D_801BBBF6;
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 
 typedef struct obj070ChildDChangeRoom_Struct2 {
     u8 pad0[0x10];
@@ -1412,7 +1412,7 @@ void obj070ChildDChangeRoom(obj070ChildDChangeRoom_Struct0 *arg0, obj070ChildDCh
         return;
     }
     D_801BBBF6 = 0x400;
-    func_8012FE50(0x1E, 0x38, 6, 1, 1);
+    roomRequestChange(0x1E, 0x38, 6, 1, 1);
 }
 
 #define obj072StartScript obj072StartScript__obj072Main
@@ -1435,15 +1435,15 @@ typedef struct obj072Main_Struct0 {
 } obj072Main_Struct0;
 
 void obj072Main(obj072Main_Struct0 *arg0, s32 arg1) {
-    if (D_8025C6FB == 0x64 && func_80126CC0((s32)arg0, func_80127014) != 0) {
-        arg0->unk18 = func_8012E5B0;
-        arg0->unk20 = func_8012E6BC;
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj072StartScript);
+    if (D_8025C6FB == 0x64 && objStructStart((s32)arg0, objCommonHumanDestruct) != 0) {
+        arg0->unk18 = humanoidPre;
+        arg0->unk20 = humanoidAft;
+        modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj072StartScript);
     }
 }
 #undef obj072StartScript
 
-#define func_8020394C func_8020394C__obj072StartScript
+#define kugutuActorsReady kugutuActorsReady__obj072StartScript
 #define obj072StartScript_Struct obj072StartScript_Struct__obj072StartScript
 #define obj072ScriptRun obj072ScriptRun__obj072StartScript
 
@@ -1456,50 +1456,50 @@ struct obj072StartScript_Struct {
     s32 unk10A0;
 };
 
-extern s32 func_8020394C(void);
+extern s32 kugutuActorsReady(void);
 extern u8 D_80257618[];
 extern void obj072ScriptRun(s32 arg0);
 
 void obj072StartScript(s32 arg0, s32 arg1) {
-    func_8001F74C();
-    func_80203830(arg0, D_80257618);
-    D_801BBBF0.unk1088 = arg0;
-    D_801BBBF0.unk10A0 = D_801BBBF0.unk40;
-    func_8020394C();
+    gobjSetPausable();
+    kugutuScriptInit(arg0, D_80257618);
+    gGameWork.unk1088 = arg0;
+    gGameWork.unk10A0 = gGameWork.unk40;
+    kugutuActorsReady();
     gobjSetMidProc(arg0, obj072ScriptRun);
 }
-#undef func_8020394C
+#undef kugutuActorsReady
 #undef obj072StartScript_Struct
 #undef obj072ScriptRun
 
 #define obj072End obj072End__obj072ScriptRun
 
-extern void func_800208C4(s32);
+extern void sndPlayMusic(s32);
 extern void obj072End();
 
 void obj072ScriptRun(s32 arg0) {
-    if (func_802039B0() != 0) {
-        func_800208C4(0x4A);
+    if (kugutuScriptRun() != 0) {
+        sndPlayMusic(0x4A);
         gobjSetMidProc(arg0, obj072End);
     }
 }
 #undef obj072End
 
 #define gobjSetMidProc gobjSetMidProc__obj072End
-#define func_80127014 func_80127014__obj072End
+#define objCommonHumanDestruct objCommonHumanDestruct__obj072End
 
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
-extern void func_80127014();
+extern void objCommonHumanDestruct();
 
 void obj072End(s32 arg0, s32 arg1) {
-    gobjSetMidProc(arg0, func_80127014);
+    gobjSetMidProc(arg0, objCommonHumanDestruct);
 }
 #undef gobjSetMidProc
-#undef func_80127014
+#undef objCommonHumanDestruct
 
 #define obj073ScriptBegin obj073ScriptBegin__obj073Main
 
-extern s32 func_80126968(void);
+extern s32 sndBgmSave(void);
 extern u8 D_80257D5C[];
 extern s32 D_80203830(s32, void *);
 void obj073ScriptBegin(s32 arg0, s32 arg1);
@@ -1521,15 +1521,15 @@ typedef struct obj073Main_Struct0 {
 void obj073Main(obj073Main_Struct0 *arg0, s32 arg1) {
     struct obj072StartScript_Struct *globals;
     if ((D_801BBCCC[0x63] != 0) &&
-        (func_80133A24(0x145) == 0) &&
-        (func_80126CC0((s32)arg0, func_80127014) != 0)) {
-        func_80126968();
-        func_8001F74C(arg0);
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 3, obj073ScriptBegin);
-        arg0->unk18 = func_8012E5B0;
-        arg0->unk20 = func_8012E6BC;
+        (evtFlagTest(0x145) == 0) &&
+        (objStructStart((s32)arg0, objCommonHumanDestruct) != 0)) {
+        sndBgmSave();
+        gobjSetPausable(arg0);
+        modelCreate(arg0, arg0->unk38->unk2, 2, 3, obj073ScriptBegin);
+        arg0->unk18 = humanoidPre;
+        arg0->unk20 = humanoidAft;
         D_80203830((s32)arg0, D_80257D5C);
-        globals = &D_801BBBF0;
+        globals = &gGameWork;
         globals->unk1088 = (s32)arg0;
         globals->unk10A0 = globals->unk40;
     }
@@ -1543,21 +1543,21 @@ extern void gobjSetMidProc(void *, s32);
 extern void obj073ScriptRun();
 
 void obj073ScriptBegin(s32 arg0, s32 arg1) {
-    func_8020394C();
+    kugutuActorsReady();
     gobjSetMidProc(arg0, &obj073ScriptRun);
 }
 #undef gobjSetMidProc
 #undef obj073ScriptRun
 
 
-void obj073ScriptRun(s32 arg0, struct func_802039B0_Struct *arg1) {
-    func_802039B0(arg0, arg1);
+void obj073ScriptRun(s32 arg0, struct kugutuScriptRun_Struct *arg1) {
+    kugutuScriptRun(arg0, arg1);
 }
 
 #define obj115Main obj115Main__obj115Init
 
 extern u8 D_80258BE4[];
-extern s32 func_801268F4(s32);
+extern s32 camRequestOperation1(s32);
 void obj115Main(u64 arg0);
 
 typedef struct obj115Init_StructB {
@@ -1578,14 +1578,14 @@ void obj115Init(s32 arg0, s32 arg1) {
     f32 *p;
     f32 x, y, z;
 
-    if (((obj115Init_Struct *)&D_801BBBF0)->unkDC->unk63 != 0) {
-        p = ((obj115Init_Struct *)&D_801BBBF0)->unkE0->unk2C;
+    if (((obj115Init_Struct *)&gGameWork)->unkDC->unk63 != 0) {
+        p = ((obj115Init_Struct *)&gGameWork)->unkE0->unk2C;
         x = 495.0f - p[1];
         y = 300.0f - p[2];
         z = 276.0f - p[3];
         if (!((x * x + y * y + z * z) > 400.0f)) {
-            func_801268F4(0);
-            func_80203830(arg0, D_80258BE4);
+            camRequestOperation1(0);
+            kugutuScriptInit(arg0, D_80258BE4);
             gobjSetMidProc(arg0, (void *)obj115Main);
         }
     }
@@ -1593,20 +1593,20 @@ void obj115Init(s32 arg0, s32 arg1) {
 #undef obj115Main
 
 #define gobjSetMidProc gobjSetMidProc__obj115Main
-#define func_8020394C func_8020394C__obj115Main
+#define kugutuActorsReady kugutuActorsReady__obj115Main
 #define obj115ScriptRun obj115ScriptRun__obj115Main
 
-s32 func_8020394C(u64 arg0);                          /* extern */
+s32 kugutuActorsReady(u64 arg0);                          /* extern */
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 extern void obj115ScriptRun();
 
 void obj115Main(u64 arg0) {
-    if (func_8020394C(arg0) != 0) {
+    if (kugutuActorsReady(arg0) != 0) {
         gobjSetMidProc(*(s32 *)&arg0, &obj115ScriptRun);
     }
 }
 #undef gobjSetMidProc
-#undef func_8020394C
+#undef kugutuActorsReady
 #undef obj115ScriptRun
 
 #define obj115WaitPlayerLeave obj115WaitPlayerLeave__obj115ScriptRun
@@ -1614,7 +1614,7 @@ void obj115Main(u64 arg0) {
 extern void obj115WaitPlayerLeave();
 
 void obj115ScriptRun(s32 arg0) {
-    if (func_802039B0() != 0) {
+    if (kugutuScriptRun() != 0) {
         gobjSetMidProc(arg0, obj115WaitPlayerLeave);
     }
 }
@@ -1655,9 +1655,9 @@ void obj115WaitPlayerLeave(s32 arg0, s32 arg1) {
 #define obj071BattleWaitEnd obj071BattleWaitEnd__obj071BattleWaitStart
 extern void obj071BattleWaitEnd();
 
-extern s32 func_80126944();
+extern s32 battleIsActive();
 void obj071BattleWaitStart(s32 arg0, s32 arg1) {
-    if (func_80126944() == 1) {
+    if (battleIsActive() == 1) {
         gobjSetMidProc(arg0, (void *) obj071BattleWaitEnd);
     }
 }
@@ -1670,12 +1670,12 @@ typedef struct obj071BattleWaitEnd_Struct {
     s16 unk90;
 } obj071BattleWaitEnd_Struct;
 
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 extern void obj071BattleAfter();
 
 void obj071BattleWaitEnd(obj071BattleWaitEnd_Struct *arg0, void *arg1) {
-    if (func_80126944() == 0) {
-        func_80020744(7);
+    if (battleIsActive() == 0) {
+        sndPlay2(7);
         arg0->unk90 = 0x18;
         gobjSetMidProc(arg0, obj071BattleAfter);
     }
@@ -1698,10 +1698,10 @@ void obj071BattleAfter(obj071BattleAfter_Struct *arg0, void *arg1)
   arg0->unk90 = temp_v0 - 1;
   if (!temp_v0)
   {
-    func_80020744(0x6B9);
+    sndPlay2(0x6B9);
     new_var = (void *) obj071BattleIdle;
-    func_800208C4(0x4A & 0xFFFFu);
-    func_800208C4(0x53);
+    sndPlayMusic(0x4A & 0xFFFFu);
+    sndPlayMusic(0x53);
     gobjSetMidProc((s32) arg0, new_var);
   }
 }

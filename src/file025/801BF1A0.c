@@ -144,12 +144,12 @@ void obj036SkipFadeOut(s32 arg0, s32 arg1) {
 
 
 extern u8 D_801BBD54;
-extern void func_80142570();
+extern void pakScreenClear();
 extern void demoSkipToEnd(void);
 
 void obj036SkipWaitFade(s32 arg0, s32 arg1) {
     if (D_801BBD54 == 0) {
-        func_80142570();
+        pakScreenClear();
         demoSkipToEnd();
         gobjSetMidProc(arg0, obj036CutEnd);
     }
@@ -804,10 +804,10 @@ void demoSkipToEnd(void) {
 }
 
 
-extern s32 func_8012FF4C();
+extern s32 roomGetEntryKind();
 
 s32 demoIsEntryKind1(void) {
-    return func_8012FF4C() == 1;
+    return roomGetEntryKind() == 1;
 }
 
 
@@ -884,11 +884,11 @@ loop:
 
 
 extern void joyResetRepeatAll(void);
-extern void func_80020744(s32 arg0);
+extern void sndPlay2(s32 arg0);
 extern s16 D_80089356;
 
 void demoExitPrepare(void) {
-    func_80020744(1);
+    sndPlay2(1);
     D_80089356 = 0;
     joyResetRepeatAll();
 }
@@ -1046,13 +1046,13 @@ typedef struct demoExitGw34D_Struct {
     u8 pad[4];
     u16 unk4;
 } demoExitGw34D_Struct;
-extern s32 func_8012FE50(s32, u16, s32, s32, s32);
-extern demoExitGw34D_Struct D_801BBBF0;
+extern s32 roomRequestChange(s32, u16, s32, s32, s32);
+extern demoExitGw34D_Struct gGameWork;
 
 void demoExitToRoom73(void) {
     demoExitPrepare();
-    D_801BBBF0.unk4 = 0x73;
-    func_8012FE50(2, D_801BBBF0.unk4, 1, 6, 0);
+    gGameWork.unk4 = 0x73;
+    roomRequestChange(2, gGameWork.unk4, 1, 6, 0);
 }
 
 
@@ -1072,9 +1072,9 @@ void demoExitGw34D(void) {
         return;
     }
     demoExitPrepare();
-    p = &D_801BBBF0;
+    p = &gGameWork;
     p->unk4 = 0xC2;
-    func_8012FE50(0xF, (u16)p->unk4, 1, 6, 2);
+    roomRequestChange(0xF, (u16)p->unk4, 1, 6, 2);
 }
 
 
@@ -1125,7 +1125,7 @@ void demoRequestExitRoom(void) {
     case 20:
     case 25:
     case 26:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
         return;
     case 4:
     case 9:
@@ -1141,16 +1141,16 @@ void demoRequestExitRoom(void) {
     case 23:
     case 24:
     case 27:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 6, 6, 2);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 6, 6, 2);
         return;
     case 7:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 6, 6, 0);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 6, 6, 0);
         return;
     case 8:
-        func_8012FE50(0x1D, *(u16 *)&D_801BBBF4, 6, 6, 2);
+        roomRequestChange(0x1D, *(u16 *)&D_801BBBF4, 6, 6, 2);
         return;
     default:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
         return;
     }
 }

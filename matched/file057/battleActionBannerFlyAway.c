@@ -1,9 +1,9 @@
 #include "common.h"
-extern u8 *D_8008DA88;
+extern u8 *gProcDobjs;
 extern u16 D_801BBC1C;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern s32 func_8037D320(void *, u8);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern s32 battleActionBannerText(void *, u8);
 
 
 struct battleActionBannerFlyAway_Arg {
@@ -34,7 +34,7 @@ struct battleActionBannerFlyAway_Glob {
 };
 extern void battleActionBannerFlyAwayFade();
 
-#define GG ((struct battleActionBannerFlyAway_Glob *)&D_8008DA88)
+#define GG ((struct battleActionBannerFlyAway_Glob *)&gProcDobjs)
 
 void battleActionBannerFlyAway(struct battleActionBannerFlyAway_Arg *arg0, s32 arg1) {
     f32 var_fv1;
@@ -61,8 +61,8 @@ void battleActionBannerFlyAway(struct battleActionBannerFlyAway_Arg *arg0, s32 a
     }
     GG->unk4->unk30->unk0 = (((f32)arg0->unkB0 * ((1.1f) * (f32)arg0->unkB0)) / 2) + (f32) (arg0->unkA4 + (arg0->unkB0 * -0xE));
     GG->unk4->unk30->unk2 = (((f32)arg0->unkB0 * (var_fv1 * (f32)arg0->unkB0)) / 2) + (f32) arg0->unkA6;
-    var_a0 = func_8037D320(arg0, arg0->unk90 ^ 1);
+    var_a0 = battleActionBannerText(arg0, arg0->unk90 ^ 1);
     temp_v1 = GG->unk4->unk30;
-    func_8001B204(0xE, (s16) (temp_v1->unk0 + 0x468), (s16) ((temp_v1->unk2 - arg0->unk9B) + 3), "%m%s", arg0->unk99, var_a0);
+    msgPrintf(0xE, (s16) (temp_v1->unk0 + 0x468), (s16) ((temp_v1->unk2 - arg0->unk9B) + 3), "%m%s", arg0->unk99, var_a0);
     arg0->unkB0++;
 }

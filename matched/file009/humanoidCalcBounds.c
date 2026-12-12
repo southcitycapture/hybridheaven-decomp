@@ -5,17 +5,17 @@ typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
 } humanoidCalcBounds_StructGlobal;
-extern humanoidCalcBounds_StructGlobal D_801BBBF0;
-typedef struct func_801DB6B8_StructA {
+extern humanoidCalcBounds_StructGlobal gGameWork;
+typedef struct motionSeqStepFighter_StructA {
     u8 pad[0x10];
     f32 unk10;
     u8 pad2[0x1C];
     u32 unk30;
-} func_801DB6B8_StructA;
-extern func_801DB6B8_StructA D_801BC03C;
-extern func_801DB6B8_StructA D_801BC3D8;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+} motionSeqStepFighter_StructA;
+extern motionSeqStepFighter_StructA D_801BC03C;
+extern motionSeqStepFighter_StructA D_801BC3D8;
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
@@ -52,8 +52,8 @@ typedef struct humanoidCalcBounds_StructUnit {
     u8 unk392;
 } humanoidCalcBounds_StructUnit;
 
-s32 func_80126944(void);
-extern void *func_8013A334(void *, void *, void *, u16);
+s32 battleIsActive(void);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 battleFighterFitHitWidths(void *, void *);
 
 void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds_StructObj *arg1) {
@@ -70,8 +70,8 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
 
     raw = arg0[0]->unk2C->unk12;
     angle = -raw;
-    c = func_8001EAD0(angle);
-    s = func_8001EB64(angle);
+    c = mathSinTbl13(angle);
+    s = mathCosTbl13(angle);
     arg1->unkB0.x = arg1->unkB0.y = arg1->unkB0.z = 0.0f;
     arg1->unkD4 = arg1->unkC8 = arg1->unkBC = arg1->unkB0;
     for (i = 7; i < arg1->unkC; i++) {
@@ -81,7 +81,7 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
                 arg1->unkD4 = arg1->unkC8 = arg1->unkBC = arg1->unkB0;
                 return;
             }
-            func_8013A334(&v, arg0, arg1, i);
+            humanoidGetNodePos(&v, arg0, arg1, i);
             if (i == 9 || i == 12 || i == 15 || i == 18 || i == 19 || i == 20 || i == 21) {
                 flag = 0;
             } else {
@@ -90,9 +90,9 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
             humanoidBoundsAddPoint(v, arg1, c, s, flag);
         }
     }
-    func_8013A334(&v, arg0, arg1, 26);
+    humanoidGetNodePos(&v, arg0, arg1, 26);
     humanoidBoundsAddPoint(v, arg1, c, s, 1);
-    func_8013A334(&v, arg0, arg1, 27);
+    humanoidGetNodePos(&v, arg0, arg1, 27);
     humanoidBoundsAddPoint(v, arg1, c, s, 1);
     v = arg0[9]->unk2C->unkA4;
     humanoidBoundsAddPoint(v, arg1, c, s, 0);
@@ -110,10 +110,10 @@ void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds
         v = arg0[24]->unk2C->unkA4;
         humanoidBoundsAddPoint(v, arg1, c, s, 0);
     }
-    state = func_80126944();
-    if (state == 1 && arg1->unk74 != 4 && D_801BBBF0.unk1031 > 0 && D_801BBBF0.unk1031 < 14) {
+    state = battleIsActive();
+    if (state == 1 && arg1->unk74 != 4 && gGameWork.unk1031 > 0 && gGameWork.unk1031 < 14) {
         id = arg0[0]->unk18;
-        if (id == D_801BBBF0.unkDC) {
+        if (id == gGameWork.unkDC) {
             unit = (humanoidCalcBounds_StructUnit *)&D_801BC03C;
         } else {
             unit = (humanoidCalcBounds_StructUnit *)&D_801BC3D8;

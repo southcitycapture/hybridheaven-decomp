@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_8013B570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+extern s32 modelCreate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 extern void demoActor2DWaitModel();
 extern s32 D_801DAD10;
 extern s32 D_801DAD28;
@@ -18,5 +18,5 @@ void demoActor2DInit(s32 arg0, s32 arg1) {
     D_801DAD10 = 0;
     D_801DAD38 = 0;
     D_801DAD3C = 0;
-    func_8013B570(arg0, 0x2D, 0, 4, demoActor2DWaitModel);
+    modelCreate(arg0, 0x2D, 0, 4, demoActor2DWaitModel);
 }

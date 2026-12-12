@@ -40,24 +40,24 @@ typedef struct bootLogoInit_StructA {
 } bootLogoInit_StructA;
 
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_8001F430(s32);
-extern void func_80020744(s32);
+extern s32 heapMallocClear(s32);
+extern void sndPlay2(s32);
 extern void osViSetSpecialFeatures(s32, void *);
-extern u8 D_80164F30[];
+extern u8 gNdataModelDobjDesc[];
 void bootLogoMain(s32 arg0, s32 arg1);
 void *bootLogoBuildDisplayList(void *arg0, void *arg1);
 extern s32 D_8038DBB4;
 extern s32 D_8038DBC4;
 
 void bootLogoInit(s32 arg0, bootLogoInit_StructA **arg1) {
-    dobjCreate(arg0, D_80164F30);
+    dobjCreate(arg0, gNdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    D_8038DDC4 = (void *)func_8001F430(0x178);
+    D_8038DDC4 = (void *)heapMallocClear(0x178);
     (*arg1)->f2C->f28 = (u32)D_8038DDC4 | 0x40000000;
     (*arg1)->f2C->f0 = 0;
     (*arg1)->f28 = 2;
     osViSetSpecialFeatures(6, arg1);
-    func_80020744(1);
+    sndPlay2(1);
     D_8038DBB0 = 0;
     D_8038DBB4 = 0;
     D_8038DBB8 = 0;
@@ -209,7 +209,7 @@ void bootLogoStepSecond(void) {
         return;
     case 4:
         D_8038DBB0 = 1;
-        func_80020744(1);
+        sndPlay2(1);
         break;
     }
 }

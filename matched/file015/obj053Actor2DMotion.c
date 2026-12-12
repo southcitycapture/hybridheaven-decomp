@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 func_80010550(s32, s32);
-extern void func_80011198(void *, void *);
+extern s32 motionPlay(s32, s32);
+extern void motionResetBlend(void *, void *);
 extern void gobjSetMidProc(void *, s32);
 extern void obj053Actor2DBlendMotion();
 
@@ -14,8 +14,8 @@ void obj053Actor2DMotion(void *arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = ((obj053Actor2DMotion_Arg0 *)arg0)->unk5C;
-    if (func_80010550(arg1, temp_a1) != 0) {
-        func_80011198(arg1, temp_a1);
+    if (motionPlay(arg1, temp_a1) != 0) {
+        motionResetBlend(arg1, temp_a1);
         gobjSetMidProc(arg0, obj053Actor2DBlendMotion);
     }
 }

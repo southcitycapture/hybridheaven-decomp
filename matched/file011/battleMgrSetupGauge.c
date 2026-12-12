@@ -29,23 +29,23 @@ extern void battleFindDominantTechGroup(void *);
 extern s32 gameFlag1ASet();
 extern void func_80244410(void *);
 
-#define G ((battleMgrSetupGauge_StructG *)D_801BBBF0)
+#define G ((battleMgrSetupGauge_StructG *)gGameWork)
 
 void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1) {
     s32 v;
 
     if (arg0->unk90 == 0) {
         if ((G->unk2C == 0xA) || (G->unk2C == 0xB)) {
-            arg0->unk90 = func_80126A0C((s32)arg0, 0x111, 0);
+            arg0->unk90 = fileLoadThrottled((s32)arg0, 0x111, 0);
             return;
         }
-        arg0->unk90 = func_80126A0C((s32)arg0, 0x10F, 0);
+        arg0->unk90 = fileLoadThrottled((s32)arg0, 0x10F, 0);
         return;
     }
     v = arg0->unk90;
     if (v == 1) {
         if ((gameFlag1ASet() != 0) || (G->unk2C == 0xA) || (G->unk2C == 0xB)) {
-            if (func_80126A0C((s32)arg0, 0x110, 0) != 0) {
+            if (fileLoadThrottled((s32)arg0, 0x110, 0) != 0) {
                 arg0->unk90 = 3;
             }
         } else {

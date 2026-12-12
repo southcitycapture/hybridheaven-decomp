@@ -44,10 +44,10 @@ extern f32 D_802597E0;
 extern f32 D_802597E4;
 void obj066ChildAMessage2();
 
-#define obj066ChildACamLine2AC_G ((obj066ChildACamLine2AC_Struct *)&D_801BBBF0)
+#define obj066ChildACamLine2AC_G ((obj066ChildACamLine2AC_Struct *)&gGameWork)
 
 void obj066ChildACamLine2AC(obj066ChildACamLine2AC_Arg *arg0, s32 arg1) {
-    func_8011AAF4(D_802595F8, 0x2AC, arg0, 0, 2, 0.0242666658f, (-774.900024f), 17.6000004f, (-6.5999999f), 0.0497500002f, (-759.799988f), 15.3999996f, (-6.0999999f), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_802595F8, 0x2AC, arg0, 0, 2, 0.0242666658f, (-774.900024f), 17.6000004f, (-6.5999999f), 0.0497500002f, (-759.799988f), 15.3999996f, (-6.0999999f), 0.0f, 35.0f, -1, -1);
     if (arg0->unk90++ >= 30) {
         obj066ChildACamLine2AC_G->unkF20 = 0x75;
         obj066ChildACamLine2AC_G->unkF21 = 0x6C;
@@ -64,9 +64,9 @@ void obj066ChildACamLine2AC(obj066ChildACamLine2AC_Arg *arg0, s32 arg1) {
         obj066ChildACamLine2AC_G->unk1F4 = 39.0999985f;
         obj066ChildACamLine2AC_G->unk1F8 = (-114.699997f);
         obj066ChildACamLine2AC_G->unk1FC = (-554.900024f);
-        func_8011AAF4(D_80259644, 0x2C7, arg0, 0, 1, 0.0f, obj066ChildACamLine2AC_G->unk1E8, obj066ChildACamLine2AC_G->unk1EC, obj066ChildACamLine2AC_G->unk1F0, 0.0f, obj066ChildACamLine2AC_G->unk1F4, obj066ChildACamLine2AC_G->unk1F8, obj066ChildACamLine2AC_G->unk1FC, 0.0f, 20.2590008f, -1, -1);
+        camera_changeEX(D_80259644, 0x2C7, arg0, 0, 1, 0.0f, obj066ChildACamLine2AC_G->unk1E8, obj066ChildACamLine2AC_G->unk1EC, obj066ChildACamLine2AC_G->unk1F0, 0.0f, obj066ChildACamLine2AC_G->unk1F4, obj066ChildACamLine2AC_G->unk1F8, obj066ChildACamLine2AC_G->unk1FC, 0.0f, 20.2590008f, -1, -1);
         D_80089354 = 0;
-        func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
+        fadeStart(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj066ChildAMessage2);
     }

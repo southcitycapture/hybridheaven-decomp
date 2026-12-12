@@ -10,41 +10,41 @@ typedef struct camBattleGetPlayerStart_Struct {
     f32 unk1A0;
 } camBattleGetPlayerStart_Struct;
 
-extern camBattleGetPlayerStart_Struct D_801BBBF0;
+extern camBattleGetPlayerStart_Struct gGameWork;
 
 void camBattleGetPlayerStart(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
-    *arg0 = D_801BBBF0.unk198;
-    *arg1 = D_801BBBF0.unk19C;
-    *arg2 = D_801BBBF0.unk1A0;
-    *arg3 = D_801BBBF0.unk32;
+    *arg0 = gGameWork.unk198;
+    *arg1 = gGameWork.unk19C;
+    *arg2 = gGameWork.unk1A0;
+    *arg3 = gGameWork.unk32;
 }
 
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 extern s16 D_801BBC22;
 
 void camBattleGetEnemyStart(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
     s16 sp1E;
 
     sp1E = (s16) (0x1800 - D_801BBC22) & 0x1FFF;
-    *arg0 = D_801BBBF0.unk198 - (func_8001EB64(sp1E) * 40.0f);
-    *arg1 = D_801BBBF0.unk19C;
-    *arg2 = D_801BBBF0.unk1A0 - (func_8001EAD0(sp1E) * 40.0f);
-    *arg3 = (s16) (D_801BBBF0.unk32 + 0x1000) & 0x1FFF;
+    *arg0 = gGameWork.unk198 - (mathCosTbl13(sp1E) * 40.0f);
+    *arg1 = gGameWork.unk19C;
+    *arg2 = gGameWork.unk1A0 - (mathSinTbl13(sp1E) * 40.0f);
+    *arg3 = (s16) (gGameWork.unk32 + 0x1000) & 0x1FFF;
 }
 
 
 extern f32 func_8002FC20(f32);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern f64 D_8018B390;
 extern f64 D_8018B398;
 extern f64 D_8018B3A0;
 extern u16 D_801BBC1C;
 
 
-#define D_801BBBF0 D_801BBBF0__camBattleFrameFighters
+#define gGameWork gGameWork__camBattleFrameFighters
 #define camBattleGetPlayerStart_Struct camBattleGetPlayerStart_Struct__camBattleFrameFighters
 typedef struct camBattleGetPlayerStart_Struct {
     u8 pad0[0x32];
@@ -54,7 +54,7 @@ typedef struct camBattleGetPlayerStart_Struct {
     f32 unk19C;
     f32 unk1A0;
 } camBattleGetPlayerStart_Struct;
-extern camBattleGetPlayerStart_Struct D_801BBBF0;
+extern camBattleGetPlayerStart_Struct gGameWork;
 
 void camBattleFrameFighters(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 *arg6, f32 *arg7, f32 *arg8, f32 *arg9, f32 *arg10, f32 *arg11, s16 *arg12) {
     f64 midpoint_y;
@@ -65,7 +65,7 @@ void camBattleFrameFighters(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f3
 
     delta_x = arg3 - arg0;
     sp38 = func_8002FC20((delta_x * delta_x) + ((arg5 - arg2) * (arg5 - arg2)));
-    temp_t2 = (s16)(func_8001EF38(arg5 - arg2, delta_x) + 0x600) & 0x1FFF;
+    temp_t2 = (s16)(mathAtan2Tbl13(arg5 - arg2, delta_x) + 0x600) & 0x1FFF;
     *arg9 = (f32) ((f64) (arg0 + arg3) * 0.5);
     midpoint_y = (f64) (arg1 + arg4) * 0.5;
     *arg10 = (f32) (midpoint_y + 8.0);
@@ -80,15 +80,15 @@ void camBattleFrameFighters(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f3
     } else {
         sp34 = 55.0f;
     }
-    *arg6 = *arg9 - (func_8001EB64(*arg12) * sp34);
+    *arg6 = *arg9 - (mathCosTbl13(*arg12) * sp34);
     *arg7 = (f32) (midpoint_y + (35.0));
-    *arg8 = *arg11 - (func_8001EAD0(*arg12) * sp34);
-    if (func_801084C4(*arg9, *arg10, *arg11, *arg6, *arg7, *arg8) != 0) {
-        *arg6 = *(f32 *)((u8 *)&D_801BBBF0 + 0x380);
-        *arg8 = *(f32 *)((u8 *)&D_801BBBF0 + 0x388);
+    *arg8 = *arg11 - (mathSinTbl13(*arg12) * sp34);
+    if (colLineTestCamera(*arg9, *arg10, *arg11, *arg6, *arg7, *arg8) != 0) {
+        *arg6 = *(f32 *)((u8 *)&gGameWork + 0x380);
+        *arg8 = *(f32 *)((u8 *)&gGameWork + 0x388);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef camBattleGetPlayerStart_Struct
 
 

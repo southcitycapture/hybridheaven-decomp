@@ -32,7 +32,7 @@ typedef struct cpuHunterChooseAttack_StructC {
     } unk30;
 } cpuHunterChooseAttack_StructC;
 
-extern void func_802294BC();
+extern void battleCpuPickCommand8Tech();
 extern void battleCpuPickTechnique();
 extern s32 battleRand();
 extern u8 D_801BC3D8;
@@ -47,7 +47,7 @@ s32 cpuHunterChooseAttack(cpuHunterChooseAttack_StructA *arg0, cpuHunterChooseAt
         arg0->unkA0 = arg0->unkA0 - 1;
         arg0->unk9A |= 0x20;
     } else if (arg2->unk30.b != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;

@@ -241,7 +241,7 @@ void demoMeshState7(s32 arg0, s32 arg1) {
 
 #define demoCamSetFov demoCamSetFov__demoCamInit
 #define demoCamChange demoCamChange__demoCamInit
-extern struct demoCamAddEye_Glob D_801BBBF0;
+extern struct demoCamAddEye_Glob gGameWork;
 extern s32 D_8038DB50;
 extern s32 D_8038DB54;
 void demoCamSetFov(f32 arg0);
@@ -256,10 +256,10 @@ extern s32 D_8038E070;
 
 #undef demoCamSetFov
 #undef demoCamChange
-#define D_801BBBF0 D_801BBBF0__demoCamInit_3d84507e
+#define gGameWork gGameWork__demoCamInit_3d84507e
 #define demoCamSetFov demoCamSetFov__demoCamInit_3d84507e
 #define demoCamChange demoCamChange__demoCamInit_3d84507e
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void demoCamSetFov(f32 arg0);
 s32 demoCamChange(s32 arg0, s32 arg1);
 
@@ -292,12 +292,12 @@ void demoCamInit(void) {
         (&D_8038E070)[i * 16 + 2] = 0;
         (&D_8038E070)[i * 16 + 3] = 0;
     }
-    *(f32 *)(D_801BBBF0 + 0x29C) = 10.0f;
-    *(f32 *)(D_801BBBF0 + 0x2A0) = 2000.0f;
+    *(f32 *)(gGameWork + 0x29C) = 10.0f;
+    *(f32 *)(gGameWork + 0x2A0) = 2000.0f;
     demoCamSetFov(33.3f);
     D_8038D8EC = 1;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef demoCamSetFov
 #undef demoCamChange
 #define demoCamSetFov demoCamSetFov__demoCamInit
@@ -355,9 +355,9 @@ struct demoCamSetEye_StructG {
 };
 
 void demoCamSetEye(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk30 = arg0;
-    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk34 = arg1;
-    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk38 = arg2;
+    ((struct demoCamSetEye_StructG *) &gGameWork)->unkE8->unk2C->unk30 = arg0;
+    ((struct demoCamSetEye_StructG *) &gGameWork)->unkE8->unk2C->unk34 = arg1;
+    ((struct demoCamSetEye_StructG *) &gGameWork)->unkE8->unk2C->unk38 = arg2;
 }
 
 
@@ -379,9 +379,9 @@ struct demoCamSetAt_Glob {
 };
 
 void demoCamSetAt(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk3C = arg0;
-    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk40 = arg1;
-    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk44 = arg2;
+    ((struct demoCamSetAt_Glob *) &gGameWork)->unkE8->unk2C->unk3C = arg0;
+    ((struct demoCamSetAt_Glob *) &gGameWork)->unkE8->unk2C->unk40 = arg1;
+    ((struct demoCamSetAt_Glob *) &gGameWork)->unkE8->unk2C->unk44 = arg2;
 }
 
 
@@ -406,11 +406,11 @@ struct demoCamAddEye_Glob {
 void demoCamAddEye(f32 arg0, f32 arg1, f32 arg2) {
     struct demoCamAddEye_Inner *temp_v0;
 
-    temp_v0 = D_801BBBF0.unkE8->unk2C;
+    temp_v0 = gGameWork.unkE8->unk2C;
     temp_v0->unk30 = temp_v0->unk30 + arg0;
-    temp_v0 = D_801BBBF0.unkE8->unk2C;
+    temp_v0 = gGameWork.unkE8->unk2C;
     temp_v0->unk34 = temp_v0->unk34 + arg1;
-    temp_v0 = D_801BBBF0.unkE8->unk2C;
+    temp_v0 = gGameWork.unkE8->unk2C;
     temp_v0->unk38 = temp_v0->unk38 + arg2;
 }
 
@@ -425,11 +425,11 @@ struct demoCamAddAt_Inner {
 void demoCamAddAt(f32 arg0, f32 arg1, f32 arg2) {
     struct demoCamAddAt_Inner *temp_v0;
 
-    temp_v0 = (struct demoCamAddAt_Inner *) D_801BBBF0.unkE8->unk2C;
+    temp_v0 = (struct demoCamAddAt_Inner *) gGameWork.unkE8->unk2C;
     temp_v0->unk3C = temp_v0->unk3C + arg0;
-    temp_v0 = (struct demoCamAddAt_Inner *) D_801BBBF0.unkE8->unk2C;
+    temp_v0 = (struct demoCamAddAt_Inner *) gGameWork.unkE8->unk2C;
     temp_v0->unk40 = temp_v0->unk40 + arg1;
-    temp_v0 = (struct demoCamAddAt_Inner *) D_801BBBF0.unkE8->unk2C;
+    temp_v0 = (struct demoCamAddAt_Inner *) gGameWork.unkE8->unk2C;
     temp_v0->unk44 = temp_v0->unk44 + arg2;
 }
 
@@ -442,9 +442,9 @@ struct demoCamSetVec48_Inner {
 };
 
 void demoCamSetVec48(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk48 = arg0;
-    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk4C = arg1;
-    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk50 = arg2;
+    ((struct demoCamSetVec48_Inner *) gGameWork.unkE8->unk2C)->unk48 = arg0;
+    ((struct demoCamSetVec48_Inner *) gGameWork.unkE8->unk2C)->unk4C = arg1;
+    ((struct demoCamSetVec48_Inner *) gGameWork.unkE8->unk2C)->unk50 = arg2;
 }
 
 
@@ -494,13 +494,13 @@ void demoCamMoveStart(void) {
     demoTimerStart(0, 0x1F40);
 }
 
-#define D_801BBBF0 D_801BBBF0__demoCamMove
+#define gGameWork gGameWork__demoCamMove
 #define func_80034C24 func_80034C24__demoCamMove
 #define demoTimerElapsed demoTimerElapsed__demoCamMove
 #define demoTimerStop demoTimerStop__demoCamMove
 #define demoTimerGetMicros demoTimerGetMicros__demoCamMove
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 struct demoCamMove_Struct {
     u8 pad[0x30];
@@ -528,16 +528,16 @@ s32 demoCamMove(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
     }
     if (demoTimerElapsed(0, 0x1F40, arg0) != 0) {
         new_var = func_80034C24(demoTimerGetMicros(0, 0x1F40)) / 1000000.0;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
     }
     return 0;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef func_80034C24
 #undef demoTimerElapsed
 #undef demoTimerStop
@@ -579,7 +579,7 @@ void demoCamMoveFovStart(void) {
 
 
 
-#define D_801BBBF0 D_801BBBF0__demoCamMoveFov
+#define gGameWork gGameWork__demoCamMoveFov
 #define demoTimerElapsed demoTimerElapsed__demoCamMoveFov
 #define demoTimerStop demoTimerStop__demoCamMoveFov
 #define demoTimerGetMicros demoTimerGetMicros__demoCamMoveFov
@@ -600,7 +600,7 @@ struct demoCamAddEye_Glob {
     u8 pad[0xE8];
     struct demoCamAddEye_Outer *unkE8;
 };
-extern struct demoCamAddEye_Glob D_801BBBF0;
+extern struct demoCamAddEye_Glob gGameWork;
 extern s32 demoTimerElapsed(s32 a, s32 b, f32 c);
 extern void demoTimerStop(s32 a, s32 b);
 extern u64 demoTimerGetMicros(s32 a, s32 b);
@@ -618,17 +618,17 @@ s32 demoCamMoveFov(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     }
     if (demoTimerElapsed(0, 0x1F40, arg0) != 0) {
         new_var = func_80034C24(demoTimerGetMicros(0, 0x1F40)) / 1000000.0;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk30 = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk34 = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk38 = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk3C = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk40 = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk44 = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
-        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk1C = (arg15 - arg14) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg14;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk30 = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk34 = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk38 = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk3C = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk40 = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk44 = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
+        ((struct demoCamMoveFov_Outer *)gGameWork.unkE8)->unk2C->unk1C = (arg15 - arg14) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg14;
     }
     return 0;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef demoTimerElapsed
 #undef demoTimerStop
 #undef demoTimerGetMicros
@@ -669,7 +669,7 @@ extern s32 demoFrameTimerGet(s32, s32);
 
 s32 demoCamMoveFrames(u32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
     f32 t;
-#define G ((struct demoCamMoveFrames_StructG *)&D_801BBBF0)
+#define G ((struct demoCamMoveFrames_StructG *)&gGameWork)
     if (demoFrameTimerElapsed(0, 0x20FC, arg0) != 0) {
         t = (f32)(u32)(demoFrameTimerGet(0, 0x20FC) - arg0) / (f32)(arg1 - arg0);
         G->unkE8->unk2C->unk30 = (arg5 - arg2) * t + arg2;
@@ -720,11 +720,11 @@ void demoCamSetFlagDB4C(s32 arg0) {
 }
 
 
-extern s32 func_8011AAF4(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, s32 s15, s32 s16);
+extern s32 camera_changeEX(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, s32 s15, s32 s16);
 extern s32 D_8038DCB8[];
 
 s32 demoCamChange(s32 arg0, s32 arg1) {
-    func_8011AAF4(D_8038DCB8, 0x16E, arg0, 0, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -4.0f, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_8038DCB8, 0x16E, arg0, 0, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -4.0f, 0.0f, 35.0f, -1, -1);
     return 1;
 }
 
@@ -801,7 +801,7 @@ void demoCamShakeUpdate(void) {
         temp_v0 = demoCamShakeStep();
         var_fv0 = 1.0f;
         if (D_8038DB48 != 0) {
-            glob = (struct demoCamShakeUpdate_StructG *) &D_801BBBF0;
+            glob = (struct demoCamShakeUpdate_StructG *) &gGameWork;
             temp_v1 = glob->unkE8->unk2C;
             temp_fv1 = temp_v1->unk3C - temp_v1->unk30;
             temp_fa0 = temp_v1->unk40 - temp_v1->unk34;
@@ -809,7 +809,7 @@ void demoCamShakeUpdate(void) {
             var_fv0 = ((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1)) / 400.0f;
         }
         if (temp_v0 != NULL) {
-            glob = (struct demoCamShakeUpdate_StructG *) &D_801BBBF0;
+            glob = (struct demoCamShakeUpdate_StructG *) &gGameWork;
             glob->unkE8->unk2C->unk30 = glob->unkE8->unk2C->unk30 + (temp_v0->unk4 * var_fv0);
             glob->unkE8->unk2C->unk34 = glob->unkE8->unk2C->unk34 + (temp_v0->unk8 * var_fv0);
             glob->unkE8->unk2C->unk38 = glob->unkE8->unk2C->unk38 + (temp_v0->unkC * var_fv0);

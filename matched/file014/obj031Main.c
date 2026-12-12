@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern void gobjSetMidProc(void *, void *);
-extern void func_80020744(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_80133A24(s32);
+extern void sndPlay2(s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 evtFlagTest(s32);
 typedef struct obj031Main_StructC {
     u8 pad0[4];
     f32 unk4;
@@ -24,15 +24,15 @@ typedef struct obj031Main_StructA {
 } obj031Main_StructA;
 extern void obj031Rise();
 void obj031Main(obj031Main_StructA *arg0, s32 arg1) {
-    if (func_80133A24(0x47) != 0) {
-        func_8012C89C(arg0, 0, 0x23B, 0);
+    if (evtFlagTest(0x47) != 0) {
+        objSetDobjKindModel(arg0, 0, 0x23B, 0);
         arg0->unk24->unk30->unk4 = 36.7000008f;
         arg0->unk24->unk30->unk8 = (-60.7999992f);
         arg0->unk24->unk30->unkC = (-471.100006f);
         arg0->unk24->unk30->unk10 = 1;
         arg0->unk24->unk30->unk12 = -1;
         arg0->unk94 = 0x12C;
-        func_80020744(0x141);
+        sndPlay2(0x141);
         gobjSetMidProc(arg0, obj031Rise);
     }
 }

@@ -11,8 +11,8 @@ s32 arg1;
 {
     struct obj113BlendMotion2_Inner *p = arg0->unk5C;
     struct obj113BlendMotion2_Inner **pp = &p;
-    if (func_8012CE9C(arg1, p, D_80258D80, 10) == 0) {
-        func_80010550(arg1, *pp);
+    if (objMotionStep(arg1, p, D_80258D80, 10) == 0) {
+        motionPlay(arg1, *pp);
         if (arg0->unk94-- == 0) {
             (*pp)->unk78 = 1;
             gobjSetMidProc(arg0, obj113BlendMotion4);

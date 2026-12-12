@@ -14,17 +14,17 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern u8 D_8022560C(void *);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
-extern void func_8013A28C();
-extern void func_802237B0(s32, s32);
-extern void func_80224E00(s32, s16);
-extern void *func_802256E4(s32, s32, s32);
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern void humanoidSetBodyMotion();
+extern void battleFighterSetCamFollow(s32, s32);
+extern void battleFighterRotateHitBox(s32, s16);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 
 
 struct battleFighterZMoveSteer_StructRotation { u8 pad[0x12]; s16 angle; };
@@ -39,7 +39,7 @@ struct battleFighterZMoveSteer_StructFlags {
     union { u32 word; struct { u32 pad:9; u32 mode:2; u32 rest:21; } bits; u8 bytes[4]; } flags;
 };
 extern s32 motionClearReverse(s32 *, u16 *);
-extern void func_800111E0(s32, u16 *);
+extern void motionSetLoop(s32, u16 *);
 
 typedef struct battleFighterZMoveSteer_Data {
     u8 pad0[0x22];
@@ -74,13 +74,13 @@ void battleFighterZMoveSteer(s32 arg0, s32 arg1, s16 arg2)
     }
     switch (mode) {
     case 7: case 8: case 9:
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         flags->flags.bits.mode = 0;
-        if (func_80010550(arg1, data)) {
+        if (motionPlay(arg1, data)) {
             local.ref = &ptr;
             *local.ref = &((struct battleFighterZMoveSteer_StructData *)data)->value;
             motionClearReverse(arg1, (void *)((s32)*local.ref + 6));
-            func_802256E4(&value, arg0, 1);
+            battleFighterMotionRequestIdx(&value, arg0, 1);
             *((u16 *)((u8 *)&value + 6)) = (*local.ref)->u.parts.flags;
             if (mode == 7) {
                 if (*((u16 *)((u8 *)&value + 6)) & 0x10) turn = 0x800;
@@ -92,25 +92,25 @@ void battleFighterZMoveSteer(s32 arg0, s32 arg1, s16 arg2)
             } else turn = 0x1000;
             rot->angle += turn;
             rot->angle &= 0x1FFF;
-            func_80224E00(arg0, turn);
+            battleFighterRotateHitBox(arg0, turn);
             (*local.ref)->u.vec = value;
-            func_8013A28C(arg1, value);
-            func_80010550(arg1, data);
+            humanoidSetBodyMotion(arg1, value);
+            motionPlay(arg1, data);
             flags->flags.bytes[2] = (flags->flags.bytes[2] & ~0xE0) | 0x80;
         }
         break;
     case 1:
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         if (diff < -0x100) rot->angle = (s16)(rot->angle + 0x100) & 0x1FFF;
         else if (diff > 0x100) rot->angle = (s16)(rot->angle - 0x100) & 0x1FFF;
         else rot->angle = arg2 & 0x1FFF;
-        func_80010550(arg1, data);
-        func_800111E0(arg1, &data->unk22);
+        motionPlay(arg1, data);
+        motionSetLoop(arg1, &data->unk22);
         flags->flags.bytes[2] = (flags->flags.bytes[2] & ~0xE0) | 0x80;
         break;
     case 4: case 5: case 6:
-        func_802237B0(arg0, 1);
-        local.turn2 = func_80010550(arg1, data);
+        battleFighterSetCamFollow(arg0, 1);
+        local.turn2 = motionPlay(arg1, data);
         if (local.turn2) {
             local.turn2 = (u32)local.turn2 < 0U;
             if (mode == 6) {
@@ -125,20 +125,20 @@ void battleFighterZMoveSteer(s32 arg0, s32 arg1, s16 arg2)
             }
             ((struct battleFighterZMoveSteer_StructObject *)arg1)->node->rot->angle += local.turn2;
             ((struct battleFighterZMoveSteer_StructObject *)arg1)->node->rot->angle &= 0x1FFF;
-            func_802256E4(&other, arg0, 0);
-            func_8013A28C(arg1, other);
-            func_80010550(arg1, data);
+            battleFighterMotionRequestIdx(&other, arg0, 0);
+            humanoidSetBodyMotion(arg1, other);
+            motionPlay(arg1, data);
         }
         break;
     case 0: case 28: default:
 fallback:
         if (flags->flags.bits.mode == 3) diff = -diff;
-        if (((struct battleFighterZMoveSteer_StructData *)data)->value.u.vec.unk0 == 0x19100AA) func_802256E4(&value, arg0, 1);
-        else if (diff < -0xC00 || diff > 0xC00) func_802256E4(&value, arg0, 9);
-        else if (diff < -0x400) func_802256E4(&value, arg0, 8);
-        else if (diff > 0x400) func_802256E4(&value, arg0, 7);
-        else func_802256E4(&value, arg0, 1);
-        func_80011140(arg1, data, value, 2);
+        if (((struct battleFighterZMoveSteer_StructData *)data)->value.u.vec.unk0 == 0x19100AA) battleFighterMotionRequestIdx(&value, arg0, 1);
+        else if (diff < -0xC00 || diff > 0xC00) battleFighterMotionRequestIdx(&value, arg0, 9);
+        else if (diff < -0x400) battleFighterMotionRequestIdx(&value, arg0, 8);
+        else if (diff > 0x400) battleFighterMotionRequestIdx(&value, arg0, 7);
+        else battleFighterMotionRequestIdx(&value, arg0, 1);
+        motionBlendToAll(arg1, data, value, 2);
         break;
     }
 }

@@ -13,5 +13,5 @@ void demoActor57AInit(s32 arg0, s32 arg1) {
     D_801DAF1C = 0;
     D_801DAF40 = 1;
     D_801DAF00 = 0;
-    func_8013B570(arg0, 0x57, 0, 4, demoActor57AWaitModel);
+    modelCreate(arg0, 0x57, 0, 4, demoActor57AWaitModel);
 }

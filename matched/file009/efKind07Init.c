@@ -40,7 +40,7 @@ void efKind07Init(struct efKind07Init_Struct *arg0, struct efKind07Init_Outer **
         temp_fv0 = temp_v0->unk20;
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
-        func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
+        efSetAmbientBlend(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
         gobjSetMidProc(arg0, (s32) efKind07Main);
     }
 }

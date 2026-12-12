@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_802176C0[];
-extern void func_80146088(void *, void *, s8 *);
+extern void dobjCreateCount(void *, void *, s8 *);
 extern s32 (*D_802171F0[])();
 
 struct obj056AddSprite_Struct {
@@ -36,5 +36,5 @@ void obj056AddSprite(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, 
     s.u52 = 0;
     s.u50 = 0;
     *(void **)(D_802176C0 + 0xC) = &s;
-    func_80146088(arg0, D_802176C0, arg7);
+    dobjCreateCount(arg0, D_802176C0, arg7);
 }

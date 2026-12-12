@@ -5,7 +5,7 @@ typedef struct battleIceFreezeStart_StructArg {
     void *unk5C;
 } battleIceFreezeStart_StructArg;
 
-extern void func_802237B0(void *, s32);
+extern void battleFighterSetCamFollow(void *, s32);
 extern void battleIceFreezeHold();
 
 void battleIceFreezeStart(battleIceFreezeStart_StructArg *arg0, s32 arg1) {
@@ -18,7 +18,7 @@ void battleIceFreezeStart(battleIceFreezeStart_StructArg *arg0, s32 arg1) {
     } else {
         var_v0 = (u8 *)&D_801BC3D8;
     }
-    func_802237B0(arg0, 0);
+    battleFighterSetCamFollow(arg0, 0);
     var_v0[0x30] &= ~0x80;
     var_v0[0x30] &= 0xFE;
     var_v0[0x31] &= ~0x80;
@@ -28,6 +28,6 @@ void battleIceFreezeStart(battleIceFreezeStart_StructArg *arg0, s32 arg1) {
     var_v0[0x2F1] = 0;
     var_v0[0x391] = 0;
     var_v0[0x393] = 0;
-    func_80011198(arg1, temp_a3);
+    motionResetBlend(arg1, temp_a3);
     gobjSetMidProc((s32)arg0, (void *)battleIceFreezeHold);
 }

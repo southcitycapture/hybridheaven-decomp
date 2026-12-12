@@ -17,7 +17,7 @@ typedef struct obj064Actor30CamLine5B0_Struct {
     u16 unk90;
 } obj064Actor30CamLine5B0_Struct;
 typedef struct obj064Actor30CamLine5B0_StructB { u8 pad[0x22]; u8 unk22; } obj064Actor30CamLine5B0_StructB;
-extern void func_8001E978();
+extern void fadeStart();
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 D_80010550(void *, s32);
 extern const u8 D_80259DFC[];
@@ -35,7 +35,7 @@ void obj064Actor30CamLine5B0(obj064Actor30CamLine5B0_Struct *arg0, obj064Actor30
     D_80010550(arg1, sp5C);
     if (sp58 == 0x82) {
         D_80089354 = 0;
-        func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 0x1E, 0, 1, 0);
+        fadeStart(arg0, 0xFF, 0xFF, 0xFF, 0x1E, 0, 1, 0);
     }
     if (D_8011AAF4(D_80259DFC, 0x5A4, arg0, 0, 2, 0.400000006f, (-112.900002f), GG(1), GG(2), 0.0f, GG(3), GG(4), GG(5), 0.0f, 35.0f, -1, -1) == 0) {
         GG(0) = (-178.199997f);
@@ -44,9 +44,9 @@ void obj064Actor30CamLine5B0(obj064Actor30CamLine5B0_Struct *arg0, obj064Actor30
         GG(3) = (-177.800003f);
         GG(4) = (-127.699997f);
         GG(5) = 451.799988f;
-        func_8011AAF4(D_80259E3C, 0x5B0, arg0, 0, 1, 0.0f, GG(0), GG(1), GG(2), 0.0f, GG(3), GG(4), GG(5), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80259E3C, 0x5B0, arg0, 0, 1, 0.0f, GG(0), GG(1), GG(2), 0.0f, GG(3), GG(4), GG(5), 0.0f, 35.0f, -1, -1);
         (*arg1)->unk22 = 0;
-        func_80133980(0x7B);
+        evtFlagSet(0x7B);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj064Actor30DestroyDelay);
     }

@@ -9,7 +9,7 @@ extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32
 extern u8 D_80389818;
 extern void (*D_803897C0)(void *);
 extern void gobjDestroy();
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt();
 extern void dobjSetRGBA(void *, s32, s32, s32, s32);
 extern void dobjSetRGBA2(void *, u8, u8, s32, s32);
@@ -89,7 +89,7 @@ void battleRobotFragmentMain(battleRobotFragmentMain_Struct0 *arg0, s32 arg1)
     }
     else
     {
-      func_80129FB8(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0xB0, -4, (0.10000000149011612f), 0, 0);
+      fxSpawnParticle(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0xB0, -4, (0.10000000149011612f), 0, 0);
     }
   }
   if (arg0->unk3C == 0)

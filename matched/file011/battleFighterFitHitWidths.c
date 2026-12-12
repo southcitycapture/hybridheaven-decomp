@@ -30,8 +30,8 @@ struct battleFighterFitHitWidths_G {
     u8 pad0[0x2C];
     s32 unk2C;
 };
-extern s32 func_80126944();
-extern void func_80223B2C(struct battleFighterFitHitWidths_Arg *, struct battleFighterFitHitWidths_Out *, struct battleFighterFitHitWidths_V, struct battleFighterFitHitWidths_V);
+extern s32 battleIsActive();
+extern void battleFighterCalcEllipse(struct battleFighterFitHitWidths_Arg *, struct battleFighterFitHitWidths_Out *, struct battleFighterFitHitWidths_V, struct battleFighterFitHitWidths_V);
 extern f64 D_8023F008;
 extern f64 D_8023F010;
 
@@ -44,13 +44,13 @@ s32 battleFighterFitHitWidths(struct battleFighterFitHitWidths_Arg *arg0, struct
 
     in = arg0->unk5C;
     s1 = 0;
-    if (func_80126944() != 1) return 0;
+    if (battleIsActive() != 1) return 0;
     if (in == NULL) return 0;
     if (arg0->unk63 == 0) return 0;
     if (arg0->unk24 == 0) return 0;
     if (*arg1 == NULL) return 0;
     if (((s32 *)arg1)[in->unkC - 1] == 0) return 0;
-    func_80223B2C(arg0, &sp, in->unkB0, in->unkBC);
+    battleFighterCalcEllipse(arg0, &sp, in->unkB0, in->unkBC);
     old = arg0->unk4C;
     a0 = (*arg1)->unk2C;
     arg0->unk4C = (u32)((f64)sp.unk8 + 0.9);

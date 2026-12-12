@@ -21,7 +21,7 @@ void battleShotHitFxIon(battleShotHitFxIon_O *arg0, s32 arg1) {
     s = arg0->p->p->p;
     if (arg0->f3E == 0) {
         func_801CE4D4(arg0, 0x2B, s->f4, s->f8, s->fC, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0, 0xFF, 0, 0xC, 0x19, (0.07000000029802322f), 1);
-        func_802254F8(arg0, 0x19, 7);
+        battleFighterRumblePlay(arg0, 0x19, 7);
         arg0->f3C++;
     }
     if (arg0->f3E == 0xF) {

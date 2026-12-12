@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -10,7 +10,7 @@ void cpuBoneSkinManChooseAttack(void *arg0, void *arg1, void *arg2) {
     u8 *p2 = (u8 *) arg2;
 
     if (((*(u32 *) (p2 + 0x30) << 11) >> 30) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         *(s16 *) (p0 + 0x9A) = (s16) (*(s16 *) (p0 + 0x9A) | 8);
     } else if ((*(u32 *) (p1 + 0x38) >> 31) != 0) {
         p1[0x2D8] = 2;

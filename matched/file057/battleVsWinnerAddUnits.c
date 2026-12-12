@@ -1,10 +1,10 @@
 #include "common.h"
 extern u8 gBattleModeRecord;
 extern u8 D_8017DD7D;
-extern u8 *D_8008DA88;
+extern u8 *gProcDobjs;
 typedef struct battleVsWinnerShowUnits_Inner { u8 pad[0xC]; u8 c; u8 d; u8 e; } battleVsWinnerShowUnits_Inner;
 typedef struct battleVsWinnerShowUnits_Obj { u8 pad[0x30]; battleVsWinnerShowUnits_Inner *p; } battleVsWinnerShowUnits_Obj;
-#define TBL ((battleVsWinnerShowUnits_Obj **)&D_8008DA88)
+#define TBL ((battleVsWinnerShowUnits_Obj **)&gProcDobjs)
 typedef struct battleVsWinnerShowUnits_Struct {
     u8 pad90[0x90];
     u8 unk90;
@@ -18,7 +18,7 @@ typedef struct battleVsWinnerShowUnits_Struct {
 
 extern void gobjSetMidProc(void *, s32);
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern s32 battleVsWinnerAddSprite(void *, s32, s32, u8, s32, s8 *, s32);
 extern void battleVsWinnerWaitExit(s32, s32);
 
@@ -31,10 +31,10 @@ void battleVsWinnerAddUnits(battleVsWinnerShowUnits_Struct *arg0, u8 *limit) {
     limit = arg0->unkA8 == 0 ? &gBattleModeRecord : &D_8017DD7D;
     sp42 = 0;
     if (arg0->unkB0 < 4) {
-        if (func_8001EAD0((s16)(arg0->unkB0 << 10)) < 0.0f) {
-            value = -func_8001EAD0((s16)(arg0->unkB0 << 10));
+        if (mathSinTbl13((s16)(arg0->unkB0 << 10)) < 0.0f) {
+            value = -mathSinTbl13((s16)(arg0->unkB0 << 10));
         } else {
-            value = func_8001EAD0((s16)(arg0->unkB0 << 10));
+            value = mathSinTbl13((s16)(arg0->unkB0 << 10));
         }
         intensity = (u32)(value * 255.0f);
         TBL[arg0->unkAB - 1]->p->e = intensity;

@@ -12,10 +12,10 @@ typedef struct obj023HideByEvtFlag_Struct {
     obj023HideByEvtFlag_Inner *unk38;
 } obj023HideByEvtFlag_Struct;
 
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 
 void obj023HideByEvtFlag(obj023HideByEvtFlag_Struct *arg0, s32 arg1) {
-    if (func_80133A24((u32) arg0->unk38->unk14 >> 0x10, arg0) != 0) {
+    if (evtFlagTest((u32) arg0->unk38->unk14 >> 0x10, arg0) != 0) {
         arg0->unk2C = arg0->unk2C | 0x800;
         return;
     }

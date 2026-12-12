@@ -1,17 +1,17 @@
 #include "common.h"
 
 
-typedef struct func_801E4F60_Struct {
+typedef struct playerSetFlags_Struct {
     u8 pad[0x54];
     s32 unk54;
-} func_801E4F60_Struct;
+} playerSetFlags_Struct;
 
 extern void func_801C4A5C();
-extern func_801E4F60_Struct *D_801BBCCC;
+extern playerSetFlags_Struct *D_801BBCCC;
 
-void func_801E4F60(u16 arg0) {
+void playerSetFlags(u16 arg0) {
     s32 temp_a2;
-    func_801E4F60_Struct *temp_a0;
+    playerSetFlags_Struct *temp_a0;
 
     temp_a2 = arg0;
     temp_a0 = D_801BBCCC;
@@ -32,7 +32,7 @@ void playerAddFlags(u16 arg0) {
 
 void playerClearFlags(u16 arg0) {
     s32 temp_a2;
-    func_801E4F60_Struct *temp_a0;
+    playerSetFlags_Struct *temp_a0;
 
     temp_a2 = arg0;
     temp_a0 = D_801BBCCC;
@@ -53,88 +53,88 @@ const char D_80218120[0x128] =
     "\245\326\245\355\245\303\245\257\244\254\244\304\244\303\244\253\244\250\244\306\244\353\244\350\n\000\000\000"
     "\245\326\245\355\245\303\245\257\244\254\244\304\244\303\244\253\244\250\244\306\244\353\244\350\n\000\000";
 
-#define gPauseMenuDesc gPauseMenuDesc__func_801E5010
-#define D_801E4010 D_801E4010__func_801E5010
-#define D_801EDF0C D_801EDF0C__func_801E5010
-#define D_801F1888 D_801F1888__func_801E5010
-#define D_80216B9C D_80216B9C__func_801E5010
-#define D_80216BF0 D_80216BF0__func_801E5010
-#define D_80216BF4 D_80216BF4__func_801E5010
-#define D_80216BF8 D_80216BF8__func_801E5010
-#define D_80218120 D_80218120__func_801E5010
-#define D_8021AFB0 D_8021AFB0__func_801E5010
-#define contPakRumbleStop contPakRumbleStop__func_801E5010
-#define gobjCreateChild gobjCreateChild__func_801E5010
-#define gobjSetMidProc gobjSetMidProc__func_801E5010
-#define func_80010550 func_80010550__func_801E5010
-#define func_80011140 func_80011140__func_801E5010
-#define func_800113D0 func_800113D0__func_801E5010
-#define func_8001EAD0 func_8001EAD0__func_801E5010
-#define func_8001EB64 func_8001EB64__func_801E5010
-#define func_8001EF38 func_8001EF38__func_801E5010
-#define func_8001F6E4 func_8001F6E4__func_801E5010
-#define cam_operation1_selfview_main cam_operation1_selfview_main__func_801E5010
-#define camOperation2Start camOperation2Start__func_801E5010
-#define camOperation3Start camOperation3Start__func_801E5010
-#define func_8011AAF4 func_8011AAF4__func_801E5010
-#define camGetMode camGetMode__func_801E5010
-#define camGetEventId camGetEventId__func_801E5010
-#define func_8013A28C func_8013A28C__func_801E5010
-#define func_801BF1A0 func_801BF1A0__func_801E5010
-#define func_801C1970 func_801C1970__func_801E5010
-#define func_801C5A1C func_801C5A1C__func_801E5010
-#define func_801C7B18 func_801C7B18__func_801E5010
-#define func_801C89D8 func_801C89D8__func_801E5010
-#define func_801CC9B0 func_801CC9B0__func_801E5010
-#define func_801E4F60 func_801E4F60__func_801E5010
-#define playerMoveIdle playerMoveIdle__func_801E5010
-#define playerMoveWalk playerMoveWalk__func_801E5010
-#define playerMoveWalk_Arg0 playerMoveWalk_Arg0__func_801E5010
-#define playerMoveWalk_Arg2 playerMoveWalk_Arg2__func_801E5010
-#define playerMoveWalk_Sub playerMoveWalk_Sub__func_801E5010
-#define playerMoveJog playerMoveJog__func_801E5010
-#define playerMoveJog_Arg0 playerMoveJog_Arg0__func_801E5010
-#define playerMoveJog_Arg2 playerMoveJog_Arg2__func_801E5010
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801E5010
-#define playerMoveRun playerMoveRun__func_801E5010
-#define playerMoveJumpForward playerMoveJumpForward__func_801E5010
-#define playerMoveJumpForward_Arg0 playerMoveJumpForward_Arg0__func_801E5010
-#define playerMoveJumpForward_Arg2 playerMoveJumpForward_Arg2__func_801E5010
-#define playerMoveJumpForward_Stick playerMoveJumpForward_Stick__func_801E5010
-#define playerMoveJumpForward_Sub playerMoveJumpForward_Sub__func_801E5010
-#define playerMoveJumpUp playerMoveJumpUp__func_801E5010
-#define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__func_801E5010
-#define playerMoveJumpUp_Arg2 playerMoveJumpUp_Arg2__func_801E5010
-#define playerMoveJumpUp_Arg4 playerMoveJumpUp_Arg4__func_801E5010
-#define playerMoveJumpUp_Sub playerMoveJumpUp_Sub__func_801E5010
-#define func_801E95D4 func_801E95D4__func_801E5010
-#define playerMoveLedgeHang playerMoveLedgeHang__func_801E5010
-#define playerMoveLedgeHang_Arg2 playerMoveLedgeHang_Arg2__func_801E5010
-#define playerMoveLedgeHang_StructArg2 playerMoveLedgeHang_StructArg2__func_801E5010
-#define playerMoveLedgeHang_StructSub playerMoveLedgeHang_StructSub__func_801E5010
-#define playerMoveLedgeHang_Sub playerMoveLedgeHang_Sub__func_801E5010
-#define playerMoveCamOrbitMotion playerMoveCamOrbitMotion__func_801E5010
-#define playerMoveClimbExit playerMoveClimbExit__func_801E5010
-#define playerMoveTurnAround playerMoveTurnAround__func_801E5010
-#define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__func_801E5010
-#define playerMoveTurnAround_Sub playerMoveTurnAround_Sub__func_801E5010
-#define func_801ED72C func_801ED72C__func_801E5010
-#define playerMoveSlide playerMoveSlide__func_801E5010
-#define playerMoveSlide_StructArg playerMoveSlide_StructArg__func_801E5010
-#define playerMoveSettle playerMoveSettle__func_801E5010
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801E5010
-#define playerMoveAim playerMoveAim__func_801E5010
-#define playerMoveAim_StructAnim playerMoveAim_StructAnim__func_801E5010
-#define playerMoveAim_StructData playerMoveAim_StructData__func_801E5010
-#define playerMoveAim_StructObj playerMoveAim_StructObj__func_801E5010
-#define playerCountBusyFlags playerCountBusyFlags__func_801E5010
-#define playerRideFloorObject playerRideFloorObject__func_801E5010
-#define playerCheckNearItem playerCheckNearItem__func_801E5010
-#define playerItemStart playerItemStart__func_801E5010
-#define playerDamageStart playerDamageStart__func_801E5010
-#define playerDamageDeathStart playerDamageDeathStart__func_801E5010
-#define playerDemoSurfaceMain playerDemoSurfaceMain__func_801E5010
-#define playerDemoCamLine21C playerDemoCamLine21C__func_801E5010
+#define gPauseMenuDesc gPauseMenuDesc__playerMoveMain
+#define D_801E4010 D_801E4010__playerMoveMain
+#define D_801EDF0C D_801EDF0C__playerMoveMain
+#define D_801F1888 D_801F1888__playerMoveMain
+#define D_80216B9C D_80216B9C__playerMoveMain
+#define D_80216BF0 D_80216BF0__playerMoveMain
+#define D_80216BF4 D_80216BF4__playerMoveMain
+#define D_80216BF8 D_80216BF8__playerMoveMain
+#define D_80218120 D_80218120__playerMoveMain
+#define D_8021AFB0 D_8021AFB0__playerMoveMain
+#define contPakRumbleStop contPakRumbleStop__playerMoveMain
+#define gobjCreateChild gobjCreateChild__playerMoveMain
+#define gobjSetMidProc gobjSetMidProc__playerMoveMain
+#define motionPlay motionPlay__playerMoveMain
+#define motionBlendToAll motionBlendToAll__playerMoveMain
+#define motionClearHold motionClearHold__playerMoveMain
+#define mathSinTbl13 mathSinTbl13__playerMoveMain
+#define mathCosTbl13 mathCosTbl13__playerMoveMain
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveMain
+#define gobjPauseOn gobjPauseOn__playerMoveMain
+#define cam_operation1_selfview_main cam_operation1_selfview_main__playerMoveMain
+#define camOperation2Start camOperation2Start__playerMoveMain
+#define camOperation3Start camOperation3Start__playerMoveMain
+#define camera_changeEX camera_changeEX__playerMoveMain
+#define camGetMode camGetMode__playerMoveMain
+#define camGetEventId camGetEventId__playerMoveMain
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveMain
+#define func_801BF1A0 func_801BF1A0__playerMoveMain
+#define func_801C1970 func_801C1970__playerMoveMain
+#define func_801C5A1C func_801C5A1C__playerMoveMain
+#define func_801C7B18 func_801C7B18__playerMoveMain
+#define func_801C89D8 func_801C89D8__playerMoveMain
+#define func_801CC9B0 func_801CC9B0__playerMoveMain
+#define playerSetFlags playerSetFlags__playerMoveMain
+#define playerMoveIdle playerMoveIdle__playerMoveMain
+#define playerMoveWalk playerMoveWalk__playerMoveMain
+#define playerMoveWalk_Arg0 playerMoveWalk_Arg0__playerMoveMain
+#define playerMoveWalk_Arg2 playerMoveWalk_Arg2__playerMoveMain
+#define playerMoveWalk_Sub playerMoveWalk_Sub__playerMoveMain
+#define playerMoveJog playerMoveJog__playerMoveMain
+#define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveMain
+#define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveMain
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveMain
+#define playerMoveRun playerMoveRun__playerMoveMain
+#define playerMoveJumpForward playerMoveJumpForward__playerMoveMain
+#define playerMoveJumpForward_Arg0 playerMoveJumpForward_Arg0__playerMoveMain
+#define playerMoveJumpForward_Arg2 playerMoveJumpForward_Arg2__playerMoveMain
+#define playerMoveJumpForward_Stick playerMoveJumpForward_Stick__playerMoveMain
+#define playerMoveJumpForward_Sub playerMoveJumpForward_Sub__playerMoveMain
+#define playerMoveJumpUp playerMoveJumpUp__playerMoveMain
+#define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__playerMoveMain
+#define playerMoveJumpUp_Arg2 playerMoveJumpUp_Arg2__playerMoveMain
+#define playerMoveJumpUp_Arg4 playerMoveJumpUp_Arg4__playerMoveMain
+#define playerMoveJumpUp_Sub playerMoveJumpUp_Sub__playerMoveMain
+#define playerMoveCrawl playerMoveCrawl__playerMoveMain
+#define playerMoveLedgeHang playerMoveLedgeHang__playerMoveMain
+#define playerMoveLedgeHang_Arg2 playerMoveLedgeHang_Arg2__playerMoveMain
+#define playerMoveLedgeHang_StructArg2 playerMoveLedgeHang_StructArg2__playerMoveMain
+#define playerMoveLedgeHang_StructSub playerMoveLedgeHang_StructSub__playerMoveMain
+#define playerMoveLedgeHang_Sub playerMoveLedgeHang_Sub__playerMoveMain
+#define playerMoveCamOrbitMotion playerMoveCamOrbitMotion__playerMoveMain
+#define playerMoveClimbExit playerMoveClimbExit__playerMoveMain
+#define playerMoveTurnAround playerMoveTurnAround__playerMoveMain
+#define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__playerMoveMain
+#define playerMoveTurnAround_Sub playerMoveTurnAround_Sub__playerMoveMain
+#define playerMoveClimbStep playerMoveClimbStep__playerMoveMain
+#define playerMoveSlide playerMoveSlide__playerMoveMain
+#define playerMoveSlide_StructArg playerMoveSlide_StructArg__playerMoveMain
+#define playerMoveSettle playerMoveSettle__playerMoveMain
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveMain
+#define playerMoveAim playerMoveAim__playerMoveMain
+#define playerMoveAim_StructAnim playerMoveAim_StructAnim__playerMoveMain
+#define playerMoveAim_StructData playerMoveAim_StructData__playerMoveMain
+#define playerMoveAim_StructObj playerMoveAim_StructObj__playerMoveMain
+#define playerCountBusyFlags playerCountBusyFlags__playerMoveMain
+#define playerRideFloorObject playerRideFloorObject__playerMoveMain
+#define playerCheckNearItem playerCheckNearItem__playerMoveMain
+#define playerItemStart playerItemStart__playerMoveMain
+#define playerDamageStart playerDamageStart__playerMoveMain
+#define playerDamageDeathStart playerDamageDeathStart__playerMoveMain
+#define playerDemoSurfaceMain playerDemoSurfaceMain__playerMoveMain
+#define playerDemoCamLine21C playerDemoCamLine21C__playerMoveMain
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
@@ -145,12 +145,12 @@ extern u16 D_80216BF0;
 extern s16 D_80216BF8;
 extern f32 D_8021AFB0;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550(s32, void *);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionPlay(s32, void *);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern void cam_operation1_selfview_main();
 extern void camOperation2Start();
 extern void camOperation3Start();
@@ -162,11 +162,11 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801C7B18();
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 extern void playerMoveIdle(s32, s32, void *, u16);
 typedef struct playerMoveWalk_Arg0 {
     u8 pad0[0x2C];
@@ -257,7 +257,7 @@ typedef struct playerMoveJumpUp_Arg4 {
     s16 unk8;
 } playerMoveJumpUp_Arg4;
 void playerMoveJumpUp(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveJumpUp_Arg2 *arg2, u16 arg3, playerMoveJumpUp_Arg4 *arg4);
-extern void func_801E95D4(void *, s32, void *, u16, s32);
+extern void playerMoveCrawl(void *, s32, void *, u16, s32);
 typedef struct playerMoveLedgeHang_StructSub {
     s32 unk0;
     s16 unk4;
@@ -302,21 +302,21 @@ s32 playerRideFloorObject(void);
 extern void playerDamageStart();
 
 
-typedef struct func_801E5010_In {
+typedef struct playerMoveMain_In {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801E5010_In;
+} playerMoveMain_In;
 
-typedef struct func_801E5010_Mid {
+typedef struct playerMoveMain_Mid {
     u8 pad[0x2C];
-    func_801E5010_In *unk2C;
-} func_801E5010_Mid;
+    playerMoveMain_In *unk2C;
+} playerMoveMain_Mid;
 
-typedef struct func_801E5010_Cam {
+typedef struct playerMoveMain_Cam {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
@@ -324,20 +324,20 @@ typedef struct func_801E5010_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801E5010_Cam;
+} playerMoveMain_Cam;
 
-typedef struct func_801E5010_CamMid {
+typedef struct playerMoveMain_CamMid {
     u8 pad[0x2C];
-    func_801E5010_Cam *unk2C;
-} func_801E5010_CamMid;
+    playerMoveMain_Cam *unk2C;
+} playerMoveMain_CamMid;
 
-typedef struct func_801E5010_G {
+typedef struct playerMoveMain_G {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[0xE0 - 6];
-    func_801E5010_Mid *unkE0;
+    playerMoveMain_Mid *unkE0;
     u8 padE4[4];
-    func_801E5010_CamMid *unkE8;
+    playerMoveMain_CamMid *unkE8;
     u8 padEC[0x182 - 0xEC];
     u8 unk182;
     u8 pad183[4];
@@ -362,29 +362,29 @@ typedef struct func_801E5010_G {
     s32 unkEFC;
     u8 padF00[0x1035 - 0xF00];
     u8 unk1035;
-} func_801E5010_G;
+} playerMoveMain_G;
 
-typedef struct func_801E5010_Anim {
+typedef struct playerMoveMain_Anim {
     u32 unk0;
     u16 unk4;
     s16 unk6;
     f32 unk8;
-} func_801E5010_Anim;
+} playerMoveMain_Anim;
 
-typedef struct func_801E5010_Data {
+typedef struct playerMoveMain_Data {
     u8 pad[0x1C];
-    func_801E5010_Anim anim;
-} func_801E5010_Data;
+    playerMoveMain_Anim anim;
+} playerMoveMain_Data;
 
-typedef struct func_801E5010_Stick {
+typedef struct playerMoveMain_Stick {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_801E5010_Stick;
+} playerMoveMain_Stick;
 
-typedef struct func_801E5010_Arg0 {
+typedef struct playerMoveMain_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -393,26 +393,26 @@ typedef struct func_801E5010_Arg0 {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x5C - 0x4C];
-    func_801E5010_Data *unk5C;
+    playerMoveMain_Data *unk5C;
     u8 pad60[0x68 - 0x60];
-    func_801E5010_Stick *unk68;
-} func_801E5010_Arg0;
+    playerMoveMain_Stick *unk68;
+} playerMoveMain_Arg0;
 
-extern func_801E5010_G D_801BBBF0__g;
-#define GG (&D_801BBBF0__g)
+extern playerMoveMain_G gGameWork__g;
+#define GG (&gGameWork__g)
 #define PP5 (GG->unkE0->unk2C)
 extern s32 contPakRumbleStop(u8);
 extern void *gobjCreateChild(void *, s32 *);
-extern void func_8001F6E4(void);
+extern void gobjPauseOn(void);
 extern void func_801CC9B0(void *, void **);
 extern void func_801C89D8(void);
 extern s32 playerMoveSettle(void *, s32, void *);
 extern void playerMoveCamOrbitMotion(void *, s32, void *, u16);
-extern s32 func_801ED72C(void *, s32, void *, u16);
+extern s32 playerMoveClimbStep(void *, s32, void *, u16);
 extern void D_801EDF0C(void *, s32, void *, u16, f64);
 extern s32 D_801F1888(void);
 extern s32 playerCheckNearItem(void);
-extern s32 func_8011AAF4(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
+extern s32 camera_changeEX(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 gPauseMenuDesc[];
 extern const char D_80218120[];
 extern u8 D_801E4010;
@@ -442,27 +442,27 @@ extern void playerItemStart();
 #undef contPakRumbleStop
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80011140
-#undef func_800113D0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8001F6E4
+#undef motionPlay
+#undef motionBlendToAll
+#undef motionClearHold
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef gobjPauseOn
 #undef cam_operation1_selfview_main
 #undef camOperation2Start
 #undef camOperation3Start
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef camGetMode
 #undef camGetEventId
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C1970
 #undef func_801C5A1C
 #undef func_801C7B18
 #undef func_801C89D8
 #undef func_801CC9B0
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveIdle
 #undef playerMoveWalk
 #undef playerMoveWalk_Arg0
@@ -483,7 +483,7 @@ extern void playerItemStart();
 #undef playerMoveJumpUp_Arg2
 #undef playerMoveJumpUp_Arg4
 #undef playerMoveJumpUp_Sub
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerMoveLedgeHang
 #undef playerMoveLedgeHang_Arg2
 #undef playerMoveLedgeHang_StructArg2
@@ -494,7 +494,7 @@ extern void playerItemStart();
 #undef playerMoveTurnAround
 #undef playerMoveTurnAround_Arg2
 #undef playerMoveTurnAround_Sub
-#undef func_801ED72C
+#undef playerMoveClimbStep
 #undef playerMoveSlide
 #undef playerMoveSlide_StructArg
 #undef playerMoveSettle
@@ -511,98 +511,98 @@ extern void playerItemStart();
 #undef playerDamageDeathStart
 #undef playerDemoSurfaceMain
 #undef playerDemoCamLine21C
-#define gPauseMenuDesc gPauseMenuDesc__func_801E5010_b4337f48
-#define D_801BBBF0__g D_801BBBF0__g__func_801E5010_b4337f48
-#define D_801E4010 D_801E4010__func_801E5010_b4337f48
-#define D_801EDF0C D_801EDF0C__func_801E5010_b4337f48
-#define D_801F1888 D_801F1888__func_801E5010_b4337f48
-#define D_80216B9C D_80216B9C__func_801E5010_b4337f48
-#define D_80216BF0 D_80216BF0__func_801E5010_b4337f48
-#define D_80216BF4 D_80216BF4__func_801E5010_b4337f48
-#define D_80216BF8 D_80216BF8__func_801E5010_b4337f48
-#define D_80218120 D_80218120__func_801E5010_b4337f48
-#define D_8021AFB0 D_8021AFB0__func_801E5010_b4337f48
-#define contPakRumbleStop contPakRumbleStop__func_801E5010_b4337f48
-#define gobjCreateChild gobjCreateChild__func_801E5010_b4337f48
-#define gobjSetMidProc gobjSetMidProc__func_801E5010_b4337f48
-#define func_80010550 func_80010550__func_801E5010_b4337f48
-#define func_80011140 func_80011140__func_801E5010_b4337f48
-#define func_800113D0 func_800113D0__func_801E5010_b4337f48
-#define func_8001EAD0 func_8001EAD0__func_801E5010_b4337f48
-#define func_8001EB64 func_8001EB64__func_801E5010_b4337f48
-#define func_8001EF38 func_8001EF38__func_801E5010_b4337f48
-#define func_8001F6E4 func_8001F6E4__func_801E5010_b4337f48
-#define cam_operation1_selfview_main cam_operation1_selfview_main__func_801E5010_b4337f48
-#define camOperation2Start camOperation2Start__func_801E5010_b4337f48
-#define camOperation3Start camOperation3Start__func_801E5010_b4337f48
-#define func_8011AAF4 func_8011AAF4__func_801E5010_b4337f48
-#define camGetMode camGetMode__func_801E5010_b4337f48
-#define camGetEventId camGetEventId__func_801E5010_b4337f48
-#define func_8013A28C func_8013A28C__func_801E5010_b4337f48
-#define func_801BF1A0 func_801BF1A0__func_801E5010_b4337f48
-#define func_801C1970 func_801C1970__func_801E5010_b4337f48
-#define func_801C5A1C func_801C5A1C__func_801E5010_b4337f48
-#define func_801C7B18 func_801C7B18__func_801E5010_b4337f48
-#define func_801C89D8 func_801C89D8__func_801E5010_b4337f48
-#define func_801CC9B0 func_801CC9B0__func_801E5010_b4337f48
-#define func_801E4F60 func_801E4F60__func_801E5010_b4337f48
-#define func_801E5010_Anim func_801E5010_Anim__func_801E5010_b4337f48
-#define func_801E5010_Arg0 func_801E5010_Arg0__func_801E5010_b4337f48
-#define func_801E5010_Cam func_801E5010_Cam__func_801E5010_b4337f48
-#define func_801E5010_CamMid func_801E5010_CamMid__func_801E5010_b4337f48
-#define func_801E5010_Data func_801E5010_Data__func_801E5010_b4337f48
-#define func_801E5010_G func_801E5010_G__func_801E5010_b4337f48
-#define func_801E5010_In func_801E5010_In__func_801E5010_b4337f48
-#define func_801E5010_Mid func_801E5010_Mid__func_801E5010_b4337f48
-#define func_801E5010_Stick func_801E5010_Stick__func_801E5010_b4337f48
-#define playerMoveIdle playerMoveIdle__func_801E5010_b4337f48
-#define playerMoveWalk playerMoveWalk__func_801E5010_b4337f48
-#define playerMoveWalk_Arg0 playerMoveWalk_Arg0__func_801E5010_b4337f48
-#define playerMoveWalk_Arg2 playerMoveWalk_Arg2__func_801E5010_b4337f48
-#define playerMoveWalk_Sub playerMoveWalk_Sub__func_801E5010_b4337f48
-#define playerMoveJog playerMoveJog__func_801E5010_b4337f48
-#define playerMoveJog_Arg0 playerMoveJog_Arg0__func_801E5010_b4337f48
-#define playerMoveJog_Arg2 playerMoveJog_Arg2__func_801E5010_b4337f48
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801E5010_b4337f48
-#define playerMoveRun playerMoveRun__func_801E5010_b4337f48
-#define playerMoveJumpForward playerMoveJumpForward__func_801E5010_b4337f48
-#define playerMoveJumpForward_Arg0 playerMoveJumpForward_Arg0__func_801E5010_b4337f48
-#define playerMoveJumpForward_Arg2 playerMoveJumpForward_Arg2__func_801E5010_b4337f48
-#define playerMoveJumpForward_Stick playerMoveJumpForward_Stick__func_801E5010_b4337f48
-#define playerMoveJumpForward_Sub playerMoveJumpForward_Sub__func_801E5010_b4337f48
-#define playerMoveJumpUp playerMoveJumpUp__func_801E5010_b4337f48
-#define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__func_801E5010_b4337f48
-#define playerMoveJumpUp_Arg2 playerMoveJumpUp_Arg2__func_801E5010_b4337f48
-#define playerMoveJumpUp_Arg4 playerMoveJumpUp_Arg4__func_801E5010_b4337f48
-#define playerMoveJumpUp_Sub playerMoveJumpUp_Sub__func_801E5010_b4337f48
-#define func_801E95D4 func_801E95D4__func_801E5010_b4337f48
-#define playerMoveLedgeHang playerMoveLedgeHang__func_801E5010_b4337f48
-#define playerMoveLedgeHang_Arg2 playerMoveLedgeHang_Arg2__func_801E5010_b4337f48
-#define playerMoveLedgeHang_StructArg2 playerMoveLedgeHang_StructArg2__func_801E5010_b4337f48
-#define playerMoveLedgeHang_StructSub playerMoveLedgeHang_StructSub__func_801E5010_b4337f48
-#define playerMoveLedgeHang_Sub playerMoveLedgeHang_Sub__func_801E5010_b4337f48
-#define playerMoveCamOrbitMotion playerMoveCamOrbitMotion__func_801E5010_b4337f48
-#define playerMoveClimbExit playerMoveClimbExit__func_801E5010_b4337f48
-#define playerMoveTurnAround playerMoveTurnAround__func_801E5010_b4337f48
-#define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__func_801E5010_b4337f48
-#define playerMoveTurnAround_Sub playerMoveTurnAround_Sub__func_801E5010_b4337f48
-#define func_801ED72C func_801ED72C__func_801E5010_b4337f48
-#define playerMoveSlide playerMoveSlide__func_801E5010_b4337f48
-#define playerMoveSlide_StructArg playerMoveSlide_StructArg__func_801E5010_b4337f48
-#define playerMoveSettle playerMoveSettle__func_801E5010_b4337f48
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801E5010_b4337f48
-#define playerMoveAim playerMoveAim__func_801E5010_b4337f48
-#define playerMoveAim_StructAnim playerMoveAim_StructAnim__func_801E5010_b4337f48
-#define playerMoveAim_StructData playerMoveAim_StructData__func_801E5010_b4337f48
-#define playerMoveAim_StructObj playerMoveAim_StructObj__func_801E5010_b4337f48
-#define playerCountBusyFlags playerCountBusyFlags__func_801E5010_b4337f48
-#define playerRideFloorObject playerRideFloorObject__func_801E5010_b4337f48
-#define playerCheckNearItem playerCheckNearItem__func_801E5010_b4337f48
-#define playerItemStart playerItemStart__func_801E5010_b4337f48
-#define playerDamageStart playerDamageStart__func_801E5010_b4337f48
-#define playerDamageDeathStart playerDamageDeathStart__func_801E5010_b4337f48
-#define playerDemoSurfaceMain playerDemoSurfaceMain__func_801E5010_b4337f48
-#define playerDemoCamLine21C playerDemoCamLine21C__func_801E5010_b4337f48
+#define gPauseMenuDesc gPauseMenuDesc__playerMoveMain_b4337f48
+#define gGameWork__g gGameWork__g__playerMoveMain_b4337f48
+#define D_801E4010 D_801E4010__playerMoveMain_b4337f48
+#define D_801EDF0C D_801EDF0C__playerMoveMain_b4337f48
+#define D_801F1888 D_801F1888__playerMoveMain_b4337f48
+#define D_80216B9C D_80216B9C__playerMoveMain_b4337f48
+#define D_80216BF0 D_80216BF0__playerMoveMain_b4337f48
+#define D_80216BF4 D_80216BF4__playerMoveMain_b4337f48
+#define D_80216BF8 D_80216BF8__playerMoveMain_b4337f48
+#define D_80218120 D_80218120__playerMoveMain_b4337f48
+#define D_8021AFB0 D_8021AFB0__playerMoveMain_b4337f48
+#define contPakRumbleStop contPakRumbleStop__playerMoveMain_b4337f48
+#define gobjCreateChild gobjCreateChild__playerMoveMain_b4337f48
+#define gobjSetMidProc gobjSetMidProc__playerMoveMain_b4337f48
+#define motionPlay motionPlay__playerMoveMain_b4337f48
+#define motionBlendToAll motionBlendToAll__playerMoveMain_b4337f48
+#define motionClearHold motionClearHold__playerMoveMain_b4337f48
+#define mathSinTbl13 mathSinTbl13__playerMoveMain_b4337f48
+#define mathCosTbl13 mathCosTbl13__playerMoveMain_b4337f48
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveMain_b4337f48
+#define gobjPauseOn gobjPauseOn__playerMoveMain_b4337f48
+#define cam_operation1_selfview_main cam_operation1_selfview_main__playerMoveMain_b4337f48
+#define camOperation2Start camOperation2Start__playerMoveMain_b4337f48
+#define camOperation3Start camOperation3Start__playerMoveMain_b4337f48
+#define camera_changeEX camera_changeEX__playerMoveMain_b4337f48
+#define camGetMode camGetMode__playerMoveMain_b4337f48
+#define camGetEventId camGetEventId__playerMoveMain_b4337f48
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveMain_b4337f48
+#define func_801BF1A0 func_801BF1A0__playerMoveMain_b4337f48
+#define func_801C1970 func_801C1970__playerMoveMain_b4337f48
+#define func_801C5A1C func_801C5A1C__playerMoveMain_b4337f48
+#define func_801C7B18 func_801C7B18__playerMoveMain_b4337f48
+#define func_801C89D8 func_801C89D8__playerMoveMain_b4337f48
+#define func_801CC9B0 func_801CC9B0__playerMoveMain_b4337f48
+#define playerSetFlags playerSetFlags__playerMoveMain_b4337f48
+#define playerMoveMain_Anim playerMoveMain_Anim__playerMoveMain_b4337f48
+#define playerMoveMain_Arg0 playerMoveMain_Arg0__playerMoveMain_b4337f48
+#define playerMoveMain_Cam playerMoveMain_Cam__playerMoveMain_b4337f48
+#define playerMoveMain_CamMid playerMoveMain_CamMid__playerMoveMain_b4337f48
+#define playerMoveMain_Data playerMoveMain_Data__playerMoveMain_b4337f48
+#define playerMoveMain_G playerMoveMain_G__playerMoveMain_b4337f48
+#define playerMoveMain_In playerMoveMain_In__playerMoveMain_b4337f48
+#define playerMoveMain_Mid playerMoveMain_Mid__playerMoveMain_b4337f48
+#define playerMoveMain_Stick playerMoveMain_Stick__playerMoveMain_b4337f48
+#define playerMoveIdle playerMoveIdle__playerMoveMain_b4337f48
+#define playerMoveWalk playerMoveWalk__playerMoveMain_b4337f48
+#define playerMoveWalk_Arg0 playerMoveWalk_Arg0__playerMoveMain_b4337f48
+#define playerMoveWalk_Arg2 playerMoveWalk_Arg2__playerMoveMain_b4337f48
+#define playerMoveWalk_Sub playerMoveWalk_Sub__playerMoveMain_b4337f48
+#define playerMoveJog playerMoveJog__playerMoveMain_b4337f48
+#define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveMain_b4337f48
+#define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveMain_b4337f48
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveMain_b4337f48
+#define playerMoveRun playerMoveRun__playerMoveMain_b4337f48
+#define playerMoveJumpForward playerMoveJumpForward__playerMoveMain_b4337f48
+#define playerMoveJumpForward_Arg0 playerMoveJumpForward_Arg0__playerMoveMain_b4337f48
+#define playerMoveJumpForward_Arg2 playerMoveJumpForward_Arg2__playerMoveMain_b4337f48
+#define playerMoveJumpForward_Stick playerMoveJumpForward_Stick__playerMoveMain_b4337f48
+#define playerMoveJumpForward_Sub playerMoveJumpForward_Sub__playerMoveMain_b4337f48
+#define playerMoveJumpUp playerMoveJumpUp__playerMoveMain_b4337f48
+#define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__playerMoveMain_b4337f48
+#define playerMoveJumpUp_Arg2 playerMoveJumpUp_Arg2__playerMoveMain_b4337f48
+#define playerMoveJumpUp_Arg4 playerMoveJumpUp_Arg4__playerMoveMain_b4337f48
+#define playerMoveJumpUp_Sub playerMoveJumpUp_Sub__playerMoveMain_b4337f48
+#define playerMoveCrawl playerMoveCrawl__playerMoveMain_b4337f48
+#define playerMoveLedgeHang playerMoveLedgeHang__playerMoveMain_b4337f48
+#define playerMoveLedgeHang_Arg2 playerMoveLedgeHang_Arg2__playerMoveMain_b4337f48
+#define playerMoveLedgeHang_StructArg2 playerMoveLedgeHang_StructArg2__playerMoveMain_b4337f48
+#define playerMoveLedgeHang_StructSub playerMoveLedgeHang_StructSub__playerMoveMain_b4337f48
+#define playerMoveLedgeHang_Sub playerMoveLedgeHang_Sub__playerMoveMain_b4337f48
+#define playerMoveCamOrbitMotion playerMoveCamOrbitMotion__playerMoveMain_b4337f48
+#define playerMoveClimbExit playerMoveClimbExit__playerMoveMain_b4337f48
+#define playerMoveTurnAround playerMoveTurnAround__playerMoveMain_b4337f48
+#define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__playerMoveMain_b4337f48
+#define playerMoveTurnAround_Sub playerMoveTurnAround_Sub__playerMoveMain_b4337f48
+#define playerMoveClimbStep playerMoveClimbStep__playerMoveMain_b4337f48
+#define playerMoveSlide playerMoveSlide__playerMoveMain_b4337f48
+#define playerMoveSlide_StructArg playerMoveSlide_StructArg__playerMoveMain_b4337f48
+#define playerMoveSettle playerMoveSettle__playerMoveMain_b4337f48
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveMain_b4337f48
+#define playerMoveAim playerMoveAim__playerMoveMain_b4337f48
+#define playerMoveAim_StructAnim playerMoveAim_StructAnim__playerMoveMain_b4337f48
+#define playerMoveAim_StructData playerMoveAim_StructData__playerMoveMain_b4337f48
+#define playerMoveAim_StructObj playerMoveAim_StructObj__playerMoveMain_b4337f48
+#define playerCountBusyFlags playerCountBusyFlags__playerMoveMain_b4337f48
+#define playerRideFloorObject playerRideFloorObject__playerMoveMain_b4337f48
+#define playerCheckNearItem playerCheckNearItem__playerMoveMain_b4337f48
+#define playerItemStart playerItemStart__playerMoveMain_b4337f48
+#define playerDamageStart playerDamageStart__playerMoveMain_b4337f48
+#define playerDamageDeathStart playerDamageDeathStart__playerMoveMain_b4337f48
+#define playerDemoSurfaceMain playerDemoSurfaceMain__playerMoveMain_b4337f48
+#define playerDemoCamLine21C playerDemoCamLine21C__playerMoveMain_b4337f48
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
@@ -613,12 +613,12 @@ extern u16 D_80216BF0;
 extern s16 D_80216BF8;
 extern f32 D_8021AFB0;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550(s32, void *);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionPlay(s32, void *);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern void cam_operation1_selfview_main();
 extern void camOperation2Start();
 extern void camOperation3Start();
@@ -630,11 +630,11 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801C7B18();
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 extern void playerMoveIdle(s32, s32, void *, u16);
 typedef struct playerMoveWalk_Arg0 {
     u8 pad0[0x2C];
@@ -725,7 +725,7 @@ typedef struct playerMoveJumpUp_Arg4 {
     s16 unk8;
 } playerMoveJumpUp_Arg4;
 void playerMoveJumpUp(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveJumpUp_Arg2 *arg2, u16 arg3, playerMoveJumpUp_Arg4 *arg4);
-extern void func_801E95D4(void *, s32, void *, u16, s32);
+extern void playerMoveCrawl(void *, s32, void *, u16, s32);
 typedef struct playerMoveLedgeHang_StructSub {
     s32 unk0;
     s16 unk4;
@@ -770,21 +770,21 @@ s32 playerRideFloorObject(void);
 extern void playerDamageStart();
 
 
-typedef struct func_801E5010_In {
+typedef struct playerMoveMain_In {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801E5010_In;
+} playerMoveMain_In;
 
-typedef struct func_801E5010_Mid {
+typedef struct playerMoveMain_Mid {
     u8 pad[0x2C];
-    func_801E5010_In *unk2C;
-} func_801E5010_Mid;
+    playerMoveMain_In *unk2C;
+} playerMoveMain_Mid;
 
-typedef struct func_801E5010_Cam {
+typedef struct playerMoveMain_Cam {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
@@ -792,20 +792,20 @@ typedef struct func_801E5010_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801E5010_Cam;
+} playerMoveMain_Cam;
 
-typedef struct func_801E5010_CamMid {
+typedef struct playerMoveMain_CamMid {
     u8 pad[0x2C];
-    func_801E5010_Cam *unk2C;
-} func_801E5010_CamMid;
+    playerMoveMain_Cam *unk2C;
+} playerMoveMain_CamMid;
 
-typedef struct func_801E5010_G {
+typedef struct playerMoveMain_G {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[0xE0 - 6];
-    func_801E5010_Mid *unkE0;
+    playerMoveMain_Mid *unkE0;
     u8 padE4[4];
-    func_801E5010_CamMid *unkE8;
+    playerMoveMain_CamMid *unkE8;
     u8 padEC[0x182 - 0xEC];
     u8 unk182;
     u8 pad183[4];
@@ -830,29 +830,29 @@ typedef struct func_801E5010_G {
     s32 unkEFC;
     u8 padF00[0x1035 - 0xF00];
     u8 unk1035;
-} func_801E5010_G;
+} playerMoveMain_G;
 
-typedef struct func_801E5010_Anim {
+typedef struct playerMoveMain_Anim {
     u32 unk0;
     u16 unk4;
     s16 unk6;
     f32 unk8;
-} func_801E5010_Anim;
+} playerMoveMain_Anim;
 
-typedef struct func_801E5010_Data {
+typedef struct playerMoveMain_Data {
     u8 pad[0x1C];
-    func_801E5010_Anim anim;
-} func_801E5010_Data;
+    playerMoveMain_Anim anim;
+} playerMoveMain_Data;
 
-typedef struct func_801E5010_Stick {
+typedef struct playerMoveMain_Stick {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_801E5010_Stick;
+} playerMoveMain_Stick;
 
-typedef struct func_801E5010_Arg0 {
+typedef struct playerMoveMain_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -861,26 +861,26 @@ typedef struct func_801E5010_Arg0 {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x5C - 0x4C];
-    func_801E5010_Data *unk5C;
+    playerMoveMain_Data *unk5C;
     u8 pad60[0x68 - 0x60];
-    func_801E5010_Stick *unk68;
-} func_801E5010_Arg0;
+    playerMoveMain_Stick *unk68;
+} playerMoveMain_Arg0;
 
-extern func_801E5010_G D_801BBBF0__g;
-#define GG (&D_801BBBF0__g)
+extern playerMoveMain_G gGameWork__g;
+#define GG (&gGameWork__g)
 #define PP5 (GG->unkE0->unk2C)
 extern s32 contPakRumbleStop(u8);
 extern void *gobjCreateChild(void *, s32 *);
-extern void func_8001F6E4(void);
+extern void gobjPauseOn(void);
 extern void func_801CC9B0();
 extern void func_801C89D8(void);
 extern s32 playerMoveSettle(void *, s32, void *);
 extern void playerMoveCamOrbitMotion(void *, s32, void *, u16);
-extern s32 func_801ED72C(void *, s32, void *, u16);
+extern s32 playerMoveClimbStep(void *, s32, void *, u16);
 extern void D_801EDF0C();
 extern s32 D_801F1888(void);
 extern s32 playerCheckNearItem();
-extern s32 func_8011AAF4(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
+extern s32 camera_changeEX(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 gPauseMenuDesc[];
 extern const char D_80218120[];
 extern u8 D_801E4010;
@@ -894,11 +894,11 @@ extern void playerItemStart();
 /* debug print, compiled out in the release build */
 #define DPRINTF(args)
 
-void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
-    func_801E5010_Data *spC4;
-    func_801E5010_Cam *cam;
+void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
+    playerMoveMain_Data *spC4;
+    playerMoveMain_Cam *cam;
     u16 spBE;
-    func_801E5010_Stick *spB8;
+    playerMoveMain_Stick *spB8;
     f32 posz;
     f32 posy;
     f32 posx;
@@ -917,7 +917,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
     s32 done;
     s32 turn;
     s32 guard;
-    func_801E5010_Anim *anim;
+    playerMoveMain_Anim *anim;
     s32 i;
 
     spC4 = arg0->unk5C;
@@ -932,9 +932,9 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         return;
     }
     if (GG->unkEF0 & 0x8000) {
-        func_801E4F60(0x1E);
+        playerSetFlags(0x1E);
         if (GG->unk4 != 0x38) {
-            func_8011AAF4(D_80218120, 255, arg0, 0, 1,
+            camera_changeEX(D_80218120, 255, arg0, 0, 1,
                           10.0f, GG->unkE8->unk2C->unk30, GG->unkE8->unk2C->unk34, GG->unkE8->unk2C->unk38, 10.0f,
                           arg0->unk40 + GG->unkE8->unk2C->unk3C, arg0->unk44 + GG->unkE8->unk2C->unk40, arg0->unk48 + GG->unkE8->unk2C->unk44,
                           0.0f, 35.0f, -1, -1);
@@ -943,7 +943,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         return;
     }
     if (GG->unkEF0 & 1) {
-        func_801E4F60(0);
+        playerSetFlags(0);
         return;
     }
     if (GG->unkEF0 & 0x4000) {
@@ -968,7 +968,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
     }
     switch (GG->unk18E) {
     case 1:
-        func_800113D0(arg1, &spC4->anim.unk6);
+        motionClearHold(arg1, &spC4->anim.unk6);
         done = playerMoveSettle(arg0, arg1, spC4);
         if (done != 0) {
             func_801BF1A0(0);
@@ -1000,7 +1000,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                     if (GG->unk182 == 0 && GG->unk187 == 0) {
                         GG->unkEF0 = GG->unkEF0 | 0x10;
                         gobjCreateChild(arg0, gPauseMenuDesc);
-                        func_8001F6E4();
+                        gobjPauseOn();
                         GG->unk230 = 1;
                         for (i = 0; i < 4; i++) {
                             contPakRumbleStop(i);
@@ -1012,7 +1012,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                 if (GG->unk182 == 0 && GG->unk187 == 0) {
                     GG->unkEF0 = GG->unkEF0 | 0x10;
                     gobjCreateChild(arg0, gPauseMenuDesc);
-                    func_8001F6E4();
+                    gobjPauseOn();
                     GG->unk230 = 1;
                     for (i = 0; i < 4; i++) {
                         contPakRumbleStop(i);
@@ -1040,7 +1040,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
     posx = PP5->unk4;
     posy = PP5->unk8;
     posz = PP5->unkC;
-    spBE = func_80010550(arg1, spC4);
+    spBE = motionPlay(arg1, spC4);
     PP5->unk4 = posx;
     PP5->unk8 = posy;
     PP5->unkC = posz;
@@ -1054,7 +1054,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         sp8A = (s16)(0x2800 - GG->unk232) & 0x1FFF;
     } else {
         cam = GG->unkE8->unk2C;
-        sp8A = (s16)(func_8001EF38(cam->unk38 - cam->unk44, -(cam->unk30 - cam->unk3C)) + 0x800) & 0x1FFF;
+        sp8A = (s16)(mathAtan2Tbl13(cam->unk38 - cam->unk44, -(cam->unk30 - cam->unk3C)) + 0x800) & 0x1FFF;
     }
     if (sx * sx > 1.0 || sy * sy > 1.0) {
         DPRINTF(("stick over\n"));
@@ -1087,7 +1087,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
     case 0x1680025:
     case 0x1680026:
         GG->unkEF0 = GG->unkEF0 | 0x400;
-        func_801ED72C(arg0, arg1, spC4, spBE);
+        playerMoveClimbStep(arg0, arg1, spC4, spBE);
         return;
     case 0x168004F:
     case 0x1680050:
@@ -1107,7 +1107,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
     case 0x1680013:
     case 0x1680014:
     case 0x1680016:
-        func_801E95D4(arg0, arg1, spC4, spBE, 0);
+        playerMoveCrawl(arg0, arg1, spC4, spBE, 0);
         return;
     case 0x1680015:
     case 0x1680017:
@@ -1119,7 +1119,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
             mode = 3;
         } else if (D_8021AFB0 > 1.0) {
             ang = PP5->unk12;
-            r = func_8001EF38(sx, sy);
+            r = mathAtan2Tbl13(sx, sy);
             if (r >= 0x871 && r < 0xA38) {
                 PP5->unk12 = ang;
             } else if (r >= 0xA38 && r < 0x15C7) {
@@ -1138,7 +1138,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                 PP5->unk12 = PP5->unk12 & 0x1FFF;
             }
         }
-        func_801E95D4(arg0, arg1, spC4, spBE, mode);
+        playerMoveCrawl(arg0, arg1, spC4, spBE, mode);
         return;
     case 0x168000D:
     case 0x168000E:
@@ -1157,7 +1157,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
             mode = 4;
         } else if (D_8021AFB0 > 1.0) {
             ang = PP5->unk12;
-            PP5->unk12 = func_8001EF38(sx, sy);
+            PP5->unk12 = mathAtan2Tbl13(sx, sy);
             PP5->unk12 = PP5->unk12 + sp8A;
             d = (s16)(PP5->unk12 - ang) & 0x1FFF;
             if (d >= 0x400 && d < 0xC00) {
@@ -1178,7 +1178,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
     case 0x1680007:
         if (D_8021AFB0 > 1.0) {
             ang = PP5->unk12;
-            PP5->unk12 = func_8001EF38(sx, sy);
+            PP5->unk12 = mathAtan2Tbl13(sx, sy);
             PP5->unk12 = PP5->unk12 + sp8A;
             d = (s16)(PP5->unk12 - ang) & 0x1FFF;
             if (d >= 0xC00 && d < 0x1400) {
@@ -1250,10 +1250,10 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                 anim->unk4 = 0;
                 anim->unk6 = 0;
                 anim->unk8 = 1.0f;
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
             }
             ang = PP5->unk12;
-            PP5->unk12 = func_8001EF38(sx, sy);
+            PP5->unk12 = mathAtan2Tbl13(sx, sy);
             PP5->unk12 = PP5->unk12 + sp8A;
             d = PP5->unk12 - ang;
             if (d & 0x1000) {
@@ -1276,11 +1276,11 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                 } else {
                     arg0->unk2C = arg0->unk2C & ~0x80;
                 }
-                wall = func_801C5A1C(PP5->unk4, PP5->unk8 + 8.0, PP5->unkC, func_8001EAD0(PP5->unk12) * 10.0 + PP5->unk4, PP5->unk8 + 8.0,
-                                  func_8001EB64(PP5->unk12) * 10.0 + PP5->unkC);
+                wall = func_801C5A1C(PP5->unk4, PP5->unk8 + 8.0, PP5->unkC, mathSinTbl13(PP5->unk12) * 10.0 + PP5->unk4, PP5->unk8 + 8.0,
+                                  mathCosTbl13(PP5->unk12) * 10.0 + PP5->unkC);
                 if (wall != 0) {
                     if (spB8->unk4 & 0x8000) {
-                        guard = func_801ED72C(arg0, arg1, spC4, 0);
+                        guard = playerMoveClimbStep(arg0, arg1, spC4, 0);
                         if (guard != 0) {
                             return;
                         }
@@ -1292,9 +1292,9 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                     flag = 0;
                 }
                 if (!(arg0->unk2C & 0x80)) {
-                    func_80011140(arg1, (s32)spC4, D_80216B9C, 8);
-                    arg0->unk40 = func_8001EAD0(PP5->unk12) * (D_8021AFB0 - 1.0) / 40.0;
-                    arg0->unk48 = func_8001EB64(PP5->unk12) * (D_8021AFB0 - 1.0) / 40.0;
+                    motionBlendToAll(arg1, (s32)spC4, D_80216B9C, 8);
+                    arg0->unk40 = mathSinTbl13(PP5->unk12) * (D_8021AFB0 - 1.0) / 40.0;
+                    arg0->unk48 = mathCosTbl13(PP5->unk12) * (D_8021AFB0 - 1.0) / 40.0;
                     if (spB8->unk4 & 0x8000) {
                         if (flag) {
                             playerMoveJumpUp((void *)arg0, arg1, (void *)spC4, spBE, (void *)spB8);
@@ -1320,7 +1320,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                         anim->unk4 = 0;
                         anim->unk6 = 0x1000;
                         anim->unk8 = 1.0f;
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
                         arg0->unk2C = arg0->unk2C & ~0x80;
                     }
                 } else {
@@ -1329,7 +1329,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                     anim->unk0 = 0x1680002;
                     anim->unk4 = 0;
                     anim->unk6 = 0;
-                    func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+                    humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
                 }
                 return;
             }
@@ -1352,11 +1352,11 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                     PP5->unk12 = (s16)(ang + 0x100) & 0x1FFF;
                 }
             }
-            wall = func_801C5A1C(PP5->unk4, PP5->unk8 + 8.0, PP5->unkC, func_8001EAD0(PP5->unk12) * 10.0 + PP5->unk4, PP5->unk8 + 8.0,
-                              func_8001EB64(PP5->unk12) * 10.0 + PP5->unkC);
+            wall = func_801C5A1C(PP5->unk4, PP5->unk8 + 8.0, PP5->unkC, mathSinTbl13(PP5->unk12) * 10.0 + PP5->unk4, PP5->unk8 + 8.0,
+                              mathCosTbl13(PP5->unk12) * 10.0 + PP5->unkC);
             if (wall != 0) {
                 if (spB8->unk4 & 0x8000) {
-                    guard = func_801ED72C(arg0, arg1, spC4, 0);
+                    guard = playerMoveClimbStep(arg0, arg1, spC4, 0);
                     if (guard != 0) {
                         return;
                     }
@@ -1407,7 +1407,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                 anim->unk0 == 0x1680055 || anim->unk0 == 0x1680056 || anim->unk0 == 0x1680058) {
                 GG->unk230 = 0;
             }
-            guard = func_801ED72C(arg0, arg1, spC4, 0);
+            guard = playerMoveClimbStep(arg0, arg1, spC4, 0);
             if (guard == 0) {
                 playerMoveJumpUp((void *)arg0, arg1, (void *)spC4, spBE, (void *)spB8);
             }
@@ -1416,7 +1416,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         if (spB8->unk2 & 0x2000) {
             if (func_801C5A1C(PP5->unk4, PP5->unk8 + 1.0, PP5->unkC, PP5->unk4, PP5->unk8 - 3.0, PP5->unkC) != 0) {
                 if (GG->unk35A != 0x11 && GG->unk35A != 0x28 && func_801C7B18() != 0) {
-                    func_801E95D4(arg0, arg1, spC4, spBE, 0);
+                    playerMoveCrawl(arg0, arg1, spC4, spBE, 0);
                     return;
                 }
                 GG->unk230 = 0;
@@ -1447,10 +1447,10 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         anim->unk0 = 0x1680053;
         anim->unk4 = 0;
         anim->unk6 = 1;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
         arg0->unk40 = arg0->unk40 * 0.5;
         arg0->unk48 = arg0->unk48 * 0.5;
-        func_801E4F60(GG->unkEFC | 4 | 8);
+        playerSetFlags(GG->unkEFC | 4 | 8);
         GG->unkEF0 = GG->unkEF0 | 0x208;
         return;
     }
@@ -1460,7 +1460,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef GG
 #undef PP5
 #undef gPauseMenuDesc
-#undef D_801BBBF0__g
+#undef gGameWork__g
 #undef D_801E4010
 #undef D_801EDF0C
 #undef D_801F1888
@@ -1473,36 +1473,36 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef contPakRumbleStop
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80011140
-#undef func_800113D0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8001F6E4
+#undef motionPlay
+#undef motionBlendToAll
+#undef motionClearHold
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef gobjPauseOn
 #undef cam_operation1_selfview_main
 #undef camOperation2Start
 #undef camOperation3Start
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef camGetMode
 #undef camGetEventId
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C1970
 #undef func_801C5A1C
 #undef func_801C7B18
 #undef func_801C89D8
 #undef func_801CC9B0
-#undef func_801E4F60
-#undef func_801E5010_Anim
-#undef func_801E5010_Arg0
-#undef func_801E5010_Cam
-#undef func_801E5010_CamMid
-#undef func_801E5010_Data
-#undef func_801E5010_G
-#undef func_801E5010_In
-#undef func_801E5010_Mid
-#undef func_801E5010_Stick
+#undef playerSetFlags
+#undef playerMoveMain_Anim
+#undef playerMoveMain_Arg0
+#undef playerMoveMain_Cam
+#undef playerMoveMain_CamMid
+#undef playerMoveMain_Data
+#undef playerMoveMain_G
+#undef playerMoveMain_In
+#undef playerMoveMain_Mid
+#undef playerMoveMain_Stick
 #undef playerMoveIdle
 #undef playerMoveWalk
 #undef playerMoveWalk_Arg0
@@ -1523,7 +1523,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef playerMoveJumpUp_Arg2
 #undef playerMoveJumpUp_Arg4
 #undef playerMoveJumpUp_Sub
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerMoveLedgeHang
 #undef playerMoveLedgeHang_Arg2
 #undef playerMoveLedgeHang_StructArg2
@@ -1534,7 +1534,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef playerMoveTurnAround
 #undef playerMoveTurnAround_Arg2
 #undef playerMoveTurnAround_Sub
-#undef func_801ED72C
+#undef playerMoveClimbStep
 #undef playerMoveSlide
 #undef playerMoveSlide_StructArg
 #undef playerMoveSettle
@@ -1552,90 +1552,90 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef playerDemoSurfaceMain
 #undef playerDemoCamLine21C
 #define DPRINTF(args)
-#define gPauseMenuDesc gPauseMenuDesc__func_801E5010
-#define D_801E4010 D_801E4010__func_801E5010
-#define D_801EDF0C D_801EDF0C__func_801E5010
-#define D_801F1888 D_801F1888__func_801E5010
-#define D_80216B9C D_80216B9C__func_801E5010
-#define D_80216BF0 D_80216BF0__func_801E5010
-#define D_80216BF4 D_80216BF4__func_801E5010
-#define D_80216BF8 D_80216BF8__func_801E5010
-#define D_80218120 D_80218120__func_801E5010
-#define D_8021AFB0 D_8021AFB0__func_801E5010
-#define GG (&D_801BBBF0__g)
+#define gPauseMenuDesc gPauseMenuDesc__playerMoveMain
+#define D_801E4010 D_801E4010__playerMoveMain
+#define D_801EDF0C D_801EDF0C__playerMoveMain
+#define D_801F1888 D_801F1888__playerMoveMain
+#define D_80216B9C D_80216B9C__playerMoveMain
+#define D_80216BF0 D_80216BF0__playerMoveMain
+#define D_80216BF4 D_80216BF4__playerMoveMain
+#define D_80216BF8 D_80216BF8__playerMoveMain
+#define D_80218120 D_80218120__playerMoveMain
+#define D_8021AFB0 D_8021AFB0__playerMoveMain
+#define GG (&gGameWork__g)
 #define PP5 (GG->unkE0->unk2C)
-#define contPakRumbleStop contPakRumbleStop__func_801E5010
-#define gobjCreateChild gobjCreateChild__func_801E5010
-#define gobjSetMidProc gobjSetMidProc__func_801E5010
-#define func_80010550 func_80010550__func_801E5010
-#define func_80011140 func_80011140__func_801E5010
-#define func_800113D0 func_800113D0__func_801E5010
-#define func_8001EAD0 func_8001EAD0__func_801E5010
-#define func_8001EB64 func_8001EB64__func_801E5010
-#define func_8001EF38 func_8001EF38__func_801E5010
-#define func_8001F6E4 func_8001F6E4__func_801E5010
-#define cam_operation1_selfview_main cam_operation1_selfview_main__func_801E5010
-#define camOperation2Start camOperation2Start__func_801E5010
-#define camOperation3Start camOperation3Start__func_801E5010
-#define func_8011AAF4 func_8011AAF4__func_801E5010
-#define camGetMode camGetMode__func_801E5010
-#define camGetEventId camGetEventId__func_801E5010
-#define func_8013A28C func_8013A28C__func_801E5010
-#define func_801BF1A0 func_801BF1A0__func_801E5010
-#define func_801C1970 func_801C1970__func_801E5010
-#define func_801C5A1C func_801C5A1C__func_801E5010
-#define func_801C7B18 func_801C7B18__func_801E5010
-#define func_801C89D8 func_801C89D8__func_801E5010
-#define func_801CC9B0 func_801CC9B0__func_801E5010
-#define func_801E4F60 func_801E4F60__func_801E5010
-#define playerMoveIdle playerMoveIdle__func_801E5010
-#define playerMoveWalk playerMoveWalk__func_801E5010
-#define playerMoveWalk_Arg0 playerMoveWalk_Arg0__func_801E5010
-#define playerMoveWalk_Arg2 playerMoveWalk_Arg2__func_801E5010
-#define playerMoveWalk_Sub playerMoveWalk_Sub__func_801E5010
-#define playerMoveJog playerMoveJog__func_801E5010
-#define playerMoveJog_Arg0 playerMoveJog_Arg0__func_801E5010
-#define playerMoveJog_Arg2 playerMoveJog_Arg2__func_801E5010
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801E5010
-#define playerMoveRun playerMoveRun__func_801E5010
-#define playerMoveJumpForward playerMoveJumpForward__func_801E5010
-#define playerMoveJumpForward_Arg0 playerMoveJumpForward_Arg0__func_801E5010
-#define playerMoveJumpForward_Arg2 playerMoveJumpForward_Arg2__func_801E5010
-#define playerMoveJumpForward_Stick playerMoveJumpForward_Stick__func_801E5010
-#define playerMoveJumpForward_Sub playerMoveJumpForward_Sub__func_801E5010
-#define playerMoveJumpUp playerMoveJumpUp__func_801E5010
-#define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__func_801E5010
-#define playerMoveJumpUp_Arg2 playerMoveJumpUp_Arg2__func_801E5010
-#define playerMoveJumpUp_Arg4 playerMoveJumpUp_Arg4__func_801E5010
-#define playerMoveJumpUp_Sub playerMoveJumpUp_Sub__func_801E5010
-#define func_801E95D4 func_801E95D4__func_801E5010
-#define playerMoveLedgeHang playerMoveLedgeHang__func_801E5010
-#define playerMoveLedgeHang_Arg2 playerMoveLedgeHang_Arg2__func_801E5010
-#define playerMoveLedgeHang_StructArg2 playerMoveLedgeHang_StructArg2__func_801E5010
-#define playerMoveLedgeHang_StructSub playerMoveLedgeHang_StructSub__func_801E5010
-#define playerMoveLedgeHang_Sub playerMoveLedgeHang_Sub__func_801E5010
-#define playerMoveCamOrbitMotion playerMoveCamOrbitMotion__func_801E5010
-#define playerMoveClimbExit playerMoveClimbExit__func_801E5010
-#define playerMoveTurnAround playerMoveTurnAround__func_801E5010
-#define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__func_801E5010
-#define playerMoveTurnAround_Sub playerMoveTurnAround_Sub__func_801E5010
-#define func_801ED72C func_801ED72C__func_801E5010
-#define playerMoveSlide playerMoveSlide__func_801E5010
-#define playerMoveSlide_StructArg playerMoveSlide_StructArg__func_801E5010
-#define playerMoveSettle playerMoveSettle__func_801E5010
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801E5010
-#define playerMoveAim playerMoveAim__func_801E5010
-#define playerMoveAim_StructAnim playerMoveAim_StructAnim__func_801E5010
-#define playerMoveAim_StructData playerMoveAim_StructData__func_801E5010
-#define playerMoveAim_StructObj playerMoveAim_StructObj__func_801E5010
-#define playerCountBusyFlags playerCountBusyFlags__func_801E5010
-#define playerRideFloorObject playerRideFloorObject__func_801E5010
-#define playerCheckNearItem playerCheckNearItem__func_801E5010
-#define playerItemStart playerItemStart__func_801E5010
-#define playerDamageStart playerDamageStart__func_801E5010
-#define playerDamageDeathStart playerDamageDeathStart__func_801E5010
-#define playerDemoSurfaceMain playerDemoSurfaceMain__func_801E5010
-#define playerDemoCamLine21C playerDemoCamLine21C__func_801E5010
+#define contPakRumbleStop contPakRumbleStop__playerMoveMain
+#define gobjCreateChild gobjCreateChild__playerMoveMain
+#define gobjSetMidProc gobjSetMidProc__playerMoveMain
+#define motionPlay motionPlay__playerMoveMain
+#define motionBlendToAll motionBlendToAll__playerMoveMain
+#define motionClearHold motionClearHold__playerMoveMain
+#define mathSinTbl13 mathSinTbl13__playerMoveMain
+#define mathCosTbl13 mathCosTbl13__playerMoveMain
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveMain
+#define gobjPauseOn gobjPauseOn__playerMoveMain
+#define cam_operation1_selfview_main cam_operation1_selfview_main__playerMoveMain
+#define camOperation2Start camOperation2Start__playerMoveMain
+#define camOperation3Start camOperation3Start__playerMoveMain
+#define camera_changeEX camera_changeEX__playerMoveMain
+#define camGetMode camGetMode__playerMoveMain
+#define camGetEventId camGetEventId__playerMoveMain
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveMain
+#define func_801BF1A0 func_801BF1A0__playerMoveMain
+#define func_801C1970 func_801C1970__playerMoveMain
+#define func_801C5A1C func_801C5A1C__playerMoveMain
+#define func_801C7B18 func_801C7B18__playerMoveMain
+#define func_801C89D8 func_801C89D8__playerMoveMain
+#define func_801CC9B0 func_801CC9B0__playerMoveMain
+#define playerSetFlags playerSetFlags__playerMoveMain
+#define playerMoveIdle playerMoveIdle__playerMoveMain
+#define playerMoveWalk playerMoveWalk__playerMoveMain
+#define playerMoveWalk_Arg0 playerMoveWalk_Arg0__playerMoveMain
+#define playerMoveWalk_Arg2 playerMoveWalk_Arg2__playerMoveMain
+#define playerMoveWalk_Sub playerMoveWalk_Sub__playerMoveMain
+#define playerMoveJog playerMoveJog__playerMoveMain
+#define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveMain
+#define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveMain
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveMain
+#define playerMoveRun playerMoveRun__playerMoveMain
+#define playerMoveJumpForward playerMoveJumpForward__playerMoveMain
+#define playerMoveJumpForward_Arg0 playerMoveJumpForward_Arg0__playerMoveMain
+#define playerMoveJumpForward_Arg2 playerMoveJumpForward_Arg2__playerMoveMain
+#define playerMoveJumpForward_Stick playerMoveJumpForward_Stick__playerMoveMain
+#define playerMoveJumpForward_Sub playerMoveJumpForward_Sub__playerMoveMain
+#define playerMoveJumpUp playerMoveJumpUp__playerMoveMain
+#define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__playerMoveMain
+#define playerMoveJumpUp_Arg2 playerMoveJumpUp_Arg2__playerMoveMain
+#define playerMoveJumpUp_Arg4 playerMoveJumpUp_Arg4__playerMoveMain
+#define playerMoveJumpUp_Sub playerMoveJumpUp_Sub__playerMoveMain
+#define playerMoveCrawl playerMoveCrawl__playerMoveMain
+#define playerMoveLedgeHang playerMoveLedgeHang__playerMoveMain
+#define playerMoveLedgeHang_Arg2 playerMoveLedgeHang_Arg2__playerMoveMain
+#define playerMoveLedgeHang_StructArg2 playerMoveLedgeHang_StructArg2__playerMoveMain
+#define playerMoveLedgeHang_StructSub playerMoveLedgeHang_StructSub__playerMoveMain
+#define playerMoveLedgeHang_Sub playerMoveLedgeHang_Sub__playerMoveMain
+#define playerMoveCamOrbitMotion playerMoveCamOrbitMotion__playerMoveMain
+#define playerMoveClimbExit playerMoveClimbExit__playerMoveMain
+#define playerMoveTurnAround playerMoveTurnAround__playerMoveMain
+#define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__playerMoveMain
+#define playerMoveTurnAround_Sub playerMoveTurnAround_Sub__playerMoveMain
+#define playerMoveClimbStep playerMoveClimbStep__playerMoveMain
+#define playerMoveSlide playerMoveSlide__playerMoveMain
+#define playerMoveSlide_StructArg playerMoveSlide_StructArg__playerMoveMain
+#define playerMoveSettle playerMoveSettle__playerMoveMain
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveMain
+#define playerMoveAim playerMoveAim__playerMoveMain
+#define playerMoveAim_StructAnim playerMoveAim_StructAnim__playerMoveMain
+#define playerMoveAim_StructData playerMoveAim_StructData__playerMoveMain
+#define playerMoveAim_StructObj playerMoveAim_StructObj__playerMoveMain
+#define playerCountBusyFlags playerCountBusyFlags__playerMoveMain
+#define playerRideFloorObject playerRideFloorObject__playerMoveMain
+#define playerCheckNearItem playerCheckNearItem__playerMoveMain
+#define playerItemStart playerItemStart__playerMoveMain
+#define playerDamageStart playerDamageStart__playerMoveMain
+#define playerDamageDeathStart playerDamageDeathStart__playerMoveMain
+#define playerDemoSurfaceMain playerDemoSurfaceMain__playerMoveMain
+#define playerDemoCamLine21C playerDemoCamLine21C__playerMoveMain
 #undef DPRINTF
 #undef GG
 #undef PP5
@@ -1652,27 +1652,27 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef contPakRumbleStop
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80011140
-#undef func_800113D0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8001F6E4
+#undef motionPlay
+#undef motionBlendToAll
+#undef motionClearHold
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef gobjPauseOn
 #undef cam_operation1_selfview_main
 #undef camOperation2Start
 #undef camOperation3Start
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef camGetMode
 #undef camGetEventId
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C1970
 #undef func_801C5A1C
 #undef func_801C7B18
 #undef func_801C89D8
 #undef func_801CC9B0
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveIdle
 #undef playerMoveWalk
 #undef playerMoveWalk_Arg0
@@ -1693,7 +1693,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef playerMoveJumpUp_Arg2
 #undef playerMoveJumpUp_Arg4
 #undef playerMoveJumpUp_Sub
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerMoveLedgeHang
 #undef playerMoveLedgeHang_Arg2
 #undef playerMoveLedgeHang_StructArg2
@@ -1704,7 +1704,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #undef playerMoveTurnAround
 #undef playerMoveTurnAround_Arg2
 #undef playerMoveTurnAround_Sub
-#undef func_801ED72C
+#undef playerMoveClimbStep
 #undef playerMoveSlide
 #undef playerMoveSlide_StructArg
 #undef playerMoveSettle
@@ -1731,10 +1731,10 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
 #define D_80216BE4 D_80216BE4__playerMoveIdle
 #define D_80216BF4 D_80216BF4__playerMoveIdle
 #define D_8021AFC2 D_8021AFC2__playerMoveIdle
-#define func_80011140__playerMoveIdle func_80011140__playerMoveIdle__playerMoveIdle
-#define func_800111E0 func_800111E0__playerMoveIdle
+#define motionBlendToAll__playerMoveIdle motionBlendToAll__playerMoveIdle__playerMoveIdle
+#define motionSetLoop motionSetLoop__playerMoveIdle
 #define randInt randInt__playerMoveIdle
-#define func_8013A28C func_8013A28C__playerMoveIdle
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveIdle
 #define playerMoveWalk_Arg0 playerMoveWalk_Arg0__playerMoveIdle
 #define playerMoveWalk_Table playerMoveWalk_Table__playerMoveIdle
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveIdle
@@ -1754,14 +1754,14 @@ typedef struct playerResumeEnd_Table {
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216B9C;
 extern playerResumeEnd_Table D_80216BA8;
-extern void func_800111E0(s32, void *);
+extern void motionSetLoop(s32, void *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveWalk_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -1777,7 +1777,7 @@ extern u8 D_8021AFC2;
 extern playerResumeEnd_Table D_80216BE4;
 extern s32 randInt(s32);
 extern void D_80011198(s32, void *);
-extern s32 func_80011140__playerMoveIdle(s32, void *, playerResumeEnd_Table, s32);
+extern s32 motionBlendToAll__playerMoveIdle(s32, void *, playerResumeEnd_Table, s32);
 
 typedef struct playerMoveIdle_StructState {
     s32 id;
@@ -1788,7 +1788,7 @@ typedef struct playerMoveIdle_StructState {
 
 #define ARG2 (*arg2Ref)
 #define STATE ((playerMoveIdle_StructState *)((u8 *)ARG2 + 0x1C))
-#define PLAY() func_8013A28C(arg1, *(playerMoveJog_Sub *)state)
+#define PLAY() humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)state)
 #define MOVE(table, time) D_80011140(arg1, ARG2, *(playerMoveWalk_Table *)&(table), time)
 #define FLAGS actor->unk2C
 #define X actor->unk40
@@ -1832,11 +1832,11 @@ u16 arg3;
             X = 0.0f;
             Z = 0.0f;
         } else if (D_8021AFC2 != 0) {
-            if (func_80011140__playerMoveIdle(arg1, ARG2, D_80216BE4, 10)) {
+            if (motionBlendToAll__playerMoveIdle(arg1, ARG2, D_80216BE4, 10)) {
                 D_8021AFC2 = 0;
             }
         } else {
-            func_800111E0(arg1, &state->flags);
+            motionSetLoop(arg1, &state->flags);
             FLAGS |= 0x80;
             X = 0.0f;
             Z = 0.0f;
@@ -1955,10 +1955,10 @@ u16 arg3;
 #undef D_80216BE4
 #undef D_80216BF4
 #undef D_8021AFC2
-#undef func_80011140__playerMoveIdle
-#undef func_800111E0
+#undef motionBlendToAll__playerMoveIdle
+#undef motionSetLoop
 #undef randInt
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef playerMoveWalk_Arg0
 #undef playerMoveWalk_Table
 #undef playerMoveJog_Sub
@@ -2001,9 +2001,9 @@ typedef struct playerMoveWalk_Table {
 
 extern u16 D_80011140(s32, s32, playerMoveWalk_Table, s32);
 extern void D_8013A28C(s32, playerMoveWalk_Sub);
-extern void func_800111E0(s32, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern void motionSetLoop(s32, void *);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 /* globals reached from an earlier-declared symbol */
 #define GOUTER (*(playerMoveWalk_Outer **)&D_801BBCD0__playerMoveWalk)
@@ -2026,15 +2026,15 @@ a:
     D_8013A28C(arg1, *p);
     arg0->unk2C = (arg0->unk2C | 0x60);
     arg0->unk2C = arg0->unk2C & ~0x80;
-    func_800111E0(arg1, &p->unk6);
-    arg0->unk40 = (f32)(((f64)func_8001EAD0(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
-    arg0->unk48 = (f32)(((f64)func_8001EB64(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    motionSetLoop(arg1, &p->unk6);
+    arg0->unk40 = (f32)(((f64)mathSinTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    arg0->unk48 = (f32)(((f64)mathCosTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
     return;
 def:
     D_80011140(arg1, arg2, GTABLE, 5);
     arg0->unk2C = arg0->unk2C & ~0x80;
-    arg0->unk40 = (f32)(((f64)func_8001EAD0(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
-    arg0->unk48 = (f32)(((f64)func_8001EB64(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    arg0->unk40 = (f32)(((f64)mathSinTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    arg0->unk48 = (f32)(((f64)mathCosTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
 }
 #undef GOUTER
 #undef GTABLE
@@ -2045,7 +2045,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
 
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -2085,8 +2085,8 @@ extern playerResumeEnd_Table D_80216BA8;
 #define D_801BBCD0 D_801BBCD0__playerMoveJog
 #define D_80216B9C D_80216B9C__playerMoveJog
 #define D_80216BA8 D_80216BA8__playerMoveJog
-#define func_80011140 func_80011140__playerMoveJog
-#define func_8013A28C func_8013A28C__playerMoveJog
+#define motionBlendToAll motionBlendToAll__playerMoveJog
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveJog
 #define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveJog
 #define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveJog
 #define playerMoveJog_Inner playerMoveJog_Inner__playerMoveJog
@@ -2108,14 +2108,14 @@ typedef struct playerResumeEnd_Table {
     s32 unk8;
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216BA8;
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -2153,48 +2153,48 @@ caseA:
     if (s->unk8 != 1.0) {
         s->unk8 = 1.0f;
     }
-    func_8013A28C(arg1, *s);
+    humanoidSetBodyMotion(arg1, *s);
     arg0->unk2C |= 0x60;
     arg0->unk2C &= ~0x80;
-    func_800111E0(arg1, &s->unk6);
+    motionSetLoop(arg1, &s->unk6);
     if (D_8021AFB0 >= 6.0) {
-        arg0->unk40 = func_8001EAD0(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
-        arg0->unk48 = func_8001EB64(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
+        arg0->unk40 = mathSinTbl13(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
+        arg0->unk48 = mathCosTbl13(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
     }
     return;
 
 caseB:
-    func_80011140(arg1, arg2, D_80216B9C, 5);
+    motionBlendToAll(arg1, arg2, D_80216B9C, 5);
     arg0->unk2C &= ~0x80;
-    arg0->unk40 = func_8001EAD0(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 3.0) / 20.0;
-    arg0->unk48 = func_8001EB64(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 3.0) / 20.0;
+    arg0->unk40 = mathSinTbl13(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 3.0) / 20.0;
+    arg0->unk48 = mathCosTbl13(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 3.0) / 20.0;
     return;
 
 caseC:
-    func_80011140(arg1, arg2, *(playerResumeEnd_Table *)&D_80216BA8, 4);
+    motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216BA8, 4);
     arg0->unk2C &= ~0x80;
     if (D_8021AFB0 >= 6.0) {
-        arg0->unk40 = func_8001EAD0(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
-        arg0->unk48 = func_8001EB64(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
+        arg0->unk40 = mathSinTbl13(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
+        arg0->unk48 = mathCosTbl13(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
     }
     return;
 
 def:
-    func_80011140(arg1, arg2, *(playerResumeEnd_Table *)&D_80216BA8, 4);
+    motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216BA8, 4);
     arg0->unk2C &= ~0x80;
     if (D_8021AFB0 >= 6.0) {
         motion.normalization = 20.0;
-        motion.directionX = func_8001EAD0(D_801BBCD0->unk2C->unk12);
+        motion.directionX = mathSinTbl13(D_801BBCD0->unk2C->unk12);
         arg0->unk40 = motion.directionX * (D_8021AFB0 - 3.0) / motion.normalization;
-        motion.directionZ = func_8001EB64(D_801BBCD0->unk2C->unk12);
+        motion.directionZ = mathCosTbl13(D_801BBCD0->unk2C->unk12);
         arg0->unk48 = motion.directionZ * (D_8021AFB0 - 3.0) / motion.normalization;
     }
 }
 #undef D_801BBCD0
 #undef D_80216B9C
 #undef D_80216BA8
-#undef func_80011140
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef humanoidSetBodyMotion
 #undef playerMoveJog_Arg0
 #undef playerMoveJog_Arg2
 #undef playerMoveJog_Inner
@@ -2206,7 +2206,7 @@ extern f32 func_8002FC20(f32);
 extern s32 D_80011258(s32, void *);
 
 #define D_801BBCD0 D_801BBCD0__playerMoveRun
-#define func_8013A28C func_8013A28C__playerMoveRun
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveRun
 #define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveRun
 #define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveRun
 #define playerMoveJog_Inner playerMoveJog_Inner__playerMoveRun
@@ -2227,7 +2227,7 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -2254,17 +2254,17 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
         if ((f64)v->unk8 != 1.0) {
             v->unk8 = 1.0f;
         }
-        func_8013A28C(id, *v);
+        humanoidSetBodyMotion(id, *v);
         obj->unk2C |= 0x60;
         obj->unk2C &= ~0x80;
-        func_800111E0(id, &v->unk6);
+        motionSetLoop(id, &v->unk6);
         sq = obj->unk48 * obj->unk48 + obj->unk40 * obj->unk40;
         len = func_8002FC20(sq);
         fs = (D_8021AFB0 - 1.0) / 6.0;
         fs = len + (fs - len) * 0.0625;
-        dx = func_8001EAD0(D_801BBCD0->unk2C->unk12);
+        dx = mathSinTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk40 = dx * fs;
-        dz = func_8001EB64(D_801BBCD0->unk2C->unk12);
+        dz = mathCosTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk48 = dz * fs;
         return;
     }
@@ -2272,20 +2272,20 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
         v->unk0 = 0x01680040;
         v->unk4 = 0;
         v->unk6 = 0x1000;
-        func_8013A28C(id, *v);
+        humanoidSetBodyMotion(id, *v);
         obj->unk2C &= ~0x80;
         sq = obj->unk48 * obj->unk48 + obj->unk40 * obj->unk40;
         len = func_8002FC20(sq);
         fs = (D_8021AFB0 - 1.0) / 6.0;
         fs = len + (fs - len) * 0.0625;
-        dx = func_8001EAD0(D_801BBCD0->unk2C->unk12);
+        dx = mathSinTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk40 = dx * fs;
-        dz = func_8001EB64(D_801BBCD0->unk2C->unk12);
+        dz = mathCosTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk48 = dz * fs;
     }
 }
 #undef D_801BBCD0
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef playerMoveJog_Arg0
 #undef playerMoveJog_Arg2
 #undef playerMoveJog_Inner
@@ -2295,7 +2295,7 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
 #define B_8021AFC4 B_8021AFC4__playerMoveJumpForward
 #define B_8021AFC8 B_8021AFC8__playerMoveJumpForward
 #define D_80011198 D_80011198__playerMoveJumpForward
-#define D_801BBBF0 D_801BBBF0__playerMoveJumpForward
+#define gGameWork gGameWork__playerMoveJumpForward
 #define D_801E4011 D_801E4011__playerMoveJumpForward
 #define D_80216B90 D_80216B90__playerMoveJumpForward
 #define D_80216BF0 D_80216BF0__playerMoveJumpForward
@@ -2306,29 +2306,29 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
 #define D_8021AFC0 D_8021AFC0__playerMoveJumpForward
 #define D_8021AFC4 D_8021AFC4__playerMoveJumpForward
 #define D_8021AFC8 D_8021AFC8__playerMoveJumpForward
-#define func_80010550 func_80010550__playerMoveJumpForward
-#define func_80011140 func_80011140__playerMoveJumpForward
-#define func_80011140__r func_80011140__r__playerMoveJumpForward
-#define func_8001EF38 func_8001EF38__playerMoveJumpForward
-#define func_8013A28C func_8013A28C__playerMoveJumpForward
-#define func_801518D4 func_801518D4__playerMoveJumpForward
+#define motionPlay motionPlay__playerMoveJumpForward
+#define motionBlendToAll motionBlendToAll__playerMoveJumpForward
+#define motionBlendToAll__r motionBlendToAll__r__playerMoveJumpForward
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveJumpForward
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveJumpForward
+#define rumblePlay rumblePlay__playerMoveJumpForward
 #define func_801BF1A0 func_801BF1A0__playerMoveJumpForward
 #define func_801C5A1C func_801C5A1C__playerMoveJumpForward
 #define func_801DFE50 func_801DFE50__playerMoveJumpForward
-#define func_801E4F60 func_801E4F60__playerMoveJumpForward
+#define playerSetFlags playerSetFlags__playerMoveJumpForward
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveJumpForward
 #define playerMoveJumpUp_G playerMoveJumpUp_G__playerMoveJumpForward
 #define playerMoveJumpUp_In playerMoveJumpUp_In__playerMoveJumpForward
 #define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__playerMoveJumpForward
 #define playerResumeEnd_Table playerResumeEnd_Table__playerMoveJumpForward
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 extern int D_8021AFC8;
 extern int B_8021AFC8;
 #define end D_8021AFC8
 #define c0 D_8021AFC8; if (0) B_8021AFC8
 extern void D_80011198(void *, void *);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s8 D_801E4011;
 typedef struct playerResumeEnd_Table {
     s32 unk0;
@@ -2375,22 +2375,22 @@ typedef struct playerMoveJumpUp_G {
     u8 pad7[5];
     s32 unkEFC;
 } playerMoveJumpUp_G;
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern s32 func_80010550(s32, void *);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionPlay(s32, void *);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 
 #undef c0
 #undef end
@@ -2452,11 +2452,11 @@ extern u8 D_80216C08;
 
 #undef g
 #undef P
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 extern s32 B_8021AFC4;
 extern s32 D_8021AFC4;
-extern void *func_80011140__r(s32, void *, playerResumeEnd_Table, s32);
+extern void *motionBlendToAll__r(s32, void *, playerResumeEnd_Table, s32);
 #define SUBV (*(playerMoveJog_Sub *)sub)
 
 void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMoveJumpForward_Arg2 *arg2, u16 arg3) {
@@ -2494,13 +2494,13 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             sub->unk0 = 0x1680053;
             sub->unk4 = 0;
             sub->unk6 = 0;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             arg0->unk2C &= ~0x80;
             arg0->unk2C |= 0x40;
             arg0->unk40 = 0.0f;
             arg0->unk44 = 0.0f;
             arg0->unk48 = 0.0f;
-            func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
+            playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
             g->unkEF0 |= 8;
             return;
         }
@@ -2509,15 +2509,15 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
         }
         if (arg0->unk30 & 4) {
             if (g->unkEF6 == 0x18) {
-                func_801E4F60(1);
+                playerSetFlags(1);
                 arg0->unk3E = 0xAF;
                 D_80216C00 = P->unk12;
-                func_801518D4(0, 3, 5);
+                rumblePlay(0, 3, 5);
                 sub->unk0 = 0x168002B;
                 sub->unk4 = 2;
                 sub->unk6 = 0;
                 sub->unk8 = 1.0f;
-                func_8013A28C(arg1, SUBV);
+                humanoidSetBodyMotion(arg1, SUBV);
                 arg0->unk48 = 0.0f;
                 arg0->unk44 = 0.0f;
                 arg0->unk40 = 0.0f;
@@ -2525,7 +2525,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             }
             D_8021AFC4 = 0;
             if (D_80216BF0 >= 0x14) {
-                func_801518D4(0, 3, 6);
+                rumblePlay(0, 3, 6);
             }
             sub->unk0 = 0x168004D;
             arg0->unk40 = 0.0f;
@@ -2534,9 +2534,9 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
-            func_80010550(arg1, arg2);
-            func_801E4F60((u16)g->unkEFC);
+            humanoidSetBodyMotion(arg1, SUBV);
+            motionPlay(arg1, arg2);
+            playerSetFlags((u16)g->unkEFC);
             if (D_80216C08 == 2) {
                 arg0->unk2C &= ~0x80;
                 return;
@@ -2544,19 +2544,19 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             arg0->unk2C |= 0x80;
             return;
         }
-        if ((g->unkEF0 & 8) && func_801C5A1C(func_8001EAD0(P->unk12) * 6.0 + P->unk4, P->unk8 + 22.0, func_8001EB64(P->unk12) * 6.0 + P->unkC, func_8001EAD0(P->unk12) * 6.0 + P->unk4, P->unk8 + 16.0, func_8001EB64(P->unk12) * 6.0 + P->unkC) != 0 && (g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11)) {
+        if ((g->unkEF0 & 8) && func_801C5A1C(mathSinTbl13(P->unk12) * 6.0 + P->unk4, P->unk8 + 22.0, mathCosTbl13(P->unk12) * 6.0 + P->unkC, mathSinTbl13(P->unk12) * 6.0 + P->unk4, P->unk8 + 16.0, mathCosTbl13(P->unk12) * 6.0 + P->unkC) != 0 && (g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11)) {
             kind = g->unk35A;
             sp6C = g->unk384;
-            if (func_801C5A1C(P->unk4, P->unk8 + 16.5, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 16.5, func_8001EB64(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) == 0) {
+            if (func_801C5A1C(P->unk4, P->unk8 + 16.5, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 16.5, mathCosTbl13(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) == 0) {
                     sub->unk0 = 0x168000D;
                     sub->unk4 = 0;
                     sub->unk6 = 0;
                     sub->unk8 = 1.0f;
-                    func_8013A28C(arg1, SUBV);
+                    humanoidSetBodyMotion(arg1, SUBV);
                     arg0->unk2C &= ~0x40;
                     arg0->unk2C &= ~0x80;
-                    func_801E4F60(0);
+                    playerSetFlags(0);
                     arg0->unk40 = 0.0f;
                     arg0->unk44 = 0.0f;
                     arg0->unk48 = 0.0f;
@@ -2572,11 +2572,11 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                         P->unk8 = sp6C - 21.0;
                         g->unkEF0 |= 4;
                     }
-                    if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, func_8001EB64(P->unk12) * 10.0 + P->unkC) != 0) {
+                    if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, mathCosTbl13(P->unk12) * 10.0 + P->unkC) != 0) {
                         sp60[2] = g->unk364;
                         sp60[0] = g->unk35C;
                         sp60[1] = g->unk360;
-                        D_8021AFC0 = (s16)(func_8001EF38(-sp60[2], sp60[0]) + 0x1800) & 0x1FFF;
+                        D_8021AFC0 = (s16)(mathAtan2Tbl13(-sp60[2], sp60[0]) + 0x1800) & 0x1FFF;
                         D_8021AFB4 = g->unk380;
                         D_8021AFBC = g->unk388;
                         return;
@@ -2585,9 +2585,9 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                     sub->unk0 = 0x1680053;
                     sub->unk4 = 0;
                     sub->unk6 = 0;
-                    func_8013A28C(arg1, SUBV);
+                    humanoidSetBodyMotion(arg1, SUBV);
                     arg0->unk2C |= 0x40;
-                    func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
+                    playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
                     g->unkEF0 &= 0xFEF1;
                     g->unkEF0 |= 0x200;
                     return;
@@ -2595,11 +2595,11 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             }
             return;
         }
-        if (func_801C5A1C(P->unk4, P->unk8, P->unkC, func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8, func_8001EB64(P->unk12) * 5.0 + P->unkC) != 0 && g->unk35A != 0xD && g->unk35A != 0xE && g->unk35A != 0x21) {
+        if (func_801C5A1C(P->unk4, P->unk8, P->unkC, mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8, mathCosTbl13(P->unk12) * 5.0 + P->unkC) != 0 && g->unk35A != 0xD && g->unk35A != 0xE && g->unk35A != 0x21) {
             sub->unk0 = 0x168002A;
             sub->unk4 = 0;
             sub->unk6 = 0;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             arg0->unk40 = arg0->unk40 / -8.0;
             arg0->unk48 = arg0->unk48 / -8.0;
             return;
@@ -2618,10 +2618,10 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             fa0 = (f64)-stick->unk6 / 20.0;
             fa1 = (f64)stick->unk8 / 20.0;
             ang = (s16)(0x2800 - g->unk232) & 0x1FFF;
-            if ((s16)(func_8001EF38(fa0, fa1) + ang - P->unk12) & 0x1000) {
-                d = (s16)(((s16)(func_8001EF38(fa0, fa1) + ang - P->unk12) & 0x1FFF) - 0x2000);
+            if ((s16)(mathAtan2Tbl13(fa0, fa1) + ang - P->unk12) & 0x1000) {
+                d = (s16)(((s16)(mathAtan2Tbl13(fa0, fa1) + ang - P->unk12) & 0x1FFF) - 0x2000);
             } else {
-                d = (s16)((s16)(func_8001EF38(fa0, fa1) + ang - P->unk12) & 0x1FFF);
+                d = (s16)((s16)(mathAtan2Tbl13(fa0, fa1) + ang - P->unk12) & 0x1FFF);
             }
             if (D_8021AFB0 > 6.0) {
                 if ((d < 0 ? -d : d) < 0x800) {
@@ -2631,33 +2631,33 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                         sub->unk6 = 0;
                         sub->unk4 = 0;
                         sub->unk8 = 1.0f;
-                        func_8013A28C(arg1, SUBV);
-                        func_80010550(arg1, arg2);
+                        humanoidSetBodyMotion(arg1, SUBV);
+                        motionPlay(arg1, arg2);
                         arg0->unk2C &= ~0x80;
                         arg0->unk2C |= 0x20;
-                        arg0->unk40 = func_8001EAD0(P->unk12) * 2.5;
-                        arg0->unk48 = func_8001EB64(P->unk12) * 2.5;
+                        arg0->unk40 = mathSinTbl13(P->unk12) * 2.5;
+                        arg0->unk48 = mathCosTbl13(P->unk12) * 2.5;
                         return;
                     }
                 }
             }
-            func_80011140(arg1, arg2, D_80216B90, 6);
+            motionBlendToAll(arg1, arg2, D_80216B90, 6);
             d = B_8021AFC4;
             if ((!d) | (D_8021AFC4 = ++d, 0)) {
                 arg0->unk2C &= ~0x80;
                 arg0->unk2C |= 0x20;
                 switch (D_80216C08) {
                 case 0:
-                    arg0->unk40 = 2.0 * func_8001EAD0(P->unk12);
-                    arg0->unk48 = 2.0 * func_8001EB64(P->unk12);
+                    arg0->unk40 = 2.0 * mathSinTbl13(P->unk12);
+                    arg0->unk48 = 2.0 * mathCosTbl13(P->unk12);
                     return;
                 case 1:
-                    arg0->unk40 = func_8001EAD0(P->unk12) * 1.0;
-                    arg0->unk48 = func_8001EB64(P->unk12) * 1.0;
+                    arg0->unk40 = mathSinTbl13(P->unk12) * 1.0;
+                    arg0->unk48 = mathCosTbl13(P->unk12) * 1.0;
                     return;
                 case 2:
-                    arg0->unk40 = func_8001EAD0(P->unk12) * 1.0;
-                    arg0->unk48 = func_8001EB64(P->unk12) * 1.0;
+                    arg0->unk40 = mathSinTbl13(P->unk12) * 1.0;
+                    arg0->unk48 = mathCosTbl13(P->unk12) * 1.0;
                     return;
                 }
             } else {
@@ -2673,11 +2673,11 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             sub->unk4 = 1;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             arg0->unk2C &= ~0x80;
             arg0->unk2C |= 0x20;
-            arg0->unk40 = func_8001EAD0(P->unk12) * 2.5;
-            arg0->unk48 = func_8001EB64(P->unk12) * 2.5;
+            arg0->unk40 = mathSinTbl13(P->unk12) * 2.5;
+            arg0->unk48 = mathCosTbl13(P->unk12) * 2.5;
         }
         break;
     default:
@@ -2716,7 +2716,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
         sub->unk0 = 0x168004C;
         sub->unk4 = 1;
         sub->unk8 = 1.0f;
-        func_8013A28C(arg1, SUBV);
+        humanoidSetBodyMotion(arg1, SUBV);
         arg0->unk2C |= 0x80;
         arg0->unk2C &= ~0x40;
         arg0->unk40 = 0.0f;
@@ -2728,7 +2728,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
 #undef B_8021AFC4
 #undef B_8021AFC8
 #undef D_80011198
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216B90
 #undef D_80216BF0
@@ -2739,47 +2739,47 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
 #undef D_8021AFC0
 #undef D_8021AFC4
 #undef D_8021AFC8
-#undef func_80010550
-#undef func_80011140
-#undef func_80011140__r
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801518D4
+#undef motionPlay
+#undef motionBlendToAll
+#undef motionBlendToAll__r
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801DFE50
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerMoveJumpUp_G
 #undef playerMoveJumpUp_In
 #undef playerMoveJumpUp_Mid
 #undef playerResumeEnd_Table
 
-#define D_801BBBF0 D_801BBBF0__playerMoveJumpUp
+#define gGameWork gGameWork__playerMoveJumpUp
 #define D_801E4011 D_801E4011__playerMoveJumpUp
 #define D_80216BF0 D_80216BF0__playerMoveJumpUp
 #define D_80216C00 D_80216C00__playerMoveJumpUp
 #define D_8021AFB4 D_8021AFB4__playerMoveJumpUp
 #define D_8021AFBC D_8021AFBC__playerMoveJumpUp
 #define D_8021AFC0 D_8021AFC0__playerMoveJumpUp
-#define func_80010550 func_80010550__playerMoveJumpUp
-#define func_800113D0 func_800113D0__playerMoveJumpUp
-#define func_8001EF38 func_8001EF38__playerMoveJumpUp
-#define func_8013A28C func_8013A28C__playerMoveJumpUp
-#define func_801518D4 func_801518D4__playerMoveJumpUp
+#define motionPlay motionPlay__playerMoveJumpUp
+#define motionClearHold motionClearHold__playerMoveJumpUp
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveJumpUp
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveJumpUp
+#define rumblePlay rumblePlay__playerMoveJumpUp
 #define func_801BF1A0 func_801BF1A0__playerMoveJumpUp
 #define func_801C5A1C func_801C5A1C__playerMoveJumpUp
-#define func_801E4F60 func_801E4F60__playerMoveJumpUp
+#define playerSetFlags playerSetFlags__playerMoveJumpUp
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveJumpUp
-extern u8 D_801BBBF0[];
-extern s32 func_80010550(s32, void *);
+extern u8 gGameWork[];
+extern s32 motionPlay(s32, void *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 
 
 typedef struct playerMoveJumpUp_Sub {
@@ -2842,10 +2842,10 @@ typedef struct playerMoveJumpUp_G {
     u8 pad7[5];
     s32 unkEFC;
 } playerMoveJumpUp_G;
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
@@ -2854,9 +2854,9 @@ extern f32 D_8021AFB4;
 extern f32 D_8021AFBC;
 extern s16 D_8021AFC0;
 
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216BF0
 #undef D_80216C00
@@ -2864,31 +2864,31 @@ extern s16 D_8021AFC0;
 #undef D_8021AFBC
 #undef D_8021AFC0
 #undef P
-#undef func_80010550
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801518D4
+#undef motionPlay
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef g
-#define D_801BBBF0 D_801BBBF0__playerMoveJumpUp_0b90da0f
+#define gGameWork gGameWork__playerMoveJumpUp_0b90da0f
 #define D_801E4011 D_801E4011__playerMoveJumpUp_0b90da0f
 #define D_80216BF0 D_80216BF0__playerMoveJumpUp_0b90da0f
 #define D_80216C00 D_80216C00__playerMoveJumpUp_0b90da0f
 #define D_8021AFB4 D_8021AFB4__playerMoveJumpUp_0b90da0f
 #define D_8021AFBC D_8021AFBC__playerMoveJumpUp_0b90da0f
 #define D_8021AFC0 D_8021AFC0__playerMoveJumpUp_0b90da0f
-#define func_80010550 func_80010550__playerMoveJumpUp_0b90da0f
-#define func_800113D0 func_800113D0__playerMoveJumpUp_0b90da0f
-#define func_8001EF38 func_8001EF38__playerMoveJumpUp_0b90da0f
-#define func_8013A28C func_8013A28C__playerMoveJumpUp_0b90da0f
-#define func_801518D4 func_801518D4__playerMoveJumpUp_0b90da0f
+#define motionPlay motionPlay__playerMoveJumpUp_0b90da0f
+#define motionClearHold motionClearHold__playerMoveJumpUp_0b90da0f
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveJumpUp_0b90da0f
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveJumpUp_0b90da0f
+#define rumblePlay rumblePlay__playerMoveJumpUp_0b90da0f
 #define func_801BF1A0 func_801BF1A0__playerMoveJumpUp_0b90da0f
 #define func_801C5A1C func_801C5A1C__playerMoveJumpUp_0b90da0f
-#define func_801E4F60 func_801E4F60__playerMoveJumpUp_0b90da0f
+#define playerSetFlags playerSetFlags__playerMoveJumpUp_0b90da0f
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveJumpUp_0b90da0f
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveJumpUp_0b90da0f
 #define playerMoveJumpUp_Arg0 playerMoveJumpUp_Arg0__playerMoveJumpUp_0b90da0f
@@ -2898,10 +2898,10 @@ extern s16 D_8021AFC0;
 #define playerFireShot_In playerFireShot_In__playerMoveJumpUp_0b90da0f
 #define playerFireShot_Obj playerFireShot_Obj__playerMoveJumpUp_0b90da0f
 #define playerFireShot_Struct playerFireShot_Struct__playerMoveJumpUp_0b90da0f
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 #define P G.obj->pos
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define g ((playerMoveJumpForward_G *)&gGameWork)
+extern u8 gGameWork[];
 extern s8 D_801E4011;
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
@@ -2911,22 +2911,22 @@ extern s16 D_8021AFC0;
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 #define P G.obj->pos
-extern s32 func_80010550(s32, void *);
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionPlay(s32, void *);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJumpUp_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -2996,14 +2996,14 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 
 typedef struct playerMoveJumpUp_StructSub { s32 unk0; s16 unk4, unk6; f32 unk8; } playerMoveJumpUp_StructSub;
 typedef struct playerMoveJumpUp_StructArg2 { u8 pad[0x1c]; playerMoveJumpUp_StructSub unk1C; } playerMoveJumpUp_StructArg2;
 typedef struct playerMoveJumpUp_StructStick { u8 pad[6]; s16 unk6, unk8; } playerMoveJumpUp_StructStick;
 #undef g
 #undef P
-#define g ((playerMoveJumpUp_G *)D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)gGameWork)
 #define P (g->unkE0->unk2C)
 #define arg2 ((playerMoveJumpUp_StructArg2 *)a2)
 void playerMoveJumpUp(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
@@ -3023,91 +3023,91 @@ void playerMoveJumpUp(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
     fa1 = (f64)((playerMoveJumpUp_StructStick *)a4)->unk8 / 20.0;
     fv1 = fa0 * fa0 + fa1 * fa1;
     if ((f64)fv1 < 1.0) fv1 = 0.0f;
-    fa0 = func_8001EB64((s16)((s16)((s16)func_8001EF38(fa0, fa1) + (u16)ang) - P->unk12) & 0x1FFF);
+    fa0 = mathCosTbl13((s16)((s16)((s16)mathAtan2Tbl13(fa0, fa1) + (u16)ang) - P->unk12) & 0x1FFF);
     if ((f64)fa0 < 0.0) fa0 = 0.0f;
     switch (sub->unk0) {
     case 0x168004F:
         arg0->unk40 = 0.0f; arg0->unk48 = 0.0f;
         if (arg3 != 0) {
             sub->unk0 = 0x1680050; sub->unk4 = 0; sub->unk6 = 1; sub->unk8 = 1.0f;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
             arg0->unk2C = arg0->unk2C & ~0x80; arg0->unk3F = 3;
-            func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
+            playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
         }
         return;
     case 0x1680050:
         movement = fv1 * fa0;
-        P->unk4 += (func_8001EAD0(P->unk12) * movement) * 0.02;
-        P->unkC += (func_8001EB64(P->unk12) * movement) * 0.02;
-        if (arg0->unk44 < 0.0) func_800113D0(arg1, (u16 *)&sub->unk6);
+        P->unk4 += (mathSinTbl13(P->unk12) * movement) * 0.02;
+        P->unkC += (mathCosTbl13(P->unk12) * movement) * 0.02;
+        if (arg0->unk44 < 0.0) motionClearHold(arg1, (u16 *)&sub->unk6);
         if (arg0->unk30 & 4) {
             if (g->unkEF6 == 0x18) {
-                func_801E4F60(1); arg0->unk3E = 0xAF; D_80216C00 = P->unk12;
-                func_801518D4(0, 3, 5);
+                playerSetFlags(1); arg0->unk3E = 0xAF; D_80216C00 = P->unk12;
+                rumblePlay(0, 3, 5);
                 sub->unk0 = 0x168002B;
                 sub->unk4 = 2;
                 sub->unk6 = 0;
                 sub->unk8 = 1.0f;
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
                 arg0->unk48 = 0.0f; arg0->unk44 = 0.0f; arg0->unk40 = 0.0f; return;
             }
             if (D_80216BF0 < 0x14) { sub->unk0 = 0x1680051; sub->unk8 = 1.0f; }
-            else { func_801518D4(0, 3, 6); sub->unk0 = 0x1680052; sub->unk8 = 3.0f; }
+            else { rumblePlay(0, 3, 6); sub->unk0 = 0x1680052; sub->unk8 = 3.0f; }
             sub->unk4 = 1; sub->unk6 = 0;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
             arg0->unk40 = 0.0f; arg0->unk48 = 0.0f; arg0->unk44 = 0.0f;
-            func_801E4F60((u16)g->unkEFC); func_80010550(arg1, arg2); return;
+            playerSetFlags((u16)g->unkEFC); motionPlay(arg1, arg2); return;
         }
         if (arg0->unk44 < 0.0f) D_80216BF0 += 1;
         if (!(g->unkEF0 & 8)) return;
-        if (func_801C5A1C(func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8 + 22.0, func_8001EB64(P->unk12) * 5.0 + P->unkC, func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8 + 16.0, func_8001EB64(P->unk12) * 5.0 + P->unkC) == 0) return;
+        if (func_801C5A1C(mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8 + 22.0, mathCosTbl13(P->unk12) * 5.0 + P->unkC, mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8 + 16.0, mathCosTbl13(P->unk12) * 5.0 + P->unkC) == 0) return;
         if (!(g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11 || g->unk35A == 0x23)) return;
         sp57 = g->unk35A; sp6C = g->unk384;
-        if (func_801C5A1C(P->unk4, P->unk8 + 16.5, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 16.5, func_8001EB64(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
-            if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) == 0) {
+        if (func_801C5A1C(P->unk4, P->unk8 + 16.5, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 16.5, mathCosTbl13(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
+            if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) == 0) {
                 sub->unk0 = 0x168000D; sub->unk4 = 0; sub->unk6 = 0;
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
                 arg0->unk2C = arg0->unk2C & ~0x40;
                 arg0->unk2C = arg0->unk2C & ~0x80;
-                func_801E4F60(0); arg0->unk40 = 0.0f; arg0->unk44 = 0.0f; arg0->unk48 = 0.0f;
+                playerSetFlags(0); arg0->unk40 = 0.0f; arg0->unk44 = 0.0f; arg0->unk48 = 0.0f;
                 if (sp57 == 8 || sp57 == 0x11) { P->unk8 = sp6C - 19.8; g->unkEF0 = g->unkEF0 | 6; func_801BF1A0(9); D_801E4011 = 0; }
                 else if (sp57 == 0x23) { P->unk8 = sp6C - 20.0; g->unkEF0 = g->unkEF0 | 0x102; }
                 else if (sp57 == 9) { func_801BF1A0(0xA); D_801E4011 = 0; P->unk8 = sp6C - 21.0; g->unkEF0 = g->unkEF0 | 4; }
-                if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, func_8001EB64(P->unk12) * 10.0 + P->unkC) != 0) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, mathCosTbl13(P->unk12) * 10.0 + P->unkC) != 0) {
                     sp60[2] = g->unk364; sp60[0] = g->unk35C; sp60[1] = g->unk360;
-                    D_8021AFC0 = (s16)(func_8001EF38(-sp60[2], sp60[0]) + 0x1800) & 0x1FFF;
+                    D_8021AFC0 = (s16)(mathAtan2Tbl13(-sp60[2], sp60[0]) + 0x1800) & 0x1FFF;
                     D_8021AFB4 = g->unk380; D_8021AFBC = g->unk388; return;
                 }
                 func_801BF1A0(1); sub->unk0 = 0x1680053; sub->unk4 = 0; sub->unk6 = 0;
-                arg0->unk2C = arg0->unk2C | 0x40; func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+                arg0->unk2C = arg0->unk2C | 0x40; playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
                 g->unkEF0 = g->unkEF0 & 0xFEF1; g->unkEF0 = g->unkEF0 | 0x200;
             }
         }
         break;
     default:
         sub->unk0 = 0x168004F; sub->unk4 = 0; sub->unk6 = 0; sub->unk8 = 1.0f;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         arg0->unk40 = 0.0f; arg0->unk2C = arg0->unk2C | 0x80; arg0->unk48 = 0.0f; g->unkEF0 = g->unkEF0 | 8;
     }
 }
 #undef G
 #undef arg2
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216BF0
 #undef D_80216C00
 #undef D_8021AFB4
 #undef D_8021AFBC
 #undef D_8021AFC0
-#undef func_80010550
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801518D4
+#undef motionPlay
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
 #undef playerMoveJumpUp_Arg0
@@ -3117,7 +3117,7 @@ void playerMoveJumpUp(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
 #undef playerFireShot_In
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
-#define D_801BBBF0 D_801BBBF0__playerMoveJumpUp
+#define gGameWork gGameWork__playerMoveJumpUp
 #define D_801E4011 D_801E4011__playerMoveJumpUp
 #define D_80216BF0 D_80216BF0__playerMoveJumpUp
 #define D_80216C00 D_80216C00__playerMoveJumpUp
@@ -3125,87 +3125,87 @@ void playerMoveJumpUp(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
 #define D_8021AFBC D_8021AFBC__playerMoveJumpUp
 #define D_8021AFC0 D_8021AFC0__playerMoveJumpUp
 #define P (g->unkE0->unk2C)
-#define func_80010550 func_80010550__playerMoveJumpUp
-#define func_800113D0 func_800113D0__playerMoveJumpUp
-#define func_8001EF38 func_8001EF38__playerMoveJumpUp
-#define func_8013A28C func_8013A28C__playerMoveJumpUp
-#define func_801518D4 func_801518D4__playerMoveJumpUp
+#define motionPlay motionPlay__playerMoveJumpUp
+#define motionClearHold motionClearHold__playerMoveJumpUp
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveJumpUp
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveJumpUp
+#define rumblePlay rumblePlay__playerMoveJumpUp
 #define func_801BF1A0 func_801BF1A0__playerMoveJumpUp
 #define func_801C5A1C func_801C5A1C__playerMoveJumpUp
-#define func_801E4F60 func_801E4F60__playerMoveJumpUp
+#define playerSetFlags playerSetFlags__playerMoveJumpUp
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveJumpUp
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #undef g
 #undef P
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216BF0
 #undef D_80216C00
 #undef D_8021AFB4
 #undef D_8021AFBC
 #undef D_8021AFC0
-#undef func_80010550
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801518D4
+#undef motionPlay
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 
 
 
-#define D_801BBBF0 D_801BBBF0__func_801E95D4
-#define D_80216B90 D_80216B90__func_801E95D4
-#define func_800112B0 func_800112B0__func_801E95D4
-#define motionClearReverse motionClearReverse__func_801E95D4
-#define func_80011380 func_80011380__func_801E95D4
-#define func_800113D0 func_800113D0__func_801E95D4
-#define func_8013A28C func_8013A28C__func_801E95D4
-#define func_801BF1A0 func_801BF1A0__func_801E95D4
-#define func_801C5A1C func_801C5A1C__func_801E95D4
-#define func_801C7B18 func_801C7B18__func_801E95D4
-#define func_801E4F60 func_801E4F60__func_801E95D4
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801E95D4
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801E95D4
-#define playerGetFloorType playerGetFloorType__func_801E95D4
-#define func_801F11C0_Inner func_801F11C0_Inner__func_801E95D4
-#define func_801F11C0_Mid func_801F11C0_Mid__func_801E95D4
-#define func_801F11C0_Struct func_801F11C0_Struct__func_801E95D4
-#define playerFireShot_In playerFireShot_In__func_801E95D4
-#define playerFireShot_Obj playerFireShot_Obj__func_801E95D4
-#define playerFireShot_Struct playerFireShot_Struct__func_801E95D4
-typedef struct func_801F11C0_Inner {
+#define gGameWork gGameWork__playerMoveCrawl
+#define D_80216B90 D_80216B90__playerMoveCrawl
+#define motionSetReverse motionSetReverse__playerMoveCrawl
+#define motionClearReverse motionClearReverse__playerMoveCrawl
+#define motionSetHold motionSetHold__playerMoveCrawl
+#define motionClearHold motionClearHold__playerMoveCrawl
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveCrawl
+#define func_801BF1A0 func_801BF1A0__playerMoveCrawl
+#define func_801C5A1C func_801C5A1C__playerMoveCrawl
+#define func_801C7B18 func_801C7B18__playerMoveCrawl
+#define playerSetFlags playerSetFlags__playerMoveCrawl
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveCrawl
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveCrawl
+#define playerGetFloorType playerGetFloorType__playerMoveCrawl
+#define playerEaseToPoint_Inner playerEaseToPoint_Inner__playerMoveCrawl
+#define playerEaseToPoint_Mid playerEaseToPoint_Mid__playerMoveCrawl
+#define playerEaseToPoint_Struct playerEaseToPoint_Struct__playerMoveCrawl
+#define playerFireShot_In playerFireShot_In__playerMoveCrawl
+#define playerFireShot_Obj playerFireShot_Obj__playerMoveCrawl
+#define playerFireShot_Struct playerFireShot_Struct__playerMoveCrawl
+typedef struct playerEaseToPoint_Inner {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801F11C0_Inner;
-typedef struct func_801F11C0_Mid {
+} playerEaseToPoint_Inner;
+typedef struct playerEaseToPoint_Mid {
     u8 pad[0x2C];
-    func_801F11C0_Inner *unk2C;
-} func_801F11C0_Mid;
-typedef struct func_801F11C0_Struct {
+    playerEaseToPoint_Inner *unk2C;
+} playerEaseToPoint_Mid;
+typedef struct playerEaseToPoint_Struct {
     u8 pad[0xE0];
-    func_801F11C0_Mid *unkE0;
-} func_801F11C0_Struct;
-#define PP (((func_801F11C0_Struct *)&D_801BBBF0)->unkE0->unk2C)
+    playerEaseToPoint_Mid *unkE0;
+} playerEaseToPoint_Struct;
+#define PP (((playerEaseToPoint_Struct *)&gGameWork)->unkE0->unk2C)
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 #define p (G->unkE0->unk2C)
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
@@ -3214,23 +3214,23 @@ typedef struct playerMoveJog_Sub {
 } playerMoveJog_Sub;
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 u8 playerGetFloorType(void);
 
 
-typedef struct func_801E95D4_StructPos {
+typedef struct playerMoveCrawl_StructPos {
     u8 pad[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
-} func_801E95D4_StructPos;
-typedef struct func_801E95D4_StructOuter {
+} playerMoveCrawl_StructPos;
+typedef struct playerMoveCrawl_StructOuter {
     u8 pad[0x2C];
-    func_801E95D4_StructPos *pos;
-} func_801E95D4_StructOuter;
-typedef struct func_801E95D4_StructGlobal {
+    playerMoveCrawl_StructPos *pos;
+} playerMoveCrawl_StructOuter;
+typedef struct playerMoveCrawl_StructGlobal {
     u8 pad[0xE0];
-    func_801E95D4_StructOuter *obj;
+    playerMoveCrawl_StructOuter *obj;
     u8 padE4[0x35A-0xE4];
     u8 state;
     u8 pad35B[0xBA3-0x35B];
@@ -3241,38 +3241,38 @@ typedef struct func_801E95D4_StructGlobal {
     u8 state2;
     u8 padEF7[5];
     s32 mask;
-} func_801E95D4_StructGlobal;
-typedef struct func_801E95D4_StructArg {
+} playerMoveCrawl_StructGlobal;
+typedef struct playerMoveCrawl_StructArg {
     u8 pad[0x2C];
     s32 flags;
     u8 pad30[0x10];
     f32 x, y, z;
     u8 pad4C[8];
     s32 value;
-} func_801E95D4_StructArg;
-typedef struct func_801E95D4_StructSub {
+} playerMoveCrawl_StructArg;
+typedef struct playerMoveCrawl_StructSub {
     u32 id;
     u16 time;
     u16 flags;
     f32 value;
-} func_801E95D4_StructSub;
-typedef struct func_801E95D4_StructArg2 {
+} playerMoveCrawl_StructSub;
+typedef struct playerMoveCrawl_StructArg2 {
     u8 pad[0x1C];
-    func_801E95D4_StructSub sub;
-} func_801E95D4_StructArg2;
+    playerMoveCrawl_StructSub sub;
+} playerMoveCrawl_StructArg2;
 extern s32 func_801C7B18(void);
-extern void func_80011380(s32, u16 *);
+extern void motionSetHold(s32, u16 *);
 extern s32 motionClearReverse(s32 *, u16 *);
-extern void func_800112B0(s32, u16 *);
+extern void motionSetReverse(s32, u16 *);
 
-#define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
-#define SEND(p) func_8013A28C(arg1, *(playerMoveJog_Sub *)(p))
+#define GL ((playerMoveCrawl_StructGlobal *)gGameWork)
+#define SEND(p) humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)(p))
 #define PP (GL->obj->pos)
-#define PROBEPLUS(h) func_801C5A1C(func_8001EAD0(PP->angle)*4.0+PP->x,PP->y+1.0,func_8001EB64(PP->angle)*4.0+PP->z,func_8001EAD0(PP->angle)*4.0+PP->x,PP->y-(h),func_8001EB64(PP->angle)*4.0+PP->z)
-#define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
+#define PROBEPLUS(h) func_801C5A1C(mathSinTbl13(PP->angle)*4.0+PP->x,PP->y+1.0,mathCosTbl13(PP->angle)*4.0+PP->z,mathSinTbl13(PP->angle)*4.0+PP->x,PP->y-(h),mathCosTbl13(PP->angle)*4.0+PP->z)
+#define PROBEMINUS(h) func_801C5A1C(PP->x-mathSinTbl13(PP->angle)*6.0,PP->y+1.0,PP->z-mathCosTbl13(PP->angle)*6.0,PP->x-mathSinTbl13(PP->angle)*6.0,PP->y-(h),PP->z-mathCosTbl13(PP->angle)*6.0)
 #define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
 #undef GL
 #undef PP
@@ -3280,75 +3280,75 @@ extern void func_800112B0(s32, u16 *);
 #undef PROBEPLUS
 #undef SEND
 #undef UP
-#undef func_800112B0
+#undef motionSetReverse
 #undef motionClearReverse
-#undef func_80011380
-#undef func_800113D0
-#undef func_8013A28C
+#undef motionSetHold
+#undef motionClearHold
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801C7B18
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerResumeEnd_Table
 #undef playerGetFloorType
-#define D_801BBBF0 D_801BBBF0__func_801E95D4_6d409a6c
-#define D_80216B90 D_80216B90__func_801E95D4_6d409a6c
-#define func_800112B0 func_800112B0__func_801E95D4_6d409a6c
-#define motionClearReverse motionClearReverse__func_801E95D4_6d409a6c
-#define func_80011380 func_80011380__func_801E95D4_6d409a6c
-#define func_800113D0 func_800113D0__func_801E95D4_6d409a6c
-#define func_8013A28C func_8013A28C__func_801E95D4_6d409a6c
-#define func_801BF1A0 func_801BF1A0__func_801E95D4_6d409a6c
-#define func_801C5A1C func_801C5A1C__func_801E95D4_6d409a6c
-#define func_801C7B18 func_801C7B18__func_801E95D4_6d409a6c
-#define func_801E4F60 func_801E4F60__func_801E95D4_6d409a6c
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801E95D4_6d409a6c
-#define func_801E95D4_StructArg func_801E95D4_StructArg__func_801E95D4_6d409a6c
-#define func_801E95D4_StructArg2 func_801E95D4_StructArg2__func_801E95D4_6d409a6c
-#define func_801E95D4_StructGlobal func_801E95D4_StructGlobal__func_801E95D4_6d409a6c
-#define func_801E95D4_StructOuter func_801E95D4_StructOuter__func_801E95D4_6d409a6c
-#define func_801E95D4_StructPos func_801E95D4_StructPos__func_801E95D4_6d409a6c
-#define func_801E95D4_StructSub func_801E95D4_StructSub__func_801E95D4_6d409a6c
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801E95D4_6d409a6c
-#define playerGetFloorType playerGetFloorType__func_801E95D4_6d409a6c
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerMoveCrawl_6d409a6c
+#define D_80216B90 D_80216B90__playerMoveCrawl_6d409a6c
+#define motionSetReverse motionSetReverse__playerMoveCrawl_6d409a6c
+#define motionClearReverse motionClearReverse__playerMoveCrawl_6d409a6c
+#define motionSetHold motionSetHold__playerMoveCrawl_6d409a6c
+#define motionClearHold motionClearHold__playerMoveCrawl_6d409a6c
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveCrawl_6d409a6c
+#define func_801BF1A0 func_801BF1A0__playerMoveCrawl_6d409a6c
+#define func_801C5A1C func_801C5A1C__playerMoveCrawl_6d409a6c
+#define func_801C7B18 func_801C7B18__playerMoveCrawl_6d409a6c
+#define playerSetFlags playerSetFlags__playerMoveCrawl_6d409a6c
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveCrawl_6d409a6c
+#define playerMoveCrawl_StructArg playerMoveCrawl_StructArg__playerMoveCrawl_6d409a6c
+#define playerMoveCrawl_StructArg2 playerMoveCrawl_StructArg2__playerMoveCrawl_6d409a6c
+#define playerMoveCrawl_StructGlobal playerMoveCrawl_StructGlobal__playerMoveCrawl_6d409a6c
+#define playerMoveCrawl_StructOuter playerMoveCrawl_StructOuter__playerMoveCrawl_6d409a6c
+#define playerMoveCrawl_StructPos playerMoveCrawl_StructPos__playerMoveCrawl_6d409a6c
+#define playerMoveCrawl_StructSub playerMoveCrawl_StructSub__playerMoveCrawl_6d409a6c
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveCrawl_6d409a6c
+#define playerGetFloorType playerGetFloorType__playerMoveCrawl_6d409a6c
+extern u8 gGameWork[];
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
-extern void func_800112B0(s32, u16 *);
+extern void motionSetReverse(s32, u16 *);
 extern s32 motionClearReverse(s32 *, u16 *);
-extern void func_80011380(s32, u16 *);
-extern s32 func_800113D0(s32 *, u16 *);
+extern void motionSetHold(s32, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801C7B18();
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 u8 playerGetFloorType(void);
 
-typedef struct func_801E95D4_StructPos {
+typedef struct playerMoveCrawl_StructPos {
     u8 pad[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
-} func_801E95D4_StructPos;
-typedef struct func_801E95D4_StructOuter {
+} playerMoveCrawl_StructPos;
+typedef struct playerMoveCrawl_StructOuter {
     u8 pad[0x2C];
-    func_801E95D4_StructPos *pos;
-} func_801E95D4_StructOuter;
-typedef struct func_801E95D4_StructGlobal {
+    playerMoveCrawl_StructPos *pos;
+} playerMoveCrawl_StructOuter;
+typedef struct playerMoveCrawl_StructGlobal {
     u8 pad[0xE0];
-    func_801E95D4_StructOuter *obj;
+    playerMoveCrawl_StructOuter *obj;
     u8 padE4[0x35A-0xE4];
     u8 state;
     u8 pad35B[0xBA3-0x35B];
@@ -3359,43 +3359,43 @@ typedef struct func_801E95D4_StructGlobal {
     u8 state2;
     u8 padEF7[5];
     s32 mask;
-} func_801E95D4_StructGlobal;
-typedef struct func_801E95D4_StructArg {
+} playerMoveCrawl_StructGlobal;
+typedef struct playerMoveCrawl_StructArg {
     u8 pad[0x2C];
     s32 flags;
     u8 pad30[0x10];
     f32 x, y, z;
     u8 pad4C[8];
     s32 value;
-} func_801E95D4_StructArg;
-typedef struct func_801E95D4_StructSub {
+} playerMoveCrawl_StructArg;
+typedef struct playerMoveCrawl_StructSub {
     u32 id;
     u16 time;
     u16 flags;
     f32 value;
-} func_801E95D4_StructSub;
-typedef struct func_801E95D4_StructArg2 {
+} playerMoveCrawl_StructSub;
+typedef struct playerMoveCrawl_StructArg2 {
     u8 pad[0x1C];
-    func_801E95D4_StructSub sub;
-} func_801E95D4_StructArg2;
+    playerMoveCrawl_StructSub sub;
+} playerMoveCrawl_StructArg2;
 
-#define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
-#define SEND(p) func_8013A28C(arg1, *(playerMoveJog_Sub *)(p))
+#define GL ((playerMoveCrawl_StructGlobal *)gGameWork)
+#define SEND(p) humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)(p))
 #define PP (GL->obj->pos)
-#define PROBEPLUS(h) func_801C5A1C(func_8001EAD0(PP->angle)*4.0+PP->x,PP->y+1.0,func_8001EB64(PP->angle)*4.0+PP->z,func_8001EAD0(PP->angle)*4.0+PP->x,PP->y-(h),func_8001EB64(PP->angle)*4.0+PP->z)
-#define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
+#define PROBEPLUS(h) func_801C5A1C(mathSinTbl13(PP->angle)*4.0+PP->x,PP->y+1.0,mathCosTbl13(PP->angle)*4.0+PP->z,mathSinTbl13(PP->angle)*4.0+PP->x,PP->y-(h),mathCosTbl13(PP->angle)*4.0+PP->z)
+#define PROBEMINUS(h) func_801C5A1C(PP->x-mathSinTbl13(PP->angle)*6.0,PP->y+1.0,PP->z-mathCosTbl13(PP->angle)*6.0,PP->x-mathSinTbl13(PP->angle)*6.0,PP->y-(h),PP->z-mathCosTbl13(PP->angle)*6.0)
 #define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
 
-void func_801E95D4(actor, arg1, data, arg3, arg4)
+void playerMoveCrawl(actor, arg1, data, arg3, arg4)
     void *actor;
     s32 arg1;
     void *data;
     u16 arg3;
     u8 arg4;
 {
-    func_801E95D4_StructArg *arg0 = actor;
-    func_801E95D4_StructArg2 *arg2 = data;
-    func_801E95D4_StructSub *sub;
+    playerMoveCrawl_StructArg *arg0 = actor;
+    playerMoveCrawl_StructArg2 *arg2 = data;
+    playerMoveCrawl_StructSub *sub;
     s32 onGround;
 extern void func_801C4A5C();
 
@@ -3415,7 +3415,7 @@ extern void func_801C4A5C();
                     arg0->flags|=0x80;
                     arg0->x=0.0f;
                     arg0->z=0.0f;
-                    func_801E4F60(GL->mask);
+                    playerSetFlags(GL->mask);
                     GL->flags&=~0x100;
                 }
             }
@@ -3426,7 +3426,7 @@ extern void func_801C4A5C();
             SEND(sub);
             arg0->x*=0.5;
             arg0->z*=0.5;
-            func_801E4F60(GL->mask|4|8);
+            playerSetFlags(GL->mask|4|8);
             GL->flags|=0x208;
         }
         break;
@@ -3501,10 +3501,10 @@ extern void func_801C4A5C();
                             }
                             sub->value=0.5f;
                             SEND(sub);
-                            func_801E4F60(GL->mask);
+                            playerSetFlags(GL->mask);
                         }
                     } else {
-                        func_80011380(arg1,&sub->flags);
+                        motionSetHold(arg1,&sub->flags);
                     }
                 } else if (arg3) {
                     sub->id=0x1680017;
@@ -3518,7 +3518,7 @@ extern void func_801C4A5C();
                     }
                     SEND(sub);
                 } else {
-                    func_800113D0(arg1,&sub->flags);
+                    motionClearHold(arg1,&sub->flags);
                     motionClearReverse(arg1,&sub->flags);
                 }
             }
@@ -3538,7 +3538,7 @@ extern void func_801C4A5C();
                 arg0->flags|=0x80;
                 arg0->y=0.0f;
                 arg0->x=0.0f;
-                func_801E4F60(13);
+                playerSetFlags(13);
                 GL->flags|=0x400;
                 GL->flags&=~0x100;
             } else {
@@ -3559,10 +3559,10 @@ extern void func_801C4A5C();
                             }
                             sub->value=0.5f;
                             SEND(sub);
-                            func_801E4F60(GL->mask);
+                            playerSetFlags(GL->mask);
                         }
                     } else {
-                        func_80011380(arg1,&sub->flags);
+                        motionSetHold(arg1,&sub->flags);
                     }
                 } else if (arg3) {
                     sub->id=0x1680017;
@@ -3576,8 +3576,8 @@ extern void func_801C4A5C();
                     }
                     SEND(sub);
                 } else {
-                    func_800113D0(arg1,&sub->flags);
-                    func_800112B0(arg1,&sub->flags);
+                    motionClearHold(arg1,&sub->flags);
+                    motionSetReverse(arg1,&sub->flags);
                 }
             }
             break;
@@ -3598,7 +3598,7 @@ extern void func_801C4A5C();
                     }
                     sub->value=0.5f;
                     SEND(sub);
-                    func_801E4F60(GL->mask);
+                    playerSetFlags(GL->mask);
                 }
             }
             break;
@@ -3671,7 +3671,7 @@ extern void func_801C4A5C();
                     }
                     sub->value=0.5f;
                     SEND(sub);
-                    func_801E4F60(GL->mask);
+                    playerSetFlags(GL->mask);
                 }
             }
             break;
@@ -3693,7 +3693,7 @@ extern void func_801C4A5C();
             sub->flags=0;
             sub->value=1.0f;
             SEND(sub);
-            func_801E4F60(GL->mask);
+            playerSetFlags(GL->mask);
             GL->flags&=~0x100;
         } else if (sub->time==10) {
             sub->time++;
@@ -3708,7 +3708,7 @@ extern void func_801C4A5C();
             sub->value=1.0f;
             SEND(sub);
             GL->flags&=~0x400;
-            func_801E4F60(GL->mask);
+            playerSetFlags(GL->mask);
         }
         break;
     case 0x1680033:
@@ -3723,7 +3723,7 @@ extern void func_801C4A5C();
             sub->value=1.0f;
             SEND(sub);
             GL->flags&=~0x400;
-            func_801E4F60(GL->mask|4|8);
+            playerSetFlags(GL->mask|4|8);
         }
         break;
     default:
@@ -3748,46 +3748,46 @@ extern void func_801C4A5C();
 #undef PROBEPLUS
 #undef PROBEMINUS
 #undef UP
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
-#undef func_800112B0
+#undef motionSetReverse
 #undef motionClearReverse
-#undef func_80011380
-#undef func_800113D0
-#undef func_8013A28C
+#undef motionSetHold
+#undef motionClearHold
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801C7B18
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
-#undef func_801E95D4_StructArg
-#undef func_801E95D4_StructArg2
-#undef func_801E95D4_StructGlobal
-#undef func_801E95D4_StructOuter
-#undef func_801E95D4_StructPos
-#undef func_801E95D4_StructSub
+#undef playerMoveCrawl_StructArg
+#undef playerMoveCrawl_StructArg2
+#undef playerMoveCrawl_StructGlobal
+#undef playerMoveCrawl_StructOuter
+#undef playerMoveCrawl_StructPos
+#undef playerMoveCrawl_StructSub
 #undef playerResumeEnd_Table
 #undef playerGetFloorType
-#define D_801BBBF0 D_801BBBF0__func_801E95D4
-#define D_80216B90 D_80216B90__func_801E95D4
-#define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
+#define gGameWork gGameWork__playerMoveCrawl
+#define D_80216B90 D_80216B90__playerMoveCrawl
+#define GL ((playerMoveCrawl_StructGlobal *)gGameWork)
 #define PP (GL->obj->pos)
-#define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
-#define PROBEPLUS(h) func_801C5A1C(func_8001EAD0(PP->angle)*4.0+PP->x,PP->y+1.0,func_8001EB64(PP->angle)*4.0+PP->z,func_8001EAD0(PP->angle)*4.0+PP->x,PP->y-(h),func_8001EB64(PP->angle)*4.0+PP->z)
-#define SEND(p) func_8013A28C(arg1, *(playerMoveJog_Sub *)(p))
+#define PROBEMINUS(h) func_801C5A1C(PP->x-mathSinTbl13(PP->angle)*6.0,PP->y+1.0,PP->z-mathCosTbl13(PP->angle)*6.0,PP->x-mathSinTbl13(PP->angle)*6.0,PP->y-(h),PP->z-mathCosTbl13(PP->angle)*6.0)
+#define PROBEPLUS(h) func_801C5A1C(mathSinTbl13(PP->angle)*4.0+PP->x,PP->y+1.0,mathCosTbl13(PP->angle)*4.0+PP->z,mathSinTbl13(PP->angle)*4.0+PP->x,PP->y-(h),mathCosTbl13(PP->angle)*4.0+PP->z)
+#define SEND(p) humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)(p))
 #define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
-#define func_800112B0 func_800112B0__func_801E95D4
-#define motionClearReverse motionClearReverse__func_801E95D4
-#define func_80011380 func_80011380__func_801E95D4
-#define func_800113D0 func_800113D0__func_801E95D4
-#define func_8013A28C func_8013A28C__func_801E95D4
-#define func_801BF1A0 func_801BF1A0__func_801E95D4
-#define func_801C5A1C func_801C5A1C__func_801E95D4
-#define func_801C7B18 func_801C7B18__func_801E95D4
-#define func_801E4F60 func_801E4F60__func_801E95D4
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801E95D4
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801E95D4
-#define playerGetFloorType playerGetFloorType__func_801E95D4
+#define motionSetReverse motionSetReverse__playerMoveCrawl
+#define motionClearReverse motionClearReverse__playerMoveCrawl
+#define motionSetHold motionSetHold__playerMoveCrawl
+#define motionClearHold motionClearHold__playerMoveCrawl
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveCrawl
+#define func_801BF1A0 func_801BF1A0__playerMoveCrawl
+#define func_801C5A1C func_801C5A1C__playerMoveCrawl
+#define func_801C7B18 func_801C7B18__playerMoveCrawl
+#define playerSetFlags playerSetFlags__playerMoveCrawl
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveCrawl
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveCrawl
+#define playerGetFloorType playerGetFloorType__playerMoveCrawl
 #undef PP
 #undef G
 #undef p
@@ -3796,50 +3796,50 @@ extern void func_801C4A5C();
 #undef PROBEPLUS
 #undef PROBEMINUS
 #undef UP
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
-#undef func_800112B0
+#undef motionSetReverse
 #undef motionClearReverse
-#undef func_80011380
-#undef func_800113D0
-#undef func_8013A28C
+#undef motionSetHold
+#undef motionClearHold
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801C7B18
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerResumeEnd_Table
 #undef playerGetFloorType
-#undef func_801F11C0_Inner
-#undef func_801F11C0_Mid
-#undef func_801F11C0_Struct
+#undef playerEaseToPoint_Inner
+#undef playerEaseToPoint_Mid
+#undef playerEaseToPoint_Struct
 #undef playerFireShot_In
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
 
-#define D_801BBBF0 D_801BBBF0__playerMoveLedgeHang
+#define gGameWork gGameWork__playerMoveLedgeHang
 #define D_801E4011 D_801E4011__playerMoveLedgeHang
 #define D_8021AFB4 D_8021AFB4__playerMoveLedgeHang
 #define D_8021AFB8 D_8021AFB8__playerMoveLedgeHang
 #define D_8021AFBC D_8021AFBC__playerMoveLedgeHang
 #define D_8021AFC0 D_8021AFC0__playerMoveLedgeHang
-#define func_8013A28C func_8013A28C__playerMoveLedgeHang
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveLedgeHang
 #define func_801BF1A0 func_801BF1A0__playerMoveLedgeHang
 #define func_801C5A1C func_801C5A1C__playerMoveLedgeHang
-#define func_801E4F60 func_801E4F60__playerMoveLedgeHang
+#define playerSetFlags playerSetFlags__playerMoveLedgeHang
 #define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveLedgeHang
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveLedgeHang
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveLedgeHang
 #define playerMoveJumpUp_In playerMoveJumpUp_In__playerMoveLedgeHang
 #define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__playerMoveLedgeHang
-#define func_801F11C0 func_801F11C0__playerMoveLedgeHang
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define playerEaseToPoint playerEaseToPoint__playerMoveLedgeHang
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 extern s8 D_801E4011;
 extern f32 D_8021AFB4;
 extern f32 D_8021AFBC;
 extern s16 D_8021AFC0;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerMoveJumpUp_In {
     u8 pad0[4];
     f32 unk4;
@@ -3876,7 +3876,7 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -3884,10 +3884,10 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -3896,7 +3896,7 @@ typedef struct playerMoveJog_Arg0 {
     u8 pad2[0x48 - 0x44];
     f32 unk48;
 } playerMoveJog_Arg0;
-s32 func_801F11C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4);
+s32 playerEaseToPoint(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4);
 
 
 typedef struct playerMoveLedgeHang_StructSub {
@@ -3944,7 +3944,7 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 }
                 break;
             case 3:
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) != 0) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) != 0) {
                     break;
                 }
                 if (g->unkEF0 & 2) {
@@ -3964,41 +3964,41 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 sub->unk4 = 0;
                 sub->unk6 = 0;
                 arg0->unk2C |= 0x40;
-                func_801E4F60(g->unkEFC | 4 | 8);
+                playerSetFlags(g->unkEFC | 4 | 8);
                 g->unkEF0 &= 0xFEF9;
                 g->unkEF0 |= 0x200;
-                P->unk4 -= func_8001EAD0(P->unk12) * 3.5;
-                P->unkC -= func_8001EB64(P->unk12) * 3.5;
+                P->unk4 -= mathSinTbl13(P->unk12) * 3.5;
+                P->unkC -= mathCosTbl13(P->unk12) * 3.5;
                 break;
             }
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         } else {
-            func_801F11C0(D_8021AFB4, D_8021AFB8, D_8021AFBC, 2.0f, D_8021AFC0);
+            playerEaseToPoint(D_8021AFB4, D_8021AFB8, D_8021AFBC, 2.0f, D_8021AFC0);
         }
         break;
     case 0x0168000E:
-        func_801E4F60(0xD);
+        playerSetFlags(0xD);
         if (arg3 != 0) {
             sub->unk0 = 0x0168000F;
             sub->unk4 = 0;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         }
         break;
     case 0x0168000F:
-        if (func_801C5A1C(func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8 + 22.0, func_8001EB64(P->unk12) * 5.0 + P->unkC, func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8 + 16.0, func_8001EB64(P->unk12) * 5.0 + P->unkC) == 0) {
+        if (func_801C5A1C(mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8 + 22.0, mathCosTbl13(P->unk12) * 5.0 + P->unkC, mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8 + 16.0, mathCosTbl13(P->unk12) * 5.0 + P->unkC) == 0) {
             if (g->unkEF0 & 4) {
                 func_801BF1A0(0xB);
             }
             sub->unk0 = 0x01680050;
             sub->unk4 = 0;
             sub->unk6 = 0;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
             arg0->unk2C |= 0x40;
-            func_801E4F60(g->unkEFC | 4 | 8);
+            playerSetFlags(g->unkEFC | 4 | 8);
             g->unkEF0 &= 0xFEF9;
             g->unkEF0 |= 0x200;
-            P->unk4 -= func_8001EAD0(P->unk12) * 3.5;
-            P->unkC -= func_8001EB64(P->unk12) * 3.5;
+            P->unk4 -= mathSinTbl13(P->unk12) * 3.5;
+            P->unkC -= mathCosTbl13(P->unk12) * 3.5;
         } else if (arg3 != 0) {
             switch (arg4) {
             case 1:
@@ -4035,7 +4035,7 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 sub->unk4 = 0;
                 break;
             }
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         }
         break;
     case 0x01680010:
@@ -4061,7 +4061,7 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 }
                 break;
             case 3:
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) != 0) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) != 0) {
                     break;
                 }
                 if (g->unkEF0 & 2) {
@@ -4081,14 +4081,14 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 sub->unk4 = 0;
                 sub->unk6 = 0;
                 arg0->unk2C |= 0x40;
-                func_801E4F60(g->unkEFC | 4 | 8);
+                playerSetFlags(g->unkEFC | 4 | 8);
                 g->unkEF0 &= 0xFEF9;
                 g->unkEF0 |= 0x200;
-                P->unk4 -= func_8001EAD0(P->unk12) * 3.5;
-                P->unkC -= func_8001EB64(P->unk12) * 3.5;
+                P->unk4 -= mathSinTbl13(P->unk12) * 3.5;
+                P->unkC -= mathCosTbl13(P->unk12) * 3.5;
                 break;
             }
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         }
         break;
     case 0x01680011:
@@ -4102,30 +4102,30 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
-            func_801E4F60(0xC);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
+            playerSetFlags(0xC);
         }
         break;
     }
 }
 #undef g
 #undef P
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_8021AFB4
 #undef D_8021AFB8
 #undef D_8021AFBC
 #undef D_8021AFC0
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Arg0
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
 #undef playerMoveJumpUp_In
 #undef playerMoveJumpUp_Mid
-#undef func_801F11C0
+#undef playerEaseToPoint
 
 
 /* Readonly diagnostics, formerly frozen rodata_801E4F60_80218120. */
@@ -4156,13 +4156,13 @@ const char D_80218248[0x15C] =
 #define D_80216BD8 D_80216BD8__playerMoveCamOrbitMotion
 #define D_80216BFC D_80216BFC__playerMoveCamOrbitMotion
 #define D_80218248 D_80218248__playerMoveCamOrbitMotion
-#define func_80011140 func_80011140__playerMoveCamOrbitMotion
-#define func_800113D0 func_800113D0__playerMoveCamOrbitMotion
-#define func_8010843C func_8010843C__playerMoveCamOrbitMotion
-#define func_8011AAF4 func_8011AAF4__playerMoveCamOrbitMotion
-#define func_8013A28C func_8013A28C__playerMoveCamOrbitMotion
+#define motionBlendToAll motionBlendToAll__playerMoveCamOrbitMotion
+#define motionClearHold motionClearHold__playerMoveCamOrbitMotion
+#define colLineTest colLineTest__playerMoveCamOrbitMotion
+#define camera_changeEX camera_changeEX__playerMoveCamOrbitMotion
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveCamOrbitMotion
 #define func_801BF1A0 func_801BF1A0__playerMoveCamOrbitMotion
-#define func_801E4F60 func_801E4F60__playerMoveCamOrbitMotion
+#define playerSetFlags playerSetFlags__playerMoveCamOrbitMotion
 #define playerMoveJog_Inner playerMoveJog_Inner__playerMoveCamOrbitMotion
 #define playerMoveJog_Outer playerMoveJog_Outer__playerMoveCamOrbitMotion
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveCamOrbitMotion
@@ -4185,16 +4185,16 @@ typedef struct playerResumeEnd_Table {
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216BCC;
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJumpUp_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -4211,7 +4211,7 @@ typedef struct playerMoveJumpUp_Arg0 {
 typedef struct playerMoveCamOrbitMotion_Table {
     s32 unk0, unk4, unk8;
 } playerMoveCamOrbitMotion_Table;
-extern s32 func_80011140(s32, void *, playerMoveCamOrbitMotion_Table, s32);
+extern s32 motionBlendToAll(s32, void *, playerMoveCamOrbitMotion_Table, s32);
 typedef struct playerMoveCamOrbitMotion_StructAnim {
     s32 id;
     u16 frame, flags;
@@ -4231,8 +4231,8 @@ typedef struct playerMoveCamOrbitMotion_StructObj {
     u8 pad[0x2C];
     playerMoveCamOrbitMotion_StructPos *pos;
 } playerMoveCamOrbitMotion_StructObj;
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const char D_80218248[];
 extern f32 D_801BBF74;
 extern u16 D_80216BFC;
@@ -4259,42 +4259,42 @@ void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveC
             ((playerMoveCamOrbitMotion_StructAnim *)sub)->frame = 0;
             ((playerMoveCamOrbitMotion_StructAnim *)sub)->flags = 0;
             sub->unk8 = 5.0f;
-            func_8013A28C(arg1, *sub);
+            humanoidSetBodyMotion(arg1, *sub);
         }
         break;
     case 0x1900074:
         arg0->unk44 = 0.0f;
         *(s32 *)&arg0->unk2C &= ~0x40;
-        if (func_8010843C(POS->x, POS->y + 2.0, POS->z, POS->x, POS->y - 10.0, POS->z) != 0) {
+        if (colLineTest(POS->x, POS->y + 2.0, POS->z, POS->x, POS->y - 10.0, POS->z) != 0) {
             POS->y = D_801BBF74 + 1.0;
         }
         sub = &arg2->u.s;
         if (sub->unk8 < 5.0) {
             sub->unk8 = 10.0f;
-            func_8013A28C(arg1, *sub);
+            humanoidSetBodyMotion(arg1, *sub);
         }
         timer = TIMER;
         if (timer >= 0x97) {
-            func_800113D0(arg1, &sub->unk6);
+            motionClearHold(arg1, &sub->unk6);
             goto event;
         }
         if (timer >= 0x78) goto increment;
         ang += (s16)((timer - 0x78) / 0.0439453125);
-        sp78 = func_8001EAD0(POS->angle + ang) * 30.0 + POS->x;
+        sp78 = mathSinTbl13(POS->angle + ang) * 30.0 + POS->x;
         sp74 = POS->y + 25.0;
-        c = func_8001EB64(POS->angle + ang);
+        c = mathCosTbl13(POS->angle + ang);
         c = c * 30.0 + POS->z;
         x = POS->x;
         y = POS->y + 4.0 + (0x78 - TIMER) * 0.1;
         z = POS->z;
-        func_8011AAF4(D_80218248, 0x908, arg0, 0, 1, 10.0f, sp78, sp74, c, 10.0f, x, y, z, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80218248, 0x908, arg0, 0, 1, 10.0f, sp78, sp74, c, 10.0f, x, y, z, 0.0f, 35.0f, -1, -1);
     increment:
         TIMER = TIMER + 1;
         break;
     event:
         if (arg3 != 0) {
-            if (func_80011140(arg1, arg2, D_80216BD8, 10) != 0) {
-                func_8013A28C(arg1, *sub);
+            if (motionBlendToAll(arg1, arg2, D_80216BD8, 10) != 0) {
+                humanoidSetBodyMotion(arg1, *sub);
                 func_801BF1A0(12);
             }
         }
@@ -4303,15 +4303,15 @@ void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveC
         if (arg3 != 0) {
             arg0->unk44 = 0.0f;
             *(s32 *)&arg0->unk2C |= 0x40;
-            if (func_80011140(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&D_80216BCC, 30) != 0) {
-                func_801E4F60((&D_801BCAE0)[7]);
+            if (motionBlendToAll(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&D_80216BCC, 30) != 0) {
+                playerSetFlags((&D_801BCAE0)[7]);
             }
         }
         break;
     case 0x3480010:
         if (arg3 != 0) {
             D_801BCAE0 = 0x80;
-            func_80011140(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&D_80216B90, 10);
+            motionBlendToAll(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&D_80216B90, 10);
         }
         break;
     }
@@ -4326,45 +4326,45 @@ void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveC
 #undef D_80216BD8
 #undef D_80216BFC
 #undef D_80218248
-#undef func_80011140
-#undef func_800113D0
-#undef func_8010843C
-#undef func_8011AAF4
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef motionClearHold
+#undef colLineTest
+#undef camera_changeEX
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Inner
 #undef playerMoveJog_Outer
 #undef playerMoveJog_Sub
 #undef playerMoveJumpUp_Arg0
 #undef playerResumeEnd_Table
 
-#define D_801BBBF0 D_801BBBF0__func_801EBCC4
-#define D_8021AFC8 D_8021AFC8__func_801EBCC4
-#define gobjSetMidProc gobjSetMidProc__func_801EBCC4
-#define func_80010550 func_80010550__func_801EBCC4
-#define func_80011258 func_80011258__func_801EBCC4
-#define func_800112B0 func_800112B0__func_801EBCC4
-#define motionClearReverse motionClearReverse__func_801EBCC4
-#define func_80011380 func_80011380__func_801EBCC4
-#define func_800113D0 func_800113D0__func_801EBCC4
-#define func_8001EF38 func_8001EF38__func_801EBCC4
-#define func_8013A28C func_8013A28C__func_801EBCC4
-#define func_801BF1A0 func_801BF1A0__func_801EBCC4
-#define func_801C5A1C func_801C5A1C__func_801EBCC4
-#define func_801E4F60 func_801E4F60__func_801EBCC4
-#define func_801E5010 func_801E5010__func_801EBCC4
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801EBCC4
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerMoveClimbUpDown
+#define D_8021AFC8 D_8021AFC8__playerMoveClimbUpDown
+#define gobjSetMidProc gobjSetMidProc__playerMoveClimbUpDown
+#define motionPlay motionPlay__playerMoveClimbUpDown
+#define motionClearLoop motionClearLoop__playerMoveClimbUpDown
+#define motionSetReverse motionSetReverse__playerMoveClimbUpDown
+#define motionClearReverse motionClearReverse__playerMoveClimbUpDown
+#define motionSetHold motionSetHold__playerMoveClimbUpDown
+#define motionClearHold motionClearHold__playerMoveClimbUpDown
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveClimbUpDown
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveClimbUpDown
+#define func_801BF1A0 func_801BF1A0__playerMoveClimbUpDown
+#define func_801C5A1C func_801C5A1C__playerMoveClimbUpDown
+#define playerSetFlags playerSetFlags__playerMoveClimbUpDown
+#define playerMoveMain playerMoveMain__playerMoveClimbUpDown
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveClimbUpDown
+extern u8 gGameWork[];
 extern int D_8021AFC8;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550(s32, void *);
-extern s32 func_80011258(s32 *, u16 *);
-extern void func_800112B0(s32, u16 *);
+extern s32 motionPlay(s32, void *);
+extern s32 motionClearLoop(s32 *, u16 *);
+extern void motionSetReverse(s32, u16 *);
 extern s32 motionClearReverse(s32 *, u16 *);
-extern void func_80011380(s32, u16 *);
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
+extern void motionSetHold(s32, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
@@ -4373,26 +4373,26 @@ typedef struct playerMoveJog_Sub {
 } playerMoveJog_Sub;
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
-extern void func_801E5010(void *, s32);
+void playerSetFlags(u16 arg0);
+extern void playerMoveMain(void *, s32);
 
 
-typedef struct func_801EBCC4_StructPos {
+typedef struct playerMoveClimbUpDown_StructPos {
     u8 pad[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
-} func_801EBCC4_StructPos;
+} playerMoveClimbUpDown_StructPos;
 
-typedef struct func_801EBCC4_StructObj {
+typedef struct playerMoveClimbUpDown_StructObj {
     u8 pad[0x2C];
-    func_801EBCC4_StructPos *pos;
-} func_801EBCC4_StructObj;
+    playerMoveClimbUpDown_StructPos *pos;
+} playerMoveClimbUpDown_StructObj;
 
 
-typedef struct func_801EBCC4_StructGlobal {
+typedef struct playerMoveClimbUpDown_StructGlobal {
     u8 pad0[0xE0];
-    func_801EBCC4_StructObj *obj;
+    playerMoveClimbUpDown_StructObj *obj;
     u8 pad1[0x35A - 0xE4];
     u8 kind;
     u8 pad2[0x380 - 0x35B];
@@ -4406,117 +4406,117 @@ typedef struct func_801EBCC4_StructGlobal {
     s32 value;
     u8 pad6[2];
     u16 id;
-} func_801EBCC4_StructGlobal;
+} playerMoveClimbUpDown_StructGlobal;
 
-typedef struct func_801EBCC4_StructAnim {
+typedef struct playerMoveClimbUpDown_StructAnim {
     s32 id;
     u16 frame;
     u16 flags;
     f32 rate;
-} func_801EBCC4_StructAnim;
+} playerMoveClimbUpDown_StructAnim;
 
-typedef struct func_801EBCC4_StructArg2 {
+typedef struct playerMoveClimbUpDown_StructArg2 {
     u8 pad[0x18];
     s16 unk18;
     u8 pad1[2];
-    func_801EBCC4_StructAnim anim;
-} func_801EBCC4_StructArg2;
+    playerMoveClimbUpDown_StructAnim anim;
+} playerMoveClimbUpDown_StructArg2;
 
-typedef struct func_801EBCC4_StructArg0 {
+typedef struct playerMoveClimbUpDown_StructArg0 {
     u8 pad[0x2C];
     s32 flags;
     u8 pad1[0x40 - 0x30];
     f32 x, y, z;
-} func_801EBCC4_StructArg0;
+} playerMoveClimbUpDown_StructArg0;
 
 
 
-#define HH_GLOBAL ((func_801EBCC4_StructGlobal *)D_801BBBF0)
+#define HH_GLOBAL ((playerMoveClimbUpDown_StructGlobal *)gGameWork)
 #define HH_POS (HH_GLOBAL->obj->pos)
 #define HH_ANIM (*(playerMoveJog_Sub *)anim)
 #define HH_BYTE (*(u8 *)&D_8021AFC8)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8021AFC8
 #undef HH_ANIM
 #undef HH_BYTE
 #undef HH_GLOBAL
 #undef HH_POS
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80011258
-#undef func_800112B0
+#undef motionPlay
+#undef motionClearLoop
+#undef motionSetReverse
 #undef motionClearReverse
-#undef func_80011380
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
+#undef motionSetHold
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
-#undef func_801E5010
+#undef playerSetFlags
+#undef playerMoveMain
 #undef playerMoveJog_Sub
-#define D_801BBBF0 D_801BBBF0__func_801EBCC4_f9cb7d10
-#define D_8021AFC8 D_8021AFC8__func_801EBCC4_f9cb7d10
-#define gobjSetMidProc gobjSetMidProc__func_801EBCC4_f9cb7d10
-#define func_80010550 func_80010550__func_801EBCC4_f9cb7d10
-#define func_80011258 func_80011258__func_801EBCC4_f9cb7d10
-#define func_800112B0 func_800112B0__func_801EBCC4_f9cb7d10
-#define motionClearReverse motionClearReverse__func_801EBCC4_f9cb7d10
-#define func_80011380 func_80011380__func_801EBCC4_f9cb7d10
-#define func_800113D0 func_800113D0__func_801EBCC4_f9cb7d10
-#define func_8001EF38 func_8001EF38__func_801EBCC4_f9cb7d10
-#define func_8013A28C func_8013A28C__func_801EBCC4_f9cb7d10
-#define func_801BF1A0 func_801BF1A0__func_801EBCC4_f9cb7d10
-#define func_801C5A1C func_801C5A1C__func_801EBCC4_f9cb7d10
-#define func_801E4F60 func_801E4F60__func_801EBCC4_f9cb7d10
-#define func_801E5010 func_801E5010__func_801EBCC4_f9cb7d10
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801EBCC4_f9cb7d10
-#define func_801EBCC4_StructAnim func_801EBCC4_StructAnim__func_801EBCC4_f9cb7d10
-#define func_801EBCC4_StructArg0 func_801EBCC4_StructArg0__func_801EBCC4_f9cb7d10
-#define func_801EBCC4_StructArg2 func_801EBCC4_StructArg2__func_801EBCC4_f9cb7d10
-#define func_801EBCC4_StructGlobal func_801EBCC4_StructGlobal__func_801EBCC4_f9cb7d10
-#define func_801EBCC4_StructObj func_801EBCC4_StructObj__func_801EBCC4_f9cb7d10
-#define func_801EBCC4_StructPos func_801EBCC4_StructPos__func_801EBCC4_f9cb7d10
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerMoveClimbUpDown_f9cb7d10
+#define D_8021AFC8 D_8021AFC8__playerMoveClimbUpDown_f9cb7d10
+#define gobjSetMidProc gobjSetMidProc__playerMoveClimbUpDown_f9cb7d10
+#define motionPlay motionPlay__playerMoveClimbUpDown_f9cb7d10
+#define motionClearLoop motionClearLoop__playerMoveClimbUpDown_f9cb7d10
+#define motionSetReverse motionSetReverse__playerMoveClimbUpDown_f9cb7d10
+#define motionClearReverse motionClearReverse__playerMoveClimbUpDown_f9cb7d10
+#define motionSetHold motionSetHold__playerMoveClimbUpDown_f9cb7d10
+#define motionClearHold motionClearHold__playerMoveClimbUpDown_f9cb7d10
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveClimbUpDown_f9cb7d10
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveClimbUpDown_f9cb7d10
+#define func_801BF1A0 func_801BF1A0__playerMoveClimbUpDown_f9cb7d10
+#define func_801C5A1C func_801C5A1C__playerMoveClimbUpDown_f9cb7d10
+#define playerSetFlags playerSetFlags__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveMain playerMoveMain__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveClimbUpDown_StructAnim playerMoveClimbUpDown_StructAnim__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveClimbUpDown_StructArg0 playerMoveClimbUpDown_StructArg0__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveClimbUpDown_StructArg2 playerMoveClimbUpDown_StructArg2__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveClimbUpDown_StructGlobal playerMoveClimbUpDown_StructGlobal__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveClimbUpDown_StructObj playerMoveClimbUpDown_StructObj__playerMoveClimbUpDown_f9cb7d10
+#define playerMoveClimbUpDown_StructPos playerMoveClimbUpDown_StructPos__playerMoveClimbUpDown_f9cb7d10
+extern u8 gGameWork[];
 extern int D_8021AFC8;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550(s32, void *);
-extern void func_80011258(s32, s32, u16);
-extern void func_800112B0(s32, u16 *);
+extern s32 motionPlay(s32, void *);
+extern void motionClearLoop(s32, s32, u16);
+extern void motionSetReverse(s32, u16 *);
 extern s32 motionClearReverse(s32 *, u16 *);
-extern void func_80011380(s32, u16 *);
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
+extern void motionSetHold(s32, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
-extern void func_801E5010(void *, s32);
+void playerSetFlags(u16 arg0);
+extern void playerMoveMain(void *, s32);
 
 
-typedef struct func_801EBCC4_StructPos {
+typedef struct playerMoveClimbUpDown_StructPos {
     u8 pad[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
-} func_801EBCC4_StructPos;
+} playerMoveClimbUpDown_StructPos;
 
-typedef struct func_801EBCC4_StructObj {
+typedef struct playerMoveClimbUpDown_StructObj {
     u8 pad[0x2C];
-    func_801EBCC4_StructPos *pos;
-} func_801EBCC4_StructObj;
+    playerMoveClimbUpDown_StructPos *pos;
+} playerMoveClimbUpDown_StructObj;
 
 
-typedef struct func_801EBCC4_StructGlobal {
+typedef struct playerMoveClimbUpDown_StructGlobal {
     u8 pad0[0xE0];
-    func_801EBCC4_StructObj *obj;
+    playerMoveClimbUpDown_StructObj *obj;
     u8 pad1[0x35A - 0xE4];
     u8 kind;
     u8 pad2[0x380 - 0x35B];
@@ -4530,59 +4530,59 @@ typedef struct func_801EBCC4_StructGlobal {
     s32 value;
     u8 pad6[2];
     u16 id;
-} func_801EBCC4_StructGlobal;
+} playerMoveClimbUpDown_StructGlobal;
 
-typedef struct func_801EBCC4_StructAnim {
+typedef struct playerMoveClimbUpDown_StructAnim {
     s32 id;
     u16 frame;
     u16 flags;
     f32 rate;
-} func_801EBCC4_StructAnim;
+} playerMoveClimbUpDown_StructAnim;
 
-typedef struct func_801EBCC4_StructArg2 {
+typedef struct playerMoveClimbUpDown_StructArg2 {
     u8 pad[0x18];
     s16 unk18;
     u8 pad1[2];
-    func_801EBCC4_StructAnim anim;
-} func_801EBCC4_StructArg2;
+    playerMoveClimbUpDown_StructAnim anim;
+} playerMoveClimbUpDown_StructArg2;
 
-typedef struct func_801EBCC4_StructArg0 {
+typedef struct playerMoveClimbUpDown_StructArg0 {
     u8 pad[0x2C];
     s32 flags;
     u8 pad1[0x40 - 0x30];
     f32 x, y, z;
-} func_801EBCC4_StructArg0;
+} playerMoveClimbUpDown_StructArg0;
 
 
 
-#define HH_GLOBAL ((func_801EBCC4_StructGlobal *)D_801BBBF0)
+#define HH_GLOBAL ((playerMoveClimbUpDown_StructGlobal *)gGameWork)
 #define HH_POS (HH_GLOBAL->obj->pos)
 #define HH_ANIM (*(playerMoveJog_Sub *)anim)
 #define HH_BYTE (*(u8 *)&D_8021AFC8)
 
-void func_801EBCC4(arg0, arg1, charData, arg3)
-func_801EBCC4_StructArg0 *arg0;
+void playerMoveClimbUpDown(arg0, arg1, charData, arg3)
+playerMoveClimbUpDown_StructArg0 *arg0;
 s32 arg1;
-func_801EBCC4_StructArg2 *charData;
+playerMoveClimbUpDown_StructArg2 *charData;
 s32 arg3;
 {
     u8 mode;
     Vec3f saved;
     f32 y;
     s32 result;
-    func_801EBCC4_StructPos *pos;
-    func_801EBCC4_StructAnim *anim;
+    playerMoveClimbUpDown_StructPos *pos;
+    playerMoveClimbUpDown_StructAnim *anim;
     f32 vec[3];
     f32 dx, dz;
     s16 saveAngle;
     f32 oldX, oldZ;
 
-    anim = (func_801EBCC4_StructAnim *)((s32)charData + 0x1C);
+    anim = (playerMoveClimbUpDown_StructAnim *)((s32)charData + 0x1C);
     pos = HH_POS;
     saved.x = pos->x;
     saved.y = pos->y;
     saved.z = pos->z;
-    result = func_80010550(arg1, charData);
+    result = motionPlay(arg1, charData);
     mode = *((u8 *)&arg3 + 3);
     HH_POS->x = saved.x;
     HH_POS->y = saved.y;
@@ -4600,7 +4600,7 @@ s32 arg3;
                 anim->frame = 0;
                 anim->flags = 1;
                 anim->rate = 1.0f;
-                func_8013A28C(arg1, HH_ANIM);
+                humanoidSetBodyMotion(arg1, HH_ANIM);
             } else {
                 func_801BF1A0(13);
                 charData->unk18 = 0;
@@ -4612,9 +4612,9 @@ s32 arg3;
                 anim->frame = 0;
                 anim->flags = 0;
                 anim->rate = 1.0f;
-                func_8013A28C(arg1, HH_ANIM);
+                humanoidSetBodyMotion(arg1, HH_ANIM);
                 arg0->flags |= 0x40;
-                func_801E4F60(HH_GLOBAL->id);
+                playerSetFlags(HH_GLOBAL->id);
                 HH_GLOBAL->state = 0;
                 HH_GLOBAL->value = 0;
                 return;
@@ -4632,7 +4632,7 @@ s32 arg3;
             anim->id = 0x0168001F;
             anim->frame = 0;
             anim->rate = 1.0f;
-            func_8013A28C(arg1, HH_ANIM);
+            humanoidSetBodyMotion(arg1, HH_ANIM);
         }
         break;
     case 0x01680020:
@@ -4642,7 +4642,7 @@ s32 arg3;
                 anim->frame = 0;
                 anim->flags = 1;
                 anim->rate = 1.0f;
-                func_8013A28C(arg1, HH_ANIM);
+                humanoidSetBodyMotion(arg1, HH_ANIM);
             } else {
                 func_801BF1A0(13);
                 charData->unk18 = 0;
@@ -4654,9 +4654,9 @@ s32 arg3;
                 anim->frame = 0;
                 anim->flags = 0;
                 anim->rate = 1.0f;
-                func_8013A28C(arg1, HH_ANIM);
+                humanoidSetBodyMotion(arg1, HH_ANIM);
                 arg0->flags |= 0x40;
-                func_801E4F60(HH_GLOBAL->id);
+                playerSetFlags(HH_GLOBAL->id);
                 HH_GLOBAL->state = 0;
                 HH_GLOBAL->value = 0;
             }
@@ -4666,17 +4666,17 @@ s32 arg3;
         HH_BYTE = mode;
         switch (mode) {
         case 1:
-            func_800113D0(arg1, &anim->flags);
-            func_800111E0(arg1, &anim->flags);
+            motionClearHold(arg1, &anim->flags);
+            motionSetLoop(arg1, &anim->flags);
             motionClearReverse(arg1, &anim->flags);
             break;
         case 2:
-            func_800113D0(arg1, &anim->flags);
-            func_800112B0(arg1, &anim->flags);
-            func_800111E0(arg1, &anim->flags);
+            motionClearHold(arg1, &anim->flags);
+            motionSetReverse(arg1, &anim->flags);
+            motionSetLoop(arg1, &anim->flags);
             break;
         case 3:
-            func_801C5A1C((pos = HH_POS)->x, y = pos->y + 16.5, pos->z, func_8001EAD0(HH_POS->angle) * 10.0 + pos->x, y, func_8001EB64(HH_POS->angle) * 10.0 + pos->z);
+            func_801C5A1C((pos = HH_POS)->x, y = pos->y + 16.5, pos->z, mathSinTbl13(HH_POS->angle) * 10.0 + pos->x, y, mathCosTbl13(HH_POS->angle) * 10.0 + pos->z);
             if (anim->flags & 0x10) {
                 anim->flags = 0x10;
             } else {
@@ -4690,41 +4690,41 @@ s32 arg3;
                 anim->id = 0x01680020;
                 anim->frame = 0;
             }
-            func_8013A28C(arg1, HH_ANIM);
+            humanoidSetBodyMotion(arg1, HH_ANIM);
             break;
         default:
-            func_80011258(arg1, (s32)&anim->flags, mode);
-            func_80011380(arg1, &anim->flags);
+            motionClearLoop(arg1, (s32)&anim->flags, mode);
+            motionSetHold(arg1, &anim->flags);
             break;
         }
         break;
     default:
         HH_BYTE = 0;
-        if (func_801C5A1C((pos = HH_POS)->x, y = pos->y + 16.5, pos->z, func_8001EAD0(HH_POS->angle) * 10.0 + pos->x, y, func_8001EB64(HH_POS->angle) * 10.0 + pos->z) != 0) {
+        if (func_801C5A1C((pos = HH_POS)->x, y = pos->y + 16.5, pos->z, mathSinTbl13(HH_POS->angle) * 10.0 + pos->x, y, mathCosTbl13(HH_POS->angle) * 10.0 + pos->z) != 0) {
             vec[0] = HH_GLOBAL->vec.x;
             vec[1] = HH_GLOBAL->vec.y;
             vec[2] = HH_GLOBAL->vec.z;
             switch (HH_GLOBAL->kind) {
             case 27:
-                HH_POS->angle = (s16)(func_8001EF38(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
-                HH_POS->x = func_8001EAD0(HH_POS->angle + 0x1000) * 3.0 + HH_GLOBAL->x;
-                HH_POS->z = func_8001EB64(HH_POS->angle + 0x1000) * 3.0 + HH_GLOBAL->z;
-                func_801E4F60(0);
+                HH_POS->angle = (s16)(mathAtan2Tbl13(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
+                HH_POS->x = mathSinTbl13(HH_POS->angle + 0x1000) * 3.0 + HH_GLOBAL->x;
+                HH_POS->z = mathCosTbl13(HH_POS->angle + 0x1000) * 3.0 + HH_GLOBAL->z;
+                playerSetFlags(0);
                 anim->id = 0x01680020;
                 anim->frame = 0x1D;
                 anim->flags = 2;
                 func_801BF1A0(3);
                 break;
             case 23:
-                HH_POS->angle = (s16)(func_8001EF38(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
-                HH_POS->x = func_8001EAD0(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->x;
-                HH_POS->z = func_8001EB64(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->z;
-                dx = -func_8001EAD0(HH_POS->angle + 0x1000) * 5.0;
-                dz = -func_8001EB64(HH_POS->angle + 0x1000) * 5.0;
-                HH_POS->angle = (s16)(func_8001EF38(-vec[2], vec[0]) + 0x1000) & 0x1FFF;
-                if (func_801C5A1C((pos = HH_POS)->x + dx, pos->y + 16.5, pos->z + dz, func_8001EAD0(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, func_8001EB64(HH_POS->angle) * 10.0 + (pos->z + dz)) != 0) {
+                HH_POS->angle = (s16)(mathAtan2Tbl13(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
+                HH_POS->x = mathSinTbl13(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->x;
+                HH_POS->z = mathCosTbl13(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->z;
+                dx = -mathSinTbl13(HH_POS->angle + 0x1000) * 5.0;
+                dz = -mathCosTbl13(HH_POS->angle + 0x1000) * 5.0;
+                HH_POS->angle = (s16)(mathAtan2Tbl13(-vec[2], vec[0]) + 0x1000) & 0x1FFF;
+                if (func_801C5A1C((pos = HH_POS)->x + dx, pos->y + 16.5, pos->z + dz, mathSinTbl13(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, mathCosTbl13(HH_POS->angle) * 10.0 + (pos->z + dz)) != 0) {
                     if (HH_GLOBAL->kind != 3) {
-                        func_801C5A1C(-(2.0 * func_8001EAD0(HH_POS->angle)) + ((pos = HH_POS)->x + dx), pos->y + 16.5, (pos->z + dz) - 2.0 * func_8001EB64(HH_POS->angle), func_8001EAD0(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, func_8001EB64(HH_POS->angle) * 10.0 + (pos->z + dz));
+                        func_801C5A1C(-(2.0 * mathSinTbl13(HH_POS->angle)) + ((pos = HH_POS)->x + dx), pos->y + 16.5, (pos->z + dz) - 2.0 * mathCosTbl13(HH_POS->angle), mathSinTbl13(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, mathCosTbl13(HH_POS->angle) * 10.0 + (pos->z + dz));
                     }
                 } else {
                     HH_POS->x = oldX;
@@ -4733,7 +4733,7 @@ s32 arg3;
                     anim->id = 0x01680007;
                     anim->frame = 0;
                     anim->flags = 0;
-                    func_8013A28C(arg1, HH_ANIM);
+                    humanoidSetBodyMotion(arg1, HH_ANIM);
                     arg0->flags |= 0x80;
                     HH_GLOBAL->state = 0;
                     HH_GLOBAL->value = 0;
@@ -4741,27 +4741,27 @@ s32 arg3;
                     arg0->x = 0.0f;
                     arg0->y = 0.0f;
                     arg0->z = 0.0f;
-                    func_801E4F60(HH_GLOBAL->id);
+                    playerSetFlags(HH_GLOBAL->id);
                     break;
                 }
-                HH_POS->x = func_8001EAD0(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->x - dx;
-                HH_POS->z = func_8001EB64(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->z - dz;
-                func_801E4F60(0);
+                HH_POS->x = mathSinTbl13(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->x - dx;
+                HH_POS->z = mathCosTbl13(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->z - dz;
+                playerSetFlags(0);
                 anim->id = 0x0168002F;
                 anim->frame = 0x1D;
                 anim->flags = 2;
                 func_801BF1A0(3);
                 break;
             case 28:
-                HH_POS->angle = (s16)(func_8001EF38(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
-                HH_POS->x = func_8001EAD0(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->x;
-                HH_POS->z = func_8001EB64(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->z;
-                dx = -func_8001EAD0(HH_POS->angle + 0x1000) * 5.0;
-                dz = -func_8001EB64(HH_POS->angle + 0x1000) * 5.0;
-                HH_POS->angle = func_8001EF38(-vec[2], vec[0]) & 0x1FFF;
-                if (func_801C5A1C((pos = HH_POS)->x + dx, pos->y + 16.5, pos->z + dz, func_8001EAD0(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, func_8001EB64(HH_POS->angle) * 10.0 + (pos->z + dz)) != 0) {
+                HH_POS->angle = (s16)(mathAtan2Tbl13(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
+                HH_POS->x = mathSinTbl13(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->x;
+                HH_POS->z = mathCosTbl13(HH_POS->angle + 0x1000) * 2.0 + HH_GLOBAL->z;
+                dx = -mathSinTbl13(HH_POS->angle + 0x1000) * 5.0;
+                dz = -mathCosTbl13(HH_POS->angle + 0x1000) * 5.0;
+                HH_POS->angle = mathAtan2Tbl13(-vec[2], vec[0]) & 0x1FFF;
+                if (func_801C5A1C((pos = HH_POS)->x + dx, pos->y + 16.5, pos->z + dz, mathSinTbl13(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, mathCosTbl13(HH_POS->angle) * 10.0 + (pos->z + dz)) != 0) {
                     if (HH_GLOBAL->kind != 3) {
-                        func_801C5A1C(-(2.0 * func_8001EAD0(HH_POS->angle)) + ((pos = HH_POS)->x + dx), pos->y + 16.5, (pos->z + dz) - 2.0 * func_8001EB64(HH_POS->angle), func_8001EAD0(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, func_8001EB64(HH_POS->angle) * 10.0 + (pos->z + dz));
+                        func_801C5A1C(-(2.0 * mathSinTbl13(HH_POS->angle)) + ((pos = HH_POS)->x + dx), pos->y + 16.5, (pos->z + dz) - 2.0 * mathCosTbl13(HH_POS->angle), mathSinTbl13(HH_POS->angle) * 10.0 + (pos->x + dx), pos->y + 16.5, mathCosTbl13(HH_POS->angle) * 10.0 + (pos->z + dz));
                     }
                 } else {
                     HH_POS->x = oldX;
@@ -4770,7 +4770,7 @@ s32 arg3;
                     anim->id = 0x01680007;
                     anim->frame = 0;
                     anim->flags = 0;
-                    func_8013A28C(arg1, HH_ANIM);
+                    humanoidSetBodyMotion(arg1, HH_ANIM);
                     arg0->flags |= 0x80;
                     HH_GLOBAL->state = 0;
                     HH_GLOBAL->value = 0;
@@ -4778,21 +4778,21 @@ s32 arg3;
                     arg0->x = 0.0f;
                     arg0->y = 0.0f;
                     arg0->z = 0.0f;
-                    func_801E4F60(HH_GLOBAL->id);
+                    playerSetFlags(HH_GLOBAL->id);
                     break;
                 }
-                HH_POS->x = func_8001EAD0(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->x - dx;
-                HH_POS->z = func_8001EB64(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->z - dz;
-                func_801E4F60(0);
+                HH_POS->x = mathSinTbl13(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->x - dx;
+                HH_POS->z = mathCosTbl13(HH_POS->angle + 0x1000) * 4.5 + HH_GLOBAL->z - dz;
+                playerSetFlags(0);
                 anim->id = 0x0168002F;
                 anim->frame = 0x1D;
                 anim->flags = 0x12;
                 func_801BF1A0(3);
                 break;
             case 10:
-                HH_POS->angle = (s16)(func_8001EF38(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
-                HH_POS->x = func_8001EAD0(HH_POS->angle + 0x1000) * 5.0 + HH_GLOBAL->x;
-                HH_POS->z = func_8001EB64(HH_POS->angle + 0x1000) * 5.0 + HH_GLOBAL->z;
+                HH_POS->angle = (s16)(mathAtan2Tbl13(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
+                HH_POS->x = mathSinTbl13(HH_POS->angle + 0x1000) * 5.0 + HH_GLOBAL->x;
+                HH_POS->z = mathCosTbl13(HH_POS->angle + 0x1000) * 5.0 + HH_GLOBAL->z;
                 anim->id = 0x0168001E;
                 anim->frame = 0;
                 anim->flags = 0;
@@ -4804,7 +4804,7 @@ s32 arg3;
                 anim->id = 0x01680007;
                 anim->frame = 0;
                 anim->flags = 0;
-                func_8013A28C(arg1, HH_ANIM);
+                humanoidSetBodyMotion(arg1, HH_ANIM);
                 arg0->flags |= 0x80;
                 HH_GLOBAL->state = 0;
                 HH_GLOBAL->value = 0;
@@ -4812,16 +4812,16 @@ s32 arg3;
                 arg0->x = 0.0f;
                 arg0->y = 0.0f;
                 arg0->z = 0.0f;
-                func_801E4F60(HH_GLOBAL->id);
+                playerSetFlags(HH_GLOBAL->id);
                 break;
             }
-            func_8013A28C(arg1, HH_ANIM);
+            humanoidSetBodyMotion(arg1, HH_ANIM);
             arg0->flags &= ~0x40;
             arg0->flags |= 0x80;
             arg0->x = 0.0f;
             arg0->y = 0.0f;
             arg0->z = 0.0f;
-            func_80010550(arg1, charData);
+            motionPlay(arg1, charData);
         } else {
             HH_POS->x = oldX;
             HH_POS->z = oldZ;
@@ -4829,7 +4829,7 @@ s32 arg3;
             anim->id = 0x01680007;
             anim->frame = 0;
             anim->flags = 0;
-            func_8013A28C(arg1, HH_ANIM);
+            humanoidSetBodyMotion(arg1, HH_ANIM);
             arg0->flags |= 0x80;
             HH_GLOBAL->state = 0;
             HH_GLOBAL->value = 0;
@@ -4837,79 +4837,79 @@ s32 arg3;
             arg0->x = 0.0f;
             arg0->y = 0.0f;
             arg0->z = 0.0f;
-            func_801E4F60(HH_GLOBAL->id);
+            playerSetFlags(HH_GLOBAL->id);
         }
         break;
     }
     if (!(HH_GLOBAL->flags & 0x40)) {
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }
 #undef HH_GLOBAL
 #undef HH_POS
 #undef HH_ANIM
 #undef HH_BYTE
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8021AFC8
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80011258
-#undef func_800112B0
+#undef motionPlay
+#undef motionClearLoop
+#undef motionSetReverse
 #undef motionClearReverse
-#undef func_80011380
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
+#undef motionSetHold
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
-#undef func_801E5010
+#undef playerSetFlags
+#undef playerMoveMain
 #undef playerMoveJog_Sub
-#undef func_801EBCC4_StructAnim
-#undef func_801EBCC4_StructArg0
-#undef func_801EBCC4_StructArg2
-#undef func_801EBCC4_StructGlobal
-#undef func_801EBCC4_StructObj
-#undef func_801EBCC4_StructPos
-#define D_801BBBF0 D_801BBBF0__func_801EBCC4
-#define D_8021AFC8 D_8021AFC8__func_801EBCC4
+#undef playerMoveClimbUpDown_StructAnim
+#undef playerMoveClimbUpDown_StructArg0
+#undef playerMoveClimbUpDown_StructArg2
+#undef playerMoveClimbUpDown_StructGlobal
+#undef playerMoveClimbUpDown_StructObj
+#undef playerMoveClimbUpDown_StructPos
+#define gGameWork gGameWork__playerMoveClimbUpDown
+#define D_8021AFC8 D_8021AFC8__playerMoveClimbUpDown
 #define HH_ANIM (*(playerMoveJog_Sub *)anim)
 #define HH_BYTE (*(u8 *)&D_8021AFC8)
-#define HH_GLOBAL ((func_801EBCC4_StructGlobal *)D_801BBBF0)
+#define HH_GLOBAL ((playerMoveClimbUpDown_StructGlobal *)gGameWork)
 #define HH_POS (HH_GLOBAL->obj->pos)
-#define gobjSetMidProc gobjSetMidProc__func_801EBCC4
-#define func_80010550 func_80010550__func_801EBCC4
-#define func_80011258 func_80011258__func_801EBCC4
-#define func_800112B0 func_800112B0__func_801EBCC4
-#define motionClearReverse motionClearReverse__func_801EBCC4
-#define func_80011380 func_80011380__func_801EBCC4
-#define func_800113D0 func_800113D0__func_801EBCC4
-#define func_8001EF38 func_8001EF38__func_801EBCC4
-#define func_8013A28C func_8013A28C__func_801EBCC4
-#define func_801BF1A0 func_801BF1A0__func_801EBCC4
-#define func_801C5A1C func_801C5A1C__func_801EBCC4
-#define func_801E4F60 func_801E4F60__func_801EBCC4
-#define func_801E5010 func_801E5010__func_801EBCC4
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801EBCC4
+#define gobjSetMidProc gobjSetMidProc__playerMoveClimbUpDown
+#define motionPlay motionPlay__playerMoveClimbUpDown
+#define motionClearLoop motionClearLoop__playerMoveClimbUpDown
+#define motionSetReverse motionSetReverse__playerMoveClimbUpDown
+#define motionClearReverse motionClearReverse__playerMoveClimbUpDown
+#define motionSetHold motionSetHold__playerMoveClimbUpDown
+#define motionClearHold motionClearHold__playerMoveClimbUpDown
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveClimbUpDown
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveClimbUpDown
+#define func_801BF1A0 func_801BF1A0__playerMoveClimbUpDown
+#define func_801C5A1C func_801C5A1C__playerMoveClimbUpDown
+#define playerSetFlags playerSetFlags__playerMoveClimbUpDown
+#define playerMoveMain playerMoveMain__playerMoveClimbUpDown
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveClimbUpDown
 #undef HH_GLOBAL
 #undef HH_POS
 #undef HH_ANIM
 #undef HH_BYTE
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8021AFC8
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80011258
-#undef func_800112B0
+#undef motionPlay
+#undef motionClearLoop
+#undef motionSetReverse
 #undef motionClearReverse
-#undef func_80011380
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
+#undef motionSetHold
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
-#undef func_801E5010
+#undef playerSetFlags
+#undef playerMoveMain
 #undef playerMoveJog_Sub
 
 extern playerResumeEnd_Table D_80216B90;
@@ -4917,8 +4917,8 @@ extern playerResumeEnd_Table D_80216B90;
 extern u8 D_80216C0C;
 
 #define D_80216B90 D_80216B90__playerMoveClimbExit
-#define func_80011140 func_80011140__playerMoveClimbExit
-#define func_8013A28C func_8013A28C__playerMoveClimbExit
+#define motionBlendToAll motionBlendToAll__playerMoveClimbExit
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveClimbExit
 #define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveClimbExit
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveClimbExit
 #define playerMoveTurnAround_Arg2 playerMoveTurnAround_Arg2__playerMoveClimbExit
@@ -4930,14 +4930,14 @@ typedef struct playerResumeEnd_Table {
     s32 unk8;
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -4984,13 +4984,13 @@ l7:
         }
         s->unk4 = 0;
         s->unk6 = 0;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)s);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)s);
         D_80216C0C = 0;
     }
     return;
 l21:
     if (a3 != 0) {
-        func_80011140(arg1, data, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
+        motionBlendToAll(arg1, data, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
         arg0->unk2C |= 0x80;
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
@@ -5002,24 +5002,24 @@ lelse:
     s->unk0 = 0x1680007;
     s->unk4 = 0;
     s->unk6 = 0;
-    func_8013A28C(arg1, *(playerMoveJog_Sub *)s);
+    humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)s);
     arg0->unk40 = 0.0f;
     arg0->unk2C |= 0x80;
     arg0->unk48 = 0.0f;
     D_80216C0C = 0;
 }
 #undef D_80216B90
-#undef func_80011140
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef humanoidSetBodyMotion
 #undef playerMoveJog_Arg0
 #undef playerMoveJog_Sub
 #undef playerMoveTurnAround_Arg2
 #undef playerMoveTurnAround_Sub
 #undef playerResumeEnd_Table
 
-#define D_801BBBF0 D_801BBBF0__playerMoveTurnAround
-#define func_80010550 func_80010550__playerMoveTurnAround
-#define func_8013A28C func_8013A28C__playerMoveTurnAround
+#define gGameWork gGameWork__playerMoveTurnAround
+#define motionPlay motionPlay__playerMoveTurnAround
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveTurnAround
 #define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveTurnAround
 #define playerMoveJog_Inner playerMoveJog_Inner__playerMoveTurnAround
 #define playerMoveJog_Outer playerMoveJog_Outer__playerMoveTurnAround
@@ -5041,8 +5041,8 @@ typedef struct playerTestFlag20Or880_Struct {
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
 } playerTestFlag20Or880_Struct;
-extern playerTestFlag20Or880_Struct D_801BBBF0;
-extern s32 func_80010550(s32, void *);
+extern playerTestFlag20Or880_Struct gGameWork;
+extern s32 motionPlay(s32, void *);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -5083,7 +5083,7 @@ typedef struct playerMoveTurnAround_Arg2 {
     playerMoveTurnAround_Sub unk1C;
 } playerMoveTurnAround_Arg2;
 
-extern void func_8013A28C();
+extern void humanoidSetBodyMotion();
 void playerMoveTurnAround(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveTurnAround_Arg2 *arg2, u16 arg3)
 {
     playerMoveTurnAround_Sub *temp;
@@ -5098,26 +5098,26 @@ void playerMoveTurnAround(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveTurnArou
             temp->unk0 = 0x0168003E;
             temp->unk4 = 0;
             temp->unk6 = 0;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)temp);
-            inner = ((playerMoveTurnAround_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)temp);
+            inner = ((playerMoveTurnAround_StructGlobal *)&gGameWork)->unkE0->unk2C;
             inner->unk12 = inner->unk12 + 0x1000;
-            inner = ((playerMoveTurnAround_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
+            inner = ((playerMoveTurnAround_StructGlobal *)&gGameWork)->unkE0->unk2C;
             inner->unk12 = inner->unk12 & 0x1FFF;
-            func_80010550(arg1, arg2);
+            motionPlay(arg1, arg2);
         }
     } else {
         temp->unk0 = 0x01680022;
         temp->unk4 = 0;
         temp->unk6 = 0;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)temp);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)temp);
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
         arg0->unk2C |= 0x80;
     }
 }
-#undef D_801BBBF0
-#undef func_80010550
-#undef func_8013A28C
+#undef gGameWork
+#undef motionPlay
+#undef humanoidSetBodyMotion
 #undef playerMoveJog_Arg0
 #undef playerMoveJog_Inner
 #undef playerMoveJog_Outer
@@ -5141,29 +5141,29 @@ typedef struct playerMoveIdleKeepPos_StructGlobal {
     u8 pad2[0x230 - 0xE4];
     u8 flag;
 } playerMoveIdleKeepPos_StructGlobal;
-extern s32 func_80010550(s32, void *);
+extern s32 motionPlay(s32, void *);
 extern void playerMoveIdle(s32, s32, void *, u16);
 
-extern u8 D_801BBBF0__playerMoveIdleKeepPos[];
+extern u8 gGameWork__playerMoveIdleKeepPos[];
 
-#define FUNC_801ED1F4_G ((playerMoveIdleKeepPos_StructGlobal *)D_801BBBF0__playerMoveIdleKeepPos)
+#define FUNC_801ED1F4_G ((playerMoveIdleKeepPos_StructGlobal *)gGameWork__playerMoveIdleKeepPos)
 
 #undef FUNC_801ED1F4_G
-#define D_801BBBF0 D_801BBBF0__playerMoveIdleKeepPos
-#define func_8013A28C func_8013A28C__playerMoveIdleKeepPos
+#define gGameWork gGameWork__playerMoveIdleKeepPos
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveIdleKeepPos
 #define playerMoveIdle playerMoveIdle__playerMoveIdleKeepPos
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveIdleKeepPos
 #define playerMoveIdleKeepPos_StructGlobal playerMoveIdleKeepPos_StructGlobal__playerMoveIdleKeepPos
 #define playerMoveIdleKeepPos_StructObj playerMoveIdleKeepPos_StructObj__playerMoveIdleKeepPos
 #define playerMoveIdleKeepPos_StructPos playerMoveIdleKeepPos_StructPos__playerMoveIdleKeepPos
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void playerMoveIdle(s32, s32, void *, u16);
 
 
@@ -5182,7 +5182,7 @@ typedef struct playerMoveIdleKeepPos_StructGlobal {
     u8 flag;
 } playerMoveIdleKeepPos_StructGlobal;
 
-#define FUNC_801ED1F4_G ((playerMoveIdleKeepPos_StructGlobal *)&D_801BBBF0)
+#define FUNC_801ED1F4_G ((playerMoveIdleKeepPos_StructGlobal *)&gGameWork)
 
 void playerMoveIdleKeepPos(s32 arg0, s32 arg1, u8 *arg2) {
     Vec3f saved;
@@ -5195,7 +5195,7 @@ void playerMoveIdleKeepPos(s32 arg0, s32 arg1, u8 *arg2) {
     saved.x = cur->x;
     saved.y = cur->y;
     saved.z = cur->z;
-    result = func_80010550(arg1, arg2);
+    result = motionPlay(arg1, arg2);
     FUNC_801ED1F4_G->obj->pos->x = saved.x;
     FUNC_801ED1F4_G->obj->pos->y = saved.y;
     FUNC_801ED1F4_G->obj->pos->z = saved.z;
@@ -5204,31 +5204,31 @@ void playerMoveIdleKeepPos(s32 arg0, s32 arg1, u8 *arg2) {
     *(s16 *)(state + 0x22) = 0;
     state += 0x1C;
     anim = (playerMoveJog_Sub *)state;
-    func_8013A28C(arg1, *anim);
+    humanoidSetBodyMotion(arg1, *anim);
     playerMoveIdle(arg0, arg1, arg2, result);
 }
 
 #undef FUNC_801ED1F4_G
-#undef D_801BBBF0
-#undef func_8013A28C
+#undef gGameWork
+#undef humanoidSetBodyMotion
 #undef playerMoveIdle
 #undef playerMoveJog_Sub
 #undef playerMoveIdleKeepPos_StructGlobal
 #undef playerMoveIdleKeepPos_StructObj
 #undef playerMoveIdleKeepPos_StructPos
-#define FUNC_801ED1F4_G ((playerMoveIdleKeepPos_StructGlobal *)D_801BBBF0__playerMoveIdleKeepPos)
+#define FUNC_801ED1F4_G ((playerMoveIdleKeepPos_StructGlobal *)gGameWork__playerMoveIdleKeepPos)
 
 #undef FUNC_801ED1F4_G
 
-#define D_801BBBF0 D_801BBBF0__func_801ED2D4
-#define gobjSetMidProc gobjSetMidProc__func_801ED2D4
-#define func_800113D0 func_800113D0__func_801ED2D4
-#define func_8001EF38 func_8001EF38__func_801ED2D4
-#define func_8013A28C func_8013A28C__func_801ED2D4
-#define func_801E4F60 func_801E4F60__func_801ED2D4
-#define func_801E5010 func_801E5010__func_801ED2D4
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801ED2D4
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerMoveFaceWall
+#define gobjSetMidProc gobjSetMidProc__playerMoveFaceWall
+#define motionClearHold motionClearHold__playerMoveFaceWall
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveFaceWall
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveFaceWall
+#define playerSetFlags playerSetFlags__playerMoveFaceWall
+#define playerMoveMain playerMoveMain__playerMoveFaceWall
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveFaceWall
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, s32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -5236,23 +5236,23 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-void func_801E4F60(u16 arg0);
-extern void func_801E5010(void *, s32);
+void playerSetFlags(u16 arg0);
+extern void playerMoveMain(void *, s32);
 
 
-typedef struct func_801ED2D4_StructPos {
+typedef struct playerMoveFaceWall_StructPos {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad1[2];
     s16 angle;
-} func_801ED2D4_StructPos;
-typedef struct func_801ED2D4_StructOuter {
+} playerMoveFaceWall_StructPos;
+typedef struct playerMoveFaceWall_StructOuter {
     u8 pad[0x2C];
-    func_801ED2D4_StructPos *pos;
-} func_801ED2D4_StructOuter;
-typedef struct func_801ED2D4_StructGlobal {
+    playerMoveFaceWall_StructPos *pos;
+} playerMoveFaceWall_StructOuter;
+typedef struct playerMoveFaceWall_StructGlobal {
     u8 pad0[0xE0];
-    func_801ED2D4_StructOuter *obj;
+    playerMoveFaceWall_StructOuter *obj;
     u8 pad1[0xEE4-0xE4];
     f32 x, y, z;
     u16 flags;
@@ -5262,96 +5262,96 @@ typedef struct func_801ED2D4_StructGlobal {
     s32 unkEF8;
     u8 pad4[2];
     u16 unkEFE;
-} func_801ED2D4_StructGlobal;
-typedef struct func_801ED2D4_StructObj {
+} playerMoveFaceWall_StructGlobal;
+typedef struct playerMoveFaceWall_StructObj {
     u8 pad0[0x2C];
     s32 flags;
     u8 pad1[0x10];
     f32 x, y, z;
-} func_801ED2D4_StructObj;
-typedef union func_801ED2D4_StructAnim {
-    struct func_801ED2D4_StructAnimFields {
+} playerMoveFaceWall_StructObj;
+typedef union playerMoveFaceWall_StructAnim {
+    struct playerMoveFaceWall_StructAnimFields {
         s32 unk0;
         s16 unk4;
         u16 unk6;
         f32 unk8;
     } f;
     playerMoveJog_Sub all;
-} func_801ED2D4_StructAnim;
-typedef struct func_801ED2D4_StructArg {
+} playerMoveFaceWall_StructAnim;
+typedef struct playerMoveFaceWall_StructArg {
     u8 pad[0x18];
     s16 unk18;
     u8 pad1[2];
-    func_801ED2D4_StructAnim anim;
-} func_801ED2D4_StructArg;
-typedef union func_801ED2D4_StructAddress {
+    playerMoveFaceWall_StructAnim anim;
+} playerMoveFaceWall_StructArg;
+typedef union playerMoveFaceWall_StructAddress {
     u32 address;
-    func_801ED2D4_StructAnim *anim;
-} func_801ED2D4_StructAddress;
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
-#define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
+    playerMoveFaceWall_StructAnim *anim;
+} playerMoveFaceWall_StructAddress;
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
+#define G ((playerMoveFaceWall_StructGlobal *)&gGameWork)
 #define FLAGS(p) (*(u16 *)&(p)->f.unk4 + 0)
 #define FP(p) (&(p)->f.unk6)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef FP
 #undef G
 #undef gobjSetMidProc
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801E4F60
-#undef func_801E5010
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef playerSetFlags
+#undef playerMoveMain
 #undef playerMoveJog_Sub
-#define D_801BBBF0 D_801BBBF0__func_801ED2D4_d976d1f8
-#define gobjSetMidProc gobjSetMidProc__func_801ED2D4_d976d1f8
-#define func_800113D0 func_800113D0__func_801ED2D4_d976d1f8
-#define func_8001EF38 func_8001EF38__func_801ED2D4_d976d1f8
-#define func_8013A28C func_8013A28C__func_801ED2D4_d976d1f8
-#define func_801E4F60 func_801E4F60__func_801ED2D4_d976d1f8
-#define func_801E5010 func_801E5010__func_801ED2D4_d976d1f8
-#define func_801E5010_Anim func_801E5010_Anim__func_801ED2D4_d976d1f8
-#define func_801E5010_Arg0 func_801E5010_Arg0__func_801ED2D4_d976d1f8
-#define func_801E5010_Data func_801E5010_Data__func_801ED2D4_d976d1f8
-#define func_801E5010_Stick func_801E5010_Stick__func_801ED2D4_d976d1f8
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801ED2D4_d976d1f8
-#define func_801ED2D4_StructAnim func_801ED2D4_StructAnim__func_801ED2D4_d976d1f8
-#define func_801ED2D4_StructArg func_801ED2D4_StructArg__func_801ED2D4_d976d1f8
-#define func_801ED2D4_StructGlobal func_801ED2D4_StructGlobal__func_801ED2D4_d976d1f8
-#define func_801ED2D4_StructObj func_801ED2D4_StructObj__func_801ED2D4_d976d1f8
-#define func_801ED2D4_StructOuter func_801ED2D4_StructOuter__func_801ED2D4_d976d1f8
-#define func_801ED2D4_StructPos func_801ED2D4_StructPos__func_801ED2D4_d976d1f8
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerMoveFaceWall_d976d1f8
+#define gobjSetMidProc gobjSetMidProc__playerMoveFaceWall_d976d1f8
+#define motionClearHold motionClearHold__playerMoveFaceWall_d976d1f8
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveFaceWall_d976d1f8
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveFaceWall_d976d1f8
+#define playerSetFlags playerSetFlags__playerMoveFaceWall_d976d1f8
+#define playerMoveMain playerMoveMain__playerMoveFaceWall_d976d1f8
+#define playerMoveMain_Anim playerMoveMain_Anim__playerMoveFaceWall_d976d1f8
+#define playerMoveMain_Arg0 playerMoveMain_Arg0__playerMoveFaceWall_d976d1f8
+#define playerMoveMain_Data playerMoveMain_Data__playerMoveFaceWall_d976d1f8
+#define playerMoveMain_Stick playerMoveMain_Stick__playerMoveFaceWall_d976d1f8
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveFaceWall_d976d1f8
+#define playerMoveFaceWall_StructAnim playerMoveFaceWall_StructAnim__playerMoveFaceWall_d976d1f8
+#define playerMoveFaceWall_StructArg playerMoveFaceWall_StructArg__playerMoveFaceWall_d976d1f8
+#define playerMoveFaceWall_StructGlobal playerMoveFaceWall_StructGlobal__playerMoveFaceWall_d976d1f8
+#define playerMoveFaceWall_StructObj playerMoveFaceWall_StructObj__playerMoveFaceWall_d976d1f8
+#define playerMoveFaceWall_StructOuter playerMoveFaceWall_StructOuter__playerMoveFaceWall_d976d1f8
+#define playerMoveFaceWall_StructPos playerMoveFaceWall_StructPos__playerMoveFaceWall_d976d1f8
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-void func_801E4F60(u16 arg0);
-typedef struct func_801E5010_Anim {
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+void playerSetFlags(u16 arg0);
+typedef struct playerMoveMain_Anim {
     u32 unk0;
     u16 unk4;
     s16 unk6;
     f32 unk8;
-} func_801E5010_Anim;
-typedef struct func_801E5010_Data {
+} playerMoveMain_Anim;
+typedef struct playerMoveMain_Data {
     u8 pad[0x1C];
-    func_801E5010_Anim anim;
-} func_801E5010_Data;
-typedef struct func_801E5010_Stick {
+    playerMoveMain_Anim anim;
+} playerMoveMain_Data;
+typedef struct playerMoveMain_Stick {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_801E5010_Stick;
-typedef struct func_801E5010_Arg0 {
+} playerMoveMain_Stick;
+typedef struct playerMoveMain_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -5360,27 +5360,27 @@ typedef struct func_801E5010_Arg0 {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x5C - 0x4C];
-    func_801E5010_Data *unk5C;
+    playerMoveMain_Data *unk5C;
     u8 pad60[0x68 - 0x60];
-    func_801E5010_Stick *unk68;
-} func_801E5010_Arg0;
-void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1);
+    playerMoveMain_Stick *unk68;
+} playerMoveMain_Arg0;
+void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1);
 
 #undef G
 
-typedef struct func_801ED2D4_StructPos {
+typedef struct playerMoveFaceWall_StructPos {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad1[2];
     s16 angle;
-} func_801ED2D4_StructPos;
-typedef struct func_801ED2D4_StructOuter {
+} playerMoveFaceWall_StructPos;
+typedef struct playerMoveFaceWall_StructOuter {
     u8 pad[0x2C];
-    func_801ED2D4_StructPos *pos;
-} func_801ED2D4_StructOuter;
-typedef struct func_801ED2D4_StructGlobal {
+    playerMoveFaceWall_StructPos *pos;
+} playerMoveFaceWall_StructOuter;
+typedef struct playerMoveFaceWall_StructGlobal {
     u8 pad0[0xE0];
-    func_801ED2D4_StructOuter *obj;
+    playerMoveFaceWall_StructOuter *obj;
     u8 pad1[0xEE4-0xE4];
     f32 x, y, z;
     u16 flags;
@@ -5390,14 +5390,14 @@ typedef struct func_801ED2D4_StructGlobal {
     s32 unkEF8;
     u8 pad4[2];
     u16 unkEFE;
-} func_801ED2D4_StructGlobal;
-typedef struct func_801ED2D4_StructObj {
+} playerMoveFaceWall_StructGlobal;
+typedef struct playerMoveFaceWall_StructObj {
     u8 pad0[0x2C];
     s32 flags;
     u8 pad1[0x10];
     f32 x, y, z;
-} func_801ED2D4_StructObj;
-typedef union func_801ED2D4_StructAnim {
+} playerMoveFaceWall_StructObj;
+typedef union playerMoveFaceWall_StructAnim {
     struct {
         s32 unk0;
         s16 unk4;
@@ -5405,21 +5405,21 @@ typedef union func_801ED2D4_StructAnim {
         f32 unk8;
     } f;
     playerMoveJog_Sub all;
-} func_801ED2D4_StructAnim;
-typedef struct func_801ED2D4_StructArg {
+} playerMoveFaceWall_StructAnim;
+typedef struct playerMoveFaceWall_StructArg {
     u8 pad[0x18];
     s16 unk18;
     u8 pad1[2];
-    func_801ED2D4_StructAnim anim;
-} func_801ED2D4_StructArg;
-#define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
+    playerMoveFaceWall_StructAnim anim;
+} playerMoveFaceWall_StructArg;
+#define G ((playerMoveFaceWall_StructGlobal *)&gGameWork)
 #define FP(p) (&(p)->f.unk6)
 
-void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
+void playerMoveFaceWall(playerMoveFaceWall_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
 {
     f32 saved[4];
-    func_801ED2D4_StructAnim *p;
-    func_801ED2D4_StructPos *pos;
+    playerMoveFaceWall_StructAnim *p;
+    playerMoveFaceWall_StructPos *pos;
     f32 sinAngle;
     f32 cosAngle;
     f32 vec[3];
@@ -5430,8 +5430,8 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
     saved[0] = pos->x;
     saved[1] = pos->y;
     saved[2] = pos->z;
-    result = func_80010550(arg1, (void *)arg2);
-    p = (func_801ED2D4_StructAnim *)(((u32)arg2 + 28) & 0xFFFFFFFF);
+    result = motionPlay(arg1, (void *)arg2);
+    p = (playerMoveFaceWall_StructAnim *)(((u32)arg2 + 28) & 0xFFFFFFFF);
     flags = arg3;
     G->obj->pos->x = saved[0];
     G->obj->pos->y = saved[1];
@@ -5443,13 +5443,13 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
             if (G->mode == 0x2A) p->f.unk0 = 0x1680019;
             else p->f.unk0 = 0x1680030;
             p->f.unk4 = 0;
-            func_8013A28C(arg1, p->all);
+            humanoidSetBodyMotion(arg1, p->all);
         }
         break;
     case 0x168001A:
     case 0x168001D:
         if (result) {
-            ((func_801ED2D4_StructArg *)arg2)->unk18 = 0;
+            ((playerMoveFaceWall_StructArg *)arg2)->unk18 = 0;
             G->flags &= ~0x40;
             input->x = 0.0f;
             input->y = 0.0f;
@@ -5459,9 +5459,9 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
             p->f.unk4 = 0;
             *FP(p) = 0;
             p->f.unk8 = 1.0f;
-            func_8013A28C(arg1, p->all);
+            humanoidSetBodyMotion(arg1, p->all);
             input->flags |= 0x40;
-            func_801E4F60(G->unkEFE);
+            playerSetFlags(G->unkEFE);
             G->mode = 0;
             G->unkEF8 = 0;
         }
@@ -5477,14 +5477,14 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
                 p->f.unk4 = 0;
                 if (flags & 0x10) *FP(p) = flags & ~0x10;
                 else *FP(p) = flags | 0x10;
-                func_8013A28C(arg1, p->all);
+                humanoidSetBodyMotion(arg1, p->all);
             } else {
                 p->f.unk4 = 0;
-                func_800113D0(arg1, FP(p));
+                motionClearHold(arg1, FP(p));
                 flags = *FP(p);
                 if (flags & 0x10) *FP(p) = flags & ~0x10;
                 else *FP(p) = flags | 0x10;
-                func_8013A28C(arg1, p->all);
+                humanoidSetBodyMotion(arg1, p->all);
             }
         } else if (flags == 3) {
             D_80011258(arg1, FP(p));
@@ -5496,11 +5496,11 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
         p->f.unk4 = 0;
         *FP(p) = 0x10;
         p->f.unk8 = (0.4f);
-        func_8013A28C(arg1, p->all);
+        humanoidSetBodyMotion(arg1, p->all);
         if (G->mode != 0x2A) {
-            sinAngle = func_8001EAD0(G->obj->pos->angle);
+            sinAngle = mathSinTbl13(G->obj->pos->angle);
             G->obj->pos->x = G->obj->pos->x + sinAngle * 5.0;
-            cosAngle = func_8001EB64(G->obj->pos->angle);
+            cosAngle = mathCosTbl13(G->obj->pos->angle);
             G->obj->pos->z = G->obj->pos->z + cosAngle * 5.0;
         }
         input->flags &= ~0x40;
@@ -5511,83 +5511,83 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
         vec[0] = G->x;
         vec[1] = G->y;
         vec[2] = G->z;
-        G->obj->pos->angle = (s16)(func_8001EF38(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
-        func_80010550(arg1, (void *)arg2);
+        G->obj->pos->angle = (s16)(mathAtan2Tbl13(-vec[2], vec[0]) + 0x1800) & 0x1FFF;
+        motionPlay(arg1, (void *)arg2);
         break;
     }
     }
-    if (!(G->flags & 0x40)) gobjSetMidProc(input, func_801E5010);
+    if (!(G->flags & 0x40)) gobjSetMidProc(input, playerMoveMain);
 }
 #undef FP
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801E4F60
-#undef func_801E5010
-#undef func_801E5010_Anim
-#undef func_801E5010_Arg0
-#undef func_801E5010_Data
-#undef func_801E5010_Stick
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef playerSetFlags
+#undef playerMoveMain
+#undef playerMoveMain_Anim
+#undef playerMoveMain_Arg0
+#undef playerMoveMain_Data
+#undef playerMoveMain_Stick
 #undef playerMoveJog_Sub
-#undef func_801ED2D4_StructAnim
-#undef func_801ED2D4_StructArg
-#undef func_801ED2D4_StructGlobal
-#undef func_801ED2D4_StructObj
-#undef func_801ED2D4_StructOuter
-#undef func_801ED2D4_StructPos
-#define D_801BBBF0 D_801BBBF0__func_801ED2D4
+#undef playerMoveFaceWall_StructAnim
+#undef playerMoveFaceWall_StructArg
+#undef playerMoveFaceWall_StructGlobal
+#undef playerMoveFaceWall_StructObj
+#undef playerMoveFaceWall_StructOuter
+#undef playerMoveFaceWall_StructPos
+#define gGameWork gGameWork__playerMoveFaceWall
 #define FP(p) (&(p)->f.unk6)
-#define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
-#define gobjSetMidProc gobjSetMidProc__func_801ED2D4
-#define func_800113D0 func_800113D0__func_801ED2D4
-#define func_8001EF38 func_8001EF38__func_801ED2D4
-#define func_8013A28C func_8013A28C__func_801ED2D4
-#define func_801E4F60 func_801E4F60__func_801ED2D4
-#define func_801E5010 func_801E5010__func_801ED2D4
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801ED2D4
+#define G ((playerMoveFaceWall_StructGlobal *)&gGameWork)
+#define gobjSetMidProc gobjSetMidProc__playerMoveFaceWall
+#define motionClearHold motionClearHold__playerMoveFaceWall
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveFaceWall
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveFaceWall
+#define playerSetFlags playerSetFlags__playerMoveFaceWall
+#define playerMoveMain playerMoveMain__playerMoveFaceWall
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveFaceWall
 #undef G
 #undef FLAGS
 #undef FP
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_8013A28C
-#undef func_801E4F60
-#undef func_801E5010
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
+#undef playerSetFlags
+#undef playerMoveMain
 #undef playerMoveJog_Sub
 
-#define D_801BBBF0 D_801BBBF0__func_801ED72C
-#define D_80216B90 D_80216B90__func_801ED72C
-#define D_8021AFB4 D_8021AFB4__func_801ED72C
-#define D_8021AFB8 D_8021AFB8__func_801ED72C
-#define D_8021AFBC D_8021AFBC__func_801ED72C
-#define D_8021AFC0 D_8021AFC0__func_801ED72C
-#define func_80011140 func_80011140__func_801ED72C
-#define func_8001EF38 func_8001EF38__func_801ED72C
-#define func_8013A28C func_8013A28C__func_801ED72C
-#define func_801BF1A0 func_801BF1A0__func_801ED72C
-#define func_801C5A1C func_801C5A1C__func_801ED72C
-#define func_801E4F60 func_801E4F60__func_801ED72C
-#define playerMoveJog_Sub playerMoveJog_Sub__func_801ED72C
-#define playerMoveJumpForward_G playerMoveJumpForward_G__func_801ED72C
-#define playerMoveJumpUp_G playerMoveJumpUp_G__func_801ED72C
-#define playerMoveJumpUp_In playerMoveJumpUp_In__func_801ED72C
-#define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__func_801ED72C
-#define playerResumeEnd_Table playerResumeEnd_Table__func_801ED72C
-#define playerEaseToPointStep playerEaseToPointStep__func_801ED72C
-#define playerFireShot_In playerFireShot_In__func_801ED72C
-#define playerFireShot_Obj playerFireShot_Obj__func_801ED72C
-#define playerFireShot_Struct playerFireShot_Struct__func_801ED72C
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define gGameWork gGameWork__playerMoveClimbStep
+#define D_80216B90 D_80216B90__playerMoveClimbStep
+#define D_8021AFB4 D_8021AFB4__playerMoveClimbStep
+#define D_8021AFB8 D_8021AFB8__playerMoveClimbStep
+#define D_8021AFBC D_8021AFBC__playerMoveClimbStep
+#define D_8021AFC0 D_8021AFC0__playerMoveClimbStep
+#define motionBlendToAll motionBlendToAll__playerMoveClimbStep
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveClimbStep
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveClimbStep
+#define func_801BF1A0 func_801BF1A0__playerMoveClimbStep
+#define func_801C5A1C func_801C5A1C__playerMoveClimbStep
+#define playerSetFlags playerSetFlags__playerMoveClimbStep
+#define playerMoveJog_Sub playerMoveJog_Sub__playerMoveClimbStep
+#define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveClimbStep
+#define playerMoveJumpUp_G playerMoveJumpUp_G__playerMoveClimbStep
+#define playerMoveJumpUp_In playerMoveJumpUp_In__playerMoveClimbStep
+#define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__playerMoveClimbStep
+#define playerResumeEnd_Table playerResumeEnd_Table__playerMoveClimbStep
+#define playerEaseToPointStep playerEaseToPointStep__playerMoveClimbStep
+#define playerFireShot_In playerFireShot_In__playerMoveClimbStep
+#define playerFireShot_Obj playerFireShot_Obj__playerMoveClimbStep
+#define playerFireShot_Struct playerFireShot_Struct__playerMoveClimbStep
+#define G ((playerFireShot_Struct *)&gGameWork)
 #define p (G->unkE0->unk2C)
 #define FLAGS(p) (*(u16 *)&(p)->f.unk4 + 0)
 #define P G.obj->pos
 #define SUBV (*(playerMoveJog_Sub *)sub)
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define g ((playerMoveJumpForward_G *)&gGameWork)
+extern u8 gGameWork[];
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
@@ -5601,7 +5601,7 @@ extern s16 D_8021AFC0;
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 typedef struct playerMoveJumpUp_In {
     u8 pad0[4];
     f32 unk4;
@@ -5638,7 +5638,7 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -5647,12 +5647,12 @@ typedef struct playerMoveJog_Sub {
     f32 unk8;
 } playerMoveJog_Sub;
 #define SUBV (*(playerMoveJog_Sub *)sub)
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern s32 func_8001EF38(f32, f32);
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJumpUp_G {
     u8 pad0[0xE0];
     playerMoveJumpUp_Mid *unkE0;
@@ -5680,26 +5680,26 @@ typedef struct playerMoveJumpUp_G {
 #undef P
 #undef G
 #undef SUBV
-typedef struct func_801ED72C_StructA {
+typedef struct playerMoveClimbStep_StructA {
     u8 pad[0x2C]; u32 flags; u8 pad2[0x10];
     f32 x, y, z; u8 pad3[8]; s32 unk54;
-} func_801ED72C_StructA;
-typedef union func_801ED72C_StructSub {
+} playerMoveClimbStep_StructA;
+typedef union playerMoveClimbStep_StructSub {
     struct { u32 id; s16 frame; u16 flags; f32 speed; } fields;
     playerMoveJog_Sub value;
-} func_801ED72C_StructSub;
-typedef struct func_801ED72C_StructB {
-    u8 pad[0x1C]; func_801ED72C_StructSub anim;
-} func_801ED72C_StructB;
-#define g ((playerMoveJumpUp_G *)D_801BBBF0)
+} playerMoveClimbStep_StructSub;
+typedef struct playerMoveClimbStep_StructB {
+    u8 pad[0x1C]; playerMoveClimbStep_StructSub anim;
+} playerMoveClimbStep_StructB;
+#define g ((playerMoveJumpUp_G *)gGameWork)
 #define P (g->unkE0->unk2C)
 #define SUBV(v) ((v)->value)
 #define FLAGS g->unkEF0
-#define LAST (*(u16 *)(D_801BBBF0 + 0xEFE))
+#define LAST (*(u16 *)(gGameWork + 0xEFE))
 extern void playerEaseToPointStep(f32, f32, f32, f32, s16);
 
-s32 func_801ED72C(func_801ED72C_StructA *arg0, s32 arg1, func_801ED72C_StructB *arg2, u16 arg3) {
-    func_801ED72C_StructSub *sub;
+s32 playerMoveClimbStep(playerMoveClimbStep_StructA *arg0, s32 arg1, playerMoveClimbStep_StructB *arg2, u16 arg3) {
+    playerMoveClimbStep_StructSub *sub;
     f32 sp48[3];
     f32 c, x;
     f32 sp3C;
@@ -5713,9 +5713,9 @@ extern void func_801C4A5C();
     case 0x1680023:
         arg0->flags |= 0x80;
         if (arg3 != 0) {
-            func_80011140(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 10);
+            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 10);
             arg0->flags |= 0x60;
-            func_801E4F60(LAST);
+            playerSetFlags(LAST);
             FLAGS &= 0xFFF9;
         }
         break;
@@ -5726,9 +5726,9 @@ extern void func_801C4A5C();
             sub->fields.frame = 0x1D;
             sub->fields.flags = 0;
             sub->fields.speed = 1.0f;
-            func_8013A28C(arg1, SUBV(sub));
+            humanoidSetBodyMotion(arg1, SUBV(sub));
             arg0->flags |= 0x60;
-            func_801E4F60(LAST);
+            playerSetFlags(LAST);
             FLAGS &= 0xFFF9;
         }
         break;
@@ -5745,15 +5745,15 @@ extern void func_801C4A5C();
                 sub->fields.frame = 0;
                 sub->fields.flags = 0;
                 sub->fields.speed = 1.0f;
-                func_8013A28C(arg1, SUBV(sub));
+                humanoidSetBodyMotion(arg1, SUBV(sub));
                 FLAGS &= 0xFAFF;
-                func_801E4F60(g->unkEFC | 4 | 8);
+                playerSetFlags(g->unkEFC | 4 | 8);
             } else {
                 sub->fields.id = 0x1680017;
                 sub->fields.frame = 0;
                 sub->fields.flags = 0;
                 sub->fields.speed = 1.0f;
-                func_8013A28C(arg1, SUBV(sub));
+                humanoidSetBodyMotion(arg1, SUBV(sub));
                 arg0->unk54 = 0xF181;
                 func_801C4A5C(arg0, 0);
                 arg0->flags |= 0x40;
@@ -5769,8 +5769,8 @@ extern void func_801C4A5C();
         arg0->flags |= 0x80;
         if (arg3 != 0) {
             arg0->flags |= 0x20;
-            sp3C = func_8001EAD0(P->unk12);
-            c = func_8001EB64(P->unk12);
+            sp3C = mathSinTbl13(P->unk12);
+            c = mathCosTbl13(P->unk12);
             x = P->unk4;
             z = P->unkC;
             func_801C5A1C(x, P->unk8 + 1.0, z, sp3C * 5.0 + x, P->unk8 + 1.0, c * 5.0 + z);
@@ -5781,26 +5781,26 @@ extern void func_801C4A5C();
                 sub->fields.id = 0x1680031;
                 sub->fields.frame = 0;
                 sub->fields.flags = 0;
-                func_8013A28C(arg1, SUBV(sub));
+                humanoidSetBodyMotion(arg1, SUBV(sub));
             } else {
                 P->unk8 -= 0.4;
                 sub->fields.id = 0x1680026;
                 sub->fields.frame = 0;
                 sub->fields.flags = 0;
-                func_8013A28C(arg1, SUBV(sub));
+                humanoidSetBodyMotion(arg1, SUBV(sub));
             }
         } else {
             playerEaseToPointStep(D_8021AFB4, D_8021AFB8, D_8021AFBC, 1.0f, D_8021AFC0);
         }
         break;
     default:
-        sp3C = func_8001EAD0(P->unk12);
-        c = func_8001EB64(P->unk12);
+        sp3C = mathSinTbl13(P->unk12);
+        c = mathCosTbl13(P->unk12);
         x = P->unk4;
         z = P->unkC;
         if (func_801C5A1C(x, P->unk8 + 28.0, z, sp3C * 8.0 + x, P->unk8 + 28.0, c * 8.0 + z) == 0) {
-            sp30 = func_8001EAD0(P->unk12);
-            c = func_8001EB64(P->unk12);
+            sp30 = mathSinTbl13(P->unk12);
+            c = mathCosTbl13(P->unk12);
             x = P->unk4;
             z = P->unkC;
             if (func_801C5A1C(x, P->unk8 + 1.0, z, sp30 * 5.0 + x, P->unk8 + 1.0, c * 5.0 + z) != 0) {
@@ -5809,7 +5809,7 @@ extern void func_801C4A5C();
                     sp48[2] = g->unk364;
                     sp48[0] = g->unk35C;
                     sp48[1] = g->unk360;
-                    D_8021AFC0 = (s16)(func_8001EF38(-sp48[2], sp48[0]) + 0x1800) & 0x1FFF;
+                    D_8021AFC0 = (s16)(mathAtan2Tbl13(-sp48[2], sp48[0]) + 0x1800) & 0x1FFF;
                     arg0->x = 0.0f;
                     arg0->y = 0.0f;
                     arg0->z = 0.0f;
@@ -5823,28 +5823,28 @@ extern void func_801C4A5C();
                 c14:
                     sub->fields.id = 0x1680023;
                     sub = &arg2->anim;
-                    func_801E4F60(14);
-                    P->unk4 = g->unk380 - func_8001EAD0(P->unk12) * 3.0f;
-                    P->unkC = g->unk388 - func_8001EB64(P->unk12) * 3.0f;
+                    playerSetFlags(14);
+                    P->unk4 = g->unk380 - mathSinTbl13(P->unk12) * 3.0f;
+                    P->unkC = g->unk388 - mathCosTbl13(P->unk12) * 3.0f;
                     goto done;
                 c15:
                     sub->fields.id = 0x1680024;
                     sub = &arg2->anim;
-                    func_801E4F60(12);
+                    playerSetFlags(12);
                     D_8021AFB4 = g->unk380;
                     D_8021AFBC = g->unk388;
                     goto done;
                 c16:
                     sub->fields.id = 0x1680025;
                     sub = &arg2->anim;
-                    if (g->unk35A == 16) func_801E4F60(12);
-                    else func_801E4F60(0);
+                    if (g->unk35A == 16) playerSetFlags(12);
+                    else playerSetFlags(0);
                     D_8021AFB4 = g->unk380;
                     D_8021AFBC = g->unk388;
                 done:
                     sub->fields.frame = 0;
                     sub->fields.flags = 0;
-                    func_8013A28C(arg1, SUBV(sub));
+                    humanoidSetBodyMotion(arg1, SUBV(sub));
                     arg0->flags &= ~0x40;
                     arg0->flags &= ~0x20;
                     arg0->z = 0.0f;
@@ -5862,18 +5862,18 @@ extern void func_801C4A5C();
 #undef p
 #undef FLAGS
 #undef LAST
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
 #undef D_8021AFB4
 #undef D_8021AFB8
 #undef D_8021AFBC
 #undef D_8021AFC0
-#undef func_80011140
-#undef func_8001EF38
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef mathAtan2Tbl13
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
 #undef playerMoveJumpUp_G
@@ -5885,7 +5885,7 @@ extern void func_801C4A5C();
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
 
-#define D_801BBBF0 D_801BBBF0__playerMoveFall
+#define gGameWork gGameWork__playerMoveFall
 #define D_801E4011 D_801E4011__playerMoveFall
 #define D_80216B90 D_80216B90__playerMoveFall
 #define D_80216BC0 D_80216BC0__playerMoveFall
@@ -5895,34 +5895,34 @@ extern void func_801C4A5C();
 #define D_8021AFBC D_8021AFBC__playerMoveFall
 #define D_8021AFC0 D_8021AFC0__playerMoveFall
 #define gobjSetMidProc gobjSetMidProc__playerMoveFall
-#define func_80011140 func_80011140__playerMoveFall
-#define func_8001EF38 func_8001EF38__playerMoveFall
+#define motionBlendToAll motionBlendToAll__playerMoveFall
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveFall
 #define cam_operation1_selfview_main cam_operation1_selfview_main__playerMoveFall
 #define camOperation2Start camOperation2Start__playerMoveFall
 #define camOperation3Start camOperation3Start__playerMoveFall
 #define camGetMode camGetMode__playerMoveFall
 #define camGetEventId camGetEventId__playerMoveFall
-#define func_8013A28C func_8013A28C__playerMoveFall
-#define func_801518D4 func_801518D4__playerMoveFall
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveFall
+#define rumblePlay rumblePlay__playerMoveFall
 #define func_801BF1A0 func_801BF1A0__playerMoveFall
 #define func_801C5A1C func_801C5A1C__playerMoveFall
 #define func_801C7B18 func_801C7B18__playerMoveFall
-#define func_801E4F60 func_801E4F60__playerMoveFall
+#define playerSetFlags playerSetFlags__playerMoveFall
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveFall
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveFall
 #define playerMoveJumpUp_G playerMoveJumpUp_G__playerMoveFall
 #define playerMoveJumpUp_In playerMoveJumpUp_In__playerMoveFall
 #define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__playerMoveFall
-#define func_801E95D4 func_801E95D4__playerMoveFall
+#define playerMoveCrawl playerMoveCrawl__playerMoveFall
 #define playerResumeEnd_Table playerResumeEnd_Table__playerMoveFall
 #define playerMoveAim playerMoveAim__playerMoveFall
 #define playerMoveAim_StructAnim playerMoveAim_StructAnim__playerMoveFall
 #define playerMoveAim_StructData playerMoveAim_StructData__playerMoveFall
 #define playerMoveAim_StructObj playerMoveAim_StructObj__playerMoveFall
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 #define SUBV (*(playerMoveJog_Sub *)sub)
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s8 D_801E4011;
 typedef struct playerResumeEnd_Table {
     s32 unk0;
@@ -5969,7 +5969,7 @@ typedef struct playerMoveJumpUp_G {
     u8 pad7[5];
     s32 unkEFC;
 } playerMoveJumpUp_G;
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -5979,12 +5979,12 @@ typedef struct playerMoveJog_Sub {
 } playerMoveJog_Sub;
 #define SUBV (*(playerMoveJog_Sub *)sub)
 extern void gobjSetMidProc(void *, s32);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_801518D4(u8, u8, s32);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJumpForward_G {
     u8 pad0[0xE0];
     playerMoveJumpUp_Mid *unkE0;
@@ -6049,17 +6049,17 @@ extern playerResumeEnd_Table D_80216BC0;
 extern s32 camGetMode();
 extern s32 camGetEventId();
 extern s32 func_801C7B18();
-extern void func_801E95D4(void *, s32, void *, u16, s32);
+extern void playerMoveCrawl(void *, s32, void *, u16, s32);
 extern void cam_operation1_selfview_main();
 extern void camOperation2Start();
 extern void camOperation3Start();
 #undef g
 #undef P
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 #define SUBV (*(playerMoveJog_Sub *)sub)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216B90
 #undef D_80216BC0
@@ -6071,32 +6071,32 @@ extern void camOperation3Start();
 #undef P
 #undef SUBV
 #undef gobjSetMidProc
-#undef func_80011140
-#undef func_8001EF38
+#undef motionBlendToAll
+#undef mathAtan2Tbl13
 #undef cam_operation1_selfview_main
 #undef camOperation2Start
 #undef camOperation3Start
 #undef camGetMode
 #undef camGetEventId
-#undef func_8013A28C
-#undef func_801518D4
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801C7B18
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
 #undef playerMoveJumpUp_G
 #undef playerMoveJumpUp_In
 #undef playerMoveJumpUp_Mid
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerResumeEnd_Table
 #undef playerMoveAim
 #undef playerMoveAim_StructAnim
 #undef playerMoveAim_StructData
 #undef playerMoveAim_StructObj
 #undef g
-#define D_801BBBF0 D_801BBBF0__playerMoveFall_7941f05e
+#define gGameWork gGameWork__playerMoveFall_7941f05e
 #define D_801E4011 D_801E4011__playerMoveFall_7941f05e
 #define D_80216B90 D_80216B90__playerMoveFall_7941f05e
 #define D_80216BC0 D_80216BC0__playerMoveFall_7941f05e
@@ -6106,25 +6106,25 @@ extern void camOperation3Start();
 #define D_8021AFBC D_8021AFBC__playerMoveFall_7941f05e
 #define D_8021AFC0 D_8021AFC0__playerMoveFall_7941f05e
 #define gobjSetMidProc gobjSetMidProc__playerMoveFall_7941f05e
-#define func_80011140 func_80011140__playerMoveFall_7941f05e
-#define func_8001EF38 func_8001EF38__playerMoveFall_7941f05e
+#define motionBlendToAll motionBlendToAll__playerMoveFall_7941f05e
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveFall_7941f05e
 #define cam_operation1_selfview_main cam_operation1_selfview_main__playerMoveFall_7941f05e
 #define camOperation2Start camOperation2Start__playerMoveFall_7941f05e
 #define camOperation3Start camOperation3Start__playerMoveFall_7941f05e
 #define camGetMode camGetMode__playerMoveFall_7941f05e
 #define camGetEventId camGetEventId__playerMoveFall_7941f05e
-#define func_8013A28C func_8013A28C__playerMoveFall_7941f05e
-#define func_801518D4 func_801518D4__playerMoveFall_7941f05e
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveFall_7941f05e
+#define rumblePlay rumblePlay__playerMoveFall_7941f05e
 #define func_801BF1A0 func_801BF1A0__playerMoveFall_7941f05e
 #define func_801C5A1C func_801C5A1C__playerMoveFall_7941f05e
 #define func_801C7B18 func_801C7B18__playerMoveFall_7941f05e
-#define func_801E4F60 func_801E4F60__playerMoveFall_7941f05e
+#define playerSetFlags playerSetFlags__playerMoveFall_7941f05e
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveFall_7941f05e
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveFall_7941f05e
 #define playerMoveJumpUp_G playerMoveJumpUp_G__playerMoveFall_7941f05e
 #define playerMoveJumpUp_In playerMoveJumpUp_In__playerMoveFall_7941f05e
 #define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__playerMoveFall_7941f05e
-#define func_801E95D4 func_801E95D4__playerMoveFall_7941f05e
+#define playerMoveCrawl playerMoveCrawl__playerMoveFall_7941f05e
 #define playerMoveFall_Arg0 playerMoveFall_Arg0__playerMoveFall_7941f05e
 #define playerMoveFall_Arg2 playerMoveFall_Arg2__playerMoveFall_7941f05e
 #define playerMoveFall_Stick playerMoveFall_Stick__playerMoveFall_7941f05e
@@ -6140,11 +6140,11 @@ extern void camOperation3Start();
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 #define P G.obj->pos
 #define SUBV (*(playerMoveJog_Sub *)sub)
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define g ((playerMoveJumpForward_G *)&gGameWork)
+extern u8 gGameWork[];
 extern s8 D_801E4011;
 typedef struct playerResumeEnd_Table {
     s32 unk0;
@@ -6191,7 +6191,7 @@ typedef struct playerMoveJumpUp_G {
     u8 pad7[5];
     s32 unkEFC;
 } playerMoveJumpUp_G;
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -6201,13 +6201,13 @@ typedef struct playerMoveJog_Sub {
 } playerMoveJog_Sub;
 #define SUBV (*(playerMoveJog_Sub *)sub)
 extern void gobjSetMidProc(void *, s32);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern s32 func_8001EF38(f32, f32);
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-extern s32 func_801518D4(u8, u8, s32);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJumpForward_G {
     u8 pad0[0xE0];
     playerMoveJumpUp_Mid *unkE0;
@@ -6272,13 +6272,13 @@ extern playerResumeEnd_Table D_80216BC0;
 extern s32 camGetMode();
 extern s32 camGetEventId();
 extern s32 func_801C7B18();
-extern void func_801E95D4(void *, s32, void *, u16, s32);
+extern void playerMoveCrawl(void *, s32, void *, u16, s32);
 extern void cam_operation1_selfview_main();
 extern void camOperation2Start();
 extern void camOperation3Start();
 #undef g
 #undef P
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 #define SUBV (*(playerMoveJog_Sub *)sub)
 
@@ -6294,20 +6294,20 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
     switch (sub->unk0) {
     case 0x168002A:
         if (arg3 != 0) {
-            func_80011140(arg1, arg2, D_80216BC0, 5);
+            motionBlendToAll(arg1, arg2, D_80216BC0, 5);
         }
     case 0x1680053:
         if (arg0->unk30 & 4) {
             if (g->unkEF6 == 0x18) {
-                func_801E4F60(1);
+                playerSetFlags(1);
                 arg0->unk3E = 0xAF;
                 D_80216C00 = P->unk12;
-                func_801518D4(0, 3, 5);
+                rumblePlay(0, 3, 5);
                 sub->unk0 = 0x168002B;
                 sub->unk4 = 2;
                 sub->unk6 = 0;
                 sub->unk8 = 1.0f;
-                func_8013A28C(arg1, SUBV);
+                humanoidSetBodyMotion(arg1, SUBV);
                 arg0->unk48 = 0.0f;
                 arg0->unk44 = 0.0f;
                 arg0->unk40 = 0.0f;
@@ -6336,9 +6336,9 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
                 }
             } else {
                 if (sub->unk8 > 1.0) {
-                    func_801518D4(0, 7, 8);
+                    rumblePlay(0, 7, 8);
                 } else {
-                    func_801518D4(0, 3, 6);
+                    rumblePlay(0, 3, 6);
                 }
                 sub->unk0 = 0x1680052;
                 sub->unk4 = 1;
@@ -6352,26 +6352,26 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
                 arg0->unk40 = 0.0f;
             }
             sub->unk6 = 0;
-            func_8013A28C(arg1, SUBV);
-            func_80010550(arg1, arg2);
-            func_801E4F60((u16)g->unkEFC);
+            humanoidSetBodyMotion(arg1, SUBV);
+            motionPlay(arg1, arg2);
+            playerSetFlags((u16)g->unkEFC);
             arg0->unk2C |= 0x80;
             return;
         }
         D_80216BF0 += 1;
-        if ((g->unkEF0 & 8) && func_801C5A1C(func_8001EAD0(P->unk12) * 6.0 + P->unk4, P->unk8 + 22.0, func_8001EB64(P->unk12) * 6.0 + P->unkC, func_8001EAD0(P->unk12) * 6.0 + P->unk4, P->unk8 + 16.0, func_8001EB64(P->unk12) * 6.0 + P->unkC) != 0 && (g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11)) {
+        if ((g->unkEF0 & 8) && func_801C5A1C(mathSinTbl13(P->unk12) * 6.0 + P->unk4, P->unk8 + 22.0, mathCosTbl13(P->unk12) * 6.0 + P->unkC, mathSinTbl13(P->unk12) * 6.0 + P->unk4, P->unk8 + 16.0, mathCosTbl13(P->unk12) * 6.0 + P->unkC) != 0 && (g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11)) {
             kind = g->unk35A;
             sp68 = g->unk384;
-            if (func_801C5A1C(P->unk4, P->unk8 + (16.5), P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + (16.5), func_8001EB64(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) == 0) {
+            if (func_801C5A1C(P->unk4, P->unk8 + (16.5), P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + (16.5), mathCosTbl13(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) == 0) {
                     sub->unk0 = 0x168000D;
                     sub->unk4 = 0;
                     sub->unk6 = 0;
                     sub->unk8 = 1.0f;
-                    func_8013A28C(arg1, SUBV);
+                    humanoidSetBodyMotion(arg1, SUBV);
                     arg0->unk2C &= ~0x40;
                     arg0->unk2C &= ~0x80;
-                    func_801E4F60(0);
+                    playerSetFlags(0);
                     arg0->unk40 = 0.0f;
                     arg0->unk44 = 0.0f;
                     arg0->unk48 = 0.0f;
@@ -6387,11 +6387,11 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
                         P->unk8 = sp68 - 21.0;
                         g->unkEF0 |= 4;
                     }
-                    if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, func_8001EB64(P->unk12) * 10.0 + P->unkC) != 0) {
+                    if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, mathCosTbl13(P->unk12) * 10.0 + P->unkC) != 0) {
                         sp5C[2] = g->unk364;
                         sp5C[0] = g->unk35C;
                         sp5C[1] = g->unk360;
-                        D_8021AFC0 = (s16)(func_8001EF38(-sp5C[2], sp5C[0]) + 0x1800) & 0x1FFF;
+                        D_8021AFC0 = (s16)(mathAtan2Tbl13(-sp5C[2], sp5C[0]) + 0x1800) & 0x1FFF;
                         D_8021AFB4 = g->unk380;
                         D_8021AFBC = g->unk388;
                         return;
@@ -6401,8 +6401,8 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
                     sub->unk4 = 0;
                     sub->unk6 = 0;
                     arg0->unk2C |= 0x40;
-                    func_8013A28C(arg1, SUBV);
-                    func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
+                    humanoidSetBodyMotion(arg1, SUBV);
+                    playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
                     g->unkEF0 &= 0xFEF1;
                     g->unkEF0 |= 0x200;
                     return;
@@ -6435,7 +6435,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
             return;
         }
         if ((stick->unk2 & 0x2000) && func_801C5A1C(P->unk4, P->unk8 + 1.0, P->unkC, P->unk4, P->unk8 - 3.0, P->unkC) != 0 && g->unk35A != 0x11 && g->unk35A != 0x28 && func_801C7B18() != 0) {
-            func_801E95D4(arg0, arg1, arg2, arg3, 0);
+            playerMoveCrawl(arg0, arg1, arg2, arg3, 0);
             return;
         }
         if (D_8021AFB0 > 14.0) {
@@ -6443,7 +6443,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             return;
         }
         if (D_8021AFB0 > 6.0) {
@@ -6451,7 +6451,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             return;
         }
         if (D_8021AFB0 > 1.0) {
@@ -6459,13 +6459,13 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             return;
         }
     case 0x1680052:
         g->unkEF0 &= 0xFFF7;
         if (arg3 != 0) {
-            func_80011140(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
+            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
             arg0->unk2C |= 0x80;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
@@ -6476,8 +6476,8 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
         sub->unk4 = 0;
         sub->unk6 = 0;
         sub->unk8 = 1.0f;
-        func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
-        func_8013A28C(arg1, SUBV);
+        playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
+        humanoidSetBodyMotion(arg1, SUBV);
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
         return;
@@ -6485,7 +6485,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 }
 #undef G
 #undef SUBV
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216B90
 #undef D_80216BC0
@@ -6495,25 +6495,25 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #undef D_8021AFBC
 #undef D_8021AFC0
 #undef gobjSetMidProc
-#undef func_80011140
-#undef func_8001EF38
+#undef motionBlendToAll
+#undef mathAtan2Tbl13
 #undef cam_operation1_selfview_main
 #undef camOperation2Start
 #undef camOperation3Start
 #undef camGetMode
 #undef camGetEventId
-#undef func_8013A28C
-#undef func_801518D4
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801C7B18
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
 #undef playerMoveJumpUp_G
 #undef playerMoveJumpUp_In
 #undef playerMoveJumpUp_Mid
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerMoveFall_Arg0
 #undef playerMoveFall_Arg2
 #undef playerMoveFall_Stick
@@ -6526,7 +6526,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #undef playerFireShot_In
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
-#define D_801BBBF0 D_801BBBF0__playerMoveFall
+#define gGameWork gGameWork__playerMoveFall
 #define D_801E4011 D_801E4011__playerMoveFall
 #define D_80216B90 D_80216B90__playerMoveFall
 #define D_80216BC0 D_80216BC0__playerMoveFall
@@ -6538,33 +6538,33 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #define P (g->unkE0->unk2C)
 #define SUBV (*(playerMoveJog_Sub *)sub)
 #define gobjSetMidProc gobjSetMidProc__playerMoveFall
-#define func_80011140 func_80011140__playerMoveFall
-#define func_8001EF38 func_8001EF38__playerMoveFall
+#define motionBlendToAll motionBlendToAll__playerMoveFall
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveFall
 #define cam_operation1_selfview_main cam_operation1_selfview_main__playerMoveFall
 #define camOperation2Start camOperation2Start__playerMoveFall
 #define camOperation3Start camOperation3Start__playerMoveFall
 #define camGetMode camGetMode__playerMoveFall
 #define camGetEventId camGetEventId__playerMoveFall
-#define func_8013A28C func_8013A28C__playerMoveFall
-#define func_801518D4 func_801518D4__playerMoveFall
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveFall
+#define rumblePlay rumblePlay__playerMoveFall
 #define func_801BF1A0 func_801BF1A0__playerMoveFall
 #define func_801C5A1C func_801C5A1C__playerMoveFall
 #define func_801C7B18 func_801C7B18__playerMoveFall
-#define func_801E4F60 func_801E4F60__playerMoveFall
+#define playerSetFlags playerSetFlags__playerMoveFall
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveFall
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveFall
 #define playerMoveJumpUp_G playerMoveJumpUp_G__playerMoveFall
 #define playerMoveJumpUp_In playerMoveJumpUp_In__playerMoveFall
 #define playerMoveJumpUp_Mid playerMoveJumpUp_Mid__playerMoveFall
-#define func_801E95D4 func_801E95D4__playerMoveFall
+#define playerMoveCrawl playerMoveCrawl__playerMoveFall
 #define playerResumeEnd_Table playerResumeEnd_Table__playerMoveFall
 #define playerMoveAim playerMoveAim__playerMoveFall
 #define playerMoveAim_StructAnim playerMoveAim_StructAnim__playerMoveFall
 #define playerMoveAim_StructData playerMoveAim_StructData__playerMoveFall
 #define playerMoveAim_StructObj playerMoveAim_StructObj__playerMoveFall
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #undef SUBV
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E4011
 #undef D_80216B90
 #undef D_80216BC0
@@ -6574,25 +6574,25 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #undef D_8021AFBC
 #undef D_8021AFC0
 #undef gobjSetMidProc
-#undef func_80011140
-#undef func_8001EF38
+#undef motionBlendToAll
+#undef mathAtan2Tbl13
 #undef cam_operation1_selfview_main
 #undef camOperation2Start
 #undef camOperation3Start
 #undef camGetMode
 #undef camGetEventId
-#undef func_8013A28C
-#undef func_801518D4
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C5A1C
 #undef func_801C7B18
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
 #undef playerMoveJumpUp_G
 #undef playerMoveJumpUp_In
 #undef playerMoveJumpUp_Mid
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerResumeEnd_Table
 #undef playerMoveAim
 #undef playerMoveAim_StructAnim
@@ -6601,18 +6601,18 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 
 #undef P
 #undef g
-#define D_801BBBF0 D_801BBBF0__playerMoveSlide
+#define gGameWork gGameWork__playerMoveSlide
 #define D_80216BF0 D_80216BF0__playerMoveSlide
 #define D_80216C00 D_80216C00__playerMoveSlide
-#define func_80011380 func_80011380__playerMoveSlide
-#define func_800113D0 func_800113D0__playerMoveSlide
-#define func_8001EF38 func_8001EF38__playerMoveSlide
+#define motionSetHold motionSetHold__playerMoveSlide
+#define motionClearHold motionClearHold__playerMoveSlide
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveSlide
 #define mathVecNormalize mathVecNormalize__playerMoveSlide
 #define mathEulerOnNormal mathEulerOnNormal__playerMoveSlide
-#define func_8013A28C func_8013A28C__playerMoveSlide
-#define func_801518D4 func_801518D4__playerMoveSlide
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveSlide
+#define rumblePlay rumblePlay__playerMoveSlide
 #define func_801C5A1C func_801C5A1C__playerMoveSlide
-#define func_801E4F60 func_801E4F60__playerMoveSlide
+#define playerSetFlags playerSetFlags__playerMoveSlide
 #define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveSlide
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveSlide
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveSlide
@@ -6623,16 +6623,16 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #define playerFireShot_In playerFireShot_In__playerMoveSlide
 #define playerFireShot_Obj playerFireShot_Obj__playerMoveSlide
 #define playerFireShot_Struct playerFireShot_Struct__playerMoveSlide
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 typedef struct playerMoveJumpUp_In {
     u8 pad0[4];
     f32 unk4;
@@ -6669,19 +6669,19 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg2 {
     u8 pad[0x1C];
     playerMoveJog_Sub unk1C;
@@ -6725,26 +6725,26 @@ typedef struct playerMoveSlide_StructArg {
     u8 pad3[1];
     f32 x, y, z;
 } playerMoveSlide_StructArg;
-#define G (*(playerMoveSlide_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveSlide_StructGlobal *)&gGameWork)
 #define P G.obj->pos
-extern void func_80011380(s32, void *);
+extern void motionSetHold(s32, void *);
 extern s32 mathVecNormalize(f32 *);
 extern void mathEulerOnNormal(u16 *, f32 *, s32, u16, s32);
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216BF0
 #undef D_80216C00
 #undef G
 #undef P
-#undef func_80011380
-#undef func_800113D0
-#undef func_8001EF38
+#undef motionSetHold
+#undef motionClearHold
+#undef mathAtan2Tbl13
 #undef mathVecNormalize
 #undef mathEulerOnNormal
-#undef func_8013A28C
-#undef func_801518D4
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Arg2
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
@@ -6756,18 +6756,18 @@ extern void mathEulerOnNormal(u16 *, f32 *, s32, u16, s32);
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
 #undef g
-#define D_801BBBF0 D_801BBBF0__playerMoveSlide_5ea0bedb
+#define gGameWork gGameWork__playerMoveSlide_5ea0bedb
 #define D_80216BF0 D_80216BF0__playerMoveSlide_5ea0bedb
 #define D_80216C00 D_80216C00__playerMoveSlide_5ea0bedb
-#define func_80011380 func_80011380__playerMoveSlide_5ea0bedb
-#define func_800113D0 func_800113D0__playerMoveSlide_5ea0bedb
-#define func_8001EF38 func_8001EF38__playerMoveSlide_5ea0bedb
+#define motionSetHold motionSetHold__playerMoveSlide_5ea0bedb
+#define motionClearHold motionClearHold__playerMoveSlide_5ea0bedb
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveSlide_5ea0bedb
 #define mathVecNormalize mathVecNormalize__playerMoveSlide_5ea0bedb
 #define mathEulerOnNormal mathEulerOnNormal__playerMoveSlide_5ea0bedb
-#define func_8013A28C func_8013A28C__playerMoveSlide_5ea0bedb
-#define func_801518D4 func_801518D4__playerMoveSlide_5ea0bedb
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveSlide_5ea0bedb
+#define rumblePlay rumblePlay__playerMoveSlide_5ea0bedb
 #define func_801C5A1C func_801C5A1C__playerMoveSlide_5ea0bedb
-#define func_801E4F60 func_801E4F60__playerMoveSlide_5ea0bedb
+#define playerSetFlags playerSetFlags__playerMoveSlide_5ea0bedb
 #define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveSlide_5ea0bedb
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveSlide_5ea0bedb
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveSlide_5ea0bedb
@@ -6782,16 +6782,16 @@ extern void mathEulerOnNormal(u16 *, f32 *, s32, u16, s32);
 #define playerFireShot_In playerFireShot_In__playerMoveSlide_5ea0bedb
 #define playerFireShot_Obj playerFireShot_Obj__playerMoveSlide_5ea0bedb
 #define playerFireShot_Struct playerFireShot_Struct__playerMoveSlide_5ea0bedb
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 typedef struct playerMoveJumpUp_In {
     u8 pad0[4];
     f32 unk4;
@@ -6828,21 +6828,21 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern void func_80011380(s32, u16 *);
-extern s32 func_800113D0(s32 *, u16 *);
-extern s32 func_8001EF38(f32, f32);
+extern void motionSetHold(s32, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+extern s32 rumblePlay(u8, u8, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg2 {
     u8 pad[0x1C];
     playerMoveJog_Sub unk1C;
@@ -6895,7 +6895,7 @@ typedef struct playerMoveSlide_StructAngles {
     s16 yaw;
 } playerMoveSlide_StructAngles;
 
-#define G (*(playerMoveSlide_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveSlide_StructGlobal *)&gGameWork)
 #define P G.obj->pos
 extern s32 mathVecNormalize(f32 *);
 extern void mathEulerOnNormal(u16 *, f32 *, s32, u16, s32);
@@ -6927,7 +6927,7 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
         anim->unk0 = 0x168002E;
         ((s16 *)&anim->unk4)[0] = 0;
         ((s16 *)&anim->unk4)[1] = 0x100;
-        func_8013A28C(arg1, *anim);
+        humanoidSetBodyMotion(arg1, *anim);
         return;
     case 0x168002E:
         hit = func_801C5A1C(P->x, P->y + 2.0, P->z, P->x, P->y - 5.0, P->z);
@@ -6939,7 +6939,7 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
             rot[0] = 0;
             rot[2] = 0;
             if (V0 != 0.0 || V2 != 0.0) {
-                angles.yaw = func_8001EF38(-V2, V0);
+                angles.yaw = mathAtan2Tbl13(-V2, V0);
                 P->ry = (angles.yaw + 0x800) & 0x1FFF;
             } else {
                 P->ry = *(u16 *)&D_80216C00;
@@ -6951,26 +6951,26 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
             }
             D_80216C00 = P->ry;
             d = func_8002FC20(V2*V2 + V0*V0);
-            hit = 0x800 - (func_8001EF38(V1, d) & 0x1FFF);
+            hit = 0x800 - (mathAtan2Tbl13(V1, d) & 0x1FFF);
             angles.pitch = hit;
             hit = (s16)hit;
-            s = func_8001EB64(hit);
+            s = mathCosTbl13(hit);
             hit = angles.pitch;
-            c = func_8001EAD0(hit);
-            k = func_8001EAD0(P->ry);
+            c = mathSinTbl13(hit);
+            k = mathSinTbl13(P->ry);
             arg0->x = arg0->x + 0.15 * k * c * s;
-            s = func_8001EB64(hit);
-            c = func_8001EAD0(hit);
-            k = func_8001EB64(P->ry);
+            s = mathCosTbl13(hit);
+            c = mathSinTbl13(hit);
+            k = mathCosTbl13(P->ry);
             arg0->z = arg0->z + 0.15 * k * c * s;
             arg0->y = 0.0f;
             playerDeflectOffWall((playerDeflectOffWall_StructA *)arg0);
             if (V0 == 0.0 && V2 == 0.0) {
                 arg0->x = arg0->x * 0.95;
                 arg0->z = arg0->z * 0.95;
-                func_80011380(arg1, &anim->unk6);
+                motionSetHold(arg1, &anim->unk6);
             } else {
-                func_800113D0(arg1, &anim->unk6);
+                motionClearHold(arg1, &anim->unk6);
             }
             if (V0 == 0.0 && V2 == 0.0) {
                 if (arg0->z*arg0->z + arg0->x*arg0->x < 0.01) {
@@ -6978,11 +6978,11 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
                     ((s16 *)&anim->unk4)[0] = 0;
                     ((s16 *)&anim->unk4)[1] = 0;
                     anim->unk8 = 1.0f;
-                    func_8013A28C(arg1, *anim);
+                    humanoidSetBodyMotion(arg1, *anim);
                     arg0->state = 5;
                     arg0->x = 0.0f;
                     arg0->z = 0.0f;
-                    func_801E4F60(G.state);
+                    playerSetFlags(G.state);
                     return;
                 }
             }
@@ -7000,15 +7000,15 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
         }
         return;
     default:
-        func_801E4F60(1);
+        playerSetFlags(1);
         arg0->state = 0xAF;
         D_80216C00 = P->ry;
-        func_801518D4(0, 3, 5);
+        rumblePlay(0, 3, 5);
         anim->unk8 = 1.0f;
         anim->unk0 = 0x168002B;
         ((s16 *)&anim->unk4)[0] = 0;
         ((s16 *)&anim->unk4)[1] = 0;
-        func_8013A28C(arg1, *anim);
+        humanoidSetBodyMotion(arg1, *anim);
         arg0->x = 0.0f;
         arg0->z = 0.0f;
         return;
@@ -7018,11 +7018,11 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
     anim->unk0 = 0x1680053;
     ((s16 *)&anim->unk4)[0] = 0;
     ((s16 *)&anim->unk4)[1] = 0;
-    func_8013A28C(arg1, *anim);
+    humanoidSetBodyMotion(arg1, *anim);
     arg0->state = 5;
     arg0->x = arg0->x / 2.5;
     arg0->z = arg0->z / 2.5;
-    func_801E4F60(G.state);
+    playerSetFlags(G.state);
     G.flags |= 0x200;
     G.flags &= 0xFEFF;
     P->rx = 0;
@@ -7036,18 +7036,18 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
 #undef V2
 #undef vec
 #undef d
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216BF0
 #undef D_80216C00
-#undef func_80011380
-#undef func_800113D0
-#undef func_8001EF38
+#undef motionSetHold
+#undef motionClearHold
+#undef mathAtan2Tbl13
 #undef mathVecNormalize
 #undef mathEulerOnNormal
-#undef func_8013A28C
-#undef func_801518D4
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Arg2
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
@@ -7062,20 +7062,20 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
 #undef playerFireShot_In
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
-#define D_801BBBF0 D_801BBBF0__playerMoveSlide
+#define gGameWork gGameWork__playerMoveSlide
 #define D_80216BF0 D_80216BF0__playerMoveSlide
 #define D_80216C00 D_80216C00__playerMoveSlide
-#define G (*(playerMoveSlide_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveSlide_StructGlobal *)&gGameWork)
 #define P G.obj->pos
-#define func_80011380 func_80011380__playerMoveSlide
-#define func_800113D0 func_800113D0__playerMoveSlide
-#define func_8001EF38 func_8001EF38__playerMoveSlide
+#define motionSetHold motionSetHold__playerMoveSlide
+#define motionClearHold motionClearHold__playerMoveSlide
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerMoveSlide
 #define mathVecNormalize mathVecNormalize__playerMoveSlide
 #define mathEulerOnNormal mathEulerOnNormal__playerMoveSlide
-#define func_8013A28C func_8013A28C__playerMoveSlide
-#define func_801518D4 func_801518D4__playerMoveSlide
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveSlide
+#define rumblePlay rumblePlay__playerMoveSlide
 #define func_801C5A1C func_801C5A1C__playerMoveSlide
-#define func_801E4F60 func_801E4F60__playerMoveSlide
+#define playerSetFlags playerSetFlags__playerMoveSlide
 #define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveSlide
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveSlide
 #define playerMoveJumpForward_G playerMoveJumpForward_G__playerMoveSlide
@@ -7086,25 +7086,25 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
 #define playerFireShot_In playerFireShot_In__playerMoveSlide
 #define playerFireShot_Obj playerFireShot_Obj__playerMoveSlide
 #define playerFireShot_Struct playerFireShot_Struct__playerMoveSlide
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #undef g
 #undef V0
 #undef V1
 #undef V2
 #undef vec
 #undef d
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216BF0
 #undef D_80216C00
-#undef func_80011380
-#undef func_800113D0
-#undef func_8001EF38
+#undef motionSetHold
+#undef motionClearHold
+#undef mathAtan2Tbl13
 #undef mathVecNormalize
 #undef mathEulerOnNormal
-#undef func_8013A28C
-#undef func_801518D4
+#undef humanoidSetBodyMotion
+#undef rumblePlay
 #undef func_801C5A1C
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Arg2
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward_G
@@ -7116,20 +7116,20 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
 #define P (g->unkE0->unk2C)
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 
-#define D_801BBBF0 D_801BBBF0__playerDeflectOffWall
+#define gGameWork gGameWork__playerDeflectOffWall
 #define func_801C3B7C func_801C3B7C__playerDeflectOffWall
 #define func_801C5A1C func_801C5A1C__playerDeflectOffWall
 #define playerFireShot_In playerFireShot_In__playerDeflectOffWall
 #define playerFireShot_Obj playerFireShot_Obj__playerDeflectOffWall
 #define playerFireShot_Struct playerFireShot_Struct__playerDeflectOffWall
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define G ((playerFireShot_Struct *)&gGameWork)
+extern u8 gGameWork[];
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 
 
 typedef struct playerDeflectOffWall_StructP {
@@ -7166,12 +7166,12 @@ typedef struct playerDeflectOffWall_StructA {
 extern void func_801C3B7C(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 
-#define G ((playerDeflectOffWall_StructG *)&D_801BBBF0)
+#define G ((playerDeflectOffWall_StructG *)&gGameWork)
 #define MAG(x) func_8002FC20(x[0] * x[0] + x[1] * x[1] + x[2] * x[2])
 #define DOT (v[0] * -u[0] + v[1] * -u[1] + v[2] * -u[2])
 
 #undef DOT
-#undef D_801BBBF0
+#undef gGameWork
 #undef G
 #undef MAG
 #undef func_801C3B7C
@@ -7179,7 +7179,7 @@ extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 #undef playerFireShot_In
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
-#define D_801BBBF0 D_801BBBF0__playerDeflectOffWall_799b2c69
+#define gGameWork gGameWork__playerDeflectOffWall_799b2c69
 #define func_801C3B7C func_801C3B7C__playerDeflectOffWall_799b2c69
 #define func_801C5A1C func_801C5A1C__playerDeflectOffWall_799b2c69
 #define playerDeflectOffWall_StructA playerDeflectOffWall_StructA__playerDeflectOffWall_799b2c69
@@ -7189,12 +7189,12 @@ extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 #define playerFireShot_In playerFireShot_In__playerDeflectOffWall_799b2c69
 #define playerFireShot_Obj playerFireShot_Obj__playerDeflectOffWall_799b2c69
 #define playerFireShot_Struct playerFireShot_Struct__playerDeflectOffWall_799b2c69
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define G ((playerFireShot_Struct *)&gGameWork)
+extern u8 gGameWork[];
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 
 
 typedef struct playerDeflectOffWall_StructP {
@@ -7231,7 +7231,7 @@ typedef struct playerDeflectOffWall_StructA {
 extern void func_801C3B7C(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 
-#define G ((playerDeflectOffWall_StructG *)&D_801BBBF0)
+#define G ((playerDeflectOffWall_StructG *)&gGameWork)
 #define MAG(x) func_8002FC20(x[0] * x[0] + x[1] * x[1] + x[2] * x[2])
 #define DOT (v[0] * -u[0] + v[1] * -u[1] + v[2] * -u[2])
 
@@ -7283,7 +7283,7 @@ void playerDeflectOffWall(playerDeflectOffWall_StructA *arg0) {
 #undef MAG
 #undef DOT
 #undef p
-#undef D_801BBBF0
+#undef gGameWork
 #undef func_801C3B7C
 #undef func_801C5A1C
 #undef playerDeflectOffWall_StructA
@@ -7294,8 +7294,8 @@ void playerDeflectOffWall(playerDeflectOffWall_StructA *arg0) {
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
 #define DOT (v[0] * -u[0] + v[1] * -u[1] + v[2] * -u[2])
-#define D_801BBBF0 D_801BBBF0__playerDeflectOffWall
-#define G ((playerDeflectOffWall_StructG *)&D_801BBBF0)
+#define gGameWork gGameWork__playerDeflectOffWall
+#define G ((playerDeflectOffWall_StructG *)&gGameWork)
 #define MAG(x) func_8002FC20(x[0] * x[0] + x[1] * x[1] + x[2] * x[2])
 #define func_801C3B7C func_801C3B7C__playerDeflectOffWall
 #define func_801C5A1C func_801C5A1C__playerDeflectOffWall
@@ -7306,7 +7306,7 @@ void playerDeflectOffWall(playerDeflectOffWall_StructA *arg0) {
 #undef MAG
 #undef DOT
 #undef p
-#undef D_801BBBF0
+#undef gGameWork
 #undef func_801C3B7C
 #undef func_801C5A1C
 #undef playerFireShot_In
@@ -7315,16 +7315,16 @@ void playerDeflectOffWall(playerDeflectOffWall_StructA *arg0) {
 
 
 
-#define D_801BBBF0 D_801BBBF0__playerMoveSettle
-#define func_8013A28C func_8013A28C__playerMoveSettle
+#define gGameWork gGameWork__playerMoveSettle
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveSettle
 #define func_801BF1A0 func_801BF1A0__playerMoveSettle
 #define func_801C88BC func_801C88BC__playerMoveSettle
-#define func_801E4F60 func_801E4F60__playerMoveSettle
+#define playerSetFlags playerSetFlags__playerMoveSettle
 #define playerMoveJog_Arg2 playerMoveJog_Arg2__playerMoveSettle
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveSettle
 #define playerMoveJumpForward playerMoveJumpForward__playerMoveSettle
 #define playerMoveJumpUp playerMoveJumpUp__playerMoveSettle
-#define func_801E95D4 func_801E95D4__playerMoveSettle
+#define playerMoveCrawl playerMoveCrawl__playerMoveSettle
 #define playerMoveIdleKeepPos playerMoveIdleKeepPos__playerMoveSettle
 #define playerMoveFall playerMoveFall__playerMoveSettle
 #define playerFireShot_In playerFireShot_In__playerMoveSettle
@@ -7333,16 +7333,16 @@ void playerDeflectOffWall(playerDeflectOffWall_StructA *arg0) {
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define G ((playerFireShot_Struct *)&gGameWork)
+extern u8 gGameWork[];
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-void func_801E4F60(u16 arg0);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg2 {
     u8 pad[0x1C];
     playerMoveJog_Sub unk1C;
@@ -7401,9 +7401,9 @@ extern void func_801C88BC(void);
 extern void playerMoveJumpUp(void *, s32, void *, u16, void *);
 extern void playerMoveJumpForward(void *, s32, void *, u16);
 extern void playerMoveFall();
-extern void func_801E95D4(void *, s32, void *, u16, s32);
+extern void playerMoveCrawl(void *, s32, void *, u16, s32);
 
-#define G ((playerMoveSettle_StructGlobal *)&D_801BBBF0)
+#define G ((playerMoveSettle_StructGlobal *)&gGameWork)
 #define SAVE_POS() cur = G->outer->pos; pos.coords[0] = cur->x; pos.coords[1] = cur->y; pos.coords[2] = cur->z
 #define RESTORE_POS() G->outer->pos->x = pos.coords[0]; G->outer->pos->y = pos.coords[1]; G->outer->pos->z = pos.coords[2]
 
@@ -7420,7 +7420,7 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     data.value = arg0->data;
     if (G->state == 5 || G->state == 6) {
         func_801BF1A0(1);
-        func_801E4F60(G->sound);
+        playerSetFlags(G->sound);
         G->flags &= 0xF0F1;
         func_801C88BC();
         G->flags |= 0x20;
@@ -7432,14 +7432,14 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     case 0x1680050:
         G->flags |= 0x200;
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
         playerMoveJumpUp(arg0, *arg1_ptr, *arg2_ptr, result, data.value);
         break;
     case 0x168004C:
         G->flags |= 0x200;
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
         playerMoveJumpForward(arg0, *arg1_ptr, *arg2_ptr, result);
         break;
@@ -7449,7 +7449,7 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     case 0x1680053:
         G->flags |= 0x200;
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
         playerMoveFall(arg0, *arg1_ptr, *arg2_ptr, result);
         break;
@@ -7460,26 +7460,26 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
         sub->fields.part = 0;
         sub->fields.flags = 0;
         sub->fields.value = 0.5f;
-        func_8013A28C(*arg1_ptr, sub->all);
-        func_801E4F60(G->sound);
+        humanoidSetBodyMotion(*arg1_ptr, sub->all);
+        playerSetFlags(G->sound);
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
-        func_801E95D4(arg0, *arg1_ptr, *arg2_ptr, result, 0);
+        playerMoveCrawl(arg0, *arg1_ptr, *arg2_ptr, result, 0);
         break;
     case 0x1680012:
     case 0x1680013:
     case 0x1680014:
         if (!(sub->fields.flags & 2)) {
             sub->fields.flags |= 2;
-            func_8013A28C(*arg1_ptr, sub->all);
+            humanoidSetBodyMotion(*arg1_ptr, sub->all);
         }
         /* fall through */
     case 0x1680016:
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
-        func_801E95D4(arg0, *arg1_ptr, *arg2_ptr, result, 0);
+        playerMoveCrawl(arg0, *arg1_ptr, *arg2_ptr, result, 0);
         break;
     case 0x1680054:
     case 0x1680055:
@@ -7490,7 +7490,7 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
         sub->fields.part = 0;
         sub->fields.flags = 0;
         sub->fields.value = 1.0f;
-        func_8013A28C(*arg1_ptr, sub->all);
+        humanoidSetBodyMotion(*arg1_ptr, sub->all);
         break;
     default:
         playerMoveIdleKeepPos((s32)arg0, *arg1_ptr, (u8 *)*arg2_ptr);
@@ -7500,12 +7500,12 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     arg0->x = 0.0f;
     if (sub->fields.id == 0x1680041) {
         func_801BF1A0(1);
-        func_801E4F60(G->sound);
+        playerSetFlags(G->sound);
         G->flags &= 0xF0F1;
         func_801C88BC();
         arg0->flags |= 0xE0;
         if (G->state == 1) {
-            func_801E4F60(0x3F);
+            playerSetFlags(0x3F);
         }
         G->flags |= 0x20;
         return 1;
@@ -7516,16 +7516,16 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
 #undef G
 #undef SAVE_POS
 #undef RESTORE_POS
-#undef D_801BBBF0
-#undef func_8013A28C
+#undef gGameWork
+#undef humanoidSetBodyMotion
 #undef func_801BF1A0
 #undef func_801C88BC
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Arg2
 #undef playerMoveJog_Sub
 #undef playerMoveJumpForward
 #undef playerMoveJumpUp
-#undef func_801E95D4
+#undef playerMoveCrawl
 #undef playerMoveIdleKeepPos
 #undef playerMoveFall
 #undef playerFireShot_In
@@ -7541,7 +7541,7 @@ typedef struct playerResumeStart_Struct {
 } playerResumeStart_Struct;
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80011198();
+extern void motionResetBlend();
 extern u8 D_801BBE1A[];
 extern s16 D_80216C10;
 extern void playerResumeWait();
@@ -7552,7 +7552,7 @@ void playerResumeStart(playerResumeStart_Struct *arg0, void *arg1) {
     temp = arg0->unk5C;
     arg0->unk2C &= ~0x80;
     D_80216C10 = 0;
-    func_80011198(arg1, temp, arg0, arg1);
+    motionResetBlend(arg1, temp, arg0, arg1);
     D_801BBE1A[6] = 1;
     gobjSetMidProc(arg0, playerResumeWait);
 }
@@ -7564,7 +7564,7 @@ typedef struct playerResumeEnd_Struct {
 extern playerResumeEnd_Table D_80216BCC;
 void playerResumeEnd(playerResumeEnd_Struct *arg0, s32 arg1);
 
-extern void func_80011258(s32, s32, u16);
+extern void motionClearLoop(s32, s32, u16);
 
 typedef struct playerResumeWait_Arg0 {
     u8 pad0[0x5C];
@@ -7575,13 +7575,13 @@ void playerResumeWait(playerResumeWait_Arg0 *arg0, s32 arg1) {
     u16 temp_a2;
 
     sp24 = (s32) arg0->unk5C;
-    temp_a2 = (u16) func_80010550(arg1, (void *) sp24);
+    temp_a2 = (u16) motionPlay(arg1, (void *) sp24);
     if ((*(u16 *) &D_80216C10)++ >= 0x1F) {
-        func_80011258(arg1, sp24 + 0x22, temp_a2);
+        motionClearLoop(arg1, sp24 + 0x22, temp_a2);
     }
     if (temp_a2 != 0) {
         *(u16 *) &D_80216C10 = 0;
-        func_80011140(arg1, (void *) sp24, D_80216BCC, 0x14);
+        motionBlendToAll(arg1, (void *) sp24, D_80216BCC, 0x14);
         gobjSetMidProc(arg0, &playerResumeEnd);
     }
 }
@@ -7595,28 +7595,28 @@ typedef struct playerResumeEnd_Obj {
 } playerResumeEnd_Obj;
 
 
-#define func_801E5010 func_801E5010__decl5379
-extern void func_801E5010(void *, s32);
+#define playerMoveMain playerMoveMain__decl5379
+extern void playerMoveMain(void *, s32);
 
 void playerResumeEnd(playerResumeEnd_Struct *arg0, s32 arg1) {
     playerResumeEnd_Obj *temp_a1;
     s32 temp_v1;
 
     temp_a1 = arg0->unk5C;
-    func_80010550(arg1, temp_a1);
+    motionPlay(arg1, temp_a1);
     temp_v1 = temp_a1->unk1C;
     if (temp_v1 == 0x01680041) {
         D_801BCAE0 = 0x80;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else if (temp_v1 != 0x03480010) {
-        func_80011140(arg1, temp_a1, D_80216BCC, 0x14);
+        motionBlendToAll(arg1, temp_a1, D_80216BCC, 0x14);
     } else {
-        if (func_80010550(arg1, temp_a1) != 0) {
-            func_80011140(arg1, temp_a1, D_80216B90, 0xA);
+        if (motionPlay(arg1, temp_a1) != 0) {
+            motionBlendToAll(arg1, temp_a1, D_80216B90, 0xA);
         }
     }
 }
-#undef func_801E5010
+#undef playerMoveMain
 
 
 void playerTurnByStick(f32 arg0) {
@@ -7643,7 +7643,7 @@ void playerTurnByStick(f32 arg0) {
 
 #define B_80011140 B_80011140__playerMoveAim
 #define D_80011198 D_80011198__playerMoveAim
-#define D_801BBBF0 D_801BBBF0__playerMoveAim
+#define gGameWork gGameWork__playerMoveAim
 #define D_80216B90 D_80216B90__playerMoveAim
 #define D_80216BA8 D_80216BA8__playerMoveAim
 #define D_80216BF8 D_80216BF8__playerMoveAim
@@ -7653,19 +7653,19 @@ void playerTurnByStick(f32 arg0) {
 #define D_80216C38 D_80216C38__playerMoveAim
 #define D_80216C44 D_80216C44__playerMoveAim
 #define D_8021AFC9 D_8021AFC9__playerMoveAim
-#define func_800113D0 func_800113D0__playerMoveAim
+#define motionClearHold motionClearHold__playerMoveAim
 #define sndPlay sndPlay__playerMoveAim
-#define func_8013A28C func_8013A28C__playerMoveAim
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveAim
 #define humanoidSetHandModels humanoidSetHandModels__playerMoveAim
 #define func_801C5A1C func_801C5A1C__playerMoveAim
 #define func_801DC9C4 func_801DC9C4__playerMoveAim
-#define func_801E4F60 func_801E4F60__playerMoveAim
+#define playerSetFlags playerSetFlags__playerMoveAim
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveAim
 #define playerResumeEnd_Table playerResumeEnd_Table__playerMoveAim
 #define playerTurnByStick playerTurnByStick__playerMoveAim
 #define playerFireShot playerFireShot__playerMoveAim
 #define playerDamageStart playerDamageStart__playerMoveAim
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
@@ -7673,7 +7673,7 @@ typedef struct playerResumeEnd_Table {
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216BA8;
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
@@ -7681,7 +7681,7 @@ typedef struct playerMoveJog_Sub {
     f32 unk8;
 } playerMoveJog_Sub;
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 void playerTurnByStick(f32 arg0);
 
 
@@ -7715,10 +7715,10 @@ extern s32 B_80011140(s32, void *, playerResumeEnd_Table, s32);
 extern void D_80011198(void *, void *);
 extern void playerFireShot(s32);
 extern void func_801DC9C4(Vec3f, s32, f32);
-#define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveAim_StructGlobal *)&gGameWork)
 #undef B_80011140
 #undef D_80011198
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
 #undef D_80216BA8
 #undef D_80216BF8
@@ -7729,13 +7729,13 @@ extern void func_801DC9C4(Vec3f, s32, f32);
 #undef D_80216C44
 #undef D_8021AFC9
 #undef G
-#undef func_800113D0
+#undef motionClearHold
 #undef sndPlay
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef humanoidSetHandModels
 #undef func_801C5A1C
 #undef func_801DC9C4
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerResumeEnd_Table
 #undef playerTurnByStick
@@ -7743,7 +7743,7 @@ extern void func_801DC9C4(Vec3f, s32, f32);
 #undef playerDamageStart
 #define B_80011140 B_80011140__playerMoveAim_7c066be6
 #define D_80011198 D_80011198__playerMoveAim_7c066be6
-#define D_801BBBF0 D_801BBBF0__playerMoveAim_7c066be6
+#define gGameWork gGameWork__playerMoveAim_7c066be6
 #define D_80216B90 D_80216B90__playerMoveAim_7c066be6
 #define D_80216BA8 D_80216BA8__playerMoveAim_7c066be6
 #define D_80216BF8 D_80216BF8__playerMoveAim_7c066be6
@@ -7753,13 +7753,13 @@ extern void func_801DC9C4(Vec3f, s32, f32);
 #define D_80216C38 D_80216C38__playerMoveAim_7c066be6
 #define D_80216C44 D_80216C44__playerMoveAim_7c066be6
 #define D_8021AFC9 D_8021AFC9__playerMoveAim_7c066be6
-#define func_800113D0 func_800113D0__playerMoveAim_7c066be6
+#define motionClearHold motionClearHold__playerMoveAim_7c066be6
 #define sndPlay sndPlay__playerMoveAim_7c066be6
-#define func_8013A28C func_8013A28C__playerMoveAim_7c066be6
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveAim_7c066be6
 #define humanoidSetHandModels humanoidSetHandModels__playerMoveAim_7c066be6
 #define func_801C5A1C func_801C5A1C__playerMoveAim_7c066be6
 #define func_801DC9C4 func_801DC9C4__playerMoveAim_7c066be6
-#define func_801E4F60 func_801E4F60__playerMoveAim_7c066be6
+#define playerSetFlags playerSetFlags__playerMoveAim_7c066be6
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveAim_7c066be6
 #define playerResumeEnd_Table playerResumeEnd_Table__playerMoveAim_7c066be6
 #define playerTurnByStick playerTurnByStick__playerMoveAim_7c066be6
@@ -7773,7 +7773,7 @@ extern void func_801DC9C4(Vec3f, s32, f32);
 #define playerMoveAim_StructPos playerMoveAim_StructPos__playerMoveAim_7c066be6
 #define playerFireShot playerFireShot__playerMoveAim_7c066be6
 #define playerDamageStart playerDamageStart__playerMoveAim_7c066be6
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
@@ -7781,16 +7781,16 @@ typedef struct playerResumeEnd_Table {
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216BA8;
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 void playerTurnByStick(f32 arg0);
 
 
@@ -7824,7 +7824,7 @@ extern s32 B_80011140(s32, void *, playerResumeEnd_Table, s32);
 extern void D_80011198(void *, void *);
 extern s32 playerFireShot();
 extern void func_801DC9C4(Vec3f, s32, f32);
-#define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveAim_StructGlobal *)&gGameWork)
 void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
     playerMoveAim_StructData *data;
     playerMoveAim_StructAnim *anim;
@@ -7846,7 +7846,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
     if (G.unk18E) {
         humanoidSetHandModels(arg0,arg1,0);
         D_80011198(arg1,data);
-        gobjSetMidProc(arg0,func_801E5010);
+        gobjSetMidProc(arg0,playerMoveMain);
         return;
     }
     if (G.unkEF0 & 0x2000) {
@@ -7864,13 +7864,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         anim->id=0x1680053;
         anim->frame=0;
         anim->flags=1;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
         arg0->unk40=0.0f;
         arg0->unk48=0.0f;
-        func_801E4F60((G.unkEFC | 4 | 8)&0xFFFF);
+        playerSetFlags((G.unkEFC | 4 | 8)&0xFFFF);
         G.unkEF0 |= 0x208;
         humanoidSetHandModels(arg0,arg1,0);
-        gobjSetMidProc(arg0,func_801E5010);
+        gobjSetMidProc(arg0,playerMoveMain);
         return;
     }
     G.unkEF0 |= 0x80;
@@ -7878,7 +7878,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         case 0x1680048:
             if (!(input->unk2 & 0x10)) {
             anim->flags |= 2;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
         }
         if (anim->frame==3) {
             if (anim->flags & 2) {
@@ -7888,12 +7888,12 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 humanoidSetHandModels(arg0,arg1,2);
             }
         }
-        if (func_80010550(arg1,data)) {
+        if (motionPlay(arg1,data)) {
             if (anim->flags & 2) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216B90);
-                func_80010550(arg1,data);
-                func_80010550(arg1,data);
-                gobjSetMidProc(arg0,func_801E5010);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216B90);
+                motionPlay(arg1,data);
+                motionPlay(arg1,data);
+                gobjSetMidProc(arg0,playerMoveMain);
                 return;
             }
             D_8021AFC9=0;
@@ -7916,36 +7916,36 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
                         humanoidSetHandModels(arg0,arg1,0);
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
-                        func_80010550(arg1,data);
-                        func_80010550(arg1,data);
-                        gobjSetMidProc(arg0,func_801E5010);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
+                        motionPlay(arg1,data);
+                        motionPlay(arg1,data);
+                        gobjSetMidProc(arg0,playerMoveMain);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=4;
                     B_80011140(arg1, data, D_80216C20, 3);
                     return;
                 }
                 playerTurnByStick(x);
                 if (y>3.0) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=2;
                     B_80011140(arg1, data, D_80216C38, 4);
                     return;
                 }
                 if (y< -3.0) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=3;
                     B_80011140(arg1, data, D_80216C44, 4);
                     return;
                 }
             }
             if (input->unk4 & 0xA000) {
-                func_800113D0(arg1,&anim->flags);
+                motionClearHold(arg1,&anim->flags);
             }
-            if (func_80010550(arg1,data)) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C2C);
+            if (motionPlay(arg1,data)) {
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C2C);
                 return;
             }
             if (anim->frame == 2) {
@@ -7979,13 +7979,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
                         humanoidSetHandModels(arg0,arg1,0);
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
-                        func_80010550(arg1,data);
-                        func_80010550(arg1,data);
-                        gobjSetMidProc(arg0,func_801E5010);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
+                        motionPlay(arg1,data);
+                        motionPlay(arg1,data);
+                        gobjSetMidProc(arg0,playerMoveMain);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=4;
                     B_80011140(arg1, data, D_80216C20, 3);
                     return;
@@ -7993,22 +7993,22 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 playerTurnByStick(x);
                 if (!(y>3.0)) {
                     if (y< -3.0) {
-                        func_800113D0(arg1,&anim->flags);
+                        motionClearHold(arg1,&anim->flags);
                         D_8021AFC9=3;
                         B_80011140(arg1, data, D_80216C44, 4);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=1;
                     B_80011140(arg1, data, D_80216C2C, 4);
                     return;
                 }
             }
             if (input->unk4 & 0xA000) {
-                func_800113D0(arg1,&anim->flags);
+                motionClearHold(arg1,&anim->flags);
             }
-            if (func_80010550(arg1,data)) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C38);
+            if (motionPlay(arg1,data)) {
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C38);
                 return;
             }
             if (anim->frame == 2) {
@@ -8042,36 +8042,36 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
                         humanoidSetHandModels(arg0,arg1,0);
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
-                        func_80010550(arg1,data);
-                        func_80010550(arg1,data);
-                        gobjSetMidProc(arg0,func_801E5010);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
+                        motionPlay(arg1,data);
+                        motionPlay(arg1,data);
+                        gobjSetMidProc(arg0,playerMoveMain);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=4;
                     B_80011140(arg1, data, D_80216C20, 3);
                     return;
                 }
                 playerTurnByStick(x);
                 if (y>3.0) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=2;
                     B_80011140(arg1, data, D_80216C38, 4);
                     return;
                 }
                 if (!(y< -3.0)) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=1;
                     B_80011140(arg1, data, D_80216C2C, 4);
                     return;
                 }
             }
             if (input->unk4 & 0xA000) {
-                func_800113D0(arg1,&anim->flags);
+                motionClearHold(arg1,&anim->flags);
             }
-            if (func_80010550(arg1,data)) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C44);
+            if (motionPlay(arg1,data)) {
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C44);
                 return;
             }
             if (anim->frame == 2) {
@@ -8107,7 +8107,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         pos.y=G.unkE0->unk2C->y;
         pos.z=G.unkE0->unk2C->z;
         if (anim->id==0x1680041) {
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C14);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C14);
             func_801DC9C4(pos,0x505,(1.2f));
             return;
         }
@@ -8120,7 +8120,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef G
 #undef B_80011140
 #undef D_80011198
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
 #undef D_80216BA8
 #undef D_80216BF8
@@ -8130,13 +8130,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef D_80216C38
 #undef D_80216C44
 #undef D_8021AFC9
-#undef func_800113D0
+#undef motionClearHold
 #undef sndPlay
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef humanoidSetHandModels
 #undef func_801C5A1C
 #undef func_801DC9C4
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerResumeEnd_Table
 #undef playerTurnByStick
@@ -8152,7 +8152,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef playerDamageStart
 #define B_80011140 B_80011140__playerMoveAim
 #define D_80011198 D_80011198__playerMoveAim
-#define D_801BBBF0 D_801BBBF0__playerMoveAim
+#define gGameWork gGameWork__playerMoveAim
 #define D_80216B90 D_80216B90__playerMoveAim
 #define D_80216BA8 D_80216BA8__playerMoveAim
 #define D_80216BF8 D_80216BF8__playerMoveAim
@@ -8162,14 +8162,14 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #define D_80216C38 D_80216C38__playerMoveAim
 #define D_80216C44 D_80216C44__playerMoveAim
 #define D_8021AFC9 D_8021AFC9__playerMoveAim
-#define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
-#define func_800113D0 func_800113D0__playerMoveAim
+#define G (*(playerMoveAim_StructGlobal *)&gGameWork)
+#define motionClearHold motionClearHold__playerMoveAim
 #define sndPlay sndPlay__playerMoveAim
-#define func_8013A28C func_8013A28C__playerMoveAim
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveAim
 #define humanoidSetHandModels humanoidSetHandModels__playerMoveAim
 #define func_801C5A1C func_801C5A1C__playerMoveAim
 #define func_801DC9C4 func_801DC9C4__playerMoveAim
-#define func_801E4F60 func_801E4F60__playerMoveAim
+#define playerSetFlags playerSetFlags__playerMoveAim
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveAim
 #define playerResumeEnd_Table playerResumeEnd_Table__playerMoveAim
 #define playerTurnByStick playerTurnByStick__playerMoveAim
@@ -8178,7 +8178,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef G
 #undef B_80011140
 #undef D_80011198
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216B90
 #undef D_80216BA8
 #undef D_80216BF8
@@ -8188,13 +8188,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef D_80216C38
 #undef D_80216C44
 #undef D_8021AFC9
-#undef func_800113D0
+#undef motionClearHold
 #undef sndPlay
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef humanoidSetHandModels
 #undef func_801C5A1C
 #undef func_801DC9C4
-#undef func_801E4F60
+#undef playerSetFlags
 #undef playerMoveJog_Sub
 #undef playerResumeEnd_Table
 #undef playerTurnByStick
@@ -8219,15 +8219,15 @@ typedef struct playerTestFlag20Or880_Struct {
     u16 unkEF0;
 } playerTestFlag20Or880_Struct;
 
-extern playerTestFlag20Or880_Struct D_801BBBF0;
+extern playerTestFlag20Or880_Struct gGameWork;
 
 s32 playerTestFlag20Or880(void) {
     s32 var_a0;
     playerTestFlag20Or880_Struct_Inner2 *p;
     s32 flags;
 
-    p = D_801BBBF0.unkDC->unk68;
-    flags = D_801BBBF0.unkEF0;
+    p = gGameWork.unkDC->unk68;
+    flags = gGameWork.unkEF0;
     if (flags & 0x20) {
         return 1;
     }
@@ -8281,66 +8281,66 @@ s32 playerCountBusyFlags(void) {
     return var_v1;
 }
 
-#define D_801BBBF0 D_801BBBF0__func_801F11C0
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerEaseToPoint
+extern u8 gGameWork[];
 
 
-typedef struct func_801F11C0_Inner {
+typedef struct playerEaseToPoint_Inner {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801F11C0_Inner;
-typedef struct func_801F11C0_Mid {
+} playerEaseToPoint_Inner;
+typedef struct playerEaseToPoint_Mid {
     u8 pad[0x2C];
-    func_801F11C0_Inner *unk2C;
-} func_801F11C0_Mid;
-typedef struct func_801F11C0_Struct {
+    playerEaseToPoint_Inner *unk2C;
+} playerEaseToPoint_Mid;
+typedef struct playerEaseToPoint_Struct {
     u8 pad[0xE0];
-    func_801F11C0_Mid *unkE0;
-} func_801F11C0_Struct;
+    playerEaseToPoint_Mid *unkE0;
+} playerEaseToPoint_Struct;
 
-#define PP (((func_801F11C0_Struct *)&D_801BBBF0)->unkE0->unk2C)
+#define PP (((playerEaseToPoint_Struct *)&gGameWork)->unkE0->unk2C)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef PP
-#define D_801BBBF0 D_801BBBF0__func_801F11C0_950d735d
-#define func_801F11C0_Inner func_801F11C0_Inner__func_801F11C0_950d735d
-#define func_801F11C0_Mid func_801F11C0_Mid__func_801F11C0_950d735d
-#define func_801F11C0_Struct func_801F11C0_Struct__func_801F11C0_950d735d
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerEaseToPoint_950d735d
+#define playerEaseToPoint_Inner playerEaseToPoint_Inner__playerEaseToPoint_950d735d
+#define playerEaseToPoint_Mid playerEaseToPoint_Mid__playerEaseToPoint_950d735d
+#define playerEaseToPoint_Struct playerEaseToPoint_Struct__playerEaseToPoint_950d735d
+extern u8 gGameWork[];
 
 
-typedef struct func_801F11C0_Inner {
+typedef struct playerEaseToPoint_Inner {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801F11C0_Inner;
-typedef struct func_801F11C0_Mid {
+} playerEaseToPoint_Inner;
+typedef struct playerEaseToPoint_Mid {
     u8 pad[0x2C];
-    func_801F11C0_Inner *unk2C;
-} func_801F11C0_Mid;
-typedef struct func_801F11C0_Struct {
+    playerEaseToPoint_Inner *unk2C;
+} playerEaseToPoint_Mid;
+typedef struct playerEaseToPoint_Struct {
     u8 pad[0xE0];
-    func_801F11C0_Mid *unkE0;
-} func_801F11C0_Struct;
+    playerEaseToPoint_Mid *unkE0;
+} playerEaseToPoint_Struct;
 
-#define PP (((func_801F11C0_Struct *)&D_801BBBF0)->unkE0->unk2C)
-s32 func_801F11C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
+#define PP (((playerEaseToPoint_Struct *)&gGameWork)->unkE0->unk2C)
+s32 playerEaseToPoint(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     f32 sp34;
-    func_801F11C0_Inner *p;
+    playerEaseToPoint_Inner *p;
     f32 fv1;
     s32 d;
     s16 v;
     s16 e;
 
-    sp34 = arg0 - func_8001EAD0(arg4) * arg3;
-    fv1 = arg2 - func_8001EB64(arg4) * arg3;
+    sp34 = arg0 - mathSinTbl13(arg4) * arg3;
+    fv1 = arg2 - mathCosTbl13(arg4) * arg3;
     p = PP;
     p->unk4 = p->unk4 + (sp34 - p->unk4) * 0.25;
     p = PP;
@@ -8374,17 +8374,17 @@ s32 func_801F11C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     return 0;
 }
 #undef PP
-#undef D_801BBBF0
-#undef func_801F11C0_Inner
-#undef func_801F11C0_Mid
-#undef func_801F11C0_Struct
-#define D_801BBBF0 D_801BBBF0__func_801F11C0
-#define PP (((func_801F11C0_Struct *)&D_801BBBF0)->unkE0->unk2C)
+#undef gGameWork
+#undef playerEaseToPoint_Inner
+#undef playerEaseToPoint_Mid
+#undef playerEaseToPoint_Struct
+#define gGameWork gGameWork__playerEaseToPoint
+#define PP (((playerEaseToPoint_Struct *)&gGameWork)->unkE0->unk2C)
 #undef PP
-#undef D_801BBBF0
+#undef gGameWork
 
-#define D_801BBBF0 D_801BBBF0__playerEaseToPointStep
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__playerEaseToPointStep
+extern u8 gGameWork[];
 
 
 typedef struct playerEaseToPointStep_Struct_B {
@@ -8403,7 +8403,7 @@ typedef struct playerEaseToPointStep_Struct_Global {
     u8 pad[0xE0];
     playerEaseToPointStep_Struct_C *unkE0;
 } playerEaseToPointStep_Struct_Global;
-#define OBJ (((playerEaseToPointStep_Struct_Global *)&D_801BBBF0)->unkE0->unk2C)
+#define OBJ (((playerEaseToPointStep_Struct_Global *)&gGameWork)->unkE0->unk2C)
 
 void playerEaseToPointStep(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     f32 x;
@@ -8414,9 +8414,9 @@ void playerEaseToPointStep(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     s16 v;
     s16 h;
 
-    sn = func_8001EAD0(arg4);
+    sn = mathSinTbl13(arg4);
     x = arg0 - sn * arg3;
-    cs = func_8001EB64(arg4);
+    cs = mathCosTbl13(arg4);
     z = arg2 - cs * arg3;
     OBJ->unk4 = OBJ->unk4 + (x - OBJ->unk4) * 0.25;
     OBJ->unkC = OBJ->unkC + (z - OBJ->unkC) * 0.25;
@@ -8433,17 +8433,17 @@ void playerEaseToPointStep(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     r = (v & 0x1000) ? (v & 0x1FFF) - 0x2000 : v & 0x1FFF;
 }
 #undef OBJ
-#undef D_801BBBF0
+#undef gGameWork
 
-#define D_801BBBF0 D_801BBBF0__playerFireShot
+#define gGameWork gGameWork__playerFireShot
 #define D_80216C50 D_80216C50__playerFireShot
 #define D_80216C80 D_80216C80__playerFireShot
-#define func_801518D4 func_801518D4__playerFireShot
+#define rumblePlay rumblePlay__playerFireShot
 #define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerFireShot
 #define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerFireShot
 #define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerFireShot
 #define playerShotSpawn playerShotSpawn__playerFireShot
-#define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveAim_StructGlobal *)&gGameWork)
 typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
@@ -8458,7 +8458,7 @@ typedef struct playerTestFlag20Or880_Struct {
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
 } playerTestFlag20Or880_Struct;
-extern playerTestFlag20Or880_Struct D_801BBBF0;
+extern playerTestFlag20Or880_Struct gGameWork;
 
 
 typedef struct playerFireShot_Tab { f32 f[4][3]; } playerFireShot_Tab;
@@ -8467,25 +8467,25 @@ typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFi
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
 extern playerFireShot_Tab D_80216C50;
 extern playerFireShot_Tab D_80216C80;
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void *playerShotSpawn(f32, f32, f32, f32, f32, f32);
 void playerFireShot(s32);
 
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216C50
 #undef D_80216C80
 #undef G
-#undef func_801518D4
+#undef rumblePlay
 #undef playerTestFlag20Or880_Struct
 #undef playerTestFlag20Or880_Struct_Inner
 #undef playerTestFlag20Or880_Struct_Inner2
 #undef playerShotSpawn
-#define D_801BBBF0 D_801BBBF0__playerFireShot_956cc63a
+#define gGameWork gGameWork__playerFireShot_956cc63a
 #define D_80216C50 D_80216C50__playerFireShot_956cc63a
 #define D_80216C80 D_80216C80__playerFireShot_956cc63a
-#define func_801518D4 func_801518D4__playerFireShot_956cc63a
+#define rumblePlay rumblePlay__playerFireShot_956cc63a
 #define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerFireShot_956cc63a
 #define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerFireShot_956cc63a
 #define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerFireShot_956cc63a
@@ -8494,7 +8494,7 @@ void playerFireShot(s32);
 #define playerFireShot_Struct playerFireShot_Struct__playerFireShot_956cc63a
 #define playerFireShot_Tab playerFireShot_Tab__playerFireShot_956cc63a
 #define playerShotSpawn playerShotSpawn__playerFireShot_956cc63a
-#define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveAim_StructGlobal *)&gGameWork)
 typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
@@ -8509,7 +8509,7 @@ typedef struct playerTestFlag20Or880_Struct {
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
 } playerTestFlag20Or880_Struct;
-extern playerTestFlag20Or880_Struct D_801BBBF0;
+extern playerTestFlag20Or880_Struct gGameWork;
 
 
 typedef struct playerFireShot_Tab { f32 f[4][3]; } playerFireShot_Tab;
@@ -8518,10 +8518,10 @@ typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFi
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
 extern playerFireShot_Tab D_80216C50;
 extern playerFireShot_Tab D_80216C80;
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void *playerShotSpawn(f32, f32, f32, f32, f32, f32);
 
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 
 void playerFireShot(arg0)
 u8 arg0;
@@ -8555,15 +8555,15 @@ c2:
 end:
     if (G->unkE0->unk22 != 0) {
         if (G->unkF4 != 0) {
-            spB4 = func_8001EAD0(G->unkE0->unk2C->unk12 - 0xB0) * k;
-            c = func_8001EB64(G->unkE0->unk2C->unk12 - 0xB0);
+            spB4 = mathSinTbl13(G->unkE0->unk2C->unk12 - 0xB0) * k;
+            c = mathCosTbl13(G->unkE0->unk2C->unk12 - 0xB0);
         } else {
-            spB4 = func_8001EAD0(G->unkE0->unk2C->unk12 - 0x70) * k;
-            c = func_8001EB64(G->unkE0->unk2C->unk12 - 0x70);
+            spB4 = mathSinTbl13(G->unkE0->unk2C->unk12 - 0x70) * k;
+            c = mathCosTbl13(G->unkE0->unk2C->unk12 - 0x70);
         }
     } else {
-        spB4 = func_8001EAD0(G->unkE0->unk2C->unk12 + 0x18) * k;
-        c = func_8001EB64(G->unkE0->unk2C->unk12 + 0x18);
+        spB4 = mathSinTbl13(G->unkE0->unk2C->unk12 + 0x18) * k;
+        c = mathCosTbl13(G->unkE0->unk2C->unk12 + 0x18);
     }
     if (G->unkE0->unk22 != 0) {
         spCC = G->unkE0->unk2C->unk4 + spB4;
@@ -8575,21 +8575,21 @@ end:
         spC4 = G->unkE0->unk2C->unkC + c * k;
     }
     if (G->unkE0->unk22 != 0) {
-        spAC = func_8001EAD0(G->unkE0->unk2C->unk12) * k;
-        spA8 = func_8001EB64(G->unkE0->unk2C->unk12) * k;
+        spAC = mathSinTbl13(G->unkE0->unk2C->unk12) * k;
+        spA8 = mathCosTbl13(G->unkE0->unk2C->unk12) * k;
     } else {
-        spAC = func_8001EAD0(G->unkE0->unk2C->unk12 + 0x40) * k;
-        spA8 = func_8001EB64(G->unkE0->unk2C->unk12 + 0x40) * k;
+        spAC = mathSinTbl13(G->unkE0->unk2C->unk12 + 0x40) * k;
+        spA8 = mathCosTbl13(G->unkE0->unk2C->unk12 + 0x40) * k;
     }
-    spBC = func_8001EAD0(spA2) * k;
-    func_801518D4(0, 7, 3);
+    spBC = mathSinTbl13(spA2) * k;
+    rumblePlay(0, 7, 3);
     playerShotSpawn(spCC, spC8, spC4, spAC, spBC, spA8);
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216C50
 #undef D_80216C80
-#undef func_801518D4
+#undef rumblePlay
 #undef playerTestFlag20Or880_Struct
 #undef playerTestFlag20Or880_Struct_Inner
 #undef playerTestFlag20Or880_Struct_Inner2
@@ -8598,20 +8598,20 @@ end:
 #undef playerFireShot_Struct
 #undef playerFireShot_Tab
 #undef playerShotSpawn
-#define D_801BBBF0 D_801BBBF0__playerFireShot
+#define gGameWork gGameWork__playerFireShot
 #define D_80216C50 D_80216C50__playerFireShot
 #define D_80216C80 D_80216C80__playerFireShot
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
-#define func_801518D4 func_801518D4__playerFireShot
+#define G ((playerFireShot_Struct *)&gGameWork)
+#define rumblePlay rumblePlay__playerFireShot
 #define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerFireShot
 #define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerFireShot
 #define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerFireShot
 #define playerShotSpawn playerShotSpawn__playerFireShot
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80216C50
 #undef D_80216C80
-#undef func_801518D4
+#undef rumblePlay
 #undef playerTestFlag20Or880_Struct
 #undef playerTestFlag20Or880_Struct_Inner
 #undef playerTestFlag20Or880_Struct_Inner2
@@ -8626,18 +8626,18 @@ typedef struct playerRideFloorObject_Buf { u8 pad[0xC]; s16 unkC; s16 unkE; f32 
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern void obj099GetFloorMove(s32, void *);
 
-#define V (*(playerRideFloorObject_Vec **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C))
+#define V (*(playerRideFloorObject_Vec **)(*(u8 **)((u8 *)&gGameWork + 0xE0) + 0x2C))
 s32 playerRideFloorObject(void) {
     f64 k;
     playerRideFloorObject_Buf sp3C;
     playerRideFloorObject_Obj *o;
 
-    o = (playerRideFloorObject_Obj *)D_801BBBF0.unkDC;
-    if (func_801C5A1C(V->x, V->y + 2.0, V->z, V->x, V->y - 2.0, V->z) != 0 && ((u8 *)&D_801BBBF0)[0x35A] == 0x25) {
-        obj099GetFloorMove(*(s32 *)((u8 *)&D_801BBBF0 + 0x38C), &sp3C);
-        o->unk40 = -func_8001EAD0(sp3C.unkC) * sp3C.unk10;
+    o = (playerRideFloorObject_Obj *)gGameWork.unkDC;
+    if (func_801C5A1C(V->x, V->y + 2.0, V->z, V->x, V->y - 2.0, V->z) != 0 && ((u8 *)&gGameWork)[0x35A] == 0x25) {
+        obj099GetFloorMove(*(s32 *)((u8 *)&gGameWork + 0x38C), &sp3C);
+        o->unk40 = -mathSinTbl13(sp3C.unkC) * sp3C.unk10;
         o->unk44 = 0.0f;
-        o->unk48 = -func_8001EB64(sp3C.unkC) * sp3C.unk10;
+        o->unk48 = -mathCosTbl13(sp3C.unkC) * sp3C.unk10;
         return 1;
     }
     k = (0.95);
@@ -8712,14 +8712,14 @@ s32 playerRideFloorObject(void) {
 
 /* hh-owned-pool playerMoveJumpForward 80218560 80218578 */
 /* hh-owned-pool playerMoveJumpUp 80218578 80218598 */
-/* hh-owned-pool func_801E95D4 80218598 802185B0 */
+/* hh-owned-pool playerMoveCrawl 80218598 802185B0 */
 /* hh-owned-pool playerMoveLedgeHang 802185B0 802185C8 */
 /* hh-owned-pool playerMoveFall 802186B8 802186D0 */
 /* hh-owned-pool playerMoveSlide 802186D0 80218700 */
 /* hh-owned-pool playerDeflectOffWall 80218700 80218708 */
 /* hh-owned-pool playerMoveSettle 80218708 802187A0 */
 /* hh-owned-pool playerMoveAim 802187A0 802187A8 */
-/* hh-owned-pool func_801F11C0 802187A8 802187B0 */
+/* hh-owned-pool playerEaseToPoint 802187A8 802187B0 */
 /* hh-owned-pool playerFireShot 802187B0 802187B4 */
 /* hh-owned-pool playerRideFloorObject 802187B8 802187C0 */
 
@@ -8727,8 +8727,8 @@ s32 playerRideFloorObject(void) {
 
 
 
-/* hh-placed-function func_801E5010 */
+/* hh-placed-function playerMoveMain */
 /* hh-placed-function playerMoveIdle */
-/* hh-placed-function func_801EBCC4 */
-/* hh-placed-function func_801ED2D4 */
-/* hh-placed-function func_801ED72C */
+/* hh-placed-function playerMoveClimbUpDown */
+/* hh-placed-function playerMoveFaceWall */
+/* hh-placed-function playerMoveClimbStep */

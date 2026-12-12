@@ -22,7 +22,7 @@ struct humanoidSetNode22To24Motion_Struct {
 
 
 extern struct modelGetExtraMotion_Struct D_8017DC20;
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 extern s32 skeletonSetupFind(u16 arg0);
 
 void humanoidSetNode22To24Motion(struct humanoidSetNode22To24Motion_Struct *arg0, s32 arg1, u8 arg2) {
@@ -45,6 +45,6 @@ void humanoidSetNode22To24Motion(struct humanoidSetNode22To24Motion_Struct *arg0
             index = skeletonSetupFind(arg0->unk36);
             sp2C = *D_8017D478[index].unk0;
         }
-        func_8013A1B4(arg1, sp2C, 0xE00000);
+        humanoidSetNodesMotion(arg1, sp2C, 0xE00000);
     }
 }

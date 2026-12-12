@@ -53,11 +53,11 @@ s32 demo21Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, D_801E3CC4);
     dobjCreate(D_8038D8CC, D_8038D89C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x466, 2);
-    func_8012C89C(D_8038D8CC, 1, 0x466, 3);
-    func_8012C89C(D_8038D8CC, 2, 0x466, 4);
-    func_8012C89C(D_8038D8CC, 3, 0x466, 5);
-    func_8012C89C(D_8038D8CC, 4, 0x465, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x466, 2);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x466, 3);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x466, 4);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x466, 5);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x465, 0);
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = 0.0f;

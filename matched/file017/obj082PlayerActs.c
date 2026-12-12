@@ -30,15 +30,15 @@ void obj082PlayerActs(struct obj082PlayerActs_Struct *arg0, void *arg1) {
     struct obj082PlayerActs_Args s;
 
     if (v == 0x33) {
-        func_8011AAF4(D_8025C5C4, 0x3CF, arg0, 0, 1, 0.0f, 66.0f, -340.0f, -15.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
+        camera_changeEX(D_8025C5C4, 0x3CF, arg0, 0, 1, 0.0f, 66.0f, -340.0f, -15.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
         return;
     }
     if (v == 0x66) {
-        func_8011AAF4(D_8025C5FC, 0x3D4, arg0, 0, 1, 0.0f, 66.0f, -340.0f, 15.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
+        camera_changeEX(D_8025C5FC, 0x3D4, arg0, 0, 1, 0.0f, 66.0f, -340.0f, 15.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
         return;
     }
     if (v == 0x99) {
-        func_8011AAF4(D_8025C634, 0x3D9, arg0, 0, 1, 0.0f, 85.0f, -346.0f, 4.0f, 0.0f, 66.0f, -348.0f, -3.0f, 0.0f, 55.0f, -1, -1);
+        camera_changeEX(D_8025C634, 0x3D9, arg0, 0, 1, 0.0f, 85.0f, -346.0f, 4.0f, 0.0f, 66.0f, -348.0f, -3.0f, 0.0f, 55.0f, -1, -1);
         return;
     }
     if (v == 0xB4) {
@@ -62,8 +62,8 @@ void obj082PlayerActs(struct obj082PlayerActs_Struct *arg0, void *arg1) {
         s.d = 0xA;
         s.c = 2.0f;
         func_801C2F0C(5, &s);
-        (*(struct obj082PlayerActs_Obj **)((u8 *)&D_801BBBF0 + 0xDC))->unk2C &= ~0x40;
-        (*(struct obj082PlayerActs_Obj **)((u8 *)&D_801BBBF0 + 0xDC))->unk44 = 0.0f;
+        (*(struct obj082PlayerActs_Obj **)((u8 *)&gGameWork + 0xDC))->unk2C &= ~0x40;
+        (*(struct obj082PlayerActs_Obj **)((u8 *)&gGameWork + 0xDC))->unk44 = 0.0f;
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj082ChangeRoom);
     }

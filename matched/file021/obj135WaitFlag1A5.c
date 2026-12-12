@@ -14,7 +14,7 @@ struct obj135WaitFlag1A5_Outer {
 extern void obj135Rise();
 
 void obj135WaitFlag1A5(s32 arg0, struct obj135WaitFlag1A5_Outer *arg1) {
-    if (func_80133A24(0x1A5) != 0) {
+    if (evtFlagTest(0x1A5) != 0) {
         arg1->unk0->unk22 = 1;
         arg1->unk4->unk22 = 1;
         arg1->unk8->unk22 = 1;

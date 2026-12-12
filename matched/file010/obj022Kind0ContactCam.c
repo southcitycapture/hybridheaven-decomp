@@ -14,7 +14,7 @@ extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, 
 extern void *D_8021AFE4;
 extern s32 gobjCreateChild();
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
 extern void plVecAdd(f32 *, f32 *, f32 *);
 extern void lightSetAmbient(s32, s32, s32, s32);
@@ -86,7 +86,7 @@ void obj022Kind0ContactCam(obj022Kind0ContactCam_StructObj *arg0, s32 arg1) {
                       arg0->mid->pos->x.f, y, arg0->mid->pos->z);
         mathRotVecEuler(0, 0x5B, 0, &vec3.unk0, &vec3.unk4, &vec3.unk8);
         plVecAdd(&vec2.unk0, &vec3.unk0, &vec3.unk0);
-        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x6CF,
+        camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x6CF,
                       arg0, 0, 1, 3.0f, vec2.unk0, vec2.unk4, vec2.unk8, 3.0f,
                       vec3.unk0, vec3.unk4 - 2.0f, vec3.unk8, 0.0f, 35.0f, -1, -1);
         D_8021AFE4 = (void *)gobjCreateChild(arg0, D_80216E68);

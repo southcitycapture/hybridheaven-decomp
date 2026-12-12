@@ -13,8 +13,8 @@ void obj063Actor30CueActor57(obj063Actor30CueActor57_Struct *arg0, s32 arg1) {
     s32 tmp;
 
     tmp = arg0->unk5C;
-    if ((func_80010550(arg1, tmp, arg1) != 0) && (func_800178E8() != 0)) {
-        func_80133980(0x77);
+    if ((motionPlay(arg1, tmp, arg1) != 0) && (msgIsDone() != 0)) {
+        evtFlagSet(0x77);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj063Actor30WaitCue2);
     }

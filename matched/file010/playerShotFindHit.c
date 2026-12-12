@@ -1,5 +1,5 @@
 #include "context.h"
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 struct playerShotFindHit_Struct {
     u8 pad0[0x40];
@@ -25,7 +25,7 @@ void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
   f32 dy;
   f32 dz;
   s16 a;
- p = D_801BBBF0; e = D_801BBC00;
+ p = gGameWork; e = D_801BBC00;
   do
   {
     o = *((struct playerShotFindHit_Struct **) (p + 0x20C));
@@ -36,8 +36,8 @@ void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
       dz = o->unk98 - arg2;
       if (((f64) func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz))) <= (((f64) arg3) + 12.0))
       {
-        a = func_8001EF38(o->unk40, o->unk48);
-        if (mathAngleWithin(a, func_8001EF38(arg0 - o->unkA4, arg2 - o->unkAC), 0x555) != 0)
+        a = mathAtan2Tbl13(o->unk40, o->unk48);
+        if (mathAngleWithin(a, mathAtan2Tbl13(arg0 - o->unkA4, arg2 - o->unkAC), 0x555) != 0)
         {
           return *((void **) (p + 0x20C));
         }

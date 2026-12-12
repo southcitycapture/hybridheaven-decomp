@@ -4,10 +4,10 @@ extern u8 D_801BBF44[];
 extern u8 D_801E15E0[];
 extern u16 D_801E15E8[][8];
 extern u8 D_801E16A0[];
-extern u16 func_80011590();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+extern u16 motionScaleFrames();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 playerColLineTest(f32, f32, f32, f32, f32, f32);
 void footstepSoundPlayer(s32 a0, s32 a1, s32 arg2);
 
 
@@ -34,18 +34,18 @@ typedef struct playerFieldMotionSound_StructG {
     u8 unk35B;
 } playerFieldMotionSound_StructG;
 
-extern playerFieldMotionSound_StructG D_801BBBF0__playerFieldMotionSound;
+extern playerFieldMotionSound_StructG gGameWork__playerFieldMotionSound;
 extern playerFieldMotionSound_StructObj *D_801BBCD0__playerFieldMotionSound;
-#define G2 D_801BBBF0__playerFieldMotionSound
-extern playerFieldMotionSound_StructG D_801BBBF0__func_801DCDBC2;
-#define E8TAB2 (D_801E15E8[D_801E16A0[D_801BBBF0__func_801DCDBC2.unk4]][D_801BBBF0__func_801DCDBC2.unk35B])
+#define G2 gGameWork__playerFieldMotionSound
+extern playerFieldMotionSound_StructG gGameWork__func_801DCDBC2;
+#define E8TAB2 (D_801E15E8[D_801E16A0[gGameWork__func_801DCDBC2.unk4]][gGameWork__func_801DCDBC2.unk35B])
 #define OBJ D_801BBCD0__playerFieldMotionSound
-#define F(n) func_80011590((u32)((n) * f) & 0xFFFF)
-#define I(n) func_80011590(n)
+#define F(n) motionScaleFrames((u32)((n) * f) & 0xFFFF)
+#define I(n) motionScaleFrames(n)
 #define E0TAB (*(u16 *)(D_801E15E0 + (D_801E16A0[G2.unk4] * 16 + G2.unk35B * 2)))
 #define E8TAB (D_801E15E8[D_801E16A0[G2.unk4]][G2.unk35B])
 #define ANGLE (OBJ->pos->angle)
-#define RAY10 c = func_8001EAD0(ANGLE); d = func_8001EB64(ANGLE); func_801C5A1C(pos.x, pos.y, pos.z, c * 10.0 + pos.x, pos.y, d * 10.0 + pos.z)
+#define RAY10 c = mathSinTbl13(ANGLE); d = mathCosTbl13(ANGLE); playerColLineTest(pos.x, pos.y, pos.z, c * 10.0 + pos.x, pos.y, d * 10.0 + pos.z)
 #define SETHIT()                                        \
     switch (D_801BBF44[6]) {                            \
     case 4:                                             \
@@ -116,11 +116,11 @@ void playerFieldMotionSound(playerFieldMotionSound_StructA *anim, u16 *arg1, f32
         break;
     case 0x01680002 + 33:
         if (anim->k == I(0x16) || anim->k == I(0x22)) {
-            a = func_8001EAD0(ANGLE);
-            b = func_8001EB64(ANGLE);
-            c = func_8001EAD0(ANGLE);
-            d = func_8001EB64(ANGLE);
-            if (func_801C5A1C(a * 3.0 + pos.x, pos.y + 20.0, b * 3.0 + pos.z,
+            a = mathSinTbl13(ANGLE);
+            b = mathCosTbl13(ANGLE);
+            c = mathSinTbl13(ANGLE);
+            d = mathCosTbl13(ANGLE);
+            if (playerColLineTest(a * 3.0 + pos.x, pos.y + 20.0, b * 3.0 + pos.z,
                               c * 3.0 + pos.x, pos.y - 10.0, d * 3.0 + pos.z) != 0) {
                 *arg1 = E8TAB;
             }
@@ -129,11 +129,11 @@ void playerFieldMotionSound(playerFieldMotionSound_StructA *anim, u16 *arg1, f32
     case 0x01680002 + 36:
         if (anim->k == I(0x10) || anim->k == I(0x24) || anim->k == I(0x32)) {
             *arg1 = E8TAB;
-            a = func_8001EAD0(G2.unkE0->pos->angle);
-            b = func_8001EB64(ANGLE);
-            c = func_8001EAD0(ANGLE);
-            d = func_8001EB64(ANGLE);
-            if (func_801C5A1C(a * 5.0 + pos.x, pos.y + 20.0, b * 5.0 + pos.z,
+            a = mathSinTbl13(G2.unkE0->pos->angle);
+            b = mathCosTbl13(ANGLE);
+            c = mathSinTbl13(ANGLE);
+            d = mathCosTbl13(ANGLE);
+            if (playerColLineTest(a * 5.0 + pos.x, pos.y + 20.0, b * 5.0 + pos.z,
                               c * 5.0 + pos.x, pos.y - 10.0, d * 5.0 + pos.z) != 0) {
                 *arg1 = E8TAB2;
             }

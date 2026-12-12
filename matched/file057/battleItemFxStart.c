@@ -109,7 +109,7 @@ typedef struct battleItemFxStart_G {
     u8 unk1035;
 } battleItemFxStart_G;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern battleItemFxRestorer_StructA *D_8038CC10;
@@ -120,7 +120,7 @@ void battleItemFxBooster(battleItemFxBooster_StructArg *arg0, s32 arg1);
 void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1);
 void battleItemFxDrainer(battleItemFxDrainer_StructD *arg0, s32 arg1);
 
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void *battleShotHitFxCreate(s32, u8);
 void battleItemFxStart(battleItemFxStart_Arg *arg0, s32 arg1) {
     battleItemFxStart_Other *sp2C;
@@ -128,10 +128,10 @@ void battleItemFxStart(battleItemFxStart_Arg *arg0, s32 arg1) {
     u8 *sp34;
 
     sp30 = arg0->unkC->unk24->unk2C;
-    sp34 = (arg0->unkC != ((battleItemFxStart_G *) D_801BBBF0)->unkDC) ? D_801BC03C : D_801BC3D8;
+    sp34 = (arg0->unkC != ((battleItemFxStart_G *) gGameWork)->unkDC) ? D_801BC03C : D_801BC3D8;
     sp2C = arg0->unkC->unk5C;
     D_8038CC10->unk4C = 0;
-    if (((battleItemFxStart_G *) D_801BBBF0)->unk1035 == 1) {
+    if (((battleItemFxStart_G *) gGameWork)->unk1035 == 1) {
         arg0->unk6C = sp30->unk4;
         arg0->unk70 = sp30->unk8;
         arg0->unk74 = sp30->unkC;

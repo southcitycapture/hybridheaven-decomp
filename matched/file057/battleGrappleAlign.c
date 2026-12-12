@@ -1,8 +1,8 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8001EF38(f32, f32, void *);
+extern s32 mathAtan2Tbl13(f32, f32, void *);
 typedef struct battleGrappleSetPosition_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -58,8 +58,8 @@ typedef struct battleGrappleAlign_StructB {
     u32 b38 : 2;
     u32 rest38 : 26;
 } battleGrappleAlign_StructB;
-#define GD ((battleGrappleAlign_StructG *)D_801BBBF0)
-extern s32 func_80224AC4(s32, u8);
+#define GD ((battleGrappleAlign_StructG *)gGameWork)
+extern s32 battleFighterRotateToOpponent(s32, u8);
 
 void battleGrappleAlign(battleGrappleAlign_StructObj *arg0, u8 arg1) {
     battleGrappleAlign_StructObj *a3;
@@ -103,7 +103,7 @@ void battleGrappleAlign(battleGrappleAlign_StructObj *arg0, u8 arg1) {
             if (a1->f30 == 3) {
                 fa0 = fa0 * -1.0f;
             }
-            ang = ang - func_8001EF38(fa0, fa1, a2);
+            ang = ang - mathAtan2Tbl13(fa0, fa1, a2);
             a2->unk12 = ang;
             t1->unk12 = a2->unk12;
         } else {
@@ -112,8 +112,8 @@ void battleGrappleAlign(battleGrappleAlign_StructObj *arg0, u8 arg1) {
     } else {
         fa0 = 0.0f;
         fa1 = (f32)((f64)fa1 * 7.8);
-        func_80224AC4(arg0, 0);
-        func_80224AC4(a3, 0);
+        battleFighterRotateToOpponent(arg0, 0);
+        battleFighterRotateToOpponent(a3, 0);
     }
     battleGrappleSetPosition((void *)arg0, ang, fa0, fa1, arg1);
 }

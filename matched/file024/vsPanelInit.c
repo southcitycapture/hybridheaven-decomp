@@ -5,7 +5,7 @@ typedef struct vsPanelColorEntries_StructNode {
     u8 pad14[0xE];
     u8 active;
 } vsPanelColorEntries_StructNode;
-typedef struct func_801C659C_Obj30 {
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -18,27 +18,27 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
-typedef struct func_801C659C_Obj {
+} obj170Init_Obj30;
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
-typedef struct func_801C659C_Ret {
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-typedef struct func_801C659C_Struct16 {
+} obj170Init_Ret;
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
+} obj170Init_Struct16;
 
-extern func_801C659C_Struct16 D_80164F40;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_801CCE00[];
 extern f32 D_801CCF68[][3];
-extern struct func_801C659C_Obj *D_801CFD80[];
+extern struct obj170Init_Obj *D_801CFD80[];
 extern vsPanelColorEntries_StructNode *D_801CFD88[];
 extern u8 *D_801CFD90[];
 extern vsPanelColorEntries_StructNode *D_801CFD98[];
@@ -46,13 +46,13 @@ extern s8 D_801CFDA6[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void dobjSetRGBA(void *, s32, s32, s32, s32);
 extern void dobjSetRGBA2(void *, s32, s32, s32, s32);
 void vsPanelColorModeRows(u8 *arg0);
 void vsPanelColorEntries(void *arg0);
 void vsPanelSetAlphaFromTurn(u8 arg0);
-void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1);
+void vsPanelTurnIn(obj170Init_Ret *arg0, s32 arg1);
 
 
 
@@ -72,7 +72,7 @@ typedef struct vsPanelInit_StructObj {
 } vsPanelInit_StructObj;
 extern void joySetRepeat(s32, s32, s32, s32);
 extern void *dobjCreateChild(s32, void *, void *);
-extern void func_8012D918(s32, s32, s32, u8, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_801CCD78[];
 extern u8 D_801CCF80[][3];
@@ -82,9 +82,9 @@ extern Vec3f D_801CD000[];
 extern Vec3f D_801CD064[];
 extern u8 D_801CFDA4[];
 
-void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
-    func_801C659C_Struct16 a = D_80164F40;
-    func_801C659C_Struct16 b = D_80164F40;
+void vsPanelInit(obj170Init_Ret *arg0, vsPanelInit_StructObj **arg1) {
+    obj170Init_Struct16 a = gSdataModelDobjDesc;
+    obj170Init_Struct16 b = gSdataModelDobjDesc;
     u8 *ps;
     u8 i;
     u8 index;
@@ -97,7 +97,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     dobjCreate((s32)arg0, &a);
     gobjCollectDobjs((s32)arg0);
     index = 0;
-    func_8012C89C((s32)arg0, index, 0x229, 0);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 0);
     (*arg1)->inner->flags |= 0x300;
     (*arg1)->inner->data = (s32)D_801CCD78 | 0x40000000;
     (*arg1)->inner->x = D_801CCF68[arg0->unk90][0];
@@ -114,7 +114,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     for (i = 0; i < 5; i++) {
         dobjCreateChild((s32)arg0, *arg1, &b);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, index, 0x229, 2);
+        objSetDobjKindModel((s32)arg0, index, 0x229, 2);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
         arg1[index]->inner->x = D_801CCFC4[i].x * 100.0f;
@@ -126,7 +126,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
         index++;
         dobjCreateChild((s32)arg0, *arg1, &b);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, index, 0x229, 1);
+        objSetDobjKindModel((s32)arg0, index, 0x229, 1);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
         arg1[index]->inner->x = D_801CCFC4[i].x * 100.0f;
@@ -142,7 +142,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     for (i = 0; i < 4; i++) {
         dobjCreateChild((s32)arg0, *arg1, &b);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, index, 0x229, 3);
+        objSetDobjKindModel((s32)arg0, index, 0x229, 3);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
         arg1[index]->inner->x = D_801CD064[i].x * 100.0f;
@@ -157,7 +157,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     D_801CFD90[arg0->unk90] = (void *)arg1[*ps];
     dobjCreateChild((s32)arg0, *arg1, &b);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, index, 0x229, 8);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 8);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
     arg1[index]->inner->x = arg1[index]->inner->y = arg1[index]->inner->z = 0.0f;
@@ -169,7 +169,7 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     index++;
     dobjCreateChild((s32)arg0, *arg1, &b);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, index, 0x229, 4);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 4);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
     arg1[index]->inner->x = arg1[index]->inner->y = arg1[index]->inner->z = 0.0f;
@@ -182,8 +182,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     *ps = index;
     dobjCreateChild((s32)arg0, *arg1, &b);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, index, 0x229, 5);
-    func_8012D918((s32)arg0, 0x229, 6, index, 0);
+    objSetDobjKindModel((s32)arg0, index, 0x229, 5);
+    dobjSetSegFromKind((s32)arg0, 0x229, 6, index, 0);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
     arg1[index]->inner->x = arg1[index]->inner->y = arg1[index]->inner->z = 0.0f;

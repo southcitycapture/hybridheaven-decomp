@@ -15,7 +15,7 @@ s32 demo00Cut3Task0Thread0Act17CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88(21.5f, (-16.8999996f), -16.8f);
         return 0x12;
     }
-    p = &D_801BBBF0;
+    p = &gGameWork;
     p->unkE8->unk2C->unk30 = p->unkE8->unk2C->unk30 + (-0.0457142889f);
     p->unkE8->unk2C->unk34 = p->unkE8->unk2C->unk34 + (-0.337142855f);
     p->unkE8->unk2C->unk38 = p->unkE8->unk2C->unk38 + 0.0257142857f;

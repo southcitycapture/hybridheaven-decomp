@@ -36,7 +36,7 @@ typedef struct demoScriptSpriteInit_Struct1 {
     u8 pad0[0x30];
     demoScriptSpriteInit_Struct30 *unk30;
 } demoScriptSpriteInit_Struct1;
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 
 extern u8 D_801DA798[];
 extern u8 D_801DA7A8[];
@@ -49,9 +49,9 @@ void demo15Model1095Init(s32 arg0, demoScriptSpriteInit_Struct1 **arg1) {
     dobjCreate(arg0, D_801DA798);
     dobjCreate(arg0, D_801DA7A8);
     gobjCollectDobjs(arg0);
-    func_8012C89C((void *)arg0, 0, 0x447, 0);
-    func_8012C89C((void *)arg0, 1, 0x447, 0);
-    func_8012C89C((void *)arg0, 2, 0x447, 1);
+    objSetDobjKindModel((void *)arg0, 0, 0x447, 0);
+    objSetDobjKindModel((void *)arg0, 1, 0x447, 0);
+    objSetDobjKindModel((void *)arg0, 2, 0x447, 1);
 #define INIT(i, a, b) \
     arg1[i]->unk30->unk4 = 0.0f; \
     arg1[i]->unk30->unk8 = 0.0f; \

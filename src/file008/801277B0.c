@@ -10,14 +10,14 @@ void roomMarkerIdle(s32 arg0, s32 arg1) {
 
 #define roomMarkerMain roomMarkerMain__roomMarkerInit
 
-extern s32 func_80005F6C(s32, void *);
+extern s32 dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(s32);
 extern void gobjSetMidProc(void *, s32);
-extern u8 D_80164F30[];
+extern u8 gNdataModelDobjDesc[];
 extern void roomMarkerMain(s32 arg0, s32 arg1);
 
 void roomMarkerInit(s32 arg0, s32 arg1) {
-    func_80005F6C(arg0, D_80164F30);
+    dobjCreateWrapper(arg0, gNdataModelDobjDesc);
     gobjCollectDobjs(arg0);
     gobjSetMidProc(arg0, roomMarkerMain);
 }
@@ -142,7 +142,7 @@ const u8 D_8018CC08[0x8] =
 
 #define roomMarkerMain roomMarkerMain__roomMarkerInitAtPos
 extern void roomMarkerMain(s32 arg0, s32 arg1);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct roomMarkerInitAtPos_Struct {
     s16 unk0;
@@ -186,19 +186,19 @@ extern u8 D_3000210[];
 void roomMarkerInitAtPos(void *arg0, roomMarkerInitAtPos_Mid **arg1) {
     f32 temp;
 
-    func_80005F6C((s32) arg0, D_80164F30);
+    dobjCreateWrapper((s32) arg0, gNdataModelDobjDesc);
     gobjCollectDobjs((s32) arg0);
     if (1) {
         temp = 0.100000001f;
     }
     ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk0 = 0x73;
     ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk28 = D_3000210;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk4 = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk112;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk8 = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk114;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unkC = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk116;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk10 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk118;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk12 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk11A;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk14 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk11C;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk4 = (f32) ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk112;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk8 = (f32) ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk114;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unkC = (f32) ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk116;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk10 = ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk118;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk12 = ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk11A;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk14 = ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk11C;
     (*arg1)->unk2C->unk18 = temp;
     (*arg1)->unk2C->unk1C = temp;
     (*arg1)->unk2C->unk20 = temp;
@@ -228,12 +228,12 @@ typedef struct roomLightInit_StructA {
     roomLightInit_StructB *unk30;
 } roomLightInit_StructA;
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017B768[];
 extern u8 roomLightMain[];
 
 void roomLightInit(s32 arg0, roomLightInit_StructA **arg1) {
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
     (*arg1)->unk30->unk30 = D_8017B768;
     (*arg1)->unk24 = -3;
@@ -289,7 +289,7 @@ extern void *D_801BCD50;
 extern roomLightMain_StructLight D_801BCD58;
 extern void guLookAtHilite(void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-#define S (*(roomLightMain_StructGlobals *)D_801BBBF0)
+#define S (*(roomLightMain_StructGlobals *)gGameWork)
 #define OBJ ((roomLightMain_StructObj *)S.unkE8)
 
 void roomLightMain(s32 arg0, s32 arg1) {
@@ -331,9 +331,9 @@ void roomLightMain(s32 arg0, s32 arg1) {
         D_801BCD58.unk1E = S.unkF2B;
         D_801BCD58.unk21 = S.unkF2D;
         D_801BCD58.unk22 = S.unkF2E;
-        D_801BCD48 = D_801BBBF0 + (D_8008934C << 5) + 0xF50;
-        D_801BCD4C = D_801BBBF0 + (D_8008934C << 4) + 0xF90;
-        D_801BCD50 = D_801BBBF0 + (D_8008934C << 6) + 0xFB0;
+        D_801BCD48 = gGameWork + (D_8008934C << 5) + 0xF50;
+        D_801BCD4C = gGameWork + (D_8008934C << 4) + 0xF90;
+        D_801BCD50 = gGameWork + (D_8008934C << 6) + 0xFB0;
         if (S.unk168 == 1) {
             guLookAtHilite(D_801BCD50, D_801BCD48, D_801BCD4C, 0.0f, 25.0f, -55.0f, 0.0f, 15.0f, 0.0f, 0.0f, 1.0f, 0.0f, 13.0f, 25.0f, 30.0f, 80.0f, 10.0f, 50.0f, 32, 32);
             return;

@@ -19,7 +19,7 @@ extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f3
 void obj165CamLine543();
 void obj165CamLine51A(obj165CamLine51A_Struct *arg0, s32 arg1);
 
-#define F802432D4(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F802432D4(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine51A(obj165CamLine51A_Struct *arg0, s32 arg1) {
     s32 t;
@@ -45,7 +45,7 @@ void obj165CamLine51A(obj165CamLine51A_Struct *arg0, s32 arg1) {
     if (t >= 0x1000) {
         arg0->unk3C = arg0->unk3C - 0x10;
     }
-    if ((t >= 0x3C) && (func_800178E8() != 0)) {
+    if ((t >= 0x3C) && (msgIsDone() != 0)) {
         arg0->unk3C = 0;
         arg0->unk94 = 0.0f;
         sndPlay(0x19B);

@@ -1,5 +1,5 @@
 #include "context.h"
-typedef struct func_801CE1C8_StructB {
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -22,7 +22,7 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
+} efSpawn_StructB;
 
 typedef struct efCreateDobjsType0_StructPair {
     u16 id;
@@ -41,9 +41,9 @@ typedef struct efCreateDobjsType0_StructResource {
 extern efCreateDobjsType0_StructTable D_801E13BC;
 extern efCreateDobjsType0_StructResource *gKindTable[];
 extern s32 efCreateDobjs(void *, u16, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 
-u8 efCreateDobjsType0(func_801CE1C8_StructB *arg0, s32 arg1) {
+u8 efCreateDobjsType0(efSpawn_StructB *arg0, s32 arg1) {
     efCreateDobjsType0_StructPair *entry;
     s32 i;
     efCreateDobjsType0_StructTable table = D_801E13BC;
@@ -64,7 +64,7 @@ u8 efCreateDobjsType0(func_801CE1C8_StructB *arg0, s32 arg1) {
     }
     if (arg0->unk97 == 5) {
         for (i = 0; i < arg0->unk94; i++) {
-            func_8012D8C8(arg0, 0x371, 0, 1.0f, 1, i);
+            objTexAnimStart(arg0, 0x371, 0, 1.0f, 1, i);
         }
     }
     return result;

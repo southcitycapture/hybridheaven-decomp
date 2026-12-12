@@ -12,7 +12,7 @@ extern s8 D_801BCC21;
 extern void joyResetRepeatAll();
 extern s32 gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *obj, void *fn);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 
 
 typedef struct battleVsResultMenu_Struct {
@@ -69,7 +69,7 @@ void battleVsResultMenu(battleVsResultMenu_Struct *arg0, s32 arg1) {
             arg0->unkB0 = 0;
             D_80089356 = 0;
             joyResetRepeatAll();
-            func_80020744(7);
+            sndPlay2(7);
             temp = arg0->unkA4 & 0x7F;
             if (temp != 0) {
                 if (temp == 1) {

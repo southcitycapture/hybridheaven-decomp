@@ -7,7 +7,7 @@ typedef struct {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuMachineMan1AttackThink_StructG;
-extern cpuMachineMan1AttackThink_StructG D_801BBBF0;
+extern cpuMachineMan1AttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -16,12 +16,12 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
-extern s32 func_8022559C();
+extern s32 battleMotionIndexOf();
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_80229260();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons();
 
 typedef struct cpuMachineMan1Move_StructT {
     u8 pad0[0x1C];
@@ -82,9 +82,9 @@ typedef struct cpuMachineMan1Move_StructO {
     s16 unk8;
 } cpuMachineMan1Move_StructO;
 
-#define GG D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GEC (*(cpuMachineMan1Move_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
+#define GG gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GEC (*(cpuMachineMan1Move_StructU **)((u8 *)&gGameWork + 0xEC))
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
@@ -116,15 +116,15 @@ void cpuMachineMan1Move(cpuMachineMan1Move_StructP *arg0, s32 arg1) {
         opponent_data = D_801BC03C;
     }
     t1 = (cpuMachineMan1Move_StructS *)opponent_data;
-    arg1 = ((s32)opponent_data == (s32)&D_801BBBF0 + 0x44C)
+    arg1 = ((s32)opponent_data == (s32)&gGameWork + 0x44C)
         ? ((cpuMachineMan1Move_StructU *)GG.unkDC)->unk5C->unk1C
         : GEC->unk5C->unk1C;
-    sp23 = func_8022559C(arg1, a1);
+    sp23 = battleMotionIndexOf(arg1, a1);
     if ((a1->f30_9 != 0) && (a1->f30_3 != 1)) {
         if ((GG.unk1031 >= 7) && (GG.unk1031 != 0xF)) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if ((GG.unk1031 == 5) && !(H30(a1) & 7) && (func_80229260(arg0, a1, sp30, 0x14) == 0)) {
+        if ((GG.unk1031 == 5) && !(H30(a1) & 7) && (battleCpuMashRWhenGrabbed(arg0, a1, sp30, 0x14) == 0)) {
             if ((((fv = GG.unkB90) < 15.0) || (arg0->unk95 == 1)) && (a1->unk6 >= 0x33)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -158,12 +158,12 @@ void cpuMachineMan1Move(cpuMachineMan1Move_StructP *arg0, s32 arg1) {
                             return;
                         }
                         if (a1->unk6 >= 0x47) {
-                            func_802292D0(sp30, a1);
+                            battleCpuPadHoldTechButtons(sp30, a1);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_80228FD0(arg0, sp30, 4);
+                        battleCpuStickSideways(arg0, sp30, 4);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -182,13 +182,13 @@ void cpuMachineMan1Move(cpuMachineMan1Move_StructP *arg0, s32 arg1) {
                             arg0->unk90 = 0;
                         }
                     } else if (arg0->unk92 == 4) {
-                        if ((a1->unk6 >= 0x64) && (func_80228D90(arg0, a1) != 0)) {
+                        if ((a1->unk6 >= 0x64) && (battleCpuFacingOpponent(arg0, a1) != 0)) {
                             B32(a1) = B32(a1) & 0xFFFC;
                             sp30->unk4 = 0x8000;
                             arg0->unk91 = 0;
                             return;
                         }
-                        func_80228FD0(arg0, sp30, 4);
+                        battleCpuStickSideways(arg0, sp30, 4);
                     }
                 }
             } else {
@@ -199,7 +199,7 @@ void cpuMachineMan1Move(cpuMachineMan1Move_StructP *arg0, s32 arg1) {
                 if (arg0->unk91 == 1) {
                     arg0->unk91 = 2;
                 }
-                if ((a1->unk6 >= 0x64) && (a1->unk2D8 == 0xC) && (func_80228D90(arg0) != 0) && (GG.unkB90 > 30.0)) {
+                if ((a1->unk6 >= 0x64) && (a1->unk2D8 == 0xC) && (battleCpuFacingOpponent(arg0) != 0) && (GG.unkB90 > 30.0)) {
                     sp30->unk4 = 0x8000;
                     arg0->unk91 = 0;
                     return;

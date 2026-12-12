@@ -23,7 +23,7 @@ struct battleGroundTechApproachSide_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u16 func_80011590(u16);
+extern u16 motionScaleFrames(u16);
 
 typedef struct battleDownAttackHitTiming_StructA { u8 pad[0x2F4]; f32 unk2F4; } battleDownAttackHitTiming_StructA;
 typedef struct battleDownAttackHitTiming_StructB { u8 pad[4]; u16 unk4; u16 unk6; } battleDownAttackHitTiming_StructB;
@@ -47,7 +47,7 @@ f32 battleDownAttackHitTiming(battleDownAttackHitTiming_StructD *arg0) {
         a1 = (battleDownAttackHitTiming_StructA *)D_801BC3D8;
     }
     v0 = D_8036BF98(a1);
-    if (v1->unk4 >= func_80011590(v0->unk4 * v1->unk8) && func_80011590(v0->unk6 * v1->unk8) >= v1->unk4) {
+    if (v1->unk4 >= motionScaleFrames(v0->unk4 * v1->unk8) && motionScaleFrames(v0->unk6 * v1->unk8) >= v1->unk4) {
         a1->unk2F4 = 1.0f;
     } else {
         a1->unk2F4 = 0.0f;

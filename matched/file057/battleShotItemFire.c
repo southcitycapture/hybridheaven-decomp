@@ -1,13 +1,13 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80385630[];
 extern u8 D_80385640[];
 void gobjSetMidProc(void *arg0, void *arg1);
-extern u16 func_80011590(s32);
+extern u16 motionScaleFrames(s32);
 void sndPlay(s32 arg0);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 typedef struct battleItemUseOnOpponent_Globals {
     u8 pad0[0xDC];
     void *unkDC;
@@ -74,7 +74,7 @@ void battleShotItemFire(battleShotItemFire_StructObj *arg0, s32 arg1) {
     battleShotItemFire_StructSub *a1;
 
     t0 = arg0->unk5C;
-    if (arg0 == ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC) {
         v1 = (battleShotItemFire_StructFlags *) D_801BC03C;
     } else {
         v1 = (battleShotItemFire_StructFlags *) D_801BC3D8;
@@ -83,14 +83,14 @@ void battleShotItemFire(battleShotItemFire_StructObj *arg0, s32 arg1) {
     v1->unk392 = 0;
     a1 = &t0->sub;
     if (((t0->sub.w == 0x0190000A) || (a1->w == 0x019100AF)) && (t0->unk80 == 0)) {
-        if (a1->id == func_80011590((u16) (u32) (a1->f * 3.0f))) {
+        if (a1->id == motionScaleFrames((u16) (u32) (a1->f * 3.0f))) {
             if (v1->unk32D & 1) {
                 var = 0x3A7;
             } else {
                 var = 0x3A6;
             }
             sndPlay((u16) var);
-            func_802254F8(arg0, 5, 7);
+            battleFighterRumblePlay(arg0, 5, 7);
             v1->unk32D = (u8) (v1->unk32D + 1);
             battleShotFireFromNode29((s32) arg0, arg1);
         }

@@ -1,6 +1,6 @@
 #include "context.h"
 s32 resCount();                                /* extern */
-u16 func_80017014(s32 arg0);
+u16 resGetFile(s32 arg0);
 s32 resFree(s32);                             /* extern */
 
 
@@ -14,7 +14,7 @@ s32 resFreeAllBut(u16 arg0) {
     var_s1 = 0;
 loop_1:
     if (resCount() >= var_s0) {
-        temp_v0 = func_80017014(var_s0);
+        temp_v0 = resGetFile(var_s0);
         if (temp_v0 != 0) {
             if (temp_v0 != arg0) {
                 var_s1 = resFree(temp_v0 & 0xFFFF);

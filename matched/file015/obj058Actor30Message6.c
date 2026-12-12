@@ -23,7 +23,7 @@ typedef struct obj058Actor30Message6_StructGlobal {
     s32 unk8;
 } obj058Actor30Message6_StructGlobal;
 
-extern s32 func_80011140(void **, s32, obj058Actor30Message6_StructGlobal, s32);
+extern s32 motionBlendToAll(void **, s32, obj058Actor30Message6_StructGlobal, s32);
 extern obj058Actor30Message6_StructGlobal D_802520F8;
 extern u8 D_80252320[];
 extern void obj058Actor30WaitMessage();
@@ -34,8 +34,8 @@ void obj058Actor30Message6(obj058Actor30Message6_StructArg *arg0, void ** arg1) 
     temp = arg0->unk5C;
     ((obj058Actor30Message6_StructNode *) *arg1)->unk2C->unk8 = 0.0f;
     ((obj058Actor30Message6_StructNode *) *arg1)->unk2C->unk12 = 0x1EAA;
-    if ((func_80011140(arg1, temp, D_802520F8, 0x1E) != 0) && (func_800178E8() != 0)) {
-        func_800179B0(D_80252320);
+    if ((motionBlendToAll(arg1, temp, D_802520F8, 0x1E) != 0) && (msgIsDone() != 0)) {
+        msgStart(D_80252320);
         gobjSetMidProc(arg0, obj058Actor30WaitMessage);
     }
 }

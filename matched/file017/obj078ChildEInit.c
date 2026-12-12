@@ -47,25 +47,25 @@ typedef struct obj078ChildEInit_StructG {
     u8 pad0[0xE0];
     obj078ChildEInit_StructB *unkE0;
 } obj078ChildEInit_StructG;
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 extern f32 D_8025DC70;
 extern f64 D_8025DC78;
 extern u8 D_802599D0[];
 
 void obj078ChildEInit(obj078ChildEInit_StructA *arg0, obj078ChildEInit_StructM **arg1) {
-    func_80257B10_V sp28;
+    obj079Init_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.b = 0x80000300;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D814(arg0, 0x4B1, 0, 1.0f, 1);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    objTexAnimStartRoot(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (u32)D_802599D0 | 0x40000000;
-    (*arg1)->unk30->unk4 = ((obj078ChildEInit_StructG *)D_801BBBF0)->unkE0->unk2C->unk4;
-    (*arg1)->unk30->unk8 = ((obj078ChildEInit_StructG *)D_801BBBF0)->unkE0->unk2C->unk8 + 0.1;
-    (*arg1)->unk30->unkC = ((obj078ChildEInit_StructG *)D_801BBBF0)->unkE0->unk2C->unkC;
+    (*arg1)->unk30->unk4 = ((obj078ChildEInit_StructG *)gGameWork)->unkE0->unk2C->unk4;
+    (*arg1)->unk30->unk8 = ((obj078ChildEInit_StructG *)gGameWork)->unkE0->unk2C->unk8 + 0.1;
+    (*arg1)->unk30->unkC = ((obj078ChildEInit_StructG *)gGameWork)->unkE0->unk2C->unkC;
     (*arg1)->unk30->unk10 = 0x1800;
     (*arg1)->unk30->unk12 = 0;
     (*arg1)->unk30->unk14 = 0;

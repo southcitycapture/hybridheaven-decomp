@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjDestroy(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 
 typedef struct fxType7Main_StructC {
@@ -38,13 +38,13 @@ void fxType7Main(fxType7Main_StructA *arg0, fxType7Main_StructB **arg1) {
     }
     k = (0.0439453125);
     arg0->unk92 += 0xA;
-    r = func_8001EAD0((s16)(arg0->unk92 / k));
+    r = mathSinTbl13((s16)(arg0->unk92 / k));
     k = (0.0439453125);
     d = (0.002);
     (*arg1)->unk30->unk18 = arg0->unk94 * ((0.02) + d * r);
     if (arg0->unk9C != 0.0f) {
         (*arg1)->unk30->unk4B -= 0x10;
-        r = func_8001EAD0((s16)(arg0->unk92 / k));
+        r = mathSinTbl13((s16)(arg0->unk92 / k));
         c2 = (0.05);
         d = (0.002);
         (*arg1)->unk30->unk18 = arg0->unk94 * (c2 + (0.01) * r);
@@ -54,12 +54,12 @@ void fxType7Main(fxType7Main_StructA *arg0, fxType7Main_StructB **arg1) {
         }
     } else {
         (*arg1)->unk30->unk4B = (*arg1)->unk30->unk4B - (3.4444444444444446);
-        r = func_8001EAD0((s16)(arg0->unk92 / k));
+        r = mathSinTbl13((s16)(arg0->unk92 / k));
         k3 = (0.0439453125);
         c3 = (0.02);
         d3 = (0.002);
         (*arg1)->unk30->unk18 = arg0->unk94 * (c3 + d3 * r);
-        r = func_8001EB64((s16)(arg0->unk92 / k3));
+        r = mathCosTbl13((s16)(arg0->unk92 / k3));
         c3 = (0.02);
         d3 = (0.002);
         (*arg1)->unk30->unk1C = arg0->unk94 * (c3 + d3 * r);

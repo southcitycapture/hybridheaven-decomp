@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 func_800045E8(u32);
+extern s32 fileLoadAlloc(u32);
 extern s32 fileFillTextures(u16, s32);
 extern s32 resFindFile(u16);
 extern u16 **D_80171CF0[];
@@ -31,7 +31,7 @@ s32 demoLoadKindFiles(s32 arg0, demoLoadKindFiles_Struct *arg1) {
     if (resFindFile(id) == -1) {
         if (id) {
             arg1->unk0 = id;
-            arg1->unkC = func_800045E8(id);
+            arg1->unkC = fileLoadAlloc(id);
             fileFillTextures(id, arg1->unkC);
         }
     }
@@ -39,7 +39,7 @@ s32 demoLoadKindFiles(s32 arg0, demoLoadKindFiles_Struct *arg1) {
     if (resFindFile(id) == -1) {
         if (id) {
             arg1->unk4 = id;
-            arg1->unk10 = func_800045E8(id);
+            arg1->unk10 = fileLoadAlloc(id);
             fileFillTextures(id, arg1->unk10);
         }
     }
@@ -178,13 +178,13 @@ void demoAssert(s32 arg0, s32 arg1, s32 arg2)
 }
 
 #define gKindTable gKindTable__demoAllocKindFile
-#define func_80016EAC func_80016EAC__demoAllocKindFile
+#define resPush resPush__demoAllocKindFile
 #define resCount resCount__demoAllocKindFile
-#define func_80017014 func_80017014__demoAllocKindFile
+#define resGetFile resGetFile__demoAllocKindFile
 #define heapMalloc heapMalloc__demoAllocKindFile
 extern s32 resCount(void);
-extern s32 func_80017014(s32);
-extern void func_80016EAC(u16, s32);
+extern s32 resGetFile(s32);
+extern void resPush(u16, s32);
 extern s32 heapMalloc(s32);
 extern u16 **gKindTable[];
 
@@ -198,7 +198,7 @@ s32 demoAllocKindFile(s32 arg0, demoAllocKindFile_Struct *arg1, s32 arg2) {
     u16 id;
     s32 temp_v0;
 
-    func_80017014(resCount());
+    resGetFile(resCount());
     id = (*gKindTable[arg0])[arg2] & 0x0FFFFFFF;
     if (resFindFile(id) == -1) {
         if (id) {
@@ -206,7 +206,7 @@ s32 demoAllocKindFile(s32 arg0, demoAllocKindFile_Struct *arg1, s32 arg2) {
                 temp_v0 = arg1->unk4;
                 arg1->unk0 = id;
                 arg1->unk8 = heapMalloc(temp_v0);
-                func_80016EAC(id, arg1->unk8);
+                resPush(id, arg1->unk8);
                 fileFillTextures(id, arg1->unk8);
                 return 1;
             }
@@ -215,15 +215,15 @@ s32 demoAllocKindFile(s32 arg0, demoAllocKindFile_Struct *arg1, s32 arg2) {
     return 0;
 }
 #undef gKindTable
-#undef func_80016EAC
+#undef resPush
 #undef resCount
-#undef func_80017014
+#undef resGetFile
 #undef heapMalloc
 
 #define resRemove resRemove__demoRemoveFile
-#define func_800177BC func_800177BC__demoRemoveFile
+#define resPrintTable resPrintTable__demoRemoveFile
 extern s32 resRemove(s32);
-extern void func_800177BC(s32);
+extern void resPrintTable(s32);
 
 s32 demoRemoveFile(s32 arg0) {
     s32 temp_v0;
@@ -231,7 +231,7 @@ s32 demoRemoveFile(s32 arg0) {
     if (arg0 != -1) {
         temp_v0 = resFindFile(arg0);
         if (temp_v0 == -1) {
-            func_800177BC(temp_v0);
+            resPrintTable(temp_v0);
             return 0;
         }
         if (resRemove(temp_v0) == -1) {
@@ -241,7 +241,7 @@ s32 demoRemoveFile(s32 arg0) {
     return 1;
 }
 #undef resRemove
-#undef func_800177BC
+#undef resPrintTable
 
 #define D_801D9F30 D_801D9F30__demoSetTileOrigin
 #define D_801D9FD8 D_801D9FD8__demoSetTileOrigin

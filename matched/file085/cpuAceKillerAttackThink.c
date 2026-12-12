@@ -37,32 +37,32 @@ struct cpuAceKillerAttackThink_G {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 };
-extern struct cpuAceKillerAttackThink_G D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern struct cpuAceKillerAttackThink_G gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038D8A8[];
 
 void cpuAceKillerAttackThink(struct cpuAceKillerAttackThink_Self *arg0, s32 arg1) {
     struct cpuAceKillerAttackThink_Obj *a3;
     struct cpuAceKillerAttackThink_Obj *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuAceKillerAttackThink_Obj *)&D_801BC03C : (struct cpuAceKillerAttackThink_Obj *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuAceKillerAttackThink_Obj *)&D_801BC3D8 : (struct cpuAceKillerAttackThink_Obj *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuAceKillerAttackThink_Obj *)&D_801BC03C : (struct cpuAceKillerAttackThink_Obj *)&D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuAceKillerAttackThink_Obj *)&D_801BC3D8 : (struct cpuAceKillerAttackThink_Obj *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuAceKillerChooseAttack((struct cpuAceKillerChooseAttack_Struct *)arg0, (struct cpuAceKillerChooseAttack_Struct *)a3, (struct cpuAceKillerChooseAttack_Struct *)a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((*(u16 *)&a3->unk30 & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((*(u16 *)&a3->unk30 & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = (void *)D_8038D8A8;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2)) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2)) {
         arg0->unk91 = 0;
         cpuAceKillerChooseAttack((struct cpuAceKillerChooseAttack_Struct *)arg0, (struct cpuAceKillerChooseAttack_Struct *)a3, (struct cpuAceKillerChooseAttack_Struct *)a2);
         return;

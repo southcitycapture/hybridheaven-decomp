@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801E5010();
+extern void playerMoveMain();
 
 typedef struct playerRequest5Walk_StructObj {
     u8 pad0[0x24];
@@ -36,11 +36,11 @@ typedef struct playerRequest5Walk_StructGlobal {
 } playerRequest5Walk_StructGlobal;
 
 #undef G
-#define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
+#define G ((playerRequest5Walk_StructGlobal *)gGameWork)
 
 
-extern s32 func_8012A7F4();
-extern void func_8012AEE0(void *, f32);
+extern s32 objTurnToPoint();
+extern void objSetVelFromYaw(void *, f32);
 void playerRequest5Walk(playerRequest5Walk_StructObj *arg0, s32 arg1) {
     playerRequest7Stand_StructInner *temp_s1;
     playerRequest2Walk_StructInner *temp_v0;
@@ -48,8 +48,8 @@ void playerRequest5Walk(playerRequest5Walk_StructObj *arg0, s32 arg1) {
     temp_v0 = arg0->unk24->unk2C;
     temp_s1 = arg0->unk5C;
     temp_v0->unk12 += G->unkF0C;
-    func_8012A7F4(arg0, G->unk198, G->unk1A0, 0x80);
-    func_8012AEE0(arg0, G->unkF04);
+    objTurnToPoint(arg0, G->unk198, G->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, G->unkF04);
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk12 -= G->unkF0C;
     if (G->unk194 == 2) {
@@ -58,14 +58,14 @@ void playerRequest5Walk(playerRequest5Walk_StructObj *arg0, s32 arg1) {
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else if (G->unk194 == 1U) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerRequest1Stand);
-    } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
+    } else if (objIsFartherXZ(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerRequest6Move);
-    } else if (func_8012CE9C(arg1, temp_s1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
-        func_80010550(arg1, temp_s1);
+    } else if (objMotionStep(arg1, temp_s1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
+        motionPlay(arg1, temp_s1);
     }
 }

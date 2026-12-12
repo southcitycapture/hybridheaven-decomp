@@ -39,9 +39,6 @@ extern u8 D_803899B8[];
 extern u8 D_803899C8[];
 extern u8 D_803899CC[];
 extern void effectStart();
-extern void func_8012E584();
-extern void func_8012E654();
-extern void func_8037797C();
 extern void fxPoolInit();
 extern void fxPoolType0Init();
 extern void fxPoolType0Step();
@@ -103,6 +100,8 @@ extern void itemUseMsgLoad();
 extern void obj018Count2();
 extern void obj055Init();
 extern void obj055LoadItemModel();
+extern void objCommonAft();
+extern void objCommonPre();
 extern void pauseHolderInit();
 extern void pauseOptGetBattleCam();
 extern void pauseOptGetBattleDisp();
@@ -117,6 +116,7 @@ extern void pauseOptSetDefuser();
 extern void pauseOptSetMap();
 extern void pauseOptSetStance();
 extern void playerItemLoadModel();
+extern void savePointAuraInit();
 extern u32 D_8038850C[];
 extern u32 D_80388518[];
 extern u32 D_80388524[];
@@ -151,8 +151,8 @@ extern u32 D_80388710[];
 extern u32 D_8038871C[];
 
 u32 D_80388490[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj055Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj055Init,
+    (u32)objCommonAft,
 };
 
 u32 D_803884A4[0x5] = {
@@ -335,7 +335,7 @@ u32 D_80388784[0x3] = {
 };
 
 u32 D_80388790[0x15] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037797C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)savePointAuraInit,
     0x00000000, 0x00100001, 0x00010081, 0x00012001,
     0x28000002, 0x00010001, 0xA0004001, 0x40000001,
     0x00010201, 0x00080004, 0x04010002, 0x02800010,
@@ -643,8 +643,8 @@ u32 D_80388D5C[0x5] = {
 };
 
 u32 gFxPoolDesc[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxPoolInit,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxPoolInit,
+    (u32)objCommonAft,
 };
 
 u32 gFxPoolInitProcs[0x22] = {

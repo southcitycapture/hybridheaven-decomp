@@ -12,7 +12,7 @@ struct obj022GlowARise_Struct {
     u8 pad3E[0x92 - 0x3E];
     s16 unk92;
 };
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 struct obj022GlowARise_StructSub {
     u8 pad[0x1C];
@@ -30,7 +30,7 @@ void obj022GlowARise(struct obj022GlowARise_Struct *arg0, struct obj022GlowARise
     if (arg0->unk3C++ < 0x10) {
         dobjPulseColors(*arg1, 0x100, 0, 3, 1, 3, 5);
     }
-    (*arg1)->unk30->unk1C = (f32) ((f64) (func_8001EAD0(arg0->unk92) + 1.0f) * (0.01));
+    (*arg1)->unk30->unk1C = (f32) ((f64) (mathSinTbl13(arg0->unk92) + 1.0f) * (0.01));
     arg0->unk92 = arg0->unk92 + 0x100;
     if (arg0->unk92 >= 0x1001) {
         gobjSetMidProc((s32) arg0, obj022GlowAHold);

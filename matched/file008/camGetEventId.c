@@ -1,8 +1,8 @@
 #include "context.h"
 
 s32 camGetEventId(void) {
-    if (D_801BBBF0.unk254 == 2 && D_801BBBF0.unk255 == 8 && D_801BBBF0.unk256 == 1) {
+    if (gGameWork.unk254 == 2 && gGameWork.unk255 == 8 && gGameWork.unk256 == 1) {
         return 0;
     }
-    return D_801BBBF0.unk256 + (D_801BBBF0.unk254 * 0x2710) + (D_801BBBF0.unk255 * 0x64);
+    return gGameWork.unk256 + (gGameWork.unk254 * 0x2710) + (gGameWork.unk255 * 0x64);
 }

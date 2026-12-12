@@ -27,18 +27,18 @@ typedef struct {
 } playerFxMain_Obj;
 
 extern u16 D_801BCAE0;
-void func_8001F74C();
-void func_8001F75C();
+void gobjSetPausable();
+void gobjClearPausable();
 void gobjDestroy();
 
 void playerFxMain(playerFxMain_Obj *arg0, playerFxMain_Outer **arg1) {
     s32 var_v1;
 
     if (D_801BCAE0 & 0x10) {
-        func_8001F74C();
+        gobjSetPausable();
         return;
     }
-    func_8001F75C();
+    gobjClearPausable();
     (*arg1)->sub->x = (*arg1)->sub->x + arg0->f40;
     (*arg1)->sub->y = (*arg1)->sub->y + arg0->f44;
     (*arg1)->sub->z = (*arg1)->sub->z + arg0->f48;

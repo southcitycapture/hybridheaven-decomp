@@ -20,12 +20,12 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 
-#undef D_801BBBF0
+#undef gGameWork
 
 typedef struct battleCounterAttackIndex_StructState {
     u8 pad0[0x30];
@@ -43,21 +43,21 @@ s32 battleCounterAttackIndex(struct battleGroundTechApproachSide_Obj1 *arg0) {
     s16 temp_a1;
     s16 temp_a2;
 
-    if ((void *) arg0 == (void *) D_801BBBF0.unkDC) {
+    if ((void *) arg0 == (void *) gGameWork.unkDC) {
         var_v1 = (battleCounterAttackIndex_StructState *) D_801BC03C;
     } else {
         var_v1 = (battleCounterAttackIndex_StructState *) D_801BC3D8;
     }
-    if ((void *) arg0 != (void *) D_801BBBF0.unkDC) {
+    if ((void *) arg0 != (void *) gGameWork.unkDC) {
         var_a1 = (battleCounterAttackIndex_StructState *) D_801BC03C;
     } else {
         var_a1 = (battleCounterAttackIndex_StructState *) D_801BC3D8;
     }
     switch (var_a1->unk2D8) {
     case 8:
-        var_v0 = ((void *) arg0 == (void *) D_801BBBF0.unkDC) ? 0 : 0x1000;
+        var_v0 = ((void *) arg0 == (void *) gGameWork.unkDC) ? 0 : 0x1000;
         temp_a1 = var_v0;
-        temp_a1 = (s16) (temp_a1 + D_801BBBF0.unkB98) & 0x1FFF;
+        temp_a1 = (s16) (temp_a1 + gGameWork.unkB98) & 0x1FFF;
         temp_a2 = arg0->unk24->unk2C->unk12;
         if ((((u32) var_v1->unk30 << 0xB) >> 0x1E) == 1) {
             result = (s16) (temp_a1 - temp_a2);

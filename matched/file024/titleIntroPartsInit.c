@@ -10,13 +10,13 @@ typedef struct titleIntroPartsInit_P {
 } titleIntroPartsInit_P;
 typedef struct titleIntroPartsInit_O { u8 pad[0x30]; titleIntroPartsInit_P *unk30; } titleIntroPartsInit_O;
 
-extern titleIntroPartsInit_V D_80164F40;
+extern titleIntroPartsInit_V gSdataModelDobjDesc;
 extern titleIntroPartsInit_Tab D_801CCA48;
 extern f32 D_801CF290;
-extern s32 func_80126A0C(s32, s32, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D918(s32, s32, s32, u8, s32);
-extern s32 func_8000C3B0(void *);
+extern s32 fileLoadThrottled(s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
+extern s32 dobjFlagsToDisplayList(void *);
 extern void dobjSetPaletteColor(void *, s32);
 
 extern void *dobjCreate(s32, void *);
@@ -26,17 +26,17 @@ void titleIntroPartsInit(s32 arg0, titleIntroPartsInit_O **A) {
     titleIntroPartsInit_Tab sp5C;
     u8 i;
 
-    spE8 = D_80164F40;
+    spE8 = gSdataModelDobjDesc;
     sp5C = D_801CCA48;
-    if (func_80126A0C(arg0, 0x74, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x74, 0) != 0) {
         i = 0;
         do {
             dobjCreate((void *)arg0, &spE8);
             gobjCollectDobjs((void *)arg0);
-            func_8012C89C(arg0, i, 3, 4);
-            func_8012D918(arg0, 0x228, 0x2F, i, 0);
+            objSetDobjKindModel(arg0, i, 3, 4);
+            dobjSetSegFromKind(arg0, 0x228, 0x2F, i, 0);
             A[i]->unk30->unk24 = 0x12;
-            A[i]->unk30->unk30 = func_8000C3B0(A[i]);
+            A[i]->unk30->unk30 = dobjFlagsToDisplayList(A[i]);
             A[i]->unk30->unk4 = sp5C.r[i].f[0];
             A[i]->unk30->unk8 = sp5C.r[i].f[1];
             A[i]->unk30->unkC = sp5C.r[i].f[2];

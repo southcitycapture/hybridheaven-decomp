@@ -13,7 +13,7 @@ s16 mathAcosTbl13(f32 arg0) {
         b = 0.0f;
     }
     if (!(ABS(arg0) < 1e-06) && !(ABS(b) < 1e-06)) {
-        v = func_8001EF38(b, arg0) & 0x1FFF;
+        v = mathAtan2Tbl13(b, arg0) & 0x1FFF;
         r = v;
         if (((v > 0) && (v < 0x400)) || ((v >= 0x801) && (v < 0xC00))) {
             r = v + 1;

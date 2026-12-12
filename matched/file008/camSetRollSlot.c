@@ -28,7 +28,7 @@ typedef struct camChangeFinishInstant_Struct {
     u8 unk2B4;
     u8 unk2B5;
 } camChangeFinishInstant_Struct;
-extern camChangeFinishInstant_Struct D_801BBBF0;
+extern camChangeFinishInstant_Struct gGameWork;
 typedef struct camGetRoll_StructB {
     u8 pad0[0x48];
     s32 unk48;
@@ -46,10 +46,10 @@ s32 camSetRollSlot(u8 arg0) {
     s16 sp26;
     s16 sp24;
 
-    if (((s16 *)((u8 *)&D_801BBBF0 + arg0 * 2))[0x31A / 2] == -1) {
+    if (((s16 *)((u8 *)&gGameWork + arg0 * 2))[0x31A / 2] == -1) {
         return 0;
     }
     camGetViewAngles(&sp26, &sp24);
-    camUpFromRoll(sp26, sp24, ((s16 *)((u8 *)&D_801BBBF0 + arg0 * 2))[0x31A / 2], (f32 *)&D_801BBCD8->unk2C->unk48, (f32 *)&D_801BBCD8->unk2C->unk4C, (f32 *)&D_801BBCD8->unk2C->unk50);
+    camUpFromRoll(sp26, sp24, ((s16 *)((u8 *)&gGameWork + arg0 * 2))[0x31A / 2], (f32 *)&D_801BBCD8->unk2C->unk48, (f32 *)&D_801BBCD8->unk2C->unk4C, (f32 *)&D_801BBCD8->unk2C->unk50);
     return 0;
 }

@@ -33,10 +33,10 @@ struct obj054Kind15Start_Arg0 {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern struct obj054Kind15Start_Local D_80164F40;
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 extern u8 D_8017AF90[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern f32 D_8021A804;
 
 void obj054Kind15Start(void *arg0, struct obj054Kind15Start_Outer **arg1) {
@@ -44,11 +44,11 @@ void obj054Kind15Start(void *arg0, struct obj054Kind15Start_Outer **arg1) {
     f32 temp_fv0;
     struct obj054Kind15Start_Inner *temp_v0;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.unk4 = 0x80000900;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xDA, 0);
+    objSetDobjKindModel(arg0, 0, 0xDA, 0);
     (*arg1)->unk30->unk24 = 0x13;
     (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
     (*arg1)->unk30->unk20 = (0.009999999776482582f);
@@ -58,10 +58,10 @@ void obj054Kind15Start(void *arg0, struct obj054Kind15Start_Outer **arg1) {
     (*arg1)->unk30->unk18 = temp_fv0;
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk24 = temp_v0->unk24 | 0x400;
-    (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*arg1)->unk30->unk4C = gGameWork[0xF32];
+    (*arg1)->unk30->unk4D = gGameWork[0xF33];
+    (*arg1)->unk30->unk4E = gGameWork[0xF34];
+    (*arg1)->unk30->unk4F = gGameWork[0xF35];
     ((struct obj054Kind15Start_Arg0 *) arg0)->unk3C = 0;
     ((struct obj054Kind15Start_Arg0 *) arg0)->unk92 = 0;
 }

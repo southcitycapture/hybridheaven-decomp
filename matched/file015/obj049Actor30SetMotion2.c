@@ -16,7 +16,7 @@ struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
     struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 typedef struct obj049Actor30SetMotion2_G {
     u8 pad[0x1E8];
     f32 unk1E8;
@@ -26,10 +26,10 @@ typedef struct obj049Actor30SetMotion2_G {
     f32 unk1F8;
     f32 unk1FC;
 } obj049Actor30SetMotion2_G;
-#define GG ((obj049Actor30SetMotion2_G *)&D_801BBBF0)
+#define GG ((obj049Actor30SetMotion2_G *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(s32, s32);
-extern void func_8013A1B4();
+extern s32 motionPlay(s32, s32);
+extern void humanoidSetNodesMotion();
 typedef struct obj049Actor30SetMotion2_Sub {
     u8 pad[4];
     f32 unk4;
@@ -52,14 +52,14 @@ void obj049Actor30SetMotion2(obj049Actor30SetMotion2_Obj *arg0, obj049Actor30Set
     if (arg0->unk9C++ == 0) {
         (*arg1)->unk2C->unk4 = 112.5f;
     }
-    if (func_80010550((s32)arg1, t) != 0) {
+    if (motionPlay((s32)arg1, t) != 0) {
         GG->unk1E8 = 114.400002f;
         GG->unk1EC = (-190.699997f);
         GG->unk1F0 = (-425.0f);
         GG->unk1F4 = 118.400002f;
         GG->unk1F8 = (-188.600006f);
         GG->unk1FC = (-438.700012f);
-        func_8013A1B4(arg1, D_802530B8, 0xFFFFFF);
+        humanoidSetNodesMotion(arg1, D_802530B8, 0xFFFFFF);
         arg0->unk9C = 0;
         gobjSetMidProc(arg0, obj049Actor30Cue);
     }

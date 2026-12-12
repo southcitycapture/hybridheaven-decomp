@@ -1,8 +1,8 @@
 #include "common.h"
 #define ZP2(a, b) a##b
 #define ZP1(a, b) ZP2(a, b)
-#define zA_140 func_8012CE9C_ctx140
-#define zA_756 func_8012CE9C
+#define zA_140 objMotionStep_ctx140
+#define zA_756 objMotionStep
 extern void D_8012D8C8(void *, s32, s32, f32, s32, s32);
 typedef struct obj114BlendMotion20_StructNode {
     u8 pad0[0x4];
@@ -62,13 +62,13 @@ extern s16 D_8025C7E2;
 extern void gobjDestroy(void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 randInt(s32);
-extern s32 func_8012C89C(void *, s32, s32, s32);
+extern s32 objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct obj114BlendMotion16_StructGlobal {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } obj114BlendMotion16_StructGlobal;
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 typedef struct obj114ChildExplodeSound_StructNode {
     u8 pad[4];
     f32 x, y;
@@ -194,7 +194,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
     } while (k < 0xB);
     if ((arg0->s94++ % 3) == 0) {
         k = arg0->s96;
-        func_8012C89C(arg0, k, 3, 4);
+        objSetDobjKindModel(arg0, k, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, (f32)(k * 0.010), 2, k);
         arg1->o[k]->p->w24 = 0x60300;
         arg1->o[k]->p->w30 = (s32)D_80258FE0 | 0x40000000;
@@ -250,7 +250,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
             playerDamageRequestAngle(arg0->o24->p->s12, 2.0f, 2.0f, D_8025C7E2);
         }
         if (arg0->s92 == 0x38) {
-            func_8012C89C(arg0, 5, 0x3D0, 0xB);
+            objSetDobjKindModel(arg0, 5, 0x3D0, 0xB);
             D_8012D8C8(arg0, 0x3D0, 10, 0.5f, 1, 5);
             arg1->o[5]->p->w24 = 0x80300;
             arg1->o[5]->p->w30 = (s32)D_80258FE0 | 0x40000000;

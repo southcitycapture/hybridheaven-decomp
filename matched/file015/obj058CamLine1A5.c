@@ -21,7 +21,7 @@ typedef struct obj058CamLine1A5_Gl {
 extern void *gobjCreateChild(void *, s32 *);
 void obj058CamLine1A5(s32 arg0, s32 arg1) {
     obj058CamLine1A5_Struct s;
-#define GL ((obj058CamLine1A5_Gl *)&D_801BBBF0)
+#define GL ((obj058CamLine1A5_Gl *)&gGameWork)
 
     if (func_801C2FF8() != 0) {
         GL->f[0] = -72.0f;
@@ -30,7 +30,7 @@ void obj058CamLine1A5(s32 arg0, s32 arg1) {
         GL->f[3] = (-54.0999985f);
         GL->f[4] = 15.3000002f;
         GL->f[5] = 312.0f;
-        func_8011AAF4(D_80258290, 0x1A5, (void *)arg0, 0, 1, 0.0f, GL->f[0], GL->f[1], GL->f[2], 0.0f, GL->f[3], GL->f[4], GL->f[5], 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80258290, 0x1A5, (void *)arg0, 0, 1, 0.0f, GL->f[0], GL->f[1], GL->f[2], 0.0f, GL->f[3], GL->f[4], GL->f[5], 0.0f, 35.0f, -1, -1);
         s.a = 0x1100;
         s.v = 0x0168003E;
         s.b = 0;

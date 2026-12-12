@@ -2,38 +2,38 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuArmoredBossMoveInit();
 extern void cpuArmoredBossAttackThinkInit();
-u32 D_8038DE20[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuArmoredBossMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuArmoredBossAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DE20[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuArmoredBossMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuArmoredBossAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuArmoredBossMove();
 
 void cpuArmoredBossMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuArmoredBossMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuArmoredBossMove
+#define gGameWork gGameWork__cpuArmoredBossMove
 #define D_801BBC8C D_801BBC8C__cpuArmoredBossMove
 #define D_801BBCAC D_801BBCAC__cpuArmoredBossMove
 #define D_801BC03C D_801BC03C__cpuArmoredBossMove
 #define D_801BC3D8 D_801BC3D8__cpuArmoredBossMove
-#define func_8001EAD0 func_8001EAD0__cpuArmoredBossMove
-#define func_8001EB64 func_8001EB64__cpuArmoredBossMove
-#define func_8001EF38 func_8001EF38__cpuArmoredBossMove
+#define mathSinTbl13 mathSinTbl13__cpuArmoredBossMove
+#define mathCosTbl13 mathCosTbl13__cpuArmoredBossMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuArmoredBossMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuArmoredBossMove
-#define func_80228D90 func_80228D90__cpuArmoredBossMove
-#define func_80228FD0 func_80228FD0__cpuArmoredBossMove
-#define func_80229260 func_80229260__cpuArmoredBossMove
-#define func_802292D0 func_802292D0__cpuArmoredBossMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuArmoredBossMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuArmoredBossMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuArmoredBossMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuArmoredBossMove
 #define battleRand battleRand__cpuArmoredBossMove
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleRand();
@@ -97,17 +97,17 @@ struct cpuArmoredBossMove_StructB {
     s16 unk32A;
 };
 
-#define GG (*(struct cpuArmoredBossMove_StructG *)D_801BBBF0)
+#define GG (*(struct cpuArmoredBossMove_StructG *)gGameWork)
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
-s32 func_8001EF38(f32, f32);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
+s32 mathAtan2Tbl13(f32, f32);
 s32 battleAngleToOpponent();
-s32 func_80228D90();
-void func_80228FD0();
-s32 func_80229260();
-void func_802292D0();
+s32 battleCpuFacingOpponent();
+void battleCpuStickSideways();
+s32 battleCpuMashRWhenGrabbed();
+void battleCpuPadHoldTechButtons();
 
 #define B8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 struct cpuArmoredBossMove_StructH {
@@ -134,24 +134,24 @@ struct cpuArmoredBossMove_StructBits {
 
 #undef B8
 #undef BF
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef GG
-#undef func_8001EAD0
-#undef func_8001EF38
-#undef func_80228FD0
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
+#undef battleCpuStickSideways
 #undef battleRand
-#define D_801BBBF0 D_801BBBF0__cpuArmoredBossMove_7a3a3162
+#define gGameWork gGameWork__cpuArmoredBossMove_7a3a3162
 #define D_801BBC8C D_801BBC8C__cpuArmoredBossMove_7a3a3162
 #define D_801BBCAC D_801BBCAC__cpuArmoredBossMove_7a3a3162
 #define D_801BC03C D_801BC03C__cpuArmoredBossMove_7a3a3162
 #define D_801BC3D8 D_801BC3D8__cpuArmoredBossMove_7a3a3162
-#define func_8001EAD0 func_8001EAD0__cpuArmoredBossMove_7a3a3162
-#define func_8001EF38 func_8001EF38__cpuArmoredBossMove_7a3a3162
-#define func_80228FD0 func_80228FD0__cpuArmoredBossMove_7a3a3162
+#define mathSinTbl13 mathSinTbl13__cpuArmoredBossMove_7a3a3162
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuArmoredBossMove_7a3a3162
+#define battleCpuStickSideways battleCpuStickSideways__cpuArmoredBossMove_7a3a3162
 #define battleRand battleRand__cpuArmoredBossMove_7a3a3162
 #define cpuArmoredBossMove_StructA cpuArmoredBossMove_StructA__cpuArmoredBossMove_7a3a3162
 #define cpuArmoredBossMove_StructB cpuArmoredBossMove_StructB__cpuArmoredBossMove_7a3a3162
@@ -161,15 +161,15 @@ struct cpuArmoredBossMove_StructBits {
 #define cpuArmoredBossMove_StructH cpuArmoredBossMove_StructH__cpuArmoredBossMove_7a3a3162
 #define cpuArmoredBossMove_StructO cpuArmoredBossMove_StructO__cpuArmoredBossMove_7a3a3162
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleRand();
-extern f32 func_8001EAD0(s16), func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32), battleAngleToOpponent(), func_80228D90(), func_80229260();
-extern void func_80228FD0(), func_802292D0();
+extern f32 mathSinTbl13(s16), mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32), battleAngleToOpponent(), battleCpuFacingOpponent(), battleCpuMashRWhenGrabbed();
+extern void battleCpuStickSideways(), battleCpuPadHoldTechButtons();
 typedef struct cpuArmoredBossMove_StructG {
     u8 pad0[0xDC]; s32 unkDC; u8 pad1[0x152]; s16 unk232;
     u8 pad2[0x95C]; f32 unkB90; u8 pad3[0x49D]; u8 unk1031;
@@ -190,7 +190,7 @@ typedef struct cpuArmoredBossMove_StructBits {
     u8 pad[0x30]; u32 :3; u32 f30_3:4; u32 :2; u32 f30_9:2; u32 f30_11:2; u32 :19;
     u8 pad34[4]; u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 :28;
 } Bits;
-#define GG (*(GameState *)D_801BBBF0)
+#define GG (*(GameState *)gGameWork)
 #define BF(p) ((Bits *)(p))
 #define B8(p,o) (*((u8 *)(p)+(o)))
 void cpuArmoredBossMove(A *arg0, s32 arg1) {
@@ -211,7 +211,7 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
         if (GG.unk1031 >= 7 && GG.unk1031 != 15) {
             arg0->unk95 = 0; arg0->unk92 = 0;
         }
-        if (GG.unk1031 == 5 && !(((H *)a1)->f & 7) && func_80229260(arg0,a1,sp30,10) == 0) {
+        if (GG.unk1031 == 5 && !(((H *)a1)->f & 7) && battleCpuMashRWhenGrabbed(arg0,a1,sp30,10) == 0) {
             if ((fv = GG.unkB90) < 20.0 || arg0->unk95 == 1) {
                 if (arg0->unk95 == 0) { arg0->unk95 = 1; arg0->unk92 = 1; return; }
                 if (fv > 25.0) { arg0->unk95 = 0; arg0->unk92 = 0; return; }
@@ -229,12 +229,12 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                                 arg0->unk92 = 3;
                                 return;
                             }
-                            func_80228FD0(arg0,sp30,4); return;
+                            battleCpuStickSideways(arg0,sp30,4); return;
                         }
                         if (a1->unk6 >= 0x47) {
-                            func_802292D0(sp30,a1); arg0->unk91 = 1; arg0->unk92 = 2; return;
+                            battleCpuPadHoldTechButtons(sp30,a1); arg0->unk91 = 1; arg0->unk92 = 2; return;
                         }
-                        func_80228FD0(arg0,sp30,4); return;
+                        battleCpuStickSideways(arg0,sp30,4); return;
                     }
                     if (arg0->unk92 == 2) {
                         if (BF(a1)->f38_0) { arg0->unk90 = 0; arg0->unk92 = 3; return; }
@@ -248,7 +248,7 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                         if (!BF(a1)->f38_1 && !BF(a1)->f38_0) arg0->unk92 = 1;
                     } else if (arg0->unk92 == 4) {
                         if (a1->unk6 >= 100) {
-                            if (func_80228D90(arg0) && !(a1->unk30 & 7)) {
+                            if (battleCpuFacingOpponent(arg0) && !(a1->unk30 & 7)) {
                                 B8(a1,0x32) &= 0xFFFC;
                                 sp30->unk4 = 0x8000;
                                 if (a1->unk6 == a1->unk4 && a1->unk2FC >= 6 && !BF(a1)->f38_0) {
@@ -261,8 +261,8 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                         arg0->unk90++;
                         a1->unk328 = 3;
                         a1->unk329 = 0;
-                        sp20 = func_8001EB64(battleAngleToOpponent(arg0)+0x800)*80.0f/20.0;
-                        a1->unk32A = (s16)(func_8001EF38(sp20,func_8001EAD0(battleAngleToOpponent(arg0)+0x800)*80.0f/20.0)-sp34) & 0x1FFF;
+                        sp20 = mathCosTbl13(battleAngleToOpponent(arg0)+0x800)*80.0f/20.0;
+                        a1->unk32A = (s16)(mathAtan2Tbl13(sp20,mathSinTbl13(battleAngleToOpponent(arg0)+0x800)*80.0f/20.0)-sp34) & 0x1FFF;
                         arg1 = BF(a1)->f38_0;
                         if (arg1 && BF(a1)->f38_3) { arg0->unk92 = 4; arg1 = BF(a1)->f38_0; }
                         if (!arg1) arg0->unk92 = 1;
@@ -274,26 +274,26 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                 if ((a0 & 3) == 2) B8(a1,0x32) = a0 & 0xFFFC;
                 if (GG.unkB90 > 60.0f || arg0->unk9A) {
                     if (GG.unkB90 > 60.0f) arg0->unk9A = 30; else arg0->unk9A--;
-                    if (!(a1->unkA6 & 16) && a1->unk6 >= 100 && func_80228D90(arg0)) { sp30->unk4 = 0x8000; return; }
+                    if (!(a1->unkA6 & 16) && a1->unk6 >= 100 && battleCpuFacingOpponent(arg0)) { sp30->unk4 = 0x8000; return; }
                     sp30->unk2 = 0x2000; sp36 = battleAngleToOpponent(arg0)+sp34;
-                    sp30->unk6 = -func_8001EB64(sp36)*40.0f; sp30->unk8 = func_8001EAD0(sp36)*40.0f; return;
+                    sp30->unk6 = -mathCosTbl13(sp36)*40.0f; sp30->unk8 = mathSinTbl13(sp36)*40.0f; return;
                 }
                 if ((arg0->unk9C & 255) < 0x20) {
                     sp36 = battleAngleToOpponent(arg0)+sp34+0x800;
-                    sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
+                    sp30->unk6 = -mathCosTbl13(sp36)*80.0f; sp30->unk8 = mathSinTbl13(sp36)*80.0f; return;
                 }
                 if ((arg0->unk9C & 255) >= 0x40) {
                     if ((arg0->unk9C & 255) < 0x80) {
                         sp36 = battleAngleToOpponent(arg0)+sp34+0x1800;
-                        sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
+                        sp30->unk6 = -mathCosTbl13(sp36)*80.0f; sp30->unk8 = mathSinTbl13(sp36)*80.0f; return;
                     }
                     if ((arg0->unk9C & 255) < 0xA0) {
                         sp36 = battleAngleToOpponent(arg0)+sp34+0x800;
-                        sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
+                        sp30->unk6 = -mathCosTbl13(sp36)*80.0f; sp30->unk8 = mathSinTbl13(sp36)*80.0f; return;
                     }
                     if ((arg0->unk9C & 255) >= 0xC0 && (arg0->unk9C & 255) < 0xE0) {
                         sp36 = battleAngleToOpponent(arg0)+sp34;
-                        sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f;
+                        sp30->unk6 = -mathCosTbl13(sp36)*80.0f; sp30->unk8 = mathSinTbl13(sp36)*80.0f;
                     }
                 }
             }
@@ -303,14 +303,14 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
 #undef GG
 #undef BF
 #undef B8
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EF38
-#undef func_80228FD0
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
+#undef battleCpuStickSideways
 #undef battleRand
 #undef cpuArmoredBossMove_StructA
 #undef cpuArmoredBossMove_StructB
@@ -321,40 +321,40 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
 #undef cpuArmoredBossMove_StructO
 #define B8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define BF(p) ((struct cpuArmoredBossMove_StructBits *)(p))
-#define D_801BBBF0 D_801BBBF0__cpuArmoredBossMove
+#define gGameWork gGameWork__cpuArmoredBossMove
 #define D_801BBC8C D_801BBC8C__cpuArmoredBossMove
 #define D_801BBCAC D_801BBCAC__cpuArmoredBossMove
 #define D_801BC03C D_801BC03C__cpuArmoredBossMove
 #define D_801BC3D8 D_801BC3D8__cpuArmoredBossMove
-#define GG (*(struct cpuArmoredBossMove_StructG *)D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__cpuArmoredBossMove
-#define func_8001EF38 func_8001EF38__cpuArmoredBossMove
-#define func_80228FD0 func_80228FD0__cpuArmoredBossMove
+#define GG (*(struct cpuArmoredBossMove_StructG *)gGameWork)
+#define mathSinTbl13 mathSinTbl13__cpuArmoredBossMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuArmoredBossMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuArmoredBossMove
 #define battleRand battleRand__cpuArmoredBossMove
 #undef GG
 #undef B8
 #undef H16
 #undef BF
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 
 extern u8 D_801BC3D8[];
 struct cpuArmoredBossChooseAttack_S0 { u8 pad0[0x9A]; s16 unk9A; u8 pad1[4]; u8 unkA0; u8 unkA1; u8 unkA2; };
 struct cpuArmoredBossChooseAttack_S1 { s16 unk0; s16 unk2; u8 pad0[0x34]; u32 f38:1; u32 pad38:31; u8 pad1[0x6A]; u8 unkA6; u8 pad2[0x231]; u8 unk2D8; u8 unk2D9; };
 struct cpuArmoredBossChooseAttack_S2 { u8 pad0[0x30]; u32 padb:11; u32 f30:2; u32 padc:19; };
-extern void func_80229404();
+extern void battleCpuPickTechByFacing();
 extern void battleCpuPickTechnique();
 extern s32 battleRand();
 
@@ -370,7 +370,7 @@ s32 cpuArmoredBossChooseAttack(struct cpuArmoredBossChooseAttack_S0 *arg0, struc
         arg1->unk2D9 = 0x20;
         arg0->unk9A |= 0x100;
     } else if (arg2->f30 != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A |= 8;
     } else if (arg1->f38 != 0) {
         arg1->unk2D8 = 2;
@@ -479,8 +479,8 @@ typedef struct cpuArmoredBossAttackThink_S2 {
     u32 pad30c:19;
 } cpuArmoredBossAttackThink_S2;
 
-extern s32 func_8022AB58();
-extern u8 D_801BBBF0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 gGameWork[];
 typedef struct cpuArmoredBossAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
@@ -489,8 +489,8 @@ typedef struct cpuArmoredBossAttackThink_G {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuArmoredBossAttackThink_G;
-#define G (*(cpuArmoredBossAttackThink_G *)D_801BBBF0)
-extern u8 func_8022B3E0[];
+#define G (*(cpuArmoredBossAttackThink_G *)gGameWork)
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038DAF8[];
 
 #define CALL() cpuArmoredBossChooseAttack((struct cpuArmoredBossChooseAttack_S0 *)arg0, (struct cpuArmoredBossChooseAttack_S1 *)a1, (struct cpuArmoredBossChooseAttack_S2 *)a2)
@@ -516,29 +516,29 @@ void cpuArmoredBossAttackThink(cpuArmoredBossAttackThink_Struct *arg0, s32 arg1)
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->unk30 & 7) || D_801BBBF0[0x1031] == 6) {
+    if ((a1->unk30 & 7) || gGameWork[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0[0x1031] == 7) {
+    if (gGameWork[0x1031] == 7) {
         arg0->unkB0 = (void *)D_8038DAF8;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if (a1->unk2 < a1->unk0 / 5 && arg0->unkA0 != 0 && !(arg0->unk9A & 0x20)) {
         CALL();
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) > 25.0f && arg0->unk98 == 0 && arg0->unk9A == 0 && !(a1->unkA6 & 0x10)) {
+    if (*(f32 *)(gGameWork + 0xB90) > 25.0f && arg0->unk98 == 0 && arg0->unk9A == 0 && !(a1->unkA6 & 0x10)) {
         CALL();
         return;
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) <= 20.0f) {
+    if (*(f32 *)(gGameWork + 0xB90) <= 20.0f) {
         v = arg0->unk9A;
         if (v & 0x100) {
             arg0->unk9A = v ^ 0x100;
@@ -575,14 +575,14 @@ void cpuArmoredBossAttackThink(cpuArmoredBossAttackThink_Struct *arg0, s32 arg1)
 }
 
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuArmoredBossChooseDefense(u8 *arg0) {
     if (*(f32 *)&D_801BC3D8[0x3A8] < 15.0) {
         arg0[0xA5] = 0;
         return;
     }
-    func_8022A834();
+    battleCpuPickEvadeDir();
 }
 
 

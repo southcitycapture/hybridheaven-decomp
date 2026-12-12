@@ -35,13 +35,13 @@ struct cpuApeFrogManChooseAttack_StructC {
     u8 unk2D9;
 };
 
-extern void func_80229404();
+extern void battleCpuPickTechByFacing();
 extern void battleCpuPickTechnique();
 extern s32 battleRand();
 
 s32 cpuApeFrogManChooseAttack(struct cpuApeFrogManChooseAttack_StructA *arg0, struct cpuApeFrogManChooseAttack_StructC *arg1, struct cpuApeFrogManChooseAttack_StructB *arg2) {
     if (arg2->pick != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = arg0->unk9A | 8;
     } else if (arg1->f0 != 0) {
         arg1->unk2D8 = 2;

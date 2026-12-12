@@ -37,8 +37,8 @@ typedef struct battleDownAttackTakeHit_State {
     u8 unk2FA;
 } battleDownAttackTakeHit_State;
 
-extern s32 func_80011590(u16);
-extern void func_8013A28C(void *, battleDownAttackTakeHit_Anim);
+extern s32 motionScaleFrames(u16);
+extern void humanoidSetBodyMotion(void *, battleDownAttackTakeHit_Anim);
 extern void battleDownAttackTakeHitWait();
 extern battleDownAttackTakeHit_Anim D_80387AF0;
 
@@ -57,12 +57,12 @@ void battleDownAttackTakeHit(s32 arg0, struct battleGroundTechApproachSide_Obj2 
     anim = D_80387AF0;
     a = &obj->anim;
     if ((a->id == 0x190001F || a->id == 0x1900020 || a->id == 0x1900022 || a->id == 0x1900023) &&
-        func_80011590(a->speed * 4.0f) < a->frame && a->frame < func_80011590(a->speed * 20.0f)) {
+        motionScaleFrames(a->speed * 4.0f) < a->frame && a->frame < motionScaleFrames(a->speed * 20.0f)) {
         st->b31_43 = 1;
         (*arg1)->unk2C->unk12 += 0x1000;
         (*arg1)->unk2C->unk12 &= 0x1FFF;
     } else if ((a->id == 0x190001E || a->id == 0x1900021) &&
-               func_80011590(a->speed * 7.0f) < a->frame && a->frame < func_80011590(a->speed * 21.0f)) {
+               motionScaleFrames(a->speed * 7.0f) < a->frame && a->frame < motionScaleFrames(a->speed * 21.0f)) {
         st->b31_43 = 3;
         (*arg1)->unk2C->unk12 += 0x1000;
         (*arg1)->unk2C->unk12 &= 0x1FFF;
@@ -81,6 +81,6 @@ void battleDownAttackTakeHit(s32 arg0, struct battleGroundTechApproachSide_Obj2 
     st->b30_0 = 1;
     st->b30_7 = 1;
     *a = anim;
-    func_8013A28C(arg1, *a);
+    humanoidSetBodyMotion(arg1, *a);
     gobjSetMidProc(arg0, battleDownAttackTakeHitWait);
 }

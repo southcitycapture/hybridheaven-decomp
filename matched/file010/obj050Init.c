@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 
 struct obj050Init_Struct3 { u8 pad0[0x8]; s16 unk8; u8 pad9[2]; u8 pad1[0x4]; u32 unk10; u8 pad2[4]; u32 unk18; };
 struct obj050Init_Struct2 { u8 pad0[0x30]; struct liftMoveAttached_Node *unk30; };
@@ -31,10 +31,10 @@ extern s32 resSegToAddr(u16, s32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8000C3B0(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C89C(void *, s32, u32, s32);
-extern u8 D_80164F40[];
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjKindModel(void *, s32, u32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u32 *gKindTable[];
 extern s32 D_801BBCD0;
 extern u8 obj050Main[];
@@ -48,10 +48,10 @@ void obj050Init(struct obj050Init_Struct0 *arg0, struct obj050Init_Struct7 **arg
     u32 *t;
 
     if (D_801BBCD0 != 0) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         arg0->unk2C |= 0xC20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         p = arg0->unk38;
         base = (f64)(f32)p->unk8 / 10.0 + 0.5;
         a = (s16)(s32)(((f64)(f32)(s16)(p->unk10 >> 16) + 0.5 - base) / 2.0);
@@ -64,16 +64,16 @@ void obj050Init(struct obj050Init_Struct0 *arg0, struct obj050Init_Struct7 **arg
         arg0->unkA4 = 0.0f;
         arg0->unk90 = (s32)((f64)d + base);
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(p->unk10 >> 16) + 0.5);
-        func_8012C89C(arg0, 0,arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
+        objSetDobjKindModel(arg0, 0,arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
         t = gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*(u16 *)t[0], ((s32 *)t[1] + ((arg0->unk38->unk18 >> 16) & 0xF))[1]);
         dobjSetPriority(*arg1, 0x80000C00);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-        (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+        (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
         gobjSetMidProc((s32)arg0, obj050Main);
     }
 }

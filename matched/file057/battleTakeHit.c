@@ -21,7 +21,7 @@ typedef struct battleTakeHit_Vec {
     s32 x, y, z;
 } battleTakeHit_Vec;
 
-#define G80364D2C ((battleStrikeHitHeight_Glob *)&D_801BBBF0)
+#define G80364D2C ((battleStrikeHitHeight_Glob *)&gGameWork)
 
 extern u8 D_803643CC(s32, s32);
 extern s32 D_80006214(s32);
@@ -59,7 +59,7 @@ void battleTakeHit(s32 arg0, s32 arg1) {
     if (sp50->unk2F8 != 0) {
         sp29 = D_803643CC(arg0, arg1);
         gobjCollectDobjs(sp54);
-        battleGetStrikeLimbPos(&sp2C, sp54, D_8008DA88);
+        battleGetStrikeLimbPos(&sp2C, sp54, gProcDobjs);
         D_80006214(arg0);
         if (t0->unk2D8 == 0xA || t0->unk2D8 == 9) {
             if (t0->unk375 >= t0->unk376) {

@@ -10,9 +10,9 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void gobjSetMidProc(void *arg0, void *arg1);
 void battleStrikePrepare();
-extern s32 func_80010550(s32, s32);
-extern void func_8013A28C(s32, battleStrikeMotion1DTurn_Struct);
-extern void *func_802256E4(s32, s32, s32);
+extern s32 motionPlay(s32, s32);
+extern void humanoidSetBodyMotion(s32, battleStrikeMotion1DTurn_Struct);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 
 typedef struct battleStrikeMotion1DPlay_StructArg {
     u8 pad[0x5C];
@@ -36,10 +36,10 @@ void battleStrikeMotion1DPlay(battleStrikeMotion1DPlay_StructArg *arg0, s32 arg1
     } else {
         state = (battleStrikeMotion1DPlay_State *)D_801BC3D8;
     }
-    hit = func_80010550(arg1, temp_a2);
+    hit = motionPlay(arg1, temp_a2);
     if (hit != 0) {
-        func_802256E4(&position, (s32)arg0, 0);
-        func_8013A28C(arg1, position);
+        battleFighterMotionRequestIdx(&position, (s32)arg0, 0);
+        humanoidSetBodyMotion(arg1, position);
         gobjSetMidProc(arg0, battleStrikePrepare);
     }
     state->unk392 = 0;

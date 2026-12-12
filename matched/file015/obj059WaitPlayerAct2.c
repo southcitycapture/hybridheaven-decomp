@@ -11,12 +11,12 @@ typedef struct obj059Main_Struct {
     u8 pad[0xDC];
     obj059Main_Inner *inner;
 } obj059Main_Struct;
-extern obj059Main_Struct D_801BBBF0;
+extern obj059Main_Struct gGameWork;
 struct obj059WaitPlayerAct2_StructGlobal {
     u8 pad[0x1E8];
     f32 x, y, z;
 };
-#define G ((struct obj059WaitPlayerAct2_StructGlobal *)&D_801BBBF0)
+#define G ((struct obj059WaitPlayerAct2_StructGlobal *)&gGameWork)
 void gobjSetMidProc(s32, void *);
 s32 func_801C3044();
 struct obj059WaitPlayerAct2_Struct {
@@ -30,7 +30,7 @@ struct obj059WaitPlayerAct2_StructArg {
     u8 pad[0x3C];
     s16 state;
 };
-void func_80248108(s32 arg0, s32 arg1);
+void obj059WaitThenMessage(s32 arg0, s32 arg1);
 void obj059WaitPlayerAct2(struct obj059WaitPlayerAct2_StructArg *arg0, s32 arg1) {
     struct obj059WaitPlayerAct2_Struct data;
 
@@ -44,6 +44,6 @@ void obj059WaitPlayerAct2(struct obj059WaitPlayerAct2_StructArg *arg0, s32 arg1)
         G->x = (-367.799988f);
         G->y = (-143.100006f);
         G->z = 187.600006f;
-        gobjSetMidProc((s32)arg0, func_80248108);
+        gobjSetMidProc((s32)arg0, obj059WaitThenMessage);
     }
 }

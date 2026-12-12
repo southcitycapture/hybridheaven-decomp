@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern s32 D_801DB590;
 extern s32 D_801DB5A8;
 extern s32 D_801DB5AC;
@@ -16,5 +16,5 @@ void demo02Actor30Init(s32 arg0, s32 arg1) {
     D_801DB5B4 = 1;
     D_801DB590 = 0;
     D_801DB5B8 = 0;
-    func_8013B570(arg0, 0x30, 0, 4, (s32)demo02Actor30WaitBuilt);
+    modelCreate(arg0, 0x30, 0, 4, (s32)demo02Actor30WaitBuilt);
 }

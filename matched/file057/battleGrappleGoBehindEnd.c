@@ -1,13 +1,13 @@
 #include "common.h"
 typedef struct battleStrikeMotion1DTurn_Struct { int unk0; int unk4; int unk8; } battleStrikeMotion1DTurn_Struct;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void gobjSetMidProc(void *arg0, void *arg1);
-extern s32 func_80010550(s32, s32);
-extern void func_8013A28C(s32, battleStrikeMotion1DTurn_Struct);
+extern s32 motionPlay(s32, s32);
+extern void humanoidSetBodyMotion(s32, battleStrikeMotion1DTurn_Struct);
 extern s32 battleFighterStartKnockOut();
-extern void func_802237B0(void *arg0, s32 arg1);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 typedef struct battleGrabTry_Obj { u8 pad[0x5C]; s32 unk5C; } battleGrabTry_Obj;
 typedef struct battleGrabTry_Words { s32 unk0; s32 unk4; s32 unk8; } battleGrabTry_Words;
 
@@ -73,7 +73,7 @@ void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1) {
     battleGrappleGoBehindEnd_Copy *t0;
 
     sp1C = (battleGrappleGoBehindEnd_Sub *)arg0->unk5C;
-    if (arg0 == ((battleGrappleGoBehindEnd_Glob *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleGoBehindEnd_Glob *)gGameWork)->unkDC) {
         v = (battleGrappleGoBehindEnd_StructV *)D_801BC03C;
     } else {
         v = (battleGrappleGoBehindEnd_StructV *)D_801BC3D8;
@@ -82,10 +82,10 @@ void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (((battleGrappleGoBehindEnd_Glob *)D_801BBBF0)->unk1031 != 0xF) {
+    if (((battleGrappleGoBehindEnd_Glob *)gGameWork)->unk1031 != 0xF) {
         v->f38b = 1;
-        func_802237B0(arg0, 1);
-        if (func_80010550((s32)arg1, (s32)sp1C) != 0) {
+        battleFighterSetCamFollow(arg0, 1);
+        if (motionPlay((s32)arg1, (s32)sp1C) != 0) {
             v->unk328 = 0;
             v->f32 = 0;
             v->f38c = 1;
@@ -102,8 +102,8 @@ void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1) {
             if (v->f30d == 3) {
                 t0->unk6 ^= 0x10;
             }
-            func_8013A28C((s32)arg1, *(battleStrikeMotion1DTurn_Struct *)t0);
-            func_80010550((s32)arg1, (s32)sp1C);
+            humanoidSetBodyMotion((s32)arg1, *(battleStrikeMotion1DTurn_Struct *)t0);
+            motionPlay((s32)arg1, (s32)sp1C);
             gobjSetMidProc(arg0, battleGrappleControl);
         }
     }

@@ -19,11 +19,11 @@ void obj114ChildAAppear(obj114ChildAAppear_StructA *arg0, obj114ChildAAppear_Obj
         if (D_8025C6F0 != NULL) {
             sp34 = *(s32 *)(D_8025C6F0 + 0x5C);
             gobjCollectDobjs(D_8025C6F0);
-            func_8013A334(sp28, (s32)arg1, sp34, 6);
+            humanoidGetNodePos(sp28, (s32)arg1, sp34, 6);
             gobjCollectDobjs(arg0);
         }
-        func_8012C89C(arg0, 0, 3, 4);
-        func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 6);
+        objSetDobjKindModel(arg0, 0, 3, 4);
+        kindGetSegAddr(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 6);
         (*arg1)->unk30->unk24 = 0x60300;
         (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
         dobjSetPriority(*arg1, 0x80000600);

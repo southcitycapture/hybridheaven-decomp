@@ -6,11 +6,11 @@ typedef struct itemObjBox2Build_StructD {
     u8 unkF34;
     u8 unkF35;
 } itemObjBox2Build_StructD;
-extern itemObjBox2Build_StructD D_801BBBF0;
+extern itemObjBox2Build_StructD gGameWork;
 extern void (*D_8021793C[])();
 extern void sndPlay();
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80126944();
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 battleIsActive();
 extern s32 obj054OutOfRange(f32, f32, f32);
 
 
@@ -53,7 +53,7 @@ extern const f64 D_80219628;
 extern const f64 D_80219630;
 extern const f64 D_80219638;
 extern const f64 D_80219640;
-#define WORLD ((itemObjBox0Main_StructD *) &D_801BBBF0)
+#define WORLD ((itemObjBox0Main_StructD *) &gGameWork)
 
 void itemObjBox0Main(itemObjBox0Main_StructA *arg0, itemObjBox0Main_StructO **arg1) {
     u8 *sp34;
@@ -138,9 +138,9 @@ case 5:
 done:
         break;
     }
-    if (sp34 != NULL && (*sp34 & 0x20) && func_80126944() == 0) {
+    if (sp34 != NULL && (*sp34 & 0x20) && battleIsActive() == 0) {
                 dy = arg0->unk94;
-                v0 = func_8010843C(arg0->unk90, dy - 2.0 * (f64)arg0->unk44, arg0->unk98, arg0->unk90, dy - 0.6, arg0->unk98);
+                v0 = colLineTest(arg0->unk90, dy - 2.0 * (f64)arg0->unk44, arg0->unk98, arg0->unk90, dy - 0.6, arg0->unk98);
                 if (v0 != 0 && WORLD->unk35A != 0x16) {
                 arg1[0]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
                 arg1[1]->unk30->unk8 += WORLD->unk384 - arg0->unk94;

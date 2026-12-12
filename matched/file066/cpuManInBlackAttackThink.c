@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -57,8 +57,8 @@ typedef struct cpuManInBlackAttackThink_Struct2 {
     u32 b38_3 : 1;
     u32 b38_4 : 28;
 } cpuManInBlackAttackThink_Struct2;
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 
 void cpuManInBlackAttackThink(cpuManInBlackAttackThink_Struct1 *arg0, s32 arg1) {
     cpuManInBlackAttackThink_Struct2 *a3;
@@ -68,7 +68,7 @@ void cpuManInBlackAttackThink(cpuManInBlackAttackThink_Struct1 *arg0, s32 arg1) 
     s32 owner;
 
     owner = arg0->unkC;
-    v0 = ((cpuManInBlackAttackThink_Struct0 *)D_801BBBF0)->unkDC;
+    v0 = ((cpuManInBlackAttackThink_Struct0 *)gGameWork)->unkDC;
     a3 = (cpuManInBlackAttackThink_Struct2 *)((v0 == owner) ? D_801BC03C : D_801BC3D8);
     a2 = (cpuManInBlackAttackThink_Struct2 *)((v0 == owner) ? D_801BC3D8 : D_801BC03C);
     if (arg0->unkA8 == 2) {
@@ -76,16 +76,16 @@ void cpuManInBlackAttackThink(cpuManInBlackAttackThink_Struct1 *arg0, s32 arg1) 
         arg0->unkA8 = 0;
         return;
     }
-    if ((((u16 *)a3)[0x18] & 7) || (((cpuManInBlackAttackThink_Struct0 *)D_801BBBF0)->unk1031 == 6)) {
+    if ((((u16 *)a3)[0x18] & 7) || (((cpuManInBlackAttackThink_Struct0 *)gGameWork)->unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (((cpuManInBlackAttackThink_Struct0 *)D_801BBBF0)->unk1031 == 7) {
+    if (((cpuManInBlackAttackThink_Struct0 *)gGameWork)->unk1031 == 7) {
         arg0->unkB0 = cpuManInBlackAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3) != 0) {
         arg0->unk91 = 0;
         cpuManInBlackChooseAttack((cpuManInBlackChooseAttack_Struct0 *)arg0, (cpuManInBlackChooseAttack_Struct1 *)a3, (cpuManInBlackChooseAttack_Struct2 *)a2);
         return;
@@ -102,14 +102,14 @@ void cpuManInBlackAttackThink(cpuManInBlackAttackThink_Struct1 *arg0, s32 arg1) 
         cpuManInBlackChooseAttack((cpuManInBlackChooseAttack_Struct0 *)arg0, (cpuManInBlackChooseAttack_Struct1 *)a3, (cpuManInBlackChooseAttack_Struct2 *)a2);
         return;
     }
-    if (((cpuManInBlackAttackThink_Struct0 *)D_801BBBF0)->unkB90 > 25.0f) {
+    if (((cpuManInBlackAttackThink_Struct0 *)gGameWork)->unkB90 > 25.0f) {
         if (arg0->unk9A == 0) {
             arg0->unk9A |= 0x100;
             cpuManInBlackChooseAttack((cpuManInBlackChooseAttack_Struct0 *)arg0, (cpuManInBlackChooseAttack_Struct1 *)a3, (cpuManInBlackChooseAttack_Struct2 *)a2);
             return;
         }
     }
-    if (((cpuManInBlackAttackThink_Struct0 *)D_801BBBF0)->unkB90 < 20.0f) {
+    if (((cpuManInBlackAttackThink_Struct0 *)gGameWork)->unkB90 < 20.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A ^= 0x100;
             cpuManInBlackChooseAttack((cpuManInBlackChooseAttack_Struct0 *)arg0, (cpuManInBlackChooseAttack_Struct1 *)a3, (cpuManInBlackChooseAttack_Struct2 *)a2);

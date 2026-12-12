@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void mathMtxRotRPYF(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     f32 sx;
@@ -16,12 +16,12 @@ void mathMtxRotRPYF(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     f32 t4;
     f32 pad1, pad2, pad3, pad4;
 
-    sx = func_8001EAD0(arg1);
-    cx = func_8001EB64(arg1);
-    sy = func_8001EAD0(arg2);
-    cy = func_8001EB64(arg2);
-    sz = func_8001EAD0(arg3);
-    cz = func_8001EB64(arg3);
+    sx = mathSinTbl13(arg1);
+    cx = mathCosTbl13(arg1);
+    sy = mathSinTbl13(arg2);
+    cy = mathCosTbl13(arg2);
+    sz = mathSinTbl13(arg3);
+    cz = mathCosTbl13(arg3);
     ((f32 *)arg0)[0] = cy * cz;
     ((f32 *)arg0)[1] = cy * sz;
     t2 = sx * sz;

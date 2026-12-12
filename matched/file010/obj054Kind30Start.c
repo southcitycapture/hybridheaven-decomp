@@ -5,13 +5,13 @@ struct obj054Kind15Start_Local {
     s32 unk8;
     s32 unkC;
 };
-extern struct obj054Kind15Start_Local D_80164F40;
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 extern u8 D_80217CE0[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
@@ -62,14 +62,14 @@ typedef struct {
 void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg1) {
     struct obj054Kind15Start_Local sp38;
 
-    *(struct obj054Kind15Start_Local *) (s32) &sp38 = D_80164F40;
+    *(struct obj054Kind15Start_Local *) (s32) &sp38 = gSdataModelDobjDesc;
     sp38.unk4 = 0x80000300;
     dobjCreate(arg0, (void *) (s32) &sp38);
     dobjCreate(arg0, (void *) (s32) &sp38);
     dobjCreate(arg0, (void *) (s32) &sp38);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x4B2, 0);
-    func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, 0);
+    objSetDobjKindModel(arg0, 0, 0x4B2, 0);
+    objTexAnimStart(arg0, 0x4B2, 1, 1.0f, 1, 0);
     arg1->unk0->unk30->unk24 |= 0x60300;
     arg1->unk0->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
     arg1->unk0->unk30->unk4 = arg0->unk94;
@@ -85,8 +85,8 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     arg1->unk0->unk30->unk4C = 0xFF;
     arg1->unk0->unk30->unk4D = 0;
     arg1->unk0->unk30->unk4E = 0;
-    func_8012C89C(arg0, 1, 0x4B5, 0);
-    func_8012D918(arg0, 0x4B5, 1, 1, 0);
+    objSetDobjKindModel(arg0, 1, 0x4B5, 0);
+    dobjSetSegFromKind(arg0, 0x4B5, 1, 1, 0);
     arg1->unk4->unk30->unk24 |= 0x300;
     arg1->unk4->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
     arg1->unk4->unk30->unk4 = arg0->unk94;
@@ -102,7 +102,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     arg1->unk4->unk30->unk4C = 0x66;
     arg1->unk4->unk30->unk4D = 0xCD;
     arg1->unk4->unk30->unk4E = 0x4C;
-    func_8012C89C(arg0, 2, 3, 3);
+    objSetDobjKindModel(arg0, 2, 3, 3);
     arg1->unk8->unk30->unk24 |= 0x300;
     arg1->unk8->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
     arg1->unk8->unk30->unk4 = arg0->unk94;

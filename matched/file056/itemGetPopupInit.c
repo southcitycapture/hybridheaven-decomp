@@ -20,7 +20,7 @@ typedef struct itemGetPopupInit_StructG {
     s32 unk2C;
 } itemGetPopupInit_StructG;
 
-extern s32 func_80126A0C(s32, s32, s32);
+extern s32 fileLoadThrottled(s32, s32, s32);
 extern s32 camera_create(u16);
 extern itemGetPopupInit_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
@@ -40,7 +40,7 @@ void itemGetPopupInit(s32 arg0, s32 arg1) {
     f32 sp40;
     u8 sp3F;
 
-    if (func_80126A0C(arg0, 0xC1, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0xC1, 0) != 0) {
         camera_create(0x10);
         D_803889B4 = 0;
         sp3F = *(u16 *)&D_8038A918 & 0xFF;
@@ -59,8 +59,8 @@ void itemGetPopupInit(s32 arg0, s32 arg1) {
         itemHighlightCreate(arg0, D_8038A910, sp3F);
         D_8038A90C = gobjCreateChild(arg0, D_80388968);
         {
-            extern void func_8001B204();
-            func_8001B204(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, itemGetName(sp3F));
+            extern void msgPrintf();
+            msgPrintf(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, itemGetName(sp3F));
         }
         gobjSetMidProc(arg0, itemGetPopupMain);
     }

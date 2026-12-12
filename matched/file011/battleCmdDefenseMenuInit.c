@@ -31,7 +31,7 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
 
     sp59 = 0;
     sp54 = arg0->unk98;
-    if ((s32)sp54 == (s32)&D_801BBBF0 + 0x44C) {
+    if ((s32)sp54 == (s32)&gGameWork + 0x44C) {
         sp4F = 0;
     } else {
         sp4F = 1;

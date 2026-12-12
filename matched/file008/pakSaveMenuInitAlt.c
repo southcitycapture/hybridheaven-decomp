@@ -9,7 +9,7 @@ void pakSaveMenuInitAlt(void) {
     gPakCursorLeft = 0;
     pakDirClear(gPakDir1);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_800179B0(D_80180458);
+    msgStart(D_80180458);
     pakSaveMenuDrawFrame();
     pakDrawDirectory(0, 0xFF, D_801BEB84);
 }

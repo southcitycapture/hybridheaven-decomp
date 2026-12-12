@@ -1,14 +1,14 @@
 #include "common.h"
 #define obj078Sound_Node obj078ChildGInit_NodeQ
 #define obj078Sound_Args obj078ChildGInit_ArgsQ
-typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_80257B10_V;
-extern func_80257B10_V D_80164F40;
+typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } obj079Init_V;
+extern obj079Init_V gSdataModelDobjDesc;
 extern u8 D_80175C58[];
 extern u8 *D_8025DE20;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 typedef struct { u8 pad[0x28]; } obj078Sound_Args;
 typedef struct { u8 pad[0x28]; } obj078Sound_Node;
 typedef struct obj078ChildEInit_StructA {
@@ -57,14 +57,14 @@ typedef struct obj078ChildGInit_StructM {
 } obj078ChildGInit_StructM;
 
 void obj078ChildGInit(void *arg0, obj078ChildGInit_StructM **arg1) {
-    func_80257B10_V v;
+    obj079Init_V v;
 
-    v = D_80164F40;
+    v = gSdataModelDobjDesc;
     v.b = 0x80000300;
     dobjCreate(arg0, &v);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D814(arg0, 1, 7, 1.0f, 1);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    objTexAnimStartRoot(arg0, 1, 7, 1.0f, 1);
     (*arg1)->p30->w24 |= 0x60300;
     (*arg1)->p30->w30 = (u32)D_80175C58 | 0x40000000;
     (*arg1)->p30->f4 = *(f32 *)(D_8025DE20 + 0x98);

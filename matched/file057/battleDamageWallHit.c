@@ -5,16 +5,16 @@ typedef struct battleStrikeGuardedHit_StructGlobal {
     u8 padE0[0xC];
     s32 unkEC;
 } battleStrikeGuardedHit_StructGlobal;
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80386510[];
 extern u8 D_80386530[];
 extern void gobjSetMidProc(s32, void *);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_802254F8(s32, u16, u8);
-extern void func_80226710(void *, s32, f32);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
+extern void battlePlaySoundAtObj(void *, s32, f32);
 void battleDamageWallHitPlay(s32 arg0, void **arg1);
 
 
@@ -36,9 +36,9 @@ typedef struct battleDamageWallHit_StructCtx {
     u8 pad322[0x368-0x322]; Vec3f unk368;
 } Ctx;
 typedef struct battleDamageWallHit_StructGlobal { u8 pad0[0x35C]; f32 unk35C,unk360,unk364; u8 pad368[0x18]; f32 unk380,unk384,unk388; } Global;
-#define GL54 ((Global *)&D_801BBBF0)
+#define GL54 ((Global *)&gGameWork)
 extern s32 colLineTestBattle(f32,f32,f32,f32,f32,f32);
-extern s16 func_8001EF38(f32,f32);
+extern s16 mathAtan2Tbl13(f32,f32);
 extern void func_801CCF88(s32,Vec3f,f32,f32,f32);
 extern u8 D_80386550[];
 extern f32 D_8002FC20(f32);
@@ -56,7 +56,7 @@ s32 battleDamageWallHit(s32 arg0_, s32 arg1_) {
     Vec3f delta;
     s32 mode;
     f32 dist;
-    if (arg0_ == D_801BBBF0.unkDC) ctx = (Ctx *)D_801BC03C;
+    if (arg0_ == gGameWork.unkDC) ctx = (Ctx *)D_801BC03C;
     else ctx = (Ctx *)D_801BC3D8;
     state = ((Arg *)arg0_)->unk5C;
     pos = (*(Link **)arg1_)->unk2C;
@@ -72,19 +72,19 @@ s32 battleDamageWallHit(s32 arg0_, s32 arg1_) {
     }
     if (state->unk80 == 2) return 0;
     if (ctx->unk321 == 2) {
-        func_8013A334(&a,arg1_,(s32)state,0x1C);
-        func_8013A334(&b,arg1_,(s32)state,0x1D);
+        humanoidGetNodePos(&a,arg1_,(s32)state,0x1C);
+        humanoidGetNodePos(&b,arg1_,(s32)state,0x1D);
         dest.x=(a.x+b.x)*0.5;
         dest.y=(a.y+b.y)*0.5;
         dest.z=(a.z+b.z)*0.5;
     } else {
-        func_8013A334(&a,arg1_,(s32)state,0x1E);
-        func_8013A334(&b,arg1_,(s32)state,0x1F);
+        humanoidGetNodePos(&a,arg1_,(s32)state,0x1E);
+        humanoidGetNodePos(&b,arg1_,(s32)state,0x1F);
         a.x=(a.x+b.x)*0.5;
         a.y=(a.y+b.y)*0.5;
         a.z=(a.z+b.z)*0.5;
         dist=(a.x-state->unkA4)*(a.x-state->unkA4)+(a.z-state->unkAC)*(a.z-state->unkAC);
-        func_8013A334(&b,arg1_,(s32)state,0x20);
+        humanoidGetNodePos(&b,arg1_,(s32)state,0x20);
         dx=(b.x-state->unkA4)*(b.x-state->unkA4)+(b.z-state->unkAC)*(b.z-state->unkAC);
         if (dx<dist) dest=a;
         else dest=b;
@@ -118,7 +118,7 @@ s32 battleDamageWallHit(s32 arg0_, s32 arg1_) {
         }
     }
     ctx->unk2FA=2;
-    angle=func_8001EF38(GL54->unk35C,GL54->unk364);
+    angle=mathAtan2Tbl13(GL54->unk35C,GL54->unk364);
     if((u8)mode==2) {
         state->unk7C=D_80386550;
         ctx->flags.bytes.b=(ctx->flags.bytes.b & ~0x18)|0x10;
@@ -136,8 +136,8 @@ s32 battleDamageWallHit(s32 arg0_, s32 arg1_) {
     func_801CCF88(arg0_,hit,GL54->unk35C,GL54->unk360,GL54->unk364);
     state->unk80=2;
     state->unk82=0;
-    func_80226710((void *)arg0_,0x30F,1.2f);
-    func_802254F8(arg0_,10,4);
+    battlePlaySoundAtObj((void *)arg0_,0x30F,1.2f);
+    battleFighterRumblePlay(arg0_,10,4);
     func_801DB6B8(arg0_,arg1_,0);
     gobjSetMidProc(arg0_,battleDamageWallHitPlay);
     return (u8)kind;

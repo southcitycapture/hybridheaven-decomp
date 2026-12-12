@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
 extern void gobjSetMidProc();
-void func_80020744(s32);
+void sndPlay2(s32);
 extern s32 gobjDestroyDobjs(void *);
 struct battleCmdDefenseDirHighlight_Struct {
     u8 pad[0xA3];
@@ -39,12 +39,12 @@ void battleCmdDefenseDir8Select(battleCmdDefenseDir8Select_Struct *arg0, s32 *ar
     battleCmdSlideCursorPanel(arg0, arg1, rows);
     if (sp3A & 0x100) {
         arg0->unkA5 = arg0->unkA5 - 1;
-        func_80020744(0x300);
+        sndPlay2(0x300);
         if (arg0->unkA5 < 0) {
             arg0->unkA5 = 7;
         }
     } else if (sp3A & 0x200) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         arg0->unkA5 = arg0->unkA5 + 1;
     }
     arg0->unkA5 = arg0->unkA5 % 8;
@@ -55,7 +55,7 @@ void battleCmdDefenseDir8Select(battleCmdDefenseDir8Select_Struct *arg0, s32 *ar
         gobjSetMidProc(arg0, battleCmdDefenseMenuInit);
     }
     if (sp3C->unk4 & 0x8000) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, battleCmdDefenseDirChosen);
     }
 }

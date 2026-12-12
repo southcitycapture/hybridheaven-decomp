@@ -2,9 +2,9 @@
 
 typedef struct playerInitStartPose_StructV { s32 a, b, c; } playerInitStartPose_StructV;
 typedef struct playerInitStartPose_StructN { u8 pad[0x1C]; playerInitStartPose_StructV v; } playerInitStartPose_StructN;
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 extern s32 itemGetCount(s32, s32);
-extern void func_801BF1A0(s32);
+extern void playerDemoCamSetMode(s32);
 extern playerInitStartPose_StructV D_801E0BF4;
 extern playerInitStartPose_StructV D_801E0C00;
 extern playerInitStartPose_StructV D_801E0C0C;
@@ -20,7 +20,7 @@ typedef struct playerInitStartPose_StructD {
     u16 unkEF0;
     u16 unkEF2;
 } playerInitStartPose_StructD;
-#define DD ((playerInitStartPose_StructD *)&D_801BBBF0)
+#define DD ((playerInitStartPose_StructD *)&gGameWork)
 #define U4 (DD->unk4)
 #define EF0 (DD->unkEF0)
 #define EF2 (DD->unkEF2)
@@ -42,13 +42,13 @@ void playerInitStartPose(playerInitStartPose_StructO *arg0, s32 arg1) {
         v = U4;
     }
     if (v == 0xA) {
-        if (func_80133A24(0x46) == 0) goto b10;
+        if (evtFlagTest(0x46) == 0) goto b10;
         v = U4;
     }
     if (v == 0x32) {
-        if (func_80133A24(0x148) == 0) {
+        if (evtFlagTest(0x148) == 0) {
 b10:
-            func_801BF1A0(0);
+            playerDemoCamSetMode(0);
             sp1C->v = D_801E0C18;
             EF2 = 0x80;
             EF0 = 0x40;
@@ -57,9 +57,9 @@ b10:
     }
     if (EF2 & 0x100) {
         if (U4 != 0x11 || B3A6 != 0x13) {
-            func_801BF1A0(5);
+            playerDemoCamSetMode(5);
         } else {
-            func_801BF1A0(0);
+            playerDemoCamSetMode(0);
         }
         sp1C->v = D_801E0C00;
         EF2 = 0;
@@ -70,7 +70,7 @@ b10:
         EF2 = 0;
         EF0 |= 0x100;
     } else {
-        func_801BF1A0(0);
+        playerDemoCamSetMode(0);
         sp1C->v = D_801E0BF4;
         EF0 = 0x80;
     }

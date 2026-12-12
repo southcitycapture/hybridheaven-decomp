@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 *D_8008DA88;
+extern u8 *gProcDobjs;
 extern void gobjSetMidProc(void *, s32);
 extern void battleLowPowerMarkMain();
 
@@ -9,5 +9,5 @@ void battleLowPowerMarkFadeOut(struct battleVsWinnerAddSideMark_Struct *arg0, s3
         gobjSetMidProc(arg0, battleLowPowerMarkMain);
         return;
     }
-    (*(u8 **) (D_8008DA88 + 0x30))[0xB] = (s8) ((s32) (arg0->unkB0 * 0xFF) / 20);
+    (*(u8 **) (gProcDobjs + 0x30))[0xB] = (s8) ((s32) (arg0->unkB0 * 0xFF) / 20);
 }

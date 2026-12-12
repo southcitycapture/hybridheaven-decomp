@@ -13,17 +13,17 @@ typedef struct obj023PickCollision_Obj {
     s32 unk74;
 } obj023PickCollision_Obj;
 
-s32 func_80126944();                                /* extern */
-s32 func_8012C97C(s32, s32);                        /* extern */
+s32 battleIsActive();                                /* extern */
+s32 kindGetAddr(s32, s32);                        /* extern */
 extern u8 D_801BCC21;
 
 void obj023PickCollision(obj023PickCollision_Obj *arg0, s32 arg1) {
     s32 var_v0;
 
-    if ((func_80126944() == 1 && D_801BCC21 == 0xE) || func_80126944() != 1) {
-        var_v0 = func_8012C97C(arg0->unk36 - 1, (arg0->unk38->unk14 >> 16) & 0xFF);
+    if ((battleIsActive() == 1 && D_801BCC21 == 0xE) || battleIsActive() != 1) {
+        var_v0 = kindGetAddr(arg0->unk36 - 1, (arg0->unk38->unk14 >> 16) & 0xFF);
     } else {
-        var_v0 = func_8012C97C(arg0->unk36 - 1, (arg0->unk38->unk14 >> 8) & 0xFF);
+        var_v0 = kindGetAddr(arg0->unk36 - 1, (arg0->unk38->unk14 >> 8) & 0xFF);
     }
     arg0->unk74 = var_v0;
 }

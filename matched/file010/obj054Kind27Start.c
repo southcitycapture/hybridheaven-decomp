@@ -10,7 +10,7 @@ typedef struct {
     void *unk8C; u8 pad90[2]; s16 unk92; u8 pad94[0xC];
     u16 unkA0; u16 unkA2; u8 padA4[2]; u16 unkA6;
 } F_A0;
-extern s32 func_8013E570(s32, s32, s32, s32, s32);
+extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
 extern u8 D_80217DE8[];
 extern f32 D_8021ADB0, D_8021ADB4, D_8021ADB8;
 extern u8 obj054Kind27Destruct[];
@@ -21,13 +21,13 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   struct obj054Kind15Start_Local sp30;
   f32 t;
   s32 v;
-  sp30 = D_80164F40;
+  sp30 = gSdataModelDobjDesc;
   sp30.unk4 = 0x80000900;
   dobjCreate(arg0, &sp30);
   sp30.unk4 = 0x80000600;
   dobjCreate(arg0, &sp30);
   gobjCollectDobjs(arg0);
-  func_8012C89C(arg0, 0, 0xD9, 0);
+  objSetDobjKindModel(arg0, 0, 0xD9, 0);
   arg1[0]->unk30->unk24 = 0x13;
   arg1[0]->unk30->unk30 = ((s32) D_8017AF90) | 0x40000000;
   arg1[0]->unk30->unk20 = 0.01f;
@@ -35,12 +35,12 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   arg1[0]->unk30->unk1C = t;
   arg1[0]->unk30->unk18 = t;
   arg1[0]->unk30->unk24 |= 0x400;
-  arg1[0]->unk30->unk4C = D_801BBBF0[0xF32];
-  arg1[0]->unk30->unk4D = D_801BBBF0[0xF33];
-  arg1[0]->unk30->unk4E = D_801BBBF0[0xF34];
-  arg1[0]->unk30->unk4F = D_801BBBF0[0xF35];
-  func_8012C89C(arg0, 1, 0xD9, 1);
-  func_8012D918(arg0, 0xD9, 2, 1, 0);
+  arg1[0]->unk30->unk4C = gGameWork[0xF32];
+  arg1[0]->unk30->unk4D = gGameWork[0xF33];
+  arg1[0]->unk30->unk4E = gGameWork[0xF34];
+  arg1[0]->unk30->unk4F = gGameWork[0xF35];
+  objSetDobjKindModel(arg0, 1, 0xD9, 1);
+  dobjSetSegFromKind(arg0, 0xD9, 2, 1, 0);
   t = 0.02f;
   arg1[1]->unk30->unk24 |= 0x4100;
   arg1[1]->unk30->unk30 = ((s32) D_80217DE8) | 0x40000000;
@@ -61,6 +61,6 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   arg0->unkA0 = arg0->unkA2;
   arg0->unkA6 = 0x16;
   v = arg0->unk24->unk30;
-  func_8013E570(arg1[0], 0, v + 4, v + 8, v + 0xC);
+  mapViewAddMarker(arg1[0], 0, v + 4, v + 8, v + 0xC);
   arg0->unk8C = obj054Kind27Destruct;
 }

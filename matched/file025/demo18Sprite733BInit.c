@@ -48,7 +48,7 @@ extern demo18Sprite733AInit_StructE *D_801BBCD8;
 extern u8 D_801D9908[];
 extern u8 D_801DA950[];
 extern u8 demo18Sprite733BMain[];
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 
 void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit_Outer **arg1) {
@@ -62,7 +62,7 @@ void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -81,7 +81,7 @@ void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     c = D_801BBCD8->unk2C;
     sp28 = c->unk3C - c->unk30;
     sp24 = c->unk44 - c->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(sp28, sp24) + 0x1000) & 0x1FFF;
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(sp28 * sp28 + sp24 * sp24)) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(sp28, sp24) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(sp28 * sp28 + sp24 * sp24)) & 0x1FFF;
     gobjSetMidProc((s32)arg0, (void (*)(void))demo18Sprite733BMain);
 }

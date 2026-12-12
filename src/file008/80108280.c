@@ -19,7 +19,7 @@ struct roomGetAreaRoomCode_StructC {
     u8 pad6[0x4A];
     struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern struct roomGetAreaRoomCode_StructC gGameWork;
 extern s32 roomGetStartRoom();
 
 s32 roomGetAreaRoomCode(void)
@@ -29,7 +29,7 @@ s32 roomGetAreaRoomCode(void)
   s32 s1;
   u8 *p;
   gColRoomMesh = 0;
-  s0 = D_801BBBF0.f50->head;
+  s0 = gGameWork.f50->head;
   a0 = 0;
   if (s0 != 0)
   {
@@ -43,7 +43,7 @@ s32 roomGetAreaRoomCode(void)
           gColRoomMesh = (s32) s0;
           s1 = roomGetStartRoom(a0) & 0xFFFF;
           a0 = (((roomGetStartRoom() % 10) + ((s1 / 10) << 8)) + 0x101) & 0xFFFF;
-          if (D_801BBBF0.f4 >= 0x64)
+          if (gGameWork.f4 >= 0x64)
           {
             a0 = 0;
           }
@@ -78,7 +78,7 @@ s32 colLineTestRoomMesh(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 ar
 
 
 
-s32 func_8010843C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 colLineTest(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     gColSurfaceFilter = colFilterAll;
     return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
@@ -100,7 +100,7 @@ s32 colFilterCamera(s32 arg0);
 
 
 
-s32 func_801084C4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 colLineTestCamera(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     gColSurfaceFilter = colFilterCamera;
     return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
@@ -129,7 +129,7 @@ s32 colFilterEnemy(s32 arg0);
 
 
 
-s32 func_8010854C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 colLineTestEnemy(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     gColSurfaceFilter = colFilterEnemy;
     return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
@@ -292,11 +292,11 @@ s32 colFilterAnyHit(u8 arg0) {
 
 #undef colLineNearestHit
 #define B_801BBBF0 B_801BBBF0__colLineNearestHit
-#define D_801BBBF0 D_801BBBF0__colLineNearestHit
+#define gGameWork gGameWork__colLineNearestHit
 #define D_801BBF68 D_801BBF68__colLineNearestHit
 #define D_801BBF6C D_801BBF6C__colLineNearestHit
-#define func_8001EAD0 func_8001EAD0__colLineNearestHit
-#define func_8001EB64 func_8001EB64__colLineNearestHit
+#define mathSinTbl13 mathSinTbl13__colLineNearestHit
+#define mathCosTbl13 mathCosTbl13__colLineNearestHit
 #define roomGetAreaRoomCode_StructA roomGetAreaRoomCode_StructA__colLineNearestHit
 #define roomGetAreaRoomCode_StructB roomGetAreaRoomCode_StructB__colLineNearestHit
 #define roomGetAreaRoomCode_StructC roomGetAreaRoomCode_StructC__colLineNearestHit
@@ -324,7 +324,7 @@ struct roomGetAreaRoomCode_StructC {
     u8 pad6[0x4A];
     struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern struct roomGetAreaRoomCode_StructC gGameWork;
 typedef struct colLineTestTree_StructNode {
     u8 type;
     u8 pad1[3];
@@ -382,11 +382,11 @@ typedef struct colLineNearestHit_StructQuery {
     f32 t, n0, n1, n2;
     u8 tail[4];
 } colLineNearestHit_StructQuery;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_801BBF68;
 extern f32 D_801BBF6C;
-/* D_801BBBF0 with its full layout (context.h only declares the first 0x54 bytes). */
+/* gGameWork with its full layout (context.h only declares the first 0x54 bytes). */
 extern colLineNearestHit_StructState B_801BBBF0;
 #define G B_801BBBF0
 #define obj ((colLineNearestHit_StructObject *)item->f24)
@@ -475,14 +475,14 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 
                         angle = -rx;
                         q.node = item->f74;
-                        sx = func_8001EAD0(angle);
-                        cx = func_8001EB64(angle);
+                        sx = mathSinTbl13(angle);
+                        cx = mathCosTbl13(angle);
                         angle = -ry;
-                        sy = func_8001EAD0(angle);
-                        cy = func_8001EB64(angle);
+                        sy = mathSinTbl13(angle);
+                        cy = mathCosTbl13(angle);
                         angle = -rz;
-                        sz = func_8001EAD0(angle);
-                        cz = func_8001EB64(angle);
+                        sz = mathSinTbl13(angle);
+                        cz = mathCosTbl13(angle);
                         m00 = cz * cy;
                         m22 = cy * cx;
                         m01 = -sz * cy;
@@ -505,12 +505,12 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
                             if (q.t < nearest) {
 
                                 nearest = q.t;
-                                sx = func_8001EAD0(rx);
-                                cx = func_8001EB64(rx);
-                                sy = func_8001EAD0(ry);
-                                cy = func_8001EB64(ry);
-                                sz = func_8001EAD0(rz);
-                                cz = func_8001EB64(rz);
+                                sx = mathSinTbl13(rx);
+                                cx = mathCosTbl13(rx);
+                                sy = mathSinTbl13(ry);
+                                cy = mathCosTbl13(ry);
+                                sz = mathSinTbl13(rz);
+                                cz = mathCosTbl13(rz);
                                 m00 = sx * cy;
                                 m22 = cy * cx;
                                 m01 = cy * cz;
@@ -573,14 +573,14 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 
                             angle = -rx;
                             q.node = item->f74;
-                            sx = func_8001EAD0(angle);
-                            cx = func_8001EB64(angle);
+                            sx = mathSinTbl13(angle);
+                            cx = mathCosTbl13(angle);
                             angle = -ry;
-                            sy = func_8001EAD0(angle);
-                            cy = func_8001EB64(angle);
+                            sy = mathSinTbl13(angle);
+                            cy = mathCosTbl13(angle);
                             angle = -rz;
-                            sz = func_8001EAD0(angle);
-                            cz = func_8001EB64(angle);
+                            sz = mathSinTbl13(angle);
+                            cz = mathCosTbl13(angle);
                             m00 = cz * cy;
                             m22 = cy * cx;
                             m01 = -sz * cy;
@@ -626,11 +626,11 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 #undef G
 #undef obj
 #undef B_801BBBF0
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBF68
 #undef D_801BBF6C
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef roomGetAreaRoomCode_StructA
 #undef roomGetAreaRoomCode_StructB
 #undef roomGetAreaRoomCode_StructC
@@ -643,7 +643,7 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 #undef colPushOutOfPlane_Struct
 #define colLineNearestHit colLineNearestHit__merge_frozen
 
-#define D_801BBBF0 D_801BBBF0__colPointTestMovingCore
+#define gGameWork gGameWork__colPointTestMovingCore
 #define D_801BBF50 D_801BBF50__colPointTestMovingCore
 #define D_801BBF54 D_801BBF54__colPointTestMovingCore
 #define D_801BBF64 D_801BBF64__colPointTestMovingCore
@@ -652,8 +652,8 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 #define D_801BBF70 D_801BBF70__colPointTestMovingCore
 #define D_801BBF74 D_801BBF74__colPointTestMovingCore
 #define D_801BBF78 D_801BBF78__colPointTestMovingCore
-#define func_8001EAD0 func_8001EAD0__colPointTestMovingCore
-#define func_8001EB64 func_8001EB64__colPointTestMovingCore
+#define mathSinTbl13 mathSinTbl13__colPointTestMovingCore
+#define mathCosTbl13 mathCosTbl13__colPointTestMovingCore
 #define roomGetAreaRoomCode_StructA roomGetAreaRoomCode_StructA__colPointTestMovingCore
 #define roomGetAreaRoomCode_StructB roomGetAreaRoomCode_StructB__colPointTestMovingCore
 #define roomGetAreaRoomCode_StructC roomGetAreaRoomCode_StructC__colPointTestMovingCore
@@ -683,7 +683,7 @@ struct roomGetAreaRoomCode_StructC {
     u8 pad6[0x4A];
     struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern struct roomGetAreaRoomCode_StructC gGameWork;
 s32 colFilterCamAvoid(s32 arg0);
 extern void colFilterAnyHit();
 typedef struct colLineTestTree_StructNode {
@@ -744,7 +744,7 @@ typedef struct colPointTestMovingCore_StructG {
     colPointTestMovingCore_StructN *unk38C;
 } colPointTestMovingCore_StructG;
 
-#define G_ ((colPointTestMovingCore_StructG *)&D_801BBBF0)
+#define G_ ((colPointTestMovingCore_StructG *)&gGameWork)
 
 extern f32 D_801BBF50;
 extern f32 D_801BBF54;
@@ -754,8 +754,8 @@ extern f32 D_801BBF6C;
 extern f32 D_801BBF70;
 extern f32 D_801BBF74;
 extern f32 D_801BBF78;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void colPushOutOfPlane(colHitPointBackoff_Struct *, f32 *, f32 *, f32 *);
 
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
@@ -824,12 +824,12 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
                 px = n->px;
                 py = n->py;
                 pz = n->pz;
-                sx = func_8001EAD0(-n->rx);
-                cx = func_8001EB64(-n->rx);
-                sy = func_8001EAD0(-n->ry);
-                cy = func_8001EB64(-n->ry);
-                sz = func_8001EAD0(-n->rz);
-                cz = func_8001EB64(-n->rz);
+                sx = mathSinTbl13(-n->rx);
+                cx = mathCosTbl13(-n->rx);
+                sy = mathSinTbl13(-n->ry);
+                cy = mathCosTbl13(-n->ry);
+                sz = mathSinTbl13(-n->rz);
+                cz = mathCosTbl13(-n->rz);
                 m00 = cz * cy;
                 m01 = -sz * cy;
                 m10 = sz * cx + cz * sy * sx;
@@ -845,25 +845,25 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
                 ly = dx * m10 + dy * m11 + dz * m12;
                 lz = dx * m20 + dy * m21 + dz * m22;
 
-                sx = func_8001EAD0(rx);
-                cx = func_8001EB64(rx);
-                sy = func_8001EAD0(ry);
-                cy = func_8001EB64(ry);
-                sz = func_8001EAD0(rz);
-                cz = func_8001EB64(rz);
+                sx = mathSinTbl13(rx);
+                cx = mathCosTbl13(rx);
+                sy = mathSinTbl13(ry);
+                cy = mathCosTbl13(ry);
+                sz = mathSinTbl13(rz);
+                cz = mathCosTbl13(rz);
                 wx = cy * cz * lx + (sx * sy * cz - cx * sz) * ly + (cx * sy * cz + sx * sz) * lz + bx;
                 wy = cy * sz * lx + (sx * sy * sz + cx * cz) * ly + (cx * sy * sz - sx * cz) * lz + by;
                 wz = -sy * lx + sx * cy * ly + cx * cy * lz + bz;
 
                 t = -rx;
-                sx = func_8001EAD0(t);
-                cx = func_8001EB64(t);
+                sx = mathSinTbl13(t);
+                cx = mathCosTbl13(t);
                 t = -ry;
-                sy = func_8001EAD0(t);
-                cy = func_8001EB64(t);
+                sy = mathSinTbl13(t);
+                cy = mathCosTbl13(t);
                 t = -rz;
-                sz = func_8001EAD0(t);
-                cz = func_8001EB64(t);
+                sz = mathSinTbl13(t);
+                cz = mathCosTbl13(t);
 
                 *(s32 *)s1.pad0 = n->unk74;
                 m00 = cz * cy;
@@ -913,12 +913,12 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
                         nz = s2.f2C;
                         colHitPointBackoff(&s1, &ox, &oy, &oz);
                     }
-                    sx = func_8001EAD0(rx);
-                    cx = func_8001EB64(rx);
-                    sy = func_8001EAD0(ry);
-                    cy = func_8001EB64(ry);
-                    sz = func_8001EAD0(rz);
-                    cz = func_8001EB64(rz);
+                    sx = mathSinTbl13(rx);
+                    cx = mathCosTbl13(rx);
+                    sy = mathSinTbl13(ry);
+                    cy = mathCosTbl13(ry);
+                    sz = mathSinTbl13(rz);
+                    cz = mathCosTbl13(rz);
 
                     m00 = cy * cz;
                     m01 = sx * sy * cz - cx * sz;
@@ -955,7 +955,7 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
 }
 #undef G_
 #undef ABS
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBF50
 #undef D_801BBF54
 #undef D_801BBF64
@@ -964,8 +964,8 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
 #undef D_801BBF70
 #undef D_801BBF74
 #undef D_801BBF78
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef roomGetAreaRoomCode_StructA
 #undef roomGetAreaRoomCode_StructB
 #undef roomGetAreaRoomCode_StructC
@@ -979,8 +979,8 @@ s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
 #undef colPushOutOfPlane
 
 #define D_801BBC40 D_801BBC40__colLineAnyHitSided
-#define func_8001EAD0 func_8001EAD0__colLineAnyHitSided
-#define func_8001EB64 func_8001EB64__colLineAnyHitSided
+#define mathSinTbl13 mathSinTbl13__colLineAnyHitSided
+#define mathCosTbl13 mathCosTbl13__colLineAnyHitSided
 #define roomGetAreaRoomCode_StructA roomGetAreaRoomCode_StructA__colLineAnyHitSided
 #define roomGetAreaRoomCode_StructB roomGetAreaRoomCode_StructB__colLineAnyHitSided
 #define colAnyHitTreeFront colAnyHitTreeFront__colLineAnyHitSided
@@ -1027,8 +1027,8 @@ typedef struct {
     f32 b[3];
 } colAnyHitTreeBoth_Arg;
 s32 colAnyHitTreeBoth(colAnyHitTreeBoth_Arg *arg0);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 struct colLineAnyHitSided_StructTransform {
     u8 pad[4];
     f32 x, y, z;
@@ -1089,14 +1089,14 @@ s32 colLineAnyHitSided(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) 
                 colLineAnyHitSided_TRANSLATE(first, px, py, pz);
             } else {
                 t = -rx;
-                sa = func_8001EAD0(t);
-                ca = func_8001EB64(t);
+                sa = mathSinTbl13(t);
+                ca = mathCosTbl13(t);
                 t = -ry;
-                sb = func_8001EAD0(t);
-                cb = func_8001EB64(t);
+                sb = mathSinTbl13(t);
+                cb = mathCosTbl13(t);
                 t = -rz;
-                sc = func_8001EAD0(t);
-                cc = func_8001EB64(t);
+                sc = mathSinTbl13(t);
+                cc = mathCosTbl13(t);
                 m00 = cc * cb;
                 m22 = cb * ca;
                 m01 = -sc * cb;
@@ -1137,8 +1137,8 @@ s32 colLineAnyHitSided(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) 
 }
 #undef colLineAnyHitSided_TRANSLATE
 #undef D_801BBC40
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef roomGetAreaRoomCode_StructA
 #undef roomGetAreaRoomCode_StructB
 #undef colAnyHitTreeFront

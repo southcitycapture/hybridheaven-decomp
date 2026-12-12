@@ -3,14 +3,14 @@ extern s32 D_8025DE24;
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
 extern s32 randInt(s32);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern s32 func_801C2F0C(u16, void *);
 typedef struct obj078ChildAEffects_A0 {
     u8 pad0[0x40]; f32 unk40; f32 unk44; f32 unk48;
     u8 pad4C[0x92 - 0x4C]; u16 unk92; u8 pad94[4];
     f32 unk98; f32 unk9C; f32 unkA0;
 } obj078ChildAEffects_A0;
-typedef struct func_80251820_Ctx {
+typedef struct obj077Init_Ctx {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -18,9 +18,9 @@ typedef struct func_80251820_Ctx {
     u8 pad78[0x18];
     u16 unk90;
     u16 unk92;
-} func_80251820_Ctx;
-typedef struct func_80251820_Node { u8 pad0[0x22]; u8 unk22; } func_80251820_Node;
-void obj078ChildAPlayerAct5B(func_80251820_Ctx *arg0, func_80251820_Node **arg1);
+} obj077Init_Ctx;
+typedef struct obj077Init_Node { u8 pad0[0x22]; u8 unk22; } obj077Init_Node;
+void obj078ChildAPlayerAct5B(obj077Init_Ctx *arg0, obj077Init_Node **arg1);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -38,7 +38,7 @@ typedef struct obj077PlayerAct1_StructOuter {
 } obj077PlayerAct1_StructOuter;
 extern obj077PlayerAct1_StructOuter *D_801BBCD0;
 extern s32 func_801C3D20(f32, f32, f32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 typedef struct obj078ChildAPlayerAct0_In {
     u8 pad0[4];
     f32 unk4;
@@ -67,7 +67,7 @@ void obj078ChildAPlayerAct0(obj078ChildAEffects_A0 *arg0, s32 arg1) {
     (*(obj078ChildAPlayerAct0_Node **)arg1)->unk30->unk4 = arg0->unk98;
     (*(obj078ChildAPlayerAct0_Node **)arg1)->unk30->unk8 = arg0->unk9C;
     (*(obj078ChildAPlayerAct0_Node **)arg1)->unk30->unkC = arg0->unkA0;
-    func_80129FB8((f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unk9C + 3.0), (f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unkA0), 0.0f, (0.4f), 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0xA0, -2, (f32) (((f64) randInt(0x64) / (1e+03)) + (0.07)), 3, 0);
+    fxSpawnParticle((f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unk9C + 3.0), (f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unkA0), 0.0f, (0.4f), 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0xA0, -2, (f32) (((f64) randInt(0x64) / (1e+03)) + (0.07)), 3, 0);
     arg0->unk98 = arg0->unk98 + arg0->unk40;
     arg0->unk9C = arg0->unk9C + arg0->unk44;
     arg0->unkA0 = arg0->unkA0 + arg0->unk48;
@@ -86,7 +86,7 @@ void obj078ChildAPlayerAct0(obj078ChildAEffects_A0 *arg0, s32 arg1) {
         arg0->unk92 = 0;
         (*(obj078ChildAPlayerAct0_Node **)arg1)->unk22 = 0;
         sndPlay(0x191);
-        func_801518D4(0, 5, 9);
+        rumblePlay(0, 5, 9);
         gobjSetMidProc(arg0, obj078ChildAPlayerAct5B);
     }
 }

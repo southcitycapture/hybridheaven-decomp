@@ -28,7 +28,7 @@ void obj022Kind0LeapCam(obj022Kind0LeapCam_Struct *arg0, s32 arg1) {
         sp6C = D_801BBCD0->unk2C->unk8;
         plVecAdd(&sp74, &sp68, &sp74);
         sp78 = sp78 + 6.0f;
-        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x7B2, arg0, 0, 1, 3.0f, sp74, sp78, sp7C, 3.0f, sp68, sp6C - 2.0f, sp70, 0.0f, 50.0f, -1, -1);
+        camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x7B2, arg0, 0, 1, 3.0f, sp74, sp78, sp7C, 3.0f, sp68, sp6C - 2.0f, sp70, 0.0f, 50.0f, -1, -1);
         { extern void gobjClearDobjLights(); gobjClearDobjLights(arg0); }
         gobjSetMidProc(arg0, (s32)obj022Kind0Land);
     }

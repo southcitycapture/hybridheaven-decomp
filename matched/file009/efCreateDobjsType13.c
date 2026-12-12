@@ -45,7 +45,7 @@ u8 efCreateDobjsType13(efCreateDobjsType13_Struct *arg0, s32 arg1) {
         mode = 2;
     }
     for (i = 0; i < arg0->unk94; i++) {
-        func_8012D8C8(arg0, temp, second, scale, mode, i);
+        objTexAnimStart(arg0, temp, second, scale, mode, i);
     }
     return result;
 }

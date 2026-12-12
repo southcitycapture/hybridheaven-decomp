@@ -12,8 +12,8 @@ void titleCreatureStart(s32 arg0, s32 arg1) {
     u8 sp27;
 
     if ((sp27 = pakTitleLoadUpdate()) == 1) {
-        func_80142570();
-        func_800179B0(0);
+        pakScreenClear();
+        msgStart(0);
         if (D_801CC8BC != 0) {
             gobjDestroy(D_801CC8BC);
             D_801CC8BC = 0;
@@ -34,11 +34,11 @@ void titleCreatureStart(s32 arg0, s32 arg1) {
         battleModeSetNextOpponent();
         sndPlay(0xA);
         arg1 = battleModeGetOpponentRoom();
-        func_8012FE50(0x20, arg1 & 0xFFFF, 1, 1, 0);
+        roomRequestChange(0x20, arg1 & 0xFFFF, 1, 1, 0);
         gobjSetMidProc(arg0, titleCreatureIdle);
     }
     if (sp27 == 2) {
-        func_8012FE50(0x17, 0x73, 1, 1, 0);
+        roomRequestChange(0x17, 0x73, 1, 1, 0);
         gobjSetMidProc(arg0, titleCreatureIdle);
     }
 }

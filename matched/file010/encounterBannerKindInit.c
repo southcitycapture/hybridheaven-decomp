@@ -15,7 +15,7 @@ void encounterBannerKindInit(struct encounterBannerKindInit_Struct *arg0, s32 *a
     u8 sp4F;
     u8 i;
 
-    if (func_80126A0C(arg0, 0x112, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x112, 0) != 0) {
         D_80116E80(0x200);
         {
             u8 t = arg0->unkAF;

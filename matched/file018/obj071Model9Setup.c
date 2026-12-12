@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(s32, void *);
-extern void func_8001F74C();
+extern void gobjSetPausable();
 
 
 typedef struct obj071Model9Setup_Inner {
@@ -35,28 +35,28 @@ typedef struct obj071Model9Setup_Arg {
     u16 unk92;
 } obj071Model9Setup_Arg;
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80254470[];
 extern u8 D_80254520[];
 extern u8 D_80254580[];
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority();
-extern void func_80020744(s32);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void sndPlay2(s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 extern void obj071Model9FadeIn();
 
 void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1) {
     s32 i;
 
-    func_8001F74C();
+    gobjSetPausable();
     for (i = 0; i < 7; i++) {
-        func_80005F6C((s32)arg0, D_80164F40);
+        dobjCreateWrapper((s32)arg0, gSdataModelDobjDesc);
     }
     gobjCollectDobjs((s32)arg0);
     for (i = 0; i < 5; i++) {
-        func_8012C89C((s32)arg0, i, 9, 1);
+        objSetDobjKindModel((s32)arg0, i, 9, 1);
         dobjSetPriority(arg1[i], 0x80000500);
         arg1[i]->unk30->unk24 |= 0x100;
         arg1[i]->unk30->unk30 = (s32)D_80254470 | 0x40000000;
@@ -71,8 +71,8 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
         arg1[i]->unk30->unk1C = 0.01f;
         arg1[i]->unk30->unk20 = 0.005f;
     }
-    func_8012C89C((s32)arg0, 5, 9, 3);
-    func_8012D8C8((s32)arg0, 9, 0, 1.0f, 1, 5);
+    objSetDobjKindModel((s32)arg0, 5, 9, 3);
+    objTexAnimStart((s32)arg0, 9, 0, 1.0f, 1, 5);
     arg1[5]->unk30->unk24 |= 0x300;
     arg1[5]->unk30->unk30 = (s32)D_80254520 | 0x40000000;
     arg1[5]->unk30->unk48 = 0;
@@ -88,7 +88,7 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
     arg1[5]->unk30->unk18 = 0.0001f;
     arg1[5]->unk30->unk1C = 0.0f;
     arg1[5]->unk30->unk20 = 0.0001f;
-    func_8012C89C((s32)arg0, 6, 9, 4);
+    objSetDobjKindModel((s32)arg0, 6, 9, 4);
     arg1[6]->unk30->unk24 |= 0x100;
     dobjSetPriority(arg1[6], 0x80000A0A);
     arg1[6]->unk30->unk30 = (s32)D_80254580 | 0x40000000;
@@ -102,7 +102,7 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
     arg1[6]->unk30->unk4 = 185.1f;
     arg1[6]->unk30->unk8 = 300.11f;
     arg1[6]->unk30->unkC = -259.88f;
-    func_80020744(0x233);
+    sndPlay2(0x233);
     arg0->unk92 = 0x14;
     gobjSetMidProc((s32)arg0, obj071Model9FadeIn);
 }

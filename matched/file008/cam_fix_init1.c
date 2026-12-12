@@ -15,7 +15,7 @@ typedef struct cam_fix_init1_StructA {
     u8 pad0[0x54]; s32 s54; u8 pad58[0x8C]; s32 sE4; cam_fix_init1_StructB *sE8;
     u8 padEC[0x1B0]; f32 f29C; f32 f2A0; u8 pad2A4[0x11]; u8 b2B5;
 } cam_fix_init1_StructA;
-#define F8010E680_G ((cam_fix_init1_StructA *)D_801BBBF0)
+#define F8010E680_G ((cam_fix_init1_StructA *)gGameWork)
 
 void cam_fix_init1(s32 arg0, s32 arg1) {
     dobjCreate(arg0, D_8016379C);

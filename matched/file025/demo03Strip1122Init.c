@@ -19,7 +19,7 @@ typedef struct demo03Strip1122Init_Entry {
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+extern void kindGetSegAddr(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 typedef struct demo03Strip1122Init_Struct {
     u8 pad[0x90];
     f32 x, y, z, angle;
@@ -60,7 +60,7 @@ void demo03Strip1122Init(demo03Strip1122Init_Struct *arg0, demo03Strip1122Init_S
     dobjCreate(arg0, D_801DA4D4);
     gobjCollectDobjs(arg0);
     buf = (*arg1)->unk30->unk40;
-    func_8012CF8C(D_8038D8CC, buf, 0x462, 0);
+    kindGetSegAddr(D_8038D8CC, buf, 0x462, 0);
     sc = 0.100000001f;
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = 0;

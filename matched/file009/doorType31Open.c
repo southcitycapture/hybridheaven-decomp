@@ -5,7 +5,7 @@ typedef struct {
     f32 unk8;
     u8 pad1[0x14 - 0xC];
 } doorType32Open_Struct14;
-extern doorType32Open_Struct14 D_8018294C[];
+extern doorType32Open_Struct14 gDoorKindTable[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -30,7 +30,7 @@ typedef struct {
     f32 unk32C;
     f32 unk330;
 } doorType32Open_StructBBF0;
-extern doorType32Open_StructBBF0 D_801BBBF0;
+extern doorType32Open_StructBBF0 gGameWork;
 typedef struct {
     u8 pad0[0x30];
     doorType32Open_Struct30 *unk30;
@@ -64,8 +64,8 @@ typedef struct doorType31Open_StructGlobal {
     u8 pad[0x434];
     u8 state;
 } doorType31Open_StructGlobal;
-#define TABLE ((doorType31Open_StructTable *) D_8018294C)
-#define STATE (((doorType31Open_StructGlobal *)&D_801BBBF0)->state)
+#define TABLE ((doorType31Open_StructTable *) gDoorKindTable)
+#define STATE (((doorType31Open_StructGlobal *)&gGameWork)->state)
 #define entry ((doorType31Open_StructTable *)state)
 
 s32 doorType31Open(doorType31Open_StructObj *arg0, doorType32Open_Struct24 **arg1) {

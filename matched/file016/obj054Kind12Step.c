@@ -9,10 +9,10 @@ struct obj112Choose_Outer {
 };
 extern struct obj112Choose_Outer *D_801BBCD0;
 extern void sndPlay(s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern s32 randInt(s32);
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
-extern f32 func_801FD780(u8);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
+extern f32 obj054DamageForLevel(u8);
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
@@ -49,8 +49,8 @@ s32 obj054Kind12Step(obj054Kind12Step_Struct *arg0, s32 arg1) {
         return 0;
     }
     rnd = randInt(0x32);
-    func_80129FB8(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) randInt(0x1E) / 1000.0) + 0.26), 8, 0);
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 9.0f, 0x800, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * 120.0f)) != 0) {
+    fxSpawnParticle(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) randInt(0x1E) / 1000.0) + 0.26), 8, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 9.0f, 0x800, 1.0f, 1.0f, (u32) (obj054DamageForLevel(arg0->unk91) * 120.0f)) != 0) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 7);
         a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x3E2);
         DPRINT((hit));

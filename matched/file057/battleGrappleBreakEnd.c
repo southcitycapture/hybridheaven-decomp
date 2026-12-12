@@ -1,14 +1,14 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 typedef struct battleStrikeMotion1DTurn_Struct { int unk0; int unk4; int unk8; } battleStrikeMotion1DTurn_Struct;
-extern void func_8013A28C(s32, battleStrikeMotion1DTurn_Struct);
+extern void humanoidSetBodyMotion(s32, battleStrikeMotion1DTurn_Struct);
 extern void battleFighterEndAction();
 extern s32 battleFighterStartKnockOut();
-extern void func_802237B0();
+extern void battleFighterSetCamFollow();
 extern void battleFighterOpenDefenceCommand(void *);
 typedef struct battleGrappleBreakPartner_StructGlobals {
     u8 pad0[0xDC];
@@ -61,7 +61,7 @@ void battleGrappleBreakEnd(battleGrappleBreakRecover_Obj *arg0, void **arg1)
 
     data = arg0->unk5C;
     q = (battleGrappleGoBehind_StructAnim *)(data + 0x1C);
-    if (arg0 == ((battleGrappleBreakPartner_Globals *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleBreakPartner_Globals *)gGameWork)->unkDC) {
         p = (battleGrappleBreakEnd_StructFlags *)D_801BC03C;
     } else {
         p = (battleGrappleBreakEnd_StructFlags *)D_801BC3D8;
@@ -71,10 +71,10 @@ void battleGrappleBreakEnd(battleGrappleBreakRecover_Obj *arg0, void **arg1)
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0[0x1031] == 0xF) {
+    if (gGameWork[0x1031] == 0xF) {
         return;
     }
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         B38 = (B38 & 0xFF9F) | 0x40;
         if (p->f30 == 5) {
             B38 &= 0x9F;
@@ -82,7 +82,7 @@ void battleGrappleBreakEnd(battleGrappleBreakRecover_Obj *arg0, void **arg1)
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        if (func_80010550((s32)arg1, data) != 0) {
+        if (motionPlay((s32)arg1, data) != 0) {
             if (*(f32 *)(*(u8 **)((u8 *)*arg1 + 0x2C) + 0x50) == 0.0f) {
                 if (p->t38 == 1 && p->u38 == 2) {
                     q->unk0 = 0x019000CB;
@@ -92,8 +92,8 @@ void battleGrappleBreakEnd(battleGrappleBreakRecover_Obj *arg0, void **arg1)
                     if (p->d30 == 3) {
                         q->unk6 ^= 0x10;
                     }
-                    func_8013A28C((s32)arg1, *(battleStrikeMotion1DTurn_Struct *)q);
-                    func_80010550((s32)arg1, data);
+                    humanoidSetBodyMotion((s32)arg1, *(battleStrikeMotion1DTurn_Struct *)q);
+                    motionPlay((s32)arg1, data);
                     *(s16 *)(*(u8 **)((u8 *)*arg1 + 0x2C) + 0x12) += 0x1000;
                     *(s16 *)(*(u8 **)((u8 *)*arg1 + 0x2C) + 0x12) &= 0x1FFF;
                 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 D_801BBE40;
 typedef struct camFieldCopyUpdate_StructB {
     s16 h0; s16 h2; s16 h4; s16 h6;
@@ -19,7 +19,7 @@ typedef struct {
     u8 pad1[0x258 - 0xEC];
     camFieldCopyUpdate_StructC *arr[1];
 } camFieldCopyUpdate_StructG;
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
 extern void gobjSetMidProc(s32 a, void (*f)(s32, s32));
 s32 camBitIndex(u16 arg0);
 
@@ -38,7 +38,7 @@ fail:
     }
     if (arg0 == 4 || arg0 == 0x10 || arg0 == 0x20 || arg0 == 0x40 || arg0 == 8 || arg0 == 0x80 || arg0 == 0x100 || arg0 == 0x200 || arg0 == 0x400 || arg0 == 1 || arg0 == 2) goto call;
 call:
-    dobjDestroy(G.arr[idx], idx, D_801BBBF0);
+    dobjDestroy(G.arr[idx], idx, gGameWork);
     G.arr[idx] = 0;
     if (0x40 == arg0) {
         gobjSetMidProc(D_801BBE40, 0);

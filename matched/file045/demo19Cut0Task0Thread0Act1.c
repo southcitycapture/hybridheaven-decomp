@@ -20,13 +20,13 @@ struct demo19Cut0Task0Thread0Act1_StructOuter {
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern u32 demoFrameTimerGet(s32, s32);
-extern struct demo19Cut0Task0Thread0Act1_StructOuter D_801BBBF0;
+extern struct demo19Cut0Task0Thread0Act1_StructOuter gGameWork;
 extern f32 D_801E8D10;
 extern f32 D_801E8D14;
 extern f32 D_801E8D18;
 extern f32 D_801E8D1C;
 #define LERP(from, to, t) ((((to) - (from)) * (t)) + (from))
-#define CAMERA (D_801BBBF0.unkE8->unk2C)
+#define CAMERA (gGameWork.unkE8->unk2C)
 
 s32 demo19Cut0Task0Thread0Act1(s32 arg0, s32 arg1) {
     u32 v;

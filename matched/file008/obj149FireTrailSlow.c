@@ -1,8 +1,8 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-extern s32 func_80133A24(u32);
+extern s32 evtFlagTest(u32);
 struct obj160Init_Struct3 {
     u8 pad0[0x10];
     u32 unk10;
@@ -61,9 +61,9 @@ join:
         sp5C = randInt(0x1F);
         sp60 = randInt(0x1F);
         sp64 = randInt(0x1F);
-        func_80129FB8(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, 0.257999986f, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 10.0), sp6C, 0);
+        fxSpawnParticle(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, 0.257999986f, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 10.0), sp6C, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10) == 0) {
         gobjSetMidProc(arg0, obj149FireTrailSlowDone);
     }
 }

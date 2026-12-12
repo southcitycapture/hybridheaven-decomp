@@ -1,11 +1,11 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void gobjSetMidProc(void *arg0, void *arg1);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 extern s32 battleFighterStartKnockOut(s32, s32);
-extern void func_802237B0(void *arg0, s32 arg1);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 extern void battleFighterOpenDefenceCommand(void *arg0);
 
 extern void battleFighterEndAction(s32, s32);
@@ -41,7 +41,7 @@ void battleGrabMiss(battleGrabMiss_Arg0 *arg0, s32 arg1) {
     s32 sp1C = arg0->unk5C;
     battleGrabMiss_Entry *e;
 
-    if (arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
+    if (arg0 == *(void **)(gGameWork + 0xDC)) {
         e = (battleGrabMiss_Entry *)D_801BC03C;
     } else {
         e = (battleGrabMiss_Entry *)D_801BC3D8;
@@ -50,17 +50,17 @@ void battleGrabMiss(battleGrabMiss_Arg0 *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0[0x1031] >= 0xA && D_801BBBF0[0x1031] != 0xF) {
+    if (gGameWork[0x1031] >= 0xA && gGameWork[0x1031] != 0xF) {
         battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
-    if (D_801BBBF0[0x1031] != 0xF) {
+    if (gGameWork[0x1031] != 0xF) {
         if (e->f5 == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        func_802237B0(arg0, 1);
-        if (func_80010550(arg1, sp1C) != 0) {
+        battleFighterSetCamFollow(arg0, 1);
+        if (motionPlay(arg1, sp1C) != 0) {
             e->f3 = (e->f3 | 2);
             e->f6 = 0;
             e->b38_0 = 0;

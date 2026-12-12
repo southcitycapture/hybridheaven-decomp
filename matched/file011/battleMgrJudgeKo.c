@@ -40,11 +40,11 @@ extern u8 D_802176D0[];
 extern u8 battleVsResultMenu[];
 
 void battleMgrJudgeKo(battleMgrJudgeKo_Struct *arg0, s32 arg1) {
-    if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB) {
-        if (*(s16 *)(D_801BBBF0 + 0x44E) <= 0) {
+    if (*(u16 *)(gGameWork + 0x2C) != 0xA && *(u16 *)(gGameWork + 0x2C) != 0xB) {
+        if (*(s16 *)(gGameWork + 0x44E) <= 0) {
             hudGaugeStopAlarm();
             battleAwardStatBonus();
-            D_801BBBF0[0x1031] = 0xB;
+            gGameWork[0x1031] = 0xB;
             if (((u8 *)&gBattleModeRecord)[0x16] == 2 && ((u8 *)&gBattleModeRecord)[0x17] != 0) {
                 gobjSetMidProc(arg0, battleSeriesLossStart);
                 return;
@@ -53,18 +53,18 @@ void battleMgrJudgeKo(battleMgrJudgeKo_Struct *arg0, s32 arg1) {
             gobjSetMidProc(arg0, battleMgrWaitLoss);
             return;
         }
-        if (*(s16 *)(D_801BBBF0 + 0x7EA) <= 0) {
-#define P (**(battleMgrJudgeKo_Struct5 **)(D_801BBBF0 + 0x448)).unk0->unk24->unk2C
+        if (*(s16 *)(gGameWork + 0x7EA) <= 0) {
+#define P (**(battleMgrJudgeKo_Struct5 **)(gGameWork + 0x448)).unk0->unk24->unk2C
             arg0->unkA0 = P->unk4;
             arg0->unkA4 = P->unk8;
             arg0->unkA8 = P->unkC;
             arg0->unkAC = P->unk12;
             arg0->unkB0 = 5;
-            D_801BBBF0[0x1031] = 0xA;
+            gGameWork[0x1031] = 0xA;
             gobjSetMidProc(arg0, battleMgrWinWait);
         }
     } else {
-        D_801BBBF0[0x1031] = 0xC;
+        gGameWork[0x1031] = 0xC;
         gobjSetMidProc(arg0, battleVsResultMenu);
     }
 }

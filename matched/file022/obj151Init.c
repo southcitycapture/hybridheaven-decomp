@@ -19,7 +19,7 @@ typedef struct {
     u8 unkF21;
     u8 unkF22;
 } obj151Main_Struct;
-extern obj151Main_Struct D_801BBBF0;
+extern obj151Main_Struct gGameWork;
 extern u16 D_802528A0[];
 extern f32 D_802528B0[];
 extern u8 D_802528C0;
@@ -98,10 +98,10 @@ typedef struct {
 extern void gobjSetMidProc(s32, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern s32 func_8000C3B0(obj151Init_Obj *);
-extern void func_8001F74C();
-extern void func_8012C784(s32, s32, u8);
-extern obj151Init_Copy D_80164F40;
+extern s32 dobjFlagsToDisplayList(obj151Init_Obj *);
+extern void gobjSetPausable();
+extern void objSetDobjOwnKindModel(s32, s32, u8);
+extern obj151Init_Copy gSdataModelDobjDesc;
 extern u8 D_8017AE98[];
 extern u8 D_8017B608[];
 extern obj151Init_Entry D_80250428[];
@@ -112,7 +112,7 @@ extern s8 D_802528C6;
 extern s8 D_802528C7;
 extern s8 D_802528C8;
 
-#define big ((obj151Init_Big *) &D_801BBBF0)
+#define big ((obj151Init_Big *) &gGameWork)
 #define e (&D_80250428[i])
 
 void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
@@ -122,10 +122,10 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
     obj151Init_Copy *p;
     u8 i;
 
-    func_8001F74C();
+    gobjSetPausable();
     for (i = 0; i < 4; i++) {
         p = &sp80[i];
-        *p = D_80164F40;
+        *p = gSdataModelDobjDesc;
         D_802528A0[i] = 0;
         D_802528B0[i] = 0.0f;
         switch (e->unk0) {
@@ -149,7 +149,7 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
             arg1[i]->unk30->unk4D = big->unkF33;
             arg1[i]->unk30->unk4E = big->unkF34;
             arg1[i]->unk30->unk4F = big->unkF35;
-            func_8012C784(arg0, i, e->unk1);
+            objSetDobjOwnKindModel(arg0, i, e->unk1);
             continue;
         case 7:
             p->unk4 = 0x80000C00;
@@ -163,13 +163,13 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
             arg1[i]->unk30->unk30 = addr;
             if (e->unk2 == 1) {
                 arg1[i]->unk30->unk24 = 0x13;
-                arg1[i]->unk30->unk30 = func_8000C3B0(arg1[0]);
+                arg1[i]->unk30->unk30 = dobjFlagsToDisplayList(arg1[0]);
                 arg1[i]->unk30->unk4C = big->unkF32;
                 arg1[i]->unk30->unk4D = big->unkF33;
                 arg1[i]->unk30->unk4E = big->unkF34;
                 arg1[i]->unk30->unk4F = big->unkF35;
             }
-            func_8012C784(arg0, i, e->unk1);
+            objSetDobjOwnKindModel(arg0, i, e->unk1);
             if (e->unk3 == 0) {
                 arg1[i]->unk30->unk20 = 1.0f;
                 arg1[i]->unk30->unk1C = f = arg1[i]->unk30->unk20;

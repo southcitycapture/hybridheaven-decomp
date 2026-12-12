@@ -24,7 +24,7 @@ void obj064ChildBWaitFlag7B(s32 arg0, obj064ChildBWaitFlag7B_Struct_Ref **arg1)
   {
     temp_v0->unk4B = 0xFA;
   }
-  if (func_80133A24(0x7B) != 0)
+  if (evtFlagTest(0x7B) != 0)
   {
     gobjDestroy(arg0);
   }

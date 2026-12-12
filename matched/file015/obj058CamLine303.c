@@ -17,7 +17,7 @@ void obj058CamLine303(obj058PlayerAct3Again_Struct *arg0, s32 arg1) {
         G->f1F4 = (-43.4000015f);
         G->f1F8 = 15.6999998f;
         G->f1FC = 284.299988f;
-        func_8011AAF4(D_80258410, 0x303, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80258410, 0x303, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
         sp.unk0 = 0;
         sp.unk4 = 0x0348007A;
         sp.unkC = 0x14;

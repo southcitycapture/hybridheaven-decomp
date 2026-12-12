@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u16 D_801BCAE0;
 typedef struct itemUseFxEnd_Struct {
     u8 pad[0x34];
@@ -14,8 +14,8 @@ extern itemUseFxEnd_Struct *D_801E4080;
 extern void gobjSetMidProc(void *, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void sndPlay(s32);
-extern s32 func_80126944(void);
-extern void *func_8013A334(s32 *, u8 *, void *, s32);
+extern s32 battleIsActive(void);
+extern void *humanoidGetNodePos(s32 *, u8 *, void *, s32);
 
 extern s32 D_801CE330(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void itemUseFxBurstA();
@@ -59,12 +59,12 @@ void itemUseFxGlowA(void *object, s32 arg1)
         break;
     }
     gobjCollectDobjs(((struct itemUseFxGlowA_StructOuter *)object)->unkC);
-    if (!func_80126944() && (D_801BCAE0 & 0x100)) {
+    if (!battleIsActive() && (D_801BCAE0 & 0x100)) {
         arg1 = 6;
     } else {
         arg1 = 3;
     }
-    func_8013A334((s32 *)&pos, D_8008DA88, data, arg1);
+    humanoidGetNodePos((s32 *)&pos, gProcDobjs, data, arg1);
     gobjCollectDobjs(object);
     if (D_801CE330(object, 0, pos.x, pos.y, pos.z, 255, 255, 255, 255, r, g, b, 255, duration, 30, 0.01f, 8)) {
         D_801E4080->unk4C = 1;

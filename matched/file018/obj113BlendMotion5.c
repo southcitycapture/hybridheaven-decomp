@@ -14,7 +14,7 @@ typedef struct obj113BlendMotion6_Struct {
 extern s32 obj113HitPlayerNear();
 extern s32 obj113CheckInterrupt(void *);
 void obj113BlendMotion6(obj113BlendMotion6_Struct *arg0, s32 arg1);
-extern s32 func_8012A94C(void *, s32);
+extern s32 objTurnToPlayer(void *, s32);
 
 struct obj113BlendMotion5_Leaf {
     u8 pad0[4];
@@ -40,8 +40,8 @@ struct obj113BlendMotion5_Glob {
 };
 extern struct obj113BlendMotion5_Glob *D_801BBCD0;
 extern f32 D_8025BF60;
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 objMotionStep(s32, void *, struct obj113WaitFlag140_Cfg, s32);
 
 void obj113BlendMotion5(struct obj113BlendMotion5_Struct *arg0, s32 arg1)
 {
@@ -50,22 +50,22 @@ void obj113BlendMotion5(struct obj113BlendMotion5_Struct *arg0, s32 arg1)
   struct obj113BlendMotion5_Leaf *b;
   s32 v;
   sp28 = arg0->unk5C;
-  if (((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0)) && (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0))
+  if (((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0)) && (objMotionStep(arg1, sp28, D_80258DA4, 10) == 0))
   {
-    func_80010550(arg1, sp28);
+    motionPlay(arg1, sp28);
     a = D_801BBCD0->unk2C;
     b = arg0->unk24->unk2C;
-    v = (arg0->unk24->unk2C->unk12 - func_8001EF38(a->unk4 - b->unk4, (*((f32 *) (&a->unkC))) - (*((f32 *) (&b->unkC))))) & 0x1FFF;
+    v = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(a->unk4 - b->unk4, (*((f32 *) (&a->unkC))) - (*((f32 *) (&b->unkC))))) & 0x1FFF;
     v &= 0xFFFF;
     if ((v < 0x200) || ((v > 0x1E00) && (v < 0x1FFF)))
     {
       b = arg0->unk24->unk2C;
       sp28->unk78 = 1;
       b = arg0->unk24->unk2C;
-      func_80127430(b->unk4, b->unk8, b->unkC, 0x66A, 1.79999995f, 1.0f);
+      sndPlayPositional(b->unk4, b->unk8, b->unkC, 0x66A, 1.79999995f, 1.0f);
       gobjSetMidProc(arg0, obj113BlendMotion6);
     }
 
-    func_8012A94C(arg0, 0x40);
+    objTurnToPlayer(arg0, 0x40);
   }
 }

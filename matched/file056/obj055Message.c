@@ -18,8 +18,8 @@ struct obj055Message_S24 {
     u8 pad0[0x2C];
     f32 *unk2C;
 };
-extern s32 func_800178E8();
-extern s32 func_801FA2E0(void);
+extern s32 msgIsDone();
+extern s32 encounterBannerShow(void);
 extern void messengerCamReturn(void *, s32);
 extern void itemGetPopupSet(s32, s32, f32, s32, f32, f32);
 extern u8 D_80388940[];
@@ -33,8 +33,8 @@ void obj055Message(struct obj055Message_Struct *arg0, s32 arg1) {
     f32 *v;
 
     sp2C = arg0->unk5C;
-    func_80010550(arg1, sp2C, arg1);
-    if (func_800178E8() != 0) {
+    motionPlay(arg1, sp2C, arg1);
+    if (msgIsDone() != 0) {
         *(s16 *)(sp2C + 0x78) = 1;
         if ((arg0->unk92 == 0x5A) && ((arg0->unk38->unk10 >> 0x18) != 2)) {
             v = arg0->unk24->unk2C;
@@ -44,7 +44,7 @@ void obj055Message(struct obj055Message_Struct *arg0, s32 arg1) {
         if (arg0->unk92--) {
         } else {
             if ((arg0->unk38->unk10 >> 0x18) == 2) {
-                func_801FA2E0();
+                encounterBannerShow();
                 gobjSetMidProc(arg0, obj055StartBattle);
                 return;
             }

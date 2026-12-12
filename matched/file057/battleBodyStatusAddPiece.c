@@ -13,8 +13,8 @@ struct battleVsBlinkMarkAddSprite_Struct2 {
     void *unkC;
 };
 extern struct battleVsBlinkMarkAddSprite_Struct2 gSpriteDobjDesc;
-extern f32 func_8001EAD0(s16);
-void func_80146088(void *a0, void *a1, s32 a2);
+extern f32 mathSinTbl13(s16);
+void dobjCreateCount(void *a0, void *a1, s32 a2);
 
 extern u16 D_801BBC20;
 struct battleBodyStatusAddPiece_Struct {
@@ -30,7 +30,7 @@ struct battleBodyStatusAddPiece_Struct {
     u8 pad34[4];
 };
 enum battleBodyStatusAddPiece_StructPiece { CAP, CENTER, LEFT, RIGHT, LOWER_LEFT, LOWER_RIGHT };
-#define PULSE (func_8001EAD0(D_801BBC20 << 7) * 255.0f)
+#define PULSE (mathSinTbl13(D_801BBC20 << 7) * 255.0f)
 void battleBodyStatusAddPiece(arg0, arg1, arg2, arg3, arg4, arg5)
     void *arg0; s16 arg1; s16 arg2; u8 arg3; s32 arg4; u8 *arg5;
 {
@@ -76,5 +76,5 @@ void battleBodyStatusAddPiece(arg0, arg1, arg2, arg3, arg4, arg5)
     sp.image = ((s32 *)(*tex)->unk4)[(u16)index];
     sp.v = sp.u = 0;
     gSpriteDobjDesc.unkC = (s16 *)&sp;
-    func_80146088(arg0, &gSpriteDobjDesc, (s32)arg5);
+    dobjCreateCount(arg0, &gSpriteDobjDesc, (s32)arg5);
 }

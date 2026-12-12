@@ -3,8 +3,8 @@ typedef struct obj022Kind4Chase_Struct3 { s32 w0; s32 w1; s32 w2; } obj022Kind4C
 extern s32 D_8012CE9C(s32, s32, obj022Kind4Chase_Struct3, s32);
 extern void (*D_80216D10[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_80010550();
-void func_80020744(s32);
+extern s32 motionPlay();
+void sndPlay2(s32);
 typedef struct obj022StartBattle_Inner {
     u8 pad0[0x14];
     s32 unk14;
@@ -21,7 +21,7 @@ typedef struct obj022DoorHold_Struct {
     s32 w1;
     s32 w2;
 } obj022DoorHold_Struct;
-extern s32 func_801FA2E0();
+extern s32 encounterBannerShow();
 
 
 typedef struct obj022Kind0LandMotion_Struct {
@@ -45,12 +45,12 @@ void obj022Kind0LandMotion(obj022Kind0LandMotion_Struct *arg0, s32 arg1)
     sp2C = temp_a1;
     if (D_8012CE9C(arg1, temp_a1, *(obj022Kind4Chase_Struct3 *)&D_80216F18, 0) == 0) {
         if (arg0->unk70 == 3) {
-            func_80020744(0x13C);
+            sndPlay2(0x13C);
         }
-        func_80010550(arg1, sp2C);
+        motionPlay(arg1, sp2C);
         var_v1 = ++arg0->unk3C;
         if (var_v1 == 0xA) {
-            func_801FA2E0();
+            encounterBannerShow();
             var_v1 = arg0->unk3C;
         }
         if (var_v1 == 0x1C) {

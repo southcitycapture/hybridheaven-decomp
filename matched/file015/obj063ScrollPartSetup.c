@@ -7,14 +7,14 @@ void obj063ScrollPartSetup(obj063ScrollPartSetup_StructArg *arg0, obj063Init_Mid
     obj063Init_Vec sp28;
     obj063Init_Sub *t;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.w[1] = 0x80000600;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x294, 2);
+    objSetDobjKindModel(arg0, 0, 0x294, 2);
     t = (*arg1)->unk30;
     t->unk24 |= 0x13;
-    (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
+    (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
     (*arg1)->unk30->unk20 = 1.0f;
     t = (*arg1)->unk30;
     t->unk1C = t->unk20;
@@ -25,10 +25,10 @@ void obj063ScrollPartSetup(obj063ScrollPartSetup_StructArg *arg0, obj063Init_Mid
     (*arg1)->unk30->unk12 = 0;
     t = (*arg1)->unk30;
     t->unk24 |= 0x400;
-    (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-    (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-    (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-    (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
+    (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+    (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+    (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+    (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
     arg0->unk94 = 0.5f;
-    D_800058DC(arg0, obj063ScrollPart, &D_801BBBF0);
+    D_800058DC(arg0, obj063ScrollPart, &gGameWork);
 }

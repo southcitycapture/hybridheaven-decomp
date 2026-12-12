@@ -35,7 +35,7 @@ battleCmdMoveCursor_Struct *arg0;
         }
     }
     if (a2 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     arg0->unkA5 = arg0->unkA5 + a2;
     battleCmdHighlightEntries(arg0);

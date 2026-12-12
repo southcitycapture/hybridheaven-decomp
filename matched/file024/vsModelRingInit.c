@@ -3,7 +3,7 @@ extern void (*D_801CCB04)(void *, s32, u8);
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 typedef struct vsModelOnCreate_Src {
     u8 pad[0x50];
     f32 unk50;
@@ -89,7 +89,7 @@ void vsModelRingInit(vsModelOnCreate_Struct *arg0, vsModelRingInit_StructOuter *
     sp28.unk4 = 0x800008FF;
     dobjCreate((s32)arg0, &sp28);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C((s32)arg0, 0, 0x229, 9);
+    objSetDobjKindModel((s32)arg0, 0, 0x229, 9);
     (*arg1)->unk30->unk24 |= 0x100;
     (*arg1)->unk30->unk30 = (s32)D_8017B7F8 | 0x40000000;
     (*arg1)->unk30->unk48 = 0;

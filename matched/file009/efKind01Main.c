@@ -15,10 +15,10 @@ typedef struct efKind01Main_StructOuter {
 
 
 
-extern void func_8012D7A8(void);
+extern void objTexAnimStep(void);
 extern void fxLightReset(void);
-extern void func_801CD878(void *arg0, void **arg1);
-extern void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
+extern void efSetAmbientBlend256(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 
 void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1) {
     efKind01Main_StructInner *temp_v0;
@@ -26,9 +26,9 @@ void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1) {
     s32 temp_v1;
 
     temp_v0 = ((efKind01Main_StructOuter *) *arg1)->unk30;
-    func_8012D7A8();
-    func_801CD878(arg0, arg1);
-    func_801CD994(temp_v0->unk48, temp_v0->unk49, temp_v0->unk4A, temp_v0->unk4B);
+    objTexAnimStep();
+    efFadeColorsByAge(arg0, arg1);
+    efSetAmbientBlend256(temp_v0->unk48, temp_v0->unk49, temp_v0->unk4A, temp_v0->unk4B);
     temp_v0_2 = arg0->unk92;
     temp_v1 = (s32) arg0->unk90 < temp_v0_2;
     arg0->unk92 = (u16) (temp_v0_2 + 1);

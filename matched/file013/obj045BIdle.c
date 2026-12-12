@@ -13,25 +13,25 @@ typedef struct obj045BIdle_Struct {
     u8 unk94;
 } obj045BIdle_Struct;
 extern s32 randInt();
-extern s32 func_80010550();
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern s32 motionPlay();
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 extern void obj045BAct();
 extern obj045Settle_V D_80246C94;
 extern f32 D_80246CA8;
-extern s32 func_8012CE9C();
+extern s32 objMotionStep();
 void obj045BIdle(obj045BIdle_Struct *arg0, s32 arg1) {
     obj045Retreat_StructE *sp2C;
     obj045BIdle_StructV *v;
     s32 c;
 
     sp2C = arg0->unk5C;
-    if (func_8012CE9C(arg1, (s32)sp2C, D_80246C94, 0x14) == 0) {
-        func_80010550(arg1, sp2C);
+    if (objMotionStep(arg1, (s32)sp2C, D_80246C94, 0x14) == 0) {
+        motionPlay(arg1, sp2C);
         arg0->unk24->unk2C->unkC = -30.0f;
         c = arg0->unk94;
         if ((c % 70) == 0x23) {
             v = arg0->unk24->unk2C;
-            func_80127430(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65F, (1.2f), 1.0f);
+            sndPlayPositional(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65F, (1.2f), 1.0f);
             c = arg0->unk94;
         }
         arg0->unk94 = c - 1;

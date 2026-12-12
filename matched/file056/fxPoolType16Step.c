@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjDestroy();
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
 
 
@@ -32,11 +32,11 @@ void fxPoolType16Step(struct fxPoolType16Step_Struct *arg0, s32 arg1) {
             temp_s0 = randInt(0xC8);
             temp_s1 = randInt(0xC8);
             random = randInt(0xC8);
-            func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) ((f64) (temp_s0 - 0x64) / 100.0), (f32) ((f64) (temp_s1 - 0x32) / 100.0), (f32) -((f64) (random - 0x64) / 100.0), -0.02f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0xDC, -0xE, 0.005f, 0x15, 0);
+            fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) ((f64) (temp_s0 - 0x64) / 100.0), (f32) ((f64) (temp_s1 - 0x32) / 100.0), (f32) -((f64) (random - 0x64) / 100.0), -0.02f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0xDC, -0xE, 0.005f, 0x15, 0);
             temp_s0 = randInt(0xC8);
             temp_s1 = randInt(0xC8);
             random = randInt(0xC8);
-            func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) ((f64) (temp_s0 - 0x64) / 100.0), (f32) ((f64) (temp_s1 - 0x32) / 100.0), (f32) -((f64) (random - 0x64) / 100.0), -0.02f, 0, 0xFF, 0, 0, 0x40, 0, 0xDC, -0xE, 0.005f, 0x15, 0);
+            fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) ((f64) (temp_s0 - 0x64) / 100.0), (f32) ((f64) (temp_s1 - 0x32) / 100.0), (f32) -((f64) (random - 0x64) / 100.0), -0.02f, 0, 0xFF, 0, 0, 0x40, 0, 0xDC, -0xE, 0.005f, 0x15, 0);
             var_s3 += 1;
         } while (var_s3 != 3);
     }
@@ -45,7 +45,7 @@ void fxPoolType16Step(struct fxPoolType16Step_Struct *arg0, s32 arg1) {
         temp_s0 = randInt(0x190);
         temp_s1 = randInt(0x190);
         random = randInt(0x14);
-        func_80129FB8((f32) (((f64) (var_s3 - 0xC8) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (temp_s0 - 0xC8) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (temp_s1 - 0xC8) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0x78, -4, (f32) (((f64) random / (1000.0)) + (0.04)), 0, 0);
+        fxSpawnParticle((f32) (((f64) (var_s3 - 0xC8) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (temp_s0 - 0xC8) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (temp_s1 - 0xC8) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0x78, -4, (f32) (((f64) random / (1000.0)) + (0.04)), 0, 0);
     }
     if (sp84 == 0xA) {
         gobjDestroy(arg0);

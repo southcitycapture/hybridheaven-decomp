@@ -27,7 +27,7 @@ void *roomSpawnWipeType5(s32 arg0, s32 arg1);
 extern u8 D_801BBD55;
 extern s8 D_801BBD54;
 extern void fadeReset(void);
-extern void func_8001E978(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void fadeStart(s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 roomStartEntryFade(s32 arg0)
 {
@@ -39,13 +39,13 @@ s32 roomStartEntryFade(s32 arg0)
         D_80089354 = 2;
         fadeReset();
         D_801BBD54 = 0;
-        func_8001E978(arg0, 0, 0, 0, 15, 0, 2, 0);
+        fadeStart(arg0, 0, 0, 0, 15, 0, 2, 0);
         return 1;
     case 2:
         D_80089354 = 2;
         fadeReset();
         D_801BBD54 = 0;
-        func_8001E978(arg0, 255, 255, 255, 15, 0, 2, 0);
+        fadeStart(arg0, 255, 255, 255, 15, 0, 2, 0);
         return 1;
     case 3:
         D_80089354 = 0;

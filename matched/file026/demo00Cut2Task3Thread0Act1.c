@@ -22,7 +22,7 @@ s32 demo00Cut2Task3Thread0Act1(s32 arg0, s32 arg1) {
     }
     gobjCollectDobjs(D_8038D8CC);
     for (i = 0; i != 5; i++) {
-        func_8012C89C(D_8038D8CC, i, 0xA6, 0);
+        objSetDobjKindModel(D_8038D8CC, i, 0xA6, 0);
     }
     x = 374.0f;
     for (arg1 = 0; arg1 < 5; arg1++) {

@@ -110,7 +110,7 @@ void flagBClearAll(void) {
 
 extern u8 gFileLoaderBusy[];
 
-void func_80133980(s32 arg0)
+void evtFlagSet(s32 arg0)
 {
   u8 *temp_v0;
   u8 temp_t3;
@@ -127,7 +127,7 @@ void func_80133980(s32 arg0)
 
 extern u8 D_8008DC20[];
 
-void func_801339D0(s32 arg0) {
+void evtFlagClear(s32 arg0) {
     u8 *temp_v0;
     s32 temp_t0;
     u8 temp_t4;
@@ -140,7 +140,7 @@ void func_801339D0(s32 arg0) {
 
 
 
-s32 func_80133A24(s32 arg0)
+s32 evtFlagTest(s32 arg0)
 {
   int new_var;
   unsigned short new_var2;

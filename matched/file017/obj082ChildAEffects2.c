@@ -29,7 +29,7 @@ typedef struct {
     obj082ChildAEffects2_Sub *unk30;
 } obj082ChildAEffects2_Obj;
 extern void gobjDestroy(obj082ChildAEffects2_Struct *);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
 extern f64 D_8025C778;
 extern f64 D_8025C780;
@@ -55,7 +55,7 @@ void obj082ChildAEffects2(obj082ChildAEffects2_Struct *arg0, obj082ChildAEffects
         sp[0] = randInt(0xC8);
         sp[1] = randInt(0xC8);
         sp[2] = randInt(0xC8);
-        func_80129FB8((sp[0] - 0x64) / 10.0 + arg0->unk90, (sp[1] - 0x64) / 10.0 + arg0->unk94,
+        fxSpawnParticle((sp[0] - 0x64) / 10.0 + arg0->unk90, (sp[1] - 0x64) / 10.0 + arg0->unk94,
                       (sp[2] - 0x64) / 10.0 + arg0->unk98, 0.0f, 0.0f, 0.0f, 0.0f,
                       0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x64, -6,
                       randInt(0x28) / 100.0 + 0.3, 5, 0);

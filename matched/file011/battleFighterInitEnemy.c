@@ -6,7 +6,7 @@ struct battleUpdatePowerStocks_Struct {
     u16 unk48;
 };
 extern struct battleUpdatePowerStocks_Struct gPlayerParams;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 struct battleFighterSetFactor308_Struct {
@@ -27,18 +27,18 @@ struct battleFighterSetFactor308_Struct {
     f32 unk308;
 };
 void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *arg0);
-struct func_8022C5AC_Struct {
+struct battleFighterResetParts_Struct {
     u8 b[12];
 };
-struct func_8022C5AC_Obj {
+struct battleFighterResetParts_Obj {
     s16 unk0;
     u8 pad2[0x2AC - 2];
-    struct func_8022C5AC_Struct unk2AC;
+    struct battleFighterResetParts_Struct unk2AC;
     s16 unk2B8[6];
     s16 unk2C4[6];
     u8 unk2D0;
 };
-void func_8022C5AC(struct func_8022C5AC_Obj *arg0);
+void battleFighterResetParts(struct battleFighterResetParts_Obj *arg0);
 
 
 typedef struct battleFighterInitEnemy_StructEnt {
@@ -197,7 +197,7 @@ typedef struct battleFighterInitEnemy_StructGS {
 } battleFighterInitEnemy_StructGS;
 
 #define DCX ((battleFighterInitEnemy_StructDC *)&gPlayerParams)
-#define GX ((battleFighterInitEnemy_StructGS *)D_801BBBF0)
+#define GX ((battleFighterInitEnemy_StructGS *)gGameWork)
 
 extern battleFighterInitEnemy_StructTbl D_8023C940[];
 extern battleFighterInitEnemy_StructEnt D_8023E314;
@@ -228,7 +228,7 @@ void battleFighterInitEnemy(battleFighterInitEnemy_StructArg *self) {
     } else {
         o = (battleFighterInitEnemy_StructObj *)D_801BC3D8;
     }
-    if (o == (battleFighterInitEnemy_StructObj *)(D_801BBBF0 + 0x44C)) {
+    if (o == (battleFighterInitEnemy_StructObj *)(gGameWork + 0x44C)) {
         e = (battleFighterInitEnemy_StructObj *)D_801BC3D8;
     } else {
         e = (battleFighterInitEnemy_StructObj *)D_801BC03C;
@@ -335,7 +335,7 @@ void battleFighterInitEnemy(battleFighterInitEnemy_StructArg *self) {
 
     battleSetAttackPartExpForLevel(o);
     o->unk2C4 = o->unk334->unk40;
-    func_8022C5AC((struct func_8022C5AC_Obj *)o);
+    battleFighterResetParts((struct battleFighterResetParts_Obj *)o);
 
     if (o->unk334->unk4E == 0x11D) {
         o->unk10 = o->unk20 = 1.0f;

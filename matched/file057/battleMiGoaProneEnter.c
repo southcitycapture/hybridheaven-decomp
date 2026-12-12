@@ -1,6 +1,6 @@
 #include "common.h"
 #ifndef battleShockwaveStart
-extern void func_80011258__f528();
+extern void motionClearLoop__f528();
 #endif
 void battleShockwaveStart(void *arg0, void *arg1);
 typedef struct battleMiGoaProneEnter_Vec {
@@ -29,7 +29,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern battleMiGoaProneEnter_Vec D_80387B7C;
-extern void func_8013A2E0();
+extern void humanoidSetAllMotion();
 void gobjSetMidProc(s32, void *);
 extern void battleMiGoaProne();
 
@@ -44,7 +44,7 @@ void battleMiGoaProneEnter(s32 arg0, s32 arg1) {
     }
     fr.v = D_80387B7C;
     fr.v.z = var_v0->unk10;
-    func_8013A2E0(arg1, fr.v);
+    humanoidSetAllMotion(arg1, fr.v);
     var_v0->unk390 = 2;
     var_v0->unk33 = (u8) ((var_v0->unk33 & 0xFFE7) | 0x10);
     gobjSetMidProc(arg0, &battleMiGoaProne);

@@ -5,7 +5,7 @@ typedef struct obj130Model9GrowXZ_Struct_Arg0 {
 } obj130Model9GrowXZ_Struct_Arg0;
 extern obj130Model9GrowXZ_Struct_Arg0 *D_801BCCA8;
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
-extern void func_80020744(s32 arg0);
+extern void sndPlay2(s32 arg0);
 typedef struct obj130Model9FadeOut_Arg0 {
     u8 pad0[0x92];
     u16 unk92;
@@ -64,7 +64,7 @@ void obj130Model9Rise(obj130Model9GrowXZ_Struct_Arg0 *arg0, obj130Model9Rise_Obj
         }
         D_801BCCA8->unk92 = 1;
         arg0->unk92 = 0x14;
-        func_80020744(0x64F);
+        sndPlay2(0x64F);
         gobjSetMidProc((s32)arg0, obj130Model9FadeOut);
     }
 }

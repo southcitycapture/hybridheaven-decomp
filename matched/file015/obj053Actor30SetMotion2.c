@@ -13,8 +13,8 @@ void obj053Actor30SetMotion2(void *arg0, s32 arg1) {
     s32 temp;
 
     temp = ((obj053Actor30SetMotion2_Arg0 *)arg0)->unk5C;
-    if (func_80010550(arg1, temp) != 0) {
-        func_8013A1B4((void **) arg1, D_80252964, 0xFFFFFF);
+    if (motionPlay(arg1, temp) != 0) {
+        humanoidSetNodesMotion((void **) arg1, D_80252964, 0xFFFFFF);
         gobjSetMidProc(arg0, (void *) obj053Actor30WaitCue);
     }
 }

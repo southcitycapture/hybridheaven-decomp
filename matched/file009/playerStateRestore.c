@@ -1,6 +1,6 @@
 #include "common.h"
-extern u8 D_8008DA88[];
-extern u8 D_801BBBF0[];
+extern u8 gProcDobjs[];
+extern u8 gGameWork[];
 extern u16 D_801E4040;
 extern struct playerStateRestore_Struct D_801E4048;
 extern s32 D_801E4054;
@@ -14,9 +14,9 @@ typedef struct playerInitStartPose_StructD {
     u16 unkEF0;
     u16 unkEF2;
 } playerInitStartPose_StructD;
-#define DD ((playerInitStartPose_StructD *)&D_801BBBF0)
+#define DD ((playerInitStartPose_StructD *)&gGameWork)
 #define EF0 (DD->unkEF0)
-extern void func_801C4A5C(void *, s32);
+extern void playerProbeSetPoints(void *, s32);
 struct playerStateSave_StructV {
     s32 unk0;
     s32 unk4;
@@ -49,7 +49,7 @@ typedef struct playerStateRestore_Outer {
 } playerStateRestore_Outer;
 
 extern s32 gobjCollectDobjs(void *);
-extern void func_8013A28C(void *, struct playerStateRestore_Struct);
+extern void humanoidSetBodyMotion(void *, struct playerStateRestore_Struct);
 extern playerStateRestore_Outer *D_801BBCCC;
 
 void playerStateRestore(void) {
@@ -58,11 +58,11 @@ void playerStateRestore(void) {
 
     sp1C = D_801BBCCC->unk5C;
     gobjCollectDobjs(D_801BBCCC);
-    ((struct playerStateSave_StructB *)((s32 *)D_801BBBF0)[0xDC / 4] )->unk2C = D_801E4058;
+    ((struct playerStateSave_StructB *)((s32 *)gGameWork)[0xDC / 4] )->unk2C = D_801E4058;
     EF0 = D_801E4040;
     temp_v0 = &sp1C->unk1C;
     *(struct playerStateRestore_Struct *)temp_v0 = D_801E4048;
-    func_8013A28C(D_8008DA88, *(struct playerStateRestore_Struct *)temp_v0);
-    ((struct playerStateSave_StructB *)((s32 *)D_801BBBF0)[0xDC / 4])->unk54 = D_801E4054;
-    func_801C4A5C(*(void **)(D_801BBBF0 + 0xDC), 0);
+    humanoidSetBodyMotion(gProcDobjs, *(struct playerStateRestore_Struct *)temp_v0);
+    ((struct playerStateSave_StructB *)((s32 *)gGameWork)[0xDC / 4])->unk54 = D_801E4054;
+    playerProbeSetPoints(*(void **)(gGameWork + 0xDC), 0);
 }

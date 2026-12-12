@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -47,12 +47,12 @@ typedef struct cpuFile069AttackThink_StructG {
     u8 unk1031;
 } cpuFile069AttackThink_StructG;
 
-#define gState (*(cpuFile069AttackThink_StructG *)D_801BBBF0)
-#define CALL_8038D59C(a, b, c) D_8038D59C(a, b, c, D_801BBBF0)
+#define gState (*(cpuFile069AttackThink_StructG *)gGameWork)
+#define CALL_8038D59C(a, b, c) D_8038D59C(a, b, c, gGameWork)
 extern void D_8038D59C();
 
-extern u8 func_8022B3E0[];
-extern s32 func_8022AB58();
+extern u8 battleCpuThinkCommitAtMain[];
+extern s32 battleCpuLimbBreakChanged();
 
 void cpuFile069AttackThink(cpuFile069AttackThink_StructA *arg0, void *arg1) {
     cpuFile069AttackThink_StructP *p;
@@ -72,10 +72,10 @@ void cpuFile069AttackThink(cpuFile069AttackThink_StructA *arg0, void *arg1) {
     }
     if (gState.unk1031 == 7) {
         arg0->unkB0 = cpuFile069AttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, p, c, D_801BBBF0) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, p, c, gGameWork) != 0) {
         arg0->unk91 = 0;
         CALL_8038D59C(arg0, p, c);
         return;

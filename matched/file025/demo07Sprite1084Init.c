@@ -55,19 +55,19 @@ extern u8 demo07Sprite1084Main[];
 void demo07Sprite1084Init(demo07Sprite1084Init_Struct *arg0, demo07Sprite1084Init_StructA **arg1) {
     dobjCreate(arg0, D_8038D89C);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
     if (arg0->unkA8 == 0) goto c0;
     if (arg0->unkA8 == 1) goto c1;
     if (arg0->unkA8 != 2) goto end;
     goto c2;
 c0:
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 0);
     goto end;
 c1:
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 3);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 3);
     goto end;
 c2:
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43D, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43D, 0);
 end:
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;

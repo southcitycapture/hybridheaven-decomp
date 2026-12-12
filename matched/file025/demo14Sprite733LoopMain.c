@@ -6,7 +6,7 @@ struct demo14Sprite733LoopMain_Inner {
 };
 
 extern void gobjDestroy(s32 arg0);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern s32 D_801DA850[];
 extern s32 D_801E05D0[];
 
@@ -19,7 +19,7 @@ void demo14Sprite733LoopMain(u8 *arg0, struct demo14Sprite733LoopMain_Inner **ar
   arg0[0xB3] = temp_v0 + 1;
   slot = temp_v0 % 40U;
   temp_v0 = 0x2DD;
-  func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, temp_v0, D_801DA850[slot]);
+  kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, temp_v0, D_801DA850[slot]);
   idx = arg0[0xB0];
   if (D_801E05D0[idx] == 0)
   {

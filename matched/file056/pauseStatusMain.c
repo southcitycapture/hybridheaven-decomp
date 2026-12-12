@@ -14,7 +14,7 @@ struct pauseStatusMain_Obj {
     u8 pad95[0xF];
     struct pauseStatusMain_Sub *unkA4;
 };
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void itemMenuShowPageTabs(void *, s32, s32);
 extern void pauseStatusDrawPage(void *, void *);
 extern void pauseMenuBuild();
@@ -44,7 +44,7 @@ void pauseStatusMain(struct pauseStatusMain_Obj *arg0, u8 *arg1) {
     }
     arg0->unk91 = arg0->unk91 % 4;
     if (old != arg0->unk91) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     itemMenuShowPageTabs(arg0, D_8038A9A0, 4);
     dobjPulseColors(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);

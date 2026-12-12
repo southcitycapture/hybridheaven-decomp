@@ -36,16 +36,16 @@ typedef struct obj157Init_A0 {
     u16 unk92;
 } obj157Init_A0;
 
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 extern u8 D_80250310[];
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
-    if (func_80133A24(0x1F2) != 0) {
-        func_80005F6C(arg0, D_80164F40);
+    if (evtFlagTest(0x1F2) != 0) {
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 9, 3);
-        func_8012D8C8(arg0, 9, 0, 1.0f, 1, 0);
+        objSetDobjKindModel(arg0, 0, 9, 3);
+        objTexAnimStart(arg0, 9, 0, 1.0f, 1, 0);
         arg1->unk0->unk30->unk24 |= 0x300;
         arg1->unk0->unk30->unk30 = (s32)D_80250310 | 0x40000000;
         arg1->unk0->unk30->unk48 = 0xFF;

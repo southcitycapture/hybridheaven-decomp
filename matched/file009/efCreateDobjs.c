@@ -8,7 +8,7 @@ typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
 } efCreateDobjsType0_StructPair;
-typedef struct func_801CE1C8_StructB {
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -31,7 +31,7 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
+} efSpawn_StructB;
 typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
@@ -43,7 +43,7 @@ typedef struct efKind34Init_StructObj {
     efKind34Init_StructPos *unk30;
 } efKind34Init_StructObj;
 
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern void dobjDestroy(void *);
 extern s32 gobjCollectDobjs(void *);
 typedef struct efCreateDobjs_StructWork {
@@ -71,7 +71,7 @@ typedef struct efCreateDobjs_StructOut {
     u8 pad34[0x14];
     u8 color[8];
 } efCreateDobjs_StructOut;
-extern u8 func_80146088(void *, void *, s32);
+extern u8 dobjCreateCount(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
 extern efCreateDobjs_StructDesc D_801E13AC;
@@ -98,7 +98,7 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     struct efKind34Init_StructObj **entry;
     efCreateDobjs_StructOut *out;
 
-#define in ((func_801CE1C8_StructB *)arg0)
+#define in ((efSpawn_StructB *)arg0)
     bits = in->unk96;
     data = *(efCreateDobjsType0_StructPair **)gKindTable[arg1];
     desc = D_801E4890;
@@ -139,13 +139,13 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
             desc->flags = 0x1000;
         }
         desc->work = work;
-        bits = func_80146088(in, desc, arg3);
+        bits = dobjCreateCount(in, desc, arg3);
         result = (u8)(result + bits);
         if (result != 0) {
             if (i > 0) {
                 gobjCollectDobjs(in);
                 for (j = 0; j < i; j++) {
-                    dobjDestroy(((s32 *)D_8008DA88)[j]);
+                    dobjDestroy(((s32 *)gProcDobjs)[j]);
                 }
             }
             return result;
@@ -155,7 +155,7 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     i = 0;
     gobjCollectDobjs(in);
-    for (entry = (struct efKind34Init_StructObj **)D_8008DA88; i < in->unk94; i++, entry++) {
+    for (entry = (struct efKind34Init_StructObj **)gProcDobjs; i < in->unk94; i++, entry++) {
         out = (efCreateDobjs_StructOut *)(*entry)->unk30;
         out->texture = texture;
         out->color[0] = in->unk78[0];

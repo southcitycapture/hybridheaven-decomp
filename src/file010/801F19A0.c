@@ -1,17 +1,17 @@
 #include "common.h"
 
-#define D_80164F40 D_80164F40__obj012Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj012Init
 #define gKindTable gKindTable__obj012Init
 #define D_8017B608 D_8017B608__obj012Init
-#define D_801BBBF0 D_801BBBF0__obj012Init
+#define gGameWork gGameWork__obj012Init
 #define resSegToAddr resSegToAddr__obj012Init
 #define gobjSetMidProc gobjSetMidProc__obj012Init
 #define dobjCreate dobjCreate__obj012Init
 #define gobjCollectDobjs gobjCollectDobjs__obj012Init
 #define dobjSetPriority dobjSetPriority__obj012Init
-#define func_8000C3B0 func_8000C3B0__obj012Init
-#define func_8012636C func_8012636C__obj012Init
-#define func_8012C89C func_8012C89C__obj012Init
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__obj012Init
+#define objSetDobjFromPlacement objSetDobjFromPlacement__obj012Init
+#define objSetDobjKindModel objSetDobjKindModel__obj012Init
 #define obj012Main obj012Main__obj012Init
 #define obj012Main_Arg0 obj012Main_Arg0__obj012Init
 #define obj012Main_Struct24 obj012Main_Struct24__obj012Init
@@ -26,7 +26,7 @@
 #define liftMoveAttached_Obj liftMoveAttached_Obj__obj012Init
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u32 *gKindTable[];
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
@@ -53,15 +53,15 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 resSegToAddr(u16, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8000C3B0(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C89C(void *, s32, u32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjKindModel(void *, s32, u32, s32);
 typedef struct {
     u8 pad0[8];
     f32 unk8;
@@ -149,7 +149,7 @@ typedef struct {
     f32 unkA4;
 } obj012Init_Arg0;
 
-#define BASE ((u8 *)&D_801BBBF0)
+#define BASE ((u8 *)&gGameWork)
 #define d ((obj012Init_Data *)x)
 #define p2 ((obj012Init_Mid **)x)
 
@@ -157,18 +157,18 @@ extern u8 D_8017B608[];
 
 #undef ABS
 #undef BASE
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef gKindTable
 #undef D_8017B608
-#undef D_801BBBF0
+#undef gGameWork
 #undef resSegToAddr
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef dobjSetPriority
-#undef func_8000C3B0
-#undef func_8012636C
-#undef func_8012C89C
+#undef dobjFlagsToDisplayList
+#undef objSetDobjFromPlacement
+#undef objSetDobjKindModel
 #undef obj012Main
 #undef obj012Main_Arg0
 #undef obj012Main_Struct24
@@ -181,18 +181,18 @@ extern u8 D_8017B608[];
 #undef liftMoveAttached_Mid
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
-#define D_80164F40 D_80164F40__obj012Init_e009af44
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj012Init_e009af44
 #define gKindTable gKindTable__obj012Init_e009af44
 #define D_8017B608 D_8017B608__obj012Init_e009af44
-#define D_801BBBF0 D_801BBBF0__obj012Init_e009af44
+#define gGameWork gGameWork__obj012Init_e009af44
 #define resSegToAddr resSegToAddr__obj012Init_e009af44
 #define gobjSetMidProc gobjSetMidProc__obj012Init_e009af44
 #define dobjCreate dobjCreate__obj012Init_e009af44
 #define gobjCollectDobjs gobjCollectDobjs__obj012Init_e009af44
 #define dobjSetPriority dobjSetPriority__obj012Init_e009af44
-#define func_8000C3B0 func_8000C3B0__obj012Init_e009af44
-#define func_8012636C func_8012636C__obj012Init_e009af44
-#define func_8012C89C func_8012C89C__obj012Init_e009af44
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__obj012Init_e009af44
+#define objSetDobjFromPlacement objSetDobjFromPlacement__obj012Init_e009af44
+#define objSetDobjKindModel objSetDobjKindModel__obj012Init_e009af44
 #define obj012Init_Arg0 obj012Init_Arg0__obj012Init_e009af44
 #define obj012Init_Data obj012Init_Data__obj012Init_e009af44
 #define obj012Init_Mid obj012Init_Mid__obj012Init_e009af44
@@ -212,7 +212,7 @@ extern u8 D_8017B608[];
 #define liftMoveAttached_Obj liftMoveAttached_Obj__obj012Init_e009af44
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u32 *gKindTable[];
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
@@ -239,15 +239,15 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 resSegToAddr(u16, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8000C3B0(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C89C(void *, s32, u32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjKindModel(void *, s32, u32, s32);
 typedef struct {
     u8 pad0[8];
     f32 unk8;
@@ -335,7 +335,7 @@ typedef struct {
     f32 unkA4;
 } obj012Init_Arg0;
 
-#define BASE ((u8 *)&D_801BBBF0)
+#define BASE ((u8 *)&gGameWork)
 
 extern u8 D_8017B608[];
 
@@ -346,10 +346,10 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
     f64 h;
 
     if (*(s32 *)(BASE + 0xE0) != 0) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         arg0->unk2C |= 0xC20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         x = arg0->unk38;
         h = (f32)((obj012Init_Data *)x)->unk8 / 10.0 + 0.5;
         b = ABS((s16)(((f32)(s16)(((obj012Init_Data *)x)->unk10 >> 16) + 0.5 - h) / 2.0));
@@ -361,7 +361,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
         } else {
             arg0->unk24->unk30->unk8 = (f32)((obj012Init_Data *)x)->unk8 / 10.0 + 0.5;
         }
-        func_8012C89C(arg0, 0, arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
+        objSetDobjKindModel(arg0, 0, arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
         arg0->unk74 = resSegToAddr(*(u16 *)gKindTable[arg0->unk36][0],
                                     ((s32 *)gKindTable[arg0->unk36][1])[((arg0->unk38->unk18 >> 16) & 0xF) + 1]);
         dobjSetPriority(arg1[0], 0x80000C00);
@@ -370,7 +370,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             i = 0;
             do {
                 arg1[i]->unk30->unk24 = 0x13;
-                arg1[i]->unk30->unk30 = func_8000C3B0(arg1[0]);
+                arg1[i]->unk30->unk30 = dobjFlagsToDisplayList(arg1[0]);
                 arg1[i]->unk30->unk4C = BASE[0xF32];
                 arg1[i]->unk30->unk4D = BASE[0xF33];
                 arg1[i]->unk30->unk4E = BASE[0xF34];
@@ -380,11 +380,11 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
         }
         if ((arg0->unk38->unk18 >> 8) & 0xFF) {
             x = &arg1[1];
-            spawn = *(obj012Init_Spawn *)D_80164F40;
+            spawn = *(obj012Init_Spawn *)gSdataModelDobjDesc;
             spawn.unk4 = 0x80000400;
             dobjCreate(arg0, &spawn);
             gobjCollectDobjs(arg0);
-            func_8012636C(arg0, 1);
+            objSetDobjFromPlacement(arg0, 1);
             (*(obj012Init_Mid **)x)->unk30->unk8 = arg1[0]->unk30->unk8;
             (*(obj012Init_Mid **)x)->unk30->unk24 |= 0x100;
             (*(obj012Init_Mid **)x)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
@@ -392,25 +392,25 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             (*(obj012Init_Mid **)x)->unk30->unk48 = 0xFF;
             (*(obj012Init_Mid **)x)->unk30->unk49 = 0xFF;
             (*(obj012Init_Mid **)x)->unk30->unk4A = 0xFF;
-            func_8012C89C(arg0, 1, arg0->unk38->unk18 >> 20, ((arg0->unk38->unk18 >> 16) & 0xF) + 2);
+            objSetDobjKindModel(arg0, 1, arg0->unk38->unk18 >> 20, ((arg0->unk38->unk18 >> 16) & 0xF) + 2);
         }
         gobjSetMidProc(arg0, obj012Main);
     }
 }
 #undef ABS
 #undef BASE
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef gKindTable
 #undef D_8017B608
-#undef D_801BBBF0
+#undef gGameWork
 #undef resSegToAddr
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef dobjSetPriority
-#undef func_8000C3B0
-#undef func_8012636C
-#undef func_8012C89C
+#undef dobjFlagsToDisplayList
+#undef objSetDobjFromPlacement
+#undef objSetDobjKindModel
 #undef obj012Init_Arg0
 #undef obj012Init_Data
 #undef obj012Init_Mid
@@ -429,19 +429,19 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define BASE ((u8 *)&D_801BBBF0)
-#define D_80164F40 D_80164F40__obj012Init
+#define BASE ((u8 *)&gGameWork)
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj012Init
 #define gKindTable gKindTable__obj012Init
 #define D_8017B608 D_8017B608__obj012Init
-#define D_801BBBF0 D_801BBBF0__obj012Init
+#define gGameWork gGameWork__obj012Init
 #define resSegToAddr resSegToAddr__obj012Init
 #define gobjSetMidProc gobjSetMidProc__obj012Init
 #define dobjCreate dobjCreate__obj012Init
 #define gobjCollectDobjs gobjCollectDobjs__obj012Init
 #define dobjSetPriority dobjSetPriority__obj012Init
-#define func_8000C3B0 func_8000C3B0__obj012Init
-#define func_8012636C func_8012636C__obj012Init
-#define func_8012C89C func_8012C89C__obj012Init
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__obj012Init
+#define objSetDobjFromPlacement objSetDobjFromPlacement__obj012Init
+#define objSetDobjKindModel objSetDobjKindModel__obj012Init
 #define obj012Main obj012Main__obj012Init
 #define obj012Main_Arg0 obj012Main_Arg0__obj012Init
 #define obj012Main_Struct24 obj012Main_Struct24__obj012Init
@@ -458,18 +458,18 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef BASE
 #undef d
 #undef p2
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef gKindTable
 #undef D_8017B608
-#undef D_801BBBF0
+#undef gGameWork
 #undef resSegToAddr
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef dobjSetPriority
-#undef func_8000C3B0
-#undef func_8012636C
-#undef func_8012C89C
+#undef dobjFlagsToDisplayList
+#undef objSetDobjFromPlacement
+#undef objSetDobjKindModel
 #undef obj012Main
 #undef obj012Main_Arg0
 #undef obj012Main_Struct24
@@ -483,10 +483,10 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
 
-#define D_801BBBF0 D_801BBBF0__obj012Main
+#define gGameWork gGameWork__obj012Main
 #define gobjSetMidProc gobjSetMidProc__obj012Main
 #define sndPlay sndPlay__obj012Main
-#define func_801518D4 func_801518D4__obj012Main
+#define rumblePlay rumblePlay__obj012Main
 #define obj012RideToEnd obj012RideToEnd__obj012Main
 #define obj012RideToStart obj012RideToStart__obj012Main
 #define obj012MoveToEnd obj012MoveToEnd__obj012Main
@@ -500,8 +500,8 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #define obj012Main D_801F1D74
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern s32 rumblePlay(u8, u8, s32);
+extern struct liftMoveAttached_Base gGameWork;
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
@@ -574,7 +574,7 @@ extern void obj012RideToStart();
 extern void obj012MoveToEnd();
 extern void obj012MoveToStart();
 
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 
 void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
     obj012Main_Struct38 *p;
@@ -598,7 +598,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
             } else {
                 sndPlay(0x1FA);
             }
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
             gobjSetMidProc((s32)arg0, obj012RideToEnd);
             return;
         }
@@ -617,16 +617,16 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
             } else {
                 sndPlay(0x1FA);
             }
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
             gobjSetMidProc((s32)arg0, obj012RideToStart);
         }
     }
 }
 #undef GG
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef sndPlay
-#undef func_801518D4
+#undef rumblePlay
 #undef obj012RideToEnd
 #undef obj012RideToStart
 #undef obj012MoveToEnd
@@ -638,11 +638,11 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
 
-#define D_801BBBF0 D_801BBBF0__obj012RideToEnd
+#define gGameWork gGameWork__obj012RideToEnd
 #define D_801BBCD0 D_801BBCD0__obj012RideToEnd
 #define D_8021AFD0 D_8021AFD0__obj012RideToEnd
 #define gobjSetMidProc gobjSetMidProc__obj012RideToEnd
-#define func_8012AAE8 func_8012AAE8__obj012RideToEnd
+#define objSetVelToPoint objSetVelToPoint__obj012RideToEnd
 #define obj012Init_Data obj012Init_Data__obj012RideToEnd
 #define obj012Main_StructE0 obj012Main_StructE0__obj012RideToEnd
 #define obj012Main_StructF obj012Main_StructF__obj012RideToEnd
@@ -656,7 +656,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
 #define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToEnd
 #define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToEnd
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
@@ -683,7 +683,7 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 typedef struct {
@@ -701,7 +701,7 @@ typedef struct {
     u8 pad29[0xB7];
     obj012Main_StructE0 *unkE0;
 } obj012Main_StructG;
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 typedef struct {
     u8 pad0[8];
     s16 unk8;
@@ -712,7 +712,7 @@ typedef struct {
 } obj012Init_Data;
 #define d ((obj012Init_Data *)x)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
 
@@ -728,16 +728,16 @@ typedef struct {
 } obj012RideToEnd_StructObj;
 typedef struct { obj012RideToEnd_StructHi *unk0; obj012RideToEnd_StructHi *unk4; } obj012RideToEnd_StructArg1;
 typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
-#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
+#define GG ((obj012RideToEnd_StructG *)&gGameWork)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 #undef ABS
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef GG
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
 #undef obj012Main_StructG
@@ -749,11 +749,11 @@ typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
 #undef liftMoveAttached_Mid
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
-#define D_801BBBF0 D_801BBBF0__obj012RideToEnd_32e32476
+#define gGameWork gGameWork__obj012RideToEnd_32e32476
 #define D_801BBCD0 D_801BBCD0__obj012RideToEnd_32e32476
 #define D_8021AFD0 D_8021AFD0__obj012RideToEnd_32e32476
 #define gobjSetMidProc gobjSetMidProc__obj012RideToEnd_32e32476
-#define func_8012AAE8 func_8012AAE8__obj012RideToEnd_32e32476
+#define objSetVelToPoint objSetVelToPoint__obj012RideToEnd_32e32476
 #define obj012Main_StructE0 obj012Main_StructE0__obj012RideToEnd_32e32476
 #define obj012Main_StructF obj012Main_StructF__obj012RideToEnd_32e32476
 #define obj012Main_StructG obj012Main_StructG__obj012RideToEnd_32e32476
@@ -774,7 +774,7 @@ typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
 #define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToEnd_32e32476
 #define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToEnd_32e32476
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
@@ -801,7 +801,7 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 typedef struct {
@@ -819,7 +819,7 @@ typedef struct {
     u8 pad29[0xB7];
     obj012Main_StructE0 *unkE0;
 } obj012Main_StructG;
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
@@ -833,8 +833,8 @@ typedef struct { u8 pad0[0x24]; obj012RideToEnd_StructHi *unk24; u8 pad28[0x10];
 typedef struct { obj012RideToEnd_StructHi *unk0; obj012RideToEnd_StructHi *unk4; } obj012RideToEnd_StructArg1;
 typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
 #undef GG
-#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
+#define GG ((obj012RideToEnd_StructG *)&gGameWork)
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
 
 void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1 *arg1) {
     obj012RideToEnd_StructS38 *s;
@@ -881,7 +881,7 @@ void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1
             }
         }
     }
-    if (func_8012AAE8(arg0, n->unk4, y, n->unkC, arg0->unkA0) == 0) {
+    if (objSetVelToPoint(arg0, n->unk4, y, n->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5f;
         ((obj012RideToEnd_StructMid *)D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
         gobjSetMidProc((void *)arg0, obj012Arrive);
@@ -913,11 +913,11 @@ void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1
     liftMoveAttached(arg0->unk24->unk30->unk8);
 }
 #undef ABS
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
 #undef obj012Main_StructG
@@ -938,12 +938,12 @@ void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define D_801BBBF0 D_801BBBF0__obj012RideToEnd
+#define gGameWork gGameWork__obj012RideToEnd
 #define D_801BBCD0 D_801BBCD0__obj012RideToEnd
 #define D_8021AFD0 D_8021AFD0__obj012RideToEnd
-#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
+#define GG ((obj012RideToEnd_StructG *)&gGameWork)
 #define gobjSetMidProc gobjSetMidProc__obj012RideToEnd
-#define func_8012AAE8 func_8012AAE8__obj012RideToEnd
+#define objSetVelToPoint objSetVelToPoint__obj012RideToEnd
 #define obj012Main_StructE0 obj012Main_StructE0__obj012RideToEnd
 #define obj012Main_StructF obj012Main_StructF__obj012RideToEnd
 #define obj012Main_StructG obj012Main_StructG__obj012RideToEnd
@@ -957,11 +957,11 @@ void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1
 #define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToEnd
 #undef ABS
 #undef GG
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012Init_Data
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
@@ -975,11 +975,11 @@ void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
 
-#define D_801BBBF0 D_801BBBF0__obj012RideToStart
+#define gGameWork gGameWork__obj012RideToStart
 #define D_801BBCD0 D_801BBCD0__obj012RideToStart
 #define D_8021AFD0 D_8021AFD0__obj012RideToStart
 #define gobjSetMidProc gobjSetMidProc__obj012RideToStart
-#define func_8012AAE8 func_8012AAE8__obj012RideToStart
+#define objSetVelToPoint objSetVelToPoint__obj012RideToStart
 #define obj012Arrive obj012Arrive__obj012RideToStart
 #define liftMoveAttached liftMoveAttached__obj012RideToStart
 #define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart
@@ -1013,10 +1013,10 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 D_801BBCD0;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
 
@@ -1043,18 +1043,18 @@ struct obj012RideToStart_StructGlobalMid {
     u8 pad0[0x2C]; struct obj012RideToStart_StructPos *unk2C;
 };
 extern s8 D_8021AFD0;
-#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)gGameWork.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 #undef ABS
 #undef ANG
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef POS
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012Arrive
 #undef liftMoveAttached
 #undef liftMoveAttached_Base
@@ -1063,11 +1063,11 @@ extern s8 D_8021AFD0;
 #undef liftMoveAttached_Mid
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
-#define D_801BBBF0 D_801BBBF0__obj012RideToStart_9e8f80e5
+#define gGameWork gGameWork__obj012RideToStart_9e8f80e5
 #define D_801BBCD0 D_801BBCD0__obj012RideToStart_9e8f80e5
 #define D_8021AFD0 D_8021AFD0__obj012RideToStart_9e8f80e5
 #define gobjSetMidProc gobjSetMidProc__obj012RideToStart_9e8f80e5
-#define func_8012AAE8 func_8012AAE8__obj012RideToStart_9e8f80e5
+#define objSetVelToPoint objSetVelToPoint__obj012RideToStart_9e8f80e5
 #define obj012RideToStart_StructData obj012RideToStart_StructData__obj012RideToStart_9e8f80e5
 #define obj012RideToStart_StructGlobalMid obj012RideToStart_StructGlobalMid__obj012RideToStart_9e8f80e5
 #define obj012RideToStart_StructMid obj012RideToStart_StructMid__obj012RideToStart_9e8f80e5
@@ -1108,10 +1108,10 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 D_801BBCD0;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
 
@@ -1138,18 +1138,18 @@ struct obj012RideToStart_StructGlobalMid {
     u8 pad0[0x2C]; struct obj012RideToStart_StructPos *unk2C;
 };
 extern s8 D_8021AFD0;
-#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)gGameWork.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 #undef ABS
 #undef ANG
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef POS
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012RideToStart_StructData
 #undef obj012RideToStart_StructGlobalMid
 #undef obj012RideToStart_StructMid
@@ -1164,11 +1164,11 @@ extern s8 D_8021AFD0;
 #undef liftMoveAttached_Mid
 #undef liftMoveAttached_Node
 #undef liftMoveAttached_Obj
-#define D_801BBBF0 D_801BBBF0__obj012RideToStart_a542b686
+#define gGameWork gGameWork__obj012RideToStart_a542b686
 #define D_801BBCD0 D_801BBCD0__obj012RideToStart_a542b686
 #define D_8021AFD0 D_8021AFD0__obj012RideToStart_a542b686
 #define gobjSetMidProc gobjSetMidProc__obj012RideToStart_a542b686
-#define func_8012AAE8 func_8012AAE8__obj012RideToStart_a542b686
+#define objSetVelToPoint objSetVelToPoint__obj012RideToStart_a542b686
 #define obj012RideToStart_StructData obj012RideToStart_StructData__obj012RideToStart_a542b686
 #define obj012RideToStart_StructGlobalMid obj012RideToStart_StructGlobalMid__obj012RideToStart_a542b686
 #define obj012RideToStart_StructMid obj012RideToStart_StructMid__obj012RideToStart_a542b686
@@ -1210,7 +1210,7 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern void gobjSetMidProc(void *, void *);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
@@ -1239,8 +1239,8 @@ struct obj012RideToStart_StructGlobalMid {
 };
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
-#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
+#define POS ((struct obj012RideToStart_StructPos *)gGameWork.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
 void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012RideToStart_StructPair *arg1) {
@@ -1276,7 +1276,7 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
             }
         }
     }
-    if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
+    if (objSetVelToPoint(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)arg0->unk38->unk8 / 10.0 + 0.5;
         (*(struct obj012RideToStart_StructGlobalMid **)&D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
         gobjSetMidProc(arg0, obj012Arrive);
@@ -1308,11 +1308,11 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
 #undef ABS
 #undef POS
 #undef ANG
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012RideToStart_StructData
 #undef obj012RideToStart_StructGlobalMid
 #undef obj012RideToStart_StructMid
@@ -1329,12 +1329,12 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
 #undef liftMoveAttached_Obj
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define D_801BBBF0 D_801BBBF0__obj012RideToStart_9e8f80e5
+#define gGameWork gGameWork__obj012RideToStart_9e8f80e5
 #define D_801BBCD0 D_801BBCD0__obj012RideToStart_9e8f80e5
 #define D_8021AFD0 D_8021AFD0__obj012RideToStart_9e8f80e5
-#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)gGameWork.unkE0->unk2C)
 #define gobjSetMidProc gobjSetMidProc__obj012RideToStart_9e8f80e5
-#define func_8012AAE8 func_8012AAE8__obj012RideToStart_9e8f80e5
+#define objSetVelToPoint objSetVelToPoint__obj012RideToStart_9e8f80e5
 #define obj012RideToStart_StructData obj012RideToStart_StructData__obj012RideToStart_9e8f80e5
 #define obj012RideToStart_StructGlobalMid obj012RideToStart_StructGlobalMid__obj012RideToStart_9e8f80e5
 #define obj012RideToStart_StructMid obj012RideToStart_StructMid__obj012RideToStart_9e8f80e5
@@ -1352,11 +1352,11 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
 #undef ABS
 #undef POS
 #undef ANG
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012RideToStart_StructData
 #undef obj012RideToStart_StructGlobalMid
 #undef obj012RideToStart_StructMid
@@ -1373,12 +1373,12 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
 #undef liftMoveAttached_Obj
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define D_801BBBF0 D_801BBBF0__obj012RideToStart
+#define gGameWork gGameWork__obj012RideToStart
 #define D_801BBCD0 D_801BBCD0__obj012RideToStart
 #define D_8021AFD0 D_8021AFD0__obj012RideToStart
-#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)gGameWork.unkE0->unk2C)
 #define gobjSetMidProc gobjSetMidProc__obj012RideToStart
-#define func_8012AAE8 func_8012AAE8__obj012RideToStart
+#define objSetVelToPoint objSetVelToPoint__obj012RideToStart
 #define obj012Arrive obj012Arrive__obj012RideToStart
 #define liftMoveAttached liftMoveAttached__obj012RideToStart
 #define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart
@@ -1390,11 +1390,11 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
 #undef POS
 #undef ANG
 #undef ABS
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_8021AFD0
 #undef gobjSetMidProc
-#undef func_8012AAE8
+#undef objSetVelToPoint
 #undef obj012Arrive
 #undef liftMoveAttached
 #undef liftMoveAttached_Base
@@ -1407,12 +1407,12 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
 
 extern void gobjSetMidProc(s32, void *);
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void obj012WaitPlayerOff();
 
 void obj012Arrive(s32 arg0, s32 arg1) {
     sndPlay(0x1FC);
-    func_801518D4(0, 7, 6);
+    rumblePlay(0, 7, 6);
     gobjSetMidProc(arg0, obj012WaitPlayerOff);
 }
 
@@ -1422,8 +1422,8 @@ struct obj012WaitPlayerOff_B { u8 pad0[0x30]; struct obj012WaitPlayerOff_S *u30;
 struct obj012WaitPlayerOff_O { u8 pad0[0x24]; struct obj012WaitPlayerOff_B *u24; u8 pad28[0x10]; struct obj012WaitPlayerOff_A *u38; u8 pad3C_[0x64]; f32 unkA0; f32 unkA4; };
 struct obj012WaitPlayerOff_G { u8 pad0[0x24]; s32 u24; u8 u28; u8 pad29[0xB7]; struct { u8 pad[0x2C]; struct obj012WaitPlayerOff_S *u2C; } *uE0; };
 struct liftMoveAttached_Base;
-extern struct liftMoveAttached_Base D_801BBBF0;
-#define G ((struct obj012WaitPlayerOff_G *)&D_801BBBF0)
+extern struct liftMoveAttached_Base gGameWork;
+#define G ((struct obj012WaitPlayerOff_G *)&gGameWork)
 #define obj012Main obj012Main__decl30
 extern u8 obj012Main[];
 void obj012WaitPlayerOff(struct obj012WaitPlayerOff_O *arg0, s32 arg1) {
@@ -1472,7 +1472,7 @@ struct obj012MoveToEnd_Arg1 {
     struct obj012MoveToEnd_Struct24 *unk0;
     struct obj012MoveToEnd_Struct24 *unk4;
 };
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
 
 void obj012MoveToEnd(struct obj012MoveToEnd_Arg0 *arg0, struct obj012MoveToEnd_Arg1 *arg1) {
     struct obj012MoveToEnd_Struct30 *p;
@@ -1481,7 +1481,7 @@ void obj012MoveToEnd(struct obj012MoveToEnd_Arg0 *arg0, struct obj012MoveToEnd_A
     p = arg0->unk24->unk30;
     v = arg0->unk38->unk10;
 
-    if (func_8012AAE8(arg0, p->unk4, (f32)((f64)(f32)(s16)(v >> 16) + 0.5), p->unkC, (f32)(v & 0xFFFF)) == 0) {
+    if (objSetVelToPoint(arg0, p->unk4, (f32)((f64)(f32)(s16)(v >> 16) + 0.5), p->unkC, (f32)(v & 0xFFFF)) == 0) {
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5);
         gobjSetMidProc((s32)arg0, obj012Main);
     }
@@ -1522,7 +1522,7 @@ struct obj012MoveToStart_Struct0 {
 
 void obj012MoveToStart(struct obj012MoveToStart_Struct0 *arg0, void *arg1) {
     struct obj012MoveToStart_Struct1 *v = (struct obj012MoveToStart_Struct1 *)arg0->unk24->unk30;
-    if (func_8012AAE8(arg0, v->unk4, (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5), v->unkC, (f32)(arg0->unk38->unk10 & 0xFFFF)) == 0) {
+    if (objSetVelToPoint(arg0, v->unk4, (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5), v->unkC, (f32)(arg0->unk38->unk10 & 0xFFFF)) == 0) {
         ((struct obj012MoveToStart_Struct2 *)arg0->unk24->unk30)->unk8 = (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5);
         gobjSetMidProc((s32)arg0, obj012Main);
     }
@@ -1588,10 +1588,10 @@ extern s32 resSegToAddr(u16, s32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8000C3B0(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C89C(void *, s32, u32, s32);
-extern u8 D_80164F40[];
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjKindModel(void *, s32, u32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u32 *gKindTable[];
 extern s32 D_801BBCD0;
 #define obj050Main obj050Main__decl353
@@ -1605,10 +1605,10 @@ void obj050Init(struct obj050Init_Struct0 *arg0, struct obj050Init_Struct7 **arg
     u32 *t;
 
     if (D_801BBCD0 != 0) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         arg0->unk2C |= 0xC20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         p = arg0->unk38;
         base = (f64)(f32)p->unk8 / 10.0 + 0.5;
         a = (s16)(s32)(((f64)(f32)(s16)(p->unk10 >> 16) + 0.5 - base) / 2.0);
@@ -1621,16 +1621,16 @@ void obj050Init(struct obj050Init_Struct0 *arg0, struct obj050Init_Struct7 **arg
         arg0->unkA4 = 0.0f;
         arg0->unk90 = (s32)((f64)d + base);
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(p->unk10 >> 16) + 0.5);
-        func_8012C89C(arg0, 0,arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
+        objSetDobjKindModel(arg0, 0,arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
         t = gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*(u16 *)t[0], ((s32 *)t[1] + ((arg0->unk38->unk18 >> 16) & 0xF))[1]);
         dobjSetPriority(*arg1, 0x80000C00);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-        (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+        (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
         gobjSetMidProc((s32)arg0, obj050Main);
     }
 }
@@ -1653,7 +1653,7 @@ extern void obj050RideToStart();
 struct obj050Main_Struct2 { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 unk14; };
 struct obj050Main_Struct1 { u8 pad0[0x24]; struct liftMoveAttached_Hi *unk24; u8 pad28[0x10]; struct obj050Main_Struct2 *unk38; };
 struct obj050Main_StructD { u8 pad0[4]; u16 unk4; u8 pad6[0x1E]; void *unk24; u8 unk28; };
-#define B ((struct obj050Main_StructD *)&D_801BBBF0)
+#define B ((struct obj050Main_StructD *)&gGameWork)
 void obj050Main(struct obj050Main_Struct1 *arg0, s32 arg1) {
     f64 t;
     B->unk28 &= ~(u8)(((u32)arg0->unk38->unk14 >> 16) >> 12);
@@ -1667,7 +1667,7 @@ void obj050Main(struct obj050Main_Struct1 *arg0, s32 arg1) {
     }
     if (t == (f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5 && (void *)arg0 == B->unk24) {
         sndPlay(0x1FA);
-        func_801518D4(0, 7, 6);
+        rumblePlay(0, 7, 6);
         gobjSetMidProc((s32)arg0, obj050RideToStart);
     }
 }
@@ -1677,7 +1677,7 @@ void obj050Main(struct obj050Main_Struct1 *arg0, s32 arg1) {
 #undef liftMoveAttached_Hi
 #undef liftMoveAttached_Node
 
-#define D_801BBBF0 D_801BBBF0__obj050RideToStart
+#define gGameWork gGameWork__obj050RideToStart
 #define D_8021AFD0 D_8021AFD0__obj050RideToStart
 #define gobjSetMidProc gobjSetMidProc__obj050RideToStart
 #define obj050Arrive obj050Arrive__obj050RideToStart
@@ -1715,7 +1715,7 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s8 D_8021AFD0;
 extern void gobjSetMidProc(void *, void *);
 void obj050Arrive(void *arg0, void *arg1);
@@ -1732,7 +1732,7 @@ struct obj050RideToStart_StructGlobal { u8 pad0[0x2C]; struct obj050RideToStart_
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define H(d) ((f32)(d)->unk8 / 10.0 + 0.5)
 #define SPD(d) ((f32)((d)->unk10 & 0xFFFF))
-#define P ((struct obj050RideToStart_StructPos *) D_801BBBF0.unkE0->unk2C)
+#define P ((struct obj050RideToStart_StructPos *) gGameWork.unkE0->unk2C)
 
 void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
     s16 temp_t1;
@@ -1755,12 +1755,12 @@ void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
             }
         }
     }
-    if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, H(d), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
+    if (objSetVelToPoint(arg0, arg0->unk24->unk30->unk4, H(d), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = H(arg0->unk38);
         ((struct obj050RideToStart_StructGlobal *) D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
         gobjSetMidProc(arg0, obj050Arrive);
     } else {
-        D_801BBBF0.unkE0->unk2C->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
+        gGameWork.unkE0->unk2C->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
     }
     temp_t1 = arg0->unk24->unk30->unk12 - ((arg0->unk38->unk14 & 0xFF) << 8);
     temp_v0_2 = temp_t1 - P->unk12;
@@ -1783,7 +1783,7 @@ void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
 #undef H
 #undef SPD
 #undef P
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8021AFD0
 #undef gobjSetMidProc
 #undef obj050Arrive
@@ -1809,11 +1809,11 @@ void obj050Arrive(obj050Arrive_Arg0 *arg0, void *arg1) {
     if (D_801BBBF4 == 0xD) {
         if ((f64)*(f32 *)(*(u8 **)(arg0->unk24 + 0x30) + 8) == ((f64)(f32)*(s16 *)(arg0->unk38 + 8) / 10.0 + 0.5)) {
             sndPlay(0x1FC);
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
         }
     } else {
         sndPlay(0x1FC);
-        func_801518D4(0, 7, 6);
+        rumblePlay(0, 7, 6);
     }
     gobjSetMidProc(arg0, obj050WaitPlayerOff);
 }
@@ -1902,7 +1902,7 @@ void obj050MoveToEnd(struct obj050MoveToEnd_Arg *arg0, s32 arg1) {
             }
         }
     }
-    if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f64)(f32)(s16)(v1->unk10 >> 16) + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
+    if (objSetVelToPoint(arg0, arg0->unk24->unk30->unk4, (f32)((f64)(f32)(s16)(v1->unk10 >> 16) + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5);
         gobjSetMidProc((s32)arg0, (void *)obj050Arrive);
     }
@@ -1922,9 +1922,9 @@ void obj050MoveToEnd(struct obj050MoveToEnd_Arg *arg0, s32 arg1) {
 void liftMoveAttached(f32 arg0) {
     struct liftMoveAttached_Lo *temp_v0;
 
-    temp_v0 = D_801BBBF0.unkDC->unk64;
+    temp_v0 = gGameWork.unkDC->unk64;
     if (temp_v0 != NULL) {
-        temp_v0->unk24->unk30->unk8 = D_801BBBF0.unkE0->unk2C->unk8;
+        temp_v0->unk24->unk30->unk8 = gGameWork.unkE0->unk2C->unk8;
     }
 }
 

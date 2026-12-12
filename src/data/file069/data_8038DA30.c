@@ -5,15 +5,15 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern void battleCpuClearPad();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuFile069AttackThinkInit();
 extern void cpuFile069MoveInit();
-extern void func_8022B394();
-extern void func_8022B4A4();
 
 u32 D_8038DA30[0x24] = {
     0x00000000, (u32)D_80000000, (u32)battleCpuClearPad, (u32)cpuFile069MoveInit,
-    (u32)func_8022B394, 0x00000000, (u32)D_80000000, 0x00000000,
-    (u32)cpuFile069AttackThinkInit, (u32)func_8022B4A4, 0x00000000, 0x00000000,
+    (u32)battleCpuMoveCountFrames, 0x00000000, (u32)D_80000000, 0x00000000,
+    (u32)cpuFile069AttackThinkInit, (u32)battleCpuThinkAft, 0x00000000, 0x00000000,
     0xA3C3A3D0, 0xA3D528A4, 0xD5A4B8A4, 0xC4A4DCC3,
     0xCB3AC4BE, 0xB9D4B7BF, 0x29A4CEB0, 0xDCC6B0A4,
     0xCBA4CFA4, 0xA4A4EAA4, 0xDEA4B920, 0x6279206B,

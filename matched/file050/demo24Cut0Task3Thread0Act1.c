@@ -12,8 +12,8 @@ typedef struct demo24Cut0Task3Thread0Act1_StructItem { u8 pad0[0x22]; u8 active;
 typedef struct demo24Cut0Task3Thread0Act1_StructRoot { Item *items[8]; Item *pool[14]; } Root;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32,s32,s32,s32);
-extern void func_8012CF8C(s32,s32,s32,s32);
+extern void objSetDobjKindModel(s32,s32,s32,s32);
+extern void kindGetSegAddr(s32,s32,s32,s32);
 extern u8 D_801D96C8[];
 extern u8 D_801D9768[];
 extern u8 D_801D9FE8[];
@@ -39,7 +39,7 @@ extern Data D_801E3A64;
 #define LOAD_PAIR(n,hi,lo) do { presets[n][1]=hi; presets[n][0]=lo; } while (0)
 #define ADD(v) dobjCreate(D_8038D8CC,&v)
 #define ADD_MANY(v,n) do { for (index=0;index<(n);index++) ADD(v); } while (0)
-#define BIND(n,a,b) func_8012C89C(D_8038D8CC,n,a,b)
+#define BIND(n,a,b) objSetDobjKindModel(D_8038D8CC,n,a,b)
 #define BIND_TRIO(n,id) do { BIND(n,id,2); BIND((n)+1,id,3); BIND((n)+2,id,4); } while (0)
 s32 demo24Cut0Task3Thread0Act1(s32 index,s32 arg1) {
     Data presets[4][2];
@@ -69,7 +69,7 @@ s32 demo24Cut0Task3Thread0Act1(s32 index,s32 arg1) {
     N(7)->color[4]=0x3F; N(7)->color[5]=0x5D; N(7)->color[6]=0x29; N(7)->color[7]=127;
     index=0;
     do {
-        func_8012CF8C(D_8038D8CC,(s32)POOL(index)->node->anim,0x46F,0);
+        kindGetSegAddr(D_8038D8CC,(s32)POOL(index)->node->anim,0x46F,0);
         POOL(index)->node->dl=addr; POOL(index)->node->flags=0x300; POOL(index)->node->color[0]=255; POOL(index)->node->color[1]=255; POOL(index)->node->color[2]=255; POOL(index)->node->color[3]=127; POOL(index)->node->color[4]=255; POOL(index)->node->color[5]=255; POOL(index)->node->color[6]=255; POOL(index)->node->color[7]=127; POOL(index)->active=0;
     } while (++index != 14);
     return 2;

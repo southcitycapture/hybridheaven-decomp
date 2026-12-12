@@ -1,6 +1,6 @@
 #include "context.h"
 
-#define B ((u8 *)&D_801BBBF0)
+#define B ((u8 *)&gGameWork)
 
 extern f32 D_80163B2C;
 extern f32 D_80163B30;
@@ -19,8 +19,8 @@ void cam_fix_pan_main(s32 arg0, s32 arg1) {
     s16 sp32;
     f32 *v;
 
-    D_801BBBF0.unkE8->unk2C[9] = D_801BBBF0.unk29C;
-    D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
+    gGameWork.unkE8->unk2C[9] = gGameWork.unk29C;
+    gGameWork.unkE8->unk2C[10] = gGameWork.unk2A0;
     if (B[0x2AD] != 0) {
         if (B[0x2B5] == 1) {
             camSetSlotInstant(1);
@@ -34,15 +34,15 @@ void cam_fix_pan_main(s32 arg0, s32 arg1) {
         }
     }
     camGetRoll(&sp32);
-    D_801BBBF0.unkE8->unk2C[15] = D_801BBBF0.unkE0->unk2C[1];
-    D_801BBBF0.unkE8->unk2C[16] = D_801BBBF0.unkE0->unk2C[2];
-    D_801BBBF0.unkE8->unk2C[17] = D_801BBBF0.unkE0->unk2C[3];
+    gGameWork.unkE8->unk2C[15] = gGameWork.unkE0->unk2C[1];
+    gGameWork.unkE8->unk2C[16] = gGameWork.unkE0->unk2C[2];
+    gGameWork.unkE8->unk2C[17] = gGameWork.unkE0->unk2C[3];
     camUpdateControlYaw(D_80163B2C, D_80163B34);
-    v = D_801BBBF0.unkE0->unk2C;
+    v = gGameWork.unkE0->unk2C;
     D_80163B2C = v[1];
     D_80163B30 = v[2];
     D_80163B34 = v[3];
     camGetViewAngles(&sp36, &sp34);
-    v = D_801BBBF0.unkE8->unk2C;
+    v = gGameWork.unkE8->unk2C;
     camUpFromRoll(sp36, sp34, sp32, &v[18], &v[19], &v[20]);
 }

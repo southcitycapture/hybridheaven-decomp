@@ -18,7 +18,7 @@ struct sdataAlloc_Struct {
     u8 padC0[0x4];
     u8 *unkC4;
 };
-extern void *D_8008DA88;
+extern void *gProcDobjs;
 struct gobjCollectDobjs_Struct {
     u8 pad0[0x10];
     struct gobjCollectDobjs_Struct *unk10;
@@ -63,14 +63,14 @@ void gobjRunAll(void) {
                 s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 f = s0->unk18;
                 if (f != 0 && !(f & 0x800000)) {
-                    ((void (*)(void *, void *))f)(s0, &D_8008DA88);
+                    ((void (*)(void *, void *))f)(s0, &gProcDobjs);
                     s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 }
                 v1 = s0;
                 if (s3 == v1) {
                     f = s0->unk1C;
                     if (f != 0 && !(f & 0x800000)) {
-                        ((void (*)(void *, void *))f)(s0, &D_8008DA88);
+                        ((void (*)(void *, void *))f)(s0, &gProcDobjs);
                         v1 = (gobjRunAll_Struct *)D_8008D5D4;
                         s0 = (gobjRunAll_Struct *)D_8008D5D4;
                     }
@@ -78,7 +78,7 @@ void gobjRunAll(void) {
                 if (s3 == v1) {
                     f = s0->unk20;
                     if (f != 0 && !(f & 0x800000)) {
-                        ((void (*)(void *, void *))f)(s0, &D_8008DA88);
+                        ((void (*)(void *, void *))f)(s0, &gProcDobjs);
                     }
                     s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 }

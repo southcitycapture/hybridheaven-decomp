@@ -16,7 +16,7 @@ struct obj022CheckContact_Arg {
 
 extern struct obj022CheckContact_Node *D_801BBCD0;
 extern u16 D_801BCAE0;
-s32 func_8012A564(void *a0, f32 a1);
+s32 objPlayerWithinXZ(void *a0, f32 a1);
 void obj022FlagSet(s32 a0);
 
 s32 obj022CheckContact(struct obj022CheckContact_Arg *arg0, f32 arg1) {
@@ -29,7 +29,7 @@ s32 obj022CheckContact(struct obj022CheckContact_Arg *arg0, f32 arg1) {
     if (D_801BCAE0 & 0x200) {
         var_fa1 = 25.0f;
     }
-    if (func_8012A564(arg0, arg1) != 0) {
+    if (objPlayerWithinXZ(arg0, arg1) != 0) {
         temp_fv0 = D_801BBCD0->unk2C->unk8;
         temp_fv1 = arg0->unk24->unk2C->unk8;
         if (temp_fv0 < temp_fv1) {

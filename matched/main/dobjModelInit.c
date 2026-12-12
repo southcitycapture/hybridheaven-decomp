@@ -1,13 +1,13 @@
 #include "common.h"
-extern void *func_8000C3B0();
-struct func_8000C3B0_Sub {
+extern void *dobjFlagsToDisplayList();
+struct dobjFlagsToDisplayList_Sub {
     u8 pad[0x24];
     u32 unk24;
 };
-struct func_8000C3B0_Struct {
+struct dobjFlagsToDisplayList_Struct {
     u8 pad[0x2C];
-    struct func_8000C3B0_Sub *unk2C;
-    struct func_8000C3B0_Sub *unk30;
+    struct dobjFlagsToDisplayList_Sub *unk2C;
+    struct dobjFlagsToDisplayList_Sub *unk30;
 };
 
 
@@ -52,7 +52,7 @@ void dobjModelInit(struct dobjModelInit_A *arg0, struct dobjModelInit_B *arg1) {
     v->unk24 = arg1->unk14;
     v->unk0 = arg1->unk18;
     v->unk28 = arg1->unk1C;
-    v->unk30 = func_8000C3B0((struct func_8000C3B0_Struct *)arg0);
+    v->unk30 = dobjFlagsToDisplayList((struct dobjFlagsToDisplayList_Struct *)arg0);
     v->unk34 = 0;
     v->unk3A = 0;
     v->unk2C = arg1->unk20;

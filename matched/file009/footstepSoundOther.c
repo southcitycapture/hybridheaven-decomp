@@ -10,7 +10,7 @@ typedef struct footstepSoundOther_Struct {
     u8 unk35B;
 } footstepSoundOther_Struct;
 
-extern footstepSoundOther_Struct D_801BBBF0;
+extern footstepSoundOther_Struct gGameWork;
 extern u8 D_801E15E0[];
 extern u8 D_801E16A0[];
 extern u8 D_801E177C[];
@@ -27,7 +27,7 @@ void footstepSoundOther(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = footstepFrameKind();
     temp_a1 = temp_v0;
     if (temp_v0 == 1 || temp_v0 == 2 || temp_v0 == 3) {
-        var_v0 = &D_801BBBF0;
+        var_v0 = &gGameWork;
         temp_a0 = *(u16 *)(D_801E15E0 + ((D_801E16A0[var_v0->unk4] * 0x10) + (var_v0->unk35B * 2)));
         var_a1 = temp_a1;
         temp_v0_2 = footstepSoundClass(temp_a0, temp_a1, (u16 *)arg1);

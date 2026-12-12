@@ -1,9 +1,9 @@
 #include "common.h"
-extern u8 *D_8008DA88;
-extern u8 D_801BBBF0[];
+extern u8 *gProcDobjs;
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, s32);
-extern f32 func_8001EAD0(s16);
-extern s32 func_80236BA4();
+extern f32 mathSinTbl13(s16);
+extern s32 battleIsOutsideItemScreen();
 struct battleBodyStatusClose_StructA {
     u8 pad[0xC];
     u8 *unkC;
@@ -24,18 +24,18 @@ struct battleBodyStatusMain_StructP {
 struct battleBodyStatusMain_StructA { u8 pad[0x94]; struct battleBodyStatusMain_StructP *unk94; u8 pad98[0xB0 - 0x98]; s16 unkB0; };
 struct battleBodyStatusMain_StructD { u8 pad[0x30]; u16 unk30; u8 pad32[0x7E8 - 0x32]; struct battleBodyStatusMain_StructP unk7E8; u8 padX[0x1031 - 0x7E8 - sizeof(struct battleBodyStatusMain_StructP)]; u8 unk1031; };
 
-#define T ((struct battleBodyStatusMain_StructB **)&D_8008DA88)
-#define D ((struct battleBodyStatusMain_StructD *)D_801BBBF0)
-#define S(x) (func_8001EAD0((s16)(D->unk30 << 7)) * (x))
+#define T ((struct battleBodyStatusMain_StructB **)&gProcDobjs)
+#define D ((struct battleBodyStatusMain_StructD *)gGameWork)
+#define S(x) (mathSinTbl13((s16)(D->unk30 << 7)) * (x))
 
 void battleBodyStatusMain(struct battleBodyStatusMain_StructA *arg0, s32 arg1) {
     struct battleBodyStatusMain_StructP *p;
     u8 i;
     f32 v;
     u32 c;
-extern s32 func_80236BA4();
+extern s32 battleIsOutsideItemScreen();
     p = arg0->unk94;
-    if ((p->unk2D0 & 0x10) || func_80236BA4() == 0) {
+    if ((p->unk2D0 & 0x10) || battleIsOutsideItemScreen() == 0) {
         for (i = 0; i < 6;) {
             T[i++]->unk22 = 0;
         }

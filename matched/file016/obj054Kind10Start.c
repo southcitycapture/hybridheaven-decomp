@@ -5,15 +5,15 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern u8 D_80249A58[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-void func_8012C89C(void *, s32, s32, s32);
+void objSetDobjKindModel(void *, s32, s32, s32);
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_8024F090;
 extern f32 D_8024F094;
 
@@ -66,11 +66,11 @@ typedef struct obj054Kind10Start_StructD {
 void obj054Kind10Start(obj054Kind10Start_StructD *arg0, obj054Kind10Start_StructC **arg1) {
     obj110Init_Struct3 sp20[2];
 
-    sp20[1] = D_80164F40;
+    sp20[1] = gSdataModelDobjDesc;
     sp20[1].unk4 = 0x80000300;
     dobjCreate(arg0, &sp20[1]);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCF, 7);
+    objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;
     (*arg1)->unk30->unk1C = 0.0199999996f;
@@ -87,8 +87,8 @@ void obj054Kind10Start(obj054Kind10Start_StructD *arg0, obj054Kind10Start_Struct
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
     (*arg1)->unk30->unk12 = arg0->unkA2;
-    arg0->unk40 = func_8001EAD0((s16)arg0->unkA2) * 14.0f;
-    arg0->unk48 = func_8001EB64((s16)arg0->unkA2) * 14.0f;
+    arg0->unk40 = mathSinTbl13((s16)arg0->unkA2) * 14.0f;
+    arg0->unk48 = mathCosTbl13((s16)arg0->unkA2) * 14.0f;
     arg0->unk44 = 0.0f;
     a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x314);
 }

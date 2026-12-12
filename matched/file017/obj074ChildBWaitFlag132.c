@@ -1,8 +1,8 @@
 #include "common.h"
 extern s32 D_8012C6B4(s32);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjDestroy(void *);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -37,10 +37,10 @@ typedef struct obj074ChildBWaitFlag132_Struct {
     u16 unkA6;
 } obj074ChildBWaitFlag132_Struct;
 extern s32 gobjCollectDobjs(void *);
-extern void *func_8013A334(void *, void *, void *, u16);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern u8 D_8008DA88[];
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern u8 gProcDobjs[];
 extern s32 D_80006214(void *);
 extern f32 D_8025D030;
 
@@ -55,14 +55,14 @@ void obj074ChildBWaitFlag132(obj074ChildBWaitFlag132_Struct *arg0, obj074ChildBW
     f32 cosine;
     obj074ChildBWaitFlag132_StructIn *p;
 
-    (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
-    (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
-    (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
-    (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
+    (*arg1)->unk30->unk48 = gGameWork[0x204];
+    (*arg1)->unk30->unk49 = gGameWork[0x205];
+    (*arg1)->unk30->unk4A = gGameWork[0x206];
+    (*arg1)->unk30->unk4C = gGameWork[0x208];
+    (*arg1)->unk30->unk4D = gGameWork[0x209];
+    (*arg1)->unk30->unk4E = gGameWork[0x20A];
     gobjCollectDobjs(arg0->unk94);
-    func_8013A334(v, D_8008DA88, arg0->unk94->unk5C, arg0->unk90);
+    humanoidGetNodePos(v, gProcDobjs, arg0->unk94->unk5C, arg0->unk90);
     D_80006214(arg0);
     (*arg1)->unk30->unk4 = v[0];
     (*arg1)->unk30->unk8 = v[1] + 4.0;
@@ -73,13 +73,13 @@ void obj074ChildBWaitFlag132(obj074ChildBWaitFlag132_Struct *arg0, obj074ChildBW
     if (flag) {
         randomAngle = D_8012C6B4(0x2000);
         angle = randomAngle;
-        sine = func_8001EAD0((s16)angle);
-        cosine = func_8001EB64((s16)angle);
+        sine = mathSinTbl13((s16)angle);
+        cosine = mathCosTbl13((s16)angle);
         p = (*arg1)->unk30;
         zero = 0.0f;
         fxPoolSpawn((f64)sine + (f64)p->unk4, p->unk8, (f64)cosine + (f64)p->unkC, zero, 0.300000012f, zero, 5);
     }
-    if (func_80133A24(0x132) != 0) {
+    if (evtFlagTest(0x132) != 0) {
         (*arg1)->unk30->unk4B -= 2;
         if ((*arg1)->unk30->unk4B < 0x14) {
             gobjDestroy(arg0);

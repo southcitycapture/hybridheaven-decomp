@@ -193,7 +193,7 @@ void heapMallocTopPage(void) {
 
 
 
-s32 func_8001F430(s32 arg0) {
+s32 heapMallocClear(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = heapMalloc();

@@ -17,7 +17,7 @@ typedef struct obj114ChildCInit_StructGlobal {
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
 } obj114ChildCInit_StructGlobal;
-extern obj114ChildCInit_StructGlobal D_801BBBF0;
+extern obj114ChildCInit_StructGlobal gGameWork;
 
 typedef struct obj114CamLine4F5_StructN {
     u8 pad0[4];
@@ -48,10 +48,10 @@ typedef struct obj114CamLine4F5_StructG {
     obj114CamLine4F5_StructM *unkE0;
 } obj114CamLine4F5_StructG;
 
-#define G ((obj114CamLine4F5_StructG *)&D_801BBBF0)
+#define G ((obj114CamLine4F5_StructG *)&gGameWork)
 extern const u8 D_8025C300[];
 extern f32 D_8025C5C8;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 
 void obj114CamLine4F5(obj114CamLine4F5_Struct *arg0, s32 arg1) {
     s32 sp6C;
@@ -71,9 +71,9 @@ void obj114CamLine4F5(obj114CamLine4F5_Struct *arg0, s32 arg1) {
             arg0->unk54 = 0;
             arg0->unk2C = arg0->unk2C & ~0x60;
         }
-        func_8013A334(sp60, arg1, sp6C, 6);
-        func_8011AAF4(D_8025C300, 0x4F5, arg0, 0, 1, 4.0f, -112.0f, 217.0f, 375.0f, 4294967296.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
-        func_80010550(arg1, sp6C);
+        humanoidGetNodePos(sp60, arg1, sp6C, 6);
+        camera_changeEX(D_8025C300, 0x4F5, arg0, 0, 1, 4.0f, -112.0f, 217.0f, 375.0f, 4294967296.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
+        motionPlay(arg1, sp6C);
         v = arg0->unk90;
         arg0->unk90 = v - 1;
         if (v == 0) {

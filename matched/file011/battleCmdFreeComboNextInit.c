@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_8023E3A4;
@@ -105,7 +105,7 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     u8 var_s1;
     s32 t5c;
 
-    t5c = ((struct battleCmdDefenseOpen_Glob *)D_801BBBF0)->unkDC ^ arg0->unkC;
+    t5c = ((struct battleCmdDefenseOpen_Glob *)gGameWork)->unkDC ^ arg0->unkC;
     if (t5c == 0) {
         var_v0 =D_801BC03C;
     } else {
@@ -113,7 +113,7 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     }
     arg0->unk98 = var_v0;
     var_v0_2 = var_v0;
-    var_v0 = (void *)(*(s32 *)(D_801BBBF0 + 0xDC) ^ arg0->unkC);
+    var_v0 = (void *)(*(s32 *)(gGameWork + 0xDC) ^ arg0->unkC);
     if (var_v0 == NULL) {
         var_v0 = D_801BC03C;
     } else {
@@ -123,13 +123,13 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     t5c = ((battleCmdFreeComboNextInit_StructC *)arg0->unkC)->unk5C;
     arg0->unk90 = t5c;
     sp68 = D_8023E518;
-    var_v0 = (void *)(*(s32 *)(D_801BBBF0 + 0xDC) ^ arg0->unkC);
+    var_v0 = (void *)(*(s32 *)(gGameWork + 0xDC) ^ arg0->unkC);
     if (var_v0 == NULL) {
         arg0->unk94 = D_801BBC8C;
     } else {
         arg0->unk94 = D_801BBCAC;
     }
-    joySetRepeat(0x0F000000, 8, 2, D_801BBBF0[0x1030]);
+    joySetRepeat(0x0F000000, 8, 2, gGameWork[0x1030]);
     camera_create(0x10);
     battleBuildTechList(var_v0_2);
     D_8023E3A4 = 2;

@@ -3,10 +3,10 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32, void *);                    /* extern */
-extern s32 func_80010550();
+extern s32 motionPlay();
 extern u8 battleFighterDownWaitEnd[];
 extern void battleGetUpStart(void *, s32);
-extern void func_80225540(void *);
+extern void battleFighterRumbleStop(void *);
 
 typedef struct {
     u8 pad0[2];
@@ -43,9 +43,9 @@ void battleDownAttackTakeHitWait(battleDownAttackTakeHitWait_Obj *arg0, s32 arg1
     temp = arg0->unk5C;
     var_v1->b01 = 1;
     var_v1->b80 = 1;
-    if (func_80010550(arg1, temp, var_a2, arg0) != 0) {
+    if (motionPlay(arg1, temp, var_a2, arg0) != 0) {
         if (var_a2->unk2D8 != 0xC && var_a2->unk2D8 != 0x13) {
-            func_80225540(arg0);
+            battleFighterRumbleStop(arg0);
         }
         var_v1->b01 = 0;
         if (var_v1->unk2 <= 0 || var_v1->b60 != 0) {

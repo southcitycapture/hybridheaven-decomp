@@ -22,17 +22,17 @@ typedef struct obj165CamLine60E_Struct {
     u8 pad3E[0x90 - 0x3E];
     u8 unk90;
 } obj165CamLine60E_Struct;
-#define F80243CD4(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F80243CD4(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine60E(obj165CamLine60E_Struct *arg0, s32 arg1) {
     s32 sp54;
     s32 m;
-    extern s32 func_80151790();
+    extern s32 motionModelIsBusy();
 
     sp54 = arg0->unk3C++;
-    if (func_80151790(D_80248804, arg0) == 0) {
+    if (motionModelIsBusy(D_80248804, arg0) == 0) {
         arg0->unk90 = 1;
-        func_801511C4(D_80248800, D_8024687C, 10);
+        motionModelBlend(D_80248800, D_8024687C, 10);
     }
     m = sp54 % 16;
     if (m == 0) goto c0;
@@ -67,7 +67,7 @@ end:
         F80243CD4(0x1F4) = (-2.4000001f);
         F80243CD4(0x1F8) = 6.80000019f;
         F80243CD4(0x1FC) = (-134.199997f);
-        func_8015115C(D_80248800, D_8024687C);
+        motionModelPlay(D_80248800, D_8024687C);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine632);
     }

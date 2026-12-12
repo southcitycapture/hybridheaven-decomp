@@ -1,6 +1,6 @@
 #include "common.h"
 u8 demo01Actor32FaceAnimStep_bss_prefix[0x28];
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 
 
 struct demo01Actor32FaceAnimStep_Struct {
@@ -25,13 +25,13 @@ void demo01Actor32FaceAnimStep(void *arg0) {
         if (k != 2) goto end;
         goto c2;
 c0:
-        func_8012D844(arg0, 0x32, 0);
+        objSetSeg9FromKind(arg0, 0x32, 0);
         goto end;
 c1:
-        func_8012D844(arg0, 0x32, 1);
+        objSetSeg9FromKind(arg0, 0x32, 1);
         goto end;
 c2:
-        func_8012D844(arg0, 0x32, 2);
+        objSetSeg9FromKind(arg0, 0x32, 2);
 end:
         D_801E1430 = D_801E1430 + 1;
         if (D_801E1430 >= 0xF) {

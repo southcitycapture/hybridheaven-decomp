@@ -2,14 +2,14 @@
 
 extern u8 D_8017AF38[];
 extern u8 D_802510A0[];
-extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
-#define F42FE8_GB(n) (((u8 *)&D_801BBBF0)[n])
+extern struct obj139WaitFlag1A2_Struct gGameWork;
+#define F42FE8_GB(n) (((u8 *)&gGameWork)[n])
 extern void gobjSetMidProc(s32, void *);
 extern void dobjSetPriority(void *, u32);
-extern void func_8012C784(void *, s32, u32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_80133A24(s32 arg0);
+extern void objSetDobjOwnKindModel(void *, s32, u32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 evtFlagTest(s32 arg0);
 typedef struct obj139WaitFlag1A1_StructI {
     u8 pad0[4];
     f32 unk4;
@@ -45,16 +45,16 @@ typedef struct obj139WaitFlag1A1_StructA {
 } obj139WaitFlag1A1_StructA;
 extern void obj139TintPartAndLight();
 void obj139WaitFlag1A1(s32 arg0, obj139WaitFlag1A1_StructA *arg1) {
-    if (func_80133A24(0x1A1) != 0) {
+    if (evtFlagTest(0x1A1) != 0) {
         (*(u8 **)(*(u8 **)&F42FE8_GB(0x1044) + 0x24))[0x22] = 0;
-        func_8012C784((void *)arg0, 0, 0x17);
-        func_8012D918((void *)arg0, 0x500, 0, 0, 0);
+        objSetDobjOwnKindModel((void *)arg0, 0, 0x17);
+        dobjSetSegFromKind((void *)arg0, 0x500, 0, 0, 0);
         arg1->unk0->unk30->unk4 = 387.5f;
         arg1->unk0->unk30->unk8 = -504.0f;
         arg1->unk0->unk30->unkC = 171.600006f;
         arg1->unk0->unk30->unk12 = 0x5A3;
         dobjSetPriority(arg1->unk4, 0x80000C00);
-        func_8012C89C((void *)arg0, 1, 0x501, 0x18);
+        objSetDobjKindModel((void *)arg0, 1, 0x501, 0x18);
         arg1->unk4->unk30->unk24 |= 0x300;
         arg1->unk4->unk30->unk30 = (s32)D_802510A0 | 0x40000000;
         arg1->unk4->unk30->unk48 = 0xFF;
@@ -81,7 +81,7 @@ void obj139WaitFlag1A1(s32 arg0, obj139WaitFlag1A1_StructA *arg1) {
         arg1->unk8->unk30->unk8 = (-495.100006f);
         arg1->unk8->unk30->unkC = 171.699997f;
         arg1->unk8->unk30->unk12 = 0;
-        func_8012C89C((void *)arg0, 2, 0x501, 0x19);
+        objSetDobjKindModel((void *)arg0, 2, 0x501, 0x19);
         arg1->unk8->unk30->unk20 = 0.00999999978f;
         arg1->unk8->unk30->unk18 = arg1->unk8->unk30->unk1C = arg1->unk8->unk30->unk20;
         gobjSetMidProc(arg0, obj139TintPartAndLight);

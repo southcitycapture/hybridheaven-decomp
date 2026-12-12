@@ -7,7 +7,7 @@ extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern u8 battleFighterControl[];
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenDefenceCommand(s32);
-extern s32 func_80224AC4();
+extern s32 battleFighterRotateToOpponent();
 struct battlePullUpApproachStart_Struct {
     u8 pad0[2];
     s16 unk2;
@@ -45,7 +45,7 @@ void battlePullUpApproachWalk(s32 arg0, s32 arg1) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        func_80224AC4(arg0, 0);
+        battleFighterRotateToOpponent(arg0, 0);
         if (b->c == 0 || b->b != 0 || b->unk2 <= 0) {
             gobjSetMidProc(arg0, battleFighterControl);
             return;

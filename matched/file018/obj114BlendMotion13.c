@@ -1,6 +1,6 @@
 #include "context.h"
 extern obj114BlendMotion16_StructGlobal D_80258F48;
-extern s32 func_8012A564(void *, f32);
+extern s32 objPlayerWithinXZ(void *, f32);
 
 typedef struct obj114BlendMotion13_StructInner {
     u8 pad[0x78];
@@ -21,14 +21,14 @@ void obj114BlendMotion13(obj114BlendMotion13_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     if ((obj114FightUpdate() == 0) &&
-        (func_8012CE9C(arg1, sp2C, D_80258F48, 10) == 0)) {
-        func_80010550(arg1, sp2C);
+        (objMotionStep(arg1, sp2C, D_80258F48, 10) == 0)) {
+        motionPlay(arg1, sp2C);
         if (arg0->unk94-- == 0) {
             gobjSetMidProc(arg0, obj114CamLine59D);
             return;
         }
-        func_8012A94C(arg0, 0x80);
-        if (func_8012A564(arg0, 108.0f) != 0) {
+        objTurnToPlayer(arg0, 0x80);
+        if (objPlayerWithinXZ(arg0, 108.0f) != 0) {
             sp2C->unk78 = 1;
             arg0->unk94 = randInt(0x80) + 0x80;
             gobjSetMidProc(arg0, obj114CamLine370);

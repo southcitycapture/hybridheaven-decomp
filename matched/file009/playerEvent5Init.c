@@ -18,7 +18,7 @@ void playerEvent5Init(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
     extern void gobjSetMidProc();
 
     inner = arg0->unk5C;
-    src = (playerEvent5Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerEvent5Init_StructBBBF0 *) gGameWork;
     D_801E0B20.unk4 = 0;
     D_801E0B20.unk0 = src->unkF10;
     D_801E0B20.unk6 = src->unkF00;

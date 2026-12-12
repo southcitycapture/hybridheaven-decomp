@@ -7,13 +7,13 @@ typedef struct camBattleActionSwitchStub_Struct {
 } camBattleActionSwitchStub_Struct;
 
 extern camBattleActionSwitchStub_Struct *D_801BBCCC;
-extern u16 func_8022560C(s32);
+extern u16 battleFighterMotionIndex(s32);
 
 void camBattleActionSwitchStub(void)
 {
     s32 value;
 
-    value = func_8022560C(D_801BBCCC->unk5C);
+    value = battleFighterMotionIndex(D_801BBCCC->unk5C);
     if (value >= 0x27) {
         if (value != 0xFF) {
             return;

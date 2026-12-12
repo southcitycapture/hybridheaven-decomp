@@ -1,5 +1,5 @@
 #include "common.h"
-unsigned short func_80017014(int arg0);
+unsigned short resGetFile(int arg0);
 int resSetFile(int arg0, unsigned short arg1);
 #define ZQ(a, b) a##_##b
 #define ZP(a, b) ZQ(a, b)

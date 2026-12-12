@@ -46,8 +46,8 @@ extern f32 D_802195E8;
 extern f32 D_802195EC;
 extern f32 D_802195F0;
 extern f32 D_80219610;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 extern f64 D_802195F8;
 extern f64 D_80219600;
@@ -55,17 +55,17 @@ extern f64 D_80219608;
 extern f64 D_80219648;
 extern f64 D_80219650;
 extern s32 D_801BBC2C;
-extern s32 func_8000C3B0(void *);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80126944();
-extern s32 func_80126A0C(void *arg0, u16 arg1, s32 arg2);
-extern s32 func_80126E88();
-extern s32 func_8012C97C(s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 battleIsActive();
+extern s32 fileLoadThrottled(void *arg0, u16 arg1, s32 arg2);
+extern s32 fileRelease();
+extern s32 kindGetAddr(s32, s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern s32 func_801C3D90();
 extern s32 obj054OutOfRange(f32, f32, f32);
 extern u16 D_8021774C[];
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AD28[];
 extern void *D_80217870[];
 extern void *D_80217880[];
@@ -74,8 +74,8 @@ extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void sndPlay();
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012CF8C(void *, void *, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void kindGetSegAddr(void *, void *, s32, s32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 extern void itemObjLoadModel();
 extern void itemObjSetup();
@@ -92,7 +92,7 @@ typedef struct itemObjDestroy_Struct {
     s32 unkC;
     s32 unk10;
 } itemObjDestroy_Struct;
-extern void *func_8012C4D0(s32, itemObjDestroy_Struct, s32);
+extern void *objCreate(s32, itemObjDestroy_Struct, s32);
 
 extern itemObjDestroy_Struct D_80217710;
 
@@ -120,7 +120,7 @@ struct itemObjCreate_Struct *itemObjCreate(f32 arg0, f32 arg1, f32 arg2, s16 arg
 {
     struct itemObjCreate_Struct *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_80217710, 7);
+    temp_v0 = objCreate(D_801BBC2C, D_80217710, 7);
     if (temp_v0 != NULL) {
         temp_v0->unk9E = 0;
         temp_v0->unk90 = arg0;
@@ -167,7 +167,7 @@ struct itemObjCreateBox_Struct {
 struct itemObjCreateBox_Struct *itemObjCreateBox(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s32 arg4, u8 arg5, u16 arg6)
 {
   struct itemObjCreateBox_Struct *temp_v0;
-  temp_v0 = func_8012C4D0(D_801BBC2C, D_80217738, 7);
+  temp_v0 = objCreate(D_801BBC2C, D_80217738, 7);
   if (temp_v0 != 0)
   {
     temp_v0->unk9E = 0;
@@ -258,7 +258,7 @@ s32 itemObjBoxStartClose(struct itemObjBoxStartClose_Struct *arg0) {
 extern itemObjDestroy_Struct D_80217724;
 
 #define D_80217724 D_80217724__itemObjDestroy
-#define func_8012C4D0 func_8012C4D0__itemObjDestroy
+#define objCreate objCreate__itemObjDestroy
 #define itemObjCreate_Struct itemObjCreate_Struct__itemObjDestroy
 #define itemObjDestroy_Struct itemObjDestroy_Struct__itemObjDestroy
 typedef struct itemObjDestroy_Struct {
@@ -268,7 +268,7 @@ typedef struct itemObjDestroy_Struct {
     s32 unkC;
     s32 unk10;
 } itemObjDestroy_Struct;
-extern void *func_8012C4D0(s32, itemObjDestroy_Struct, s32);
+extern void *objCreate(s32, itemObjDestroy_Struct, s32);
 struct itemObjCreate_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -297,14 +297,14 @@ s32 itemObjDestroy(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         saved = arg0[0x9F];
         gobjDestroy();
-        replacement = func_8012C4D0(D_801BBC2C, D_80217724, 3);
+        replacement = objCreate(D_801BBC2C, D_80217724, 3);
         replacement->unk9F = saved;
         return 1;
     }
     return 0;
 }
 #undef D_80217724
-#undef func_8012C4D0
+#undef objCreate
 #undef itemObjCreate_Struct
 #undef itemObjDestroy_Struct
 
@@ -342,7 +342,7 @@ typedef struct itemObjLoadModel_Arg0 {
     u16 unkA8;
 } itemObjLoadModel_Arg0;
 void itemObjLoadModel(itemObjLoadModel_Arg0 *arg0, s32 arg1) {
-    if (func_80126A0C(arg0, D_8021774C[((u8 *) arg0)[0x9F]], 0) != 0) {
+    if (fileLoadThrottled(arg0, D_8021774C[((u8 *) arg0)[0x9F]], 0) != 0) {
         arg0->unkA8 = arg0->unkA8 & 0xFFFB;
         gobjSetMidProc(arg0, &itemObjSetup);
     }
@@ -468,7 +468,7 @@ struct itemObjReleaseWait_Struct {
 };
 
 void itemObjReleaseWait(struct itemObjReleaseWait_Struct *arg0, s32 arg1) {
-    if (arg0->unkA2++ >= 4 && func_80126E88(D_8021774C[arg0->unk9F], arg0) != 0) {
+    if (arg0->unkA2++ >= 4 && fileRelease(D_8021774C[arg0->unk9F], arg0) != 0) {
         gobjDestroy(arg0);
     }
 }
@@ -524,7 +524,7 @@ void itemObjBoxMain(itemObjMain_StructA *arg0) {
         temp_v0();
     }
     if (arg0->unk74 != 0) {
-        if ((((func_801C3D20(arg0->unk90, arg0->unk98, 50.0f) != 0) && (temp_fv0 = arg0->unk94, temp_fv1 = D_801BBCD0->unk2C->unk8, ((temp_fv0 - 5.0f) <= temp_fv1)) && (temp_fv1 < (temp_fv0 + 40.0f))) || ((temp_v0_2 = D_801BBCD8->unk2C, temp_fv0_2 = temp_v0_2->unk38 - arg0->unk98, temp_fv1_2 = temp_v0_2->unk30 - arg0->unk90, (func_8002FC20((temp_fv0_2 * temp_fv0_2) + (temp_fv1_2 * temp_fv1_2)) <= 20.0f)) && (temp_fv0_3 = arg0->unk94, temp_fv1_3 = D_801BBCD8->unk2C->unk34, ((temp_fv0_3 - 2.0f) <= temp_fv1_3)) && (temp_fv1_3 < (temp_fv0_3 + 30.0f)))) && (func_80126944() == 0)) {
+        if ((((func_801C3D20(arg0->unk90, arg0->unk98, 50.0f) != 0) && (temp_fv0 = arg0->unk94, temp_fv1 = D_801BBCD0->unk2C->unk8, ((temp_fv0 - 5.0f) <= temp_fv1)) && (temp_fv1 < (temp_fv0 + 40.0f))) || ((temp_v0_2 = D_801BBCD8->unk2C, temp_fv0_2 = temp_v0_2->unk38 - arg0->unk98, temp_fv1_2 = temp_v0_2->unk30 - arg0->unk90, (func_8002FC20((temp_fv0_2 * temp_fv0_2) + (temp_fv1_2 * temp_fv1_2)) <= 20.0f)) && (temp_fv0_3 = arg0->unk94, temp_fv1_3 = D_801BBCD8->unk2C->unk34, ((temp_fv0_3 - 2.0f) <= temp_fv1_3)) && (temp_fv1_3 < (temp_fv0_3 + 30.0f)))) && (battleIsActive() == 0)) {
             arg0->unk2C |= 0x800;
             return;
         }
@@ -585,9 +585,9 @@ void itemObjKind01Model(struct itemObjKind01Model_StructA *arg0, struct itemObjK
     struct itemObjKind01Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x20F, 0);
+        objSetDobjKindModel(arg0, 0, 0x20F, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -638,9 +638,9 @@ void itemObjKind02Model(struct itemObjKind02Model_StructA *arg0, struct itemObjK
     struct itemObjKind02Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x20F, 1);
+        objSetDobjKindModel(arg0, 0, 0x20F, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -691,9 +691,9 @@ void itemObjKind03Model(struct itemObjKind03Model_StructA *arg0, struct itemObjK
     struct itemObjKind03Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x20F, 2);
+        objSetDobjKindModel(arg0, 0, 0x20F, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -744,9 +744,9 @@ void itemObjKind04Model(struct itemObjKind04Model_StructA *arg0, struct itemObjK
     struct itemObjKind04Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x20F, 3);
+        objSetDobjKindModel(arg0, 0, 0x20F, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -797,9 +797,9 @@ void itemObjKind05Model(struct itemObjKind05Model_StructA *arg0, struct itemObjK
     struct itemObjKind05Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x210, 0);
+        objSetDobjKindModel(arg0, 0, 0x210, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -850,9 +850,9 @@ void itemObjKind06Model(struct itemObjKind06Model_StructA *arg0, struct itemObjK
     struct itemObjKind06Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x210, 1);
+        objSetDobjKindModel(arg0, 0, 0x210, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -903,9 +903,9 @@ void itemObjKind07Model(struct itemObjKind07Model_StructA *arg0, struct itemObjK
     struct itemObjKind07Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x210, 2);
+        objSetDobjKindModel(arg0, 0, 0x210, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -956,9 +956,9 @@ void itemObjKind08Model(struct itemObjKind08Model_StructA *arg0, struct itemObjK
     struct itemObjKind08Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x210, 3);
+        objSetDobjKindModel(arg0, 0, 0x210, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1009,9 +1009,9 @@ void itemObjKind09Model(struct itemObjKind09Model_StructA *arg0, struct itemObjK
     struct itemObjKind09Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x211, 0);
+        objSetDobjKindModel(arg0, 0, 0x211, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1062,9 +1062,9 @@ void itemObjKind10Model(struct itemObjKind10Model_StructA *arg0, struct itemObjK
     struct itemObjKind10Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x211, 1);
+        objSetDobjKindModel(arg0, 0, 0x211, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1115,9 +1115,9 @@ void itemObjKind11Model(struct itemObjKind11Model_StructA *arg0, struct itemObjK
     struct itemObjKind11Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x211, 2);
+        objSetDobjKindModel(arg0, 0, 0x211, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1168,9 +1168,9 @@ void itemObjKind12Model(struct itemObjKind12Model_StructA *arg0, struct itemObjK
     struct itemObjKind12Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x211, 3);
+        objSetDobjKindModel(arg0, 0, 0x211, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1221,9 +1221,9 @@ void itemObjKind13Model(struct itemObjKind13Model_StructA *arg0, struct itemObjK
     struct itemObjKind13Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x212, 0);
+        objSetDobjKindModel(arg0, 0, 0x212, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1274,9 +1274,9 @@ void itemObjKind14Model(struct itemObjKind14Model_StructA *arg0, struct itemObjK
     struct itemObjKind14Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x212, 2);
+        objSetDobjKindModel(arg0, 0, 0x212, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1327,9 +1327,9 @@ void itemObjKind15Model(struct itemObjKind15Model_StructA *arg0, struct itemObjK
     struct itemObjKind15Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x212, 4);
+        objSetDobjKindModel(arg0, 0, 0x212, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1380,9 +1380,9 @@ void itemObjKind16Model(struct itemObjKind16Model_StructA *arg0, struct itemObjK
     struct itemObjKind16Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x213, 0);
+        objSetDobjKindModel(arg0, 0, 0x213, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1433,9 +1433,9 @@ void itemObjKind17Model(struct itemObjKind17Model_StructA *arg0, struct itemObjK
     struct itemObjKind17Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x213, 2);
+        objSetDobjKindModel(arg0, 0, 0x213, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1486,9 +1486,9 @@ void itemObjKind18Model(struct itemObjKind18Model_StructA *arg0, struct itemObjK
     struct itemObjKind18Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x213, 4);
+        objSetDobjKindModel(arg0, 0, 0x213, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1503,7 +1503,7 @@ void itemObjKind18Model(struct itemObjKind18Model_StructA *arg0, struct itemObjK
 }
 
 
-struct func_80200AA0_StructX {
+struct itemObjKind19Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1518,12 +1518,12 @@ struct func_80200AA0_StructX {
     void *unk30;
 };
 
-struct func_80200AA0_StructO {
+struct itemObjKind19Model_StructO {
     u8 pad0[0x30];
-    struct func_80200AA0_StructX *unk30;
+    struct itemObjKind19Model_StructX *unk30;
 };
 
-struct func_80200AA0_StructA {
+struct itemObjKind19Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1534,14 +1534,14 @@ struct func_80200AA0_StructA {
 };
 
 
-void func_80200AA0(struct func_80200AA0_StructA *arg0, struct func_80200AA0_StructO **arg1) {
+void itemObjKind19Model(struct itemObjKind19Model_StructA *arg0, struct itemObjKind19Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200AA0_StructX *temp_v0;
+    struct itemObjKind19Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x213, 6);
+        objSetDobjKindModel(arg0, 0, 0x213, 6);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1592,9 +1592,9 @@ void itemObjKind20Model(struct itemObjKind20Model_StructA *arg0, struct itemObjK
     struct itemObjKind20Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x214, 0);
+        objSetDobjKindModel(arg0, 0, 0x214, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1645,9 +1645,9 @@ void itemObjKind21Model(struct itemObjKind21Model_StructA *arg0, struct itemObjK
     struct itemObjKind21Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x215, 0);
+        objSetDobjKindModel(arg0, 0, 0x215, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1698,9 +1698,9 @@ void itemObjKind22Model(struct itemObjKind22Model_StructA *arg0, struct itemObjK
     struct itemObjKind22Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x214, 1);
+        objSetDobjKindModel(arg0, 0, 0x214, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1751,9 +1751,9 @@ void itemObjKind23Model(struct itemObjKind23Model_StructA *arg0, struct itemObjK
     struct itemObjKind23Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x215, 1);
+        objSetDobjKindModel(arg0, 0, 0x215, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1804,9 +1804,9 @@ void itemObjKind24Model(struct itemObjKind24Model_StructA *arg0, struct itemObjK
     struct itemObjKind24Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x214, 2);
+        objSetDobjKindModel(arg0, 0, 0x214, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1857,9 +1857,9 @@ void itemObjKind25Model(struct itemObjKind25Model_StructA *arg0, struct itemObjK
     struct itemObjKind25Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x215, 2);
+        objSetDobjKindModel(arg0, 0, 0x215, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1874,7 +1874,7 @@ void itemObjKind25Model(struct itemObjKind25Model_StructA *arg0, struct itemObjK
 }
 
 
-struct func_80201130_StructX {
+struct itemObjKind26Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1889,12 +1889,12 @@ struct func_80201130_StructX {
     void *unk30;
 };
 
-struct func_80201130_StructO {
+struct itemObjKind26Model_StructO {
     u8 pad0[0x30];
-    struct func_80201130_StructX *unk30;
+    struct itemObjKind26Model_StructX *unk30;
 };
 
-struct func_80201130_StructA {
+struct itemObjKind26Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1905,14 +1905,14 @@ struct func_80201130_StructA {
 };
 
 
-void func_80201130(struct func_80201130_StructA *arg0, struct func_80201130_StructO **arg1) {
+void itemObjKind26Model(struct itemObjKind26Model_StructA *arg0, struct itemObjKind26Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201130_StructX *temp_v0;
+    struct itemObjKind26Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x214, 3);
+        objSetDobjKindModel(arg0, 0, 0x214, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -1963,9 +1963,9 @@ void itemObjKind27Model(struct itemObjKind27Model_StructA *arg0, struct itemObjK
     struct itemObjKind27Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x215, 3);
+        objSetDobjKindModel(arg0, 0, 0x215, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2016,9 +2016,9 @@ void itemObjKind28Model(struct itemObjKind28Model_StructA *arg0, struct itemObjK
     struct itemObjKind28Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x214, 4);
+        objSetDobjKindModel(arg0, 0, 0x214, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2069,9 +2069,9 @@ void itemObjKind29Model(struct itemObjKind29Model_StructA *arg0, struct itemObjK
     struct itemObjKind29Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x215, 4);
+        objSetDobjKindModel(arg0, 0, 0x215, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2122,9 +2122,9 @@ void itemObjKind30Model(struct itemObjKind30Model_StructA *arg0, struct itemObjK
     struct itemObjKind30Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x216, 0);
+        objSetDobjKindModel(arg0, 0, 0x216, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2175,9 +2175,9 @@ void itemObjKind31Model(struct itemObjKind31Model_StructA *arg0, struct itemObjK
     struct itemObjKind31Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x216, 2);
+        objSetDobjKindModel(arg0, 0, 0x216, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2228,9 +2228,9 @@ void itemObjKind32Model(struct itemObjKind32Model_StructA *arg0, struct itemObjK
     struct itemObjKind32Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x216, 4);
+        objSetDobjKindModel(arg0, 0, 0x216, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2281,9 +2281,9 @@ void itemObjKind33Model(struct itemObjKind33Model_StructA *arg0, struct itemObjK
     struct itemObjKind33Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x217, 0);
+        objSetDobjKindModel(arg0, 0, 0x217, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2334,9 +2334,9 @@ void itemObjKind34Model(struct itemObjKind34Model_StructA *arg0, struct itemObjK
     struct itemObjKind34Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x217, 2);
+        objSetDobjKindModel(arg0, 0, 0x217, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2387,9 +2387,9 @@ void itemObjKind35Model(struct itemObjKind35Model_StructA *arg0, struct itemObjK
     struct itemObjKind35Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x218, 0);
+        objSetDobjKindModel(arg0, 0, 0x218, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2440,9 +2440,9 @@ void itemObjKind36Model(struct itemObjKind36Model_StructA *arg0, struct itemObjK
     struct itemObjKind36Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x218, 1);
+        objSetDobjKindModel(arg0, 0, 0x218, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2493,9 +2493,9 @@ void itemObjKind37Model(struct itemObjKind37Model_StructA *arg0, struct itemObjK
     struct itemObjKind37Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x218, 2);
+        objSetDobjKindModel(arg0, 0, 0x218, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2546,9 +2546,9 @@ void itemObjKind38Model(struct itemObjKind38Model_StructA *arg0, struct itemObjK
     struct itemObjKind38Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x21B, 0);
+        objSetDobjKindModel(arg0, 0, 0x21B, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
@@ -2572,7 +2572,7 @@ typedef struct itemObjStyle1Ground_Struct {
 } itemObjStyle1Ground_Struct;
 
 void itemObjStyle1Ground(itemObjStyle1Ground_Struct *arg0, s32 arg1) {
-    if (func_8010843C(arg0->unk90, arg0->unk94, arg0->unk98, arg0->unk90, arg0->unk94 - 1000.0f, arg0->unk98) != 0) {
+    if (colLineTest(arg0->unk90, arg0->unk94, arg0->unk98, arg0->unk90, arg0->unk94 - 1000.0f, arg0->unk98) != 0) {
         arg0->unk94 = D_801BBF74;
     }
 }
@@ -2636,7 +2636,7 @@ typedef struct itemObjBox2Build_StructD {
     u8 unkF34;
     u8 unkF35;
 } itemObjBox2Build_StructD;
-extern itemObjBox2Build_StructD D_801BBBF0;
+extern itemObjBox2Build_StructD gGameWork;
 
 typedef struct itemObjStyle3Fall_Struct {
     u8 pad0[0x40];
@@ -2652,10 +2652,10 @@ typedef struct itemObjStyle3Fall_Struct {
 } itemObjStyle3Fall_Struct;
 
 
-#define D_801BBBF0 D_801BBBF0__itemObjStyle3Fall
+#define gGameWork gGameWork__itemObjStyle3Fall
 #define itemObjStyle3Fall_Struct itemObjStyle3Fall_Struct__itemObjStyle3Fall
 #define itemObjBox0Main_StructD itemObjBox0Main_StructD__itemObjStyle3Fall
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct itemObjBox0Main_StructD {
     u8 pad0[0x35A];
     u8 unk35A;
@@ -2688,8 +2688,8 @@ void itemObjStyle3Fall(itemObjStyle3Fall_Struct *arg0, s32 arg1)
     if (arg0->unkA8 & 8) {
         arg0->unk94 = arg0->unk94 + arg0->unk44;
         arg0->unk44 = ((f64) arg0->unk44) - 0.2;
-        if ((func_8010843C(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((itemObjBox0Main_StructD *) D_801BBBF0)->unk35A != 0x16)) {
-            arg0->unk94 = ((itemObjBox0Main_StructD *) D_801BBBF0)->unk384;
+        if ((colLineTest(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((itemObjBox0Main_StructD *) gGameWork)->unk35A != 0x16)) {
+            arg0->unk94 = ((itemObjBox0Main_StructD *) gGameWork)->unk384;
             arg0->unk44 = 0.0f;
         }
     }
@@ -2698,7 +2698,7 @@ void itemObjStyle3Fall(itemObjStyle3Fall_Struct *arg0, s32 arg1)
         arg0->unk44 = 0.0f;
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef itemObjStyle3Fall_Struct
 #undef itemObjBox0Main_StructD
 
@@ -2789,13 +2789,13 @@ struct itemObjBox0Build_StructActor {
 void itemObjBox0Build(struct itemObjBox0Build_StructActor *arg0, struct itemObjBox0Build_StructObj **arg1) {
     struct itemObjBox0Build_StructModel *v;
 
-    dobjCreate(arg0, D_80164F40);
-    dobjCreate(arg0, D_80164F40);
-    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, gSdataModelDobjDesc);
+    dobjCreate(arg0, gSdataModelDobjDesc);
+    dobjCreate(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCD, 0);
+    objSetDobjKindModel(arg0, 0, 0xCD, 0);
     arg1[0]->unk30->unk24 = 0x13;
-    arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
+    arg1[0]->unk30->unk30 = dobjFlagsToDisplayList(arg1[0]);
     arg1[0]->unk30->unk20 = 1.0f;
     v = arg1[0]->unk30;
     v->unk1C = v->unk20;
@@ -2806,46 +2806,46 @@ void itemObjBox0Build(struct itemObjBox0Build_StructActor *arg0, struct itemObjB
     arg1[0]->unk30->unk12 = arg0->unk9C;
     v = arg1[0]->unk30;
     v->unk24 = v->unk24 | 0x400;
-    arg1[0]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[0]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[0]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[0]->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 1, 0xCD, 1);
+    arg1[0]->unk30->unk4C = gGameWork.unkF32;
+    arg1[0]->unk30->unk4D = gGameWork.unkF33;
+    arg1[0]->unk30->unk4E = gGameWork.unkF34;
+    arg1[0]->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 1, 0xCD, 1);
     arg1[1]->unk30->unk24 = 0x13;
-    arg1[1]->unk30->unk30 = func_8000C3B0(arg1[1]);
+    arg1[1]->unk30->unk30 = dobjFlagsToDisplayList(arg1[1]);
     arg1[1]->unk30->unk20 = 1.0f;
     v = arg1[1]->unk30;
     v->unk1C = v->unk20;
     arg1[1]->unk30->unk18 = v->unk20;
-    arg1[1]->unk30->unk4 = func_8001EAD0(arg0->unk9C + 0x800) * 3.0f + arg0->unk90;
+    arg1[1]->unk30->unk4 = mathSinTbl13(arg0->unk9C + 0x800) * 3.0f + arg0->unk90;
     arg1[1]->unk30->unk8 = arg0->unk94 + 3.0f;
-    arg1[1]->unk30->unkC = func_8001EB64(arg0->unk9C + 0x800) * 3.0f + arg0->unk98;
+    arg1[1]->unk30->unkC = mathCosTbl13(arg0->unk9C + 0x800) * 3.0f + arg0->unk98;
     arg1[1]->unk30->unk12 = (s16)(arg0->unk9C + 0x800) & 0x1FFF;
     v = arg1[1]->unk30;
     v->unk24 = v->unk24 | 0x400;
-    arg1[1]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[1]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[1]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[1]->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 2, 0xCD, 1);
+    arg1[1]->unk30->unk4C = gGameWork.unkF32;
+    arg1[1]->unk30->unk4D = gGameWork.unkF33;
+    arg1[1]->unk30->unk4E = gGameWork.unkF34;
+    arg1[1]->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 2, 0xCD, 1);
     arg1[2]->unk30->unk24 = 0x13;
-    arg1[2]->unk30->unk30 = func_8000C3B0(arg1[2]);
+    arg1[2]->unk30->unk30 = dobjFlagsToDisplayList(arg1[2]);
     arg1[2]->unk30->unk20 = 1.0f;
     v = arg1[2]->unk30;
     v->unk1C = v->unk20;
     arg1[2]->unk30->unk18 = v->unk20;
-    arg1[2]->unk30->unk4 = func_8001EAD0(arg0->unk9C - 0x800) * 3.0f + arg0->unk90;
+    arg1[2]->unk30->unk4 = mathSinTbl13(arg0->unk9C - 0x800) * 3.0f + arg0->unk90;
     arg1[2]->unk30->unk8 = arg0->unk94 + 3.0f;
-    arg1[2]->unk30->unkC = func_8001EB64(arg0->unk9C - 0x800) * 3.0f + arg0->unk98;
+    arg1[2]->unk30->unkC = mathCosTbl13(arg0->unk9C - 0x800) * 3.0f + arg0->unk98;
     arg1[2]->unk30->unk12 = (s16)(arg0->unk9C - 0x800) & 0x1FFF;
     v = arg1[2]->unk30;
     v->unk24 = v->unk24 | 0x400;
-    arg1[2]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[2]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[2]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[2]->unk30->unk4F = D_801BBBF0.unkF35;
+    arg1[2]->unk30->unk4C = gGameWork.unkF32;
+    arg1[2]->unk30->unk4D = gGameWork.unkF33;
+    arg1[2]->unk30->unk4E = gGameWork.unkF34;
+    arg1[2]->unk30->unk4F = gGameWork.unkF35;
     arg0->unk2C |= 0x800;
-    arg0->unk74 = func_8012C97C(0xCD, 2);
+    arg0->unk74 = kindGetAddr(0xCD, 2);
     if (*arg0->unkA4 & 8) {
         f64 d = 1.3;
         arg0->unk9E = 2;
@@ -2907,12 +2907,12 @@ typedef struct itemObjBox1Build_P {
 void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
     itemObjBox1Build_B *v;
     f32 f;
-    dobjCreate(arg0, D_80164F40);
-    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, gSdataModelDobjDesc);
+    dobjCreate(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCD, 3);
+    objSetDobjKindModel(arg0, 0, 0xCD, 3);
     arg1->unk0->unk30->unk24 = 0x13;
-    arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);
+    arg1->unk0->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk0);
     arg1->unk0->unk30->unk20 = 1.0f;
     v = arg1->unk0->unk30;
     f = v->unk20;
@@ -2924,13 +2924,13 @@ void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
     arg1->unk0->unk30->unk12 = arg0->unk9C;
     v = arg1->unk0->unk30;
     v->unk24 |= 0x400;
-    arg1->unk0->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1->unk0->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1->unk0->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1->unk0->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 1, 0xCD, 4);
+    arg1->unk0->unk30->unk4C = gGameWork.unkF32;
+    arg1->unk0->unk30->unk4D = gGameWork.unkF33;
+    arg1->unk0->unk30->unk4E = gGameWork.unkF34;
+    arg1->unk0->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 1, 0xCD, 4);
     arg1->unk4->unk30->unk24 = 0x13;
-    arg1->unk4->unk30->unk30 = func_8000C3B0(arg1->unk4);
+    arg1->unk4->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk4);
     arg1->unk4->unk30->unk20 = 1.0f;
     v = arg1->unk4->unk30;
     f = v->unk20;
@@ -2942,16 +2942,16 @@ void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
     arg1->unk4->unk30->unk12 = arg0->unk9C;
     v = arg1->unk4->unk30;
     v->unk24 |= 0x400;
-    arg1->unk4->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1->unk4->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1->unk4->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1->unk4->unk30->unk4F = D_801BBBF0.unkF35;
+    arg1->unk4->unk30->unk4C = gGameWork.unkF32;
+    arg1->unk4->unk30->unk4D = gGameWork.unkF33;
+    arg1->unk4->unk30->unk4E = gGameWork.unkF34;
+    arg1->unk4->unk30->unk4F = gGameWork.unkF35;
     arg0->unk2C |= 0x800;
-    arg0->unk74 = func_8012C97C(0xCD, 5);
+    arg0->unk74 = kindGetAddr(0xCD, 5);
     if (*arg0->unkA4 & 8) {
         arg0->unk9E = 2;
         arg1->unk4->unk30->unk8 = arg0->unk94 + 8.0f;
-        arg0->unk74 = func_8012C97C(0xCD, 6);
+        arg0->unk74 = kindGetAddr(0xCD, 6);
     }
 }
 
@@ -3006,16 +3006,16 @@ typedef struct itemObjBox2Build_StructS {
 void itemObjBox2Build(itemObjBox2Build_StructA *arg0, itemObjBox2Build_StructO **arg1) {
     itemObjBox2Build_StructS s;
 
-    s = *(itemObjBox2Build_StructS *)D_80164F40;
+    s = *(itemObjBox2Build_StructS *)gSdataModelDobjDesc;
     s.unk4 = 0x80000C00;
     dobjCreate(arg0, &s);
     dobjCreate(arg0, &s);
     dobjCreate(arg0, &s);
     dobjCreate(arg0, &s);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCE, 4);
+    objSetDobjKindModel(arg0, 0, 0xCE, 4);
     arg1[0]->unk30->unk24 = 0x13;
-    arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
+    arg1[0]->unk30->unk30 = dobjFlagsToDisplayList(arg1[0]);
     arg1[0]->unk30->unk20 = 1.0f;
     arg1[0]->unk30->unk18 = arg1[0]->unk30->unk1C = arg1[0]->unk30->unk20;
     arg1[0]->unk30->unk4 = arg0->unk90;
@@ -3023,13 +3023,13 @@ void itemObjBox2Build(itemObjBox2Build_StructA *arg0, itemObjBox2Build_StructO *
     arg1[0]->unk30->unkC = arg0->unk98;
     arg1[0]->unk30->unk12 = arg0->unk9C;
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[0]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[0]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[0]->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 1, 0xCE, 5);
+    arg1[0]->unk30->unk4C = gGameWork.unkF32;
+    arg1[0]->unk30->unk4D = gGameWork.unkF33;
+    arg1[0]->unk30->unk4E = gGameWork.unkF34;
+    arg1[0]->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 1, 0xCE, 5);
     arg1[1]->unk30->unk24 = 0x13;
-    arg1[1]->unk30->unk30 = func_8000C3B0(arg1[1]);
+    arg1[1]->unk30->unk30 = dobjFlagsToDisplayList(arg1[1]);
     arg1[1]->unk30->unk20 = 1.0f;
     arg1[1]->unk30->unk18 = arg1[1]->unk30->unk1C = arg1[1]->unk30->unk20;
     arg1[1]->unk30->unk4 = arg0->unk90;
@@ -3037,28 +3037,28 @@ void itemObjBox2Build(itemObjBox2Build_StructA *arg0, itemObjBox2Build_StructO *
     arg1[1]->unk30->unkC = arg0->unk98;
     arg1[1]->unk30->unk12 = arg0->unk9C;
     arg1[1]->unk30->unk24 |= 0x400;
-    arg1[1]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[1]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[1]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[1]->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 2, 0xCE, 6);
-    func_8012CF8C(arg0, (u8 *)arg1[2]->unk30 + 0x40, 0xCE, 9);
+    arg1[1]->unk30->unk4C = gGameWork.unkF32;
+    arg1[1]->unk30->unk4D = gGameWork.unkF33;
+    arg1[1]->unk30->unk4E = gGameWork.unkF34;
+    arg1[1]->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 2, 0xCE, 6);
+    kindGetSegAddr(arg0, (u8 *)arg1[2]->unk30 + 0x40, 0xCE, 9);
     arg1[2]->unk30->unk24 = 0x13;
-    arg1[2]->unk30->unk30 = func_8000C3B0(arg1[2]);
+    arg1[2]->unk30->unk30 = dobjFlagsToDisplayList(arg1[2]);
     arg1[2]->unk30->unk20 = 1.0f;
     arg1[2]->unk30->unk18 = arg1[2]->unk30->unk1C = arg1[2]->unk30->unk20;
-    arg1[2]->unk30->unk4 = arg0->unk90 - 2.0 * func_8001EAD0(arg0->unk9C);
+    arg1[2]->unk30->unk4 = arg0->unk90 - 2.0 * mathSinTbl13(arg0->unk9C);
     arg1[2]->unk30->unk8 = arg0->unk94;
-    arg1[2]->unk30->unkC = arg0->unk98 - 2.0 * func_8001EB64(arg0->unk9C);
+    arg1[2]->unk30->unkC = arg0->unk98 - 2.0 * mathCosTbl13(arg0->unk9C);
     arg1[2]->unk30->unk12 = arg0->unk9C;
     arg1[2]->unk30->unk24 |= 0x400;
-    arg1[2]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[2]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[2]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[2]->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 3, 0xCE, 7);
+    arg1[2]->unk30->unk4C = gGameWork.unkF32;
+    arg1[2]->unk30->unk4D = gGameWork.unkF33;
+    arg1[2]->unk30->unk4E = gGameWork.unkF34;
+    arg1[2]->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 3, 0xCE, 7);
     arg1[3]->unk30->unk24 = 0x13;
-    arg1[3]->unk30->unk30 = func_8000C3B0(arg1[3]);
+    arg1[3]->unk30->unk30 = dobjFlagsToDisplayList(arg1[3]);
     arg1[3]->unk30->unk20 = 1.0f;
     arg1[3]->unk30->unk18 = arg1[3]->unk30->unk1C = arg1[3]->unk30->unk20;
     arg1[3]->unk30->unk4 = arg0->unk90;
@@ -3066,12 +3066,12 @@ void itemObjBox2Build(itemObjBox2Build_StructA *arg0, itemObjBox2Build_StructO *
     arg1[3]->unk30->unkC = arg0->unk98;
     arg1[3]->unk30->unk12 = arg0->unk9C;
     arg1[3]->unk30->unk24 |= 0x400;
-    arg1[3]->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1[3]->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1[3]->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1[3]->unk30->unk4F = D_801BBBF0.unkF35;
+    arg1[3]->unk30->unk4C = gGameWork.unkF32;
+    arg1[3]->unk30->unk4D = gGameWork.unkF33;
+    arg1[3]->unk30->unk4E = gGameWork.unkF34;
+    arg1[3]->unk30->unk4F = gGameWork.unkF35;
     arg0->unk2C |= 0x800;
-    arg0->unk74 = func_8012C97C(0xCE, 8);
+    arg0->unk74 = kindGetAddr(0xCE, 8);
 }
 
 
@@ -3149,7 +3149,7 @@ typedef struct itemObjBox0Main_StructD {
     f32 unk384;
 } itemObjBox0Main_StructD;
 
-#define WORLD ((itemObjBox0Main_StructD *) &D_801BBBF0)
+#define WORLD ((itemObjBox0Main_StructD *) &gGameWork)
 
 void itemObjBox0Main(itemObjBox0Main_StructA *arg0, itemObjBox0Main_StructO **arg1) {
     u8 *sp34;
@@ -3234,9 +3234,9 @@ case 5:
 done:
         break;
     }
-    if (sp34 != NULL && (*sp34 & 0x20) && func_80126944() == 0) {
+    if (sp34 != NULL && (*sp34 & 0x20) && battleIsActive() == 0) {
                 dy = arg0->unk94;
-                v0 = func_8010843C(arg0->unk90, dy - 2.0 * (f64)arg0->unk44, arg0->unk98, arg0->unk90, dy - 0.6, arg0->unk98);
+                v0 = colLineTest(arg0->unk90, dy - 2.0 * (f64)arg0->unk44, arg0->unk98, arg0->unk90, dy - 0.6, arg0->unk98);
                 if (v0 != 0 && WORLD->unk35A != 0x16) {
                 arg1[0]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
                 arg1[1]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
@@ -3345,7 +3345,7 @@ void itemObjBox1Main(struct itemObjBox1Main_Struct *arg0, struct itemObjBox1Main
     m->unk8 = fv;
     if ((arg0->unk94 + 8.0f) <= fv) {
       arg0->unk9E = 2;
-      arg0->unk74 = func_8012C97C(0xCD, 6);
+      arg0->unk74 = kindGetAddr(0xCD, 6);
       *arg0->unkA4 |= 8;
       *arg0->unkA4 &= 0xFFFB;
     }
@@ -3360,7 +3360,7 @@ void itemObjBox1Main(struct itemObjBox1Main_Struct *arg0, struct itemObjBox1Main
     if (fv <= arg0->unk94) {
       arg1->unk4->unk30->unk8 = arg0->unk94;
       arg0->unk9E = 0;
-      arg0->unk74 = func_8012C97C(0xCD, 5);
+      arg0->unk74 = kindGetAddr(0xCD, 5);
       *arg0->unkA4 &= 0xFFF3;
     }
     break;
@@ -3435,9 +3435,9 @@ void itemObjBox2Main(itemObjBox2Main_Struct *arg0, itemObjBox2Main_StructC *arg1
             sndPlay(0x1C2);
         }
         if (v < 2) {
-            d = func_8001EAD0(arg0->unk9C);
+            d = mathSinTbl13(arg0->unk9C);
             arg1->unk8->unk30->unk4 = (f64)arg1->unk8->unk30->unk4 + d;
-            d = func_8001EB64(arg0->unk9C);
+            d = mathCosTbl13(arg0->unk9C);
             arg1->unk8->unk30->unkC = (f64)arg1->unk8->unk30->unkC + d;
         } else if (v >= 4) {
             if (v < 8) {
@@ -3464,7 +3464,7 @@ c3:
         v = arg0->unkA2++;
         if (v == 0) {
             sndPlay(0x1C1);
-            arg0->unk74 = func_8012C97C(0xCE, 8);
+            arg0->unk74 = kindGetAddr(0xCE, 8);
         }
         if (v < 0x14) {
             arg1->unk4->unk30->unk12 += 0xCC;
@@ -3477,8 +3477,8 @@ c3:
                 arg1->unkC->unk30->unk8 -= 0.5;
             } else if (v >= 0x1C) {
                 if (v < 0x1E) {
-                    arg1->unk8->unk30->unk4 = (f64)arg1->unk8->unk30->unk4 - (f64)func_8001EAD0(arg0->unk9C);
-                    arg1->unk8->unk30->unkC = (f64)arg1->unk8->unk30->unkC - (f64)func_8001EB64(arg0->unk9C);
+                    arg1->unk8->unk30->unk4 = (f64)arg1->unk8->unk30->unk4 - (f64)mathSinTbl13(arg0->unk9C);
+                    arg1->unk8->unk30->unkC = (f64)arg1->unk8->unk30->unkC - (f64)mathCosTbl13(arg0->unk9C);
                 } else if (v == 0x1E) {
                     arg1->unk4->unk30->unk12 = arg0->unk9C;
                     arg1->unk8->unk30->unk12 = arg0->unk9C;
@@ -3486,8 +3486,8 @@ c3:
                     arg1->unk4->unk30->unk8 = arg0->unk94;
                     arg1->unk8->unk30->unk8 = arg0->unk94;
                     arg1->unkC->unk30->unk8 = arg0->unk94;
-                    arg1->unk8->unk30->unk4 = arg0->unk90 - 2.0 * func_8001EAD0(arg0->unk9C);
-                    arg1->unk8->unk30->unkC = arg0->unk98 - 2.0 * func_8001EB64(arg0->unk9C);
+                    arg1->unk8->unk30->unk4 = arg0->unk90 - 2.0 * mathSinTbl13(arg0->unk9C);
+                    arg1->unk8->unk30->unkC = arg0->unk98 - 2.0 * mathCosTbl13(arg0->unk9C);
                     arg0->unk9E = 0;
                     *arg0->unkA4 &= 0xFFF3;
                 }

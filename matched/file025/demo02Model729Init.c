@@ -3,7 +3,7 @@
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct demo02Model729Init_Struct {
     u8 pad0[0x90];
     f32 unk90;
@@ -73,7 +73,7 @@ void demo02Model729Init(demo02Model729Init_Struct *arg0, demo02Model729Init_Stru
   f32 k;
   dobjCreate(arg0, func_8038D830 + 0x5C);
   gobjCollectDobjs(arg0);
-  func_8012C89C(arg0, 0, 0x2D9, 8);
+  objSetDobjKindModel(arg0, 0, 0x2D9, 8);
   k = 0.100000001f;
   (*arg1)->unk30->unk4 = arg0->unk90;
   (*arg1)->unk30->unk8 = arg0->unk94;

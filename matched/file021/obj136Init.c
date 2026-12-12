@@ -23,19 +23,19 @@ struct obj136Init_S {
 void obj136Init(struct obj136Init_S *arg0, struct obj139HoldThenRestore_StructArg1 *arg1) {
     struct obj139HoldThenRestore_StructY *t_v0;
     f32 t_f;
-    if (func_80126CC0((s32)arg0, func_80126EAC) != 0) {
-        func_8001F74C(arg0);
-        func_80005F6C(arg0, D_80164F40);
+    if (objStructStart((s32)arg0, objCommonDestruct) != 0) {
+        gobjSetPausable(arg0);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         dobjSetPriority(arg1->unk0, 0x80000C00);
         arg1->unk0->unk30->unk30 = (void *)D_8017AF38;
         arg1->unk0->unk30->unk24 = 0x400;
-        arg1->unk0->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        arg1->unk0->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        arg1->unk0->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-        arg1->unk0->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
-        func_8012C89C(arg0, 0, 0x502, 3);
+        arg1->unk0->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        arg1->unk0->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        arg1->unk0->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+        arg1->unk0->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
+        objSetDobjKindModel(arg0, 0, 0x502, 3);
         arg1->unk0->unk30->unk20 = 1.0f;
         t_v0 = arg1->unk0->unk30;
         t_f = t_v0->unk20;
@@ -49,7 +49,7 @@ void obj136Init(struct obj136Init_S *arg0, struct obj139HoldThenRestore_StructAr
         arg0->unk78 = 0.0f;
         arg0->unk7C = 0.0f;
         arg0->unk80 = 0.0f;
-        if (func_80133A24(0x1A7) != 0) {
+        if (evtFlagTest(0x1A7) != 0) {
             gobjSetMidProc((s32)arg0, obj136AtRest);
             return;
         }

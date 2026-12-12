@@ -38,5 +38,5 @@ void obj071Model9FadeOut(obj071Model9FadeOut_Struct0 *arg0, obj071Model9FadeOut_
         return;
     }
     arg1->unk14->unk30->unk4B = 0;
-    gobjSetMidProc(arg0, &func_80126EAC, temp_a2, arg1);
+    gobjSetMidProc(arg0, &objCommonDestruct, temp_a2, arg1);
 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -21,14 +21,14 @@ typedef struct cpuBeastShockwaveMove_StructA { u8 pad0[0xC]; cpuBeastShockwaveMo
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8022559C();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 battleMotionIndexOf();
 extern s32 battleAngleToOpponent(void *, void *, void *);
-extern s32 func_80228D90();
-extern s32 func_80228E5C();
-extern void func_802292D0(void *, void *);
-#define G (*(cpuBeastShockwaveMove_StructG *)D_801BBBF0)
+extern s32 battleCpuFacingOpponent();
+extern s32 battleCpuStickBackThenForward();
+extern void battleCpuPadHoldTechButtons(void *, void *);
+#define G (*(cpuBeastShockwaveMove_StructG *)gGameWork)
 
 void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
     s16 sp2E;
@@ -51,7 +51,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
     } else {
         var_a0 = G.unkEC->unk5C->unk1C;
     }
-    sp1B = func_8022559C(var_a0, a, &G);
+    sp1B = battleMotionIndexOf(var_a0, a, &G);
     if (arg0->unk91 == 1 && G.unk1031 == 7) {
         arg0->unk91 = 2;
     }
@@ -90,11 +90,11 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                     }
                     if (arg0->unk92 == 1) {
                         if (a->unk6 >= 0x47) {
-                            func_802292D0(sp28, a);
+                            battleCpuPadHoldTechButtons(sp28, a);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                         } else {
-                            func_80228E5C(arg0, sp28, 4);
+                            battleCpuStickBackThenForward(arg0, sp28, 4);
                         }
                     } else if (arg0->unk92 == 2) {
                         if (a->u30.b.bf22 == 2) {
@@ -105,14 +105,14 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 3) {
                         if (a->unk6 >= 100) {
-                            if (func_80228D90(arg0, a, &G) != 0) {
+                            if (battleCpuFacingOpponent(arg0, a, &G) != 0) {
                                 a->u30.b.bf22 = 0;
                                 sp28->unk4 = 0x8000;
                                 arg0->unk91 = 0;
                                 return;
                             }
                         }
-                        func_80228E5C(arg0, sp28, 4);
+                        battleCpuStickBackThenForward(arg0, sp28, 4);
                     }
                 }
             } else {
@@ -124,7 +124,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                 }
                 sp2E = (s16)(battleAngleToOpponent(arg0, a, &G) + sp2C) & 0x1FFF;
                 if (G.unkB90 < 45.0f && G.unkB90 > 25.0f && a->unk6 >= 100) {
-                    if (func_80228D90(arg0, a, &G) != 0 && arg0->unkC->unk98 != 0 && b->u30.b.bf11 == 0) {
+                    if (battleCpuFacingOpponent(arg0, a, &G) != 0 && arg0->unkC->unk98 != 0 && b->u30.b.bf11 == 0) {
                         sp28->unk4 = 0x8000;
                         arg0->unkC->unk98--;
                         return;
@@ -137,17 +137,17 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                 arg0->unk9A--;
                 if (var_a0) {
                     sp28->unk2 = 0x2000;
-                    sp28->unk6 = -func_8001EB64(sp2E) * 40.0f;
-                    sp28->unk8 = func_8001EAD0(sp2E) * 40.0f;
+                    sp28->unk6 = -mathCosTbl13(sp2E) * 40.0f;
+                    sp28->unk8 = mathSinTbl13(sp2E) * 40.0f;
                     return;
                 }
                 if (sp1B >= 21 || G.unkB90 > 20.0f) {
-                    sp28->unk6 = -func_8001EB64(sp2E) * 80.0f;
-                    sp28->unk8 = func_8001EAD0(sp2E) * 80.0f;
+                    sp28->unk6 = -mathCosTbl13(sp2E) * 80.0f;
+                    sp28->unk8 = mathSinTbl13(sp2E) * 80.0f;
                     return;
                 }
-                sp28->unk6 = -func_8001EB64(sp2E) * 40.0f;
-                sp28->unk8 = func_8001EAD0(sp2E) * 40.0f;
+                sp28->unk6 = -mathCosTbl13(sp2E) * 40.0f;
+                sp28->unk8 = mathSinTbl13(sp2E) * 40.0f;
             }
         }
     }

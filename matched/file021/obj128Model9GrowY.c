@@ -5,7 +5,7 @@
 
 
 extern f64 D_80256FC0;
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void obj128Model9GrowXZ();
 
 void obj128Model9GrowY(obj128Model9GrowY_Struct1 *arg0, obj128Model9GrowY_Struct4 *arg1) {
@@ -20,6 +20,6 @@ void obj128Model9GrowY(obj128Model9GrowY_Struct1 *arg0, obj128Model9GrowY_Struct
         return;
     }
     arg0->unk92 = 0x14;
-    func_80020744(0x234);
+    sndPlay2(0x234);
     gobjSetMidProc((s32) arg0, obj128Model9GrowXZ);
 }

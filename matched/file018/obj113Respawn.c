@@ -11,7 +11,7 @@ struct obj113Respawn_Struct0 {
 };
 
 extern void obj113Destroy();
-extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 mapViewRemoveMarker(s32, s32, s32, s32, s32);
 extern s32 D_8025C6EC;
 extern s8 D_8025C6F8;
 extern s8 D_8025C6FA;
@@ -24,6 +24,6 @@ void obj113Respawn(void *arg0, s32 *arg1)
   D_8025C6FA = 0;
   D_8025C6EC = 0;
   ;
-  func_8013E5C4(*arg1, 0, ((struct obj113Respawn_Struct0 *) arg0)->unk24->unk2C + 4, ((struct obj113Respawn_Struct0 *) arg0)->unk24->unk2C + 8, ((struct obj113Respawn_Struct0 *) arg0)->unk24->unk2C + 0xC);
+  mapViewRemoveMarker(*arg1, 0, ((struct obj113Respawn_Struct0 *) arg0)->unk24->unk2C + 4, ((struct obj113Respawn_Struct0 *) arg0)->unk24->unk2C + 8, ((struct obj113Respawn_Struct0 *) arg0)->unk24->unk2C + 0xC);
   D_8025C704 = 1;
 }

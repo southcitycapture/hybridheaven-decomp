@@ -31,12 +31,12 @@ void battleCmdFreeComboMenu(battleCmdFreeComboMenu_Struct *arg0, s32 arg1) {
     if (arg0->unkA2 == 0 && battleCmdMoveCursor() == 0) {
         if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
             if (D_8023E3A4 != 2) {
-                func_80020744(0x300);
+                sndPlay2(0x300);
                 arg0->unkA2 = 1;
                 battleCmdBuildComboMenu((void *)arg0, arg1);
             }
         } else if (((p->unkC & 0x100) || (p->unk4 & 0x8000)) && arg0->unkA5 < 2) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
             t = arg0->unkA5;
             arg0->unkA2 = -1;
             arg0->unkA1 = 1;

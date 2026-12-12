@@ -11,7 +11,7 @@ struct battleGroundTechApproachSide_Obj2 {
     struct battleGroundTechApproachSide_Obj3 *unk2C;
 };
 
-extern u16 func_8001EF38(f32, f32);
+extern u16 mathAtan2Tbl13(f32, f32);
 extern u8 D_8023C280[];
 
 typedef struct battleWalkDirMotion_StructState {
@@ -36,7 +36,7 @@ s32 battleWalkDirMotion(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4)
     s16 angle;
 
     state = (arg0 == D_801BBCCC) ? (battleWalkDirMotion_StructState *) D_801BC03C : (battleWalkDirMotion_StructState *) D_801BC3D8;
-    angle = (s32)((u32)(u16)(func_8001EF38(arg2, arg3) - (*(struct battleGroundTechApproachSide_Obj2 **) arg1)->unk2C->unk12) << 16) >> 16;
+    angle = (s32)((u32)(u16)(mathAtan2Tbl13(arg2, arg3) - (*(struct battleGroundTechApproachSide_Obj2 **) arg1)->unk2C->unk12) << 16) >> 16;
     sector = (0x1FFF & (s16)(u16)((s16)angle + 0x200)) / 1024;
     result = (u16)sector;
     if (state->mode == 3) {

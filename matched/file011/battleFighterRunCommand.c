@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -22,8 +22,8 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern s32 func_80011258(s32 *, u16 *);
-extern s32 func_800113D0();
+extern s32 motionClearLoop(s32 *, u16 *);
+extern s32 motionClearHold();
 struct battleFighterDefenceSettle_StructM {
     u8 pad0[0x12];
     s16 unk12;
@@ -37,7 +37,7 @@ typedef struct {
     u8 pad0[0xE];
     u16 unkE;
     u8 pad10[0x12];
-    u16 unk22;      /* func_80011258/func_800113D0 take its address as their u16 * */
+    u16 unk22;      /* motionClearLoop/motionClearHold take its address as their u16 * */
 } battleFighterRunCommand_StructData;
 typedef struct {
     u8 pad0[0x2];
@@ -95,11 +95,11 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
     void *vec;
     battleFighterRunCommand_Struct68 *stats;
 
-    p =arg0 == D_801BBBF0.unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
-    other = arg0 != D_801BBBF0.unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
+    p =arg0 == gGameWork.unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
+    other = arg0 != gGameWork.unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
     data = A->unk5C;
-    if (D_801BBBF0.unk1031 == 15) return;
-    if (D_801BBBF0.unk1031 == 5) {
+    if (gGameWork.unk1031 == 15) return;
+    if (gGameWork.unk1031 == 5) {
         p->flags = p->saved;
         p->flags38 = p->saved38;
         p->flags.bytes.low1 = 0;
@@ -129,7 +129,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
         p->flags.bytes.top3 = 0;
         p->unk312 = 0;
     }
-    if (*(u16 *)((u8 *)&D_801BBBF0 + 0x2C) == 10) {
+    if (*(u16 *)((u8 *)&gGameWork + 0x2C) == 10) {
       stats = A->unk68;
       if (stats->unk2 & 1) {
         if (p->state == 0 && p->hp >= 150 && p->mp >= 30 &&
@@ -212,8 +212,8 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
     case 13:
     case 17:
         vec = &data->unk22;
-        func_80011258(arg1, vec);
-        func_800113D0(arg1, vec);
+        motionClearLoop(arg1, vec);
+        motionClearHold(arg1, vec);
         gobjSetMidProc(arg0, battleFighterDefenceSettle);
         return;
     case 19:
@@ -236,8 +236,8 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
             return;
         }
         vec = &data->unk22;
-        func_80011258(arg1, vec);
-        func_800113D0(arg1, vec);
+        motionClearLoop(arg1, vec);
+        motionClearHold(arg1, vec);
         gobjSetMidProc(arg0, battleFighterDefenceSettle);
         return;
     }

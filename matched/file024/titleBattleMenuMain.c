@@ -22,7 +22,7 @@ void titleBattleMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CEE10);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CEE10);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C56B8);
     }
@@ -35,7 +35,7 @@ void titleBattleMenuMain(s32 arg0, s32 arg1) {
 case0:
         joyResetRepeat(0);
         sndPlay(10);
-        func_8012FE50(20, 190, 1, 1, 0);
+        roomRequestChange(20, 190, 1, 1, 0);
         gobjSetMidProc(arg0, titleBattleVsIdle);
         return;
 case1:

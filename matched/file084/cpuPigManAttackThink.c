@@ -47,11 +47,11 @@ struct cpuPigManAttackThink_StructC {
     u32 f11:2;
     u32 rest:19;
 };
-extern struct cpuPigManAttackThink_StructG D_801BBBF0;
+extern struct cpuPigManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038D8D8[];
 
 #define B struct cpuPigManAttackThink_StructB
@@ -61,32 +61,32 @@ void cpuPigManAttackThink(struct cpuPigManAttackThink_StructA *arg0, s32 arg1) {
     B *a3;
     B *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (B *)&D_801BC03C : (B *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (B *)D_801BC3D8 : (B *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (B *)&D_801BC03C : (B *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (B *)D_801BC3D8 : (B *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if (a3->request || D_801BBBF0.unk1031 == 6) {
+    if (a3->request || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D8D8;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
     }
-    if (D_801BBBF0.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 1)) {
+    if (gGameWork.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 1)) {
         CALL();
         return;
     }
-    if (D_801BBBF0.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
+    if (gGameWork.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
         CALL();
         return;

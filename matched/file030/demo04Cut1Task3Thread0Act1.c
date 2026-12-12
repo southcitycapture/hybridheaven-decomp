@@ -28,8 +28,8 @@ s32 demo04Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(HANDLE, func_8038D830 + 0x5C);
     }
     gobjCollectDobjs(HANDLE);
-    func_8012C89C(HANDLE, 0, 0x48A, 0);
-    func_8012C89C(HANDLE, 1, 0x2D2, 0);
+    objSetDobjKindModel(HANDLE, 0, 0x48A, 0);
+    objSetDobjKindModel(HANDLE, 1, 0x2D2, 0);
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = -42.0f;

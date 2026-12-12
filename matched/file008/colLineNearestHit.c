@@ -16,7 +16,7 @@ struct roomGetAreaRoomCode_StructC {
     u8 pad6[0x4A];
     struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern struct roomGetAreaRoomCode_StructC gGameWork;
 typedef struct colLineTestTree_StructNode {
     u8 type;
     u8 pad1[3];
@@ -75,11 +75,11 @@ typedef struct colLineNearestHit_StructQuery {
     f32 t, n0, n1, n2;
     u8 tail[4];
 } colLineNearestHit_StructQuery;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_801BBF68;
 extern f32 D_801BBF6C;
-/* D_801BBBF0 with its full layout (context.h only declares the first 0x54 bytes). */
+/* gGameWork with its full layout (context.h only declares the first 0x54 bytes). */
 extern colLineNearestHit_StructState B_801BBBF0;
 #define G B_801BBBF0
 #define obj ((colLineNearestHit_StructObject *)item->f24)
@@ -168,14 +168,14 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 
                         angle = -rx;
                         q.node = item->f74;
-                        sx = func_8001EAD0(angle);
-                        cx = func_8001EB64(angle);
+                        sx = mathSinTbl13(angle);
+                        cx = mathCosTbl13(angle);
                         angle = -ry;
-                        sy = func_8001EAD0(angle);
-                        cy = func_8001EB64(angle);
+                        sy = mathSinTbl13(angle);
+                        cy = mathCosTbl13(angle);
                         angle = -rz;
-                        sz = func_8001EAD0(angle);
-                        cz = func_8001EB64(angle);
+                        sz = mathSinTbl13(angle);
+                        cz = mathCosTbl13(angle);
                         m00 = cz * cy;
                         m22 = cy * cx;
                         m01 = -sz * cy;
@@ -198,12 +198,12 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
                             if (q.t < nearest) {
 
                                 nearest = q.t;
-                                sx = func_8001EAD0(rx);
-                                cx = func_8001EB64(rx);
-                                sy = func_8001EAD0(ry);
-                                cy = func_8001EB64(ry);
-                                sz = func_8001EAD0(rz);
-                                cz = func_8001EB64(rz);
+                                sx = mathSinTbl13(rx);
+                                cx = mathCosTbl13(rx);
+                                sy = mathSinTbl13(ry);
+                                cy = mathCosTbl13(ry);
+                                sz = mathSinTbl13(rz);
+                                cz = mathCosTbl13(rz);
                                 m00 = sx * cy;
                                 m22 = cy * cx;
                                 m01 = cy * cz;
@@ -266,14 +266,14 @@ s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 
                             angle = -rx;
                             q.node = item->f74;
-                            sx = func_8001EAD0(angle);
-                            cx = func_8001EB64(angle);
+                            sx = mathSinTbl13(angle);
+                            cx = mathCosTbl13(angle);
                             angle = -ry;
-                            sy = func_8001EAD0(angle);
-                            cy = func_8001EB64(angle);
+                            sy = mathSinTbl13(angle);
+                            cy = mathCosTbl13(angle);
                             angle = -rz;
-                            sz = func_8001EAD0(angle);
-                            cz = func_8001EB64(angle);
+                            sz = mathSinTbl13(angle);
+                            cz = mathCosTbl13(angle);
                             m00 = cz * cy;
                             m22 = cy * cx;
                             m01 = -sz * cy;

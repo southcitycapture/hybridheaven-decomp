@@ -58,7 +58,7 @@ void battleMiGoaDamage(s32 arg0, s32 arg1, u8 arg2) {
         b = (battleMiGoaDamage_Struct *)&D_801BC3D8;
     }
     p = ((battleMiGoaDamage_Struct2 *)arg0)->unk5C;
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     a->unk320 = arg2;
     a->b24 = 1;
     a->g = 0;
@@ -67,7 +67,7 @@ void battleMiGoaDamage(s32 arg0, s32 arg1, u8 arg2) {
     if (a->unk2 <= 0) {
         a->f1 = 1;
     }
-    func_80011198(arg1, p);
+    motionResetBlend(arg1, p);
     if (a->f1 != 0) {
         battleMiGoaKnockOut(arg0, arg1);
     } else {

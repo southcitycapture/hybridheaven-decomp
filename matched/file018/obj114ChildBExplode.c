@@ -21,7 +21,7 @@ extern struct obj114ChildAHit_StructTbl D_8025C728[];
 extern void gobjDestroy(void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 randInt(s32);
-extern s32 func_8012C89C(void *, s32, s32, s32);
+extern s32 objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct obj114ChildExplodeSound_StructNode {
     u8 pad[4];
     f32 x, y;
@@ -133,7 +133,7 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
     }
     if (arg0->unk94++ % 3 == 0) {
         i = arg0->unk96;
-        func_8012C89C(arg0, i, 3, 4);
+        objSetDobjKindModel(arg0, i, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, i * 0.010, 2, i);
         arg1[i]->unk30->unk24 = 0x60300;
         arg1[i]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
@@ -181,7 +181,7 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
             playerDamageRequestAngle(arg0->unk24->unk30->unk12, 2.0f, 2.0f, D_8025C7E2);
         }
         if (arg0->unk92 == 0x38) {
-            func_8012C89C(arg0, 5, 0x3D0, 0xB);
+            objSetDobjKindModel(arg0, 5, 0x3D0, 0xB);
             D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
             arg1[5]->unk30->unk24 = 0x80300;
             arg1[5]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;

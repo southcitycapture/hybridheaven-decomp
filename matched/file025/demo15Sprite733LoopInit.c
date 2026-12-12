@@ -51,7 +51,7 @@ void demo15Sprite733LoopInit(struct demo15Sprite733LoopInit_Arg *arg0, struct de
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;

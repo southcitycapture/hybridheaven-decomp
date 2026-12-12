@@ -6,8 +6,8 @@ typedef unsigned char u8;
 extern u8 D_80000000[];
 extern u8 D_80000300[];
 extern void efStartKindProc();
-extern void func_8012E584();
-extern void func_8012E654();
+extern void objCommonAft();
+extern void objCommonPre();
 extern void padWalkerInit();
 extern void playerFxGrowMain();
 extern void playerFxMain();
@@ -220,7 +220,7 @@ u32 D_801E14C8[0x1E] = {
     0xE2001E01, 0x00000001, 0xF9000000, 0x00000001,
     0xE3001201, 0x00002000, 0xE3001001, 0x00000000,
     0xDF000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)padWalkerInit, (u32)func_8012E654, 0x00000000,
+    (u32)objCommonPre, (u32)padWalkerInit, (u32)objCommonAft, 0x00000000,
     0x00000000, 0x00000000,
 };
 
@@ -483,13 +483,13 @@ u16 D_801E2048[0x14] = {
 };
 
 u32 D_801E2070[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)playerFxGrowMain,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)playerFxGrowMain,
+    (u32)objCommonAft,
 };
 
 u32 D_801E2084[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)playerFxMain,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)playerFxMain,
+    (u32)objCommonAft,
 };
 
 u32 D_801E2098[0x18] = {

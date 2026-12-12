@@ -17,8 +17,8 @@ typedef struct a05DemoPlayerAct2B_StructLocal {
     s16 e;
 } a05DemoPlayerAct2B_StructLocal;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 func_801C2FF8(void);
 extern void a05DemoPlayerAct3B();
 
@@ -28,8 +28,8 @@ void a05DemoPlayerAct2B(void *arg0, void *arg1) {
 
     obj = arg0;
     if (func_801C2FF8() != 0) {
-        loc.pos[0] = (func_8001EAD0(obj->unk9C) * 8.0f) + obj->unk90;
-        loc.pos[1] = (func_8001EB64(obj->unk9C) * 8.0f) + obj->unk98;
+        loc.pos[0] = (mathSinTbl13(obj->unk9C) * 8.0f) + obj->unk90;
+        loc.pos[1] = (mathCosTbl13(obj->unk9C) * 8.0f) + obj->unk98;
         loc.a = 0x1100;
         loc.b = 0x0168003E;
         loc.d = 0;

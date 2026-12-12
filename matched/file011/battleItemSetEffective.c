@@ -9,10 +9,10 @@ void battleItemSetEffective(u8 *arg0) {
     struct battleItemSetEffective_Struct *var_v0;
     u16 temp_v1;
 
-    if (arg0 == D_801BBBF0 + 0x44C) {
-        var_v0 = *(struct battleItemSetEffective_Struct **)(D_801BBBF0 + 0xEC);
+    if (arg0 == gGameWork + 0x44C) {
+        var_v0 = *(struct battleItemSetEffective_Struct **)(gGameWork + 0xEC);
     } else {
-        var_v0 = *(struct battleItemSetEffective_Struct **)(D_801BBBF0 + 0xDC);
+        var_v0 = *(struct battleItemSetEffective_Struct **)(gGameWork + 0xDC);
     }
     if (arg0[0x2D9] == 0x13) {
         temp_v1 = var_v0->unk36;

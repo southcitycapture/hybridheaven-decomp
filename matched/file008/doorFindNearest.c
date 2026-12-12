@@ -29,7 +29,7 @@ struct doorFindNearest_Struct_Result {
     float x, y, z;
     short angle, index;
 };
-extern unsigned char D_801BBBF0[];
+extern unsigned char gGameWork[];
 extern f32 D_801906E8;
 extern float func_8002FC20(float);
 
@@ -45,8 +45,8 @@ int doorFindNearest(float x, float y, float z, struct doorFindNearest_Struct_Res
     found = 0;
     best = 1000000000.0f;
     bestIndex = 0;
-    for (i = 0; i < ((struct doorFindNearest_Struct_Scene *)D_801BBBF0)->count; i++) {
-        object = ((struct doorFindNearest_Struct_Scene *)D_801BBBF0)->objects[i];
+    for (i = 0; i < ((struct doorFindNearest_Struct_Scene *)gGameWork)->count; i++) {
+        object = ((struct doorFindNearest_Struct_Scene *)gGameWork)->objects[i];
         loc = object->transform->location;
         dx = x < loc->x ? -(x - loc->x) : x - loc->x;
         dz = z < loc->z ? -(z - loc->z) : z - loc->z;

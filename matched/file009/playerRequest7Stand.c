@@ -28,7 +28,7 @@ typedef struct playerRequest3Init_StructB00 {
 #undef playerRequest7Stand_StructInner
 extern void gobjSetMidProc();
 extern playerRequest3Init_StructB00 D_801E0B00;
-extern s32 func_80010550();
+extern s32 motionPlay();
 extern void playerRequest7Run(void *arg0, s32 arg1);
 
 void playerRequest7Stand(struct playerRequest7Stand_Obj *arg0, s32 arg1) {
@@ -45,6 +45,6 @@ void playerRequest7Stand(struct playerRequest7Stand_Obj *arg0, s32 arg1) {
     D_801E0B00.unk6 = 0x1100;
     D_801E0B00.unk8 = 1.0f;
     temp_a1->unk78 = 1;
-    func_80010550(arg1, temp_a1, arg0, arg1);
+    motionPlay(arg1, temp_a1, arg0, arg1);
     gobjSetMidProc(arg0, &playerRequest7Run);
 }

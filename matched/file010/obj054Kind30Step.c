@@ -49,10 +49,10 @@ typedef struct {
     u8 pad23[0x30 - 0x23];
     obj054Kind30Step_Inner *unk30;
 } obj054Kind30Step_Outer;
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 extern u16 roomGetStartRoom(void);
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
-extern f32 func_801FD780(u8);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
+extern f32 obj054DamageForLevel(u8);
 s32 obj054Kind30Step(obj054Kind24Step_Struct *arg0, obj054Kind30Step_Outer **arg1) {
     s32 cnt;
     s32 hit;
@@ -68,8 +68,8 @@ s32 obj054Kind30Step(obj054Kind24Step_Struct *arg0, obj054Kind30Step_Outer **arg
             d = 3.0;
         }
         r = roomGetStartRoom();
-        hit = func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, d, arg0->unkA2, 1.0f, 1.0f,
-                            func_801FD780(arg0->unk91) * ((r / 10) * 15 + 5));
+        hit = obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, d, arg0->unkA2, 1.0f, 1.0f,
+                            obj054DamageForLevel(arg0->unk91) * ((r / 10) * 15 + 5));
         if (hit != 0) {
             fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 2);
         }
@@ -89,7 +89,7 @@ s32 obj054Kind30Step(obj054Kind24Step_Struct *arg0, obj054Kind30Step_Outer **arg
             return 0;
         }
     }
-    func_8012D918(arg0, 0x4B5, 1, 1, 0);
+    dobjSetSegFromKind(arg0, 0x4B5, 1, 1, 0);
     k = (0.0008);
     arg1[1]->unk30->unk18 += k;
     arg1[1]->unk30->unk1C += k;

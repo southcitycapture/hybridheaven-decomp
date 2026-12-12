@@ -19,7 +19,7 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -34,7 +34,7 @@ typedef struct battleCounterAttackPlay_Cur {
 extern battleCounterAttackPlay_Cur *D_8038CC64;
 extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
-extern void func_802237B0(void *, s32);
+extern void battleFighterSetCamFollow(void *, s32);
 void battleCounterAttackPlay(s32 arg0, s32 arg1);
 
 
@@ -66,7 +66,7 @@ typedef struct battleCounterAttackStart_StructGlobal {
 } battleCounterAttackStart_StructGlobal;
 struct battleGroundTechApproachSide_Obj1__battleCounterAttackIndex;
 extern s32 battleCounterAttackIndex(struct battleGroundTechApproachSide_Obj1__battleCounterAttackIndex *);
-extern s32 func_80231CEC(void *);
+extern s32 battleCountCommands(void *);
 extern battleCounterAttackPlay_Cur D_803872D0[];
 
 void battleCounterAttackStart(void *arg0, void *arg1) {
@@ -85,12 +85,12 @@ void battleCounterAttackStart(void *arg0, void *arg1) {
     selected = (object == player) ? (battleCounterAttackStart_StructState *)D_801BC03C : (battleCounterAttackStart_StructState *)D_801BC3D8;
     mode = 0;
     index = battleCounterAttackIndex((void *)object);
-    func_802237B0(object, 1);
+    battleFighterSetCamFollow(object, 1);
     D_8038CC64 = &D_803872D0[index];
     target->unk7C = D_8038CC64->unk8;
     target->unk80 = 2;
-    ((battleCounterAttackStart_StructGlobal *)&D_801BBBF0)->unk1030 ^= 1;
-    func_80231CEC(&D_801BBBF0);
+    ((battleCounterAttackStart_StructGlobal *)&gGameWork)->unk1030 ^= 1;
+    battleCountCommands(&gGameWork);
     selected->unk2DD = 1;
     selected->unk2D8 = 15;
     selected->unk32 = (selected->unk32 & 0xFF1F) | 0x40;

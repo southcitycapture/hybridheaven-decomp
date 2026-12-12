@@ -1,8 +1,8 @@
 #include "context.h"
 
 
-extern s32 func_8012CE9C();
-extern s32 func_80010550(s32, void *);
+extern s32 objMotionStep();
+extern s32 motionPlay(s32, void *);
 extern void obj033WaitFlags9And10();
 extern Vec3f D_80245DE0;
 
@@ -18,8 +18,8 @@ void obj033Enter(obj033ModelReady_Struct0 *arg0, s32 arg1) {
     if (temp_fv0 < 0.0f) {
         temp_v0->unk4 = temp_fv0 + 800.0f;
     }
-    if (func_8012CE9C(arg1, sp24, D_80245DE0, 10) == 0 &&
-        func_80010550(arg1, sp24) != 0) {
+    if (objMotionStep(arg1, sp24, D_80245DE0, 10) == 0 &&
+        motionPlay(arg1, sp24) != 0) {
         sp24->unk78 = 1;
         gobjSetMidProc((s32)arg0, obj033WaitFlags9And10);
     }

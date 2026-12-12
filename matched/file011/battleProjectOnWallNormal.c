@@ -14,18 +14,18 @@ void battleProjectOnWallNormal(f32 *arg0, f32 *arg1) {
     f32 a;
     f32 t;
 
-    s = D_8002FC20(((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C + ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364 * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364);
+    s = D_8002FC20(((battleProjectOnWallNormal_Struct *)&gGameWork)->unk35C * ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk35C + ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk364 * ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk364);
     d = s;
     if ((f64)s <= 0.0) {
         d = 1.0f;
     }
-    t = *arg0 * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C + *arg1 * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364;
+    t = *arg0 * ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk35C + *arg1 * ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk364;
     if (t < 0.0f) {
         a = -t;
     } else {
         a = t;
     }
     a = a / d;
-    *arg0 = (a * 1.0f * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C) / d;
-    *arg1 = (a * 1.0f * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364) / d;
+    *arg0 = (a * 1.0f * ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk35C) / d;
+    *arg1 = (a * 1.0f * ((battleProjectOnWallNormal_Struct *)&gGameWork)->unk364) / d;
 }

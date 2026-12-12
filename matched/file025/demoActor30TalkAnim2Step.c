@@ -1,6 +1,6 @@
 #include "common.h"
 u8 demoActor30TalkAnim2Step_bss_prefix[0x8];
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 
 
 typedef struct {
@@ -25,13 +25,13 @@ void demoActor30TalkAnim2Step(void *arg0) {
         if (k != 2) goto end;
         goto c2;
 c0:
-        func_8012D844(arg0, 0x30, 0);
+        objSetSeg9FromKind(arg0, 0x30, 0);
         goto end;
 c1:
-        func_8012D844(arg0, 0x30, 1);
+        objSetSeg9FromKind(arg0, 0x30, 1);
         goto end;
 c2:
-        func_8012D844(arg0, 0x30, 2);
+        objSetSeg9FromKind(arg0, 0x30, 2);
 end:
         D_801E1270 = D_801E1270 + 1;
         if (D_801E1270 >= 5) {

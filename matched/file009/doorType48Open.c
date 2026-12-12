@@ -24,13 +24,13 @@ s32 doorType48Open(doorType48Open_Struct *arg0, s32 arg1) {
     if (arg0->unk93 == 3) goto c3;
     return 1;
 c1:
-    arg0->unk24->unk30->unk4 += (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
-    arg0->unk24->unk30->unkC -= (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
-    p = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 += (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)gDoorKindTable[arg0->unk90].unk8;
+    arg0->unk24->unk30->unkC -= (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)gDoorKindTable[arg0->unk90].unk8;
+    p = &gDoorKindTable[arg0->unk90];
     t = (f64)arg0->unk94 + (f64)p->unk8;
     arg0->unk94 = t;
     if (p->unk6 <= t) {
-        if (doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+        if (doorWalkPlayerThrough(gGameWork.unk198, gGameWork.unk1A0) != 0) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -43,12 +43,12 @@ c2:
     }
     arg0->unk94 = arg0->unk94 + 1.0f;
     if (v != 0) {
-        if (func_80133A24(0x7A) != 0) {
+        if (evtFlagTest(0x7A) != 0) {
             doorStartPassCamera(arg0);
         }
     }
-    if (func_801C3B5C() == 4) {
-        func_801C2F0C(1, 0);
+    if (playerTakeReport() == 4) {
+        playerActStart(1, 0);
         if (arg0->unk91 & 1) {
             arg0->unk93 = 3;
             arg0->unk94 = 0.0f;
@@ -60,9 +60,9 @@ c2:
     }
     goto end;
 c3:
-    arg0->unk24->unk30->unk4 -= (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)*(f32 *)((u8 *)D_80182954 + arg0->unk90 * 0x14);
-    arg0->unk24->unk30->unkC += (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
-    p = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 -= (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)*(f32 *)((u8 *)D_80182954 + arg0->unk90 * 0x14);
+    arg0->unk24->unk30->unkC += (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)gDoorKindTable[arg0->unk90].unk8;
+    p = &gDoorKindTable[arg0->unk90];
     t = (f64)arg0->unk94 + (f64)p->unk8;
     arg0->unk94 = t;
     if (p->unk6 <= t) {

@@ -49,11 +49,11 @@ L2:
     if (1) goto end;
 L7:
     old = arg0->timer++;
-    func_8012CF8C(arg0, (u8 *)arg1[0]->inner + 0x40, 0xD2, D_80217CB0[arg0->timer % 6]);
+    kindGetSegAddr(arg0, (u8 *)arg1[0]->inner + 0x40, 0xD2, D_80217CB0[arg0->timer % 6]);
     if (old == 45) {
         fxPoolSpawn(arg0->x, arg0->y, arg0->z, 0.0f, 0.0f, 0.0f, 4);
         sndPlayAtRange(arg0->x, arg0->y, arg0->z, 400.0f, 0x3D2);
-        if (func_80150584() == 0 && func_801FD644(arg0->x, arg0->y, arg0->z, 20.0f, (s16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF, 3.0f, (0.4000000059604645f), 15)) {
+        if (doorIsPassing() == 0 && obj054HitPlayer(arg0->x, arg0->y, arg0->z, 20.0f, (s16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF, 3.0f, (0.4000000059604645f), 15)) {
             fxPoolSpawn(arg0->x, arg0->y, arg0->z, 0.0f, 0.0f, 0.0f, 2);
         }
     }

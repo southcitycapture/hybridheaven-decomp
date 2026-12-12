@@ -1,8 +1,8 @@
 #include "context.h"
 
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern struct camChangeToYaw_Struct0 *D_801BBCD8;
-extern void func_801178E4(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+extern void camDefaultEyeAt(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern const u8 D_80189558[];
 
 struct camChangeToDefault_Struct1 {
@@ -23,6 +23,6 @@ void camChangeToDefault(s32 arg0) {
     f32 sp54;
     f32 sp50;
 
-    func_801178E4(&sp64, &sp60, &sp5C, &sp58, &sp54, &sp50);
-    func_8011AAF4(D_80189558, 0xE6, arg0, 2, 1, 0.0f, sp64, sp60, sp5C, 0.0f, sp58, sp54, sp50, 0.0f, ((struct camChangeToDefault_Struct0 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
+    camDefaultEyeAt(&sp64, &sp60, &sp5C, &sp58, &sp54, &sp50);
+    camera_changeEX(D_80189558, 0xE6, arg0, 2, 1, 0.0f, sp64, sp60, sp5C, 0.0f, sp58, sp54, sp50, 0.0f, ((struct camChangeToDefault_Struct0 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
 }

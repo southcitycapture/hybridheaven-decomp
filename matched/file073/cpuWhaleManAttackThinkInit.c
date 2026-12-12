@@ -27,7 +27,7 @@ void cpuWhaleManAttackThinkInit(cpuWhaleManAttackThinkInit_Struct *arg0, void *a
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unk98 = 4;
     cpuWhaleManChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc((s32)arg0, cpuWhaleManAttackThink);

@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -22,7 +22,7 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern void func_8013A28C();
+extern void humanoidSetBodyMotion();
 struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
@@ -53,7 +53,7 @@ typedef struct {
     u8 pad60[0x68 - 0x60];
     battleFighterControl_Struct68 *unk68;
 } battleFighterControl_Actor;
-extern void *func_802256E4(s32, s32, s32);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 
 struct battleFighterStartStanceSwitch_Struct2C {
     u8 pad0[0x12];
@@ -69,7 +69,7 @@ struct battleFighterStartStanceSwitch_Dev {
     u8 pad1[0x232 - 0xE0];
     s16 unk232;
 };
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern void battleFighterStanceSwitch();
 
 void battleFighterStartStanceSwitch(battleFighterControl_Actor *arg0, struct battleFighterStartStanceSwitch_Struct0 **arg1)
@@ -87,7 +87,7 @@ void battleFighterStartStanceSwitch(battleFighterControl_Actor *arg0, struct bat
   f32 yaw;
   s16 *new_var;
   struct battleFighterTurnToOpponent_Struct sp24;
-  if (((s32) arg0) == ((struct battleFighterStartStanceSwitch_Dev *) (&D_801BBBF0))->unkDC)
+  if (((s32) arg0) == ((struct battleFighterStartStanceSwitch_Dev *) (&gGameWork))->unkDC)
   {
     t0 = &D_801BC03C;
   }
@@ -98,8 +98,8 @@ void battleFighterStartStanceSwitch(battleFighterControl_Actor *arg0, struct bat
   fa0 = (-p->unk6) / 20.0;
   fa1 = p->unk8 / 20.0;
   new_var = &sp46;
-  sp46 = ((s16) (0x2800 - ((struct battleFighterStartStanceSwitch_Dev *) (&D_801BBBF0))->unk232)) & 0x1FFF;
-  a0 = ((s16) (func_8001EF38(fa0, fa1) + (*new_var))) - (ang = (*arg1)->unk2C->unk12);
+  sp46 = ((s16) (0x2800 - ((struct battleFighterStartStanceSwitch_Dev *) (&gGameWork))->unk232)) & 0x1FFF;
+  a0 = ((s16) (mathAtan2Tbl13(fa0, fa1) + (*new_var))) - (ang = (*arg1)->unk2C->unk12);
   if (((a0 & 0x1000) ? ((a0 & 0x1FFF) - 0x2000) : (a0 & 0x1FFF)) < 0)
   {
     d = -((a0 & 0x1000) ? ((a0 & 0x1FFF) - 0x2000) : (a0 & 0x1FFF));
@@ -127,8 +127,8 @@ void battleFighterStartStanceSwitch(battleFighterControl_Actor *arg0, struct bat
     v0 = 0xA;
     r = v0;
   }
-  func_802256E4(&sp24, (s32) arg0, r & 0xFF);
-  func_8013A28C((s32) arg1, sp24);
+  battleFighterMotionRequestIdx(&sp24, (s32) arg0, r & 0xFF);
+  humanoidSetBodyMotion((s32) arg1, sp24);
   t0->unk32 = (t0->unk32 & 0xFF1F) | 0x20;
   gobjSetMidProc((s32) arg0, battleFighterStanceSwitch);
 }

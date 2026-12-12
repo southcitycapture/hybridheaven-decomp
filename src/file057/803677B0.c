@@ -18,7 +18,7 @@ u16 arg0;
     return (struct battleGrappleMoveLandByTech_Struct *)&D_80387010;
 }
 
-#define D_801BBBF0 D_801BBBF0__battleGrappleMoveBegin
+#define gGameWork gGameWork__battleGrappleMoveBegin
 #define D_801BC03C D_801BC03C__battleGrappleMoveBegin
 #define D_801BC3D8 D_801BC3D8__battleGrappleMoveBegin
 #define D_80387254 D_80387254__battleGrappleMoveBegin
@@ -48,7 +48,7 @@ extern void battleMotionCamStart(s32, f32);
 extern void battleGrappleMovePlay(s32, s32);
 void battleGrappleMoveAttempt(s32 arg0, s32 arg1);
 extern u8 D_80387254;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern struct battleGrappleMoveLandByTech_Struct D_801BC03C;
 extern struct battleGrappleMoveLandByTech_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32, void *);
@@ -58,17 +58,17 @@ void battleGrappleMoveBegin(s32 arg0, s32 arg1) {
     battleGrappleMoveBegin_Struct *v1;
     battleGrappleMoveBegin_Struct *v0;
 
-    if (arg0 != *(s32 *)(D_801BBBF0 + 0xDC)) {
-        other = *(s32 *)(D_801BBBF0 + 0xDC);
+    if (arg0 != *(s32 *)(gGameWork + 0xDC)) {
+        other = *(s32 *)(gGameWork + 0xDC);
     } else {
-        other = *(s32 *)(D_801BBBF0 + 0xEC);
+        other = *(s32 *)(gGameWork + 0xEC);
     }
-    if (arg0 == *(s32 *)(D_801BBBF0 + 0xDC)) {
+    if (arg0 == *(s32 *)(gGameWork + 0xDC)) {
         v1 = (battleGrappleMoveBegin_Struct *)&D_801BC03C;
     } else {
         v1 = (battleGrappleMoveBegin_Struct *)&D_801BC3D8;
     }
-    if (arg0 != *(s32 *)(D_801BBBF0 + 0xDC)) {
+    if (arg0 != *(s32 *)(gGameWork + 0xDC)) {
         v0 = (battleGrappleMoveBegin_Struct *)&D_801BC03C;
     } else {
         v0 = (battleGrappleMoveBegin_Struct *)&D_801BC3D8;
@@ -85,7 +85,7 @@ void battleGrappleMoveBegin(s32 arg0, s32 arg1) {
     gobjSetMidProc(arg0, battleGrappleMoveAttempt);
     gobjSetMidProc(other, battleGrappleMoveAttempt);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef D_80387254
@@ -94,24 +94,24 @@ void battleGrappleMoveBegin(s32 arg0, s32 arg1) {
 #undef battleGrappleMoveAttempt
 #undef battleMotionCamStart
 
-#define D_8008DA88 D_8008DA88__battleGrappleMoveStart
+#define gProcDobjs gProcDobjs__battleGrappleMoveStart
 #define gTechTable gTechTable__battleGrappleMoveStart
-#define D_801BBBF0 D_801BBBF0__battleGrappleMoveStart
+#define gGameWork gGameWork__battleGrappleMoveStart
 #define D_801BC03C D_801BC03C__battleGrappleMoveStart
 #define D_801BC3D8 D_801BC3D8__battleGrappleMoveStart
 #define D_80387254 D_80387254__battleGrappleMoveStart
 #define gobjSetMidProc gobjSetMidProc__battleGrappleMoveStart
 #define gobjCollectDobjs gobjCollectDobjs__battleGrappleMoveStart
-#define func_8000E634 func_8000E634__battleGrappleMoveStart
-#define func_800112B0 func_800112B0__battleGrappleMoveStart
+#define motionGetLength motionGetLength__battleGrappleMoveStart
+#define motionSetReverse motionSetReverse__battleGrappleMoveStart
 #define battleGrappleMoveFind battleGrappleMoveFind__battleGrappleMoveStart
 #define battleGrappleMovePartnerWait battleGrappleMovePartnerWait__battleGrappleMoveStart
 #define battleGrappleMoveWaitStep battleGrappleMoveWaitStep__battleGrappleMoveStart
 #define battleGrappleMoveWaitStep_Struct battleGrappleMoveWaitStep_Struct__battleGrappleMoveStart
 #define battleGrappleAvoidWall battleGrappleAvoidWall__battleGrappleMoveStart
 #define battleGrappleMoveLandByTech_Struct battleGrappleMoveLandByTech_Struct__battleGrappleMoveStart
-extern u8 D_8008DA88[];
-extern u8 D_801BBBF0[];
+extern u8 gProcDobjs[];
+extern u8 gGameWork[];
 typedef struct battleGrappleMoveLandByTech_Struct {
     u8 pad0;
     u8 unk1;
@@ -125,8 +125,8 @@ extern struct battleGrappleMoveLandByTech_Struct D_801BC3D8;
 extern u8 D_80387254;
 extern void gobjSetMidProc(s32, void *);
 s32 gobjCollectDobjs();
-extern s32 func_8000E634(void *);
-extern void func_800112B0(s32, void *);
+extern s32 motionGetLength(void *);
+extern void motionSetReverse(s32, void *);
 battleGrappleMoveLandByTech_Struct *battleGrappleMoveFind(u8);
 void battleGrappleMovePartnerWait(s32 arg0, s32 arg1);
 typedef struct battleGrappleMoveWaitStep_Struct {
@@ -188,7 +188,7 @@ typedef struct battleGrappleMoveStart_Globals {
     battleGrappleMoveWaitStep_Struct *unkEC;
 } battleGrappleMoveStart_Globals;
 
-#define GL ((battleGrappleMoveStart_Globals *)D_801BBBF0)
+#define GL ((battleGrappleMoveStart_Globals *)gGameWork)
 
 extern u8 gTechTable[];
 
@@ -201,8 +201,8 @@ void battleGrappleMoveStart(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) {
     battleGrappleMoveStart_Record *rec;
     s32 t;
     battleGrappleMoveStart_Copy *copy;
-extern void func_80011198();
-extern s32 func_80011258(s32 *, u16 *);
+extern void motionResetBlend();
+extern s32 motionClearLoop(s32 *, u16 *);
 
     if (arg0 != GL->unkDC) {
         other = (s32)GL->unkDC;
@@ -243,7 +243,7 @@ extern s32 func_80011258(s32 *, u16 *);
     }
     v1->unk2FA = 0;
     a3->unk2FA = 0;
-    func_80011198(arg1, (s32)sub);
+    motionResetBlend(arg1, (s32)sub);
     sub->unk7C = rec->unkC;
     v1->unk32 = 0;
     a3->unk30 = 1;
@@ -264,14 +264,14 @@ extern s32 func_80011258(s32 *, u16 *);
     case 0x19000A3:
     case 0x19000A4:
     case 0x19000A5:
-        func_80011258(arg1, &copy->unk6);
+        motionClearLoop(arg1, &copy->unk6);
         gobjCollectDobjs(other);
-        func_80011258(D_8008DA88, &otherSub->unk1C.unk6);
+        motionClearLoop(gProcDobjs, &otherSub->unk1C.unk6);
         gobjCollectDobjs((s32)arg0);
-        if ((s32)copy->unk4 < (func_8000E634(copy) / 2)) {
-            func_800112B0(arg1, &copy->unk6);
+        if ((s32)copy->unk4 < (motionGetLength(copy) / 2)) {
+            motionSetReverse(arg1, &copy->unk6);
             gobjCollectDobjs(other);
-            func_800112B0((s32)D_8008DA88, &otherSub->unk1C.unk6);
+            motionSetReverse((s32)gProcDobjs, &otherSub->unk1C.unk6);
             gobjCollectDobjs((s32)arg0);
         }
         gobjSetMidProc((s32)arg0, battleGrappleMoveWaitStep);
@@ -283,16 +283,16 @@ extern s32 func_80011258(s32 *, u16 *);
     }
 }
 #undef GL
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gTechTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef D_80387254
 #undef gobjSetMidProc
 #undef gobjCollectDobjs
-#undef func_8000E634
-#undef func_800112B0
+#undef motionGetLength
+#undef motionSetReverse
 #undef battleGrappleMoveFind
 #undef battleGrappleMovePartnerWait
 #undef battleGrappleMoveWaitStep
@@ -314,12 +314,12 @@ typedef struct battleGrappleMoveWaitStep_Struct {
     s32 unk5C;
 } battleGrappleMoveWaitStep_Struct;
 
-extern u8 D_801BBBF0[];
-extern u8 D_8008DA88[];
+extern u8 gGameWork[];
+extern u8 gProcDobjs[];
 
 s32 gobjCollectDobjs();
-s32 func_80010550(void *, s32);
-extern void func_802237B0();
+s32 motionPlay(void *, s32);
+extern void battleFighterSetCamFollow();
 void battleGrappleAlign(void *, s32);
 void battleGrappleAvoidWall(void *, void *);
 
@@ -328,19 +328,19 @@ void battleGrappleMoveWaitStep(battleGrappleMoveWaitStep_Struct *arg0, void *arg
     s32 sp28;
     s32 sp24;
 
-    if (arg0 != *(battleGrappleMoveWaitStep_Struct **)(D_801BBBF0 + 0xDC)) {
-        var_a2 = *(battleGrappleMoveWaitStep_Struct **)(D_801BBBF0 + 0xDC);
+    if (arg0 != *(battleGrappleMoveWaitStep_Struct **)(gGameWork + 0xDC)) {
+        var_a2 = *(battleGrappleMoveWaitStep_Struct **)(gGameWork + 0xDC);
     } else {
-        var_a2 = *(battleGrappleMoveWaitStep_Struct **)(D_801BBBF0 + 0xEC);
+        var_a2 = *(battleGrappleMoveWaitStep_Struct **)(gGameWork + 0xEC);
     }
     sp28 = arg0->unk5C;
     sp24 = var_a2->unk5C;
-    func_802237B0(arg0, 1, var_a2);
-    func_802237B0(var_a2, 1);
+    battleFighterSetCamFollow(arg0, 1, var_a2);
+    battleFighterSetCamFollow(var_a2, 1);
     gobjCollectDobjs(var_a2);
-    func_80010550(D_8008DA88, sp24);
+    motionPlay(gProcDobjs, sp24);
     gobjCollectDobjs(arg0);
-    if (func_80010550(arg1, sp28) != 0) {
+    if (motionPlay(arg1, sp28) != 0) {
         battleGrappleAlign(arg0, 0);
         battleGrappleAvoidWall(arg0, arg1);
     }
@@ -368,9 +368,9 @@ void *battleRotateOffsetXZ(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 
 #define D_801BC03C D_801BC03C__battleGrappleWallProbe
 #define D_801BC3D8 D_801BC3D8__battleGrappleWallProbe
-#define func_8001EAD0 func_8001EAD0__battleGrappleWallProbe
-#define func_8001EB64 func_8001EB64__battleGrappleWallProbe
-#define func_8010843C func_8010843C__battleGrappleWallProbe
+#define mathSinTbl13 mathSinTbl13__battleGrappleWallProbe
+#define mathCosTbl13 mathCosTbl13__battleGrappleWallProbe
+#define colLineTest colLineTest__battleGrappleWallProbe
 #define battleRotateOffsetXZ battleRotateOffsetXZ__battleGrappleWallProbe
 #define battleGrappleMoveLandByTech_Struct battleGrappleMoveLandByTech_Struct__battleGrappleWallProbe
 #define battleGrappleWallProbe battleGrappleWallProbe_decl
@@ -414,12 +414,12 @@ typedef struct battleGrappleWallProbe_StructE {
     u32 unk38:1;
     u32 pad38b:28;
 } battleGrappleWallProbe_StructE;
-extern f32 func_8001EAD0();
-extern f32 func_8001EB64(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13();
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern void *battleRotateOffsetXZ(void *, f32, f32, f32, f32);
 
-#define HIT(s) (func_8010843C(s->unk4, s->unk8, s->unkC, s->unk4 + sp54.x, s->unk8, s->unkC + sp54.z) != 0)
+#define HIT(s) (colLineTest(s->unk4, s->unk8, s->unkC, s->unk4 + sp54.x, s->unk8, s->unkC + sp54.z) != 0)
 
 u8 battleGrappleWallProbe(arg0)
 s32 arg0;
@@ -434,11 +434,11 @@ s32 arg0;
     battleGrappleWallProbe_StructC *s1;
     u8 r;
 
-    cur = (s32)((battleGrappleWallProbe_StructD *)D_801BBBF0)->unkDC;
+    cur = (s32)((battleGrappleWallProbe_StructD *)gGameWork)->unkDC;
     if (arg0 != cur) {
         other = (battleGrappleWallProbe_StructA *)cur;
     } else {
-        other = ((battleGrappleWallProbe_StructD *)D_801BBBF0)->unkEC;
+        other = ((battleGrappleWallProbe_StructD *)gGameWork)->unkEC;
     }
     if (arg0 == cur) {
         sp70 = (battleGrappleWallProbe_StructE *)&D_801BC03C;
@@ -447,8 +447,8 @@ s32 arg0;
     }
     s0 = ((battleGrappleWallProbe_StructA *)arg0)->unk24->unk2C;
     s1 = other->unk24->unk2C;
-    sp64 = func_8001EAD0(s0->unk12, arg0, D_801BBBF0);
-    sp60 = func_8001EB64(s0->unk12);
+    sp64 = mathSinTbl13(s0->unk12, arg0, gGameWork);
+    sp60 = mathCosTbl13(s0->unk12);
     r = 0;
     battleRotateOffsetXZ(&sp54, 0.0f, -20.0f, sp64, sp60);
     if (HIT(s0)) {
@@ -475,9 +475,9 @@ s32 arg0;
 #undef HIT
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8010843C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef colLineTest
 #undef battleRotateOffsetXZ
 #undef battleGrappleMoveLandByTech_Struct
 
@@ -486,7 +486,7 @@ s32 arg0;
 #define D_801BC3D8 D_801BC3D8__battleGrappleAvoidWall
 #define D_80387254 D_80387254__battleGrappleAvoidWall
 #define gobjSetMidProc gobjSetMidProc__battleGrappleAvoidWall
-#define func_80225664 func_80225664__battleGrappleAvoidWall
+#define battleFighterMotionRequest battleFighterMotionRequest__battleGrappleAvoidWall
 #define battleGrappleWallProbe battleGrappleWallProbe__battleGrappleAvoidWall
 #define battleGrappleMoveLandByTech_Struct battleGrappleMoveLandByTech_Struct__battleGrappleAvoidWall
 typedef struct battleGrappleMoveLandByTech_Struct {
@@ -518,7 +518,7 @@ typedef struct battleGrappleAvoidWall_Tmp {
     s32 b;
     s32 c;
 } battleGrappleAvoidWall_Tmp;
-extern void *func_80225664(void *, s32, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 extern void D_8013A28C(s32, battleGrappleAvoidWall_Tmp);
 extern u8 battleGrappleWallProbe(s32, battleGrappleAvoidWall_Struct *);
 
@@ -530,12 +530,12 @@ void battleGrappleAvoidWall(void *arg0, void *arg1) {
     u8 r;
     battleGrappleAvoidWall_Tmp tmp;
 
-    if ((s32)arg0 != *(s32 *)(D_801BBBF0 + 0xDC)) {
-        other = *(s32 *)(D_801BBBF0 + 0xDC);
+    if ((s32)arg0 != *(s32 *)(gGameWork + 0xDC)) {
+        other = *(s32 *)(gGameWork + 0xDC);
     } else {
-        other = *(s32 *)(D_801BBBF0 + 0xEC);
+        other = *(s32 *)(gGameWork + 0xEC);
     }
-    if ((s32)arg0 == *(s32 *)(D_801BBBF0 + 0xDC)) {
+    if ((s32)arg0 == *(s32 *)(gGameWork + 0xDC)) {
         s = (battleGrappleAvoidWall_Struct *)&D_801BC03C;
     } else {
         s = (battleGrappleAvoidWall_Struct *)&D_801BC3D8;
@@ -572,12 +572,12 @@ void battleGrappleAvoidWall(void *arg0, void *arg1) {
         lo = 0x01900086;
         hi = 0x01900087;
     }
-    func_80225664(&tmp, (s32)arg0, lo);
+    battleFighterMotionRequest(&tmp, (s32)arg0, lo);
     D_8013A28C((s32)arg1, tmp);
     gobjSetMidProc((s32)arg0, battleGrappleMoveWaitStep);
     gobjCollectDobjs(other);
-    func_80225664(&tmp, other, hi);
-    D_8013A28C((s32)D_8008DA88, tmp);
+    battleFighterMotionRequest(&tmp, other, hi);
+    D_8013A28C((s32)gProcDobjs, tmp);
     gobjCollectDobjs(arg0);
     gobjSetMidProc(other, battleGrappleMovePartnerWait);
 }
@@ -586,7 +586,7 @@ void battleGrappleAvoidWall(void *arg0, void *arg1) {
 #undef D_801BC3D8
 #undef D_80387254
 #undef gobjSetMidProc
-#undef func_80225664
+#undef battleFighterMotionRequest
 #undef battleGrappleWallProbe
 #undef battleGrappleMoveLandByTech_Struct
 
@@ -597,19 +597,19 @@ typedef struct battleGrappleMoveImpact_Struct {
     s32 unk8;
 } battleGrappleMoveImpact_Struct;
 
-extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_802254F8(s32, s32, s32);
-void func_802266CC(s32, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern s32 battleFighterRumblePlay(s32, s32, s32);
+void battleOpponentPlaySound(s32, u16);
 extern void battleStrikeHitEffect();
 
 void battleGrappleMoveImpact(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4, u16 arg5) {
     battleGrappleMoveImpact_Struct sp1C;
 
     ((u8 *)arg3)[0x2FA] = 1;
-    func_8013A334(&sp1C, arg1, arg2, arg4);
+    humanoidGetNodePos(&sp1C, arg1, arg2, arg4);
     battleStrikeHitEffect(arg0, sp1C);
-    func_802266CC(arg0, arg5);
-    func_802254F8(arg0, 0x14, 4);
+    battleOpponentPlaySound(arg0, arg5);
+    battleFighterRumblePlay(arg0, 0x14, 4);
 }
 
 
@@ -617,10 +617,10 @@ void battleGrappleMoveImpactHeavy(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 
     battleGrappleMoveImpact_Struct sp1C;
 
     ((u8 *)arg3)[0x2FA] = 1;
-    func_8013A334(&sp1C, arg1, arg2, arg4);
+    humanoidGetNodePos(&sp1C, arg1, arg2, arg4);
     battleStrikeHitEffect(arg0, sp1C);
-    func_802266CC(arg0, 0x3BB);
-    func_802254F8(arg0, 0xF, 6);
+    battleOpponentPlaySound(arg0, 0x3BB);
+    battleFighterRumblePlay(arg0, 0xF, 6);
 }
 
 #define D_80011590 D_80011590__battleGrappleMovePlay
@@ -631,9 +631,9 @@ void battleGrappleMoveImpactHeavy(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 
 #define D_80224E00 D_80224E00__battleGrappleMovePlay
 #define D_803677B0 D_803677B0__battleGrappleMovePlay
 #define gobjSetMidProc gobjSetMidProc__battleGrappleMovePlay
-#define func_8013A334 func_8013A334__battleGrappleMovePlay
+#define humanoidGetNodePos humanoidGetNodePos__battleGrappleMovePlay
 #define modelPlayVoiceResetExtra modelPlayVoiceResetExtra__battleGrappleMovePlay
-#define func_802264D0 func_802264D0__battleGrappleMovePlay
+#define battleFighterPlaySound battleFighterPlaySound__battleGrappleMovePlay
 #define battleStrikeReturn battleStrikeReturn__battleGrappleMovePlay
 #define battleGrappleMoveImpact battleGrappleMoveImpact__battleGrappleMovePlay
 #define battleGrappleMoveImpact_Struct battleGrappleMoveImpact_Struct__battleGrappleMovePlay
@@ -661,7 +661,7 @@ typedef struct battleGrappleMoveImpact_Struct {
     s32 unk4;
     s32 unk8;
 } battleGrappleMoveImpact_Struct;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void battleStrikeReturn();
 void battleGrappleMoveImpact(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4, u16 arg5);
 void battleGrappleMoveImpactHeavy(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
@@ -719,7 +719,7 @@ typedef struct battleGrappleMovePlay_Glob { u8 pad0[0xDC]; s32 unkDC; u8 padE0[0
 typedef struct battleGrappleMovePlay_StructRot { u8 pad[0x12]; s16 angle; } battleGrappleMovePlay_StructRot;
 typedef struct battleGrappleMovePlay_StructNode { u8 pad[0x2C]; battleGrappleMovePlay_StructRot *rot; } battleGrappleMovePlay_StructNode;
 extern void battleHitPatternEffect();
-extern void func_802264D0(s32, s32);
+extern void battleFighterPlaySound(s32, s32);
 extern void battleMultiHitAdvance(s32, s32);
 extern void battleSlamImpactEffect(s32, s32);
 extern void modelPlayVoiceResetExtra(s32, s32, s32);
@@ -741,24 +741,24 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
     battleGrappleMoveImpact_Struct *pos;
     s32 id;
 
-    if (arg0 != ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC) {
-        other = ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC) {
+        other = ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC;
     } else {
-        other = ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkEC;
+        other = ((battleGrappleMovePlay_Glob *)gGameWork)->unkEC;
     }
     state = ((battleGrappleMovePlay_StructActor *)arg0)->state;
     otherstate = ((battleGrappleMovePlay_StructActor *)other)->state;
-    if (arg0 == ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC) {
         work = (battleGrappleMovePlay_StructWork *)&D_801BC03C;
     } else {
         work = (battleGrappleMovePlay_StructWork *)&D_801BC3D8;
     }
-    if (arg0 != ((battleGrappleMovePlay_Glob *)D_801BBBF0)->unkDC) {
+    if (arg0 != ((battleGrappleMovePlay_Glob *)gGameWork)->unkDC) {
         ow = (battleGrappleMovePlay_StructWork *)&D_801BC03C;
     } else {
         ow = (battleGrappleMovePlay_StructWork *)&D_801BC3D8;
     }
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     if (work->active == 1) {
         data = (battleGrappleMovePlay_StructData *)D_803677B0(ow->id);
         if (state->busy == 0) {
@@ -773,8 +773,8 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                     if (otherstate->anim == 0x190008D || otherstate->anim == 0x190008E) {
                         work->flag2FA = 1;
                         battleHitPatternEffect(arg0, ow->pos, 2);
-                        func_802264D0(other, 0x3B4);
-                        func_802254F8(arg0, 10, 6);
+                        battleFighterPlaySound(other, 0x3B4);
+                        battleFighterRumblePlay(arg0, 10, 6);
                         if (otherstate->anim == 0x190008D) {
                             battleMultiHitAdvance(arg0, arg1);
                         }
@@ -807,15 +807,15 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                 case 0x4F:
                     work->flag2FA = 1;
                     battleHitPatternEffect(arg0, ow->pos, 3);
-                    func_802264D0(other, 0x3B8);
-                    func_802254F8(arg0, 10, 7);
+                    battleFighterPlaySound(other, 0x3B8);
+                    battleFighterRumblePlay(arg0, 10, 7);
                     modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 default:
                     work->flag2FA = 1;
                     battleSlamImpactEffect(arg0, arg1);
                     battleLandingThud((battleLandingThud_StructActor *)arg0, arg1, 1);
-                    func_802254F8(arg0, 30, 5);
+                    battleFighterRumblePlay(arg0, 30, 5);
                     modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 }
@@ -824,7 +824,7 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                 work->flag2F8 = 1;
                 battleSlamImpactEffect(arg0, arg1);
                 battleLandingThud((battleLandingThud_StructActor *)arg0, arg1, 0);
-                func_802254F8(arg0, 20, 3);
+                battleFighterRumblePlay(arg0, 20, 3);
                 modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if (state->anim == 0x1900116 && state->frame == D_80011590(0x19)) {
                 battleGrappleMoveImpactHeavy(arg0, arg1, (s32)state, work, 6);
@@ -861,7 +861,7 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
         }
         pos = &work->pos;
         if (work->id == 0x4D) {
-            func_8013A334(pos, arg1, (s32)state, work->side == 3 ? 0x11 : 0xE);
+            humanoidGetNodePos(pos, arg1, (s32)state, work->side == 3 ? 0x11 : 0xE);
             if (state->anim == 0x190008E && D_80011590(2) == state->frame) {
                 modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
@@ -870,7 +870,7 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
                 modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
         } else if (work->id == 0x4F) {
-            func_8013A334(pos, arg1, (s32)state, work->side == 3 ? 8 : 11);
+            humanoidGetNodePos(pos, arg1, (s32)state, work->side == 3 ? 8 : 11);
             if (state->frame == D_80011590(((battleGrappleMovePlay_StructData *)D_803677B0(work->id))->u.h.id2)) {
                 modelPlayVoiceResetExtra(arg0, arg1, 4);
             }
@@ -913,9 +913,9 @@ void battleGrappleMovePlay(s32 arg0, s32 arg1) {
 #undef D_80224E00
 #undef D_803677B0
 #undef gobjSetMidProc
-#undef func_8013A334
+#undef humanoidGetNodePos
 #undef modelPlayVoiceResetExtra
-#undef func_802264D0
+#undef battleFighterPlaySound
 #undef battleStrikeReturn
 #undef battleGrappleMoveImpact
 #undef battleGrappleMoveImpact_Struct
@@ -936,8 +936,8 @@ typedef struct battleGrappleMoveLand_StructV { s32 pad0; u8 pad4[0x2C]; u32 pad3
 typedef struct battleGrappleMoveLand_Obj { u8 pad[0x12]; s16 unk12; } battleGrappleMoveLand_Obj;
 extern battleGrappleMoveLand_Struct D_80387258;
 extern battleGrappleMoveLand_S16 D_80387264;
-extern void func_80224E00();
-extern void *func_802256E4(s32, s32, s32);
+extern void battleFighterRotateHitBox();
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 extern void battleStrikeReturn();
 extern s32 D_801BBCCC;
 extern struct battleGrappleMoveLandByTech_Struct D_801BC03C;
@@ -950,7 +950,7 @@ void battleGrappleMoveGetUp(s32 arg0, s32 arg1);
 #define D_801BC3D8 D_801BC3D8__battleGrappleMoveLand_56b53470
 #define D_80387258 D_80387258__battleGrappleMoveLand_56b53470
 #define D_80387264 D_80387264__battleGrappleMoveLand_56b53470
-#define func_8013A28C func_8013A28C__battleGrappleMoveLand_56b53470
+#define humanoidSetBodyMotion humanoidSetBodyMotion__battleGrappleMoveLand_56b53470
 #define battleGrappleMoveWaitStep_Struct battleGrappleMoveWaitStep_Struct__battleGrappleMoveLand_56b53470
 #define battleGrappleMoveLand_Obj battleGrappleMoveLand_Obj__battleGrappleMoveLand_56b53470
 #define battleGrappleMoveLand_S16 battleGrappleMoveLand_S16__battleGrappleMoveLand_56b53470
@@ -969,7 +969,7 @@ typedef struct battleGrappleMoveLandByTech_Struct {
 extern struct battleGrappleMoveLandByTech_Struct D_801BC03C;
 extern struct battleGrappleMoveLandByTech_Struct D_801BC3D8;
 typedef struct battleGrappleMoveLand_Struct { s32 a; s32 b; s32 c; } battleGrappleMoveLand_Struct;
-extern void func_8013A28C(s32, battleGrappleMoveLand_Struct);
+extern void humanoidSetBodyMotion(s32, battleGrappleMoveLand_Struct);
 typedef struct battleGrappleMoveWaitStep_Struct {
     u8 pad[0x5C];
     s32 unk5C;
@@ -1014,10 +1014,10 @@ u8 arg3;
     }
     (*(DObj **)arg1)->ndata->rotY += a1;
     (*(DObj **)arg1)->ndata->rotY &= 0x1FFF;
-    func_80224E00(arg0, a1, arg2);
+    battleFighterRotateHitBox(arg0, a1, arg2);
     v->g = arg3;
     if (v->g == 0) {
-        func_802256E4(&sp40, arg0, 0);
+        battleFighterMotionRequestIdx(&sp40, arg0, 0);
     } else {
         *(s32 *)&sp40 = sp30.w[v->g];
         if (v->f == 3) {
@@ -1026,8 +1026,8 @@ u8 arg3;
     }
     dst = &sp54->unk1C;
     *dst = sp40;
-    func_8013A28C(arg1, *dst);
-    func_80010550((void *)arg1, (s32)sp54);
+    humanoidSetBodyMotion(arg1, *dst);
+    motionPlay((void *)arg1, (s32)sp54);
     if (v->g == 0) {
         gobjSetMidProc(arg0, battleStrikeReturn);
         return;
@@ -1039,7 +1039,7 @@ u8 arg3;
 #undef D_801BC3D8
 #undef D_80387258
 #undef D_80387264
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef battleGrappleMoveWaitStep_Struct
 #undef battleGrappleMoveLand_Obj
 #undef battleGrappleMoveLand_S16
@@ -1097,7 +1097,7 @@ typedef struct battleGrappleMoveGetUp_Struct {
     u8 unk2FA;
 } battleGrappleMoveGetUp_Struct;
 
-extern void func_80225540();
+extern void battleFighterRumbleStop();
 extern void battleGetUpStart(s32, s32);
 extern void battleFighterDownWaitEnd();
 extern void battleStandUp();
@@ -1116,7 +1116,7 @@ void battleGrappleMoveGetUp(s32 arg0, s32 arg1) {
     } else {
         var_v1 = (battleGrappleMoveGetUp_Struct *) &D_801BC3D8;
     }
-    func_80225540();
+    battleFighterRumbleStop();
     if ((var_v0->unk2 <= 0) || (((var_v0->unk30 * 2) >> 0x1E) != 0)) {
         if (((var_v0->unk30 * 2) >> 0x1E) == 0) {
             *(u8 *) &var_v0->unk30 = (u8) ((*(u8 *) &var_v0->unk30 & 0xFF9F) | 0x20);
@@ -1142,9 +1142,9 @@ typedef struct battleGrappleMoveAttempt_Struct {
 } battleGrappleMoveAttempt_Struct;
 extern f64 D_8038AD60;
 extern s32 func_801DB6B8();
-extern s32 func_8000E634(void *);
-extern s32 func_80011590(s32);
-extern void func_800112B0(s32, void *);
+extern s32 motionGetLength(void *);
+extern s32 motionScaleFrames(s32);
+extern void motionSetReverse(s32, void *);
 extern void battleGrappleMoveResolve();
 
 #define battleGrappleMoveAttempt_Struct battleGrappleMoveAttempt_Struct__battleGrappleMoveAttempt
@@ -1182,12 +1182,12 @@ void battleGrappleMoveAttempt(s32 arg0, s32 arg1) {
     if (a0 == 0x3C || a0 == 0x3B || a0 == 0x3D) {
         v1 = 0;
     } else if (a0 == 0x2B) {
-        v1 = func_80011590(10) & 0xFFFF;
+        v1 = motionScaleFrames(10) & 0xFFFF;
     } else {
-        v1 = (u32)((f64)(u32)func_8000E634(sp24->unk1C) * (0.15)) & 0xFFFF;
+        v1 = (u32)((f64)(u32)motionGetLength(sp24->unk1C) * (0.15)) & 0xFFFF;
     }
     if (v1 < sp24->unk20) {
-        func_800112B0(arg1, sp24->unk22);
+        motionSetReverse(arg1, sp24->unk22);
         gobjSetMidProc(arg0, battleGrappleMoveResolve);
     }
 }
@@ -1198,9 +1198,9 @@ void battleGrappleMoveAttempt(s32 arg0, s32 arg1) {
 #define D_801BC3D8 D_801BC3D8__battleGrappleMoveResolve
 #define D_803677B0 D_803677B0__battleGrappleMoveResolve
 #define D_80385650 D_80385650__battleGrappleMoveResolve
-#define func_8013A28C func_8013A28C__battleGrappleMoveResolve
-#define func_8022C0A0 func_8022C0A0__battleGrappleMoveResolve
-#define func_80231CEC func_80231CEC__battleGrappleMoveResolve
+#define humanoidSetBodyMotion humanoidSetBodyMotion__battleGrappleMoveResolve
+#define battleCommitCommandCost battleCommitCommandCost__battleGrappleMoveResolve
+#define battleCountCommands battleCountCommands__battleGrappleMoveResolve
 #define battleGrappleControl battleGrappleControl__battleGrappleMoveResolve
 #define battleGrappleBreak battleGrappleBreak__battleGrappleMoveResolve
 #define battleGrappleMoveWaitStep_Struct battleGrappleMoveWaitStep_Struct__battleGrappleMoveResolve
@@ -1219,7 +1219,7 @@ typedef struct battleGrappleMoveLandByTech_Struct {
 extern struct battleGrappleMoveLandByTech_Struct D_801BC03C;
 extern struct battleGrappleMoveLandByTech_Struct D_801BC3D8;
 typedef struct battleGrappleMoveLand_Struct { s32 a; s32 b; s32 c; } battleGrappleMoveLand_Struct;
-extern void func_8013A28C(s32, battleGrappleMoveLand_Struct);
+extern void humanoidSetBodyMotion(s32, battleGrappleMoveLand_Struct);
 typedef struct battleGrappleMoveWaitStep_Struct {
     u8 pad[0x5C];
     s32 unk5C;
@@ -1258,14 +1258,14 @@ typedef struct battleGrappleMoveResolve_StructRet {
     u8 pad[0xC];
     s32 unkC, unk10;
 } battleGrappleMoveResolve_StructRet;
-extern void func_8022C0A0(void);
-extern void func_80231CEC(void);
+extern void battleCommitCommandCost(void);
+extern void battleCountCommands(void);
 extern void battleGrappleBreak();
 extern u8 gTechTable[];
 extern battleGrappleMoveLand_Struct D_80385650;
 extern void battleGrappleControl();
 extern struct battleGrappleMoveLandByTech_Struct *D_803677B0(u8);
-#define G ((battleGrappleMoveResolve_StructG *)D_801BBBF0)
+#define G ((battleGrappleMoveResolve_StructG *)gGameWork)
 
 void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) {
     battleGrappleMoveWaitStep_Struct *o;
@@ -1282,13 +1282,13 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
     else b = (battleGrappleMoveResolve_StructSt *)&D_801BC3D8;
     sa = (battleGrappleMoveResolve_StructSub *)arg0->unk5C;
     sb = (battleGrappleMoveResolve_StructSub *)o->unk5C;
-    if (func_80010550((void *)arg1, (s32)sa) != 0 && a->b30_19 == 1) {
+    if (motionPlay((void *)arg1, (s32)sa) != 0 && a->b30_19 == 1) {
         if (a->unk2D8 == 0x10 && a->unk2DB != 0) {
             a->b30_19 = 0;
             b->b30_19 = 1;
             G->unk1030 ^= 1;
-            func_8022C0A0();
-            func_80231CEC();
+            battleCommitCommandCost();
+            battleCountCommands();
             a->unk2D8 = 2;
             a->unk2DD = 1;
             if (a->b38_3 == 1) {
@@ -1323,7 +1323,7 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
         t = &sa->v;
         *t = D_80385650;
         if (a->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
-        func_8013A28C(arg1, *t);
+        humanoidSetBodyMotion(arg1, *t);
         a->b30_7 = 0;
         a->b38_0 = 1;
         gobjSetMidProc((s32)arg0, battleGrappleControl);
@@ -1331,7 +1331,7 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
         t = &sb->v;
         if (b->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
         gobjCollectDobjs(o);
-        func_8013A28C((s32)D_8008DA88, *t);
+        humanoidSetBodyMotion((s32)gProcDobjs, *t);
         gobjCollectDobjs(arg0);
         b->b30_7 = 0;
         b->b38_0 = 1;
@@ -1344,9 +1344,9 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
 #undef D_801BC3D8
 #undef D_803677B0
 #undef D_80385650
-#undef func_8013A28C
-#undef func_8022C0A0
-#undef func_80231CEC
+#undef humanoidSetBodyMotion
+#undef battleCommitCommandCost
+#undef battleCountCommands
 #undef battleGrappleControl
 #undef battleGrappleBreak
 #undef battleGrappleMoveWaitStep_Struct
@@ -1402,7 +1402,7 @@ void battleLandingThud(battleLandingThud_StructActor *arg0, s32 arg1, u8 arg2) {
     if (value == 0xF6 || value == 0xF4 || value == 0xF5) {
         sndPlay(0x22E);
     }
-    func_802254F8((s32)arg0, (s16)(arg2 * 10 + 5), (u8)(arg2 * 2 + 1));
+    battleFighterRumblePlay((s32)arg0, (s16)(arg2 * 10 + 5), (u8)(arg2 * 2 + 1));
 }
 #undef D_80387274
 #undef battleLandingThud_StructActor

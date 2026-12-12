@@ -24,7 +24,7 @@ typedef struct playerRequest3Init_StructBBBF0 {
 
 extern void gobjSetMidProc();
 extern void playerRequest3Motion();
-extern playerRequest3Init_StructBBBF0 D_801BBBF0;
+extern playerRequest3Init_StructBBBF0 gGameWork;
 extern playerRequest3Init_StructB00 D_801E0B00;
 
 void playerRequest3Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
@@ -32,7 +32,7 @@ void playerRequest3Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
     playerRequest3Init_StructBBBF0 *src;
     playerRequest3Init_StructB00 *dst;
 
-    src = &D_801BBBF0;
+    src = &gGameWork;
     inner = arg0->unk5C;
     dst = &D_801E0B00;
     dst->unk4 = 0;

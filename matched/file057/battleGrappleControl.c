@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
@@ -60,8 +60,8 @@ typedef struct battleGrappleControl_StructG {
 #define b16 u30.h.b16
 #define hi u30.h.hi
 
-#define GG ((battleGrappleControl_StructG *)D_801BBBF0)
-extern void func_8022518C();
+#define GG ((battleGrappleControl_StructG *)gGameWork)
+extern void battleFighterDetectQuickStep();
 extern void battleFighterOpenAttackCommand();
 extern void battleGrappleStick();
 extern void battleGrappleIdle();
@@ -97,7 +97,7 @@ player_selected:
     if (c == 5 && !p->b31) {
         p->f56 = 0;
         if (!p->f4) {
-            func_8022518C(arg0);
+            battleFighterDetectQuickStep(arg0);
         } else {
             p->unk328 = 0;
         }

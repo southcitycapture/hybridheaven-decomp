@@ -15,7 +15,7 @@ typedef struct obj024ViewZoneUnload_Struct {
 extern void gobjDestroy(s32 arg0);
 
 void obj024ViewZoneUnload(s32 arg0, s32 arg1) {
-    obj024ViewZoneUnload_Struct *ptr = (obj024ViewZoneUnload_Struct *)&D_801BBBF0;
+    obj024ViewZoneUnload_Struct *ptr = (obj024ViewZoneUnload_Struct *)&gGameWork;
 
     ptr->unk29C = ptr->unk2A4;
     ptr->unk2A0 = ptr->unk2A8;

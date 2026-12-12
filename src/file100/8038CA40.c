@@ -87,7 +87,7 @@ void demoTalkUpdate(void) {
 #define demoTimerStop demoTimerStop__demoTalkStateWait
 #define demoTalkStartScript demoTalkStartScript__demoTalkStateWait
 #define demoTalkStateWait D_8038CC28
-extern void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1);
+extern void demoTalkStartScript(s32 arg0, struct msgStart_Struct *arg1);
 #undef demoTalkStateWait
 extern s32 demoTimerElapsed(s32, s32, f32);
 extern void demoTimerStop(s32, s32);
@@ -116,10 +116,10 @@ extern void demoTalkStartScript();
 #undef demoTalkStartScript
 
 
-s32 func_800178E8();
+s32 msgIsDone();
 
 s32 demoTalkStateRun(void) {
-    if (func_800178E8() != 0) {
+    if (msgIsDone() != 0) {
         D_8038E138 = 2;
         return 0;
     }
@@ -134,17 +134,17 @@ s32 demoTalkStateEnd(void) {
     return 1;
 }
 
-extern void func_800179B0();
+extern void msgStart();
 
-void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1) {
-    func_800179B0(arg0, arg1);
+void demoTalkStartScript(s32 arg0, struct msgStart_Struct *arg1) {
+    msgStart(arg0, arg1);
 }
 
 
 extern s16 D_801BBF42;
 
 void demoTalkStartScriptChoice0(void) {
-    func_800179B0();
+    msgStart();
     D_801BBF42 = 0;
     D_8038DB8C = 1;
 }
@@ -305,12 +305,12 @@ s32 demoTalkChoicePagesState0(void) {
     return 0;
 }
 
-#define func_8001791C func_8001791C__demoTalkChoicePagesState1
+#define msgChoiceMatches msgChoiceMatches__demoTalkChoicePagesState1
 
-s32 func_8001791C();                                /* extern */
+s32 msgChoiceMatches();                                /* extern */
 
 s32 demoTalkChoicePagesState1(void) {
-    if (func_8001791C() != 0) {
+    if (msgChoiceMatches() != 0) {
         if (D_8038DBE8 < ++D_8038DBE4) {
             D_8038DBE0 = 2;
             return 0;
@@ -319,7 +319,7 @@ s32 demoTalkChoicePagesState1(void) {
     }
     return 0;
 }
-#undef func_8001791C
+#undef msgChoiceMatches
 
 
 

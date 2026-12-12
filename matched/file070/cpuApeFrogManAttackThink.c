@@ -42,11 +42,11 @@ struct cpuApeFrogManAttackThink_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuApeFrogManAttackThink_StructG D_801BBBF0;
+extern struct cpuApeFrogManAttackThink_StructG gGameWork;
 extern u8 D_801BC3D8[];
 extern u8 D_801BC03C;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 struct cpuApeFrogManAttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -66,32 +66,32 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
     struct cpuApeFrogManChooseAttack_StructC *a3;
     struct cpuApeFrogManChooseAttack_StructB *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if (a3->request || (D_801BBBF0.unk1031 == 6)) {
+    if (a3->request || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = (void *)cpuApeFrogManAttackThink;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (D_801BBBF0.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
+    if (gGameWork.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (D_801BBBF0.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
+    if (gGameWork.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;

@@ -4,7 +4,7 @@
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
 extern void gobjDestroy();
-extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+extern void kindGetSegAddr(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 struct demo00Sprite170Main_Struct {
     u8 pad0[0x30];
     u8 *unk30;
@@ -30,7 +30,7 @@ void demo07Sprite1084Main(demo07Sprite1084Main_Struct *arg0, struct demo00Sprite
     switch (arg0->unkA8) {
     case 0:
         idx = arg0->unkB0++ % 3U;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0x43C, D_801DD16C[idx]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, 0x43C, D_801DD16C[idx]);
         if (arg0->unkB0 >= 4) {
             arg0->unkB0 = 0;
             if (++arg0->unkA9 >= arg0->unkAA) {
@@ -40,7 +40,7 @@ void demo07Sprite1084Main(demo07Sprite1084Main_Struct *arg0, struct demo00Sprite
         break;
     case 1:
         idx = arg0->unkB0++ % 3U;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0x43C, D_801DD178[idx]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, 0x43C, D_801DD178[idx]);
         if (arg0->unkB0 >= 4) {
             arg0->unkB0 = 0;
             if (++arg0->unkA9 >= arg0->unkAA) {
@@ -50,7 +50,7 @@ void demo07Sprite1084Main(demo07Sprite1084Main_Struct *arg0, struct demo00Sprite
         break;
     case 2:
         idx = arg0->unkB0++ % 3U;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0x43D, D_801DD184[idx]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, 0x43D, D_801DD184[idx]);
         if (arg0->unkB0 >= 4) {
             arg0->unkB0 = 0;
             if (++arg0->unkA9 >= arg0->unkAA) {

@@ -5,7 +5,7 @@ struct fadeEndHold_Struct {
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 extern void gobjSetMidProc(s32, void (*)(void));
 extern s32 gobjCollectDobjs(void *);
 typedef struct fadeInit_StructState {
@@ -39,7 +39,7 @@ extern void fadeHold(void *, struct fadeInStep_Struct **);
 extern u8 D_80044914;
 extern s16 D_8008934C;
 
-#define STATE (*(fadeInit_StructState *)&D_801BBBF0)
+#define STATE (*(fadeInit_StructState *)&gGameWork)
 
 void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1) {
     s32 temp_a0;

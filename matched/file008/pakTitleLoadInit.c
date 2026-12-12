@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void joySetRepeat(u32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800179B0(void *p);
+extern void msgStart(void *p);
 extern void pakDirClear(void *p);
 extern void pakLoadMenuDrawFrame(void);
 extern void pakDrawDirectory(s32 a0, s32 a1, void *p);
@@ -22,7 +22,7 @@ void pakTitleLoadInit(void) {
     gPakCursorLeft = 0;
     pakDirClear(gPakDir1);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_800179B0(D_801804F8);
+    msgStart(D_801804F8);
     pakLoadMenuDrawFrame();
     pakDrawDirectory(0, 0xFF, D_801BEB84);
 }

@@ -21,9 +21,9 @@ typedef struct battleMiGoaKnockOutPlay_StructS {
     u8 pad2F9[0x392 - 0x2F9];
     u8 unk392;
 } battleMiGoaKnockOutPlay_StructS;
-extern u16 func_80011590(s32);
+extern u16 motionScaleFrames(s32);
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
-extern void func_80226710(void *, s32, f32);
+extern void battlePlaySoundAtObj(void *, s32, f32);
 extern void battleSlamImpactEffect(void *, s32);
 extern u8 battleFighterDownWaitEnd[];
 
@@ -41,11 +41,11 @@ void battleMiGoaKnockOutPlay(battleMiGoaKnockOutPlay_StructA *arg0, s32 arg1) {
     s->unk392 = 0;
     p = &b->unk1C;
     if (b->unk80 == 0) {
-        if (p->unk0 == 0x0191009F && p->unk4 == func_80011590(1)) {
+        if (p->unk0 == 0x0191009F && p->unk4 == motionScaleFrames(1)) {
             modelPlayVoiceResetExtra(arg0, arg1, 2);
         } else if (p->unk0 == 0x019100A5) {
-            if (p->unk4 == func_80011590(1)) {
-                func_80226710(arg0, 0x262, 1.0f);
+            if (p->unk4 == motionScaleFrames(1)) {
+                battlePlaySoundAtObj(arg0, 0x262, 1.0f);
                 modelPlayVoiceResetExtra(arg0, arg1, 5);
                 s->unk2F8 = 3;
                 battleSlamImpactEffect(arg0, arg1);
@@ -53,7 +53,7 @@ void battleMiGoaKnockOutPlay(battleMiGoaKnockOutPlay_StructA *arg0, s32 arg1) {
         }
     }
     if (func_801DB6B8((s32)arg0, arg1, 0) != 0) {
-        func_80225540((s32)arg0);
+        battleFighterRumbleStop((s32)arg0);
         s->unk30 &= 0xFFFE;
         s->unk30 = (s->unk30 & 0x9F) | 0x20;
         gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);

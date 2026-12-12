@@ -1,6 +1,6 @@
 #include "context.h"
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 
 typedef struct cpuHornManAttackThinkInit_Struct {
     u8 pad0[0xC];
@@ -19,7 +19,7 @@ void cpuHornManAttackThinkInit(cpuHornManAttackThinkInit_Struct *arg0, void *arg
     void *var_a1;
     void *var_a2;
 
-    extern void func_80229500();
+    extern void battleCpuMoveReset();
 
     if (D_801BBCCC == arg0->unkC) {
         var_a1 = D_801BC03C;
@@ -31,7 +31,7 @@ void cpuHornManAttackThinkInit(cpuHornManAttackThinkInit_Struct *arg0, void *arg
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unk98 = 3;
     cpuHornManChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuHornManAttackThink);

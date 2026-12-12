@@ -290,6 +290,7 @@ extern u8 D_802596D0[];
 extern u8 D_8025A1C0[];
 extern u8 D_80388490[];
 extern void baseInitStage();
+extern void baseLoadStage();
 extern void baseSelectSetup();
 extern void battleVsP1ModelMain();
 extern void camEventMain();
@@ -413,18 +414,7 @@ extern void doorType86AfterOpen();
 extern void doorType86Setup();
 extern void doorType87Setup();
 extern void doorType88Setup();
-extern void func_80123934();
-extern void func_8012E584();
-extern void func_8012E5B0();
-extern void func_8012E654();
-extern void func_8012E6BC();
 extern void func_802408F0();
-extern void func_802475F0();
-extern void func_80248108();
-extern void func_80249854();
-extern void func_8024B758();
-extern void func_8024EACC();
-extern void func_80250F04();
 extern void fxParticleInit();
 extern void fxType0Init();
 extern void fxType1Init();
@@ -434,6 +424,8 @@ extern void fxType4Init();
 extern void fxType5Init();
 extern void fxType6Init();
 extern void fxType7Init();
+extern void humanoidAft();
+extern void humanoidPre();
 extern void itemHighlightMain();
 extern void itemMenuBattleInit();
 extern void itemMenuReleaseBattleKinds();
@@ -462,10 +454,18 @@ extern void obj042PlayBgm();
 extern void obj042PlayBgmAtDoor();
 extern void obj042SpawnItem();
 extern void obj042SpawnItemBox();
+extern void obj049Actor30Place();
 extern void obj052Init();
+extern void obj059WaitThenMessage();
+extern void obj060UnrefSwitchStep();
+extern void obj064PlayerAct5B();
+extern void obj076PlayerAct5Orbit();
+extern void obj114CamLine4C0();
 extern void obj149Init();
 extern void obj152Init();
 extern void obj160Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern void objDestructReleaseKindFiles();
 extern void pauseMenuInit();
 extern void pauseReleaseBg();
@@ -4939,7 +4939,7 @@ u32 gBaseInitStageDesc[0x5] = {
 };
 
 u32 gBaseLoadStageDesc[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80123934,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)baseLoadStage,
     0x00000000,
 };
 
@@ -4960,7 +4960,7 @@ u32 gRoomMarkerDesc[0x5] = {
 
 u32 gRoomMarkerPosDescs[0xA] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)roomMarkerIdle,
-    0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
+    0x00000000, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
     (u32)roomMarkerInitAtPos, 0x00000000,
 };
 
@@ -4971,11 +4971,11 @@ u32 D_80164EF0[0x10] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80164F30[0x4] = {
+u32 gNdataModelDobjDesc[0x4] = {
     0x00000000, 0x80000900, 0x10000006, (u32)D_80164EF0,
 };
 
-u32 D_80164F40[0x24] = {
+u32 gSdataModelDobjDesc[0x24] = {
     0x00000000, 0x80000900, 0x1000000C, (u32)D_80164EF0,
     0x00000000, (u32)D_8018CB48, (u32)D_8018CB50, (u32)D_8018CB58,
     (u32)D_8018CB60, (u32)D_8018CB68, (u32)D_8018CB70, (u32)D_8018CB78,
@@ -18973,14 +18973,14 @@ u32 D_80175478[0x6] = {
 };
 
 u32 gRoomTable[0x12C] = {
-    (u32)func_80249854, 0x80249864, 0x80249874, 0x80249884,
+    (u32)obj049Actor30Place, 0x80249864, 0x80249874, 0x80249884,
     0x80249894, 0x802498A4, 0x802498B4, 0x00000000,
     0x00000000, 0x00000000, 0x8024A19C, 0x8024A1AC,
     0x8024A1BC, 0x8024A1CC, 0x8024A1DC, 0x8024A1EC,
     0x8024A1FC, 0x8024A20C, 0x8024A21C, 0x8024A22C,
     0x80257FBC, 0x80257FCC, 0x80257FDC, 0x80257FEC,
     0x80257FFC, 0x8025800C, 0x8025801C, 0x8025802C,
-    0x8025803C, 0x00000000, (u32)func_8024EACC, 0x8024EADC,
+    0x8025803C, 0x00000000, (u32)obj064PlayerAct5B, 0x8024EADC,
     0x8024EAEC, 0x8024EAFC, 0x8024EB0C, 0x8024EB1C,
     0x8024EB2C, 0x8024EB3C, 0x8024EB4C, 0x00000000,
     0x8025C118, 0x8025C128, 0x8025C138, 0x8025C148,
@@ -19015,10 +19015,10 @@ u32 gRoomTable[0x12C] = {
     0x80245FD8, 0x80245FE8, 0x80245FF8, 0x80246008,
     0x80246A64, 0x80246A74, 0x80246A84, 0x80246A94,
     0x80246AA4, 0x80246AB4, 0x80246AC4, 0x80246AD4,
-    0x80246AE4, 0x80246AF4, (u32)func_802475F0, 0x80247600,
+    0x80246AE4, 0x80246AF4, (u32)obj114CamLine4C0, 0x80247600,
     0x80247610, 0x80247620, 0x80247630, 0x80247640,
     0x80247650, 0x80247660, 0x80247670, 0x80247680,
-    (u32)func_80248108, 0x80248118, 0x80248128, 0x80248138,
+    (u32)obj059WaitThenMessage, 0x80248118, 0x80248128, 0x80248138,
     (u32)D_80248148, 0x80248158, 0x80248168, 0x80248178,
     (u32)D_80248188, 0x80248198, (u32)D_80174CBC, (u32)D_80174CCC,
     (u32)D_80174CDC, (u32)D_80174CEC, (u32)D_80174CFC, (u32)D_80174D0C,
@@ -19092,48 +19092,48 @@ u16 gRoomStageKind[0x130] = {
 };
 
 u32 D_80175BA0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType0Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType0Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175BB4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType1Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType1Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175BC8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType2Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType2Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175BDC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType3Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType3Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175BF0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType4Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType4Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175C04[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType5Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType5Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175C18[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType6Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType6Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80175C2C[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType7Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxType7Init,
+    (u32)objCommonAft,
 };
 
 u32 gParticleDesc[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxParticleInit,
-    (u32)func_8012E654, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)fxParticleInit,
+    (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_80175C58[0x18] = {
@@ -19246,17 +19246,17 @@ u16 gColProbeTable[0x16] = {
 };
 
 u32 D_8017604C[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj001Main,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj001Main,
     0x00000000,
 };
 
 u32 D_80176060[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj003Main,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj003Main,
+    (u32)objCommonAft,
 };
 
 u32 D_80176074[0x7] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj002Main,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj002Main,
     0x00000000, 0x00000000, 0x00000000,
 };
 
@@ -19308,7 +19308,7 @@ u32 gPlacementTypeDescs[0xB8] = {
     0x00000000, 0x802459E0, 0x802459F4, 0x80245A08,
     0x80245A1C, 0x80248AA0, 0x80248AB4, 0x80248AC8,
     0x802429C0, 0x80250EA0, 0x80250EF0, 0x80250EB4,
-    0x80250EC8, 0x80250EDC, (u32)func_80250F04, 0x80250F18,
+    0x80250EC8, 0x80250EDC, (u32)obj076PlayerAct5Orbit, 0x80250F18,
     0x80250F2C, 0x80251100, 0x80251114, 0x80251128,
     0x8025113C, 0x80251150, 0x80251164, 0x80251178,
     (u32)D_8017ACCC, 0x8024FD60, 0x802503A0, (u32)D_8017ACB8,
@@ -19997,13 +19997,13 @@ u16 gMathAtanSteps[0x22] = {
 };
 
 u32 D_80178BF0[0x8] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj009Main,
-    (u32)func_8012E654, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj009Main,
+    (u32)objCommonAft, 0x00000000, 0x00000000, 0x00000000,
 };
 
 u32 D_80178C10[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj011Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj011Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80178C24[0xE] = {
@@ -20029,12 +20029,12 @@ u32 D_80178CA4[0x4] = {
 };
 
 u32 gWipeFadeDesc[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)wipeFadeInit,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)wipeFadeInit,
     0x00000000,
 };
 
 u32 gWipeStripsDesc[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)wipeStripsInit,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)wipeStripsInit,
     0x00000000, 0x00000000,
 };
 
@@ -20528,8 +20528,8 @@ u32 gFrameInterval[0x4] = {
 };
 
 u32 D_8017AAA0[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj023Init,
-    (u32)func_8012E654, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj023Init,
+    (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_8017AAB8[0x18] = {
@@ -20567,8 +20567,8 @@ u32 D_8017ABB8[0x16] = {
 };
 
 u32 D_8017AC10[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj024Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj024Init,
+    (u32)objCommonAft,
 };
 
 u32 gSignMessages[0x7] = {
@@ -20577,8 +20577,8 @@ u32 gSignMessages[0x7] = {
 };
 
 u32 D_8017AC40[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj160Init,
-    (u32)func_8012E654, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj160Init,
+    (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_8017AC58[0x18] = {
@@ -20591,13 +20591,13 @@ u32 D_8017AC58[0x18] = {
 };
 
 u32 D_8017ACB8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj152Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj152Init,
+    (u32)objCommonAft,
 };
 
 u32 D_8017ACCC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj149Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj149Init,
+    (u32)objCommonAft,
 };
 
 u32 gObj042Actions[0x4] = {
@@ -20909,8 +20909,8 @@ u32 D_8017BAD8[0x56] = {
 };
 
 u32 D_8017BC30[0x8] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj008Init,
-    (u32)func_8012E654, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj008Init,
+    (u32)objCommonAft, 0x00000000, 0x00000000, 0x00000000,
 };
 
 u32 D_8017BC50[0x2] = {
@@ -20976,7 +20976,7 @@ u32 D_8017BD74[0x7] = {
 };
 
 u32 D_8017BD90[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj027Main,
+    0x00000000, (u32)D_80000000, (u32)humanoidPre, (u32)obj027Main,
     0x00000000,
 };
 
@@ -20986,13 +20986,13 @@ u32 D_8017BDA4[0x5] = {
 };
 
 u32 D_8017BDB8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj029Main,
-    (u32)func_8012E6BC,
+    0x00000000, (u32)D_80000000, (u32)humanoidPre, (u32)obj029Main,
+    (u32)humanoidAft,
 };
 
 u32 D_8017BDCC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj030Main,
-    (u32)func_8012E6BC,
+    0x00000000, (u32)D_80000000, (u32)humanoidPre, (u32)obj030Main,
+    (u32)humanoidAft,
 };
 
 u32 D_8017BDE0[0x5] = {
@@ -21001,8 +21001,8 @@ u32 D_8017BDE0[0x5] = {
 };
 
 u32 D_8017BDF4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)modelBuildProc,
-    (u32)func_8012E6BC,
+    0x00000000, (u32)D_80000000, (u32)humanoidPre, (u32)modelBuildProc,
+    (u32)humanoidAft,
 };
 
 u32 D_8017BE08[0x5] = {
@@ -23799,7 +23799,7 @@ u32 gItemPreviewHiDobj[0x1] = {
 };
 
 u32 gPauseMenuDesc[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)pauseMenuInit,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)pauseMenuInit,
     0x00000000,
 };
 
@@ -23965,7 +23965,7 @@ u32 gDoorOpenProcs[0x59] = {
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenDoubleSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
-    (u32)doorType48Open, (u32)doorType49Open, (u32)doorOpenSlide, (u32)func_8024B758,
+    (u32)doorType48Open, (u32)doorType49Open, (u32)doorOpenSlide, (u32)obj060UnrefSwitchStep,
     (u32)doorOpenSlide, (u32)doorType53Open, (u32)doorType53Open, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
@@ -24009,18 +24009,18 @@ u32 gDoorArrivalProcs[0x1] = {
 };
 
 u32 D_80182698[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj013Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj013Init,
+    (u32)objCommonAft,
 };
 
 u32 gDoorFrontCamDesc[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)doorFrontCamInit,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)doorFrontCamInit,
+    (u32)objCommonAft,
 };
 
 u32 gDoorPassCamDesc[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)doorPassCamInit,
-    (u32)func_8012E654, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)doorPassCamInit,
+    (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_801826D8[0x2] = {
@@ -24218,7 +24218,7 @@ u32 D_80182938[0x5] = {
     0xFFFF0000,
 };
 
-u16 D_8018294C[0x2] = {
+u16 gDoorKindTable[0x2] = {
     0x8018, 0x27C0,
 };
 
@@ -24392,8 +24392,8 @@ u32 gMotionModelStateProcs[0x4] = {
 };
 
 u32 gMotionModelDesc[0x8] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)motionModelLoad,
-    (u32)func_8012E6BC, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)humanoidPre, (u32)motionModelLoad,
+    (u32)humanoidAft, 0x00000000, 0x00000000, 0x00000000,
 };
 
 u32 gRumbleMgrDesc[0x5] = {
@@ -24407,8 +24407,8 @@ u16 gRumblePatterns[0xE] = {
 };
 
 u32 D_80183350[0x8] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0,
-    (u32)func_8012E654, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)func_802408F0,
+    (u32)objCommonAft, 0x00000000, 0x00000000, 0x00000000,
 };
 
 u16 gDemoJoyFiles[0x4] = {

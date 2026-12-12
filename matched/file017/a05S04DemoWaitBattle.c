@@ -14,16 +14,16 @@ typedef struct a05S04DemoWaitBattle_StructObj {
 extern a05S04DemoWaitBattle_StructGlobal *D_8025DDB0;
 extern void a05S04DemoIdle(s32 arg0, s32 arg1);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80126944(void);
-extern s32 func_80133A24(u16);
+extern s32 battleIsActive(void);
+extern s32 evtFlagTest(u16);
 
 void a05S04DemoWaitBattle(a05S04DemoWaitBattle_StructObj *arg0, s32 arg1)
 {
-  if (func_80133A24(D_8025DDB0->unkA2) == 0)
+  if (evtFlagTest(D_8025DDB0->unkA2) == 0)
   {
     return;
   }
-  if (func_80126944() == 1)
+  if (battleIsActive() == 1)
   {
     return;
   }

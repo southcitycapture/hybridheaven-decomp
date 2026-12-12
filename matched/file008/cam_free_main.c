@@ -3,8 +3,8 @@
 extern s16 gCamFreeYaw;
 extern s16 gCamFreePitch;
 extern f32 gCamFreeDist;
-extern u8 D_801BBBF0[];
-s32 func_8001EF38(f32, f32);
+extern u8 gGameWork[];
+s32 mathAtan2Tbl13(f32, f32);
 f32 func_8002FC20(f32);
 void camFreeSmoothSwitch(s32 arg0, s32 arg1);
 extern void camFreeAnglesFromView(void);
@@ -19,12 +19,12 @@ extern const char D_80186024[];
 extern const char D_8018602C[];
 extern const char D_80186030[];
 extern const char D_80186034[];
-extern f32 func_8001EB64(s16);
-extern f32 func_8001EAD0(s16);
+extern f32 mathCosTbl13(s16);
+extern f32 mathSinTbl13(s16);
 extern s32 mathAcosTbl13(f32);
 extern void dbgPrintf(s32, s32, s32, char *, ...);
 extern void camUpFromRoll(s16, s16, s16, f32 *, f32 *, f32 *);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 
 typedef struct cam_free_main_StructData {
     u8 pad0[4]; f32 f4, f8, fC; u8 pad10[0xC];
@@ -40,7 +40,7 @@ typedef struct cam_free_main_StructGlobal {
 } cam_free_main_StructGlobal;
 typedef struct cam_free_main_StructChild { u8 pad0[0x22]; u8 b22; u8 pad23[0xD]; cam_free_main_StructData *p30; } cam_free_main_StructChild;
 typedef struct cam_free_main_StructArg { u8 pad0[4]; cam_free_main_StructChild *p4; } cam_free_main_StructArg;
-#define G ((cam_free_main_StructGlobal *)D_801BBBF0)
+#define G ((cam_free_main_StructGlobal *)gGameWork)
 #define P (G->pE8->p2C)
 #define DPRINT(args) ((void)(args))
 
@@ -87,26 +87,26 @@ void cam_free_main(s32 arg0, cam_free_main_StructArg *arg1) {
         if (-(2048.0f - 16.0f * speed) < gCamFreePitch) gCamFreePitch = (s32)(gCamFreePitch - 16.0f * speed);
     }
     if (G->h86 & 0x800) {
-        P->f30 += func_8001EB64(gCamFreeYaw) * speed;
-        P->f38 += func_8001EAD0(gCamFreeYaw) * speed;
+        P->f30 += mathCosTbl13(gCamFreeYaw) * speed;
+        P->f38 += mathSinTbl13(gCamFreeYaw) * speed;
     }
     if (G->h86 & 0x400) {
-        P->f30 += func_8001EB64(gCamFreeYaw + 0x1000) * speed;
-        P->f38 += func_8001EAD0(gCamFreeYaw + 0x1000) * speed;
+        P->f30 += mathCosTbl13(gCamFreeYaw + 0x1000) * speed;
+        P->f38 += mathSinTbl13(gCamFreeYaw + 0x1000) * speed;
     }
     if (G->h86 & 0x200) {
-        P->f30 += func_8001EB64(gCamFreeYaw - 0x800) * speed;
-        P->f38 += func_8001EAD0(gCamFreeYaw - 0x800) * speed;
+        P->f30 += mathCosTbl13(gCamFreeYaw - 0x800) * speed;
+        P->f38 += mathSinTbl13(gCamFreeYaw - 0x800) * speed;
     }
     if (G->h86 & 0x100) {
-        P->f30 += func_8001EB64(gCamFreeYaw + 0x800) * speed;
-        P->f38 += func_8001EAD0(gCamFreeYaw + 0x800) * speed;
+        P->f30 += mathCosTbl13(gCamFreeYaw + 0x800) * speed;
+        P->f38 += mathSinTbl13(gCamFreeYaw + 0x800) * speed;
     }
     if (G->h7E & 0x20) { P->f34 = (f64)P->f34 + (f64)speed; }
     if (G->h7E & 0x10) { P->f34 = (f64)P->f34 - (f64)speed; }
-    P->f3C = gCamFreeDist * func_8001EB64(gCamFreePitch) * func_8001EB64(gCamFreeYaw) + P->f30;
-    P->f40 = func_8001EAD0(gCamFreePitch) * gCamFreeDist + P->f34;
-    P->f44 = gCamFreeDist * func_8001EB64(gCamFreePitch) * func_8001EAD0(gCamFreeYaw) + P->f38;
+    P->f3C = gCamFreeDist * mathCosTbl13(gCamFreePitch) * mathCosTbl13(gCamFreeYaw) + P->f30;
+    P->f40 = mathSinTbl13(gCamFreePitch) * gCamFreeDist + P->f34;
+    P->f44 = gCamFreeDist * mathCosTbl13(gCamFreePitch) * mathSinTbl13(gCamFreeYaw) + P->f38;
     if (G->h80 & 0x400) {
         mode = (mode < 3) ? mode++ : 1;
         if (mode == 1) { DPRINT((mode)); } else if (mode == 2) { DPRINT((mode)); } else if (mode == 3) { DPRINT((mode)); } else if (mode == 4) { DPRINT((mode)); } else { DPRINT((mode)); }
@@ -145,11 +145,11 @@ void cam_free_main(s32 arg0, cam_free_main_StructArg *arg1) {
         DPRINT((hit ? D_8018602C : D_80186030));
     }
     if (hit != 0) {
-        if (func_8010843C(oldX, oldY, oldZ, P->f30, P->f34, P->f38) == 1) {
+        if (colLineTest(oldX, oldY, oldZ, P->f30, P->f34, P->f38) == 1) {
             P->f30 = G->f374; P->f34 = G->f378; P->f38 = G->f37C;
         }
     }
-    G->h232 = func_8001EF38(P->f44 - P->f38, P->f3C - P->f30);
+    G->h232 = mathAtan2Tbl13(P->f44 - P->f38, P->f3C - P->f30);
     if (G->h80 & 0x20) {
         DPRINT(((G->h80 & 0x10) ? D_8018602C : D_80186030));
     }

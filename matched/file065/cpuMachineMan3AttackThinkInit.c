@@ -7,7 +7,7 @@ struct cpuMachineMan3AttackThinkInit_Struct {
 };
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -27,7 +27,7 @@ void cpuMachineMan3AttackThinkInit(struct cpuMachineMan3AttackThinkInit_Struct *
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuMachineMan3ChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuMachineMan3AttackThink);
 }

@@ -45,10 +45,10 @@ struct obj055StartMessage_Ctx {
     s16 unk90;
     s16 unk92;
 };
-extern s32 func_80133A24(s32);
-extern void func_80133980(s32);
+extern s32 evtFlagTest(s32);
+extern void evtFlagSet(s32);
 extern s32 itemAddCount();
-extern void func_800179B0(s32);
+extern void msgStart(s32);
 extern s32 messengerTalkCamera(void *, s32);
 extern s16 D_801BBF42[];
 extern u8 D_801BBC06;
@@ -60,7 +60,7 @@ void obj055StartMessage(struct obj055StartMessage_Ctx *arg0, s32 arg1) {
 
     switch (arg0->unk38->unk10 >> 24) {
     case 1:
-        if (func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
+        if (evtFlagTest(arg0->unk38->unk14 & 0xFFFF) != 0) {
             if (messengerMotionStep(arg0, arg1, 3, arg0->unk38->unk10 & 0xFF) != 0) {
                 return;
             }
@@ -71,7 +71,7 @@ void obj055StartMessage(struct obj055StartMessage_Ctx *arg0, s32 arg1) {
     case 0:
     case 2:
         if ((arg0->unk38->unk14 & 0xFFFF) != 0) {
-            if (func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
+            if (evtFlagTest(arg0->unk38->unk14 & 0xFFFF) != 0) {
                 if (messengerMotionStep(arg0, arg1, 3, arg0->unk38->unk10 & 0xFF) != 0) {
                     return;
                 }
@@ -100,13 +100,13 @@ void obj055StartMessage(struct obj055StartMessage_Ctx *arg0, s32 arg1) {
 
     switch (arg0->unk38->unk10 >> 24) {
     case 1:
-        if (func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
+        if (evtFlagTest(arg0->unk38->unk14 & 0xFFFF) != 0) {
             D_801BBF42[0] = 0;
-            func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
+            msgStart(D_803884B8[arg0->unk38->unk14 >> 16]);
         } else {
             D_801BBF42[0] = 1;
-            func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
-            func_80133980(arg0->unk38->unk14 & 0xFFFF);
+            msgStart(D_803884B8[arg0->unk38->unk14 >> 16]);
+            evtFlagSet(arg0->unk38->unk14 & 0xFFFF);
             D_801BBC06 = 1;
             itemAddCount(0x27, 1);
             arg0->unk92 = 0x5A;
@@ -117,20 +117,20 @@ void obj055StartMessage(struct obj055StartMessage_Ctx *arg0, s32 arg1) {
     case 0:
     case 2:
         if ((arg0->unk38->unk14 & 0xFFFF) != 0) {
-            if (func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
+            if (evtFlagTest(arg0->unk38->unk14 & 0xFFFF) != 0) {
                 D_801BBF42[0] = 0;
-                func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
+                msgStart(D_803884B8[arg0->unk38->unk14 >> 16]);
             } else {
                 D_801BBF42[0] = 1;
-                func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
-                func_80133980(arg0->unk38->unk14 & 0xFFFF);
+                msgStart(D_803884B8[arg0->unk38->unk14 >> 16]);
+                evtFlagSet(arg0->unk38->unk14 & 0xFFFF);
             }
         } else if (arg0->unk90 != 0) {
             D_801BBF42[0] = 0;
-            func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
+            msgStart(D_803884B8[arg0->unk38->unk14 >> 16]);
         } else {
             D_801BBF42[0] = 1;
-            func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
+            msgStart(D_803884B8[arg0->unk38->unk14 >> 16]);
             arg0->unk90 = 1;
         }
         break;

@@ -2,7 +2,7 @@
 extern s16 D_801BBBF4;
 typedef s32 (*demoRunTaskActs_Fn)(s32, s32);
 extern s32 gDemoNumber;
-extern s32 func_8012FE50(s32, u16, s32, s32, s32);
+extern s32 roomRequestChange(s32, u16, s32, s32, s32);
 extern void (*gDemoTaskEndProcs[])(void);
 
 
@@ -13,7 +13,7 @@ void demoRequestExitRoom(void) {
     case 20:
     case 25:
     case 26:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
         return;
     case 4:
     case 9:
@@ -29,16 +29,16 @@ void demoRequestExitRoom(void) {
     case 23:
     case 24:
     case 27:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 6, 6, 2);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 6, 6, 2);
         return;
     case 7:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 6, 6, 0);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 6, 6, 0);
         return;
     case 8:
-        func_8012FE50(0x1D, *(u16 *)&D_801BBBF4, 6, 6, 2);
+        roomRequestChange(0x1D, *(u16 *)&D_801BBBF4, 6, 6, 2);
         return;
     default:
-        func_8012FE50(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
+        roomRequestChange(0xF, *(u16 *)&D_801BBBF4, 1, 6, 2);
         return;
     }
 }

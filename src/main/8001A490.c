@@ -151,7 +151,7 @@ typedef struct winUpdate_StructEnt {
 } winUpdate_StructEnt;
 
 extern u8 D_801BBF8E;
-extern s32 func_801302CC();
+extern s32 gfxIsHiResVariant1();
 
 #undef winUpdate
 #define D_8008EEA0 D_8008EEA0__winUpdate
@@ -225,7 +225,7 @@ void winUpdate(s32 arg0, winUpdate_StructObj **a1) {
         (*iter.arg1)->out->b7 = 0;
         return;
     }
-    if (func_801302CC() == 0) {
+    if (gfxIsHiResVariant1() == 0) {
         (*iter.arg1)->out->x = 0xC5;
         (*iter.arg1)->out->y = 0x8F;
         (*iter.arg1)->out->w0C = 0x50;
@@ -255,7 +255,7 @@ void winUpdate(s32 arg0, winUpdate_StructObj **a1) {
 
 #define va_arg(ap, type) (*(type *)((ap = (u8 *)(((u32)ap + 3) & ~3) + 4) - 4))
 
-void func_8001A804(u8 arg0, u8 *arg1, ...) {
+void winSet(u8 arg0, u8 *arg1, ...) {
     u8 *ap;
     s32 i;
     u8 c;
@@ -481,7 +481,7 @@ void msgLinesInit(s32 arg0, msgLinesInitCam_StructObj **arg1)
 #define msgLinesUpdate msgLinesUpdate__msgLinesInitCam
 #define msgLinesUpdate_Struct msgLinesUpdate_Struct__msgLinesInitCam
 #define msgLinesUpdate_StructSub msgLinesUpdate_StructSub__msgLinesInitCam
-#define func_8001B204_Ent func_8001B204_Ent__msgLinesInitCam
+#define msgPrintf_Ent msgPrintf_Ent__msgLinesInitCam
 #define fontIndexRowA1 fontIndexRowA1__msgLinesInitCam
 #define fontIndexRowA2 fontIndexRowA2__msgLinesInitCam
 #define fontIndexRowA3 fontIndexRowA3__msgLinesInitCam
@@ -499,7 +499,7 @@ extern u8 fontIndexRowA5(u8 arg0);
 #define fontIndexRowA4 fontIndexRowA4_pre
 #define fontIndexRowA5 fontIndexRowA5_pre
 extern u8 D_8008EF70[];
-typedef struct func_8001B204_Ent {
+typedef struct msgPrintf_Ent {
     u8 f0;
     u8 f1;
     s16 s2;
@@ -507,8 +507,8 @@ typedef struct func_8001B204_Ent {
     u16 s6;
     u8 b8;
     u8 pad[0x111];
-} func_8001B204_Ent;
-extern func_8001B204_Ent D_8008EF70__e[];
+} msgPrintf_Ent;
+extern msgPrintf_Ent D_8008EF70__e[];
 #define ENT D_8008EF70__e
 typedef struct msgLinesUpdate_StructSub {
     s16 unk0;
@@ -639,7 +639,7 @@ void msgLinesInitCam(s32 arg0, msgLinesInitCam_StructObj **arg1) {
 #undef msgLinesUpdate
 #undef msgLinesUpdate_Struct
 #undef msgLinesUpdate_StructSub
-#undef func_8001B204_Ent
+#undef msgPrintf_Ent
 #undef fontIndexRowA1
 #undef fontIndexRowA2
 #undef fontIndexRowA3
@@ -749,7 +749,7 @@ void *msgGetLine(s32 arg0) {
 
 
 
-void func_8001B194(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
+void msgSetLinePos(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     u8 *temp_v0;
 
     temp_v0 = D_8008EF70 + arg0 * 0x11A;
@@ -762,21 +762,21 @@ void func_8001B194(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     *(s16 *)(temp_v0 + 4) = arg2;
 }
 
-#define D_80044548 D_80044548__func_8001B204
-#define D_80044608 D_80044608__func_8001B204
-#define D_80044614 D_80044614__func_8001B204
-#define D_80090E48 D_80090E48__func_8001B204
-#define D_80090E49 D_80090E49__func_8001B204
-#define D_80090E4A D_80090E4A__func_8001B204
-#define D_80090E4B D_80090E4B__func_8001B204
-#define D_80090E4C D_80090E4C__func_8001B204
-#define D_80090E4D D_80090E4D__func_8001B204
-#define D_80090E4E D_80090E4E__func_8001B204
-#define D_80090E4F D_80090E4F__func_8001B204
-#define msgPutGlyph msgPutGlyph__func_8001B204
-#define msgPutGlyph_Struct msgPutGlyph_Struct__func_8001B204
-#define fmtDecimal fmtDecimal__func_8001B204
-#define fmtHex fmtHex__func_8001B204
+#define D_80044548 D_80044548__msgPrintf
+#define D_80044608 D_80044608__msgPrintf
+#define D_80044614 D_80044614__msgPrintf
+#define D_80090E48 D_80090E48__msgPrintf
+#define D_80090E49 D_80090E49__msgPrintf
+#define D_80090E4A D_80090E4A__msgPrintf
+#define D_80090E4B D_80090E4B__msgPrintf
+#define D_80090E4C D_80090E4C__msgPrintf
+#define D_80090E4D D_80090E4D__msgPrintf
+#define D_80090E4E D_80090E4E__msgPrintf
+#define D_80090E4F D_80090E4F__msgPrintf
+#define msgPutGlyph msgPutGlyph__msgPrintf
+#define msgPutGlyph_Struct msgPutGlyph_Struct__msgPrintf
+#define fmtDecimal fmtDecimal__msgPrintf
+#define fmtHex fmtHex__msgPrintf
 extern u8 D_80090E48;
 extern u8 D_80090E49;
 extern u8 D_80090E4A;
@@ -801,23 +801,23 @@ void fmtDecimal(s32 arg0, u8 arg1, s8 *arg2);
 void fmtHex(s32 arg0, u8 arg1, s8 *arg2);
 
 
-typedef struct func_8001B204_Tbl { u16 a[96]; } func_8001B204_Tbl;
-typedef struct func_8001B204_S10 { u8 b8; u8 b9; u16 a[4]; } func_8001B204_S10;
-typedef struct func_8001B204_S8 { u16 a[4]; } func_8001B204_S8;
-typedef struct func_8001B204_Ent {
+typedef struct msgPrintf_Tbl { u16 a[96]; } msgPrintf_Tbl;
+typedef struct msgPrintf_S10 { u8 b8; u8 b9; u16 a[4]; } msgPrintf_S10;
+typedef struct msgPrintf_S8 { u16 a[4]; } msgPrintf_S8;
+typedef struct msgPrintf_Ent {
     u8 f0;
     u8 f1;
     s16 s2;
     s16 s4;
     u16 s6;
-    func_8001B204_S10 hdr;          /* D_80044608's 10 bytes; its first byte is also stored alone */
-    func_8001B204_S8 cells[33];     /* 8 bytes per character: msgPutGlyph's record */
-} func_8001B204_Ent;
+    msgPrintf_S10 hdr;          /* D_80044608's 10 bytes; its first byte is also stored alone */
+    msgPrintf_S8 cells[33];     /* 8 bytes per character: msgPutGlyph's record */
+} msgPrintf_Ent;
 
-extern func_8001B204_Tbl D_80044548;
-extern func_8001B204_S10 D_80044608;
-extern func_8001B204_S8 D_80044614;
-extern func_8001B204_Ent D_8008EF70__e[];
+extern msgPrintf_Tbl D_80044548;
+extern msgPrintf_S10 D_80044608;
+extern msgPrintf_S8 D_80044614;
+extern msgPrintf_Ent D_8008EF70__e[];
 #define ENT D_8008EF70__e
 
 
@@ -839,7 +839,7 @@ extern func_8001B204_Ent D_8008EF70__e[];
         j++; \
     }
 
-s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
+s32 msgPrintf(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
     u8 *s;
     u8 *p;
     u8 c;
@@ -850,13 +850,13 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
     u16 ch;
     u8 buf[8];
     u8 sp133;
-    func_8001B204_Ent *e;
+    msgPrintf_Ent *e;
     u16 sp12A;
     u8 sp129;
     u8 *ap;
-    func_8001B204_Tbl tbl = D_80044548;
-    func_8001B204_S10 s58 = D_80044608;
-    func_8001B204_S8 s50 = D_80044614;
+    msgPrintf_Tbl tbl = D_80044548;
+    msgPrintf_S10 s58 = D_80044608;
+    msgPrintf_S8 s50 = D_80044614;
     
     if (arg0 >= 0x1C) return 0;
     D_80090E48 = 0;
@@ -1108,7 +1108,7 @@ extern struct fontLoadGlyph_StructA D_8004462C;
 extern u8 gFileLoaderBusy;
 extern u8 D_801077E0[];
 void dmaReadRom(s32, u8 *, u8);
-s32 func_8000511C(u16);
+s32 fileRomStart(u16);
 
 #define D_80044624 D_80044624__fontLoadGlyph
 #define D_8004462C D_8004462C__fontLoadGlyph
@@ -1129,7 +1129,7 @@ void fontLoadGlyph(u8 arg0, u16 arg1) {
     sp2C = D_80044624;
     sp20 = D_8004462C;
     gFileLoaderBusy = 1;
-    dmaReadRom(func_8000511C(sp20.d[arg0]) + sp2C.d[arg0] * (arg1 >> 1), D_801077E0, sp2C.d[arg0]);
+    dmaReadRom(fileRomStart(sp20.d[arg0]) + sp2C.d[arg0] * (arg1 >> 1), D_801077E0, sp2C.d[arg0]);
     for (; i--;) {
         /* Wait for the countdown to expire. */
         continue;
@@ -2085,12 +2085,12 @@ typedef struct fadeInit_StructState {
     u8 unk164;
 } fadeInit_StructState;
 struct fadeInStep_Struct;
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 void fadeHold(void *arg0, struct fadeInStep_Struct **arg1);
 #define fadeOutStep fadeOutStep__decl2369
 void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1);
 void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1);
-#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+#define S4C0 (*(fadeInit_StructState *)&gGameWork)
 typedef struct fadeInit_StructRect {
     s16 x, y, w, h;
     u8 r, g, b, a;
@@ -2126,7 +2126,7 @@ typedef struct fadeInit_Bits {
 #undef sp3C
 #undef sp3E
 #define D_800448F4 D_800448F4__fadeInit
-#define D_801BBBF0 D_801BBBF0__fadeInit
+#define gGameWork gGameWork__fadeInit
 #define fadeInit_Bits fadeInit_Bits__fadeInit
 #define fadeInit_StructDraw fadeInit_StructDraw__fadeInit
 #define fadeInit_StructRect fadeInit_StructRect__fadeInit
@@ -2181,10 +2181,10 @@ typedef struct fadeInit_StructDraw {
 extern fadeInit_StructDraw D_800448F4;
 
 struct fadeInStep_Struct;
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1);
 void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1);
-#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+#define S4C0 (*(fadeInit_StructState *)&gGameWork)
 typedef struct fadeInit_StructRect {
     s16 x, y, w, h;
     u8 r, g, b, a;
@@ -2219,7 +2219,7 @@ void fadeInit(s32 arg0, s32 arg1) {
     sp34 = S4C0.unk15A;
     sp35 = S4C0.unk15B;
     sp36 = S4C0.unk15C;
-    if (func_801302CC() && (sp34 || sp35 || sp36)) {
+    if (gfxIsHiResVariant1() && (sp34 || sp35 || sp36)) {
         sp2E = 45;
         sp32 = 150;
     }
@@ -2238,7 +2238,7 @@ void fadeInit(s32 arg0, s32 arg1) {
     else D_800448F4.flags = 4;
     if (mode) var_v0 = 128;
     else var_v0 = 4;
-    camera_create(var_v0 & 0xFFFF, &D_800448F4, &D_801BBBF0);
+    camera_create(var_v0 & 0xFFFF, &D_800448F4, &gGameWork);
     dobjCreate(arg0, &D_800448F4);
     state = S4C0.unk15D;
     if (S4C0.unk15D == 2) S4C0.unk158 = S4C0.unk154;
@@ -2270,7 +2270,7 @@ void fadeInit(s32 arg0, s32 arg1) {
 #undef sp3C
 #undef sp3E
 #undef D_800448F4
-#undef D_801BBBF0
+#undef gGameWork
 #undef fadeInit_Bits
 #undef fadeInit_StructDraw
 #undef fadeInit_StructRect
@@ -2281,7 +2281,7 @@ void fadeInit(s32 arg0, s32 arg1) {
 #undef fadeInStep_Struct
 #undef fadeInStep_Sub
 #undef fadeEndHold_Struct
-#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+#define S4C0 (*(fadeInit_StructState *)&gGameWork)
 #define fadeHold fadeHold__merge_frozen
 #define sp2C rect.x
 #define sp2E rect.y
@@ -2335,11 +2335,11 @@ struct fadeOutStep_StructState {
 
 extern u8 D_80044914;
 extern s16 D_8008934C;
-#define STATE (*(struct fadeOutStep_StructState *)&D_801BBBF0)
+#define STATE (*(struct fadeOutStep_StructState *)&gGameWork)
 
 #undef STATE
 #undef fadeHold
-#define D_801BBBF0 D_801BBBF0__fadeOutStep
+#define gGameWork gGameWork__fadeOutStep
 #define fadeInit_StructState fadeInit_StructState__fadeOutStep
 #define fadeOutStep_StructState fadeOutStep_StructState__fadeOutStep
 #define fadeHold fadeHold__fadeOutStep
@@ -2354,14 +2354,14 @@ struct fadeOutStep_StructState {
     u8 pad3[3];
     u8 unk15D;
 };
-#define STATE (*(struct fadeOutStep_StructState *)&D_801BBBF0)
+#define STATE (*(struct fadeOutStep_StructState *)&gGameWork)
 struct fadeEndHold_Struct {
     u8 pad[0x156];
     s16 unk156;
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 typedef struct fadeInit_StructState {
     u8 pad[0x154];
     u16 unk154;
@@ -2390,7 +2390,7 @@ struct fadeInStep_Struct {
 };
 extern void fadeHold(void *, struct fadeInStep_Struct **);
 
-#define STATE (*(fadeInit_StructState *)&D_801BBBF0)
+#define STATE (*(fadeInit_StructState *)&gGameWork)
 
 void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1) {
     s32 temp_a0;
@@ -2416,14 +2416,14 @@ void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1) {
     }
 }
 #undef STATE
-#undef D_801BBBF0
+#undef gGameWork
 #undef fadeInit_StructState
 #undef fadeOutStep_StructState
 #undef fadeHold
 #undef fadeInStep_Struct
 #undef fadeInStep_Sub
 #undef fadeEndHold_Struct
-#define STATE (*(struct fadeOutStep_StructState *)&D_801BBBF0)
+#define STATE (*(struct fadeOutStep_StructState *)&gGameWork)
 #define fadeHold fadeHold__merge_frozen
 
 extern s16 D_80089354;
@@ -2452,7 +2452,7 @@ struct fadeHold_Struct {
 
 #undef fadeHold
 #undef fadeHold_Struct
-#define D_801BBBF0 D_801BBBF0__fadeHold_80f59cb6
+#define gGameWork gGameWork__fadeHold_80f59cb6
 #define fadeHold_Struct fadeHold_Struct__fadeHold_80f59cb6
 #define fadeInStep fadeInStep__fadeHold_80f59cb6
 #define fadeInStep_Struct fadeInStep_Struct__fadeHold_80f59cb6
@@ -2464,7 +2464,7 @@ struct fadeEndHold_Struct {
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 struct fadeInStep_Sub {
     u8 pad[0xB];
     s8 unkB;
@@ -2490,23 +2490,23 @@ struct fadeHold_Struct {
 };
 
 void fadeHold(void *arg0, struct fadeInStep_Struct **arg1) {
-    if ((((struct fadeHold_Struct *)&D_801BBBF0)->unk15D & 0xF) == 1) {
+    if ((((struct fadeHold_Struct *)&gGameWork)->unk15D & 0xF) == 1) {
         D_80089354 = 2;
         gobjSetMidProc(arg0, fadeOutFinish);
         return;
     }
-    if (((struct fadeHold_Struct *)&D_801BBBF0)->unk156 != 0) {
-        if (++((struct fadeHold_Struct *)&D_801BBBF0)->unk158 >= (s32)((struct fadeHold_Struct *)&D_801BBBF0)->unk156) {
+    if (((struct fadeHold_Struct *)&gGameWork)->unk156 != 0) {
+        if (++((struct fadeHold_Struct *)&gGameWork)->unk158 >= (s32)((struct fadeHold_Struct *)&gGameWork)->unk156) {
             gobjCollectDobjs((s32)arg0);
             (*arg1)->unk30->unk10 = 0x1002;
-            ((struct fadeHold_Struct *)&D_801BBBF0)->unk158 = ((struct fadeHold_Struct *)&D_801BBBF0)->unk154;
-            ((struct fadeHold_Struct *)&D_801BBBF0)->unk15D &= 0xF;
-            ((struct fadeHold_Struct *)&D_801BBBF0)->unk15D |= 0xA0;
+            ((struct fadeHold_Struct *)&gGameWork)->unk158 = ((struct fadeHold_Struct *)&gGameWork)->unk154;
+            ((struct fadeHold_Struct *)&gGameWork)->unk15D &= 0xF;
+            ((struct fadeHold_Struct *)&gGameWork)->unk15D |= 0xA0;
             gobjSetMidProc(arg0, fadeInStep);
         }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef fadeHold_Struct
 #undef fadeInStep
 #undef fadeInStep_Struct
@@ -2521,7 +2521,7 @@ extern void gobjDestroy();
 extern s32 camera_delete(s32);
 extern s32 D_801BBD50;
 
-#define D_801BBBF0 D_801BBBF0__fadeOutFinish
+#define gGameWork gGameWork__fadeOutFinish
 #define fadeInit_StructState fadeInit_StructState__fadeOutFinish
 #define fadeEndHold_Struct fadeEndHold_Struct__fadeOutFinish
 typedef struct fadeInit_StructState {
@@ -2546,17 +2546,17 @@ struct fadeEndHold_Struct {
 };
 
 
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 
 void fadeOutFinish(s32 arg0, s32 arg1) {
     D_80089354 = 2;
-    ((fadeInit_StructState *)&D_801BBBF0)->unk15D = 0;
-    ((fadeInit_StructState *)&D_801BBBF0)->unk164 = 0;
+    ((fadeInit_StructState *)&gGameWork)->unk15D = 0;
+    ((fadeInit_StructState *)&gGameWork)->unk164 = 0;
     gobjDestroy(arg0);
     D_801BBD50 = 0;
     camera_delete(4);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef fadeInit_StructState
 #undef fadeEndHold_Struct
 
@@ -2567,20 +2567,20 @@ void fadeOutFinish(s32 arg0, s32 arg1) {
 void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1) {
     s32 var_v0;
 
-    *(u16 *) ((u8 *) &D_801BBBF0 + 0x158) = (u16) (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) - 1);
+    *(u16 *) ((u8 *) &gGameWork + 0x158) = (u16) (*(u16 *) ((u8 *) &gGameWork + 0x158) - 1);
     D_80089354 = 0;
-    if (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) != 0) {
+    if (*(u16 *) ((u8 *) &gGameWork + 0x158) != 0) {
         gobjCollectDobjs(arg0);
         (*arg1)->unk30->unk10 = 0x1002;
-        (*arg1)->unk30->unkB = (s8) ((s32) (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) * 0xFF) / (s32) *(u16 *) ((u8 *) &D_801BBBF0 + 0x154));
+        (*arg1)->unk30->unkB = (s8) ((s32) (*(u16 *) ((u8 *) &gGameWork + 0x158) * 0xFF) / (s32) *(u16 *) ((u8 *) &gGameWork + 0x154));
         return;
     }
     (*arg1)->unk22 = 0;
-    *(u8 *) ((u8 *) &D_801BBBF0 + 0x164) = 0;
-    *(u8 *) ((u8 *) &D_801BBBF0 + 0x15D) = (u8) (*(u8 *) ((u8 *) &D_801BBBF0 + 0x15D) & 0xF);
+    *(u8 *) ((u8 *) &gGameWork + 0x164) = 0;
+    *(u8 *) ((u8 *) &gGameWork + 0x15D) = (u8) (*(u8 *) ((u8 *) &gGameWork + 0x15D) & 0xF);
     gobjDestroy();
-    *(s32 *) ((u8 *) &D_801BBBF0 + 0x160) = 0;
-    if (*(u8 *) ((u8 *) &D_801BBBF0 + 0x15E) != 0) {
+    *(s32 *) ((u8 *) &gGameWork + 0x160) = 0;
+    if (*(u8 *) ((u8 *) &gGameWork + 0x15E) != 0) {
         var_v0 = 0x80;
     } else {
         var_v0 = 4;
@@ -2589,7 +2589,7 @@ void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1) {
 }
 
 
-typedef struct func_8001E978_Struct {
+typedef struct fadeStart_Struct {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2602,33 +2602,33 @@ typedef struct func_8001E978_Struct {
     u8 pad15F;
     s32 unk160;
     u8 unk164;
-} func_8001E978_Struct;
+} fadeStart_Struct;
 
-typedef struct func_8001E978_StructCopy {
+typedef struct fadeStart_StructCopy {
     s32 words[4];
-} func_8001E978_StructCopy;
+} fadeStart_StructCopy;
 
 extern s32 gobjCreateChild(s32, void *);
 extern u8 D_800448E0[];
-extern func_8001E978_StructCopy D_80044918;
+extern fadeStart_StructCopy D_80044918;
 
-void func_8001E978(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 arg6, u8 arg7) {
-    func_8001E978_StructCopy sp18;
+void fadeStart(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 arg6, u8 arg7) {
+    fadeStart_StructCopy sp18;
 
-    if ((((func_8001E978_Struct *)&D_801BBBF0)->unk15D & 0x80) && (((func_8001E978_Struct *)&D_801BBBF0)->unk160 != 0)) {
+    if ((((fadeStart_Struct *)&gGameWork)->unk15D & 0x80) && (((fadeStart_Struct *)&gGameWork)->unk160 != 0)) {
         sp18 = D_80044918;
         return;
     }
-    ((func_8001E978_Struct *)&D_801BBBF0)->unk160 = gobjCreateChild(arg0, D_800448E0);
-    if (((func_8001E978_Struct *)&D_801BBBF0)->unk160 != 0) {
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk154 = arg4;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk156 = arg5;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk15A = arg1;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk15B = arg2;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk15C = arg3;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk15D = arg6;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk15E = arg7;
-        ((func_8001E978_Struct *)&D_801BBBF0)->unk164 = 1;
+    ((fadeStart_Struct *)&gGameWork)->unk160 = gobjCreateChild(arg0, D_800448E0);
+    if (((fadeStart_Struct *)&gGameWork)->unk160 != 0) {
+        ((fadeStart_Struct *)&gGameWork)->unk154 = arg4;
+        ((fadeStart_Struct *)&gGameWork)->unk156 = arg5;
+        ((fadeStart_Struct *)&gGameWork)->unk15A = arg1;
+        ((fadeStart_Struct *)&gGameWork)->unk15B = arg2;
+        ((fadeStart_Struct *)&gGameWork)->unk15C = arg3;
+        ((fadeStart_Struct *)&gGameWork)->unk15D = arg6;
+        ((fadeStart_Struct *)&gGameWork)->unk15E = arg7;
+        ((fadeStart_Struct *)&gGameWork)->unk164 = 1;
     }
 }
 
@@ -2636,16 +2636,16 @@ void func_8001E978(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 a
 
 
 void fadeEndHold(void) {
-    if ((D_801BBBF0.unk15D & 0x70) == 0x80) {
-        D_801BBBF0.unk156 = 1;
+    if ((gGameWork.unk15D & 0x70) == 0x80) {
+        gGameWork.unk156 = 1;
     }
 }
 
 
 void fadeEndHoldNow(void) {
-    if ((D_801BBBF0.unk15D & 0x70) == 0x80) {
-        D_801BBBF0.unk156 = 1;
-        *(s16 *)&D_801BBBF0.pad[0x154] = 1;
+    if ((gGameWork.unk15D & 0x70) == 0x80) {
+        gGameWork.unk156 = 1;
+        *(s16 *)&gGameWork.pad[0x154] = 1;
     }
 }
 
@@ -2662,11 +2662,11 @@ struct fadeReset_Struct {
 };
 
 void fadeReset(void) {
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk160 = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk15D = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk156 = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk154 = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk158 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk160 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk15D = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk156 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk154 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk158 = 0;
 }
 
 

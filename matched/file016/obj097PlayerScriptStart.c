@@ -9,14 +9,14 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern s32 D_8024F518;
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern s32 func_80010550();
+extern s32 motionPlay();
 void obj097PlayerScriptWait(void *arg0, s32 arg1);
 
-extern void func_800111E0();
-extern s32 func_800113D0(s32 *, u16 *);
+extern void motionSetLoop();
+extern s32 motionClearHold(s32 *, u16 *);
 
 typedef struct {
     u8 pad0[0x18E];
@@ -33,11 +33,11 @@ void obj097PlayerScriptStart(u8 *arg0, s32 arg1) {
     u8 *t;
     obj097PlayerScriptStart_StructData data;
     t = *(u8 **)(arg0 + 0x5C);
-    ((obj097PlayerScriptStart_Struct *)&D_801BBBF0)->unk18E = 2;
-    ((obj097PlayerScriptStart_Struct *)&D_801BBBF0)->unk190 = 0;
+    ((obj097PlayerScriptStart_Struct *)&gGameWork)->unk18E = 2;
+    ((obj097PlayerScriptStart_Struct *)&gGameWork)->unk190 = 0;
     D_8024F518 = 9;
-    func_800111E0(arg1, (data.ptr = t) + 0x22);
-    func_800113D0(arg1, data.address + 0x22);
-    func_80010550(arg1, data.address);
+    motionSetLoop(arg1, (data.ptr = t) + 0x22);
+    motionClearHold(arg1, data.address + 0x22);
+    motionPlay(arg1, data.address);
     gobjSetMidProc(arg0, obj097PlayerScriptWait);
 }

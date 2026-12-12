@@ -6,7 +6,7 @@ typedef struct motionModelStop_Struct {
 } motionModelStop_Struct;
 
 s32 motionModelStop(motionModelStop_Struct *arg0) {
-    if (func_801517CC() != 0) {
+    if (motionModelIsValid() != 0) {
         arg0->unk91 = 0;
         return 1;
     }

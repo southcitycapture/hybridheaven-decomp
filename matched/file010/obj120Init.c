@@ -32,42 +32,42 @@ struct obj120Init_Outer {
     struct obj120Init_Inner *unk30;
 };
 
-extern struct obj120Init_Local D_80164F40;
-extern u8 D_801BBBF0[];
-extern s32 func_8000C3B0(void *);
+extern struct obj120Init_Local gSdataModelDobjDesc;
+extern u8 gGameWork[];
+extern s32 dobjFlagsToDisplayList(void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F74C(void *);
-extern void func_8012636C(void *, s32);
-extern s32 func_80126CC0(void *, void *);
-extern void func_8012C784(void *, s32, s32);
+extern void gobjSetPausable(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
 
 void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
     struct obj120Init_Local sp28;
     f32 fv;
     s32 r;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     D_802170B0 = (s32) arg0;
     arg0->unk10 = 2;
-    if (func_80126CC0(arg0, &obj120Release) != 0) {
-        func_8001F74C(arg0);
+    if (objStructStart(arg0, &obj120Release) != 0) {
+        gobjSetPausable(arg0);
         sp28.unk4 = 0x80000C00;
         dobjCreate(arg0, &sp28);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
-        func_8012C784(arg0, 0, 0);
+        objSetDobjFromPlacement(arg0, 0);
+        objSetDobjOwnKindModel(arg0, 0, 0);
         (*arg1)->unk30->unk24 = 0x15;
-        r = func_8000C3B0(*arg1);
+        r = dobjFlagsToDisplayList(*arg1);
         fv = (0.01f);
         (*arg1)->unk30->unk30 = r;
         (*arg1)->unk30->unk18 = fv;
         (*arg1)->unk30->unk1C = fv;
         (*arg1)->unk30->unk20 = fv;
-        (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-        (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-        (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-        (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+        (*arg1)->unk30->unk4C = gGameWork[0xF32];
+        (*arg1)->unk30->unk4D = gGameWork[0xF33];
+        (*arg1)->unk30->unk4E = gGameWork[0xF34];
+        (*arg1)->unk30->unk4F = gGameWork[0xF35];
         gobjSetMidProc((s32) arg0, &obj120Main);
     }
 }

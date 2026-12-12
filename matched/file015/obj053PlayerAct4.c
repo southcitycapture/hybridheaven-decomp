@@ -24,25 +24,25 @@ void obj053PlayerAct4(obj053PlayerAct4_StructObj *arg0, s32 arg1) {
     old = arg0->counter;
     arg0->counter = old + 1;
     count = old;
-    func_8011AAF4(D_80258880, 0x2A2, arg0, 0, 2,
-        D_80258B04, D_801BBBF0.f1E8, D_801BBBF0.f1EC,
-        D_801BBBF0.f1F0, D_80258B08, D_801BBBF0.f1F4,
-        D_801BBBF0.f1F8, D_801BBBF0.f1FC, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80258880, 0x2A2, arg0, 0, 2,
+        D_80258B04, gGameWork.f1E8, gGameWork.f1EC,
+        gGameWork.f1F0, D_80258B08, gGameWork.f1F4,
+        gGameWork.f1F8, gGameWork.f1FC, 0.0f, 35.0f, -1, -1);
     if (count == 30) {
-        func_80133980(0x73);
+        evtFlagSet(0x73);
         return;
     }
     if (count == 180) {
-        D_801BBBF0.f1E8 = D_80258B0C;
-        D_801BBBF0.f1EC = D_80258B10;
-        D_801BBBF0.f1F0 = D_80258B14;
-        D_801BBBF0.f1F4 = D_80258B18;
-        D_801BBBF0.f1F8 = D_80258B1C;
-        D_801BBBF0.f1FC = D_80258B20;
-        func_8011AAF4(D_802588C0, 0x2B1, arg0, 0, 1,
-            0.0f, D_801BBBF0.f1E8, D_801BBBF0.f1EC,
-            D_801BBBF0.f1F0, 0.0f, D_801BBBF0.f1F4,
-            D_801BBBF0.f1F8, D_801BBBF0.f1FC, 0.0f, 35.0f, -1, -1);
+        gGameWork.f1E8 = D_80258B0C;
+        gGameWork.f1EC = D_80258B10;
+        gGameWork.f1F0 = D_80258B14;
+        gGameWork.f1F4 = D_80258B18;
+        gGameWork.f1F8 = D_80258B1C;
+        gGameWork.f1FC = D_80258B20;
+        camera_changeEX(D_802588C0, 0x2B1, arg0, 0, 1,
+            0.0f, gGameWork.f1E8, gGameWork.f1EC,
+            gGameWork.f1F0, 0.0f, gGameWork.f1F4,
+            gGameWork.f1F8, gGameWork.f1FC, 0.0f, 35.0f, -1, -1);
         data.unk0 = 0;
         data.unk4 = 0x04100043;
         data.unk8 = 4.0f;

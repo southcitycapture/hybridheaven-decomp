@@ -18,10 +18,10 @@ struct obj035Think_Table {
 extern struct obj035Think_Table D_8024850C;
 extern s16 D_8024AB46;
 extern void gobjSetMidProc(void *, void *);
-extern u16 func_80010454(u32 **, void *, u32);
-extern void func_80010550(s32, void *);
-extern s32 func_8012CF10(s32, void *, struct obj035Think_Table, s32, s32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern u16 motionPlayMasked(u32 **, void *, u32);
+extern void motionPlay(s32, void *);
+extern s32 objMotionStepEx(s32, void *, struct obj035Think_Table, s32, s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 struct obj035CheckEvents_Struct_Sub {
     u8 pad0[0x4];
     f32 unk4;
@@ -66,7 +66,7 @@ void obj035Motion(arg0, arg1)
     s.p = arg0->unk5C;
     obj035Motion_Arg0 = arg0;
     if (obj035CheckEvents((struct obj035CheckEvents_Struct_Obj *)arg0) != 0) return;
-    func_8013A334(s.v, arg1, s.p, 0xC);
+    humanoidGetNodePos(s.v, arg1, s.p, 0xC);
     o = obj035Motion_Arg0;
     if (o->unk94 != 0) {
         q = ((obj035CamLine496_Mid *)D_801BBCD0)->unk2C;
@@ -78,10 +78,10 @@ void obj035Motion(arg0, arg1)
             playerDamageRequestAngle((s16)(o->unk24->unk2C->unk12 + 0x800), 2.0f, 2.0f, D_8024AB46);
         }
     }
-    func_80010454(arg1, s.p, 0xE3F001);
-    if (func_8012CF10(arg1, s.p, D_8024850C, 0xA, 0x1C0FFE) == 0) {
-        func_80010454(arg1, s.p, 0x1C0FFE);
-        func_80010550(arg1, s.p);
+    motionPlayMasked(arg1, s.p, 0xE3F001);
+    if (objMotionStepEx(arg1, s.p, D_8024850C, 0xA, 0x1C0FFE) == 0) {
+        motionPlayMasked(arg1, s.p, 0x1C0FFE);
+        motionPlay(arg1, s.p);
         if (((obj035Motion_StructA1 *)arg1)->unk18->unk2C->unk6A != 0) {
             s.p->unk78 = 1;
             obj035Motion_Arg0->unk94 = 0x40;

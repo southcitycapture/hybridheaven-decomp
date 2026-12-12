@@ -22,12 +22,12 @@ void obj024Panel2Ready(obj024Panel2Ready_Struct *arg0, s32 arg1) {
     if (D_801BBD86 == 1) {
         if (itemGetCount(0x27, 0) == 0) {
             D_801BBD82 = 1;
-            func_800179B0(&D_80217F5C);
-            func_80020744(0x3DB);
+            msgStart(&D_80217F5C);
+            sndPlay2(0x3DB);
             gobjSetMidProc(arg0, &obj024Panel2End);
             return;
         }
-        func_800179B0(&D_80217F5C);
+        msgStart(&D_80217F5C);
         D_801BBC06 = (arg0->unk38->unk10 >> 8) & 0xFF;
         gobjSetMidProc(arg0, &obj024Panel2StartUse);
     }

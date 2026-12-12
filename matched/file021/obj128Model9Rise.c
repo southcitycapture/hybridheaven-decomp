@@ -17,7 +17,7 @@ void obj128Model9Rise(obj128Model9GrowXZ_Struct_Arg0 *arg0, struct obj128Model9R
             arg1[i]->unk30->unk4B = 0;
         }
         D_801BCCC0->unk92 = 1;
-        func_80020744(0x64F);
+        sndPlay2(0x64F);
         arg0->unk92 = 0x14;
         gobjSetMidProc(arg0, obj128Model9FadeOut);
     }

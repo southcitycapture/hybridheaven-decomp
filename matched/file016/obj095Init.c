@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
 struct obj095Init_StructObj {
@@ -30,12 +30,12 @@ struct obj095Init_StructArg0 {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *arg0, s32 arg1);
-extern void func_8012C89C(void *arg0, s32 arg1, u32 arg2, s32 arg3);
+extern void objSetDobjFromPlacement(void *arg0, s32 arg1);
+extern void objSetDobjKindModel(void *arg0, s32 arg1, u32 arg2, s32 arg3);
 extern void dobjSetPriority(void *arg0, u32 arg1);
-extern s32 func_8000C3B0(void *arg0);
+extern s32 dobjFlagsToDisplayList(void *arg0);
 extern void obj095Main();
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern s32 D_801BBCD0;
 
 void obj095Init(void *arg0, void **arg1) {
@@ -44,16 +44,16 @@ void obj095Init(void *arg0, void **arg1) {
     u8 *b;
 
     if (D_801BBCD0 != 0) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         a0->unk2C = a0->unk2C | 0x20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         temp_v0 = a0->unk38->unk18;
-        func_8012C89C(arg0, 0, temp_v0 >> 0x10, temp_v0 & 0xFFFF);
+        objSetDobjKindModel(arg0, 0, temp_v0 >> 0x10, temp_v0 & 0xFFFF);
         dobjSetPriority(*arg1, 0x80000C00);
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk24 = 0x13;
-        ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        b = (u8 *) &D_801BBBF0;
+        ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        b = (u8 *) &gGameWork;
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk4C = b[0xF32];
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk4D = b[0xF33];
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk4E = b[0xF34];

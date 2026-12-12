@@ -40,7 +40,7 @@ void efKind49Main(efKind49Main_StructA *arg0, efKind49Main_StructE **arg1) {
     efKind49Main_StructB *s;
 
     if (D_801BCC21 != 6) {
-        func_801CD878(arg0, (void **)arg1);
+        efFadeColorsByAge(arg0, (void **)arg1);
         for (i = 0; i < arg0->unk94; i = (i + 1) & 0xFF) {
             s = arg1[i]->unk30;
             s->unk4 = arg0->unkC->unk6C;

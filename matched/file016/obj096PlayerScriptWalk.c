@@ -9,7 +9,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern s32 D_8024F518;
 typedef struct obj096Main_StructData {
     u8 pad[4];
@@ -43,15 +43,15 @@ typedef struct obj096Main_StructGlobal {
     u16 unk18E;
     s16 unk190;
 } obj096Main_StructGlobal;
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern s32 func_80010550();
+extern s32 motionPlay();
 typedef struct obj097PlayerScriptWait_StructCBC {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } obj097PlayerScriptWait_StructCBC;
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
 struct obj096PlayerScriptWalk_StrData {
     u8 pad0[0x12];
     s16 unk12;
@@ -90,13 +90,13 @@ struct obj096PlayerScriptWalk_StrArg {
     u8 *unk5C;
 };
 extern s32 func_801C4908(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, s32, s32, f32);
+extern s32 objIsFartherXZ(void *, s32, s32, f32);
 extern s8 D_80249CB0;
 extern obj097PlayerScriptWait_StructCBC D_80249CC8;
 extern void obj096PlayerScriptMotions();
 
 #undef G
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 
 void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1) {
     u8 *anim;
@@ -107,7 +107,7 @@ void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1
     arg0->unk24->unk2C->unk12 = (s16) (arg0->unk24->unk2C->unk12 + G->unkF0C);
     func_801C4908(arg0, G->unk198, G->unk1A0, 0x80);
     arg0->unk24->unk2C->unk12 = (s16) (arg0->unk24->unk2C->unk12 - G->unkF0C);
-    if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
+    if (objIsFartherXZ(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         arg0->unk48 = 0.0f;
         arg0->unk40 = 0.0f;
         D_80249CB0 = 0;
@@ -118,8 +118,8 @@ void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1
         return;
     }
     if ((key->unk0 == 0x0168003E) && (key->unk6 == 0x100)) {
-        func_80010550(arg1, anim);
+        motionPlay(arg1, anim);
         return;
     }
-    func_80011140(arg1, anim, D_80249CC8, 0xA);
+    motionBlendToAll(arg1, anim, D_80249CC8, 0xA);
 }

@@ -1,10 +1,10 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(u16);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-extern s32 func_8012C97C(s32, s32);
+extern s32 kindGetAddr(s32, s32);
 struct obj044Fall_StructV {
     u8 pad0[4];
     f32 unk4;
@@ -63,13 +63,13 @@ void obj044Fall(struct obj044Fall_Struct *arg0, s32 arg1) {
 
     sp58 = arg0->unk3C++;
     if (sp58 == 0xF) {
-        func_8011AAF4(D_8024A3F0, 0x19E, (s32)arg0, 0, 1, 0.0f, 0.0f, 24.0f, 300.0f, 0.0f, 30.0f, 15.0f, 235.0f, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8024A3F0, 0x19E, (s32)arg0, 0, 1, 0.0f, 0.0f, 24.0f, 300.0f, 0.0f, 30.0f, 15.0f, 235.0f, 0.0f, 35.0f, -1, -1);
     } else {
         obj044ShakeCamera((void *)arg0, sp58);
     }
     if (arg0->unk9C < 2) {
         if (!(sp58 % 2)) {
-            func_80129FB8(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x80, 0, 0x40, 0, 0, 0x50, -2, (f32)(((f64)randInt(0x28) / 1000.0) + 0.15), 0, 0);
+            fxSpawnParticle(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x80, 0, 0x40, 0, 0, 0x50, -2, (f32)(((f64)randInt(0x28) / 1000.0) + 0.15), 0, 0);
         }
         fxPoolSpawn(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0xE);
     }
@@ -91,7 +91,7 @@ void obj044Fall(struct obj044Fall_Struct *arg0, s32 arg1) {
         arg0->unk48 = (f32)((f64)arg0->unk48 * k);
         if ((s32)arg0->unk48 == 0) {
             arg0->unk2C = 0x800;
-            arg0->unk74 = func_8012C97C(0x23A, 3);
+            arg0->unk74 = kindGetAddr(0x23A, 3);
             p = arg0->unk24;
             arg0->unk78 = p->unk30->unk4;
             arg0->unk7C = p->unk30->unk8;

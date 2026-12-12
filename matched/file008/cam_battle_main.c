@@ -28,14 +28,14 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
+extern cam_battle_init1_Struct gGameWork;
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 extern void gobjSetMidProc(void *, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_init2[];
 extern void camBattleStepSwitchStub();
 extern void camBattleActionSwitchStub();
@@ -95,7 +95,7 @@ typedef struct {
     u8 unk1031;
 } cam_battle_main_Struct;
 
-#define G (*(cam_battle_main_Struct *)&D_801BBBF0)
+#define G (*(cam_battle_main_Struct *)&gGameWork)
 
 void cam_battle_main(arg0, arg1)
 s32 arg0;
@@ -142,7 +142,7 @@ s32 arg1;
         sp50 = D_801BBB00 - D_801BBAF4;
         sp48 = D_801BBB08 - D_801BBAFC;
         sp44 = func_8002FC20(sp50 * sp50 + sp48 * sp48, sp50);
-        sp54 = func_8001EF38(sp48, sp50);
+        sp54 = mathAtan2Tbl13(sp48, sp50);
         G.unkE8->unk2C->unk3C = (D_801BBAF4 + D_801BBB00) * 0.5;
         G.unkE8->unk2C->unk40 = (D_801BBAF8 + D_801BBB04) * 0.5 + 8.0;
         G.unkE8->unk2C->unk44 = (D_801BBAFC + D_801BBB08) * 0.5;
@@ -180,18 +180,18 @@ s32 arg1;
                 G.unk299 = 1;
                 e = G.unkE8;
                 p = e->unk2C;
-                sp2E = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+                sp2E = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                 p = G.unkE8->unk2C;
-                if ((s16)(sp2E - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
+                if ((s16)(sp2E - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
                     p = G.unkE8->unk2C;
-                    sp2C = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+                    sp2C = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                     p = G.unkE8->unk2C;
-                    D_8016398C = ((s16)(sp2C - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
+                    D_8016398C = ((s16)(sp2C - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
                 } else {
                     p = G.unkE8->unk2C;
-                    sp2A = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+                    sp2A = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                     p = G.unkE8->unk2C;
-                    D_8016398C = (s16)(sp2A - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
+                    D_8016398C = (s16)(sp2A - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
                 }
                 gobjSetMidProc((void *)arg0, (void *)cam_battle_init2);
             }
@@ -204,15 +204,15 @@ s32 arg1;
         } else {
             sp40 = 55.0f;
         }
-        sp44 = func_8001EB64(sp56) * sp40;
+        sp44 = mathCosTbl13(sp56) * sp40;
         p = G.unkE8->unk2C;
         p->unk30 = p->unk3C - sp44;
         G.unkE8->unk2C->unk34 = (D_801BBAF8 + D_801BBB04) * 0.5 + (35.0);
-        sp44 = func_8001EAD0(sp56) * sp40;
+        sp44 = mathSinTbl13(sp56) * sp40;
         p = G.unkE8->unk2C;
         p->unk38 = p->unk44 - sp44;
         p = G.unkE8->unk2C;
-        if (func_801084C4(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
+        if (colLineTestCamera(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
             G.unkE8->unk2C->unk30 = G.unk380;
             G.unkE8->unk2C->unk38 = G.unk388;
         }

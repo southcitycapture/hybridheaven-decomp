@@ -58,7 +58,7 @@ extern void gobjSetMidProc(s32, void *);
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern s32 itemObjBoxGetStyle(u16);
 void playerItemWaitMotion(s32 arg0, s32 arg1);
 
@@ -94,7 +94,7 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
             OBJ->unk30->unk20 = OBJ->unk30->unk20 / k;
         } else if (D_803889AC >= 0x33) {
             if (D_803889B0 != 0) {
-                func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp48);
+                itemObjGetPos(*(u16 *)(D_801BBE22 + 0x12), sp48);
                 if (!(itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12)) & 0xFF)) {
                     D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp48[0], sp48[1] + 5.0f, *(s32 *)&sp48[2], &sp44, &sp40);
                 } else {

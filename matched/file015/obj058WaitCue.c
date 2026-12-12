@@ -1,8 +1,8 @@
 #include "common.h"
 #include "common.h"
-extern s32 func_80133A24(s32);
-extern s32 func_800178E8();
-extern void func_801339D0(s32);
+extern s32 evtFlagTest(s32);
+extern s32 msgIsDone();
+extern void evtFlagClear(s32);
 extern void obj058CamLine303();
 extern s32 func_801C2F0C(u16, void *);
 extern void gobjSetMidProc(void *, void *);
@@ -24,8 +24,8 @@ typedef struct obj058WaitCue_Struct {
 void obj058WaitCue(s32 arg0, s32 arg1) {
     obj058WaitCue_Struct sp;
 
-    if ((func_80133A24(0x73) != 0) && (func_800178E8() != 0)) {
-        func_801339D0(0x73);
+    if ((evtFlagTest(0x73) != 0) && (msgIsDone() != 0)) {
+        evtFlagClear(0x73);
         sp.unk18 = (-49.4000015f);
         sp.unk1C = 288.399994f;
         sp.unk20 = 0.0f;

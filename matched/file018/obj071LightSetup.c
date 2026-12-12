@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_802544C0[];
 extern void gobjSetMidProc(s32, void *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority();
-extern void func_8001F74C();
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void gobjSetPausable();
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 typedef struct obj071LightSetup_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -43,10 +43,10 @@ void obj071LightSetup(obj071LightSetup_StructC *arg0, obj071LightSetup_StructA *
     f32 k;
 
     if (arg0->unk92 != 0) {
-        func_8001F74C();
-        func_80005F6C((s32)arg0, D_80164F40);
+        gobjSetPausable();
+        dobjCreateWrapper((s32)arg0, gSdataModelDobjDesc);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C((s32)arg0, 0, 9, 2);
+        objSetDobjKindModel((s32)arg0, 0, 9, 2);
         dobjSetPriority(*arg1, 0x80000A00);
         k = 0.00999999978f;
         (*arg1)->unk30->unk24 |= 0x60300;

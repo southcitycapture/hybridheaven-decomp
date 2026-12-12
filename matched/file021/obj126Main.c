@@ -14,22 +14,22 @@ struct obj126Main_Struct {
     struct obj126Main_Inner *unk38;
 };
 
-extern s32 func_80126CC0(void *, void *);
-extern void func_8001F74C();
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern void func_80127014();
-extern void func_8012E5B0(void *, s32);
-extern void func_8012E6BC(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern void gobjSetPausable();
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern void objCommonHumanDestruct();
+extern void humanoidPre(void *, s32);
+extern void humanoidAft(void *, s32);
 extern void obj126WaitPlayer();
 
 void obj126Main(void *arg0, s32 arg1) {
     struct obj126Main_Struct *s;
 
-    if (func_80126CC0(arg0, func_80127014) != 0) {
-        func_8001F74C(arg0);
+    if (objStructStart(arg0, objCommonHumanDestruct) != 0) {
+        gobjSetPausable(arg0);
         s = arg0;
-        s->unk18 = func_8012E5B0;
-        s->unk20 = func_8012E6BC;
-        func_8013B570(arg0, s->unk38->unk2, 2, 4, obj126WaitPlayer);
+        s->unk18 = humanoidPre;
+        s->unk20 = humanoidAft;
+        modelCreate(arg0, s->unk38->unk2, 2, 4, obj126WaitPlayer);
     }
 }

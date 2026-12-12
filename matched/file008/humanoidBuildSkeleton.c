@@ -96,15 +96,15 @@ typedef struct humanoidBuildSkeleton_StructGlobal {
 } humanoidBuildSkeleton_StructGlobal;
 extern humanoidBuildSkeleton_StructModel *gKindTable[];
 extern humanoidBuildSkeleton_StructModel *D_80171D8C;
-extern u8 D_801BBBF0[];
-#define G (*(humanoidBuildSkeleton_StructGlobal *)D_801BBBF0)
+extern u8 gGameWork[];
+#define G (*(humanoidBuildSkeleton_StructGlobal *)gGameWork)
 extern humanoidBuildSkeleton_StructCmd gHumanoidNodeCmds[];
 extern humanoidFillTreeList_Struct gHumanoidTreeList[];
 extern u8 D_8017BC50[];
 extern u8 D_8017BC58[];
 extern f32 D_801BCEA4;
-extern humanoidBuildSkeleton_StructObject *D_8008DA88[];
-extern s32 func_80126944(void);
+extern humanoidBuildSkeleton_StructObject *gProcDobjs[];
+extern s32 battleIsActive(void);
 extern void motionReadJointKey(humanoidInitNodeMotions_StructVector, u32, humanoidBuildSkeleton_StructOut *);
 extern void *resSegToAddr(u16, void *);
 extern s32 dobjCreateTree(s32, void *);
@@ -158,7 +158,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
         input->flags = 0x1000;
         break;
     default:
-        state = func_80126944();
+        state = battleIsActive();
         if (state != 0 && state == 1) {
             input->flags = 0x1000;
         } else {
@@ -237,7 +237,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
         return 1;
     }
     gobjCollectDobjs(arg0);
-    objs = D_8008DA88;
+    objs = gProcDobjs;
     objs[1]->p2C->flags |= 0x40000000;
     if (input->index14 == 0xFFFF) {
         values = NULL;

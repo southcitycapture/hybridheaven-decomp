@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, void *);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 typedef struct obj031Main_StructC {
     u8 pad0[4];
     f32 unk4;
@@ -49,20 +49,20 @@ void obj031Rise(obj031Main_StructA *arg0, s32 arg1) {
     s16 temp_a1;
     obj031Main_StructC *temp_v1;
 
-    ((obj031Rise_StructGlobal *)D_801BBBF0)->unk354 = 1;
+    ((obj031Rise_StructGlobal *)gGameWork)->unk354 = 1;
     temp_v1 = arg0->unk24->unk30;
     temp_v1->unk8 = (f32)((f64)temp_v1->unk8 + 0.2);
     temp_a1 = arg0->unk94;
     arg0->unk94 = temp_a1 - 1;
     if (temp_a1 == 0) {
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk354 = 0;
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk1058 = 0x13C68;
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk105C = 0xA028;
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk1060 = 0xFFF7A360;
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk1064 = (s32)(((obj031Rise_StructGlobal *)D_801BBBF0)->unkE0->unk2C->unk4 * 1000.0f);
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk1068 = (s32)(((obj031Rise_StructGlobal *)D_801BBBF0)->unkE0->unk2C->unk8 + 15000.0f);
-        ((obj031Rise_StructGlobal *)D_801BBBF0)->unk106C = (s32)(((obj031Rise_StructGlobal *)D_801BBBF0)->unkE0->unk2C->unkC * 1000.0f);
-        func_80020744(0x142);
+        ((obj031Rise_StructGlobal *)gGameWork)->unk354 = 0;
+        ((obj031Rise_StructGlobal *)gGameWork)->unk1058 = 0x13C68;
+        ((obj031Rise_StructGlobal *)gGameWork)->unk105C = 0xA028;
+        ((obj031Rise_StructGlobal *)gGameWork)->unk1060 = 0xFFF7A360;
+        ((obj031Rise_StructGlobal *)gGameWork)->unk1064 = (s32)(((obj031Rise_StructGlobal *)gGameWork)->unkE0->unk2C->unk4 * 1000.0f);
+        ((obj031Rise_StructGlobal *)gGameWork)->unk1068 = (s32)(((obj031Rise_StructGlobal *)gGameWork)->unkE0->unk2C->unk8 + 15000.0f);
+        ((obj031Rise_StructGlobal *)gGameWork)->unk106C = (s32)(((obj031Rise_StructGlobal *)gGameWork)->unkE0->unk2C->unkC * 1000.0f);
+        sndPlay2(0x142);
         gobjSetMidProc(arg0, obj031Idle);
     }
 }

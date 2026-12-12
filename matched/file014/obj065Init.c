@@ -27,21 +27,21 @@ struct obj065Init_Node {
 extern void gobjSetMidProc(s32, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012CF8C(s32, void *, s32, s32);
-extern struct obj065Init_Copy D_80164F40;
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void kindGetSegAddr(s32, void *, s32, s32);
+extern struct obj065Init_Copy gSdataModelDobjDesc;
 extern u8 D_80248318[];
 extern void obj065Main();
 
 void obj065Init(s32 arg0, struct obj065Init_Node **arg1) {
     struct obj065Init_Copy sp20;
 
-    sp20 = D_80164F40;
+    sp20 = gSdataModelDobjDesc;
     sp20.unk4 = 0x80000C00;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x238, 3);
-    func_8012CF8C(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0x238, 4);
+    objSetDobjKindModel(arg0, 0, 0x238, 3);
+    kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0x238, 4);
     (*arg1)->unk30->unk30 = (s32) D_80248318 | 0x40000000;
     (*arg1)->unk30->unk24 |= 0x4000;
     (*arg1)->unk30->unk4C = 0;

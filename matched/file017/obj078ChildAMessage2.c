@@ -1,13 +1,13 @@
 #include "common.h"
 extern s32 gobjCreateChild();
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_800178E8(void);
-extern void func_800179B0(void *);
+extern s32 msgIsDone(void);
+extern void msgStart(void *);
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80133980(s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void evtFlagSet(s32);
 extern s32 func_801C2F0C(u16, void *);
-typedef struct func_80253C20_Inner {
+typedef struct obj078Init_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -27,26 +27,26 @@ typedef struct func_80253C20_Inner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80253C20_Inner;
-typedef struct func_80253C20_Node {
+} obj078Init_Inner;
+typedef struct obj078Init_Node {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_80253C20_Inner *unk30;
-} func_80253C20_Node;
-typedef struct func_80253C20_Args {
-    func_80253C20_Node *unk0;
-    func_80253C20_Node *unk4;
-    func_80253C20_Node *unk8;
-    func_80253C20_Node *unkC;
-    func_80253C20_Node *unk10;
-    func_80253C20_Node *unk14;
-    func_80253C20_Node *unk18;
-    func_80253C20_Node *unk1C;
-    func_80253C20_Node *unk20;
-    func_80253C20_Node *unk24;
-} func_80253C20_Args;
-typedef struct func_80253C20_Ctx {
+    obj078Init_Inner *unk30;
+} obj078Init_Node;
+typedef struct obj078Init_Args {
+    obj078Init_Node *unk0;
+    obj078Init_Node *unk4;
+    obj078Init_Node *unk8;
+    obj078Init_Node *unkC;
+    obj078Init_Node *unk10;
+    obj078Init_Node *unk14;
+    obj078Init_Node *unk18;
+    obj078Init_Node *unk1C;
+    obj078Init_Node *unk20;
+    obj078Init_Node *unk24;
+} obj078Init_Args;
+typedef struct obj078Init_Ctx {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -56,7 +56,7 @@ typedef struct func_80253C20_Ctx {
     u16 unk92;
     u16 unk94;
     u16 unk96;
-} func_80253C20_Ctx;
+} obj078Init_Ctx;
 typedef struct obj078ChildAPlayerAct4C_Inner { u8 pad[0x4B]; u8 unk4B; } obj078ChildAPlayerAct4C_Inner;
 typedef struct obj078ChildAPlayerAct4C_Node { u8 pad[0x30]; obj078ChildAPlayerAct4C_Inner *unk30; } obj078ChildAPlayerAct4C_Node;
 typedef struct obj078ChildAPlayerAct4C_Args { u8 pad[8]; obj078ChildAPlayerAct4C_Node *unk8; } obj078ChildAPlayerAct4C_Args;
@@ -89,40 +89,40 @@ typedef struct obj078ChildAMessage2_StructCmd {
     u8 padE[0x10];
 } obj078ChildAMessage2_StructCmd;
 
-void obj078ChildAMessage2(func_80253C20_Ctx *arg0, func_80253C20_Args *arg1)
+void obj078ChildAMessage2(obj078Init_Ctx *arg0, obj078Init_Args *arg1)
 {
     obj078ChildAMessage2_StructCmd cmd;
     u32 state;
 
     obj078ChildACheckFlag13A((obj078ChildACheckFlag13A_A0 *)arg0, (obj078ChildACheckFlag13A_A1 *)arg1);
-    if (func_800178E8()) {
+    if (msgIsDone()) {
         state = arg0->unk92++;
         switch (state) {
         case 0:
-            func_8011AAF4(D_8025D950, 0x489, arg0, 0, 1, 0.0f, -44.0f, 41.0f, 0.0f, 0.0f, 3.0f, 28.0f, -1.0f, 0.0f, 55.0f, -1, -1);
-            func_800179B0(D_80259AAC);
+            camera_changeEX(D_8025D950, 0x489, arg0, 0, 1, 0.0f, -44.0f, 41.0f, 0.0f, 0.0f, 3.0f, 28.0f, -1.0f, 0.0f, 55.0f, -1, -1);
+            msgStart(D_80259AAC);
             return;
         case 1:
-            func_8011AAF4(D_8025D98C, 0x493, arg0, 0, 1, 0.0f, -7.0f, 53.0f, 6.0f, 0.0f, 2.0f, 37.0f, -3.0f, 0.0f, 55.0f, -1, -1);
-            func_800179B0(D_80259BE4);
+            camera_changeEX(D_8025D98C, 0x493, arg0, 0, 1, 0.0f, -7.0f, 53.0f, 6.0f, 0.0f, 2.0f, 37.0f, -3.0f, 0.0f, 55.0f, -1, -1);
+            msgStart(D_80259BE4);
             return;
         case 2:
-            func_8011AAF4(D_8025D9C8, 0x49D, arg0, 0, 1, 0.0f, 29.0f, 73.0f, 28.0f, 0.0f, 1.0f, 36.0f, 11.0f, 0.0f, 55.0f, -1, -1);
-            func_800179B0(D_80259D38);
+            camera_changeEX(D_8025D9C8, 0x49D, arg0, 0, 1, 0.0f, 29.0f, 73.0f, 28.0f, 0.0f, 1.0f, 36.0f, 11.0f, 0.0f, 55.0f, -1, -1);
+            msgStart(D_80259D38);
             return;
         case 3:
-            func_8011AAF4(D_8025DA04, 0x4A7, arg0, 0, 1, 0.0f, -100.0f, 6.0f, 10.0f, 0.0f, 3.0f, 22.0f, 10.0f, 0.0f, 55.0f, -1, -1);
-            func_800179B0(D_80259EA4);
+            camera_changeEX(D_8025DA04, 0x4A7, arg0, 0, 1, 0.0f, -100.0f, 6.0f, 10.0f, 0.0f, 3.0f, 22.0f, 10.0f, 0.0f, 55.0f, -1, -1);
+            msgStart(D_80259EA4);
             return;
         case 4:
-            func_8011AAF4(D_8025DA40, 0x4B1, arg0, 0, 1, 0.0f, -15.0f, 44.0f, 0.0f, 0.0f, 2.0f, 42.0f, 0.0f, 0.0f, 55.0f, -1, -1);
-            func_800179B0(D_80259FF0);
+            camera_changeEX(D_8025DA40, 0x4B1, arg0, 0, 1, 0.0f, -15.0f, 44.0f, 0.0f, 0.0f, 2.0f, 42.0f, 0.0f, 0.0f, 55.0f, -1, -1);
+            msgStart(D_80259FF0);
             return;
         case 5:
             arg0->unk92 = 0;
             arg1->unk8->unk22 = 1;
             gobjCreateChild(arg0, D_802596F8);
-            func_80133980(0x139);
+            evtFlagSet(0x139);
             cmd.a = 0x1002;
             cmd.b = 0x3480027;
             cmd.c = 10.0f;

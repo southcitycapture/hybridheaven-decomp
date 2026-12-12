@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_8001F74C();
-extern void func_8001F75C();
+extern void gobjSetPausable();
+extern void gobjClearPausable();
 extern void gobjDestroy();
 extern u16 D_801BCAE0;
 extern f64 D_801E4008;
@@ -40,10 +40,10 @@ void playerFxGrowMain(playerFxGrowMain_StructA *arg0, playerFxGrowMain_StructC *
     s32 v;
     f64 k;
     if (D_801BCAE0 & 0x10) {
-        func_8001F74C();
+        gobjSetPausable();
         return;
     }
-    func_8001F75C();
+    gobjClearPausable();
     k = 0.01;
     (*arg1)->p->f4 = (*arg1)->p->f4 + arg0->f40;
     (*arg1)->p->f8 = (*arg1)->p->f8 + arg0->f44;

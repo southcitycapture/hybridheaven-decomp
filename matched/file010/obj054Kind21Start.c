@@ -43,12 +43,12 @@ extern f32 D_8021A830;
 void obj054Kind21Start(obj054Kind21Start_StructA *arg0, obj054Kind21Start_StructO **arg1) {
     struct obj054Kind15Start_Local sp20;
 
-    sp20 = D_80164F40;
+    sp20 = gSdataModelDobjDesc;
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 1, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 1, 0);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
     (*arg1)->unk30->unk1C = (0.0010000000474974513f);

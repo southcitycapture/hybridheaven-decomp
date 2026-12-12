@@ -1,7 +1,7 @@
 #include "context.h"
 void obj053Actor30SetMotion2(void *arg0, s32 arg1);
 extern void sndPlay(s32);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 
 struct obj053Actor30SetMotion_Obj {
     u8 pad[0x5C];
@@ -23,7 +23,7 @@ void obj053Actor30SetMotion(struct obj053Actor30SetMotion_Obj *arg0, s32 arg1)
   s32 temp;
   s32 flag;
   temp = arg0->unk5C;
-  if (func_80010550(arg1, temp) != 0)
+  if (motionPlay(arg1, temp) != 0)
   {
     temp_v0 = arg0->unk90;
     new_var = temp_v0;
@@ -32,7 +32,7 @@ void obj053Actor30SetMotion(struct obj053Actor30SetMotion_Obj *arg0, s32 arg1)
     temp_v0 = 0x667;
     if (flag == 0)
     {
-      func_8013A1B4(arg1, D_80252958, 0xFFFFFF);
+      humanoidSetNodesMotion(arg1, D_80252958, 0xFFFFFF);
       sndPlay(temp_v0);
       gobjSetMidProc(arg0, &obj053Actor30SetMotion2);
     }

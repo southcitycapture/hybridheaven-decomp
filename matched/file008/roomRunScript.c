@@ -13,12 +13,12 @@ extern u8 D_8008D54C[];
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
 extern roomSpawnPlacements_Struct *gRoomTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void fileStreamEnd(void);
 u16 fileEnsureLoaded(u16 arg0);
 extern s32 resCount(void);
-extern s32 func_80017014(s32);
-extern u16 func_8012FF4C(void);
+extern s32 resGetFile(s32);
+extern u16 roomGetEntryKind(void);
 extern void sndPlay(u16);
 extern s32 demoSetNextMode(s32);
 extern s32 demoSetRecordFlag(u8);
@@ -32,9 +32,9 @@ extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
 #define DPRINT(args) ((void)(args))
-#define B(o) (*(s8 *)(D_801BBBF0 + (o)))
-#define H(o) (*(u16 *)(D_801BBBF0 + (o)))
-#define F(o) (*(f32 *)(D_801BBBF0 + (o)))
+#define B(o) (*(s8 *)(gGameWork + (o)))
+#define H(o) (*(u16 *)(gGameWork + (o)))
+#define F(o) (*(f32 *)(gGameWork + (o)))
 typedef struct roomRunScript_StructState {
     u8 pad0[4];
     u8 flag;
@@ -70,7 +70,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
         switch (op) {
         case 15:
             p++;
-            if (!func_80017014(resCount()) && !fileEnsureLoaded(*p)) {
+            if (!resGetFile(resCount()) && !fileEnsureLoaded(*p)) {
                 CUR = saved;
                 return 0;
             }
@@ -83,7 +83,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
         case 1:
             p++;
-            if (!func_80017014(resCount())) {
+            if (!resGetFile(resCount())) {
                 if (ST->flag == 0) {
                     if (!fileEnsureLoaded((*gKindTable[*p])[0] & 0x0FFFFFFF)) {
                         CUR = saved;
@@ -101,7 +101,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 17:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x198) = *++p;
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
@@ -117,7 +117,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 3:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x198) = *++p;
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
@@ -127,7 +127,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 21:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x111C) = *++p;
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
@@ -143,7 +143,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 20:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x111C) = *++p;
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
@@ -153,20 +153,20 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 4:
-            D_801BBBF0[0xF20] = *++p;
-            D_801BBBF0[0xF21] = *++p;
-            D_801BBBF0[0xF22] = *++p;
-            D_801BBBF0[0xF36] = D_801BBBF0[0xF20];
-            D_801BBBF0[0xF37] = D_801BBBF0[0xF21];
-            D_801BBBF0[0xF38] = D_801BBBF0[0xF22];
+            gGameWork[0xF20] = *++p;
+            gGameWork[0xF21] = *++p;
+            gGameWork[0xF22] = *++p;
+            gGameWork[0xF36] = gGameWork[0xF20];
+            gGameWork[0xF37] = gGameWork[0xF21];
+            gGameWork[0xF38] = gGameWork[0xF22];
             break;
         case 5:
-            D_801BBBF0[0xF23] = *++p;
-            D_801BBBF0[0xF24] = *++p;
-            D_801BBBF0[0xF25] = *++p;
-            D_801BBBF0[0xF39] = D_801BBBF0[0xF23];
-            D_801BBBF0[0xF3A] = D_801BBBF0[0xF24];
-            D_801BBBF0[0xF3B] = D_801BBBF0[0xF25];
+            gGameWork[0xF23] = *++p;
+            gGameWork[0xF24] = *++p;
+            gGameWork[0xF25] = *++p;
+            gGameWork[0xF39] = gGameWork[0xF23];
+            gGameWork[0xF3A] = gGameWork[0xF24];
+            gGameWork[0xF3B] = gGameWork[0xF25];
             break;
         case 6:
             B(0xF26) = *++p;
@@ -177,12 +177,12 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             B(0xF3E) = B(0xF28);
             break;
         case 7:
-            D_801BBBF0[0xF29] = *++p;
-            D_801BBBF0[0xF2A] = *++p;
-            D_801BBBF0[0xF2B] = *++p;
-            D_801BBBF0[0xF3F] = D_801BBBF0[0xF29];
-            D_801BBBF0[0xF40] = D_801BBBF0[0xF2A];
-            D_801BBBF0[0xF41] = D_801BBBF0[0xF2B];
+            gGameWork[0xF29] = *++p;
+            gGameWork[0xF2A] = *++p;
+            gGameWork[0xF2B] = *++p;
+            gGameWork[0xF3F] = gGameWork[0xF29];
+            gGameWork[0xF40] = gGameWork[0xF2A];
+            gGameWork[0xF41] = gGameWork[0xF2B];
             break;
         case 8:
             B(0xF2C) = *++p;
@@ -193,26 +193,26 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             B(0xF44) = B(0xF2E);
             break;
         case 9:
-            D_801BBBF0[0xF32] = *++p;
-            D_801BBBF0[0xF33] = *++p;
-            D_801BBBF0[0xF34] = *++p;
-            D_801BBBF0[0xF35] = *++p;
-            D_801BBBF0[0xF45] = D_801BBBF0[0xF32];
-            D_801BBBF0[0xF46] = D_801BBBF0[0xF33];
-            D_801BBBF0[0xF47] = D_801BBBF0[0xF34];
-            D_801BBBF0[0xF48] = D_801BBBF0[0xF35];
+            gGameWork[0xF32] = *++p;
+            gGameWork[0xF33] = *++p;
+            gGameWork[0xF34] = *++p;
+            gGameWork[0xF35] = *++p;
+            gGameWork[0xF45] = gGameWork[0xF32];
+            gGameWork[0xF46] = gGameWork[0xF33];
+            gGameWork[0xF47] = gGameWork[0xF34];
+            gGameWork[0xF48] = gGameWork[0xF35];
             break;
         case 14:
             p++;
-            if (9 != func_8012FF4C() && 24 != func_8012FF4C() &&
-                30 != func_8012FF4C() && 31 != func_8012FF4C() && 29 != func_8012FF4C()) {
+            if (9 != roomGetEntryKind() && 24 != roomGetEntryKind() &&
+                30 != roomGetEntryKind() && 31 != roomGetEntryKind() && 29 != roomGetEntryKind()) {
                 H(6) = *p;
             }
             break;
         case 13:
             while (*++p != 0) {
-                if (9 != func_8012FF4C() && 24 != func_8012FF4C() &&
-                    30 != func_8012FF4C() && 31 != func_8012FF4C() && 29 != func_8012FF4C()) {
+                if (9 != roomGetEntryKind() && 24 != roomGetEntryKind() &&
+                    30 != roomGetEntryKind() && 31 != roomGetEntryKind() && 29 != roomGetEntryKind()) {
                     sndPlay(*p);
                 }
             }

@@ -1,14 +1,14 @@
 #include "common.h"
 #define HH_PASTE2(a, b) a##b
 #define HH_PASTE(a, b) HH_PASTE2(a, b)
-typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_80257B10_V;
-extern func_80257B10_V D_80164F40;
+typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } obj079Init_V;
+extern obj079Init_V gSdataModelDobjDesc;
 extern u8 *D_8025DE20;
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 typedef struct obj078ChildBFadeIn_StructB {
     u8 pad0[8];
     f32 unk8;
@@ -59,14 +59,14 @@ extern u8 D_80175C58[];
 extern f32 D_8025DC48;
 
 void obj078ChildBInit(obj078ChildBInit_Obj *arg0, obj078ChildBInit_StructA **arg1) {
-    func_80257B10_V sp28;
+    obj079Init_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.b = 0x80000300;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D814(arg0, 0x4B1, 0, 1.0f, 1);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    objTexAnimStartRoot(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
     (*arg1)->unk30->unk4 = *(f32 *)(D_8025DE20 + 0x98);

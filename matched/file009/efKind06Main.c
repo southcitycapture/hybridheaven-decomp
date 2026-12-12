@@ -35,8 +35,8 @@ void efKind06Main(efKind06Main_StructObj *arg0, efKind06Main_StructInput **arg1)
     s32 var_v1;
 
     sp26 = (*arg1)->unk30->unk3E;
-    func_8012D7A8();
-    func_801CD878(arg0, (void **)arg1);
+    objTexAnimStep();
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (sp26 & 1) {
         var_v1 = 1;
     } else {

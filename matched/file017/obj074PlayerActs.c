@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(s32, void (*)());
 extern void sndPlay(s32);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern void obj074PartsAnimate();
 
@@ -36,10 +36,10 @@ void obj074PlayerActs(obj074PlayerActs_A0 *arg0, obj074PlayerActs_A1 *arg1) {
         arg1->unkC->unk22 = 0;
         arg1->unk0->unk30->unk30 = (u32)D_80258E38 | 0x40000000;
         sndPlay(0x18A);
-        a = func_80133A24(0x135) == 0;
-        b = func_80133A24(0x134) == 0;
-        c = func_80133A24(0x133) == 0;
-        d = func_80133A24(0x136) == 0;
+        a = evtFlagTest(0x135) == 0;
+        b = evtFlagTest(0x134) == 0;
+        c = evtFlagTest(0x133) == 0;
+        d = evtFlagTest(0x136) == 0;
         e = 4 - d - c - b - a;
         arg0->unk99 = e;
         switch (arg0->unk99) {

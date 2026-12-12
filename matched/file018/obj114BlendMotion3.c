@@ -5,7 +5,7 @@ typedef struct obj114ChildCInit_StructGlobal {
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
 } obj114ChildCInit_StructGlobal;
-extern obj114ChildCInit_StructGlobal D_801BBBF0;
+extern obj114ChildCInit_StructGlobal gGameWork;
 struct obj114BlendMotion23_StructC {
     s32 unk0;
     s32 unk4;
@@ -20,10 +20,10 @@ typedef struct obj114BlendMotion16_StructGlobal {
 extern obj114BlendMotion16_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8012A564(void *, f32);
-extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 motionPlay();
+extern s32 objPlayerWithinXZ(void *, f32);
+extern s32 objTurnToPlayer(s32, s16);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 extern s32 obj114FightUpdate();
 typedef struct obj114BlendMotion4_Node {
     u8 pad0[0x4];
@@ -156,25 +156,25 @@ void obj114BlendMotion3(obj114BlendMotion5_Struct *arg0, s32 arg1) {
         return;
     }
     if (D_8025C6FA != 0) {
-        if (func_8012CE9C(arg1, sp2C, *(obj114BlendMotion16_StructGlobal *)&D_80258F0C, 0xA) == 0) {
-            func_80010550(arg1, sp2C);
+        if (objMotionStep(arg1, sp2C, *(obj114BlendMotion16_StructGlobal *)&D_80258F0C, 0xA) == 0) {
+            motionPlay(arg1, sp2C);
         }
         return;
     }
-    if (func_8012CE9C(arg1, sp2C, D_80258F3C, 0xA) != 0) {
+    if (objMotionStep(arg1, sp2C, D_80258F3C, 0xA) != 0) {
         return;
     }
     arg0->unk2C |= 0x80;
-    func_80010550(arg1, sp2C);
+    motionPlay(arg1, sp2C);
     if (D_8025C6F8 != 0) {
-        if (func_8012A564(arg0, 2.7e+02f) == 0) {
+        if (objPlayerWithinXZ(arg0, 2.7e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj114BlendMotion11);
             return;
         }
     } else {
-        if (func_8012A564(arg0, 6.3e+02f) == 0) {
+        if (objPlayerWithinXZ(arg0, 6.3e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj114BlendMotion14);
@@ -182,7 +182,7 @@ void obj114BlendMotion3(obj114BlendMotion5_Struct *arg0, s32 arg1) {
         }
     }
     if (D_8025C6F8 != 0) {
-        if (func_8012A564(arg0, 234.0f) == 0) {
+        if (objPlayerWithinXZ(arg0, 234.0f) == 0) {
             q = &D_8025C6F9;
             *q = 1;
             if ((u8)*q == 0) {
@@ -190,13 +190,13 @@ void obj114BlendMotion3(obj114BlendMotion5_Struct *arg0, s32 arg1) {
                 goto l_end;
             }
             D_8025C708 = 1;
-            p = (*(obj114BlendMotion3_StructMid **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
+            p = (*(obj114BlendMotion3_StructMid **)((u8 *)&gGameWork + 0xE0))->unk2C;
             dx = D_8025C70C - p->unk4;
             dz = D_8025C714 - p->unkC;
             if (dx * dx + dz * dz < (1e+04f)) {
                 sp2C->unk78 = 1;
                 arg0->unk2C &= ~0x80;
-                if (*(u16 *)((u8 *)&D_801BBBF0 + 0x30) & 1) {
+                if (*(u16 *)((u8 *)&gGameWork + 0x30) & 1) {
                     gobjSetMidProc(arg0, obj114CamLine59D);
                 } else {
                     gobjSetMidProc(arg0, obj114BlendMotion21);
@@ -207,9 +207,9 @@ void obj114BlendMotion3(obj114BlendMotion5_Struct *arg0, s32 arg1) {
             D_8025C708 = 0;
         }
     } else {
-        if (func_8012A564(arg0, 108.0f) == 0) {
+        if (objPlayerWithinXZ(arg0, 108.0f) == 0) {
             D_8025C708 = 1;
-            p = (*(obj114BlendMotion3_StructMid **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
+            p = (*(obj114BlendMotion3_StructMid **)((u8 *)&gGameWork + 0xE0))->unk2C;
             dx = D_8025C70C - p->unk4;
             dz = D_8025C714 - p->unkC;
             if (dx * dx + dz * dz < (2.25e+04f)) {
@@ -222,17 +222,17 @@ void obj114BlendMotion3(obj114BlendMotion5_Struct *arg0, s32 arg1) {
         }
     }
 l_end:
-    if (func_8012A564(arg0, 54.0f) != 0) {
+    if (objPlayerWithinXZ(arg0, 54.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
         gobjSetMidProc(arg0, obj114BlendMotion17);
         return;
     }
-    if (D_8025C6F8 != 0 && func_8012A564(arg0, 108.0f) != 0) {
+    if (D_8025C6F8 != 0 && objPlayerWithinXZ(arg0, 108.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
         gobjSetMidProc(arg0, obj114BlendMotion9);
         return;
     }
-    func_8012A94C(arg0, 0x16);
+    objTurnToPlayer(arg0, 0x16);
 }

@@ -68,7 +68,7 @@ struct obj022Kind0BelowCam_StructObj {
     struct obj022Kind0BelowCam_StructQ *unk5C;
 };
 extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void obj022Kind0BelowCam(struct obj022Kind0BelowCam_StructObj *arg0, s32 arg1) {
     struct obj022Kind0BelowCam_StructQ *sp8C;
     f32 a[3];
@@ -96,7 +96,7 @@ void obj022Kind0BelowCam(struct obj022Kind0BelowCam_StructObj *arg0, s32 arg1) {
         c[0] += arg0->unk24->unk2C->u4.f;
         c[1] += arg0->unk24->unk2C->unk8;
         c[2] += arg0->unk24->unk2C->unkC;
-        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x780, arg0, 0, 1, 3.0f, b[0], b[1], b[2], 3.0f, c[0], c[1], c[2], 0.0f, 35.0f, -1, -1);
+        camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x780, arg0, 0, 1, 3.0f, b[0], b[1], b[2], 3.0f, c[0], c[1], c[2], 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, (s32)obj022Kind0Leap);
     }
 }

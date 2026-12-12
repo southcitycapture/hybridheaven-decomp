@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern s32 D_801E13D4[];
 extern s32 gobjCollectDobjs(void *);
 s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3);
@@ -21,7 +21,7 @@ typedef struct efCreateDobjsType6_StructTable {
     u16 entries[7][3];
 } efCreateDobjsType6_StructTable;
 extern efCreateDobjsType6_StructTable D_801E13E4;
-extern void func_8012CF8C(void *, s32 *, u16, s32);
+extern void kindGetSegAddr(void *, s32 *, u16, s32);
 
 u8 efCreateDobjsType6(efCreateDobjsType6_Struct *arg0, s32 arg1) {
     void **entry;
@@ -44,12 +44,12 @@ u8 efCreateDobjsType6(efCreateDobjsType6_Struct *arg0, s32 arg1) {
             return result;
         }
         data = (s32 *)(arg0->entry->data + 0x40);
-        func_8012CF8C(arg0, data, id, value);
+        kindGetSegAddr(arg0, data, id, value);
         if (arg0->count >= 2) {
             gobjCollectDobjs(arg0);
             i = 1;
             if (arg0->count >= 2) {
-                entry = (void **)&((DObj **)D_8008DA88)[1];
+                entry = (void **)&((DObj **)gProcDobjs)[1];
                 do {
                     ((DObj *)*entry)->sdata->seg9 = *data;
                     i++;

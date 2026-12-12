@@ -1,11 +1,11 @@
 #include "context.h"
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern void gobjSetMidProc(s32, void *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, u32);
-extern void func_8001F74C();
-void func_8012C89C(void *, s32, s32, s32);
+extern void gobjSetPausable();
+void objSetDobjKindModel(void *, s32, s32, s32);
 
 typedef struct obj144Init_StructInner {
     u8 pad0[0x18];
@@ -36,10 +36,10 @@ extern void obj144Main(s32 arg0, s32 arg1);
 void obj144Init(s32 arg0, obj144Init_StructOuter **arg1) {
     obj144Init_StructInner *temp_v0;
 
-    func_8001F74C(arg0);
-    func_80005F6C((void *) arg0, D_80164F40);
+    gobjSetPausable(arg0);
+    dobjCreateWrapper((void *) arg0, gSdataModelDobjDesc);
     gobjCollectDobjs((void *) arg0);
-    func_8012C89C((void *) arg0, 0, 0x507, 2);
+    objSetDobjKindModel((void *) arg0, 0, 0x507, 2);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk24 = temp_v0->unk24 | 0x300;
     (*arg1)->unk30->unk30 = (s32) D_80250F40 | 0x40000000;

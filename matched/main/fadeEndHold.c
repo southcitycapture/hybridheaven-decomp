@@ -1,10 +1,10 @@
 #include "context.h"
 
 
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 
 void fadeEndHold(void) {
-    if ((D_801BBBF0.unk15D & 0x70) == 0x80) {
-        D_801BBBF0.unk156 = 1;
+    if ((gGameWork.unk15D & 0x70) == 0x80) {
+        gGameWork.unk156 = 1;
     }
 }

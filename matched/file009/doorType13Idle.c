@@ -11,21 +11,21 @@ struct doorType13Idle_Struct {
     f32 unk94;
 };
 
-s32 func_8012C97C(u16, u16);                        /* extern */
-s32 func_80133A24(s32);                             /* extern */
+s32 kindGetAddr(u16, u16);                        /* extern */
+s32 evtFlagTest(s32);                             /* extern */
 void doorSetKind(void *, s32);                    /* extern */
 extern u8 D_8018295A[];
 extern u8 D_8018295C[];
 
 void doorType13Idle(struct doorType13Idle_Struct *arg0, s32 arg1) {
-    if (func_80133A24(3) != 0) {
-        arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
+    if (evtFlagTest(3) != 0) {
+        arg0->unk74 = kindGetAddr(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
     } else {
-        arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295A + arg0->unk90 * 0x14));
+        arg0->unk74 = kindGetAddr(arg0->unk36, *(u16 *)(D_8018295A + arg0->unk90 * 0x14));
     }
-    if (func_80133A24(0xA) != 0) {
+    if (evtFlagTest(0xA) != 0) {
         arg0->unk94 = 0.0f;
-        arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
+        arg0->unk74 = kindGetAddr(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
         doorSetKind(arg0, 2);
     }
 }

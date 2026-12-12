@@ -13,5 +13,5 @@ void demoActor11CInit(s32 arg0, s32 arg1) {
     D_801DAED0 = 0;
     D_801DAEF0 = 1;
     D_801DAEF4 = 0;
-    func_8013B570(arg0, 0x11C, 0, 4, demoActor11CWaitModel);
+    modelCreate(arg0, 0x11C, 0, 4, demoActor11CWaitModel);
 }

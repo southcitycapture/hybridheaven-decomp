@@ -1,14 +1,14 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
-extern s32 func_80010550(s32, void *);
+extern u8 gGameWork[];
+extern s32 motionPlay(s32, void *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-void func_801E4F60(u16 arg0);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg2 {
     u8 pad[0x1C];
     playerMoveJog_Sub unk1C;
@@ -67,9 +67,9 @@ extern void func_801C88BC(void);
 extern void playerMoveJumpUp(void *, s32, void *, u16, void *);
 extern void playerMoveJumpForward(void *, s32, void *, u16);
 extern void playerMoveFall();
-extern void func_801E95D4(void *, s32, void *, u16, s32);
+extern void playerMoveCrawl(void *, s32, void *, u16, s32);
 
-#define G ((playerMoveSettle_StructGlobal *)&D_801BBBF0)
+#define G ((playerMoveSettle_StructGlobal *)&gGameWork)
 #define SAVE_POS() cur = G->outer->pos; pos.coords[0] = cur->x; pos.coords[1] = cur->y; pos.coords[2] = cur->z
 #define RESTORE_POS() G->outer->pos->x = pos.coords[0]; G->outer->pos->y = pos.coords[1]; G->outer->pos->z = pos.coords[2]
 
@@ -86,7 +86,7 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     data.value = arg0->data;
     if (G->state == 5 || G->state == 6) {
         func_801BF1A0(1);
-        func_801E4F60(G->sound);
+        playerSetFlags(G->sound);
         G->flags &= 0xF0F1;
         func_801C88BC();
         G->flags |= 0x20;
@@ -98,14 +98,14 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     case 0x1680050:
         G->flags |= 0x200;
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
         playerMoveJumpUp(arg0, *arg1_ptr, *arg2_ptr, result, data.value);
         break;
     case 0x168004C:
         G->flags |= 0x200;
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
         playerMoveJumpForward(arg0, *arg1_ptr, *arg2_ptr, result);
         break;
@@ -115,7 +115,7 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     case 0x1680053:
         G->flags |= 0x200;
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
         playerMoveFall(arg0, *arg1_ptr, *arg2_ptr, result);
         break;
@@ -126,26 +126,26 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
         sub->fields.part = 0;
         sub->fields.flags = 0;
         sub->fields.value = 0.5f;
-        func_8013A28C(*arg1_ptr, sub->all);
-        func_801E4F60(G->sound);
+        humanoidSetBodyMotion(*arg1_ptr, sub->all);
+        playerSetFlags(G->sound);
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
-        func_801E95D4(arg0, *arg1_ptr, *arg2_ptr, result, 0);
+        playerMoveCrawl(arg0, *arg1_ptr, *arg2_ptr, result, 0);
         break;
     case 0x1680012:
     case 0x1680013:
     case 0x1680014:
         if (!(sub->fields.flags & 2)) {
             sub->fields.flags |= 2;
-            func_8013A28C(*arg1_ptr, sub->all);
+            humanoidSetBodyMotion(*arg1_ptr, sub->all);
         }
         /* fall through */
     case 0x1680016:
         SAVE_POS();
-        result = func_80010550(*arg1_ptr, *arg2_ptr);
+        result = motionPlay(*arg1_ptr, *arg2_ptr);
         RESTORE_POS();
-        func_801E95D4(arg0, *arg1_ptr, *arg2_ptr, result, 0);
+        playerMoveCrawl(arg0, *arg1_ptr, *arg2_ptr, result, 0);
         break;
     case 0x1680054:
     case 0x1680055:
@@ -156,7 +156,7 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
         sub->fields.part = 0;
         sub->fields.flags = 0;
         sub->fields.value = 1.0f;
-        func_8013A28C(*arg1_ptr, sub->all);
+        humanoidSetBodyMotion(*arg1_ptr, sub->all);
         break;
     default:
         playerMoveIdleKeepPos((s32)arg0, *arg1_ptr, (u8 *)*arg2_ptr);
@@ -166,12 +166,12 @@ s32 playerMoveSettle(playerMoveSettle_StructArg *arg0, s32 arg1, playerMoveJog_A
     arg0->x = 0.0f;
     if (sub->fields.id == 0x1680041) {
         func_801BF1A0(1);
-        func_801E4F60(G->sound);
+        playerSetFlags(G->sound);
         G->flags &= 0xF0F1;
         func_801C88BC();
         arg0->flags |= 0xE0;
         if (G->state == 1) {
-            func_801E4F60(0x3F);
+            playerSetFlags(0x3F);
         }
         G->flags |= 0x20;
         return 1;

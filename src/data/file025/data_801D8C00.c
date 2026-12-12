@@ -24,7 +24,7 @@ extern void demoTask1Cleanup();
 extern void demoTask4Cleanup();
 extern void demoTask5Cleanup();
 extern void func_801BF1A0();
-extern void func_801E4F60();
+extern void playerSetFlags();
 
 u32 gDemoTimelines[0x1D] = {
     0x801FAEF8, 0x00000000, 0x00000000, 0x00000000,
@@ -42,7 +42,7 @@ u32 gDemoActTables[0x1C] = {
     0x801EBF64, 0x801E2CC4, 0x801EB5A0, 0x801F3F20,
     0x801E9198, 0x801E88C4, 0x801E4EC8, 0x801E6B3C,
     0x801E6DF4, 0x801EACEC, 0x801E84E4, 0x801E84B8,
-    (u32)func_801E4F60, 0x801E9E34, 0x801ED518, 0x801E882C,
+    (u32)playerSetFlags, 0x801E9E34, 0x801ED518, 0x801E882C,
     0x801EAF00, (u32)demo01Cut0Task3Thread2Act11, 0x801EA1F4, 0x801E7450,
     0x801E3AF4, (u32)demo01Cut0Task4Thread2Act54Hold, 0x801E5924, 0x801E96C8,
 };

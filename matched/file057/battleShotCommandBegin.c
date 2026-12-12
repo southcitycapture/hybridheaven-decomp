@@ -5,17 +5,17 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
-extern s32 func_80224AC4(void *, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
+extern s32 battleFighterRotateToOpponent(void *, s32);
 void battleShotCommandFire(void *arg0, s32 arg1);
 void battleBreathAttack(void *arg0, s32 arg1);
 
-extern s32 func_80225664(battleShockwaveWindup_Vec *, void *, s32);
+extern s32 battleFighterMotionRequest(battleShockwaveWindup_Vec *, void *, s32);
 
 typedef struct battleShotCommandBegin_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } battleShotCommandBegin_StructSub;
 typedef union battleShotCommandBegin_StructAnim {
@@ -51,8 +51,8 @@ typedef struct battleShotCommandBegin_StructFlags {
     u8 flag;
     u16 result;
 } battleShotCommandBegin_StructFlags;
-#define GLOBAL ((battleShotCommandBegin_StructD *)&D_801BBBF0)
-extern void func_8013A28C(s32, battleShockwaveWindup_Vec);
+#define GLOBAL ((battleShotCommandBegin_StructD *)&gGameWork)
+extern void humanoidSetBodyMotion(s32, battleShockwaveWindup_Vec);
 extern void battleMasterShotWindup(void *, s32);
 void battleShotCommandBegin(arg0, arg1)
     battleShotCommandBegin_StructArg *arg0;
@@ -72,14 +72,14 @@ void battleShotCommandBegin(arg0, arg1)
     s->unk32D = 0;
     if (arg0->unk36 == 0x11D) {
         if (s->unk2D9 < 5) {
-            flag = func_80224AC4(arg0, 0);
+            flag = battleFighterRotateToOpponent(arg0, 0);
             sp2C = 0x019100A1;
         } else {
             flag = 0;
             sp2C = 0x019100A0;
         }
     } else {
-        flag = func_80224AC4(arg0, 0);
+        flag = battleFighterRotateToOpponent(arg0, 0);
         if (s->unk2D9 < 5) {
             if (arg0->unk36 == 0x148) {
                 sp2C = 0x03200063;
@@ -105,16 +105,16 @@ void battleShotCommandBegin(arg0, arg1)
         GLOBAL->unk1030 = 1;
     }
     p.anim = &sp30;
-    func_80225664(p.anim, arg0, sp2C);
+    battleFighterMotionRequest(p.anim, arg0, sp2C);
     if (sp2C == 0x03200063) {
         result = 1;
         ((battleShotCommandBegin_StructSub *)&sp30)->w8 = 2.0f;
-        func_8013A28C(arg1, *p.anim);
+        humanoidSetBodyMotion(arg1, *p.anim);
     } else {
         if (s->unk374 != 0) {
             ((battleShotCommandBegin_StructSub *)&sp30)->w6 |= 0x100;
         }
-        result = (u16)func_80011140(arg1, sp44, *p.anim, 0xA);
+        result = (u16)motionBlendToAll(arg1, sp44, *p.anim, 0xA);
     }
     if (result == 0) return;
     if (flag != 0) return;

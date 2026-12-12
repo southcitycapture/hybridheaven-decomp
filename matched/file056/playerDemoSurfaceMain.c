@@ -9,12 +9,12 @@ extern s16 D_80388A70;
 extern f32 D_8038A940;
 extern f32 D_8038A948;
 extern void gobjSetMidProc(s32, void (*)(void));
-extern u16 func_80011140(s32, s32, playerDemoMoveToTarget_StructArg, s32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern u16 motionBlendToAll(s32, s32, playerDemoMoveToTarget_StructArg, s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern void func_801C4A5C(void *, s32);
-extern void func_801E5010(void *, s32);
+extern void playerMoveMain(void *, s32);
 s32 playerDemoFindSpot(f32 arg0, f32 arg1, u8 arg2);
 void playerDemoMoveToTarget(void *arg0, s32 arg1, void *arg2, s32 arg3);
 typedef struct {
@@ -61,21 +61,21 @@ typedef struct playerDemoSurfaceMain_StructGlob {
     s32 active;
     s32 state;
 } playerDemoSurfaceMain_StructGlob;
-extern playerDemoSurfaceMain_StructGlob D_801BBBF0;
+extern playerDemoSurfaceMain_StructGlob gGameWork;
 extern s32 func_801C5A1C(f32,f32,f32,f32,f32,f32);
-extern s32 func_801F11C0(f32,f32,f32,f32,s16);
-extern void func_801E4F60(s32);
+extern s32 playerEaseToPoint(f32,f32,f32,f32,s16);
+extern void playerSetFlags(s32);
 extern void func_801BF1A0(s32);
-extern void func_801EBCC4(void *,s32,void *,u8);
-extern void func_801ED2D4(void *,s32,void *,u8);
+extern void playerMoveClimbUpDown(void *,s32,void *,u8);
+extern void playerMoveFaceWall(void *,s32,void *,u8);
 extern void func_801C89D8(void);
 extern f32 D_8038A944;
 extern s16 D_8038A94C;
 
-#define G (&D_801BBBF0)
+#define G (&gGameWork)
 #define P (G->obj->unk2C)
-#define SINP func_8001EAD0(P->unk12)
-#define COSP func_8001EB64(P->unk12)
+#define SINP mathSinTbl13(P->unk12)
+#define COSP mathCosTbl13(P->unk12)
 
 void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
 {
@@ -97,7 +97,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
     angle = (s16)(0x2800 - G->angle) & 0x1FFF;
     x = -input->x / 20.0;
     y = input->y / 20.0;
-    dir = func_8001EF38(x, y);
+    dir = mathAtan2Tbl13(x, y);
     relative = (s16)(dir + angle) - P->unk12;
     relative &= 0x1FFF;
     G->flag = 0;
@@ -105,7 +105,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
         G->mode = 0;
         anim->timer = 0;
         G->flags &= ~0x40;
-        gobjSetMidProc((s32)arg0, func_801E5010);
+        gobjSetMidProc((s32)arg0, playerMoveMain);
         return;
     }
     switch (G->mode / 10U) {
@@ -120,19 +120,19 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
                 gx = G->x;
                 pos[0] = gx;
                 pos[1] = G->y;
-                facing = func_8001EF38(-pos[2], gx);
+                facing = mathAtan2Tbl13(-pos[2], gx);
                 D_8038A94C = (s16)(facing + 0x1800) & 0x1FFF;
                 D_8038A944 = P->unk8;
                 playerDemoFindSpot(P->unk4, P->unkC, (u8)(G->mode - 10));
-                func_801F11C0(D_8038A940, D_8038A944, D_8038A948, 3.0f, D_8038A94C);
+                playerEaseToPoint(D_8038A940, D_8038A944, D_8038A948, 3.0f, D_8038A94C);
                 G->mode = 12;
-                func_801E4F60(0);
+                playerSetFlags(0);
                 arg0->flags &= ~0x40;
                 arg0->vz = arg0->vy = arg0->vx = 0.0f;
                 break;
             } else if (G->mode == 12) {
-                func_80011140(arg1, anim, D_80216B90, 10);
-                if (func_801F11C0(D_8038A940, D_8038A944, D_8038A948, 3.0f, D_8038A94C) == 0) {
+                motionBlendToAll(arg1, anim, D_80216B90, 10);
+                if (playerEaseToPoint(D_8038A940, D_8038A944, D_8038A948, 3.0f, D_8038A94C) == 0) {
                     return;
                 }
                 G->mode++;
@@ -207,7 +207,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
                 action = 0;
             }
         }
-        func_801EBCC4(arg0, arg1, anim, action);
+        playerMoveClimbUpDown(arg0, arg1, anim, action);
         return;
     case 2:
         break;
@@ -220,7 +220,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
         func_801C4A5C(arg0, 0);
         D_80388A70 = 0;
         G->mode = 0;
-        gobjSetMidProc((s32)arg0, func_801E5010);
+        gobjSetMidProc((s32)arg0, playerMoveMain);
         return;
     case 4:
         if (func_801C5A1C(P->unk4 - SINP * 2.0, P->unk8, P->unkC - COSP * 2.0,
@@ -272,7 +272,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
                 }
             }
         }
-        func_801ED2D4(arg0, arg1, anim, action);
+        playerMoveFaceWall(arg0, arg1, anim, action);
         break;
     }
 }

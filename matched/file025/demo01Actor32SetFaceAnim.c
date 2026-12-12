@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801DB240;
 extern s32 D_801E1400;
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 
 extern u64 demoTimeGetMicros();
 extern s32 D_801DB270;
@@ -16,5 +16,5 @@ void demo01Actor32SetFaceAnim(s32 arg0) {
         D_801E1430 = 0;
         return;
     }
-    func_8012D844((void *)D_801E1400, 0x32, 0);
+    objSetSeg9FromKind((void *)D_801E1400, 0x32, 0);
 }

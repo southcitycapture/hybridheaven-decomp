@@ -31,8 +31,8 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern s32 playerShotRemove(s32);
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -85,7 +85,7 @@ case7:
     }
 dflt:
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {
-        sp40 = func_801FD68C(arg0);
+        sp40 = obj054CheckShotHit(arg0);
         if (sp40 != 0) {
             arg0->unkB0 = arg0->unkB0 - 1;
             if (arg0->unkB0 == 0) {
@@ -96,7 +96,7 @@ dflt:
                 sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
                 fxPoolSpawn(arg0->unk94, *sp30 + arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x11);
             }
-            func_801FDB3C(sp40);
+            playerShotRemove(sp40);
         }
     }
     (*arg1)->unk30->unk4 = arg0->unk94;

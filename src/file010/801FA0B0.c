@@ -5,7 +5,7 @@ extern f32 D_80218E0C;
 extern f32 D_80218E28;
 extern f32 D_80218E2C;
 extern f32 D_80218E40;
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern f64 D_80218E10;
 extern f64 D_80218E18;
 extern f64 D_80218E20;
@@ -21,18 +21,18 @@ extern s32 D_802170B8;
 extern s32 D_802170BC;
 extern s32 D_802170C0;
 extern s32 gobjSetMidProc(s32, void *);
-extern s32 func_8000C3B0(void *);
-extern s32 func_80126A0C(void *, s32, s32);
-extern s32 func_80126B14(void *, void *, u16, s32);
-extern s32 func_80126CC0(void *, void *);
-extern s32 func_80133A24(s32);                             /* extern */
+extern s32 dobjFlagsToDisplayList(void *);
+extern s32 fileLoadThrottled(void *, s32, s32);
+extern s32 objStructStartSelfSet(void *, void *, u16, s32);
+extern s32 objStructStart(void *, void *);
+extern s32 evtFlagTest(s32);                             /* extern */
 extern s32 obj022BattleUsesCounter(void);
 extern s32 evtFlagReadBits5(u16);
 #define dobjListFadeAlpha dobjListFadeAlpha__decl
 extern s32 dobjListFadeAlpha(void *, s32);
 extern s32 fileReleaseDelayed(u16);
 extern s8 D_8021B0D0;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_80216F30[];
 extern u8 D_80216F98[];
 extern u8 D_80217014[];
@@ -40,16 +40,16 @@ extern void *gobjCreateChild(void *, s32 *);
 extern void gobjDestroy(s32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F74C(void *);
+extern void gobjSetPausable(void *);
 extern s32 camera_create(u16);
-extern void func_8012636C(void *, s32);
-extern s32 func_80126E88();
-extern void func_80126EAC(void *, s32);
-extern void func_8012C784(void *, s32, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
-extern void func_80133980(s32);
-extern void func_801339D0(s32);
+extern void objSetDobjFromPlacement(void *, s32);
+extern s32 fileRelease();
+extern void objCommonDestruct(void *, s32);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
+extern void evtFlagSet(s32);
+extern void evtFlagClear(s32);
 extern void dobjSetPaletteColors(s32, s32, s32);
 extern void dobjResetPulsePhases(s32);
 extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
@@ -72,9 +72,9 @@ void evtFlagWriteBits5(u16 arg0, u8 arg1) {
     arg0++;
     for (i = 0; i < 5; ) {
         if (arg1 & 1) {
-            func_80133980(arg0);
+            evtFlagSet(arg0);
         } else {
-            func_801339D0(arg0);
+            evtFlagClear(arg0);
         }
         i++;
         arg1 = (s32)arg1 >> 1;
@@ -93,7 +93,7 @@ s32 evtFlagReadBits5(u16 arg0) {
     var_s3 = 0;
     arg0 = arg0 + 1;
     for (var_s2 = 0; var_s2 < 5; var_s2++) {
-        if (func_80133A24(arg0) != 0) {
+        if (evtFlagTest(arg0) != 0) {
             var_s3 += var_s1;
         }
         var_s1 <<= 1;
@@ -226,7 +226,7 @@ void spriteListFadeAlpha(struct spriteListFadeAlpha_Struct *arg0) {
 }
 
 
-struct func_801FA2E0_Struct {
+struct encounterBannerShow_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -234,12 +234,12 @@ struct func_801FA2E0_Struct {
     s32 unk10;
 };
 
-extern struct func_801FA2E0_Struct D_80217028;
-s32 func_8012C4D0(s32, struct func_801FA2E0_Struct, s32);
+extern struct encounterBannerShow_Struct D_80217028;
+s32 objCreate(s32, struct encounterBannerShow_Struct, s32);
 
-s32 func_801FA2E0(void) {
+s32 encounterBannerShow(void) {
     if (D_802170B4 == 0) {
-        D_802170B4 = func_8012C4D0(D_801BBC2C, D_80217028, 8);
+        D_802170B4 = objCreate(D_801BBC2C, D_80217028, 8);
         if (D_802170B4 != 0) {
             return 1;
         }
@@ -253,20 +253,20 @@ struct encounterBannerShowKind_Struct {
     u8 unkAF;
 };
 
-extern struct func_801FA2E0_Struct D_8021703C;
+extern struct encounterBannerShow_Struct D_8021703C;
 
 #define D_8021703C D_8021703C__encounterBannerShowKind
-#define func_8012C4D0 func_8012C4D0__encounterBannerShowKind
-#define func_801FA2E0_Struct func_801FA2E0_Struct__encounterBannerShowKind
+#define objCreate objCreate__encounterBannerShowKind
+#define encounterBannerShow_Struct encounterBannerShow_Struct__encounterBannerShowKind
 #define encounterBannerShowKind_Struct encounterBannerShowKind_Struct__encounterBannerShowKind
-struct func_801FA2E0_Struct {
+struct encounterBannerShow_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
 };
-s32 func_8012C4D0(s32, struct func_801FA2E0_Struct, s32);
+s32 objCreate(s32, struct encounterBannerShow_Struct, s32);
 
 
 struct encounterBannerShowKind_Struct {
@@ -274,13 +274,13 @@ struct encounterBannerShowKind_Struct {
     u8 unkAF;
 };
 
-extern struct func_801FA2E0_Struct D_8021703C;
+extern struct encounterBannerShow_Struct D_8021703C;
 
 s32 encounterBannerShowKind(u8 arg0) {
     s32 temp_v0;
 
     if (D_802170B4 == 0) {
-        temp_v0 = D_802170B4 = func_8012C4D0(0, D_8021703C, 8);
+        temp_v0 = D_802170B4 = objCreate(0, D_8021703C, 8);
         if (temp_v0 != 0) {
             ((struct encounterBannerShowKind_Struct *) temp_v0)->unkAF = arg0;
             return 1;
@@ -289,13 +289,13 @@ s32 encounterBannerShowKind(u8 arg0) {
     return 0;
 }
 #undef D_8021703C
-#undef func_8012C4D0
-#undef func_801FA2E0_Struct
+#undef objCreate
+#undef encounterBannerShow_Struct
 #undef encounterBannerShowKind_Struct
 
 
-extern struct func_801FA2E0_Struct D_80217064;
-extern struct func_801FA2E0_Struct D_80217078;
+extern struct encounterBannerShow_Struct D_80217064;
+extern struct encounterBannerShow_Struct D_80217078;
 
 struct obj022GlowSpawn_Struct {
     u8 pad0[0x72];
@@ -307,12 +307,12 @@ struct obj022GlowSpawn_Struct {
 
 s32 obj022GlowSpawn(struct obj022GlowSpawn_Struct *arg0) {
     if (arg0 != NULL) {
-        D_802170B8 = func_8012C4D0(0, D_80217064, 1);
+        D_802170B8 = objCreate(0, D_80217064, 1);
         if (D_802170B8 != 0) {
             ((struct obj022GlowSpawn_Struct *)D_802170B8)->unk72 = arg0->unk72;
             arg0->unkAC = D_802170B8;
         }
-        D_802170BC = func_8012C4D0(0, D_80217078, 1);
+        D_802170BC = objCreate(0, D_80217078, 1);
         if (D_802170BC != 0) {
             ((struct obj022GlowSpawn_Struct *)D_802170BC)->unk72 = arg0->unk72;
             arg0->unkB0 = D_802170BC;
@@ -392,12 +392,12 @@ struct fileReleaseDelayed_Struct {
     u16 unk94;
 };
 
-extern struct func_801FA2E0_Struct D_8021708C;
+extern struct encounterBannerShow_Struct D_8021708C;
 
 s32 fileReleaseDelayed(u16 arg0) {
     struct fileReleaseDelayed_Struct *temp_v0;
 
-    temp_v0 = (struct fileReleaseDelayed_Struct *) func_8012C4D0(D_801BBC2C, D_8021708C, 3);
+    temp_v0 = (struct fileReleaseDelayed_Struct *) objCreate(D_801BBC2C, D_8021708C, 3);
     if (temp_v0 != NULL) {
         temp_v0->unk3C = 5;
         temp_v0->unk94 = arg0;
@@ -417,7 +417,7 @@ struct fileReleaseDelayedMain_Struct {
 
 void fileReleaseDelayedMain(struct fileReleaseDelayedMain_Struct *arg0, s32 arg1) {
     if (--arg0->unk3C == 0) {
-        func_80126E88(arg0->unk94, arg0);
+        fileRelease(arg0->unk94, arg0);
         gobjDestroy((s32)arg0);
     }
 }
@@ -452,9 +452,9 @@ struct obj120Init_Outer {
     struct obj120Init_Inner *unk30;
 };
 
-extern struct obj120Init_Local D_80164F40;
+extern struct obj120Init_Local gSdataModelDobjDesc;
 
-#define D_80164F40 D_80164F40__obj120Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj120Init
 #define obj120Init_Inner obj120Init_Inner__obj120Init
 #define obj120Init_Local obj120Init_Local__obj120Init
 #define obj120Init_Obj obj120Init_Obj__obj120Init
@@ -489,38 +489,38 @@ struct obj120Init_Outer {
     struct obj120Init_Inner *unk30;
 };
 
-extern struct obj120Init_Local D_80164F40;
+extern struct obj120Init_Local gSdataModelDobjDesc;
 
 void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
     struct obj120Init_Local sp28;
     f32 fv;
     s32 r;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     D_802170B0 = (s32) arg0;
     arg0->unk10 = 2;
-    if (func_80126CC0(arg0, &obj120Release) != 0) {
-        func_8001F74C(arg0);
+    if (objStructStart(arg0, &obj120Release) != 0) {
+        gobjSetPausable(arg0);
         sp28.unk4 = 0x80000C00;
         dobjCreate(arg0, &sp28);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
-        func_8012C784(arg0, 0, 0);
+        objSetDobjFromPlacement(arg0, 0);
+        objSetDobjOwnKindModel(arg0, 0, 0);
         (*arg1)->unk30->unk24 = 0x15;
-        r = func_8000C3B0(*arg1);
+        r = dobjFlagsToDisplayList(*arg1);
         fv = (0.01f);
         (*arg1)->unk30->unk30 = r;
         (*arg1)->unk30->unk18 = fv;
         (*arg1)->unk30->unk1C = fv;
         (*arg1)->unk30->unk20 = fv;
-        (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-        (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-        (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-        (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+        (*arg1)->unk30->unk4C = gGameWork[0xF32];
+        (*arg1)->unk30->unk4D = gGameWork[0xF33];
+        (*arg1)->unk30->unk4E = gGameWork[0xF34];
+        (*arg1)->unk30->unk4F = gGameWork[0xF35];
         gobjSetMidProc((s32) arg0, &obj120Main);
     }
 }
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef obj120Init_Inner
 #undef obj120Init_Local
 #undef obj120Init_Obj
@@ -538,7 +538,7 @@ void obj120Main(s32 arg0, s32 arg1) {
 
 void obj120Release(s32 arg0, s32 arg1) {
     D_802170B0 = 0;
-    gobjSetMidProc(arg0, func_80126EAC);
+    gobjSetMidProc(arg0, objCommonDestruct);
 }
 
 
@@ -647,14 +647,14 @@ void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1);
 void obj022GlowAInit(struct obj022GlowAInit_Obj *arg0, struct obj022GlowAInit_Outer **arg1) {
     struct obj120Init_Local sp28;
 
-    sp28 = D_80164F40;
-    if (func_80126B14(arg0, func_80126EAC,arg0->unk72, 0x227) != 0) {
-        func_8001F74C(arg0);
+    sp28 = gSdataModelDobjDesc;
+    if (objStructStartSelfSet(arg0, objCommonDestruct,arg0->unk72, 0x227) != 0) {
+        gobjSetPausable(arg0);
         sp28.unk4 =0x80000600;
         dobjCreate(arg0, &sp28);
         gobjCollectDobjs(arg0);
-        func_8012C89C((s32)arg0, 0, 0x227, 2);
-        func_8012D8C8(arg0, 0x227, 1, 0.1f, 1, 0);
+        objSetDobjKindModel((s32)arg0, 0, 0x227, 2);
+        objTexAnimStart(arg0, 0x227, 1, 0.1f, 1, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
         (*arg1)->unk30->unk4 = ((struct obj022GlowAInit_G *)D_802170B0)->unk24->unk30->unk4;
@@ -785,7 +785,7 @@ void obj022GlowARise(struct obj022GlowARise_Struct *arg0, struct obj022GlowARise
     if (arg0->unk3C++ < 0x10) {
         dobjPulseColors(*arg1, 0x100, 0, 3, 1, 3, 5);
     }
-    (*arg1)->unk30->unk1C = (f32) ((f64) (func_8001EAD0(arg0->unk92) + 1.0f) * (0.01));
+    (*arg1)->unk30->unk1C = (f32) ((f64) (mathSinTbl13(arg0->unk92) + 1.0f) * (0.01));
     arg0->unk92 = arg0->unk92 + 0x100;
     if (arg0->unk92 >= 0x1001) {
         gobjSetMidProc((s32) arg0, obj022GlowAHold);
@@ -978,13 +978,13 @@ void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1);
 void obj022GlowBInit(struct obj022GlowBInit_A *arg0, struct obj022GlowBInit_A **arg1) {
     struct obj120Init_Local sp20;
 
-    sp20 = D_80164F40;
-    if (func_80126B14(arg0, func_80126EAC, arg0->unk72, 0x227) != 0) {
-        func_8001F74C(arg0);
+    sp20 = gSdataModelDobjDesc;
+    if (objStructStartSelfSet(arg0, objCommonDestruct, arg0->unk72, 0x227) != 0) {
+        gobjSetPausable(arg0);
         sp20.unk4 = 0x800002FF;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C((s32)arg0, 0, 0x227, 2);
+        objSetDobjKindModel((s32)arg0, 0, 0x227, 2);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80216F98 | 0x40000000;
         (*arg1)->unk30->unk4 = ((struct obj022GlowBInit_A *)D_802170B0)->unk24->unk30->unk4;
@@ -1063,7 +1063,7 @@ void obj022GlowBEnd(s32 arg0, s32 arg1) {
     fileReleaseDelayed(0x12C);
 }
 
-#define D_80164F40 D_80164F40__obj022AuraInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj022AuraInit
 #define D_802170C4 D_802170C4__obj022AuraInit
 #define obj120Init_Local obj120Init_Local__obj022AuraInit
 #define obj022AuraMain obj022AuraMain__obj022AuraInit
@@ -1074,7 +1074,7 @@ struct obj120Init_Local {
     s32 unk8;
     s32 unkC;
 };
-extern struct obj120Init_Local D_80164F40;
+extern struct obj120Init_Local gSdataModelDobjDesc;
 struct obj022AuraMain_Struct {
     u8 pad[0x3C];
     u16 unk3C;
@@ -1111,30 +1111,30 @@ void obj022AuraInit(u8 *arg0, obj022AuraInit_Obj **arg1) {
 #define k 0.01
 
     sp6C = D_802170C4;
-    if (func_80126B14(arg0, func_80126EAC, *(u16 *)(arg0 + 0x72), 0x225) != 0) {
-        func_8001F74C(arg0);
+    if (objStructStartSelfSet(arg0, objCommonDestruct, *(u16 *)(arg0 + 0x72), 0x225) != 0) {
+        gobjSetPausable(arg0);
         D_802170C0 = (s32)arg0;
         for (i = 0; i < 4; i++) {
-            dobjCreate(arg0, &D_80164F40);
+            dobjCreate(arg0, &gSdataModelDobjDesc);
             gobjCollectDobjs(arg0);
-            func_8012C89C((s32)arg0, i, 0x225, 1);
+            objSetDobjKindModel((s32)arg0, i, 0x225, 1);
             (*t)->unk30->unk24 |= 0x300;
             (*t)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
             dobjSetPaletteColors((s32)*t, 1, 13);
-            (*t)->unk30->unk4 = (*(obj022AuraInit_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unk4;
-            (*t)->unk30->unk8 = (*(obj022AuraInit_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unk8 - (f32)(i == 3 ? 4 : 0);
-            (*t)->unk30->unkC = (*(obj022AuraInit_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unkC;
+            (*t)->unk30->unk4 = (*(obj022AuraInit_S1 **)(gGameWork + 0xEC))->unk24->unk2C->unk4;
+            (*t)->unk30->unk8 = (*(obj022AuraInit_S1 **)(gGameWork + 0xEC))->unk24->unk2C->unk8 - (f32)(i == 3 ? 4 : 0);
+            (*t)->unk30->unkC = (*(obj022AuraInit_S1 **)(gGameWork + 0xEC))->unk24->unk2C->unkC;
             (*t)->unk30->unk18 = sp6C.p[i].y * k;
             (*t)->unk30->unk1C = sp6C.p[i].x * k;
             (*t)->unk30->unk20 = sp6C.p[i].y * k;
-            func_8012D8C8(arg0, 0x225, 0, 1.0f, 1, (s32)&((u8 *)0)[i]);
+            objTexAnimStart(arg0, 0x225, 0, 1.0f, 1, (s32)&((u8 *)0)[i]);
         }
         gobjSetMidProc((s32)arg0, obj022AuraMain);
     }
 }
 #undef t
 #undef k
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_802170C4
 #undef obj120Init_Local
 #undef obj022AuraMain
@@ -1180,18 +1180,18 @@ struct obj022AuraRingInit_StructO { u8 pad0[0x30]; struct obj022AuraRingInit_Str
 
 void obj022AuraRingInit(s32 arg0, struct obj022AuraRingInit_StructO **arg1) {
     f32 k;
-    func_8001F74C((void *)arg0);
+    gobjSetPausable((void *)arg0);
     if (D_801BBCDC != 0) {
-        dobjCreate((void *)arg0, &D_80164F40);
+        dobjCreate((void *)arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs((void *)arg0);
-        func_8012C89C(arg0, 0, 0x225, 2);
+        objSetDobjKindModel(arg0, 0, 0x225, 2);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
         dobjSetPaletteColors((s32)*arg1, 1, 0xD);
         k = (0.30000001192092896f);
-        (*arg1)->unk30->unk4 = ((struct obj022AuraRingInit_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk4;
-        (*arg1)->unk30->unk8 = ((struct obj022AuraRingInit_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk8 + (0.1);
-        (*arg1)->unk30->unkC = ((struct obj022AuraRingInit_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unkC;
+        (*arg1)->unk30->unk4 = ((struct obj022AuraRingInit_StructG *)gGameWork)->unkEC->unk24->unk2C->unk4;
+        (*arg1)->unk30->unk8 = ((struct obj022AuraRingInit_StructG *)gGameWork)->unkEC->unk24->unk2C->unk8 + (0.1);
+        (*arg1)->unk30->unkC = ((struct obj022AuraRingInit_StructG *)gGameWork)->unkEC->unk24->unk2C->unkC;
         (*arg1)->unk30->unk18 = k;
         (*arg1)->unk30->unk1C = k;
         (*arg1)->unk30->unk20 = k;
@@ -1244,7 +1244,7 @@ struct encounterBannerInit_Arg1 {
 void encounterBannerInit(struct encounterBannerInit_Struct *arg0, struct encounterBannerInit_Arg1 *arg1) {
     u8 sp47;
 
-    if (func_80126A0C(arg0, 0x112, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x112, 0) != 0) {
         camera_create(0x200);
         dobjCreateSprite(arg0, &sp47, 0x66, 0x78, 0x96, 0x40, 0x20, 0, 0, 0xFF, 0x20D, 0);
         dobjCreateSprite(arg0, &sp47, 0x66, 0xB8, 0x96, 0x10, 0x20, 0, 0, 0xFF, 0x20D, 1);
@@ -1351,7 +1351,7 @@ void encounterBannerKindInit(struct encounterBannerKindInit_Struct *arg0, s32 *a
     u8 sp4F;
     u8 i;
 
-    if (func_80126A0C(arg0, 0x112, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x112, 0) != 0) {
         D_80116E80(0x200);
         {
             u8 t = arg0->unkAF;

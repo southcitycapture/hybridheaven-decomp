@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_80010550();
+extern s32 motionPlay();
 
 
 extern u8 obj022Kind0LandMotion[];
@@ -10,7 +10,7 @@ void obj022Kind0Land(u8 *arg0, s32 arg1) {
     u8 *temp_a3;
 
     temp_a3 = *(u8 **)(arg0 + 0x5C);
-    func_80010550(arg1, temp_a3, arg0);
+    motionPlay(arg1, temp_a3, arg0);
     if (*(s32 *)(arg0 + 0x30) & 4) {
         *(s16 *)(temp_a3 + 0x78) = 1;
         *(s16 *)(arg0 + 0x3C) = 0;

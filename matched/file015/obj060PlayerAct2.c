@@ -29,7 +29,7 @@ void obj060PlayerAct2(s32 arg0, s32 arg1) {
         sp18.unk18 = 0;
         sp18.unk1A = 0x5A;
         func_801C2F0C(2, &sp18.unk0);
-        func_800208C4(0x7C);
+        sndPlayMusic(0x7C);
         gobjSetMidProc((void *)arg0, obj060Message1);
     }
 }

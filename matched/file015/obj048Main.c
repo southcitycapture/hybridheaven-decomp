@@ -1,11 +1,11 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_8000C3B0(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_80133A24(s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 evtFlagTest(s32);
 extern u8 obj058Actor30Message3[];
 extern void obj058Actor30Message7(void *, s32);
 extern void obj063Actor30Message3(void *, s32);
@@ -39,9 +39,9 @@ void obj048Main(void *arg0, obj048Main_StructNode **arg1) {
     dobjCreate(arg0, &sp28);
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x286, 0);
+    objSetDobjKindModel(arg0, 0, 0x286, 0);
     arg1[0]->unk30->unk24 = 0x13;
-    arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
+    arg1[0]->unk30->unk30 = dobjFlagsToDisplayList(arg1[0]);
     arg1[0]->unk30->unk20 = 1.0f;
     arg1[0]->unk30->unk18 = arg1[0]->unk30->unk1C = arg1[0]->unk30->unk20;
     arg1[0]->unk30->unk4 = 50.0f;
@@ -49,13 +49,13 @@ void obj048Main(void *arg0, obj048Main_StructNode **arg1) {
     arg1[0]->unk30->unkC = 444.0f;
     arg1[0]->unk30->unk12 = 0;
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1[0]->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1[0]->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1[0]->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C89C(arg0, 1, 0x286, 1);
+    arg1[0]->unk30->unk4C = gGameWork[0xF32];
+    arg1[0]->unk30->unk4D = gGameWork[0xF33];
+    arg1[0]->unk30->unk4E = gGameWork[0xF34];
+    arg1[0]->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjKindModel(arg0, 1, 0x286, 1);
     arg1[1]->unk30->unk24 = 0x13;
-    arg1[1]->unk30->unk30 = func_8000C3B0(arg1[1]);
+    arg1[1]->unk30->unk30 = dobjFlagsToDisplayList(arg1[1]);
     arg1[1]->unk30->unk20 = 1.0f;
     arg1[1]->unk30->unk18 = arg1[1]->unk30->unk1C = arg1[1]->unk30->unk20;
     arg1[1]->unk30->unk4 = 50.0f;
@@ -63,11 +63,11 @@ void obj048Main(void *arg0, obj048Main_StructNode **arg1) {
     arg1[1]->unk30->unkC = 444.0f;
     arg1[1]->unk30->unk12 = 0;
     arg1[1]->unk30->unk24 |= 0x400;
-    arg1[1]->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1[1]->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1[1]->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1[1]->unk30->unk4F = D_801BBBF0[0xF35];
-    if (func_80133A24(0x6F)) {
+    arg1[1]->unk30->unk4C = gGameWork[0xF32];
+    arg1[1]->unk30->unk4D = gGameWork[0xF33];
+    arg1[1]->unk30->unk4E = gGameWork[0xF34];
+    arg1[1]->unk30->unk4F = gGameWork[0xF35];
+    if (evtFlagTest(0x6F)) {
         arg1[0]->unk30->unk12 = -0x800;
         arg1[1]->unk30->unk12 = 0x800;
     }

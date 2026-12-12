@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -27,7 +27,7 @@ struct battleFighterTurnToOpponent_Struct {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 struct battleFighterStartLookAround_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -158,7 +158,7 @@ struct battleFighterDefenceFace_Struct {
 void battleFighterPickGuard(s32 arg0);
 void battleFighterGuard(s32 arg0, s32 arg1);
 void battleFighterFinishMotion(s32 arg0, s32 arg1);
-extern void *func_802256E4(s32, s32, s32);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 
 
 void battleFighterStartGuard(s32 arg0, s32 arg1) {
@@ -168,11 +168,11 @@ void battleFighterStartGuard(s32 arg0, s32 arg1) {
     s32 result;
     struct battleFighterTurnToOpponent_Struct sp2C;
 
-    p = (struct battleFighterDefenceSettle_StructS *)(arg0 == D_801BBBF0.unkDC ? &D_801BC03C : &D_801BC3D8);
-    q = arg0 != D_801BBBF0.unkDC ? &D_801BC03C : &D_801BC3D8;
+    p = (struct battleFighterDefenceSettle_StructS *)(arg0 == gGameWork.unkDC ? &D_801BC03C : &D_801BC3D8);
+    q = arg0 != gGameWork.unkDC ? &D_801BC03C : &D_801BC3D8;
     sp3C = ((struct battleFighterQuickStep_Actor *)arg0)->unk5C;
     p->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (!(((struct battleFighterStartLookAround_Struct *)q)->unk30.b[0] & 1)) {
             gobjSetMidProc(arg0, battleFighterFinishMotion);
             return;
@@ -185,8 +185,8 @@ void battleFighterStartGuard(s32 arg0, s32 arg1) {
         if (((battleFighterControl_Player *)p)->unk30.f.c == 0) {
             ((struct battleFighterDefenceFace_Struct *)p)->u30.b.f = p->unk2F9 + 2;
         }
-        func_802256E4(&sp2C, arg0, 0);
-        result = func_80011140(arg1, sp3C, sp2C, 3);
+        battleFighterMotionRequestIdx(&sp2C, arg0, 0);
+        result = motionBlendToAll(arg1, sp3C, sp2C, 3);
         if (result != 0) {
             battleFighterPickGuard(arg0);
             gobjSetMidProc(arg0, battleFighterGuard);

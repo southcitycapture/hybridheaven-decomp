@@ -8,11 +8,11 @@ typedef struct obj114BlendMotion16_StructGlobal {
 extern obj114BlendMotion16_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8001EF38(f32, f32);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012A7F4(void *, f32, f32, s16);
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 motionPlay();
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
+extern s32 objTurnToPoint(void *, f32, f32, s16);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 typedef struct obj114BlendMotion4_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -67,19 +67,19 @@ void obj114BlendMotion4(obj114BlendMotion4_Struct *arg0, s32 arg1) {
     work.context = arg1;
     if (D_80244AB0() == 0) {
         D_8025C708 = 0;
-        if (func_8012CE9C(work.context, work.inner, D_80258F3C, 0xA) == 0) {
-            func_80010550(work.context, work.inner);
+        if (objMotionStep(work.context, work.inner, D_80258F3C, 0xA) == 0) {
+            motionPlay(work.context, work.inner);
             work.node = arg0->unk24->unk2C;
             work.goalX = 0.0f;
             work.goalZ = 350.0f;
-            work.angle = (arg0->unk24->unk2C->unk12 - func_8001EF38(work.goalX - work.node->unk4, work.goalZ - *(f32 *)&work.node->unkC)) & 0x1FFF & 0xFFFF;
+            work.angle = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(work.goalX - work.node->unk4, work.goalZ - *(f32 *)&work.node->unkC)) & 0x1FFF & 0xFFFF;
             if ((work.angle < 0x200) || ((work.angle >= 0x1E01) && (work.angle < 0x1FFF))) {
                 work.inner->unk78 = 1;
                 work.node = arg0->unk24->unk2C;
-                func_80127430(work.node->unk4, work.node->unk8, work.node->unkC, 0x66A, 1.79999995f, 1.0f);
+                sndPlayPositional(work.node->unk4, work.node->unk8, work.node->unkC, 0x66A, 1.79999995f, 1.0f);
                 gobjSetMidProc(arg0, obj114BlendMotion5);
             }
-            func_8012A7F4(arg0, work.goalX, work.goalZ, 0x40);
+            objTurnToPoint(arg0, work.goalX, work.goalZ, 0x40);
         }
     }
 }

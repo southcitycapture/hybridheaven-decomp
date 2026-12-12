@@ -23,16 +23,16 @@ struct obj165SpriteLoopInit_StructO {
 struct obj165SpriteLoopInit_StructL { func_802408F0_V v; s32 w; };
 extern u8 D_80246990[];
 void obj165SpriteLoopMain(void *arg0, s32 arg1);
-extern void func_8012D918(void *, u16, s32, u8, u8);
+extern void dobjSetSegFromKind(void *, u16, s32, u8, u8);
 
 void obj165SpriteLoopInit(struct obj165SpriteLoopInit_StructO *arg0, struct obj165SpriteLoopInit_StructN **arg1) {
     s32 l[4];
-    *(func_802408F0_V *)l = D_80164F40;
+    *(func_802408F0_V *)l = gSdataModelDobjDesc;
     l[1] =0x80000600;
     dobjCreate(arg0, l);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D918(arg0, 0x2DD, 0x14, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    dobjSetSegFromKind(arg0, 0x2DD, 0x14, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80246990 | 0x40000000;
     (*arg1)->unk30->unk18 = arg0->unk9C;

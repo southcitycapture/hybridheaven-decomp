@@ -9,14 +9,14 @@ extern s32 D_801DB754;
 extern s32 D_801DB718;
 extern void demo07Actor34WaitBuilt();
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 void demo07Actor34Init(s32 arg0, s32 arg1) {
     D_801DB710 = arg0;
     D_801DB730 = 0;
     D_801DB734 = 0;
     D_801DB754 = 1;
     D_801DB718 = 0;
-    func_8013B570(arg0, 0x34, 0, 4, demo07Actor34WaitBuilt);
+    modelCreate(arg0, 0x34, 0, 4, demo07Actor34WaitBuilt);
 }
 #undef demo07Actor34WaitBuilt
 
@@ -27,13 +27,13 @@ struct demo07Actor34WaitBuilt_Struct {
     s32 unk24;
 };
 
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern void gobjSetMidProc(void *, void (*)(void));
 extern void demo07Actor34AttachProp();
 
 void demo07Actor34WaitBuilt(struct demo07Actor34WaitBuilt_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_8012D844(arg0, 0x34, 0);
+        objSetSeg9FromKind(arg0, 0x34, 0);
         gobjSetMidProc(arg0, demo07Actor34AttachProp);
         return;
     }
@@ -114,7 +114,7 @@ void demo07Actor34AttachProp(demo07Actor34AttachProp_StructObject *arg0, demo07A
 #define demo07Actor34AttachProp_StructData demo07Actor34AttachProp_StructData__demo07Actor34Main
 #define demo07Actor34AttachProp_StructObject demo07Actor34AttachProp_StructObject__demo07Actor34Main
 #define demo07Actor34FaceAnimStep demo07Actor34FaceAnimStep__demo07Actor34Main
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801BC025[];
 extern s32 D_801DB714;
 extern u8 D_801E1680;
@@ -152,9 +152,9 @@ typedef struct demo07Actor34AttachProp_StructObject {
 } demo07Actor34AttachProp_StructObject;
 #define OBJ ((demo07Actor34AttachProp_StructObject *)D_801DB748)
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_80010550(s32, void *);
+extern s32 motionPlay(s32, void *);
 struct demo09Actor2DMain_Struct { s32 a; s32 b; s32 c; };
-extern s32 func_80011140(s32, void *, struct demo09Actor2DMain_Struct, u32);
+extern s32 motionBlendToAll(s32, void *, struct demo09Actor2DMain_Struct, u32);
 extern s32 demoActorsWaiting();
 struct demo09Actor2DMain_StructF { s32 a; s32 b; f32 c; };
 
@@ -165,8 +165,8 @@ struct demo07Actor34Main_Obj { u8 pad[0x5C]; u8 *unk5C; };
 struct demo07Actor34Main_Q { u8 pad[0x4]; struct demo07Actor34Main_R *unk4; };
 struct demo07Actor34Main_R { u8 pad[0x2C]; struct demo07Actor34Main_T *unk2C; };
 struct demo07Actor34Main_T { u8 pad[0x5C]; struct demo07Actor34Main_S12 v; };
-extern void func_8013A1B4();
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void humanoidSetNodesMotion();
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void demo07Actor34FaceAnimStep(void *);
 extern u8 D_801D5658[];
 
@@ -179,18 +179,18 @@ void demo07Actor34Main(void *arg0, void *arg1) {
     }
     if (D_801DB730 != 0) {
         gobjCollectDobjs(arg0);
-        func_8013A1B4(D_8008DA88, *(struct demo07Actor34Main_S12 *)D_801DB730, 0x1BFFFF);
+        humanoidSetNodesMotion(gProcDobjs, *(struct demo07Actor34Main_S12 *)D_801DB730, 0x1BFFFF);
         p = ((struct demo07Actor34Main_Obj *)arg0)->unk5C;
         ((u8 *)p)[0x76] = 1;
         D_801DB730 = 0;
     }
     p = (struct demo07Actor34Main_S12F *)D_801DB734;
     if (p != 0) {
-        if (func_80011140((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, *(struct demo07Actor34Main_S12 *)p, (u32)((struct demo07Actor34Main_S12F *)p)->c) != 0) {
+        if (motionBlendToAll((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, *(struct demo07Actor34Main_S12 *)p, (u32)((struct demo07Actor34Main_S12F *)p)->c) != 0) {
             D_801DB734 = 0;
         }
     } else {
-        if (func_80010550((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C) != 0) {
+        if (motionPlay((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C) != 0) {
             D_801DB754 = 1;
         } else {
             D_801DB754 = 0;
@@ -198,8 +198,8 @@ void demo07Actor34Main(void *arg0, void *arg1) {
         *(struct demo07Actor34Main_S12 *)&D_801E1690 = ((struct demo07Actor34Main_Q *)arg1)->unk4->unk2C->v;
         *(struct demo07Actor34Main_S12 *)&D_801E1680 = *(struct demo07Actor34Main_S12 *)(D_801BC025 + 3);
         D_801DB714 = (s32)arg1;
-        func_8013A334(&D_801E16A0, (s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, 0xF);
-        func_8013A334(&D_801E16B0, (s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, 0x12);
+        humanoidGetNodePos(&D_801E16A0, (s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, 0xF);
+        humanoidGetNodePos(&D_801E16B0, (s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, 0x12);
     }
     if (D_801DB74C != 0) {
         OBJ->unk22 = D_801DB750;
@@ -260,7 +260,7 @@ void demo07Actor34SetFaceAnim(s32 arg0) {
         D_801E16C8 = 0;
         return;
     }
-    func_8012D844((void *)D_801DB710, 0x34, 0);
+    objSetSeg9FromKind((void *)D_801DB710, 0x34, 0);
 }
 
 #define D_801E1690 D_801E1690__demo07Actor34IsAtMotionFrame
@@ -329,13 +329,13 @@ void demo07Actor34FaceAnimStep(void *arg0) {
         if (t != 2) goto end;
         if (1) goto c2;
     c0:
-        func_8012D844(arg0, 0x34, 0);
+        objSetSeg9FromKind(arg0, 0x34, 0);
         goto end;
     c1:
-        func_8012D844(arg0, 0x34, 1);
+        objSetSeg9FromKind(arg0, 0x34, 1);
         goto end;
     c2:
-        func_8012D844(arg0, 0x34, 2);
+        objSetSeg9FromKind(arg0, 0x34, 2);
     end:
         n = ++D_801E16C8;
         if (n >= 0xF) {

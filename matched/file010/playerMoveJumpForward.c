@@ -4,7 +4,7 @@ extern int B_8021AFC8;
 #define end D_8021AFC8
 #define c0 D_8021AFC8; if (0) B_8021AFC8
 extern void D_80011198(void *, void *);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s8 D_801E4011;
 typedef struct playerResumeEnd_Table {
     s32 unk0;
@@ -52,24 +52,24 @@ typedef struct playerMoveJumpUp_G {
     u8 pad7[5];
     s32 unkEFC;
 } playerMoveJumpUp_G;
-#define g ((playerMoveJumpUp_G *)&D_801BBBF0)
+#define g ((playerMoveJumpUp_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern s32 func_80010550(s32, void *);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionPlay(s32, void *);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 
 #undef c0
 #undef end
@@ -131,11 +131,11 @@ extern u8 D_80216C08;
 
 #undef g
 #undef P
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
 extern s32 B_8021AFC4;
 extern s32 D_8021AFC4;
-extern void *func_80011140__r(s32, void *, playerResumeEnd_Table, s32);
+extern void *motionBlendToAll__r(s32, void *, playerResumeEnd_Table, s32);
 #define SUBV (*(playerMoveJog_Sub *)sub)
 
 void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMoveJumpForward_Arg2 *arg2, u16 arg3) {
@@ -173,13 +173,13 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             sub->unk0 = 0x1680053;
             sub->unk4 = 0;
             sub->unk6 = 0;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             arg0->unk2C &= ~0x80;
             arg0->unk2C |= 0x40;
             arg0->unk40 = 0.0f;
             arg0->unk44 = 0.0f;
             arg0->unk48 = 0.0f;
-            func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
+            playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
             g->unkEF0 |= 8;
             return;
         }
@@ -188,15 +188,15 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
         }
         if (arg0->unk30 & 4) {
             if (g->unkEF6 == 0x18) {
-                func_801E4F60(1);
+                playerSetFlags(1);
                 arg0->unk3E = 0xAF;
                 D_80216C00 = P->unk12;
-                func_801518D4(0, 3, 5);
+                rumblePlay(0, 3, 5);
                 sub->unk0 = 0x168002B;
                 sub->unk4 = 2;
                 sub->unk6 = 0;
                 sub->unk8 = 1.0f;
-                func_8013A28C(arg1, SUBV);
+                humanoidSetBodyMotion(arg1, SUBV);
                 arg0->unk48 = 0.0f;
                 arg0->unk44 = 0.0f;
                 arg0->unk40 = 0.0f;
@@ -204,7 +204,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             }
             D_8021AFC4 = 0;
             if (D_80216BF0 >= 0x14) {
-                func_801518D4(0, 3, 6);
+                rumblePlay(0, 3, 6);
             }
             sub->unk0 = 0x168004D;
             arg0->unk40 = 0.0f;
@@ -213,9 +213,9 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
-            func_80010550(arg1, arg2);
-            func_801E4F60((u16)g->unkEFC);
+            humanoidSetBodyMotion(arg1, SUBV);
+            motionPlay(arg1, arg2);
+            playerSetFlags((u16)g->unkEFC);
             if (D_80216C08 == 2) {
                 arg0->unk2C &= ~0x80;
                 return;
@@ -223,19 +223,19 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             arg0->unk2C |= 0x80;
             return;
         }
-        if ((g->unkEF0 & 8) && func_801C5A1C(func_8001EAD0(P->unk12) * 6.0 + P->unk4, P->unk8 + 22.0, func_8001EB64(P->unk12) * 6.0 + P->unkC, func_8001EAD0(P->unk12) * 6.0 + P->unk4, P->unk8 + 16.0, func_8001EB64(P->unk12) * 6.0 + P->unkC) != 0 && (g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11)) {
+        if ((g->unkEF0 & 8) && func_801C5A1C(mathSinTbl13(P->unk12) * 6.0 + P->unk4, P->unk8 + 22.0, mathCosTbl13(P->unk12) * 6.0 + P->unkC, mathSinTbl13(P->unk12) * 6.0 + P->unk4, P->unk8 + 16.0, mathCosTbl13(P->unk12) * 6.0 + P->unkC) != 0 && (g->unk35A == 8 || g->unk35A == 9 || g->unk35A == 0x11)) {
             kind = g->unk35A;
             sp6C = g->unk384;
-            if (func_801C5A1C(P->unk4, P->unk8 + 16.5, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 16.5, func_8001EB64(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) == 0) {
+            if (func_801C5A1C(P->unk4, P->unk8 + 16.5, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 16.5, mathCosTbl13(P->unk12) * 10.0 + P->unkC) == 0 || (g->unk35A != 0x10 && g->unk35A != 0x22)) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) == 0) {
                     sub->unk0 = 0x168000D;
                     sub->unk4 = 0;
                     sub->unk6 = 0;
                     sub->unk8 = 1.0f;
-                    func_8013A28C(arg1, SUBV);
+                    humanoidSetBodyMotion(arg1, SUBV);
                     arg0->unk2C &= ~0x40;
                     arg0->unk2C &= ~0x80;
-                    func_801E4F60(0);
+                    playerSetFlags(0);
                     arg0->unk40 = 0.0f;
                     arg0->unk44 = 0.0f;
                     arg0->unk48 = 0.0f;
@@ -251,11 +251,11 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                         P->unk8 = sp6C - 21.0;
                         g->unkEF0 |= 4;
                     }
-                    if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, func_8001EAD0(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, func_8001EB64(P->unk12) * 10.0 + P->unkC) != 0) {
+                    if (func_801C5A1C(P->unk4, P->unk8 + 10.0, P->unkC, mathSinTbl13(P->unk12) * 10.0 + P->unk4, P->unk8 + 10.0, mathCosTbl13(P->unk12) * 10.0 + P->unkC) != 0) {
                         sp60[2] = g->unk364;
                         sp60[0] = g->unk35C;
                         sp60[1] = g->unk360;
-                        D_8021AFC0 = (s16)(func_8001EF38(-sp60[2], sp60[0]) + 0x1800) & 0x1FFF;
+                        D_8021AFC0 = (s16)(mathAtan2Tbl13(-sp60[2], sp60[0]) + 0x1800) & 0x1FFF;
                         D_8021AFB4 = g->unk380;
                         D_8021AFBC = g->unk388;
                         return;
@@ -264,9 +264,9 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                     sub->unk0 = 0x1680053;
                     sub->unk4 = 0;
                     sub->unk6 = 0;
-                    func_8013A28C(arg1, SUBV);
+                    humanoidSetBodyMotion(arg1, SUBV);
                     arg0->unk2C |= 0x40;
-                    func_801E4F60((g->unkEFC | 4 | 8) & 0xFFFF);
+                    playerSetFlags((g->unkEFC | 4 | 8) & 0xFFFF);
                     g->unkEF0 &= 0xFEF1;
                     g->unkEF0 |= 0x200;
                     return;
@@ -274,11 +274,11 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             }
             return;
         }
-        if (func_801C5A1C(P->unk4, P->unk8, P->unkC, func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8, func_8001EB64(P->unk12) * 5.0 + P->unkC) != 0 && g->unk35A != 0xD && g->unk35A != 0xE && g->unk35A != 0x21) {
+        if (func_801C5A1C(P->unk4, P->unk8, P->unkC, mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8, mathCosTbl13(P->unk12) * 5.0 + P->unkC) != 0 && g->unk35A != 0xD && g->unk35A != 0xE && g->unk35A != 0x21) {
             sub->unk0 = 0x168002A;
             sub->unk4 = 0;
             sub->unk6 = 0;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             arg0->unk40 = arg0->unk40 / -8.0;
             arg0->unk48 = arg0->unk48 / -8.0;
             return;
@@ -297,10 +297,10 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             fa0 = (f64)-stick->unk6 / 20.0;
             fa1 = (f64)stick->unk8 / 20.0;
             ang = (s16)(0x2800 - g->unk232) & 0x1FFF;
-            if ((s16)(func_8001EF38(fa0, fa1) + ang - P->unk12) & 0x1000) {
-                d = (s16)(((s16)(func_8001EF38(fa0, fa1) + ang - P->unk12) & 0x1FFF) - 0x2000);
+            if ((s16)(mathAtan2Tbl13(fa0, fa1) + ang - P->unk12) & 0x1000) {
+                d = (s16)(((s16)(mathAtan2Tbl13(fa0, fa1) + ang - P->unk12) & 0x1FFF) - 0x2000);
             } else {
-                d = (s16)((s16)(func_8001EF38(fa0, fa1) + ang - P->unk12) & 0x1FFF);
+                d = (s16)((s16)(mathAtan2Tbl13(fa0, fa1) + ang - P->unk12) & 0x1FFF);
             }
             if (D_8021AFB0 > 6.0) {
                 if ((d < 0 ? -d : d) < 0x800) {
@@ -310,33 +310,33 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                         sub->unk6 = 0;
                         sub->unk4 = 0;
                         sub->unk8 = 1.0f;
-                        func_8013A28C(arg1, SUBV);
-                        func_80010550(arg1, arg2);
+                        humanoidSetBodyMotion(arg1, SUBV);
+                        motionPlay(arg1, arg2);
                         arg0->unk2C &= ~0x80;
                         arg0->unk2C |= 0x20;
-                        arg0->unk40 = func_8001EAD0(P->unk12) * 2.5;
-                        arg0->unk48 = func_8001EB64(P->unk12) * 2.5;
+                        arg0->unk40 = mathSinTbl13(P->unk12) * 2.5;
+                        arg0->unk48 = mathCosTbl13(P->unk12) * 2.5;
                         return;
                     }
                 }
             }
-            func_80011140(arg1, arg2, D_80216B90, 6);
+            motionBlendToAll(arg1, arg2, D_80216B90, 6);
             d = B_8021AFC4;
             if ((!d) | (D_8021AFC4 = ++d, 0)) {
                 arg0->unk2C &= ~0x80;
                 arg0->unk2C |= 0x20;
                 switch (D_80216C08) {
                 case 0:
-                    arg0->unk40 = 2.0 * func_8001EAD0(P->unk12);
-                    arg0->unk48 = 2.0 * func_8001EB64(P->unk12);
+                    arg0->unk40 = 2.0 * mathSinTbl13(P->unk12);
+                    arg0->unk48 = 2.0 * mathCosTbl13(P->unk12);
                     return;
                 case 1:
-                    arg0->unk40 = func_8001EAD0(P->unk12) * 1.0;
-                    arg0->unk48 = func_8001EB64(P->unk12) * 1.0;
+                    arg0->unk40 = mathSinTbl13(P->unk12) * 1.0;
+                    arg0->unk48 = mathCosTbl13(P->unk12) * 1.0;
                     return;
                 case 2:
-                    arg0->unk40 = func_8001EAD0(P->unk12) * 1.0;
-                    arg0->unk48 = func_8001EB64(P->unk12) * 1.0;
+                    arg0->unk40 = mathSinTbl13(P->unk12) * 1.0;
+                    arg0->unk48 = mathCosTbl13(P->unk12) * 1.0;
                     return;
                 }
             } else {
@@ -352,11 +352,11 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
             sub->unk4 = 1;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, SUBV);
+            humanoidSetBodyMotion(arg1, SUBV);
             arg0->unk2C &= ~0x80;
             arg0->unk2C |= 0x20;
-            arg0->unk40 = func_8001EAD0(P->unk12) * 2.5;
-            arg0->unk48 = func_8001EB64(P->unk12) * 2.5;
+            arg0->unk40 = mathSinTbl13(P->unk12) * 2.5;
+            arg0->unk48 = mathCosTbl13(P->unk12) * 2.5;
         }
         break;
     default:
@@ -395,7 +395,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
         sub->unk0 = 0x168004C;
         sub->unk4 = 1;
         sub->unk8 = 1.0f;
-        func_8013A28C(arg1, SUBV);
+        humanoidSetBodyMotion(arg1, SUBV);
         arg0->unk2C |= 0x80;
         arg0->unk2C &= ~0x40;
         arg0->unk40 = 0.0f;

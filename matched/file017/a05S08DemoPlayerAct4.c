@@ -27,7 +27,7 @@ typedef struct a05S08DemoPlayerAct4_StructHold {
 extern a05S08DemoPlayerAct4_StructHold *D_801BBCD8;
 extern const u8 D_8025CB28[];
 extern s32 func_801C2FF8(void);
-extern s32 func_8012C97C(s32, s32);
+extern s32 kindGetAddr(s32, s32);
 extern void a05S08DemoPlayerAct1();
 
 void a05S08DemoPlayerAct4(a05S08DemoPlayerAct4_StructObj *arg0, a05S08DemoPlayerAct4_StructHold **arg1) {
@@ -49,20 +49,20 @@ void a05S08DemoPlayerAct4(a05S08DemoPlayerAct4_StructObj *arg0, a05S08DemoPlayer
         func_801C2F0C(4, &sp60);
         D_80258C18 = 1;
     }
-    temp_fv0 = func_8001EB64(arg0->unk9C);
+    temp_fv0 = mathCosTbl13(arg0->unk9C);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk4 = (f64) temp_v0->unk4 - (f64) temp_fv0;
-    temp_fv0 = func_8001EAD0(arg0->unk9C);
+    temp_fv0 = mathSinTbl13(arg0->unk9C);
     temp_v0_2 = (*arg1)->unk30;
     temp_v0_2->unkC = (f64) temp_v0_2->unkC + (f64) temp_fv0;
     arg0->unkA0 = (f64) arg0->unkA0 + 1.0;
     if ((f64) arg0->unkA0 >= 46.0) {
 #define temp_v0_3 (D_801BBCD8->unk2C)
-        func_8011AAF4(D_8025CB28, 0x172, arg0, 2, 1, 0.0f,
+        camera_changeEX(D_8025CB28, 0x172, arg0, 2, 1, 0.0f,
             temp_v0_3->unk30, temp_v0_3->unk34, temp_v0_3->unk38, 0.0f,
             temp_v0_3->unk3C, temp_v0_3->unk40, temp_v0_3->unk44, 0.0f, 35.0f, -1, -1);
         arg0->unk2C = 0x800;
-        arg0->unk74 = func_8012C97C(0x30A, 1);
+        arg0->unk74 = kindGetAddr(0x30A, 1);
         temp_fv0 = arg0->unk90;
         arg0->unk84 = 0;
         arg0->unk88 = 0;

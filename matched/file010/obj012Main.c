@@ -1,8 +1,8 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern s32 rumblePlay(u8, u8, s32);
+extern struct liftMoveAttached_Base gGameWork;
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
@@ -75,7 +75,7 @@ extern void obj012RideToStart();
 extern void obj012MoveToEnd();
 extern void obj012MoveToStart();
 
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 
 void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
     obj012Main_Struct38 *p;
@@ -99,7 +99,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
             } else {
                 sndPlay(0x1FA);
             }
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
             gobjSetMidProc((s32)arg0, obj012RideToEnd);
             return;
         }
@@ -118,7 +118,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
             } else {
                 sndPlay(0x1FA);
             }
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
             gobjSetMidProc((s32)arg0, obj012RideToStart);
         }
     }

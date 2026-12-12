@@ -2,7 +2,7 @@
 
 void obj095Main(void *arg0, struct obj094Init_Node **arg1)
 {
-    u8 *b = (u8 *)&D_801BBBF0;
+    u8 *b = (u8 *)&gGameWork;
 
     (*arg1)->unk30->unk4C = b[0xF32];
     (*arg1)->unk30->unk4D = b[0xF33];

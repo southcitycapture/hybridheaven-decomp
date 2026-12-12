@@ -1,5 +1,5 @@
-float func_8001EAD0(short);
-float func_8001EB64(short);
+float mathSinTbl13(short);
+float mathCosTbl13(short);
 #include "context.h"
 
 typedef struct doorStartPassCamera_Struct_Cam {
@@ -52,7 +52,7 @@ typedef struct doorStartPassCamera_Struct_A {
     doorStartPassCamera_Struct_P *unk38;
 } doorStartPassCamera_Struct_A;
 
-#define GF ((doorStartPassCamera_Struct_G *)D_801BBBF0)
+#define GF ((doorStartPassCamera_Struct_G *)gGameWork)
 extern f32 func_8002FC20(f32);
 extern u8 gDoorPassCamDesc[];
 
@@ -67,19 +67,19 @@ void doorStartPassCamera(doorStartPassCamera_Struct_A *arg0)
   f64 b;
   f64 a2;
   f64 b2;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1E8 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk30;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1EC = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk34;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1F0 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk38;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1F4 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk3C;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1F8 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk40;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1FC = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk44;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk334 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk328;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk338 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk32C;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk33C = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk330;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk340 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk198;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk344 = (((f64) ((f32) arg0->unk38->unk8)) / 10.0) + 15.0;
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk348 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1A0;
-  c = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk1E8 = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C->unk30;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk1EC = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C->unk34;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk1F0 = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C->unk38;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk1F4 = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C->unk3C;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk1F8 = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C->unk40;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk1FC = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C->unk44;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk334 = ((doorStartPassCamera_Struct_G *) gGameWork)->unk328;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk338 = ((doorStartPassCamera_Struct_G *) gGameWork)->unk32C;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk33C = ((doorStartPassCamera_Struct_G *) gGameWork)->unk330;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk340 = ((doorStartPassCamera_Struct_G *) gGameWork)->unk198;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk344 = (((f64) ((f32) arg0->unk38->unk8)) / 10.0) + 15.0;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk348 = ((doorStartPassCamera_Struct_G *) gGameWork)->unk1A0;
+  c = ((doorStartPassCamera_Struct_G *) gGameWork)->unkE8->unk2C;
   p = arg0->unk38;
   a = c->unk30;
   b = ((f64) ((f32) p->unk6)) / 10.0;
@@ -112,6 +112,6 @@ void doorStartPassCamera(doorStartPassCamera_Struct_A *arg0)
   {
     dz = a - b;
   }
-  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk200 = func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz)) / 12.0;
+  ((doorStartPassCamera_Struct_G *) gGameWork)->unk200 = func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz)) / 12.0;
   gobjCreateChild(arg0, gDoorPassCamDesc);
 }

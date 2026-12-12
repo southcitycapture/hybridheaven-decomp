@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -13,7 +13,7 @@ struct cpuFile079ChooseAttack_StructD { u8 pad[0x2D8]; u8 unk2D8; u8 unk2D9; };
 s32 cpuFile079ChooseAttack(struct cpuFile079ChooseAttack_StructC *a0, struct cpuFile079ChooseAttack_StructD *a1, struct cpuFile079ChooseAttack_StructA *a2) {
     u8 t, v;
     if (a2->f != 0) {
-        func_802294BC(a1);
+        battleCpuPickCommand8Tech(a1);
         a0->unk9A |= 8;
     } else if (((struct cpuFile079ChooseAttack_StructB *)a1)->top) {
         a1->unk2D8 = 2;

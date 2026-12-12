@@ -6,12 +6,12 @@ extern f32 D_802485C0, D_802485C4, D_802485C8, D_802485CC, D_802485D0, D_802485D
 struct obj165CamLine678_Arg0;
 struct obj165CamLine678_Arg1;
 void obj165CamLine678(struct obj165CamLine678_Arg0 *arg0, struct obj165CamLine678_Arg1 *arg1);
-#define F80244014(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F80244014(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 void obj165CamLine632(obj165CamLine632_Struct *arg0, s32 arg1) {
     s32 v;
     f64 k;
     v = arg0->unk3C++;
-    func_8011AAF4(D_80247DFC, 0x632, arg0, 0, 1, 0.0f, F80244014(0x1E8), F80244014(0x1EC), F80244014(0x1F0), 0.0f, F80244014(0x1F4), F80244014(0x1F8), F80244014(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247DFC, 0x632, arg0, 0, 1, 0.0f, F80244014(0x1E8), F80244014(0x1EC), F80244014(0x1F0), 0.0f, F80244014(0x1F4), F80244014(0x1F8), F80244014(0x1FC), 0.0f, 35.0f, -1, -1);
     F80244014(0x1E8) = F80244014(0x1E8) + (-0.060000000000000026);
     F80244014(0x1EC) = F80244014(0x1EC) + (-0.006666666666666665);
     F80244014(0x1F0) = F80244014(0x1F0);

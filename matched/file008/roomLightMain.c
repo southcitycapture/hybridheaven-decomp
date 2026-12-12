@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void (*gOverlayLoadPtr)(void);
 
 
@@ -48,7 +48,7 @@ extern void *D_801BCD50;
 extern roomLightMain_StructLight D_801BCD58;
 extern void guLookAtHilite(void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-#define S (*(roomLightMain_StructGlobals *)D_801BBBF0)
+#define S (*(roomLightMain_StructGlobals *)gGameWork)
 #define OBJ ((roomLightMain_StructObj *)S.unkE8)
 
 void roomLightMain(s32 arg0, s32 arg1) {
@@ -90,9 +90,9 @@ void roomLightMain(s32 arg0, s32 arg1) {
         D_801BCD58.unk1E = S.unkF2B;
         D_801BCD58.unk21 = S.unkF2D;
         D_801BCD58.unk22 = S.unkF2E;
-        D_801BCD48 = D_801BBBF0 + (D_8008934C << 5) + 0xF50;
-        D_801BCD4C = D_801BBBF0 + (D_8008934C << 4) + 0xF90;
-        D_801BCD50 = D_801BBBF0 + (D_8008934C << 6) + 0xFB0;
+        D_801BCD48 = gGameWork + (D_8008934C << 5) + 0xF50;
+        D_801BCD4C = gGameWork + (D_8008934C << 4) + 0xF90;
+        D_801BCD50 = gGameWork + (D_8008934C << 6) + 0xFB0;
         if (S.unk168 == 1) {
             guLookAtHilite(D_801BCD50, D_801BCD48, D_801BCD4C, 0.0f, 25.0f, -55.0f, 0.0f, 15.0f, 0.0f, 0.0f, 1.0f, 0.0f, 13.0f, 25.0f, 30.0f, 80.0f, 10.0f, 50.0f, 32, 32);
             return;

@@ -14,7 +14,7 @@ void obj078ChildEWaitFlag13C(s32 arg0, void **arg1) {
     struct obj078ChildEWaitFlag13C_Inner *temp;
     extern void gobjDestroy();
 
-    if (func_80133A24(0x13C) != 0) {
+    if (evtFlagTest(0x13C) != 0) {
         temp = ((struct obj078ChildEWaitFlag13C_Outer *) *arg1)->unk30;
         temp->unk4B = (u8) (temp->unk4B - 0x28);
         if ((s32) ((struct obj078ChildEWaitFlag13C_Outer *) *arg1)->unk30->unk4B < 0x28) {

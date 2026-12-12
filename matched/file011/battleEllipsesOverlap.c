@@ -13,7 +13,7 @@ struct battleEllipsesOverlap_Struct2 {
 };
 
 
-s16 func_8001EF38(f32, f32);
+s16 mathAtan2Tbl13(f32, f32);
 f32 func_8002FC20(f32, f32);
 f32 battleEllipseRadiusAt(void *, s16);
 
@@ -28,7 +28,7 @@ s32 battleEllipsesOverlap(struct battleEllipsesOverlap_Struct *arg0, struct batt
     temp_fv0 = (arg1->unk4 + arg3->unk0) - (arg0->unk4 + arg2->unk0);
     temp_fa1 = (arg1->unkC + arg3->unk4) - (arg0->unkC + arg2->unk4);
     sp1C = func_8002FC20((temp_fv0 * temp_fv0) + (temp_fa1 * temp_fa1), temp_fa1);
-    temp_v0 = func_8001EF38(temp_fv0, temp_fa1);
+    temp_v0 = mathAtan2Tbl13(temp_fv0, temp_fa1);
     sp2C = battleEllipseRadiusAt(arg2, (s16) (temp_v0 - arg0->unk12));
     t2 = battleEllipseRadiusAt(arg3, (s16) ((temp_v0 - arg1->unk12) + 0x1000));
     if (((sp2C * arg4) + (t2 * arg5)) < sp1C) {

@@ -13,7 +13,7 @@ s32 doorGetSideLevel(u16 arg0, u16 arg1) {
 
     arg0 &= 0xFFFF;
     if (arg0 < (s32) D_801BBFA8) {
-        temp_v0 = (void *) func_801505AC(arg0);
+        temp_v0 = (void *) doorGetByIndex(arg0);
         if (arg1 == 1) {
             return temp_v0->unkA0;
         }

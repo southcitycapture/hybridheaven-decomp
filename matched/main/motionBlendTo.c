@@ -8,10 +8,10 @@ typedef struct motionStepRequest_Ent {
 extern motionStepRequest_Ent D_80063670[];
 extern motionStepRequest_Ent D_80063A30[];
 extern u16 D_80063DF0[];
-typedef struct func_80010454_StructVec {
+typedef struct motionPlayMasked_StructVec {
     s32 x, y, z;
-} func_80010454_StructVec;
-extern func_80010454_StructVec D_801BC028;
+} motionPlayMasked_StructVec;
+extern motionPlayMasked_StructVec D_801BC028;
 
 typedef struct motionBlendTo_Vec {
     s32 x, y, z;

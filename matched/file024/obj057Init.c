@@ -11,7 +11,7 @@ typedef struct titleNewGameStart_Struct {
     u8 pad4[0xEF2 - 0x3A4];
     u16 unkEF2;
 } titleNewGameStart_Struct;
-extern titleNewGameStart_Struct D_801BBBF0;
+extern titleNewGameStart_Struct gGameWork;
 extern s32 gTitleLogoObj;
 extern u8 gTitleFadeState;
 extern void joySetRepeat(s32, s32, s32, s32);
@@ -29,9 +29,9 @@ typedef struct titleInitGwBytes17_Struct {
     u8 unk1C;
 } titleInitGwBytes17_Struct;
 
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
-extern void func_800208C4(s32);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
+extern void sndPlayMusic(s32);
 extern void obj057Main();
 extern void *gTitleObj;
 extern s32 D_801CC8AC;
@@ -41,7 +41,7 @@ extern u8 D_801CC9E4[];
 extern u8 D_801CCA0C[];
 extern const u8 D_801CEAE0[];
 extern s32 D_801C11BC(s32);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct obj057Init_Struct {
     u8 pad[0x3C];
@@ -56,8 +56,8 @@ void obj057Init(void *arg0, s32 arg1) {
     f32 sp5C;
     f32 v;
 
-    v = func_8001EAD0(0x266);
-    temp = func_8001EB64(0x266);
+    v = mathSinTbl13(0x266);
+    temp = mathCosTbl13(0x266);
     gTitleObj = arg0;
     sp5C = v / temp;
     D_801C11BC(0x64);
@@ -69,10 +69,10 @@ void obj057Init(void *arg0, s32 arg1) {
         t = 10.0f;
         z = 0.0f;
         v = (t < 0.0f) ? -t : t;
-        func_8011AAF4(D_801CEAE0, 0x205, (s32)arg0, 0, 1, 3.0f, t, z, 2.0f, 3.0f, z, v * sp5C + z, 2.0f, z, 30.0f, -1, 0xFFFFFFFF);
+        camera_changeEX(D_801CEAE0, 0x205, (s32)arg0, 0, 1, 3.0f, t, z, 2.0f, 3.0f, z, v * sp5C + z, 2.0f, z, 30.0f, -1, 0xFFFFFFFF);
         titleFadeInStart(-3);
         ((obj057Init_Struct *)arg0)->unk3C = 0;
-        flags = (titleInitGwBytes17_Struct *)&D_801BBBF0;
+        flags = (titleInitGwBytes17_Struct *)&gGameWork;
         flags->unk17 = 0;
         flags->unk18 = 1;
         flags->unk19 = 1;
@@ -80,7 +80,7 @@ void obj057Init(void *arg0, s32 arg1) {
         flags->unk1B = 1;
         flags->unk1C = 1;
         joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-        func_800208C4(0x87);
+        sndPlayMusic(0x87);
         gobjSetMidProc((s32)arg0, obj057Main);
     }
 }

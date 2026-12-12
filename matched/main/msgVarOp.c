@@ -1,5 +1,5 @@
 #include "common.h"
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 extern u16 *D_800440A4[];
 

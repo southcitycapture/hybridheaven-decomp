@@ -13,7 +13,7 @@ struct cpuFile063ChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuFile063ChooseDefense(struct cpuFile063ChooseDefense_StructA *arg0, struct cpuFile063ChooseDefense_StructB *arg1)
 {
@@ -43,7 +43,7 @@ void cpuFile063ChooseDefense(struct cpuFile063ChooseDefense_StructA *arg0, struc
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

@@ -1,8 +1,8 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-extern s32 func_80133A24(u32);
+extern s32 evtFlagTest(u32);
 void obj149FireBDone(s32 arg0, s32 arg1);
 
 
@@ -48,7 +48,7 @@ void obj149FireB(obj149FireB_Struct *arg0, s32 arg1) {
         sp74 = randInt(0xA);
         sp78 = randInt(15);
         temp_v1_2 = arg0->unk38;
-        func_80129FB8((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
+        fxSpawnParticle((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
                      (f32)(((f64)sp70 + (f64)(f32)temp_v1_2->unk8 / 10.0) - 5.0),
                      (f32)(((f64)sp74 + (f64)(f32)temp_v1_2->unkA / 10.0) - 5.0),
                      0.0f, 0.0f, 0.0f, 0.0f, 75, 75, 75, 50, 50, 50, 128, 8,
@@ -73,13 +73,13 @@ void obj149FireB(obj149FireB_Struct *arg0, s32 arg1) {
         sp74 = randInt(31);
         sp78 = randInt(15);
         temp_v1_3 = arg0->unk38;
-        func_80129FB8((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
+        fxSpawnParticle((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
                      (f32)(((f64)sp60 + (f64)(f32)temp_v1_3->unk8 / 10.0) - 5.0),
                      (f32)(((f64)sp64 + (f64)(f32)temp_v1_3->unkA / 10.0) - 5.0),
                      0.0f, 0.0f, 0.0f, 0.0f, 255, 255, sp68, sp6C + 224, sp70, sp74, 255, 8,
                      (f32)((f64)(f32)sp78 / 30.0), sp7C, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 16) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 16) == 0) {
         gobjSetMidProc(arg0, obj149FireBDone);
     }
 }

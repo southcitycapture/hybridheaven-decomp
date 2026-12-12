@@ -9,7 +9,7 @@ typedef struct camGetRoll_StructA {
     u8 pad0[0x2C];
     camGetRoll_StructB *unk2C;
 } camGetRoll_StructA;
-s16 func_8001EF38(f32, f32);                        /* extern */
+s16 mathAtan2Tbl13(f32, f32);                        /* extern */
 
 typedef struct camGetViewAngles_Inner {
     u8 pad0[0x30];
@@ -39,10 +39,10 @@ void camGetViewAngles(s16 *arg0, s16 *arg1) {
     y = ((camGetViewAngles_Outer *) D_801BBCD8)->unk2C->unk40 - ((camGetViewAngles_Outer *) D_801BBCD8)->unk2C->unk34;
     z = ((camGetViewAngles_Outer *) D_801BBCD8)->unk2C->unk44 - ((camGetViewAngles_Outer *) D_801BBCD8)->unk2C->unk38;
     len = func_8002FC20((x * x) + (z * z), x);
-    *arg0 = func_8001EF38(z, x) & 0x1FFF;
-    if (func_8001EF38(y, len) & 0x1000) {
-        *arg1 = (func_8001EF38(y, len) & 0x1FFF) - 0x2000;
+    *arg0 = mathAtan2Tbl13(z, x) & 0x1FFF;
+    if (mathAtan2Tbl13(y, len) & 0x1000) {
+        *arg1 = (mathAtan2Tbl13(y, len) & 0x1FFF) - 0x2000;
     } else {
-        *arg1 = func_8001EF38(y, len) & 0x1FFF;
+        *arg1 = mathAtan2Tbl13(y, len) & 0x1FFF;
     }
 }

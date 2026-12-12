@@ -33,12 +33,12 @@ void obj018Count1(struct obj018Count1_Self *arg0, struct obj018Count1_Msg *arg1)
   arg0->unk94 = temp_v0 - 1;
   if (temp_v0 == 0)
   {
-    D_801BBBF0.unk194 = 1;
-    D_801BBBF0.unk192 = 3;
-    D_801BBBF0.unkF08 = 1.0f;
-    D_801BBBF0.unkF10 = 0x02A80003;
-    D_801BBBF0.unkF0C = 0;
-    D_801BBBF0.unkF00 = 0x1000;
+    gGameWork.unk194 = 1;
+    gGameWork.unk192 = 3;
+    gGameWork.unkF08 = 1.0f;
+    gGameWork.unkF10 = 0x02A80003;
+    gGameWork.unkF0C = 0;
+    gGameWork.unkF00 = 0x1000;
     gobjSetMidProc(arg0, obj018Message2);
   }
 }

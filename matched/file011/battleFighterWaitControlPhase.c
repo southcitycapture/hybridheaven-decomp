@@ -108,7 +108,7 @@ void battleFighterWaitControlPhase(s32 arg0, s32 arg1) {
         battleMiGoaProneEnter(arg0, arg1);
         return;
     }
-    func_80010550(arg1, sp24);
+    motionPlay(arg1, sp24);
     if (DEV->unk1031 >= 10 && DEV->unk1031 != 15) {
         battleFighterStartBattleEnd(arg0, arg1);
         return;

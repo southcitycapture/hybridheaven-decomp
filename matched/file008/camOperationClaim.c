@@ -10,14 +10,14 @@ typedef struct camOperationClaim_Struct {
     u16 unk1DC;
 } camOperationClaim_Struct;
 
-extern camOperationClaim_Struct D_801BBBF0;
+extern camOperationClaim_Struct gGameWork;
 
 s32 camOperationClaim(s32 arg0) {
-    if (D_801BBBF0.unk18E == 0) {
-        D_801BBBF0.unk18E = 1;
-        D_801BBBF0.unk190 = 3;
-        D_801BBBF0.unk1D8 = 1;
-        D_801BBBF0.unk1DC = 0;
+    if (gGameWork.unk18E == 0) {
+        gGameWork.unk18E = 1;
+        gGameWork.unk190 = 3;
+        gGameWork.unk1D8 = 1;
+        gGameWork.unk1DC = 0;
         return 1;
     }
     return 0;

@@ -105,13 +105,13 @@ extern f32 D_8024AB24;
 extern f32 D_8024AB28;
 extern f32 D_8024AB2C;
 extern s16 D_8024AB46;
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
-extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801268F4(s32);
-extern s32 func_8012A564(void *, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
+extern s32 camera_changeEX(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camRequestOperation1(s32);
+extern s32 objPlayerWithinXZ(void *, f32);
 extern s32 randInt(s32);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 extern s32 obj035CheckEvents();
 extern u16 D_801BBBF4;
 extern u8 D_801BBF7C[];
@@ -125,7 +125,7 @@ extern const u8 D_8024A834[];
 extern const u8 D_8024A86C[];
 extern const u8 D_8024A8A4[];
 extern const u8 D_8024A8DC[];
-extern u8 func_80127014[];
+extern u8 objCommonHumanDestruct[];
 #define obj035WaitFlag4F obj035WaitFlag4F__decl
 extern u8 obj035WaitFlag4F[];
 #define obj035BlendMotion3 obj035BlendMotion3__decl
@@ -135,19 +135,19 @@ extern u8 obj035BlendMotion9[];
 #define obj035CamLine52E obj035CamLine52E__decl
 extern u8 obj035CamLine52E[];
 extern void gobjSetMidProc();
-extern u16 func_80010454(u32 **, void *, u32);
-extern void func_80010550(s32, void *);
-extern void func_80020744();
-extern void func_801178E4(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012A94C(s32, s16);
-extern void func_80133980(s32);
-extern void func_801339D0(s32);
-extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_8013E570(s32, s32, s32, s32, s32);
-extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
-extern void func_801FBB20(void);
-extern void func_801FBB30();
+extern u16 motionPlayMasked(u32 **, void *, u32);
+extern void motionPlay(s32, void *);
+extern void sndPlay2();
+extern void camDefaultEyeAt(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
+extern s32 objTurnToPlayer(s32, s16);
+extern void evtFlagSet(s32);
+extern void evtFlagClear(s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
+extern s32 mapViewRemoveMarker(s32, s32, s32, s32, s32);
+extern void hudHpShow(void);
+extern void hudHpHide();
 extern void obj035WaitFlag48();
 extern void obj035IntroCamMove();
 extern void obj035FightStart();
@@ -171,9 +171,9 @@ extern void playerDamageRequestAngle(s16, f32, f32, s16);
 #define D_801BBCD0 D_801BBCD0__obj035CheckEvents
 #define D_8024AA9C D_8024AA9C__obj035CheckEvents
 #define gobjSetMidProc gobjSetMidProc__obj035CheckEvents
-#define func_8001EAD0 func_8001EAD0__obj035CheckEvents
-#define func_8001EB64 func_8001EB64__obj035CheckEvents
-#define func_80150584 func_80150584__obj035CheckEvents
+#define mathSinTbl13 mathSinTbl13__obj035CheckEvents
+#define mathCosTbl13 mathCosTbl13__obj035CheckEvents
+#define doorIsPassing doorIsPassing__obj035CheckEvents
 #define obj035Sound obj035Sound__obj035CheckEvents
 #define obj035EventToMotion12 obj035EventToMotion12__obj035CheckEvents
 #define obj035EventToMotion12_Child obj035EventToMotion12_Child__obj035CheckEvents
@@ -255,9 +255,9 @@ struct obj035CheckEvents_Struct_Obj {
     u8 pad0[0x24];
     struct obj035CheckEvents_Struct_Mid *unk24;
 };
-extern s32 func_80150584();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern s32 doorIsPassing();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void obj035Sound();
 extern f32 D_8024AA9C;
 extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
@@ -265,9 +265,9 @@ extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 #undef D_80127430
 #undef D_801BBCD0
 #undef gobjSetMidProc
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_80150584
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef doorIsPassing
 #undef obj035Sound
 #undef obj035EventToMotion12
 #undef obj035EventToMotion12_Child
@@ -282,9 +282,9 @@ extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 #define D_80127430 D_80127430__obj035CheckEvents_29be22cd
 #define D_801BBCD0 D_801BBCD0__obj035CheckEvents_29be22cd
 #define gobjSetMidProc gobjSetMidProc__obj035CheckEvents_29be22cd
-#define func_8001EAD0 func_8001EAD0__obj035CheckEvents_29be22cd
-#define func_8001EB64 func_8001EB64__obj035CheckEvents_29be22cd
-#define func_80150584 func_80150584__obj035CheckEvents_29be22cd
+#define mathSinTbl13 mathSinTbl13__obj035CheckEvents_29be22cd
+#define mathCosTbl13 mathCosTbl13__obj035CheckEvents_29be22cd
+#define doorIsPassing doorIsPassing__obj035CheckEvents_29be22cd
 #define obj035CheckEvents_Struct_Mid obj035CheckEvents_Struct_Mid__obj035CheckEvents_29be22cd
 #define obj035CheckEvents_Struct_Obj obj035CheckEvents_Struct_Obj__obj035CheckEvents_29be22cd
 #define obj035CheckEvents_Struct_Sub obj035CheckEvents_Struct_Sub__obj035CheckEvents_29be22cd
@@ -369,18 +369,18 @@ struct obj035CheckEvents_Struct_Obj {
     u8 pad0[0x24];
     struct obj035CheckEvents_Struct_Mid *unk24;
 };
-extern s32 func_80150584();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern s32 doorIsPassing();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void obj035Sound();
 extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 
 #undef D_80127430
 #undef D_801BBCD0
 #undef gobjSetMidProc
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_80150584
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef doorIsPassing
 #undef obj035Sound
 #undef obj035EventToMotion12
 #undef obj035CamLine496_Mid
@@ -389,9 +389,9 @@ extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 #define D_80127430 D_80127430__obj035CheckEvents_8834d9b6
 #define D_801BBCD0 D_801BBCD0__obj035CheckEvents_8834d9b6
 #define gobjSetMidProc gobjSetMidProc__obj035CheckEvents_8834d9b6
-#define func_8001EAD0 func_8001EAD0__obj035CheckEvents_8834d9b6
-#define func_8001EB64 func_8001EB64__obj035CheckEvents_8834d9b6
-#define func_80150584 func_80150584__obj035CheckEvents_8834d9b6
+#define mathSinTbl13 mathSinTbl13__obj035CheckEvents_8834d9b6
+#define mathCosTbl13 mathCosTbl13__obj035CheckEvents_8834d9b6
+#define doorIsPassing doorIsPassing__obj035CheckEvents_8834d9b6
 #define obj035Sound obj035Sound__obj035CheckEvents_8834d9b6
 #define obj035EventToMotion12 obj035EventToMotion12__obj035CheckEvents_8834d9b6
 #define obj035CamLine496_Mid obj035CamLine496_Mid__obj035CheckEvents_8834d9b6
@@ -427,9 +427,9 @@ struct obj035CheckEvents_StructO {
     u8 pad0[0x24];
     struct obj035CheckEvents_StructM *unk24;
 };
-extern s32 func_80150584();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern s32 doorIsPassing();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void obj035Sound();
 extern void obj035EventToSetFlag4D();
 extern void obj035EventToMotion12();
@@ -447,22 +447,22 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
     f32 fa0;
     f32 ft4;
 
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         gobjSetMidProc(arg0, obj035EventToMotion12);
         return 1;
     }
-    if (((obj035CamLine496_Mid *)D_801BBCD0)->unk2C->unk8 < -136.0f && func_80133A24(0x4D) == 0 && D_801BBBF4 == 0xD) {
+    if (((obj035CamLine496_Mid *)D_801BBCD0)->unk2C->unk8 < -136.0f && evtFlagTest(0x4D) == 0 && D_801BBBF4 == 0xD) {
         gobjSetMidProc(arg0, obj035EventToSetFlag4D);
         return 1;
     }
-    if (func_80133A24(0x68) != 0) {
+    if (evtFlagTest(0x68) != 0) {
         gobjSetMidProc(arg0, obj035Sound);
         return 1;
     }
-    sp34 = func_8001EAD0(arg0->unk24->unk2C->unk12);
-    sp38 = func_8001EAD0(arg0->unk24->unk2C->unk12);
-    sp3C = func_8001EB64(arg0->unk24->unk2C->unk12);
-    fv0 = func_8001EB64(arg0->unk24->unk2C->unk12);
+    sp34 = mathSinTbl13(arg0->unk24->unk2C->unk12);
+    sp38 = mathSinTbl13(arg0->unk24->unk2C->unk12);
+    sp3C = mathCosTbl13(arg0->unk24->unk2C->unk12);
+    fv0 = mathCosTbl13(arg0->unk24->unk2C->unk12);
     v0 = ((obj035CamLine496_Mid *)D_801BBCD0)->unk2C;
     v1 = arg0->unk24->unk2C;
     ft4 = v1->unkC;
@@ -478,9 +478,9 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
 #undef D_80127430
 #undef D_801BBCD0
 #undef gobjSetMidProc
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_80150584
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef doorIsPassing
 #undef obj035Sound
 #undef obj035EventToMotion12
 #undef obj035CamLine496_Mid
@@ -489,9 +489,9 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
 #define D_80127430 D_80127430__obj035CheckEvents_29be22cd
 #define D_801BBCD0 D_801BBCD0__obj035CheckEvents_29be22cd
 #define gobjSetMidProc gobjSetMidProc__obj035CheckEvents_29be22cd
-#define func_8001EAD0 func_8001EAD0__obj035CheckEvents_29be22cd
-#define func_8001EB64 func_8001EB64__obj035CheckEvents_29be22cd
-#define func_80150584 func_80150584__obj035CheckEvents_29be22cd
+#define mathSinTbl13 mathSinTbl13__obj035CheckEvents_29be22cd
+#define mathCosTbl13 mathCosTbl13__obj035CheckEvents_29be22cd
+#define doorIsPassing doorIsPassing__obj035CheckEvents_29be22cd
 #define obj035Sound obj035Sound__obj035CheckEvents_29be22cd
 #define obj035EventToMotion12 obj035EventToMotion12__obj035CheckEvents_29be22cd
 #define obj035CamLine496_Mid obj035CamLine496_Mid__obj035CheckEvents_29be22cd
@@ -500,9 +500,9 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
 #undef D_80127430
 #undef D_801BBCD0
 #undef gobjSetMidProc
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_80150584
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef doorIsPassing
 #undef obj035CheckEvents_Struct_Mid
 #undef obj035CheckEvents_Struct_Obj
 #undef obj035CheckEvents_Struct_Sub
@@ -520,9 +520,9 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
 #define D_80127430 D_80127430__obj035CheckEvents
 #define D_801BBCD0 D_801BBCD0__obj035CheckEvents
 #define gobjSetMidProc gobjSetMidProc__obj035CheckEvents
-#define func_8001EAD0 func_8001EAD0__obj035CheckEvents
-#define func_8001EB64 func_8001EB64__obj035CheckEvents
-#define func_80150584 func_80150584__obj035CheckEvents
+#define mathSinTbl13 mathSinTbl13__obj035CheckEvents
+#define mathCosTbl13 mathCosTbl13__obj035CheckEvents
+#define doorIsPassing doorIsPassing__obj035CheckEvents
 #define obj035Sound obj035Sound__obj035CheckEvents
 #define obj035EventToMotion12 obj035EventToMotion12__obj035CheckEvents
 #define obj035EventToMotion12_Child obj035EventToMotion12_Child__obj035CheckEvents
@@ -538,9 +538,9 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
 #undef D_801BBCD0
 #undef D_8024AA9C
 #undef gobjSetMidProc
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_80150584
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef doorIsPassing
 #undef obj035Sound
 #undef obj035EventToMotion12
 #undef obj035EventToMotion12_Child
@@ -558,37 +558,37 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
 
 
 
-#define D_801BBC0D D_801BBC0D__func_80242A90
-#define D_801BCC38 D_801BCC38__func_80242A90
-#define D_80248480 D_80248480__func_80242A90
-#define D_802484F0 D_802484F0__func_80242A90
-#define D_8024AB40 D_8024AB40__func_80242A90
-#define D_8024AB44 D_8024AB44__func_80242A90
-#define gobjSetMidProc gobjSetMidProc__func_80242A90
-#define func_8001F74C func_8001F74C__func_80242A90
-#define func_80126CC0 func_80126CC0__func_80242A90
-#define func_8012E5B0 func_8012E5B0__func_80242A90
-#define func_8012E6BC func_8012E6BC__func_80242A90
-#define func_8013B570 func_8013B570__func_80242A90
-#define obj035Main obj035Main__func_80242A90
-#define obj035WaitFlag47 obj035WaitFlag47__func_80242A90
-#define obj035BlendMotion13 obj035BlendMotion13__func_80242A90
-#define obj035BlendMotion13_StructInfo obj035BlendMotion13_StructInfo__func_80242A90
-#define obj035BlendMotion13_StructObj obj035BlendMotion13_StructObj__func_80242A90
-#define obj035BlendMotion14 obj035BlendMotion14__func_80242A90
-#define obj035BlendMotion14_StructObj obj035BlendMotion14_StructObj__func_80242A90
-#define obj035WaitFlag4B obj035WaitFlag4B__func_80242A90
-#define obj035WaitFlag4B_Obj obj035WaitFlag4B_Obj__func_80242A90
-#define obj035WaitFlag4E obj035WaitFlag4E__func_80242A90
-#define obj035Motion3_Child obj035Motion3_Child__func_80242A90
-#define obj035Motion3_Mid obj035Motion3_Mid__func_80242A90
-#define obj035Motion3_Obj obj035Motion3_Obj__func_80242A90
-#define obj035Motion3_Sub obj035Motion3_Sub__func_80242A90
-#define obj035BlendMotion15 obj035BlendMotion15__func_80242A90
-#define obj035BlendMotion15_Obj obj035BlendMotion15_Obj__func_80242A90
-#define obj035Destroy obj035Destroy__func_80242A90
-#define obj035Destroy_Inner obj035Destroy_Inner__func_80242A90
-#define obj035Destroy_Struct obj035Destroy_Struct__func_80242A90
+#define D_801BBC0D D_801BBC0D__obj035Init
+#define D_801BCC38 D_801BCC38__obj035Init
+#define D_80248480 D_80248480__obj035Init
+#define D_802484F0 D_802484F0__obj035Init
+#define D_8024AB40 D_8024AB40__obj035Init
+#define D_8024AB44 D_8024AB44__obj035Init
+#define gobjSetMidProc gobjSetMidProc__obj035Init
+#define gobjSetPausable gobjSetPausable__obj035Init
+#define objStructStart objStructStart__obj035Init
+#define humanoidPre humanoidPre__obj035Init
+#define humanoidAft humanoidAft__obj035Init
+#define modelCreate modelCreate__obj035Init
+#define obj035Main obj035Main__obj035Init
+#define obj035WaitFlag47 obj035WaitFlag47__obj035Init
+#define obj035BlendMotion13 obj035BlendMotion13__obj035Init
+#define obj035BlendMotion13_StructInfo obj035BlendMotion13_StructInfo__obj035Init
+#define obj035BlendMotion13_StructObj obj035BlendMotion13_StructObj__obj035Init
+#define obj035BlendMotion14 obj035BlendMotion14__obj035Init
+#define obj035BlendMotion14_StructObj obj035BlendMotion14_StructObj__obj035Init
+#define obj035WaitFlag4B obj035WaitFlag4B__obj035Init
+#define obj035WaitFlag4B_Obj obj035WaitFlag4B_Obj__obj035Init
+#define obj035WaitFlag4E obj035WaitFlag4E__obj035Init
+#define obj035Motion3_Child obj035Motion3_Child__obj035Init
+#define obj035Motion3_Mid obj035Motion3_Mid__obj035Init
+#define obj035Motion3_Obj obj035Motion3_Obj__obj035Init
+#define obj035Motion3_Sub obj035Motion3_Sub__obj035Init
+#define obj035BlendMotion15 obj035BlendMotion15__obj035Init
+#define obj035BlendMotion15_Obj obj035BlendMotion15_Obj__obj035Init
+#define obj035Destroy obj035Destroy__obj035Init
+#define obj035Destroy_Inner obj035Destroy_Inner__obj035Init
+#define obj035Destroy_Struct obj035Destroy_Struct__obj035Init
 extern void gobjSetMidProc(void *, void *);
 void obj035Main(s32 arg0, s32 arg1);
 struct obj035Motion3_Child {
@@ -669,21 +669,21 @@ struct obj035Destroy_Struct {
 void obj035Destroy(struct obj035Destroy_Struct *volatile arg0, s32 *arg1);
 
 
-struct func_80242A90_Struct_Child {
+struct obj035Init_Struct_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80242A90_Struct_Info {
+struct obj035Init_Struct_Info {
     u8 pad0[0x10];
     u32 unk10;
 };
-struct func_80242A90_Struct {
+struct obj035Init_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[8];
-    struct func_80242A90_Struct_Info *unk38;
+    struct obj035Init_Struct_Info *unk38;
     u8 pad3C[0x20];
-    struct func_80242A90_Struct_Child *unk5C;
+    struct obj035Init_Struct_Child *unk5C;
     u8 pad60[0x3C];
     s16 unk9C;
     s16 unk9E;
@@ -691,62 +691,62 @@ struct func_80242A90_Struct {
     s16 unkA2;
     s16 unkA4;
 };
-extern s32 func_80126CC0(void *, void *);
-extern void func_8001F74C(void *);
-extern s32 func_8013B570(void *, s32, s32, s32, void *);
+extern s32 objStructStart(void *, void *);
+extern void gobjSetPausable(void *);
+extern s32 modelCreate(void *, s32, s32, s32, void *);
 extern u8 D_801BBC0D;
 extern void *D_801BCC38;
 extern f32 D_802484F0;
 extern f32 D_8024AB40;
 extern s32 D_8024AB44;
 
-struct func_80242A90_Struct_Def {
+struct obj035Init_Struct_Def {
     s32 unk0;
     u32 unk4;
     void (*unk8)();
-    void (*unkC)(struct func_80242A90_Struct *, s32);
+    void (*unkC)(struct obj035Init_Struct *, s32);
     void (*unk10)();
     s32 unk14;
     s32 unk18;
     f32 unk1C;
 };
-extern void func_8012E5B0();
-extern void func_8012E6BC();
-void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1);
-extern struct func_80242A90_Struct_Def D_80248480;
+extern void humanoidPre();
+extern void humanoidAft();
+void obj035Init(struct obj035Init_Struct *arg0, s32 arg1);
+extern struct obj035Init_Struct_Def D_80248480;
 
-/* The object definition that registers this function (ROM 0x80248480, 0x20 bytes). as1 schedules func_80242A90
+/* The object definition that registers this function (ROM 0x80248480, 0x20 bytes). as1 schedules obj035Init
    differently once its address has been emitted as data earlier in the same file: without this definition the
    `li at,1` of the `== 1` test and the five `lui at,0x41E0` of the u32 conversions land one slot late. */
-struct func_80242A90_Struct_Def D_80248480 = {
-    0, 0x80000000, func_8012E5B0, func_80242A90, func_8012E6BC, 0x01E10000, 0, 5.0f
+struct obj035Init_Struct_Def D_80248480 = {
+    0, 0x80000000, humanoidPre, obj035Init, humanoidAft, 0x01E10000, 0, 5.0f
 };
 
-void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
+void obj035Init(struct obj035Init_Struct *arg0, s32 arg1) {
     f64 t;
-    struct func_80242A90_Struct_Child *c;
+    struct obj035Init_Struct_Child *c;
 
-    if (func_80126CC0(arg0, (void *)obj035Destroy) != 0) {
+    if (objStructStart(arg0, (void *)obj035Destroy) != 0) {
         if (D_801BBC0D == 0) {
             D_8024AB44 = 0x14; } else if (D_801BBC0D == 1) {
             D_8024AB44 = 0x28;
         } else {
             D_8024AB44 = 0x50;
         }
-        func_8001F74C(arg0);
+        gobjSetPausable(arg0);
         D_801BCC38 = arg0;
         arg0->unk2C |= 0x80;
         switch (arg0->unk38->unk10 >> 24) {
         case 0:
-            if (func_80133A24(0x47) != 0) {
+            if (evtFlagTest(0x47) != 0) {
                 gobjSetMidProc(arg0, (void *)obj035Main);
                 return;
             }
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag47);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag47);
 
             break;
         case 1:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = -0x35;
             arg0->unk9E = 0x14;
             arg0->unkA0 = 0x9F;
@@ -758,7 +758,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 2:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = 0xC8;
             arg0->unk9E = 0xA;
             arg0->unkA0 = -0x50;
@@ -770,7 +770,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 3:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = 0x13A;
             arg0->unk9E = -0x4C;
             arg0->unkA0 = -0x4E;
@@ -782,7 +782,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 4:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = -0x9A;
             arg0->unk9E = -0x88;
             arg0->unkA0 = -0x2D;
@@ -794,7 +794,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 5:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag4B);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag4B);
             arg0->unk9C = -0x176;
             arg0->unk9E = -0x5E;
             arg0->unkA0 = -0x158;
@@ -805,11 +805,11 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 6:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag4E);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag4E);
 
             break;
         case 7:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion14);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion14);
             arg0->unk9C = 0x2C;
             arg0->unk9E = 0x3F;
             arg0->unkA0 = -0x262;
@@ -821,7 +821,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 8:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion15);
+            modelCreate(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion15);
             arg0->unk9C = 0x148;
             arg0->unk9E = 0xCD;
             arg0->unkA0 = 0x90;
@@ -844,11 +844,11 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 #undef D_8024AB40
 #undef D_8024AB44
 #undef gobjSetMidProc
-#undef func_8001F74C
-#undef func_80126CC0
-#undef func_8012E5B0
-#undef func_8012E6BC
-#undef func_8013B570
+#undef gobjSetPausable
+#undef objStructStart
+#undef humanoidPre
+#undef humanoidAft
+#undef modelCreate
 #undef obj035Main
 #undef obj035WaitFlag47
 #undef obj035BlendMotion13
@@ -910,7 +910,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035BlendMotion15_Triple {
     s32 unk0;
     s32 unk4;
@@ -922,10 +922,10 @@ void obj035WaitFlag47(struct obj035Motion3_Obj *arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = (s32) arg0->unk5C;
-    if (func_8012CE9C(arg1, (void *) temp_a1, *(struct obj035Think_Table *) &D_802484C4, 1) == 0) {
-        func_80010550(arg1, (void *) temp_a1);
-        if (func_80133A24(0x47) != 0) {
-            func_801FBB30();
+    if (objMotionStep(arg1, (void *) temp_a1, *(struct obj035Think_Table *) &D_802484C4, 1) == 0) {
+        motionPlay(arg1, (void *) temp_a1);
+        if (evtFlagTest(0x47) != 0) {
+            hudHpHide();
             arg0->unk94 = 0x12C;
             gobjSetMidProc(arg0, &obj035Rise);
         }
@@ -946,7 +946,7 @@ void obj035Rise(struct obj035Motion3_Obj *arg0, s32 arg1) {
 
     temp_a1 = arg0->unk5C;
     arg0->unk24->unk2C->unk8 = (f32) ((f64) arg0->unk24->unk2C->unk8 + 0.2);
-    func_80010550(arg1, temp_a1);
+    motionPlay(arg1, temp_a1);
     temp_v0 = arg0->unk94;
     arg0->unk94 = temp_v0 - 1;
     if (temp_v0 == 0) {
@@ -976,35 +976,35 @@ struct obj035WaitFlag48_StructObj {
 };
 
 void obj035WaitFlag48(struct obj035WaitFlag48_StructObj *arg0, s32 arg1) {
-    extern void func_80020744();
+    extern void sndPlay2();
     void *child;
 
     child = arg0->unk5C;
-    func_80010550(arg1, child);
-    if (func_80133A24(0x48) != 0) {
-        func_80020744(0x66B);
+    motionPlay(arg1, child);
+    if (evtFlagTest(0x48) != 0) {
+        sndPlay2(0x66B);
         gobjSetMidProc(arg0, (void *)obj035WaitFlag48B);
     }
 }
 #undef obj035WaitFlag48B
 
 #define gobjSetMidProc gobjSetMidProc__obj035WaitFlag48B
-#define func_80010550 func_80010550__obj035WaitFlag48B
+#define motionPlay motionPlay__obj035WaitFlag48B
 
-extern u16 func_80010550();
+extern u16 motionPlay();
 extern void gobjSetMidProc(void *, void *);
 
 void obj035WaitFlag48B(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
     struct obj035EventToMotion12_Child *child;
 
     child = arg0->unk5C;
-    func_80010550(arg1, child, arg1);
-    if (func_80133A24(0x48) != 0) {
+    motionPlay(arg1, child, arg1);
+    if (evtFlagTest(0x48) != 0) {
         gobjSetMidProc(arg0, obj035IntroCamMove);
     }
 }
 #undef gobjSetMidProc
-#undef func_80010550
+#undef motionPlay
 
 
 
@@ -1030,10 +1030,10 @@ void obj035IntroCamMove(struct obj035Motion3_Obj *arg0, s32 arg1) {
     Vec3f sp58;
 
     s0 = arg0->unk5C;
-    func_8013A334(&sp58.x, arg1, s0, 6);
-    if (func_80133A24(0x48) != 0) {
-        func_8011AAF4(D_8024A5E0, 0x1EC, arg0, 0, 1, 4.0f, -75.0f, 57.0f, -372.0f, 4294967296.0f, sp58.x, sp58.y, sp58.z, 0.0f, 35.0f, -1, -1);
-        if (func_8012CE9C(arg1, s0, D_802484AC, 0xA) == 0 && D_80010550(arg1, s0) != 0) {
+    humanoidGetNodePos(&sp58.x, arg1, s0, 6);
+    if (evtFlagTest(0x48) != 0) {
+        camera_changeEX(D_8024A5E0, 0x1EC, arg0, 0, 1, 4.0f, -75.0f, 57.0f, -372.0f, 4294967296.0f, sp58.x, sp58.y, sp58.z, 0.0f, 35.0f, -1, -1);
+        if (objMotionStep(arg1, s0, D_802484AC, 0xA) == 0 && D_80010550(arg1, s0) != 0) {
             s0->unk78 = 1;
             gobjSetMidProc(arg0, D_802436F0);
         }
@@ -1059,10 +1059,10 @@ void obj035IntroCamEnd(struct obj035Motion3_Obj *arg0, s32 arg1) {
     f32 sp50[3];
 
     sp5C = arg0->unk5C;
-    func_8013A334(sp50, arg1, sp5C, 6);
-    func_8011AAF4(D_8024A618, 0x1FF, arg0, 0, 1, 4.0f, -75.0f, 57.0f, -372.0f, 4294967296.0f, sp50[0], sp50[1], sp50[2], 0.0f, 35.0f, -1, -1);
-    if (func_8012CE9C(arg1, sp5C, D_802484DC, 0xA) == 0) {
-        func_80133980(0x49);
+    humanoidGetNodePos(sp50, arg1, sp5C, 6);
+    camera_changeEX(D_8024A618, 0x1FF, arg0, 0, 1, 4.0f, -75.0f, 57.0f, -372.0f, 4294967296.0f, sp50[0], sp50[1], sp50[2], 0.0f, 35.0f, -1, -1);
+    if (objMotionStep(arg1, sp5C, D_802484DC, 0xA) == 0) {
+        evtFlagSet(0x49);
         D_801BBF7C[0x10] = 1;
         gobjSetMidProc(arg0, (void *)obj035FightStart);
     }
@@ -1118,7 +1118,7 @@ void obj035FightStart(obj035FightStart_Struct *arg0, s32 *arg1) {
     temp_v0 = arg0->unk5C;
     temp_v0->unk1C = *(obj035FightStart_StructVec *)&D_802484DC;
     temp_v0->unk78 = 1;
-    func_801FBB20();
+    hudHpShow();
     arg0->unk2C |= 0x23E0;
     arg0->unk4C = 0x1B;
     arg0->unk4D = 0x1B;
@@ -1128,7 +1128,7 @@ void obj035FightStart(obj035FightStart_Struct *arg0, s32 *arg1) {
     arg0->unk54 |= 0xE1;
     value = *arg1;
     temp_v0_2 = arg0->unk24->unk2C;
-    func_8013E570(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
+    mapViewAddMarker(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
     gobjSetMidProc(arg0, obj035Think);
 }
 #undef D_802484DC
@@ -1154,28 +1154,28 @@ void obj035Think(struct obj035Think_Obj *arg0, s32 arg1) {
 
     temp_s1 = arg0->unk5C;
     arg0->unk2C |= 0x80;
-    if (obj035CheckEvents() == 0 && func_8012CE9C(arg1, temp_s1, D_802484DC, 0xA) == 0) {
+    if (obj035CheckEvents() == 0 && objMotionStep(arg1, temp_s1, D_802484DC, 0xA) == 0) {
         arg0->unk2C |= 0x80;
-        func_80010550(arg1, temp_s1);
-        if (func_8012A564(arg0, 234.0f) == 0) {
+        motionPlay(arg1, temp_s1);
+        if (objPlayerWithinXZ(arg0, 234.0f) == 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj035BlendMotion6);
             return;
         }
-        if (func_8012A564(arg0, 54.0f) != 0) {
+        if (objPlayerWithinXZ(arg0, 54.0f) != 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj035BlendMotion4);
             return;
         }
-        if (func_8012A564(arg0, 162.0f) != 0) {
+        if (objPlayerWithinXZ(arg0, 162.0f) != 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj035BlendMotion);
             return;
         }
-        func_8012A94C(arg0, 0x16);
+        objTurnToPlayer(arg0, 0x16);
     }
 }
 #undef gobjSetMidProc
@@ -1220,8 +1220,8 @@ struct obj035BlendMotion_Obj {
 #define D_801BBCD0 D_801BBCD0__obj035BlendMotion_0ea77dff
 #define D_802484DC D_802484DC__obj035BlendMotion_0ea77dff
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion_0ea77dff
-#define func_80127430 func_80127430__obj035BlendMotion_0ea77dff
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion_0ea77dff
+#define sndPlayPositional sndPlayPositional__obj035BlendMotion_0ea77dff
+#define objMotionStep objMotionStep__obj035BlendMotion_0ea77dff
 #define obj035CheckEvents obj035CheckEvents__obj035BlendMotion_0ea77dff
 #define obj035BlendMotion_Mid obj035BlendMotion_Mid__obj035BlendMotion_0ea77dff
 #define obj035BlendMotion_Obj obj035BlendMotion_Obj__obj035BlendMotion_0ea77dff
@@ -1260,8 +1260,8 @@ extern struct obj035BlendMotion_Mid *D_801BBCD0;
 extern struct obj035BlendMotion_Table D_802484DC;
 extern u8 obj035BlendMotion2[];
 extern s32 obj035CheckEvents();
-extern s32 func_8012CE9C(s32, void *, struct obj035BlendMotion_Table, s32);
-extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
+extern s32 objMotionStep(s32, void *, struct obj035BlendMotion_Table, s32);
+extern s32 sndPlayPositional(f32, f32, f32, u16, f32, f32);
 extern void gobjSetMidProc(void *, void *);
 
 void obj035BlendMotion(void *arg0, s32 arg1) {
@@ -1272,26 +1272,26 @@ void obj035BlendMotion(void *arg0, s32 arg1) {
     child = ((struct obj035BlendMotion_Obj *)arg0)->unk5C;
     obj = arg0;
     if (obj035CheckEvents() == 0) {
-        if (func_8012CE9C(arg1, child, D_802484DC, 0xA) == 0) {
-            func_80010550(arg1, child);
+        if (objMotionStep(arg1, child, D_802484DC, 0xA) == 0) {
+            motionPlay(arg1, child);
             arg0 = D_801BBCD0->unk2C;
             t = (s32)obj->unk24->unk2C;
-            t = (u16)((obj->unk24->unk2C->unk12 - func_8001EF38(((struct obj035BlendMotion_Sub *)arg0)->unk4 - ((struct obj035BlendMotion_Sub *)t)->unk4, ((struct obj035BlendMotion_Sub *)arg0)->unkC - ((struct obj035BlendMotion_Sub *)t)->unkC)) & 0x1FFF);
+            t = (u16)((obj->unk24->unk2C->unk12 - mathAtan2Tbl13(((struct obj035BlendMotion_Sub *)arg0)->unk4 - ((struct obj035BlendMotion_Sub *)t)->unk4, ((struct obj035BlendMotion_Sub *)arg0)->unkC - ((struct obj035BlendMotion_Sub *)t)->unkC)) & 0x1FFF);
             if (t < 0x200 || (t >= 0x1E01 && t < 0x1FFF)) {
                 child->unk78 = 1;
                 t = (s32)obj->unk24->unk2C;
-                func_80127430(((struct obj035BlendMotion_Sub *)t)->unk4, ((struct obj035BlendMotion_Sub *)t)->unk8, ((struct obj035BlendMotion_Sub *)t)->unkC, 0x66A, 1.2f, 1.0f);
+                sndPlayPositional(((struct obj035BlendMotion_Sub *)t)->unk4, ((struct obj035BlendMotion_Sub *)t)->unk8, ((struct obj035BlendMotion_Sub *)t)->unkC, 0x66A, 1.2f, 1.0f);
                 gobjSetMidProc(obj, obj035BlendMotion2);
             }
-            func_8012A94C(obj, 0x40);
+            objTurnToPlayer(obj, 0x40);
         }
     }
 }
 #undef D_801BBCD0
 #undef D_802484DC
 #undef gobjSetMidProc
-#undef func_80127430
-#undef func_8012CE9C
+#undef sndPlayPositional
+#undef objMotionStep
 #undef obj035CheckEvents
 #undef obj035BlendMotion_Mid
 #undef obj035BlendMotion_Obj
@@ -1315,7 +1315,7 @@ void obj035BlendMotion(void *arg0, s32 arg1) {
 #define D_802484D0 D_802484D0__obj035BlendMotion2
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion2
 #define randInt randInt__obj035BlendMotion2
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion2
+#define objMotionStep objMotionStep__obj035BlendMotion2
 #define obj035CheckEvents obj035CheckEvents__obj035BlendMotion2
 #define obj035Think_Table obj035Think_Table__obj035BlendMotion2
 extern s32 D_80010550(s32, void *);
@@ -1346,14 +1346,14 @@ extern struct obj035Think_Table D_802484D0;
 extern u8 D_80243C48[];
 
 extern s32 obj035CheckEvents();
-extern s32 func_8012CE9C();
+extern s32 objMotionStep();
 extern s32 randInt(s32);
 extern void gobjSetMidProc(void *, s32);
 void obj035BlendMotion2(obj035BlendMotion2_Struct *arg0, s32 arg1) {
     obj035BlendMotion2_StructInner *sp2C;
 
     sp2C = arg0->unk5C;
-    if ((obj035CheckEvents() == 0) && (func_8012CE9C(arg1, sp2C, D_802484D0, 0xA) == 0) && (D_80010550(arg1, sp2C) != 0)) {
+    if ((obj035CheckEvents() == 0) && (objMotionStep(arg1, sp2C, D_802484D0, 0xA) == 0) && (D_80010550(arg1, sp2C) != 0)) {
         arg0->unk2C = arg0->unk2C | 0x80;
         sp2C->unk78 = 1;
         arg0->unk94 = (s16) (randInt(0x100) + 0x200);
@@ -1365,7 +1365,7 @@ void obj035BlendMotion2(obj035BlendMotion2_Struct *arg0, s32 arg1) {
 #undef D_802484D0
 #undef gobjSetMidProc
 #undef randInt
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035CheckEvents
 #define obj035CheckEvents obj035CheckEvents__merge_frozen
 #undef obj035Think_Table
@@ -1392,7 +1392,7 @@ void obj035BlendMotion2(obj035BlendMotion2_Struct *arg0, s32 arg1) {
 #define D_80010550 D_80010550__obj035WaitFlag4F
 #define D_802484F4 D_802484F4__obj035WaitFlag4F
 #define gobjSetMidProc gobjSetMidProc__obj035WaitFlag4F
-#define func_8012CE9C func_8012CE9C__obj035WaitFlag4F
+#define objMotionStep objMotionStep__obj035WaitFlag4F
 #define obj035Think obj035Think__obj035WaitFlag4F
 #define obj035Think_Table obj035Think_Table__obj035WaitFlag4F
 #define obj035WaitFlag4F2 obj035WaitFlag4F2__obj035WaitFlag4F
@@ -1406,7 +1406,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 extern void obj035Think();
 struct obj035Motion3_Child {
     u8 pad0[0x78];
@@ -1434,7 +1434,7 @@ extern void obj035WaitFlag4F2();
 #undef D_80010550
 #undef D_802484F4
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035CheckEvents
 #undef obj035Think
 #undef obj035Think_Table
@@ -1445,7 +1445,7 @@ extern void obj035WaitFlag4F2();
 #define D_80010550 D_80010550__obj035WaitFlag4F_1c18c7fa
 #define D_802484F4 D_802484F4__obj035WaitFlag4F_1c18c7fa
 #define gobjSetMidProc gobjSetMidProc__obj035WaitFlag4F_1c18c7fa
-#define func_8012CE9C func_8012CE9C__obj035WaitFlag4F_1c18c7fa
+#define objMotionStep objMotionStep__obj035WaitFlag4F_1c18c7fa
 #define obj035CheckEvents obj035CheckEvents__obj035WaitFlag4F_1c18c7fa
 #define obj035CheckEvents_Struct_Mid obj035CheckEvents_Struct_Mid__obj035WaitFlag4F_1c18c7fa
 #define obj035CheckEvents_Struct_Obj obj035CheckEvents_Struct_Obj__obj035WaitFlag4F_1c18c7fa
@@ -1488,7 +1488,7 @@ struct obj035Motion3_Child {
 
 extern s32 D_80010550(s32, void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 extern void obj035Think();
 
 struct obj035WaitFlag4F_Struct_Sub { u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; };
@@ -1515,7 +1515,7 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
     if (obj035CheckEvents((struct obj035CheckEvents_Struct_Obj *)arg0) != 0) {
         return;
     }
-    if (func_8012CE9C(arg1, sp2C, D_802484F4, 0xA) != 0) {
+    if (objMotionStep(arg1, sp2C, D_802484F4, 0xA) != 0) {
         return;
     }
     D_80010550(arg1, sp2C);
@@ -1531,24 +1531,24 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk30 & 0x80) {
         sp2C->unk78 = 1;
-        if ((func_80133A24(0x4F) != 0) && (D_801BBBF4 == 0x10)) {
+        if ((evtFlagTest(0x4F) != 0) && (D_801BBBF4 == 0x10)) {
             gobjSetMidProc(arg0, obj035BlendMotion9);
             return;
         }
         gobjSetMidProc(arg0, obj035BlendMotion8);
         return;
     }
-    if (func_8012A564(arg0, 72.0f) != 0) {
+    if (objPlayerWithinXZ(arg0, 72.0f) != 0) {
         struct obj035WaitFlag4F_Struct_Sub *t;
         sp2C->unk78 = 1;
         *(u16 *)&arg0->unk94 = 1;
         t = arg0->unk24->unk2C;
-        func_80127430(t->unk4, t->unk8, t->unkC, 0x66D, 1.2f, 1.0f);
+        sndPlayPositional(t->unk4, t->unk8, t->unkC, 0x66D, 1.2f, 1.0f);
         gobjSetMidProc(arg0, obj035WaitFlag4F2);
     } else {
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
-    if (func_8012A564(arg0, 180.0f) == 0) {
+    if (objPlayerWithinXZ(arg0, 180.0f) == 0) {
         sp2C->unk78 = 1;
         gobjSetMidProc(arg0, obj035Think);
     }
@@ -1556,7 +1556,7 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_802484F4
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035CheckEvents
 #undef obj035CheckEvents_Struct_Mid
 #undef obj035CheckEvents_Struct_Obj
@@ -1573,7 +1573,7 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
 #define D_80010550 D_80010550__obj035WaitFlag4F
 #define D_802484F4 D_802484F4__obj035WaitFlag4F
 #define gobjSetMidProc gobjSetMidProc__obj035WaitFlag4F
-#define func_8012CE9C func_8012CE9C__obj035WaitFlag4F
+#define objMotionStep objMotionStep__obj035WaitFlag4F
 #define obj035CheckEvents obj035CheckEvents__merge_frozen
 #define obj035Think obj035Think__obj035WaitFlag4F
 #define obj035Think_Table obj035Think_Table__obj035WaitFlag4F
@@ -1584,7 +1584,7 @@ void obj035WaitFlag4F(struct obj035WaitFlag4F_Struct *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_802484F4
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035Think
 #undef obj035Think_Table
 #undef obj035WaitFlag4F2
@@ -1609,7 +1609,7 @@ extern obj035CamLine496_Mid *D_801BBCD0;
 struct obj035WaitFlag4F2_Struct { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; };
 struct obj035WaitFlag4F2_Mid { u8 pad0[0x2C]; struct obj035WaitFlag4F2_Struct *unk2C; };
 struct obj035WaitFlag4F2_Obj { u8 pad0[0x18]; struct obj035WaitFlag4F2_Mid *unk18; u8 pad1[0x8]; struct obj035WaitFlag4F2_Mid *unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x28]; struct obj035Motion3_Child *unk5C; u8 pad4[0x34]; s16 unk94; };
-extern s32 func_8012CF10(s32, void *, struct obj035Think_Table, s32, s32);
+extern s32 objMotionStepEx(s32, void *, struct obj035Think_Table, s32, s32);
 
 extern struct obj035Think_Table D_8024850C;
 
@@ -1624,20 +1624,20 @@ void obj035WaitFlag4F2(struct obj035WaitFlag4F2_Obj *arg0, s32 arg1) {
         if (arg0->unk30 & 0x10) {
             sp54->unk78 = 1;
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, 1.2f, 1.0f);
+            sndPlayPositional(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, 1.2f, 1.0f);
             gobjSetMidProc(arg0, obj035BlendMotion9);
             return;
         }
         if (arg0->unk30 & 0x80) {
             sp54->unk78 = 1;
-            if (func_80133A24(0x4F) != 0 && D_801BBBF4 == 0x10) {
+            if (evtFlagTest(0x4F) != 0 && D_801BBBF4 == 0x10) {
                 gobjSetMidProc(arg0, obj035BlendMotion9);
                 return;
             }
             gobjSetMidProc(arg0, obj035BlendMotion8);
             return;
         }
-        func_8013A334(sp48, arg1, sp54, 0xC);
+        humanoidGetNodePos(sp48, arg1, sp54, 0xC);
         if (arg0->unk94 != 0) {
             s = ((struct obj035WaitFlag4F2_Mid *)D_801BBCD0)->unk2C;
             t = s->unk8;
@@ -1649,14 +1649,14 @@ void obj035WaitFlag4F2(struct obj035WaitFlag4F2_Obj *arg0, s32 arg1) {
             if (c * 1.0f + (b + a) < 30.0f) {
                 arg0->unk94 = 0;
                 s = arg0->unk24->unk2C;
-                func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x6BD, 1.2f, 1.0f);
+                sndPlayPositional(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x6BD, 1.2f, 1.0f);
                 playerDamageRequestAngle(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8024AB46);
             }
         }
-        func_80010454(arg1, sp54, 0xE3F001);
-        if (func_8012CF10(arg1, sp54, D_8024850C, 0xA, 0x1C0FFE) == 0) {
-            func_80010454(arg1, sp54, 0x1C0FFE);
-            func_80010550(arg1, sp54);
+        motionPlayMasked(arg1, sp54, 0xE3F001);
+        if (objMotionStepEx(arg1, sp54, D_8024850C, 0xA, 0x1C0FFE) == 0) {
+            motionPlayMasked(arg1, sp54, 0x1C0FFE);
+            motionPlay(arg1, sp54);
             if (((u8 *)((struct obj035WaitFlag4F2_Obj *)arg1)->unk18->unk2C)[0x6A] != 0) {
                 sp54->unk78 = 1;
                 arg0->unk94 = randInt(0x40) + 0x10;
@@ -1670,8 +1670,8 @@ void obj035WaitFlag4F2(struct obj035WaitFlag4F2_Obj *arg0, s32 arg1) {
 #define D_80010550 D_80010550__obj035BlendMotion3
 #define D_802484F4 D_802484F4__obj035BlendMotion3
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion3
-#define func_8012A564 func_8012A564__obj035BlendMotion3
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion3
+#define objPlayerWithinXZ objPlayerWithinXZ__obj035BlendMotion3
+#define objMotionStep objMotionStep__obj035BlendMotion3
 #define obj035CheckEvents obj035CheckEvents__obj035BlendMotion3
 #define obj035Think_Child obj035Think_Child__obj035BlendMotion3
 #define obj035Think_Obj obj035Think_Obj__obj035BlendMotion3
@@ -1728,8 +1728,8 @@ extern void obj035BlendMotion5();
 
 extern s32 obj035CheckEvents();
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_8012CE9C();
-extern s32 func_8012A564(void *, f32);
+extern s32 objMotionStep();
+extern s32 objPlayerWithinXZ(void *, f32);
 void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
     struct obj035Think_Child *s1;
     u32 f;
@@ -1743,7 +1743,7 @@ void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
             gobjSetMidProc(arg0, obj035BlendMotion5);
             return;
         }
-        if (func_8012CE9C(arg1, s1, D_802484F4, 1) == 0) {
+        if (objMotionStep(arg1, s1, D_802484F4, 1) == 0) {
             struct obj035Motion3_Obj *o = (struct obj035Motion3_Obj *)arg0;
             D_80010550(arg1, s1);
             if (o->unk94-- == 0) {
@@ -1751,7 +1751,7 @@ void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
                 gobjSetMidProc(arg0, obj035Think);
                 return;
             }
-            if (func_8012A564(arg0, 180.0f) == 0) {
+            if (objPlayerWithinXZ(arg0, 180.0f) == 0) {
                 s1->unk78 = 1;
                 gobjSetMidProc(arg0, obj035Think);
             }
@@ -1765,8 +1765,8 @@ void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_802484F4
 #undef gobjSetMidProc
-#undef func_8012A564
-#undef func_8012CE9C
+#undef objPlayerWithinXZ
+#undef objMotionStep
 #undef obj035CheckEvents
 #define obj035CheckEvents obj035CheckEvents__merge_frozen
 #undef obj035Think_Child
@@ -1818,11 +1818,11 @@ void obj035BlendMotion4(struct obj035BlendMotion4_StructObj *arg0, s32 arg1) {
     struct obj035BlendMotion7_Vec *temp_v0;
 
     sp2C = arg0->unk5C;
-    if ((obj035CheckEvents(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_802484DC, 5) == 0)) {
-        func_80010550(arg1, sp2C);
+    if ((obj035CheckEvents(arg0) == 0) && (objMotionStep(arg1, sp2C, D_802484DC, 5) == 0)) {
+        motionPlay(arg1, sp2C);
         if (D_8012A94C(arg0, 0x40) == 0) {
             temp_v0 = arg0->unk24->unk2C;
-            func_80127430(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, (1.2f), 1.0f);
+            sndPlayPositional(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, (1.2f), 1.0f);
             sp2C->unk78 = 1;
             gobjSetMidProc(arg0, obj035Motion);
         }
@@ -1860,7 +1860,7 @@ void obj035BlendMotion4(struct obj035BlendMotion4_StructObj *arg0, s32 arg1) {
 #define D_801BBCD0 D_801BBCD0__obj035Motion
 #define D_8024850C D_8024850C__obj035Motion
 #define gobjSetMidProc gobjSetMidProc__obj035Motion
-#define func_8012CF10 func_8012CF10__obj035Motion
+#define objMotionStepEx objMotionStepEx__obj035Motion
 #define obj035CheckEvents obj035CheckEvents__obj035Motion
 #define obj035CheckEvents_Struct_Mid obj035CheckEvents_Struct_Mid__obj035Motion
 #define obj035CheckEvents_Struct_Obj obj035CheckEvents_Struct_Obj__obj035Motion
@@ -1887,7 +1887,7 @@ struct obj035Think_Table {
 };
 extern struct obj035Think_Table D_8024850C;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8012CF10(s32, void *, struct obj035Think_Table, s32, s32);
+extern s32 objMotionStepEx(s32, void *, struct obj035Think_Table, s32, s32);
 struct obj035CheckEvents_Struct_Sub {
     u8 pad0[0x4];
     f32 unk4;
@@ -1931,7 +1931,7 @@ void obj035Motion(arg0, arg1)
     s.p = arg0->unk5C;
     obj035Motion_Arg0 = arg0;
     if (obj035CheckEvents((struct obj035CheckEvents_Struct_Obj *)arg0) != 0) return;
-    func_8013A334(s.v, arg1, s.p, 0xC);
+    humanoidGetNodePos(s.v, arg1, s.p, 0xC);
     o = obj035Motion_Arg0;
     if (o->unk94 != 0) {
         q = ((obj035CamLine496_Mid *)D_801BBCD0)->unk2C;
@@ -1943,10 +1943,10 @@ void obj035Motion(arg0, arg1)
             playerDamageRequestAngle((s16)(o->unk24->unk2C->unk12 + 0x800), 2.0f, 2.0f, D_8024AB46);
         }
     }
-    func_80010454(arg1, s.p, 0xE3F001);
-    if (func_8012CF10(arg1, s.p, D_8024850C, 0xA, 0x1C0FFE) == 0) {
-        func_80010454(arg1, s.p, 0x1C0FFE);
-        func_80010550(arg1, s.p);
+    motionPlayMasked(arg1, s.p, 0xE3F001);
+    if (objMotionStepEx(arg1, s.p, D_8024850C, 0xA, 0x1C0FFE) == 0) {
+        motionPlayMasked(arg1, s.p, 0x1C0FFE);
+        motionPlay(arg1, s.p);
         if (((obj035Motion_StructA1 *)arg1)->unk18->unk2C->unk6A != 0) {
             s.p->unk78 = 1;
             obj035Motion_Arg0->unk94 = 0x40;
@@ -1958,7 +1958,7 @@ void obj035Motion(arg0, arg1)
 #undef D_801BBCD0
 #undef D_8024850C
 #undef gobjSetMidProc
-#undef func_8012CF10
+#undef objMotionStepEx
 #undef obj035CheckEvents
 #undef obj035CheckEvents_Struct_Mid
 #undef obj035CheckEvents_Struct_Obj
@@ -1972,8 +1972,8 @@ void obj035Motion(arg0, arg1)
 #define D_80010550 D_80010550__obj035BlendMotion5
 #define D_802484B8 D_802484B8__obj035BlendMotion5
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion5
-#define func_8012A564 func_8012A564__obj035BlendMotion5
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion5
+#define objPlayerWithinXZ objPlayerWithinXZ__obj035BlendMotion5
+#define objMotionStep objMotionStep__obj035BlendMotion5
 #define obj035Think_Table obj035Think_Table__obj035BlendMotion5
 #define obj035Motion3_Child obj035Motion3_Child__obj035BlendMotion5
 #define obj035BlendMotion15_Triple obj035BlendMotion15_Triple__obj035BlendMotion5
@@ -2051,8 +2051,8 @@ struct obj035BlendMotion5_StructObj {
 #undef D_80010550
 #undef D_802484B8
 #undef gobjSetMidProc
-#undef func_8012A564
-#undef func_8012CE9C
+#undef objPlayerWithinXZ
+#undef objMotionStep
 #undef obj035Think_Table
 #undef obj035BlendMotion5_StructObj
 #undef obj035Motion3_Child
@@ -2060,7 +2060,7 @@ struct obj035BlendMotion5_StructObj {
 #define D_80010550 D_80010550__obj035BlendMotion5_09206f8d
 #define D_802484B8 D_802484B8__obj035BlendMotion5_09206f8d
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion5_09206f8d
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion5_09206f8d
+#define objMotionStep objMotionStep__obj035BlendMotion5_09206f8d
 #define obj035Think obj035Think__obj035BlendMotion5_09206f8d
 #define obj035Think_Table obj035Think_Table__obj035BlendMotion5_09206f8d
 #define obj035BlendMotion5_StructObj obj035BlendMotion5_StructObj__obj035BlendMotion5_09206f8d
@@ -2080,7 +2080,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 extern void obj035Think();
 extern void obj035BlendMotion6();
 struct obj035Motion3_Child {
@@ -2102,13 +2102,13 @@ void obj035BlendMotion5(struct obj035BlendMotion5_StructObj *arg0, s32 arg1) {
     struct obj035Motion3_Child *temp_s1;
 
     temp_s1 = arg0->unk5C;
-    if (func_8012A564(arg0, 234.0f) == 0) {
+    if (objPlayerWithinXZ(arg0, 234.0f) == 0) {
         temp_s1->unk78 = 1;
         arg0->unk2C &= ~0x80;
         gobjSetMidProc(arg0, obj035BlendMotion6);
         return;
     }
-    if (func_8012CE9C(arg1, temp_s1, *(struct obj035Think_Table *)&D_802484B8, 10) == 0) {
+    if (objMotionStep(arg1, temp_s1, *(struct obj035Think_Table *)&D_802484B8, 10) == 0) {
         D_80010550(arg1, temp_s1);
         if (arg0->unk94-- == 0) {
             temp_s1->unk78 = 1;
@@ -2119,7 +2119,7 @@ void obj035BlendMotion5(struct obj035BlendMotion5_StructObj *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_802484B8
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035Think
 #undef obj035Think_Table
 #undef obj035BlendMotion5_StructObj
@@ -2129,8 +2129,8 @@ void obj035BlendMotion5(struct obj035BlendMotion5_StructObj *arg0, s32 arg1) {
 #define D_80010550 D_80010550__obj035BlendMotion5_833bad18
 #define D_802484B8 D_802484B8__obj035BlendMotion5_833bad18
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion5
-#define func_8012A564 func_8012A564__obj035BlendMotion5
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion5
+#define objPlayerWithinXZ objPlayerWithinXZ__obj035BlendMotion5
+#define objMotionStep objMotionStep__obj035BlendMotion5
 #define obj035Think_Table obj035Think_Table__obj035BlendMotion5_833bad18
 #define obj035BlendMotion5_StructObj obj035BlendMotion5_StructObj__obj035BlendMotion5_833bad18
 #define obj035Motion3_Child obj035Motion3_Child__obj035BlendMotion5_833bad18
@@ -2153,8 +2153,8 @@ void obj035BlendMotion5(struct obj035BlendMotion5_StructObj *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_802484B8
 #undef gobjSetMidProc
-#undef func_8012A564
-#undef func_8012CE9C
+#undef objPlayerWithinXZ
+#undef objMotionStep
 #undef obj035Think_Table
 #undef obj035Motion3_Child
 #undef obj035BlendMotion15_Triple
@@ -2209,16 +2209,16 @@ void obj035BlendMotion6(struct obj035BlendMotion6_Struct *arg0, s32 arg1) {
     sp28 = arg0->unk5C;
     if (obj035CheckEvents() == 0) {
         arg0->unk2C |= 0x80;
-        if (func_8012CE9C(arg1, sp28, D_802484DC, 10) == 0) {
+        if (objMotionStep(arg1, sp28, D_802484DC, 10) == 0) {
             D_80010550(arg1, sp28);
             a = D_801BBCD0->unk2C;
             b = arg0->unk24->unk2C;
-            v = (arg0->unk24->unk2C->unk12 - func_8001EF38(a->unk4 - b->unk4, a->unkC - b->unkC)) & 0x1FFF & 0xFFFF;
+            v = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(a->unk4 - b->unk4, a->unkC - b->unkC)) & 0x1FFF & 0xFFFF;
             if (v < 0x200 || (v > 0x1E00 && v < 0x1FFF)) {
                 sp28->unk78 = 1;
                 gobjSetMidProc(arg0, obj035WaitEventsClear);
             }
-            func_8012A94C(arg0, 0x80);
+            objTurnToPlayer(arg0, 0x80);
         }
     }
 }
@@ -2285,7 +2285,7 @@ extern const f32 D_8024AAEC__load_obj035BlendMotion7;
 #undef obj035BlendMotion8
 #undef obj035BlendMotion9
 #define D_80248500 D_80248500__obj035BlendMotion7
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion7
+#define objMotionStep objMotionStep__obj035BlendMotion7
 #define obj035CheckEvents obj035CheckEvents__obj035BlendMotion7
 #define obj035WaitFlag4F obj035WaitFlag4F__obj035BlendMotion7
 #define obj035BlendMotion7_Struct obj035BlendMotion7_Struct__obj035BlendMotion7
@@ -2324,7 +2324,7 @@ struct obj035BlendMotion7_Table {
     s32 unk8;
 };
 extern s32 obj035CheckEvents();
-extern s32 func_8012CE9C(s32, void *, struct obj035BlendMotion7_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035BlendMotion7_Table, s32);
 extern struct obj035BlendMotion7_Table D_80248500;
 extern void obj035WaitFlag4F();
 extern void obj035BlendMotion8();
@@ -2340,18 +2340,18 @@ void obj035BlendMotion7(struct obj035BlendMotion7_Struct *arg0, s32 arg1)
   {
     return;
   }
-  if (func_8012CE9C(arg1, sp2C, D_80248500, 0xA) != 0)
+  if (objMotionStep(arg1, sp2C, D_80248500, 0xA) != 0)
   {
     return;
   }
-  func_80010550(arg1, sp2C);
-  func_8012A94C(arg0, 0x30);
+  motionPlay(arg1, sp2C);
+  objTurnToPlayer(arg0, 0x30);
   t = arg0->unk30;
   if (t & 0x10)
   {
     sp2C->unk78 = 1;
     v = arg0->unk24->unk2C;
-    func_80127430(v->unk4, v->unk8, v->unkC, 0x337, 1.2f, 1.0f);
+    sndPlayPositional(v->unk4, v->unk8, v->unkC, 0x337, 1.2f, 1.0f);
     gobjSetMidProc(arg0, obj035BlendMotion9);
     return;
   }
@@ -2361,7 +2361,7 @@ void obj035BlendMotion7(struct obj035BlendMotion7_Struct *arg0, s32 arg1)
     gobjSetMidProc(arg0, obj035BlendMotion8);
     return;
   }
-  if (func_8012A564(arg0, 54.0f) != 0)
+  if (objPlayerWithinXZ(arg0, 54.0f) != 0)
   {
     arg0->unk2C |= 0x80;
     arg0->unk94 = randInt(0x100) + 0x200;
@@ -2369,7 +2369,7 @@ void obj035BlendMotion7(struct obj035BlendMotion7_Struct *arg0, s32 arg1)
   }
 }
 #undef D_80248500
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035CheckEvents
 #undef obj035WaitFlag4F
 #undef obj035BlendMotion7_Struct
@@ -2385,7 +2385,7 @@ void obj035BlendMotion7(struct obj035BlendMotion7_Struct *arg0, s32 arg1)
 #define D_80010550 D_80010550__obj035BlendMotion8
 #define D_80248518 D_80248518__obj035BlendMotion8
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion8
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion8
+#define objMotionStep objMotionStep__obj035BlendMotion8
 #define obj035Think_Table obj035Think_Table__obj035BlendMotion8
 #define obj035EventToMotion12_Child obj035EventToMotion12_Child__obj035BlendMotion8
 #define obj035EventToMotion12_Obj obj035EventToMotion12_Obj__obj035BlendMotion8
@@ -2395,7 +2395,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035EventToMotion12_Child {
     u8 pad0[0x78];
     s16 unk78;
@@ -2418,8 +2418,8 @@ void obj035BlendMotion8(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
     if (obj035CheckEvents(arg0) == 0) {
         f32 sp28[3];
 
-        func_8013A334(sp28, arg1, s0, 0xC);
-        if (func_8012CE9C(arg1, s0, D_80248518, 0xA) == 0) {
+        humanoidGetNodePos(sp28, arg1, s0, 0xC);
+        if (objMotionStep(arg1, s0, D_80248518, 0xA) == 0) {
             if (D_80010550(arg1, s0) != 0) {
                 s0->unk78 = 1;
                 arg0->unk2C &= ~0x80;
@@ -2431,7 +2431,7 @@ void obj035BlendMotion8(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_80248518
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035Think_Table
 #undef obj035EventToMotion12_Child
 #undef obj035EventToMotion12_Obj
@@ -2453,7 +2453,7 @@ void obj035BlendMotion8(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
 #define D_80010550 D_80010550__obj035BlendMotion9
 #define D_802484D0 D_802484D0__obj035BlendMotion9
 #define gobjSetMidProc gobjSetMidProc__obj035BlendMotion9
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion9
+#define objMotionStep objMotionStep__obj035BlendMotion9
 #define obj035FightStart obj035FightStart__obj035BlendMotion9
 #define obj035Think_Table obj035Think_Table__obj035BlendMotion9
 #define obj035BlendMotion8 obj035BlendMotion8__obj035BlendMotion9
@@ -2471,7 +2471,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
@@ -2517,8 +2517,8 @@ void obj035BlendMotion9(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
 
     arg0->unk2C |= 0x80;
     if (obj035CheckEvents() == 0) {
-        func_8013A334(sp28, arg1, s0, 0xC);
-        if (func_8012CE9C(arg1, s0, D_802484D0, 0xA) == 0 && D_80010550(arg1, s0) != 0) {
+        humanoidGetNodePos(sp28, arg1, s0, 0xC);
+        if (objMotionStep(arg1, s0, D_802484D0, 0xA) == 0 && D_80010550(arg1, s0) != 0) {
             s0->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj035BlendMotion10);
@@ -2528,7 +2528,7 @@ void obj035BlendMotion9(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
 #undef D_80010550
 #undef D_802484D0
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035FightStart
 #undef obj035Think_Table
 #undef obj035BlendMotion8
@@ -2543,7 +2543,7 @@ void obj035BlendMotion9(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
 #define obj035BlendMotion9 obj035BlendMotion9__merge_frozen
 
 #define D_80010550 D_80010550__obj035BlendMotion10
-#define func_8012A988 func_8012A988__obj035BlendMotion10
+#define objTurnToPointOffset objTurnToPointOffset__obj035BlendMotion10
 #define obj035Motion2 obj035Motion2__obj035BlendMotion10
 #define obj035Motion2_StructMid obj035Motion2_StructMid__obj035BlendMotion10
 #define obj035Motion2_StructObj obj035Motion2_StructObj__obj035BlendMotion10
@@ -2603,7 +2603,7 @@ struct obj035BlendMotion10_Mid {
     u8 pad0[0x2C];
     struct obj035BlendMotion10_Leaf *unk2C;
 };
-extern s32 func_8012A988(void *, s32, s32, s32, s32);
+extern s32 objTurnToPointOffset(void *, s32, s32, s32, s32);
 
 void obj035BlendMotion10(struct obj035BlendMotion10_Struct *arg0, s32 arg1) {
     struct obj035BlendMotion10_Inner *sp2C;
@@ -2611,10 +2611,10 @@ void obj035BlendMotion10(struct obj035BlendMotion10_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
-    if (obj035CheckEvents() == 0 && func_8012CE9C(arg1, sp2C, D_802484DC, 0xA) == 0) {
+    if (obj035CheckEvents() == 0 && objMotionStep(arg1, sp2C, D_802484DC, 0xA) == 0) {
         D_80010550(arg1, sp2C);
         temp_v1 = ((struct obj035BlendMotion10_Mid *) D_801BBCD0)->unk2C;
-        if (func_8012A988(arg0, ((s32 *) temp_v1)[1], ((s32 *) temp_v1)[3], 0x30, 0x1000) == 0) {
+        if (objTurnToPointOffset(arg0, ((s32 *) temp_v1)[1], ((s32 *) temp_v1)[3], 0x30, 0x1000) == 0) {
             arg0->unk94 = randInt(0x40) + 0x80;
             sp2C->unk78 = 1;
             gobjSetMidProc(arg0, obj035Motion2);
@@ -2622,7 +2622,7 @@ void obj035BlendMotion10(struct obj035BlendMotion10_Struct *arg0, s32 arg1) {
     }
 }
 #undef D_80010550
-#undef func_8012A988
+#undef objTurnToPointOffset
 #undef obj035Motion2
 #undef obj035Motion2_StructMid
 #undef obj035Motion2_StructObj
@@ -2753,7 +2753,7 @@ void obj035Motion2(struct obj035Motion2_StructObj *arg0, s32 arg1) {
         arg0->unk94 = 0;
     }
     if (obj035CheckEvents(arg0) == 0) {
-        func_80010550(arg1, sp20);
+        motionPlay(arg1, sp20);
         angle = arg0->unk94;
         if (angle != 0) {
             arg0->unk94 = angle - 1;
@@ -2761,13 +2761,13 @@ void obj035Motion2(struct obj035Motion2_StructObj *arg0, s32 arg1) {
         }
         pos0 = D_801BBCD0->unk2C;
         pos1 = arg0->unk24->unk2C;
-        direction = func_8001EF38(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC);
+        direction = mathAtan2Tbl13(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC);
         angle = (arg0->unk24->unk2C->unk12 - direction) & 0x1FFF & 0xFFFF;
         if (angle < 0x200 || (angle >= 0x1E01 && angle < 0x1FFF)) {
             sp20->unk78 = 1;
             gobjSetMidProc(arg0, obj035Think);
         }
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
 }
 #undef D_801BBCD0
@@ -2794,14 +2794,14 @@ void obj035Motion2(struct obj035Motion2_StructObj *arg0, s32 arg1) {
 #define D_8024AAF0 D_8024AAF0__obj035Sound
 #define D_8024AAF4 D_8024AAF4__obj035Sound
 #define D_8024AAF8 D_8024AAF8__obj035Sound
-#define func_80020744 func_80020744__obj035Sound
+#define sndPlay2 sndPlay2__obj035Sound
 #define obj035BlendMotion11 obj035BlendMotion11__obj035Sound
 #define obj035Motion3_Child obj035Motion3_Child__obj035Sound
 struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 
 struct obj035Sound_Sub {
     u8 pad0[4];
@@ -2828,12 +2828,12 @@ extern f32 D_8024AAF4;
 extern f32 D_8024AAF8;
 extern void obj035BlendMotion11();
 
-#undef func_80020744
+#undef sndPlay2
 #undef obj035BlendMotion8
 #undef obj035BlendMotion9
 #undef obj035BlendMotion11
 #undef obj035Motion3_Child
-#define func_80020744 func_80020744__obj035Sound_52a403e3
+#define sndPlay2 sndPlay2__obj035Sound_52a403e3
 #define obj035Sound_Mid obj035Sound_Mid__obj035Sound_52a403e3
 #define obj035Sound_Obj obj035Sound_Obj__obj035Sound_52a403e3
 #define obj035Sound_Sub obj035Sound_Sub__obj035Sound_52a403e3
@@ -2843,7 +2843,7 @@ struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 
 struct obj035Sound_Sub {
     u8 pad0[4];
@@ -2876,16 +2876,16 @@ void obj035Sound(struct obj035Sound_Obj *arg0, s32 arg1) {
     arg0->unk2C &= ~0x3C0;
     c->unk78 = 1;
     D_801BBF7C[0x10] = 0;
-    func_80020744(0x13E);
+    sndPlay2(0x13E);
     gobjSetMidProc(arg0, obj035BlendMotion11);
 }
-#undef func_80020744
+#undef sndPlay2
 #undef obj035Sound_Mid
 #undef obj035Sound_Obj
 #undef obj035Sound_Sub
 #undef obj035BlendMotion11
 #undef obj035Motion3_Child
-#define func_80020744 func_80020744__obj035Sound
+#define sndPlay2 sndPlay2__obj035Sound
 #define obj035BlendMotion11 obj035BlendMotion11__obj035Sound
 #define obj035Motion3_Child obj035Motion3_Child__obj035Sound
 #define obj035BlendMotion8 obj035BlendMotion8__merge_frozen
@@ -2893,7 +2893,7 @@ void obj035Sound(struct obj035Sound_Obj *arg0, s32 arg1) {
 #undef D_8024AAF0
 #undef D_8024AAF4
 #undef D_8024AAF8
-#undef func_80020744
+#undef sndPlay2
 #undef obj035BlendMotion11
 #undef obj035Motion3_Child
 
@@ -2926,12 +2926,12 @@ void obj035BlendMotion11(struct obj035Motion2_StructObj *arg0, s32 arg1) {
     s32 cond;
 
     p = arg0->unk5C;
-    if (func_8012CE9C(arg1, p, D_80248524, 0xA) == 0) {
+    if (objMotionStep(arg1, p, D_80248524, 0xA) == 0) {
         D_80010550(arg1, p);
         cond = (arg0->unk94++ % 120) == 0;
         if (cond) {
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x669, 1.5f, 1.0f);
+            sndPlayPositional(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x669, 1.5f, 1.0f);
         }
         t = D_801BBCD0->unk2C;
         y = t->unk8;
@@ -3000,10 +3000,10 @@ void obj035EventToMotion12(struct obj035EventToMotion12_Obj *arg0, void *arg1) {
 }
 #undef obj035BlendMotion12
 
-#define func_80010550 func_80010550__obj035BlendMotion12
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion12
-extern void func_80010550(s32, void *, void *, s32);
-extern s32 func_8012CE9C(s32, s32, struct obj035BlendMotion15_Triple, s32);
+#define motionPlay motionPlay__obj035BlendMotion12
+#define objMotionStep objMotionStep__obj035BlendMotion12
+extern void motionPlay(s32, void *, void *, s32);
+extern s32 objMotionStep(s32, s32, struct obj035BlendMotion15_Triple, s32);
 
 struct obj035BlendMotion12_Obj {
     u8 pad0[0x5C];
@@ -3013,15 +3013,15 @@ extern struct obj035BlendMotion15_Triple D_802484B8;
 
 void obj035BlendMotion12(struct obj035BlendMotion12_Obj *arg0, s32 arg1) {
     s32 temp_a1;
-    extern void func_80010550();
+    extern void motionPlay();
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_802484B8, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
+    if (objMotionStep(arg1, temp_a1, D_802484B8, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
     }
 }
-#undef func_80010550
-#undef func_8012CE9C
+#undef motionPlay
+#undef objMotionStep
 
 #define obj035CamLine43B obj035CamLine43B__obj035BlendMotion13
 #define obj035CamLine43B_Obj obj035CamLine43B_Obj__obj035BlendMotion13
@@ -3052,29 +3052,29 @@ void obj035BlendMotion13(struct obj035BlendMotion13_StructObj *arg0, s32 arg1)
 {
   struct obj035Motion3_Child *sp2C;
   u16 new_var;
- sp2C = arg0->unk5C; if (func_8012CE9C(arg1, sp2C, *((struct obj035Think_Table *) (&D_802484C4)), 10) == 0) {
-    func_80010550(arg1, sp2C);
+ sp2C = arg0->unk5C; if (objMotionStep(arg1, sp2C, *((struct obj035Think_Table *) (&D_802484C4)), 10) == 0) {
+    motionPlay(arg1, sp2C);
     new_var = (*arg0).unkA2--;
     if (new_var == 0)
     {
       arg0->unkA2++;
       if ((arg0->unk38->unk10 >> 24) != 3)
       {
-        if (func_8012A564(arg0, 180.0f) != 0)
+        if (objPlayerWithinXZ(arg0, 180.0f) != 0)
         {
           return;
         }
       }
       else
-        if (func_8012A564(arg0, 100.0f) != 0)
+        if (objPlayerWithinXZ(arg0, 100.0f) != 0)
       {
         return;
       }
-      if (0, func_801268F4(0) != 0)
+      if (0, camRequestOperation1(0) != 0)
       {
         sp2C += 0;
         sp2C->unk78 = 1;
-        func_801FBB30();
+        hudHpHide();
         gobjSetMidProc(arg0, obj035CamLine43B);
       }
     }
@@ -3147,8 +3147,8 @@ void obj035CamLine43B(struct obj035CamLine43B_StructObj *arg0, s32 arg1) {
     void *temp;
 
     temp = arg0->unk5C;
-    func_8013A334(sp5C, arg1, temp, 6);
-    if (!(func_8011AAF4(&D_8024A6E4, 0x43B, arg0, 0, effect_flags, 8.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4294967296.0f, sp5C[0], sp5C[1], sp5C[2], 0.0f, 35.0f, -1, -1) & 0xFF)) {
+    humanoidGetNodePos(sp5C, arg1, temp, 6);
+    if (!(camera_changeEX(&D_8024A6E4, 0x43B, arg0, 0, effect_flags, 8.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4294967296.0f, sp5C[0], sp5C[1], sp5C[2], 0.0f, 35.0f, -1, -1) & 0xFF)) {
         D_801BBFAC[0x78] = 1;
         gobjSetMidProc(arg0, (void *) obj035WaitBattleSlotFree);
     }
@@ -3245,19 +3245,19 @@ extern u16 D_80010550(u32 **, void *);
 void obj035CamLine457(struct obj035CamLine457_Struct *arg0, s32 arg1) {
     struct obj035Motion3_Child *s1;
     f32 sp60[3];
-extern void func_80020744();
+extern void sndPlay2();
 
     s1 = arg0->unk5C;
-    func_8013A334(sp60, arg1, s1, 6);
-    func_8011AAF4(D_8024A71C, 0x457, arg0, 0, 1, 4294967296.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 3.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
-    if (func_8012CE9C(arg1, s1, D_802484E8, 0xA) == 0) {
+    humanoidGetNodePos(sp60, arg1, s1, 6);
+    camera_changeEX(D_8024A71C, 0x457, arg0, 0, 1, 4294967296.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 3.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
+    if (objMotionStep(arg1, s1, D_802484E8, 0xA) == 0) {
         D_80010550(arg1, s1);
         if (arg0->unk94-- == 0) {
             s1->unk78 = 1;
             if ((arg0->unk38->unk10 >> 0x18) & 1) {
-                func_80020744(0x668);
+                sndPlay2(0x668);
             } else {
-                func_80020744(0x66B);
+                sndPlay2(0x66B);
             }
             gobjSetMidProc(arg0, obj035CamLine477);
         }
@@ -3312,14 +3312,14 @@ void obj035CamLine477(struct obj035CamLine477_Obj *arg0, s32 arg1) {
     f32 sp[3];
 
     s1 = arg0->unk5C;
-    func_8013A334(sp, arg1, s1, 6);
-    func_8011AAF4(D_8024A754, 0x477, arg0, 0, 1, 4294967296.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 3.0f, sp[0], sp[1], sp[2], 0.0f, 35.0f, -1, -1);
+    humanoidGetNodePos(sp, arg1, s1, 6);
+    camera_changeEX(D_8024A754, 0x477, arg0, 0, 1, 4294967296.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 3.0f, sp[0], sp[1], sp[2], 0.0f, 35.0f, -1, -1);
     if ((arg0->unk38->unk10 >> 0x18) & 1) {
-        if (func_8012CE9C(arg1, s1, *(struct obj035Think_Table *)&D_802484B8, 0xA) != 0) {
+        if (objMotionStep(arg1, s1, *(struct obj035Think_Table *)&D_802484B8, 0xA) != 0) {
             return;
         }
     } else {
-        if (func_8012CE9C(arg1, s1, D_802484AC, 0xA) != 0) {
+        if (objMotionStep(arg1, s1, D_802484AC, 0xA) != 0) {
             return;
         }
     }
@@ -3389,7 +3389,7 @@ extern void obj035FightStart();
 extern obj035CamLine496_Params D_80163FEC;
 extern obj035CamLine496_Params D_80164404;
 extern obj035CamLine496_Params D_80164698;
-extern obj035CamLine496_State D_801BBBF0;
+extern obj035CamLine496_State gGameWork;
 
 void obj035CamLine496(obj035CamLine496_Obj *arg0, s32 arg1) {
     struct obj035Motion3_Child *child;
@@ -3403,13 +3403,13 @@ void obj035CamLine496(obj035CamLine496_Obj *arg0, s32 arg1) {
     u32 kind;
 
     child = arg0->unk5C;
-    func_8013A334(vec, arg1, child, 6);
+    humanoidGetNodePos(vec, arg1, child, 6);
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
-        func_8011AAF4(D_8024A78C, 0x496, arg0, 0, 1, 4294967296.0f, arg0->unk9C, arg0->unk9E, arg0->unkA0, 3.0f, vec[0], vec[1], vec[2], 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8024A78C, 0x496, arg0, 0, 1, 4294967296.0f, arg0->unk9C, arg0->unk9E, arg0->unkA0, 3.0f, vec[0], vec[1], vec[2], 0.0f, 35.0f, -1, -1);
     }
-    if (func_8012CE9C(arg1, child, D_802484DC, 0xA) == 0) {
-        D_801BBBF0.unk194 = 2;
-        D_801BBBF0.unk434 = 4;
+    if (objMotionStep(arg1, child, D_802484DC, 0xA) == 0) {
+        gGameWork.unk194 = 2;
+        gGameWork.unk434 = 4;
         gobjSetMidProc(arg0, obj035FightStart);
         child->unk78 = 1;
         kind = arg0->unk38->unk10 >> 0x18;
@@ -3418,29 +3418,29 @@ void obj035CamLine496(obj035CamLine496_Obj *arg0, s32 arg1) {
         if (kind != 7) goto Ldef;
         goto L7;
 L3:
-        if (func_8011AAF4(D_8024A7C4, 0x4AC, arg0, D_80163FEC.unk1, D_80163FEC.unk2, D_80163FEC.unk4, D_80163FEC.unk8, D_80163FEC.unkC, D_80163FEC.unk10, D_80163FEC.unk14, D_80163FEC.unk18, D_80163FEC.unk1C, D_80163FEC.unk20, D_80163FEC.unk24, D_80163FEC.unk28, -1, -1) != 0) {
+        if (camera_changeEX(D_8024A7C4, 0x4AC, arg0, D_80163FEC.unk1, D_80163FEC.unk2, D_80163FEC.unk4, D_80163FEC.unk8, D_80163FEC.unkC, D_80163FEC.unk10, D_80163FEC.unk14, D_80163FEC.unk18, D_80163FEC.unk1C, D_80163FEC.unk20, D_80163FEC.unk24, D_80163FEC.unk28, -1, -1) != 0) {
             return;
         }
         return;
 L5:
-        if (func_8011AAF4(D_8024A7FC, 0x4BD, arg0, D_80164404.unk1, D_80164404.unk2, D_80164404.unk4, D_80164404.unk8, D_80164404.unkC, D_80164404.unk10, D_80164404.unk14, D_80164404.unk18, D_80164404.unk1C, D_80164404.unk20, D_80164404.unk24, D_80164404.unk28, -1, -1) != 0) {
+        if (camera_changeEX(D_8024A7FC, 0x4BD, arg0, D_80164404.unk1, D_80164404.unk2, D_80164404.unk4, D_80164404.unk8, D_80164404.unkC, D_80164404.unk10, D_80164404.unk14, D_80164404.unk18, D_80164404.unk1C, D_80164404.unk20, D_80164404.unk24, D_80164404.unk28, -1, -1) != 0) {
             return;
         }
         return;
 L7:
-        if (func_8011AAF4(D_8024A834, 0x4CE, arg0, D_80164698.unk1, D_80164698.unk2, D_80164698.unk4, D_80164698.unk8, D_80164698.unkC, D_80164698.unk10, D_80164698.unk14, D_80164698.unk18, D_80164698.unk1C, D_80164698.unk20, D_80164698.unk24, D_80164698.unk28, -1, -1) != 0) {
+        if (camera_changeEX(D_8024A834, 0x4CE, arg0, D_80164698.unk1, D_80164698.unk2, D_80164698.unk4, D_80164698.unk8, D_80164698.unkC, D_80164698.unk10, D_80164698.unk14, D_80164698.unk18, D_80164698.unk1C, D_80164698.unk20, D_80164698.unk24, D_80164698.unk28, -1, -1) != 0) {
             return;
         }
         return;
 Ldef:
         {
-            if (func_801084C4(D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0, D_801BBCD0->unk2C->unkC, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC) != 0) {
-                func_801178E4(&sp74, &sp70, &sp6C, &sp68, &sp64, &sp60);
-                if (func_8011AAF4(D_8024A86C, 0x4DD, arg0, 2, 1, 4294967296.0f, sp74, sp70, sp6C, 4.0f, sp68, sp64, sp60, 0.0f, 35.0f, -1, -1) != 0) {
+            if (colLineTestCamera(D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0, D_801BBCD0->unk2C->unkC, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC) != 0) {
+                camDefaultEyeAt(&sp74, &sp70, &sp6C, &sp68, &sp64, &sp60);
+                if (camera_changeEX(D_8024A86C, 0x4DD, arg0, 2, 1, 4294967296.0f, sp74, sp70, sp6C, 4.0f, sp68, sp64, sp60, 0.0f, 35.0f, -1, -1) != 0) {
                     return;
                 }
             } else {
-                func_8011AAF4(D_8024A8A4, 0x4E5, arg0, 2, 1, 4294967296.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 4.0f, D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
+                camera_changeEX(D_8024A8A4, 0x4E5, arg0, 2, 1, 4294967296.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 4.0f, D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
             }
         }
     }
@@ -3539,15 +3539,15 @@ void obj035SetFlag4D(struct obj035SetFlag4D_Obj *arg0, s32 arg1)
   if (temp_v0 == 0)
   {
     arg0->unkA2 = arg0->unkA2 + 1;
-    func_80133980(0x4D);
+    evtFlagSet(0x4D);
     arg0->unk24->unk2C->unk4 = 204.0f;
     arg0->unk24->unk2C->unk8 = 50.0f;
     arg0->unk24->unk2C->unkC = (-267.0f);
     arg0->unk24->unk2C->unk12 = 0xDA3;
     arg0->unk3E = 0xA;
-    func_801268F4(0);
+    camRequestOperation1(0);
     sp24->unk78 = 1;
-    func_801FBB30();
+    hudHpHide();
     gobjSetMidProc(arg0, obj035CamLine519);
   }
 }
@@ -3577,10 +3577,10 @@ void obj035CamLine519(struct obj035SetFlag4D_Obj *arg0, s32 arg1) {
     struct { f32 x, y, z; } sp58;
 
     c = arg0->unk5C;
-    if (func_8012CE9C(arg1, c, D_802484A0, 10) == 0) {
-        func_8013A334(&sp58.x, arg1, c, 6);
-        if ((func_8011AAF4(D_8024A8DC, 0x519, arg0, 0, 1, 4294967296.0f, 144.0f, ((-146.5f)), ((-334.5f)), 4.0f, sp58.x, sp58.y, sp58.z, 0.0f, 35.0f, -1, -1) == 0) && (arg0->unk30 & 4)) {
-            func_80127430(((f32 *)((struct obj035Motion3_Obj *)arg0)->unk24->unk2C)[1], ((f32 *)((struct obj035Motion3_Obj *)arg0)->unk24->unk2C)[2], ((s32 *)((struct obj035Motion3_Obj *)arg0)->unk24->unk2C)[3], 0x13D, (1.2000000476837158f), 1.0f);
+    if (objMotionStep(arg1, c, D_802484A0, 10) == 0) {
+        humanoidGetNodePos(&sp58.x, arg1, c, 6);
+        if ((camera_changeEX(D_8024A8DC, 0x519, arg0, 0, 1, 4294967296.0f, 144.0f, ((-146.5f)), ((-334.5f)), 4.0f, sp58.x, sp58.y, sp58.z, 0.0f, 35.0f, -1, -1) == 0) && (arg0->unk30 & 4)) {
+            sndPlayPositional(((f32 *)((struct obj035Motion3_Obj *)arg0)->unk24->unk2C)[1], ((f32 *)((struct obj035Motion3_Obj *)arg0)->unk24->unk2C)[2], ((s32 *)((struct obj035Motion3_Obj *)arg0)->unk24->unk2C)[3], 0x13D, (1.2000000476837158f), 1.0f);
             c->unk78 = 1;
             gobjSetMidProc(arg0, obj035CamLine52E);
         }
@@ -3621,8 +3621,8 @@ void obj035CamLine52E(struct obj035CamLine52E_StructObj *arg0, s32 arg1) {
     f32 sp50[3];
 
     sp5C = arg0->unk5C;
-    func_8013A334(sp50, arg1, sp5C, 6);
-    func_8011AAF4(D_8024A914, 0x52E, arg0, 0, 1,
+    humanoidGetNodePos(sp50, arg1, sp5C, 6);
+    camera_changeEX(D_8024A914, 0x52E, arg0, 0, 1,
         4294967296.0f, 144.0f, (-146.5f), (-334.5f), 4.0f,
         sp50[0], sp50[1], sp50[2], 0.0f, 35.0f, -1, -1);
     if (D_80010550(arg1, sp5C) != 0) {
@@ -3668,25 +3668,25 @@ void obj035BlendMotion14(struct obj035BlendMotion14_StructObj *arg0, s32 arg1)
     u16 old;
 
     child = arg0->unk5C;
-    if (func_8012CE9C(arg1, child, *(struct obj035Think_Table *)&D_802484C4, 10) == 0) {
-        func_80010550(arg1, child);
+    if (objMotionStep(arg1, child, *(struct obj035Think_Table *)&D_802484C4, 10) == 0) {
+        motionPlay(arg1, child);
         old = arg0->unkA2;
         arg0->unkA2 = old - 1;
         if (old == 0) {
             arg0->unkA2++;
-            func_801268F4(0);
+            camRequestOperation1(0);
             arg0->unk94 = arg0->unkA4;
-            func_801FBB30();
+            hudHpHide();
             gobjSetMidProc(arg0, obj035CamLine569);
         }
     }
 }
 #undef obj035BlendMotion14_StructObj
 
-#define func_80010550 func_80010550__obj035WaitFlag4B
-#define func_8012CE9C func_8012CE9C__obj035WaitFlag4B
-extern void func_80010550(s32, void *, void *, s32);
-extern s32 func_8012CE9C(s32, s32, struct obj035BlendMotion15_Triple, s32);
+#define motionPlay motionPlay__obj035WaitFlag4B
+#define objMotionStep objMotionStep__obj035WaitFlag4B
+extern void motionPlay(s32, void *, void *, s32);
+extern s32 objMotionStep(s32, s32, struct obj035BlendMotion15_Triple, s32);
 
 struct obj035WaitFlag4B_Obj {
     u8 pad0[0x5C];
@@ -3700,24 +3700,24 @@ struct obj035WaitFlag4B_Obj {
 
 void obj035WaitFlag4B(struct obj035WaitFlag4B_Obj *arg0, s32 arg1) {
     s32 temp_a1;
-    extern void func_80010550();
-    extern void func_80020744();
+    extern void motionPlay();
+    extern void sndPlay2();
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_802484C4, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
-        if (func_80133A24(0x4B) != 0) {
-            func_801339D0(0x4B);
-            func_801268F4(0);
-            func_80020744(0x6B0);
+    if (objMotionStep(arg1, temp_a1, D_802484C4, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
+        if (evtFlagTest(0x4B) != 0) {
+            evtFlagClear(0x4B);
+            camRequestOperation1(0);
+            sndPlay2(0x6B0);
             arg0->unk94 = arg0->unkA4;
-            func_801FBB30();
+            hudHpHide();
             gobjSetMidProc(arg0, obj035CamLine569);
         }
     }
 }
-#undef func_80010550
-#undef func_8012CE9C
+#undef motionPlay
+#undef objMotionStep
 
 
 
@@ -3773,7 +3773,7 @@ void obj035CamLine569(obj035CamLine569_Obj *arg0, s32 arg1) {
 
     child = arg0->unk5C;
     D_8013A334(vec, arg1, child, 6);
-    if (func_8011AAF4(D_8024A94C, 0x569, arg0, 0, 2, 4294967296.0f,
+    if (camera_changeEX(D_8024A94C, 0x569, arg0, 0, 2, 4294967296.0f,
                        (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0,
                        4.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8,
                        arg0->unk24->unk2C->unkC, 0.0f, 35.0f, -1, -1) == 0) {
@@ -3805,7 +3805,7 @@ void obj035CamLine569(obj035CamLine569_Obj *arg0, s32 arg1) {
 #define D_802484E8 D_802484E8__obj035CamLine579
 #define D_8024A984 D_8024A984__obj035CamLine579
 #define gobjSetMidProc gobjSetMidProc__obj035CamLine579
-#define func_8012CE9C func_8012CE9C__obj035CamLine579
+#define objMotionStep objMotionStep__obj035CamLine579
 #define obj035Think_Table obj035Think_Table__obj035CamLine579
 #define obj035BlendMotion9 obj035BlendMotion9__obj035CamLine579
 #define obj035CamLine58C obj035CamLine58C__obj035CamLine579
@@ -3819,7 +3819,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 extern u8 obj035BlendMotion9[];
 struct obj035Motion3_Child {
     u8 pad0[0x78];
@@ -3860,14 +3860,14 @@ void obj035CamLine579(struct obj035CamLine579_Obj *arg0, s32 arg1) {
     struct obj035CamLine579_Sub *s;
 
     c = arg0->unk5C;
-    func_8013A334(sp, arg1, c, 6);
-    func_8011AAF4(D_8024A984, 0x579, arg0, 0, 1, 4294967296.0f, (f32)arg0->unk9C, (f32)arg0->unk9E, (f32)arg0->unkA0, 4.0f, sp[0], sp[1], sp[2], 0.0f, 35.0f, -1, -1);
-    if (func_8012CE9C(arg1, c, D_802484E8, 0xA) == 0) {
+    humanoidGetNodePos(sp, arg1, c, 6);
+    camera_changeEX(D_8024A984, 0x579, arg0, 0, 1, 4294967296.0f, (f32)arg0->unk9C, (f32)arg0->unk9E, (f32)arg0->unkA0, 4.0f, sp[0], sp[1], sp[2], 0.0f, 35.0f, -1, -1);
+    if (objMotionStep(arg1, c, D_802484E8, 0xA) == 0) {
         D_80010550(arg1, c);
         if (arg0->unk94-- == 0) {
             c->unk78 = 1;
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, s->unkC, 0x66B, (1.2000000476837158f), 1.0f);
+            sndPlayPositional(s->unk4, s->unk8, s->unkC, 0x66B, (1.2000000476837158f), 1.0f);
             gobjSetMidProc(arg0, obj035CamLine58C);
         }
     }
@@ -3877,7 +3877,7 @@ void obj035CamLine579(struct obj035CamLine579_Obj *arg0, s32 arg1) {
 #undef D_802484E8
 #undef D_8024A984
 #undef gobjSetMidProc
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj035Think_Table
 #undef obj035BlendMotion9
 #undef obj035CamLine58C
@@ -3906,9 +3906,9 @@ void obj035CamLine58C(struct obj035Motion3_Obj *arg0, s32 arg1) {
     f32 sp58[3];
 
     s1 = arg0->unk5C;
-    func_8013A334(sp58, arg1, s1, 6);
-    func_8011AAF4(D_8024A9BC, 0x58C, arg0, 0, 1, 4294967296.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
-    if (func_8012CE9C(arg1, s1, D_802484AC, 10) == 0) {
+    humanoidGetNodePos(sp58, arg1, s1, 6);
+    camera_changeEX(D_8024A9BC, 0x58C, arg0, 0, 1, 4294967296.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
+    if (objMotionStep(arg1, s1, D_802484AC, 10) == 0) {
         if (D_80010550(arg1, s1) != 0) {
             gobjSetMidProc(arg0, obj035CamLine496);
             s1->unk78 = 1;
@@ -3933,26 +3933,26 @@ void obj035WaitFlag4E(struct obj035BlendMotion15_Obj *arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, *(struct obj035Think_Table *)&D_802484C4, 1) == 0) {
-        func_80010550(arg1, temp_a1);
-        if (func_80133A24(0x4E) == 0) {
-            func_8012A94C(arg0, 0x80);
+    if (objMotionStep(arg1, temp_a1, *(struct obj035Think_Table *)&D_802484C4, 1) == 0) {
+        motionPlay(arg1, temp_a1);
+        if (evtFlagTest(0x4E) == 0) {
+            objTurnToPlayer(arg0, 0x80);
             return;
         }
         arg0->unk94 = 0xA0;
-        func_801FBB30();
+        hudHpHide();
         gobjSetMidProc(arg0, &obj035Motion3);
     }
 }
 #undef obj035Motion3
 
-#define func_80010550 func_80010550__obj035Motion3
+#define motionPlay motionPlay__obj035Motion3
 
 
 
 
 
-extern u16 func_80010550();
+extern u16 motionPlay();
 
 void obj035Motion3(struct obj035Motion3_Obj *arg0, s32 arg1) {
     struct obj035Motion3_Child *temp_a1;
@@ -3960,18 +3960,18 @@ void obj035Motion3(struct obj035Motion3_Obj *arg0, s32 arg1) {
     s16 temp_v1;
 
     temp_a1 = arg0->unk5C;
-    func_80010550(arg1, temp_a1, arg0, arg1);
+    motionPlay(arg1, temp_a1, arg0, arg1);
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk8 = (f32) ((f64) temp_v0->unk8 - 0.5);
     temp_v1 = arg0->unk94;
     arg0->unk94 = (s16) (temp_v1 - 1);
     if (temp_v1 == 0) {
         temp_a1->unk78 = 1;
-        func_80020744(0x668, temp_a1, arg0);
+        sndPlay2(0x668, temp_a1, arg0);
         gobjSetMidProc(arg0, &obj035CamLine5C0);
     }
 }
-#undef func_80010550
+#undef motionPlay
 
 
 
@@ -4008,8 +4008,8 @@ void obj035CamLine5C0(struct obj035Motion3_Obj *arg0, s32 arg1) {
 
     s0 = arg0->unk5C;
     D_8013A334(sp58, arg1, s0, 6);
-    func_8011AAF4(D_8024A9F4, 0x5C0, arg0, 0, 1, 4294967296.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk30, -544.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
-    if ((func_8012CE9C(arg1, s0, *(struct obj035Think_Table *)&D_802484B8, 0xA) == 0) && (D_80010550(arg1, s0) != 0)) {
+    camera_changeEX(D_8024A9F4, 0x5C0, arg0, 0, 1, 4294967296.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk30, -544.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
+    if ((objMotionStep(arg1, s0, *(struct obj035Think_Table *)&D_802484B8, 0xA) == 0) && (D_80010550(arg1, s0) != 0)) {
         s0->unk78 = 1;
         gobjSetMidProc(arg0, obj035CamLine5D1);
     }
@@ -4056,9 +4056,9 @@ void obj035CamLine5D1(obj035CamLine5D1_Obj *arg0, s32 arg1) {
 
     sp64 = arg0->unk5C;
     D_8013A334(sp58, arg1, sp64, 6);
-    func_8011AAF4(D_8024AA2C, 0x5D1, arg0, 0, 1, 4294967296.0f, D_801BBCD8->unk2C->unk30, -544.0f, D_801BBCD8->unk2C->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
-    if (func_8012CE9C(arg1, sp64, D_802484DC, 0xA) == 0) {
-        func_8011AAF4(D_8024AA64, 0x5D6, arg0, 2, 1, 4294967296.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 4.0f, D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0f, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_8024AA2C, 0x5D1, arg0, 0, 1, 4294967296.0f, D_801BBCD8->unk2C->unk30, -544.0f, D_801BBCD8->unk2C->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
+    if (objMotionStep(arg1, sp64, D_802484DC, 0xA) == 0) {
+        camera_changeEX(D_8024AA64, 0x5D6, arg0, 2, 1, 4294967296.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 4.0f, D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0f, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
         D_801BBD84 = 2;
         gobjSetMidProc(arg0, obj035FightStart);
     }
@@ -4070,24 +4070,24 @@ void obj035CamLine5D1(obj035CamLine5D1_Obj *arg0, s32 arg1) {
 #undef D_8024AA64
 #undef obj035FightStart
 
-#define func_8012CE9C func_8012CE9C__obj035BlendMotion15
+#define objMotionStep objMotionStep__obj035BlendMotion15
 
-extern s32 func_8012CE9C(s32, s32, struct obj035BlendMotion15_Triple, s32);
+extern s32 objMotionStep(s32, s32, struct obj035BlendMotion15_Triple, s32);
 
 void obj035BlendMotion15(struct obj035BlendMotion15_Obj *arg0, s32 arg1) {
     s32 temp_a1;
-    extern void func_80010550();
+    extern void motionPlay();
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_802484C4, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
-        func_801268F4(0);
+    if (objMotionStep(arg1, temp_a1, D_802484C4, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
+        camRequestOperation1(0);
         arg0->unk94 = arg0->unkA4;
-        func_801FBB30();
+        hudHpHide();
         gobjSetMidProc(arg0, obj035CamLine569);
     }
 }
-#undef func_8012CE9C
+#undef objMotionStep
 
 #define gobjSetMidProc gobjSetMidProc__obj035Destroy
 
@@ -4109,8 +4109,8 @@ void obj035Destroy(struct obj035Destroy_Struct *arg0, s32 *arg1) {
 
     temp_a0 = *arg1;
     temp_v0 = arg0->unk24->unk2C;
-    func_8013E5C4(temp_a0, 0, temp_v0 + 4, temp_v0 + 8, temp_v0 + 0xC);
-    gobjSetMidProc(arg0, func_80127014);
+    mapViewRemoveMarker(temp_a0, 0, temp_v0 + 4, temp_v0 + 8, temp_v0 + 0xC);
+    gobjSetMidProc(arg0, objCommonHumanDestruct);
 }
 #undef gobjSetMidProc
 
@@ -4139,6 +4139,6 @@ void obj035Destroy(struct obj035Destroy_Struct *arg0, s32 *arg1) {
 
 
 
-/* hh-placed-function func_80242A90 */
+/* hh-placed-function obj035Init */
 /* hh-placed-function obj035BlendMotion4 */
 /* hh-placed-function obj035BlendMotion7 */

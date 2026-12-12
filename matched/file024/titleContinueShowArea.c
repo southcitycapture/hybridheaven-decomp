@@ -15,7 +15,7 @@ void titleContinueShowArea(s32 arg0, titleContinueShowArea_S2 **arg1) {
     sp40 = D_801CCAD4;
     if (gTitleFadeState == 2) {
         if (pakSelectedArea() == 0xFF) {
-            func_8012FE50(0x15, 0x10D, 6, 1, 0);
+            roomRequestChange(0x15, 0x10D, 6, 1, 0);
             gobjSetMidProc(arg0, titleContinueIdle);
             return;
         }

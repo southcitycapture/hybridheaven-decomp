@@ -30,7 +30,7 @@ struct effectAuraMain_Ctx {
 void effectAuraMain(struct effectAuraMain_Ctx *arg0, void **arg1);
 
 extern s32 effectCreateDobjsFromKind();
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 extern void func_801CD924(u8, u8, u8, f32);
 
 struct effectAuraInit_Struct_Sub {
@@ -63,7 +63,7 @@ void effectAuraInit(struct effectAuraInit_Struct *arg0, struct effectAuraInit_St
     if (effectCreateDobjsFromKind(arg0, 0x371, 1, &sp37) != 0) {
         gobjSetMidProc(arg0, effectDestroy);
     }
-    func_8012D814(arg0, 0x371, 0, 1.0f, 1);
+    objTexAnimStartRoot(arg0, 0x371, 0, 1.0f, 1);
     gobjCollectDobjs(arg0);
     scale = 0.45;
     i = 0;

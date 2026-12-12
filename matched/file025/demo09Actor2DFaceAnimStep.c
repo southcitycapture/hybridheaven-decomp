@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 
 extern u64 demoTimeGetMicros();
 extern f64 func_80034C24();
@@ -21,13 +21,13 @@ void demo09Actor2DFaceAnimStep(void *arg0) {
         if (t != 2) goto end;
         goto c2;
     c0:
-        func_8012D844(arg0, 0x2D, 0);
+        objSetSeg9FromKind(arg0, 0x2D, 0);
         goto end;
     c1:
-        func_8012D844(arg0, 0x2D, 1);
+        objSetSeg9FromKind(arg0, 0x2D, 1);
         goto end;
     c2:
-        func_8012D844(arg0, 0x2D, 2);
+        objSetSeg9FromKind(arg0, 0x2D, 2);
     end:
         D_801E16E8++;
         if (D_801E16E8 >= 0xF) {

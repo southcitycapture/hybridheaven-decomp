@@ -21,7 +21,7 @@ typedef struct battleIceFreezeHold_G {
     u8 unk1031;
 } battleIceFreezeHold_G;
 
-extern battleIceFreezeHold_G D_801BBBF0;
+extern battleIceFreezeHold_G gGameWork;
 extern u8 D_801BCC21;
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenDefenceCommand();
@@ -32,7 +32,7 @@ void battleIceFreezeHold(s32 arg0, s32 arg1)
   battleIceFreezeHold_Struct *v0;
   battleIceFreezeHold_Struct *a0;
   unsigned int v1;
-  if (arg0 == D_801BBBF0.unkDC)
+  if (arg0 == gGameWork.unkDC)
   {
     v0 = (battleIceFreezeHold_Struct *) (&D_801BC03C);
   }
@@ -40,7 +40,7 @@ void battleIceFreezeHold(s32 arg0, s32 arg1)
   {
     v0 = (battleIceFreezeHold_Struct *) (&D_801BC3D8);
   }
-  if (arg0 != D_801BBBF0.unkDC)
+  if (arg0 != gGameWork.unkDC)
   {
     a0 = (battleIceFreezeHold_Struct *) (&D_801BC03C);
   }
@@ -49,7 +49,7 @@ void battleIceFreezeHold(s32 arg0, s32 arg1)
     a0 = (battleIceFreezeHold_Struct *) (&D_801BC3D8);
   }
   v0->unk392 = 0;
-  v1 = D_801BBBF0.unk1031;
+  v1 = gGameWork.unk1031;
   if (v1 != 0xF)
   {
     if ((v0->unk2 <= 0) || (v0->f1 != 0))

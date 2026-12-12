@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 gFileLoaderBusy[];
-extern s8 D_801BBBF0;
+extern s8 gGameWork;
 typedef struct pakSaveSelectedSlot_StructG {
     u8 unk0;
     u8 pad1[7];
@@ -9,7 +9,7 @@ typedef struct pakSaveSelectedSlot_StructG {
     u8 padC[0x11];
     u8 unk1D;
 } pakSaveSelectedSlot_StructG;
-#define G ((pakSaveSelectedSlot_StructG *)&D_801BBBF0)
+#define G ((pakSaveSelectedSlot_StructG *)&gGameWork)
 extern u8 *itemObjGetSaveData(void);
 extern s32 itemObjGetSaveSize(void);
 
@@ -38,11 +38,11 @@ typedef struct pakSlotPack_Struct {
     u8 unk39D;
 } pakSlotPack_Struct;
 extern void savePackPlayerData(u8 **);
-extern s32 func_80126968();
+extern s32 sndBgmSave();
 extern void D_8014B8DC(u8 *);
 
 #undef G
-#define G (*(pakSlotPack_Struct *)&D_801BBBF0)
+#define G (*(pakSlotPack_Struct *)&gGameWork)
 #define W (arg0[k++])
 
 #define arg0 ((u8 *)arg)
@@ -70,7 +70,7 @@ void pakSlotPack(s32 arg) {
     for (i = 0; i < n; i++) {
         arg0[k++] = buf[i];
     }
-    func_80126968(arg0 + k, n);
+    sndBgmSave(arg0 + k, n);
     W = G.unk2 >> 8;
     W = G.unk2 & 0xFF;
     W = G.unk4 >> 8;

@@ -40,11 +40,11 @@ struct func_80242874_StructInfo3 {
     u8 unk2D8;
 };
 extern u8 D_801BCC21;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_80242874[];
-extern u8 func_8022B3E0[];
-extern s32 func_8022AB58(void *, void *);
+extern u8 battleCpuThinkCommitAtMain[];
+extern s32 battleCpuLimbBreakChanged(void *, void *);
 extern s32 randInt(s32);
 
 void func_80242874(arg0, arg1)
@@ -59,34 +59,34 @@ u8 arg1;
     s32 busy;
 
     cur = arg0->unkC;
-    v = *(s32 *)((u8 *)&D_801BBBF0 + 0xDC);
+    v = *(s32 *)((u8 *)&gGameWork + 0xDC);
     a1 = (v == cur) ? (void *)D_801BC03C : (void *)D_801BC3D8;
     if (v == cur) {
         a3 = (void *)D_801BC3D8;
     } else {
         a3 = (void *)D_801BC03C;
     }
-    if (D_801BBBF0[0x1031] != 6) {
+    if (gGameWork[0x1031] != 6) {
         busy = arg0->unkA8;
         if (busy != 0) {
             arg0->unkA8 = 0;
         }
     }
-    if (D_801BBBF0[0x1031] == 6) {
+    if (gGameWork[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0[0x1031] == 7) {
+    if (gGameWork[0x1031] == 7) {
         arg0->unkAC = D_80242874;
         arg0->unkB0 = (void *)cpuVsP1AttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if ((f64)((struct func_80242874_StructInfo *)a1)->unk2 <= (f64)((struct func_80242874_StructInfo *)a1)->unk0 * (0.3) && !(arg0->unk9A & 0x20) && arg0->unkA0 != 0) {
         gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
-    if (func_8022AB58(arg0, a1) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1) != 0) {
         arg0->unk91 = 0;
         gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         return;

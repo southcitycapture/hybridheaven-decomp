@@ -28,7 +28,7 @@ typedef struct demo08Cut0Task2Thread0Act1_P {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 D_8017AF38[];
 extern u8 D_8038D840[];
 extern s32 D_8038D850;
@@ -37,7 +37,7 @@ extern demo08Cut0Task2Thread0Act1_P **D_8038D854;
 s32 demo08Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D850, D_8038D840);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0x288, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0x288, 0);
     (*D_8038D854)->unk2C->unk4 = 0.0f;
     (*D_8038D854)->unk2C->unk8 = 0.0f;
     (*D_8038D854)->unk2C->unkC = 0.0f;

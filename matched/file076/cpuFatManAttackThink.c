@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -47,7 +47,7 @@ struct cpuFatManChooseAttack_StructC {
 s32 cpuFatManChooseAttack(struct cpuFatManChooseAttack_StructA *arg0, struct cpuFatManChooseAttack_StructC *arg1, struct cpuFatManChooseAttack_StructB *arg2);
 
 
-#define G ((cpuFatManMove_StructG *)D_801BBBF0)
+#define G ((cpuFatManMove_StructG *)gGameWork)
 
 typedef struct cpuFatManAttackThink_StructP {
     u8 pad0[0x30];
@@ -80,8 +80,8 @@ typedef struct cpuFatManAttackThink_StructA {
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
 } cpuFatManAttackThink_StructA;
-extern void func_8022B3E0();
-extern s32 func_8022AB58();
+extern void battleCpuThinkCommitAtMain();
+extern s32 battleCpuLimbBreakChanged();
 
 void cpuFatManAttackThink(cpuFatManAttackThink_StructA *arg0, s32 arg1) {
     cpuFatManAttackThink_StructP *a1;
@@ -101,10 +101,10 @@ void cpuFatManAttackThink(cpuFatManAttackThink_StructA *arg0, s32 arg1) {
     }
     if (G->unk1031 == 7) {
         arg0->unkB0 = cpuFatManAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuFatManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         return;

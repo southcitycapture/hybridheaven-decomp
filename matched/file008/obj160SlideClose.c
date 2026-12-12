@@ -7,8 +7,8 @@ typedef struct obj160WaitClose_StructInner {
     u32 unk14;
 } obj160WaitClose_StructInner;
 
-extern f32 func_8001EB64(s16);
-extern f32 func_8001EAD0(s16);
+extern f32 mathCosTbl13(s16);
+extern f32 mathSinTbl13(s16);
 
 typedef struct obj160SlideClose_Struct1 {
     u8 pad0[4];
@@ -35,14 +35,14 @@ typedef struct obj160SlideClose_Struct0 {
 
 void obj160SlideClose(obj160SlideClose_Struct0 *arg0, void *arg1) {
     if (((arg0->unk38->unk10 >> 8) & 0xFF) < 0x80) {
-        f32 a = func_8001EB64(arg0->unk24->unk30->unk12);
+        f32 a = mathCosTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unk4 = arg0->unk24->unk30->unk4 - (a * ((arg0->unk38->unk10 >> 8) & 0xFF)) / 10.0f;
-        a = func_8001EAD0(arg0->unk24->unk30->unk12);
+        a = mathSinTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unkC = arg0->unk24->unk30->unkC + (a * ((arg0->unk38->unk10 >> 8) & 0xFF)) / 10.0f;
     } else {
-        f32 a = func_8001EB64(arg0->unk24->unk30->unk12);
+        f32 a = mathCosTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unk4 = arg0->unk24->unk30->unk4 - (a * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80)) / -10.0f;
-        a = func_8001EAD0(arg0->unk24->unk30->unk12);
+        a = mathSinTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unkC = arg0->unk24->unk30->unkC + (a * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80)) / -10.0f;
     }
     if (arg0->unk90--) {

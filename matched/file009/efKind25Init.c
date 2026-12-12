@@ -24,8 +24,8 @@ void efKind25Init(efCreateDobjsType13_Struct *arg0, efKind25Init_StructA **arg1)
     f32 fv;
     efKind25Init_StructB *p;
 
-    sp6C = func_8001EB64(temp_s0);
-    sp68 = func_8001EAD0(temp_s0);
+    sp6C = mathCosTbl13(temp_s0);
+    sp68 = mathSinTbl13(temp_s0);
     sp63 = 0;
     if (efCreateDobjsType13(arg0, (s32)&sp63) != 0) {
         gobjSetMidProc(arg0, (s32)efDestroy);
@@ -39,10 +39,10 @@ void efKind25Init(efCreateDobjsType13_Struct *arg0, efKind25Init_StructA **arg1)
             temp_s2 = j << 13;
             arg1[i]->unk24 = arg1[i]->unk24 - 1;
             p = arg1[i]->unk30;
-            fv = func_8001EB64((s16)((temp_s2 / arg0->unk94) + temp_s3));
+            fv = mathCosTbl13((s16)((temp_s2 / arg0->unk94) + temp_s3));
             p->unk4 += (f64)fv * sp6C;
             p->unkC += (f64)fv * sp68;
-            fv = func_8001EAD0((s16)((temp_s2 / arg0->unk94) + temp_s3));
+            fv = mathSinTbl13((s16)((temp_s2 / arg0->unk94) + temp_s3));
             p->unk8 += (f64)fv;
             i = (i + 1) & 0xFF;
             j = i;

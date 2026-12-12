@@ -35,17 +35,17 @@ s32 demo00Cut2Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         return 2;
     }
     delta = 0.02f;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk30 += (-0.015833333f);
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk34 += delta;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk38 += (-0.042916667f);
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk3C += 0.0020833334f;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk40 += delta;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk44 += 0.004166667f;
     return 2;
 }

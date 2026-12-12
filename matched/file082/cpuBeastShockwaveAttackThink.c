@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -39,9 +39,9 @@ struct cpuBeastShockwaveAttackThink_StructG {
     u8 unk1031;
 };
 
-#define G (*(struct cpuBeastShockwaveAttackThink_StructG *)D_801BBBF0)
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+#define G (*(struct cpuBeastShockwaveAttackThink_StructG *)gGameWork)
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 
 void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj *arg0, void *arg1) {
     struct cpuBeastShockwaveAttackThink_StructA *var_a1;
@@ -64,10 +64,10 @@ void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj 
     }
     if (G.unk1031 == 7) {
         arg0->unkB0 = cpuBeastShockwaveAttackThink;
-        gobjSetMidProc((s32) arg0, func_8022B3E0);
+        gobjSetMidProc((s32) arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
         cpuBeastShockwaveChooseAttack(arg0, var_a1, var_a2);
         return;

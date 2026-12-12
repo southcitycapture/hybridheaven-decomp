@@ -9,19 +9,19 @@ struct obj072StartScript_Struct {
     s32 unk10A0;
 };
 
-extern void func_8001F74C();
-extern s32 func_80203830(void *, s32);
-extern s32 func_8020394C(void);
+extern void gobjSetPausable();
+extern s32 kugutuScriptInit(void *, s32);
+extern s32 kugutuActorsReady(void);
 extern void gobjSetMidProc(s32, void *);
 extern u8 D_80257618[];
-extern struct obj072StartScript_Struct D_801BBBF0;
+extern struct obj072StartScript_Struct gGameWork;
 extern void obj072ScriptRun(s32 arg0);
 
 void obj072StartScript(s32 arg0, s32 arg1) {
-    func_8001F74C();
-    func_80203830(arg0, D_80257618);
-    D_801BBBF0.unk1088 = arg0;
-    D_801BBBF0.unk10A0 = D_801BBBF0.unk40;
-    func_8020394C();
+    gobjSetPausable();
+    kugutuScriptInit(arg0, D_80257618);
+    gGameWork.unk1088 = arg0;
+    gGameWork.unk10A0 = gGameWork.unk40;
+    kugutuActorsReady();
     gobjSetMidProc(arg0, obj072ScriptRun);
 }

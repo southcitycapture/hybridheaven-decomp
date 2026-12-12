@@ -23,9 +23,9 @@ struct battleCmdDefenseOpen_Glob {
     u8 unk1030;
 };
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
-extern s8 func_802242D0(s32);
+extern s8 battleFighterFacingOpponent(s32);
 extern void dobjDestroy(s32);
-extern struct battleCmdDefenseOpen_Glob D_801BBBF0;
+extern struct battleCmdDefenseOpen_Glob gGameWork;
 extern void battleCmdDefenseMenuInit();
 extern void battleCmdDefenseDir8Init();
 
@@ -43,13 +43,13 @@ void battleCmdDefenseOpen(struct battleCmdDefenseOpen_Struct0 *arg0, s32 *arg1) 
         dobjPulseColors(arg0->unk24, 0x300, 4, 0xB, 1, 4, 3);
         return;
     }
-    func_80020744(0x276);
-    if (D_801BBBF0.unk1030 == 0) {
-        a0 = D_801BBBF0.unkEC;
+    sndPlay2(0x276);
+    if (gGameWork.unk1030 == 0) {
+        a0 = gGameWork.unkEC;
     } else {
-        a0 = D_801BBBF0.unkDC;
+        a0 = gGameWork.unkDC;
     }
-    arg0->unkA8 = func_802242D0(a0);
+    arg0->unkA8 = battleFighterFacingOpponent(a0);
     if (arg0->unkA8 == 0 && (sp44->unk38 >> 31) == 0 && battleCmdSelfFlag19Set((void *)arg0) == 0) {
         gobjSetMidProc(arg0, battleCmdDefenseDir8Init);
         return;

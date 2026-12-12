@@ -5,7 +5,7 @@ typedef struct dobjSetPaletteColor_StructA {
     u8 pad1[4];
     void *unk30;
 } dobjSetPaletteColor_StructA;
-extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern dobjSetPaletteColor_StructA *gProcDobjs[];
 extern s32 D_80146088(s32, void *, s32);
 extern s32 gobjCollectDobjs(void *);
 
@@ -97,13 +97,13 @@ u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg
         green = 0x60;
         blue = 0xFF;
         textureAddress = (s32)D_801816C0 | 0x40000000;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->ptr = textureAddress;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r = red;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g = green;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b = blue;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r2 = red / 2;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g2 = green / 2;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b2 = blue / 2;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->ptr = textureAddress;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->r = red;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->g = green;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->b = blue;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->r2 = red / 2;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->g2 = green / 2;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->b2 = blue / 2;
     }
     return result;
 }

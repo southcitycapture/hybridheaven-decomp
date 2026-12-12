@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern f32 func_8002FC20(f32);
-s16 func_8001EF38(f32 arg0, f32 arg1);
+s16 mathAtan2Tbl13(f32 arg0, f32 arg1);
 
 s32 mathAsinTbl13(f32 arg0) {
     f32 r;
@@ -21,10 +21,10 @@ s32 mathAsinTbl13(f32 arg0) {
     }
     a = (r < 0.0f) ? -r : r;
     if (!((f64)a < 1e-06)) {
-        if (func_8001EF38(arg0, r) & 0x1000) {
-            v = (s16)((func_8001EF38(arg0, r) & 0x1FFF) - 0x2000);
+        if (mathAtan2Tbl13(arg0, r) & 0x1000) {
+            v = (s16)((mathAtan2Tbl13(arg0, r) & 0x1FFF) - 0x2000);
         } else {
-            v = (s16)(func_8001EF38(arg0, r) & 0x1FFF);
+            v = (s16)(mathAtan2Tbl13(arg0, r) & 0x1FFF);
         }
         if ((v >= -0x800 && v < -0x3FF) || (v > 0 && v < 0x400)) {
             v = (s16)(v + 1);

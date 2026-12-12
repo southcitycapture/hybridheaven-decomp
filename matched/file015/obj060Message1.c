@@ -25,7 +25,7 @@ typedef struct obj060Message1_Obj {
     u8 pad00[0x3C];
     s16 unk3C;
 } obj060Message1_Obj;
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern s32 func_801C3B5C(void);
 extern u8 D_802534DC[];
 
@@ -38,7 +38,7 @@ void obj060Message1(obj060Message1_Obj *arg0, s32 arg1) {
         sp18.unk0C = 0x14;
         sp18.unk08 = 10.0f;
         func_801C2F0C(3, &sp18);
-        func_800179B0(D_802534DC);
+        msgStart(D_802534DC);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj060Delay);
     }

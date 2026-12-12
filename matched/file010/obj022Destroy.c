@@ -3,9 +3,9 @@ void gobjSetMidProc(void *, s32);                    /* extern */
 void obj022FlagSet(s32 a0);
 extern void (*D_80216D10[])(void *, s32);
 
-extern void func_80127014();
+extern void objCommonHumanDestruct();
 
 void obj022Destroy(s32 arg0, s32 arg1) {
     obj022FlagSet(0);
-    gobjSetMidProc(arg0, func_80127014);
+    gobjSetMidProc(arg0, objCommonHumanDestruct);
 }

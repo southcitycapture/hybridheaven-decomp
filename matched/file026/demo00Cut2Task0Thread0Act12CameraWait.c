@@ -15,11 +15,11 @@ s32 demo00Cut2Task0Thread0Act12CameraWait(s32 arg0, s32 arg1) {
         D_8038C158();
         return 0xD;
     }
-    s = D_801BBBF0.unkE8->unk2C;
+    s = gGameWork.unkE8->unk2C;
     s->unk30 = s->unk30 + 0.09375f;
-    s = D_801BBBF0.unkE8->unk2C;
+    s = gGameWork.unkE8->unk2C;
     s->unk34 = s->unk34 + 0.0025f;
-    s = D_801BBBF0.unkE8->unk2C;
+    s = gGameWork.unkE8->unk2C;
     s->unk38 = s->unk38 + 0.099999994f;
     return 0xC;
 }

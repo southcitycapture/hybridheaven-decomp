@@ -19,7 +19,7 @@ typedef struct demo09Cut0Task3Thread4Act1Wait_StructD {
     demo09Cut0Task3Thread4Act1Wait_StructA *unk10;
 } demo09Cut0Task3Thread4Act1Wait_StructD;
 
-extern s32 func_8012CF8C(s32, void *, s32, s32);
+extern s32 kindGetSegAddr(s32, void *, s32, s32);
 extern s32 D_8038D8CC;
 
 s32 demo09Cut0Task3Thread4Act1Wait(s32 arg0, s32 arg1) {
@@ -35,12 +35,12 @@ s32 demo09Cut0Task3Thread4Act1Wait(s32 arg0, s32 arg1) {
                 ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk48 = 0xCD;
                 ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk49 = 0xDA;
                 ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk4A = 0xDF;
-                func_8012CF8C(D_8038D8CC, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30 + 0x40, 0x441, 1);
+                kindGetSegAddr(D_8038D8CC, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30 + 0x40, 0x441, 1);
             } else {
                 ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk48 = 0xD1;
                 ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk49 = 0xE4;
                 ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk4A = 0xEB;
-                func_8012CF8C(D_8038D8CC, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30 + 0x40, 0x441, 0);
+                kindGetSegAddr(D_8038D8CC, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30 + 0x40, 0x441, 0);
             }
             D_801E8584 = 0;
             return 1;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 struct demoCamMove_Struct {
     u8 pad[0x30];
@@ -29,12 +29,12 @@ s32 demoCamMove(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
     }
     if (demoTimerElapsed(0, 0x1F40, arg0) != 0) {
         new_var = func_80034C24(demoTimerGetMicros(0, 0x1F40)) / 1000000.0;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
-        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct demoCamMove_StructG *)&gGameWork)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
     }
     return 0;
 }

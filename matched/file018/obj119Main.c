@@ -3,12 +3,12 @@
 
 
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80005F6C(void *, void *);
+extern s32 dobjCreateWrapper(void *, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012CF8C(void *, s32, s32, s32);
-extern u8 D_80164F40[];
+extern s32 objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetSegAddr(void *, s32, s32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017B6C0[];
 extern f32 D_8025C5DC;
 extern u8 obj119WaitShow[];
@@ -16,10 +16,10 @@ extern u8 obj119WaitShow[];
 void obj119Main(void *arg0, obj119Main_StructOuter **arg1) {
     f32 fv;
 
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    kindGetSegAddr(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 0);
     (*arg1)->unk30->unk24 = 0x100;
     (*arg1)->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
     dobjSetPriority(*arg1, 0x80000A00);

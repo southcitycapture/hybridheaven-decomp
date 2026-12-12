@@ -70,9 +70,9 @@ struct cpuBrosAttackThink_StructGlob {
     u8 pad3[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuBrosAttackThink_StructGlob D_801BBBF0;
-extern u8 func_8022B3E0[];
-extern s32 func_8022AB58();
+extern struct cpuBrosAttackThink_StructGlob gGameWork;
+extern u8 battleCpuThinkCommitAtMain[];
+extern s32 battleCpuLimbBreakChanged();
 
 #define CALL() cpuBrosChooseAttack((void *)arg0, (void *)a3, (void *)a2)
 
@@ -80,27 +80,27 @@ void cpuBrosAttackThink(struct cpuBrosAttackThink_Struct *arg0, s32 arg1) {
     struct cpuBrosAttackThink_Struct2 *a3;
     struct cpuBrosAttackThink_Struct3 *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (void *)D_801BC03C : (void *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (void *)D_801BC3D8 : (void *)D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (void *)D_801BC03C : (void *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (void *)D_801BC3D8 : (void *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if ((a3->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a3->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuBrosAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if ((a3->unk2 < (a3->unk0 / 5)) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20)) {
         CALL();
         return;
     }
-    if (func_8022AB58(arg0, a3) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
@@ -116,11 +116,11 @@ void cpuBrosAttackThink(struct cpuBrosAttackThink_Struct *arg0, s32 arg1) {
             return;
         }
     }
-    if ((D_801BBBF0.unkB90 > 25.0f) && !(arg0->unk9A & 0x100)) {
+    if ((gGameWork.unkB90 > 25.0f) && !(arg0->unk9A & 0x100)) {
         CALL();
         return;
     }
-    if (D_801BBBF0.unkB90 <= 20.0f) {
+    if (gGameWork.unkB90 <= 20.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A ^= 0x100;
             CALL();

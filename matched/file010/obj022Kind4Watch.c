@@ -41,6 +41,6 @@ void obj022Kind4Watch(obj022Kind4Wander_Obj *arg0, s32 arg1) {
             }
             D_801F474C(arg0, arg0->unk90, (f32)arg0->unk94, (f32)arg0->unk96);
         }
-        func_80010550(arg1, sp2C);
+        motionPlay(arg1, sp2C);
     }
 }

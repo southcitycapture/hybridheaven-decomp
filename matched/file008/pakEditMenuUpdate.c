@@ -12,9 +12,9 @@ extern s8 gPakSelected;
 extern s8 D_801BEC03;
 extern s8 D_801BEC04;
 extern s8 gPakCursorLeft;
-s32 func_800178E8();                                /* extern */
-extern void func_80017990(void *);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+s32 msgIsDone();                                /* extern */
+extern void msgStartIfIdle(void *);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2);
 void pakCursorMoveRight(u8 arg0, s32 arg1, s32 arg2);
 s32 pakReadDirByPort(u8 arg0, u8 *arg1);
@@ -30,7 +30,7 @@ extern s32 pakScrollStep(void);
 #define D_801BEC04 (*(u8 *)&D_801BEC04)
 #define gPakCursorLeft (*(u8 *)&gPakCursorLeft)
 extern void pakSlotUnhighlight(s32);
-extern void func_8001A804(u8, u8 *, ...);
+extern void winSet(u8, u8 *, ...);
 extern s32 D_8014168C(u8, u8, u8, u8);
 extern u16 D_80089494;
 extern u16 D_801BBF44;
@@ -59,7 +59,7 @@ extern const u8 D_8018EEE4[];
 
 s32 pakEditMenuUpdate(void)
 {
-    if (func_800178E8() == 0) {
+    if (msgIsDone() == 0) {
         return 0;
     }
     if ((u8)D_801BEC03 == 1) {
@@ -83,9 +83,9 @@ s32 pakEditMenuUpdate(void)
         D_801BEC00 = 0;
         gPakCursorRight = 0;
         if (D_80089494 == 1) {
-            func_80017990(D_80180BA8);
+            msgStartIfIdle(D_80180BA8);
         } else {
-            func_80017990(D_80180B54);
+            msgStartIfIdle(D_80180B54);
         }
         D_801BEBCC = 1;
         break;
@@ -96,7 +96,7 @@ s32 pakEditMenuUpdate(void)
         default:
             return 0;
         case 0:
-            func_80017990(D_80181214);
+            msgStartIfIdle(D_80181214);
             D_801BEBCC = 9;
             break;
         case 1:
@@ -112,8 +112,8 @@ s32 pakEditMenuUpdate(void)
         case 3:
             pakDrawDirectory(0, 0, D_801BEBDC);
             pakDrawDirectory(1, 0, D_801BEBDC);
-            func_80017990(D_80180DD8);
-            func_8001A804(9, D_8018ED54, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+            msgStartIfIdle(D_80180DD8);
+            winSet(9, D_8018ED54, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
             D_801BEBCC = 2;
             break;
         }
@@ -121,8 +121,8 @@ s32 pakEditMenuUpdate(void)
     case 2:
         if (D_80089474[2] & 0xB000) {
             gPakSelected = (u8)gPakCursorLeft;
-            func_80017990(D_80180E80);
-            func_8001A804(9, D_8018ED7C, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+            msgStartIfIdle(D_80180E80);
+            winSet(9, D_8018ED7C, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
             D_801BEBCC = 3;
         }
         pakCursorMoveLeft(0, 2, (s32)D_801BEBDC);
@@ -143,26 +143,26 @@ s32 pakEditMenuUpdate(void)
         gPakCursorRight = 0;
         pakDrawDirectory(0, 0, D_801812E8[(u8)gPakSelected]);
         pakDrawDirectory(1, 0, D_801812E8[D_801BEBFE]);
-        func_80017990(D_80180F28);
-        func_8001A804(9, D_8018EDA4, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+        msgStartIfIdle(D_80180F28);
+        winSet(9, D_8018EDA4, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
         if (gPakSelected == 0 && D_801BEBFE == 0) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EDCC, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EDCC, 1, 0, 1, 0);
         }
         if (gPakSelected == 0 && D_801BEBFE == 1) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EE08, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EE08, 1, 0, 1, 0);
         }
         if (gPakSelected == 1 && D_801BEBFE == 0) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EE44, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EE44, 1, 0, 1, 0);
         }
         if (gPakSelected == 1 && D_801BEBFE == 1) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EE80, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EE80, 1, 0, 1, 0);
         }
         D_801BEBCC = 5;
         break;
     case 5:
         if (D_80089474[2] & 0xB000) {
-            func_80017990(D_80180F94);
-            func_8001A804(9, D_8018EEBC, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+            msgStartIfIdle(D_80180F94);
+            winSet(9, D_8018EEBC, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
             D_801BEBCC = 6;
         }
         pakCursorMoveLeft(0, 4, (s32)D_801812E8[(u8)gPakSelected]);
@@ -170,8 +170,8 @@ s32 pakEditMenuUpdate(void)
         return 0;
     case 6:
         if (D_80089474[2] & 0xB000) {
-            func_80017990(D_80181010);
-            func_8001A804(9, D_8018EEE4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            msgStartIfIdle(D_80181010);
+            winSet(9, D_8018EEE4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             D_801BEBCC = 7;
         }
         pakCursorMoveRight(0, 4, (s32)D_801812E8[D_801BEBFE]);
@@ -182,12 +182,12 @@ s32 pakEditMenuUpdate(void)
             if (D_8014168C((u8)(gPakSelected + 1), (u8)(D_801BEBFE + 1), (u8)gPakCursorLeft, gPakCursorRight) == 0 &&
                 pakReadDirByPort(D_801BEBFE + 1, D_801812E8[D_801BEBFE]) == 0) {
                 pakRedrawSlots(1, 1, D_801812E8[D_801BEBFE] + (gPakCursorRight - D_801BEC00) * 8);
-                func_80017990(D_801810D4);
+                msgStartIfIdle(D_801810D4);
             } else {
-                func_80017990(D_8018110C);
+                msgStartIfIdle(D_8018110C);
             }
         } else {
-            func_80017990(D_80181150);
+            msgStartIfIdle(D_80181150);
         }
         D_801BEBCC = 8;
         break;

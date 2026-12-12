@@ -2,8 +2,8 @@
 typedef struct battleCmdDefenseDir8Init_Copy {
     s32 v[4];
 } battleCmdDefenseDir8Init_Copy;
-extern battleCmdDefenseDir8Init_Copy D_80164F40;
-extern u8 D_801BBBF0[];
+extern battleCmdDefenseDir8Init_Copy gSdataModelDobjDesc;
+extern u8 gGameWork[];
 extern u8 D_8023E408[];
 extern u8 D_8023E468[];
 extern u8 D_8023E4D0[];
@@ -13,16 +13,16 @@ extern battleCmdSlideCursorPanel_S *D_80240874;
 extern battleCmdSlideCursorPanel_S *D_80240878;
 extern battleCmdSlideCursorPanel_S *D_8024087C;
 extern s32 D_8023E3B8;
-struct func_80236788_Part {
+struct battleCmdGetHelpPage_Part {
     u8 pad[0x38];
     u32 unk38;
 };
 extern void (*D_80216D10[])(void *, s32);
-struct func_80236788_Struct {
+struct battleCmdGetHelpPage_Struct {
     u8 pad0[0x1C];
     void *unk1C;
     u8 pad20[0x78];
-    struct func_80236788_Part *unk98;
+    struct battleCmdGetHelpPage_Part *unk98;
     u8 pad9C[6];
     s8 unkA2;
     u8 padA3[2];
@@ -30,13 +30,13 @@ struct func_80236788_Struct {
     u8 padA6[4];
     u8 unkAA;
 };
-#define G ((struct func_80236788_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
 extern void joySetRepeat(s32, s32, s32, u8);
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
 u8 gobjCollectDobjs();
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_801302CC(void);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 gfxIsHiResVariant1(void);
 extern void dobjSetPaletteColors(s32, s32, s32);
 extern s32 gobjDestroyDobjs(void *);
 typedef struct battleCmdTopMenuInit_Struct {
@@ -109,23 +109,23 @@ typedef struct battleCmdDefenseDir2Init_Struct {
 } battleCmdDefenseDir2Init_Struct;
 
 #undef G
-#define G ((battleCmdDefenseDir2Init_StructGlob *)D_801BBBF0)
+#define G ((battleCmdDefenseDir2Init_StructGlob *)gGameWork)
 
 void battleCmdDefenseDir2Init(battleCmdDefenseDir2Init_Struct *arg0, battleCmdDefenseDir2Init_Struct2 **arg1) {
     s8 i;
     f32 scale;
     battleCmdDefenseDir8Init_Copy sp78;
 
-    sp78 = D_80164F40;
+    sp78 = gSdataModelDobjDesc;
     gobjDestroyDobjs(arg0);
     joySetRepeat(0x0F000000, 8, 2, G->unk1030 ^ 1);
     scale = 0.02f;
     for (i = 0; i < 2; i = (s8)(i + 1)) {
         dobjCreate(arg0, &sp78);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, i, 0x220, 0);
+        objSetDobjKindModel(arg0, i, 0x220, 0);
         arg1[i]->unk30->unk24 |= 0x300;
-        if (func_801302CC() != 0) {
+        if (gfxIsHiResVariant1() != 0) {
             arg1[i]->unk30->unk30 = (s32)D_8023E468 | 0x40000000;
             arg1[i]->unk30->unk34 = (s32)D_8023E4D0 | 0x40000000;
         } else {

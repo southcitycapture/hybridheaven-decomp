@@ -7,8 +7,8 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 obj035CheckEvents();
 extern u8 obj035BlendMotion9[];
 struct obj035EventToMotion12_Child {
@@ -33,8 +33,8 @@ void obj035BlendMotion8(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
     if (obj035CheckEvents(arg0) == 0) {
         f32 sp28[3];
 
-        func_8013A334(sp28, arg1, s0, 0xC);
-        if (func_8012CE9C(arg1, s0, D_80248518, 0xA) == 0) {
+        humanoidGetNodePos(sp28, arg1, s0, 0xC);
+        if (objMotionStep(arg1, s0, D_80248518, 0xA) == 0) {
             if (D_80010550(arg1, s0) != 0) {
                 s0->unk78 = 1;
                 arg0->unk2C &= ~0x80;

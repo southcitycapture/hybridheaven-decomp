@@ -6,7 +6,7 @@ extern battleCmdItemReloadFiles_StructA D_8023E500;
 extern battleCmdItemReloadFiles_StructB D_8023E508;
 extern battleCmdItemReloadFiles_StructB D_8023E510;
 extern u16 D_801BBC1C;
-extern s32 func_80126A0C(s32, u16, s32);
+extern s32 fileLoadThrottled(s32, u16, s32);
 
 #define battleCmdItemReloadFiles_CUR (*(u8 *)&D_8023E3B0)
 
@@ -32,7 +32,7 @@ s32 battleCmdItemReloadFiles(s32 arg0) {
     for (i = 0; i < n; i++) {
         cur = battleCmdItemReloadFiles_CUR;
         if (cur == i) {
-            battleCmdItemReloadFiles_CUR += func_80126A0C(arg0, p[cur], 0);
+            battleCmdItemReloadFiles_CUR += fileLoadThrottled(arg0, p[cur], 0);
         }
     }
     if (battleCmdItemReloadFiles_CUR >= n) {

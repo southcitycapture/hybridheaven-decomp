@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct messengerCanTalk_Pos {
     u8 pad0[0x4];
     f32 unk4;
@@ -30,10 +30,10 @@ typedef struct messengerCanTalk_Glob {
     u8 unkEF4;
 } messengerCanTalk_Glob;
 
-extern messengerCanTalk_Glob D_801BBBF0__messengerCanTalk;
-#define messengerCanTalk_GG D_801BBBF0__messengerCanTalk
-#define messengerCanTalk_GC ((messengerCanTalk_Glob *)D_801BBBF0)
-extern s32 func_8001EF38(f32, f32, void *);
+extern messengerCanTalk_Glob gGameWork__messengerCanTalk;
+#define messengerCanTalk_GG gGameWork__messengerCanTalk
+#define messengerCanTalk_GC ((messengerCanTalk_Glob *)gGameWork)
+extern s32 mathAtan2Tbl13(f32, f32, void *);
 extern s32 D_8012A630(void *, f32, void *, s16);
 
 s32 messengerCanTalk(void *arg0) {
@@ -42,7 +42,7 @@ s32 messengerCanTalk(void *arg0) {
     s16 angle;
 
     obj = ((messengerCanTalk_Arg *)arg0)->unk5C;
-    diff = func_8001EF38(messengerCanTalk_GC->unkE0->unk2C->unk4 - ((messengerCanTalk_Arg *)arg0)->unk24->unk2C->unk4, messengerCanTalk_GC->unkE0->unk2C->unkC - ((messengerCanTalk_Arg *)arg0)->unk24->unk2C->unkC, messengerCanTalk_GC);
+    diff = mathAtan2Tbl13(messengerCanTalk_GC->unkE0->unk2C->unk4 - ((messengerCanTalk_Arg *)arg0)->unk24->unk2C->unk4, messengerCanTalk_GC->unkE0->unk2C->unkC - ((messengerCanTalk_Arg *)arg0)->unk24->unk2C->unkC, messengerCanTalk_GC);
     angle = (s16)(messengerCanTalk_GG.unkE0->unk2C->unk12 - diff) & 0x1FFF;
     if (obj->unkE == 0x2D) {
         if (D_8012A630(arg0, 12.0f, &messengerCanTalk_GG, angle) != 0) {

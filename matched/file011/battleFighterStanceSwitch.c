@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -22,7 +22,7 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 struct battleFighterQuickStep_Actor {
     u8 pad0[0x5C];
     s32 unk5C;
@@ -62,13 +62,13 @@ void battleFighterStanceSwitch(s32 arg0, s32 arg1) {
     struct battleFighterStanceSwitch_Struct *var_v1;
 
     temp_a3 = ((struct battleFighterQuickStep_Actor *)arg0)->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         var_v1 = (struct battleFighterStanceSwitch_Struct *)&D_801BC03C;
     } else {
         var_v1 = (struct battleFighterStanceSwitch_Struct *)&D_801BC3D8;
     }
     var_v1->unk392 = 0;
-    if (D_801BBBF0.unk1031 == 5) {
+    if (gGameWork.unk1031 == 5) {
         if (var_v1->unk2 <= 0 || var_v1->unk30.f.b != 0) {
             battleFighterStartKnockOut(arg0, arg1);
             return;
@@ -77,7 +77,7 @@ void battleFighterStanceSwitch(s32 arg0, s32 arg1) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        if (func_80010550(arg1, temp_a3) != 0) {
+        if (motionPlay(arg1, temp_a3) != 0) {
             var_v1->unk30.f.c ^= 1;
             var_v1->unk30.g.d = 0;
             gobjSetMidProc(arg0, battleFighterEndAction);

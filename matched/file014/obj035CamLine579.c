@@ -1,15 +1,15 @@
 #include "common.h"
 extern s32 D_80010550(s32, void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern s32 camera_changeEX(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
@@ -48,14 +48,14 @@ void obj035CamLine579(struct obj035CamLine579_Obj *arg0, s32 arg1) {
     struct obj035CamLine579_Sub *s;
 
     c = arg0->unk5C;
-    func_8013A334(sp, arg1, c, 6);
-    func_8011AAF4(D_8024A984, 0x579, arg0, 0, 1, 4294967296.0f, (f32)arg0->unk9C, (f32)arg0->unk9E, (f32)arg0->unkA0, 4.0f, sp[0], sp[1], sp[2], 0.0f, 35.0f, -1, -1);
-    if (func_8012CE9C(arg1, c, D_802484E8, 0xA) == 0) {
+    humanoidGetNodePos(sp, arg1, c, 6);
+    camera_changeEX(D_8024A984, 0x579, arg0, 0, 1, 4294967296.0f, (f32)arg0->unk9C, (f32)arg0->unk9E, (f32)arg0->unkA0, 4.0f, sp[0], sp[1], sp[2], 0.0f, 35.0f, -1, -1);
+    if (objMotionStep(arg1, c, D_802484E8, 0xA) == 0) {
         D_80010550(arg1, c);
         if (arg0->unk94-- == 0) {
             c->unk78 = 1;
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, s->unkC, 0x66B, (1.2000000476837158f), 1.0f);
+            sndPlayPositional(s->unk4, s->unk8, s->unkC, 0x66B, (1.2000000476837158f), 1.0f);
             gobjSetMidProc(arg0, obj035CamLine58C);
         }
     }

@@ -4,17 +4,17 @@ struct fxPoolType21Init_Out { u8 pad0[0x30]; struct fxPoolType21Init_In *unk30; 
 struct fxPoolType21Init_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
 extern u8 D_80388E98[];
 extern f32 D_80389B04;
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 
 extern s32 randInt(s32);
 void fxPoolType21Init(struct fxPoolType21Init_A0 *arg0, struct fxPoolType21Init_Out **arg1) {
     struct fxPoolType6Init_Struct16 sp28;
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.b = 0x80000300;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D918(arg0, 1, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    dobjSetSegFromKind(arg0, 1, 0, 0, 0);
     (*arg1)->unk30->unk24 = 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80388E98 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

@@ -1,19 +1,19 @@
 #include "common.h"
 #define LP2(a, b) a##b
 #define LP(a, b) LP2(a, b)
-typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_80257B10_V;
-extern func_80257B10_V D_80164F40;
-extern u8 D_801BBBF0[];
+typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } obj079Init_V;
+extern obj079Init_V gSdataModelDobjDesc;
+extern u8 gGameWork[];
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-typedef struct func_80251E6C_Inner {
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+typedef struct obj077Main_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_80251E6C_Inner;
+} obj077Main_Inner;
 
 
 typedef struct obj078ChildFInit_StructB {
@@ -46,33 +46,33 @@ typedef struct obj078ChildFInit_StructA {
 } obj078ChildFInit_StructA;
 typedef struct obj078ChildFInit_Obj {
     u8 pad0[0x2C];
-    func_80251E6C_Inner *unk2C;
+    obj077Main_Inner *unk2C;
 } obj078ChildFInit_Obj;
 typedef struct obj078ChildFInit_G {
     u8 pad0[0xE0];
     obj078ChildFInit_Obj *unkE0;
 } obj078ChildFInit_G;
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 extern f32 D_8025DC80;
 extern f32 D_8025DC84;
 extern u8 D_802599D0[];
 extern u8 obj078ChildFWaitFlag13C[];
 
 void obj078ChildFInit(s32 arg0, obj078ChildFInit_StructA **arg1) {
-    func_80257B10_V sp28;
+    obj079Init_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.b = 0x80000300;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x4B0, 0);
-    func_8012D814(arg0, 0x4B0, 1, 1.0f, 1);
+    objSetDobjKindModel(arg0, 0, 0x4B0, 0);
+    objTexAnimStartRoot(arg0, 0x4B0, 1, 1.0f, 1);
     (*arg1)->unk30->unk24 &= 0xFFF9FFFF;
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (u32)D_802599D0 | 0x40000000;
-    (*arg1)->unk30->unk4 = ((obj078ChildFInit_G *)D_801BBBF0)->unkE0->unk2C->unk4;
-    (*arg1)->unk30->unk8 = ((obj078ChildFInit_G *)D_801BBBF0)->unkE0->unk2C->unk8 - 2.0f;
-    (*arg1)->unk30->unkC = ((obj078ChildFInit_G *)D_801BBBF0)->unkE0->unk2C->unkC;
+    (*arg1)->unk30->unk4 = ((obj078ChildFInit_G *)gGameWork)->unkE0->unk2C->unk4;
+    (*arg1)->unk30->unk8 = ((obj078ChildFInit_G *)gGameWork)->unkE0->unk2C->unk8 - 2.0f;
+    (*arg1)->unk30->unkC = ((obj078ChildFInit_G *)gGameWork)->unkE0->unk2C->unkC;
     (*arg1)->unk30->unk10 = 0;
     (*arg1)->unk30->unk12 = 0;
     (*arg1)->unk30->unk14 = 0;

@@ -11,11 +11,11 @@ struct obj096PlayerScriptStart_StructArg {
 };
 
 extern void gobjDestroy(void *arg0);
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 extern s32 D_8024F518;
 
 void obj094Main(struct obj096PlayerScriptStart_StructArg *arg0, s32 arg1) {
-    if (D_8024F518 == 8 && func_80126944() == 1) {
+    if (D_8024F518 == 8 && battleIsActive() == 1) {
         arg0->unk2C &= ~0xC00;
     } else {
         arg0->unk2C |= 0xC00;

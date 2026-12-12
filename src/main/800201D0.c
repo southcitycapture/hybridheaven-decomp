@@ -348,19 +348,19 @@ void sndInitVoices(void) {
 #undef D_80096A98
 
 
-extern void func_800207D0(u16 id, u8 pan, u8 vol);
+extern void sndRequest(u16 id, u8 pan, u8 vol);
 
 /* GGA: sndPlay */
 void sndPlay(s32 arg0) {
     s32 *p = &arg0;
-    func_800207D0(arg0 & 0xFFFF, 0, 0);
+    sndRequest(arg0 & 0xFFFF, 0, 0);
 }
 
 
 
-void func_80020744(s32 arg0) {
+void sndPlay2(s32 arg0) {
     s32 *p = &arg0;
-    func_800207D0(arg0 & 0xFFFF, 0, 0);
+    sndRequest(arg0 & 0xFFFF, 0, 0);
 }
 
 
@@ -374,12 +374,12 @@ void sndPlayPan(u16 arg0, u8 arg1) {
 
 /* GGA: sndPlayVol */
 void sndPlayVol(u16 arg0, u8 arg1) {
-    func_800207D0(arg0, 0, arg1);
+    sndRequest(arg0, 0, arg1);
 }
 
-#define D_800CBAB1 D_800CBAB1__func_800207D0
-#define D_800CBB28 D_800CBB28__func_800207D0
-#define D_800CBBD8 D_800CBBD8__func_800207D0
+#define D_800CBAB1 D_800CBAB1__sndRequest
+#define D_800CBB28 D_800CBB28__sndRequest
+#define D_800CBBD8 D_800CBBD8__sndRequest
 extern u8 D_800CBAB1;
 extern u8 D_800CBBD8[];
 
@@ -387,7 +387,7 @@ extern u8 D_800CBBD8[];
 extern u32 D_800CBB28[];
 
 /* GGA: sndRequest (HH adds the D_800CBBD8 flag for ids 0x607-0x633) */
-void func_800207D0(u16 id, u8 pan, u8 vol) {
+void sndRequest(u16 id, u8 pan, u8 vol) {
     u16 *idp;
     u32 req;
     s32 i;
@@ -431,7 +431,7 @@ extern u8 D_800CBDA8[];
 extern u8 D_800CBDAC[];
 extern u8 D_80153032[];
 
-void func_800208C4(u16 arg0) {
+void sndPlayMusic(u16 arg0) {
     u8 index;
 
     if (arg0 != 0) {
@@ -447,7 +447,7 @@ void func_800208C4(u16 arg0) {
                 D_800CBDA8[index] = 0;
             }
             D_800CBAB1 = 0;
-            func_800207D0(arg0, 0, 0);
+            sndRequest(arg0, 0, 0);
         }
     }
 }
@@ -587,7 +587,7 @@ void sndClearFxMix(void) {
 
 extern void sndPlayQueuedDelay(s32, u16);
 
-void func_80020BF8(s32 arg0) {
+void sndPlayQueued(s32 arg0) {
     s32 *p = &arg0;
     sndPlayQueuedDelay(arg0 & 0xFFFF, 0);
 }
@@ -657,7 +657,7 @@ void sndQueueClear(s32 arg0) {
 
 
 
-u8 func_80020D3C(s32 arg0) {
+u8 sndQueueCount(s32 arg0) {
     return D_800CBB90[arg0];
 }
 
@@ -685,20 +685,20 @@ s32 sndMusicState(void) {
 
 extern void *D_800CBDA4;
 
-typedef struct func_80020DAC_Struct {
+typedef struct sndIsPlaying_Struct {
     u32 unk0;
     u8 pad4[0xB4 - 0x4];
     s16 unkB4;
     u8 padB6[0xD8 - 0xB6];
-} func_80020DAC_Struct;
+} sndIsPlaying_Struct;
 
-s32 func_80020DAC(u16 arg0) {
+s32 sndIsPlaying(u16 arg0) {
     s32 i;
     s32 value;
 
     for (i = 0; i < 16; i++) {
-        if (arg0 == (((func_80020DAC_Struct *)&D_801B5520)[i].unk0 & 0x7FFF)) {
-            value = ((func_80020DAC_Struct *)D_800CBDA4)[i].unkB4;
+        if (arg0 == (((sndIsPlaying_Struct *)&D_801B5520)[i].unk0 & 0x7FFF)) {
+            value = ((sndIsPlaying_Struct *)D_800CBDA4)[i].unkB4;
             if (value == 0) {
                 value++;
             }

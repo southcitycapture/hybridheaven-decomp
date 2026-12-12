@@ -1,10 +1,10 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 extern void *battleGetStrikeEntry(void *arg0);
 typedef struct battleStrikePlaySwingSound_Struct0 {
     u8 pad[0x36];
@@ -110,16 +110,16 @@ void battleComboCutToNext(battleComboCutToNext_StructA *arg0, s32 arg1) {
         if (s1->unk2E8 >= 2 && s1->unk32C == 0) {
             s1->unk32C = 1;
             level = (u8)(u32)(D_8036153C(arg0) * 7.0f);
-            func_802254F8(arg0, 5, level);
+            battleFighterRumblePlay(arg0, 5, level);
             battleStrikeOnHitStub((s32)arg0);
             sp2C->unk320 = D_80360588((s32)arg0, arg1);
             if (sp2C->unk2D8 == 0xD && sp2C->unk2DB != 0) {
                 battleStrikeGuardedHit(arg0, arg1, 0xA);
             } else {
-                if ((void *)arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
-                    a3 = *(void **)(D_801BBBF0 + 0xEC);
+                if ((void *)arg0 == *(void **)(gGameWork + 0xDC)) {
+                    a3 = *(void **)(gGameWork + 0xEC);
                 } else {
-                    a3 = *(void **)(D_801BBBF0 + 0xDC);
+                    a3 = *(void **)(gGameWork + 0xDC);
                 }
                 sp20 = a3;
                 battleStrikeKnockback(arg0, arg1, 0xF, a3);

@@ -43,9 +43,9 @@ typedef struct {
     u8 unk1031;
 } cpuRedEyeAttackThink_StructG;
 
-extern cpuRedEyeAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern cpuRedEyeAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038D724[];
 
 void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
@@ -53,23 +53,23 @@ void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
     cpuRedEyeAttackThink_StructC *b;
     u32 v1;
 
-    a = (cpuRedEyeAttackThink_StructB *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8);
-    b = (cpuRedEyeAttackThink_StructC *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C);
+    a = (cpuRedEyeAttackThink_StructB *)((gGameWork.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8);
+    b = (cpuRedEyeAttackThink_StructC *)((gGameWork.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C);
     if (arg0->unkA8 == 2) {
         cpuRedEyeChooseAttack(arg0, a, b);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D724;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a, b) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a, b) != 0) {
         arg0->unk91 = 0;
         cpuRedEyeChooseAttack(arg0, a, b);
         return;

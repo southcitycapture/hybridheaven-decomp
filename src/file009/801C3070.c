@@ -9,11 +9,11 @@ struct playerEvent1Stand_Global {
 struct playerEvent1Stand_Global D_801E0B20 = { 0x01900000, 0, 0x1100, 1.0f };
 /* hh-data-storage end */
 
-extern s32 func_80010550();
-extern s32 func_8012AE54(void *, s32, s32, f32);
-extern u8 D_801BBBF0[];
+extern s32 motionPlay();
+extern s32 objIsFartherXZ(void *, s32, s32, f32);
+extern u8 gGameWork[];
 extern u8 D_801BBDA0[];
-extern void func_8012AEE0(void *, f32);
+extern void objSetVelFromYaw(void *, f32);
 extern void playerEventDispatch();
 extern void playerEvent1Run();
 extern void playerEvent7Run();
@@ -22,7 +22,7 @@ extern void playerEvent4Motion();
 extern void playerEvent2Walk();
 extern void playerEvent5Walk();
 extern void playerEvent6Move(void *arg0, s32 arg1);
-extern void func_801E5010();
+extern void playerMoveMain();
 
 /* Original EUC-JP diagnostic strings and alignment bytes. */
 static const u8 hh_strings_801E2950[] = {
@@ -234,7 +234,7 @@ void playerEventDispatch(struct playerEvent1Stand_Obj *arg0, s32 arg1)
     arg0->unk44 = 0.0f;
     arg0->unk40 = 0.0f;
     arg0->unk48 = 0.0f;
-    g = (struct playerEventDispatch_StructGlobal *)D_801BBBF0;
+    g = (struct playerEventDispatch_StructGlobal *)gGameWork;
     g->timer = 0;
     g->mode = 2;
     switch (g->state) {
@@ -375,27 +375,27 @@ typedef struct playerEvent1Run_StructArg {
     s32 unk5C;
 } playerEvent1Run_StructArg;
 
-extern s32 func_8012CE9C();
+extern s32 objMotionStep();
 void playerEvent1Run(playerEvent1Run_StructArg *arg0, s32 arg1) {
     s32 temp_a1;
     s32 temp_a0;
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
-        temp_a0 = ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unk1DA;
-        ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unk1DC = 1;
+    if (objMotionStep(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
+        temp_a0 = ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unk1DA;
+        ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unk1DC = 1;
         if (temp_a0 == 1) {
             gobjSetMidProc(arg0, playerEventDispatch);
-            temp_a0 = ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unk1DA;
+            temp_a0 = ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unk1DA;
         }
         if (temp_a0 == 2) {
-            ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unk18E = 3;
-            ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unk190 = 0;
-            ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unkEF0 = ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unkEF0 & 0xFFBF;
-            ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unkDC->unk2C = ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unkDC->unk2C | 0x40;
-            arg0->unk54 = ((playerEvent1Run_StructBBBF0 *)&D_801BBBF0)->unkEFC;
-            gobjSetMidProc(arg0, func_801E5010);
+            ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unk18E = 3;
+            ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unk190 = 0;
+            ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unkEF0 = ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unkEF0 & 0xFFBF;
+            ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unkDC->unk2C = ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unkDC->unk2C | 0x40;
+            arg0->unk54 = ((playerEvent1Run_StructBBBF0 *)&gGameWork)->unkEFC;
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     }
 }
@@ -447,15 +447,15 @@ void playerEvent7Stand(struct playerEvent7Stand_Obj *arg0, s32 arg1) {
 
 #define playerEvent7Wait playerEvent7Wait__playerEvent7Run
 
-extern s32 func_8012CE9C(s32, s32, struct playerEvent1Stand_Global, s32);
+extern s32 objMotionStep(s32, s32, struct playerEvent1Stand_Global, s32);
 extern void playerEvent7Wait();
 
 void playerEvent7Run(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = (s32) arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
+    if (objMotionStep(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
         *(s16 *) (D_801BBDA0 + 0x2C) = 1;
         gobjSetMidProc(arg0, playerEvent7Wait);
     }
@@ -490,13 +490,13 @@ typedef struct playerEvent7Wait_StructArg {
 } playerEvent7Wait_StructArg;
 
 void playerEvent7Wait(void *arg0, s32 arg1) {
-    if (((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unk1DA == 2) {
-        ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unk18E = 3;
-        ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unk190 = 0;
-        ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unkEF0 = ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unkEF0 & 0xFFBF;
-        ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C = ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C | 0x40;
-        ((playerEvent7Wait_StructArg *) arg0)->unk54 = ((playerEvent7Wait_StructBBBF0 *) &D_801BBBF0)->unkEFC;
-        gobjSetMidProc(arg0, &func_801E5010);
+    if (((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unk1DA == 2) {
+        ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unk18E = 3;
+        ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unk190 = 0;
+        ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unkEF0 = ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unkEF0 & 0xFFBF;
+        ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unkDC->unk2C = ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unkDC->unk2C | 0x40;
+        ((playerEvent7Wait_StructArg *) arg0)->unk54 = ((playerEvent7Wait_StructBBBF0 *) &gGameWork)->unkEFC;
+        gobjSetMidProc(arg0, &playerMoveMain);
     }
 }
 
@@ -525,7 +525,7 @@ void playerEvent3Init(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
     extern void gobjSetMidProc();
 
     inner = arg0->unk5C;
-    src = (playerEvent3Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerEvent3Init_StructBBBF0 *) gGameWork;
     D_801E0B20.unk4 = 0;
     D_801E0B20.unk0 = src->unkF10;
     D_801E0B20.unk6 = src->unkF00;
@@ -559,26 +559,26 @@ typedef struct playerEvent3Motion_StructBBBF0 {
 
 void playerEvent3Motion(playerEvent3Motion_StructArg *arg0, s32 arg1) {
     extern void playerEventDispatch();
-    extern void func_801E5010();
+    extern void playerMoveMain();
     s32 temp_a1;
     s32 temp_a0;
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
-        temp_a0 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk1DA;
-        ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk1DC = 1;
+    if (objMotionStep(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
+        temp_a0 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk1DA;
+        ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk1DC = 1;
         if (temp_a0 == 1) {
             gobjSetMidProc(arg0, playerEventDispatch);
-            temp_a0 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk1DA;
+            temp_a0 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk1DA;
         }
         if (temp_a0 == 2) {
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk18E = 3;
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk190 = 0;
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkEF0 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkEF0 & 0xFFBF;
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkDC->unk2C = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkDC->unk2C | 0x40;
-            arg0->unk54 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkEFC;
-            gobjSetMidProc(arg0, func_801E5010);
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk18E = 3;
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk190 = 0;
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkEF0 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkEF0 & 0xFFBF;
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkDC->unk2C = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkDC->unk2C | 0x40;
+            arg0->unk54 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkEFC;
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     }
 }
@@ -602,7 +602,7 @@ void playerEvent4Init(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
 
     extern void gobjSetMidProc();
 
-    src = (playerEvent4Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerEvent4Init_StructBBBF0 *) gGameWork;
     inner = arg0->unk5C;
     D_801E0B20.unk4 = 0;
     D_801E0B20.unk0 = src->unkF10;
@@ -618,8 +618,8 @@ void playerEvent4Motion(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = (s32)arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
-        if (func_80010550(arg1, temp_a1) != 0) {
+    if (objMotionStep(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
+        if (motionPlay(arg1, temp_a1) != 0) {
             gobjSetMidProc(arg0, playerEvent1Stand);
         }
     }
@@ -645,11 +645,11 @@ void playerEvent2Init(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
 
     inner = arg0->unk5C;
     D_801E0B20.unk4 = 0;
-    D_801E0B20.unk0 = ((playerEvent2Init_StructBBBF0 *) D_801BBBF0)->unkF10;
-    D_801E0B20.unk6 = ((playerEvent2Init_StructBBBF0 *) D_801BBBF0)->unkF00;
-    D_801E0B20.unk8 = ((playerEvent2Init_StructBBBF0 *) D_801BBBF0)->unkF08;
+    D_801E0B20.unk0 = ((playerEvent2Init_StructBBBF0 *) gGameWork)->unkF10;
+    D_801E0B20.unk6 = ((playerEvent2Init_StructBBBF0 *) gGameWork)->unkF00;
+    D_801E0B20.unk8 = ((playerEvent2Init_StructBBBF0 *) gGameWork)->unkF08;
     inner->unk78 = 1;
-    gobjSetMidProc(arg0, &playerEvent2Walk, D_801BBBF0);
+    gobjSetMidProc(arg0, &playerEvent2Walk, gGameWork);
 }
 #undef playerEvent2Walk
 
@@ -682,31 +682,31 @@ typedef struct playerEvent2Walk_StructGlobal {
 } playerEvent2Walk_StructGlobal;
 
 
-extern s32 func_8012A7F4();
+extern s32 objTurnToPoint();
 void playerEvent2Walk(playerEvent2Walk_StructObj *arg0, s32 arg1) {
     struct playerEvent1Stand_Sub *sp2C;
     playerEvent2Walk_StructRot *temp;
 
     sp2C = arg0->unk5C;
     temp = arg0->unk24->unk2C;
-    temp->unk12 += ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unkF0C;
-    func_8012A7F4(arg0, ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unk198,
-                 ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unk1A0, 0x80);
-    func_8012AEE0(arg0, ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unkF04);
+    temp->unk12 += ((playerEvent2Walk_StructGlobal *)gGameWork)->unkF0C;
+    objTurnToPoint(arg0, ((playerEvent2Walk_StructGlobal *)gGameWork)->unk198,
+                 ((playerEvent2Walk_StructGlobal *)gGameWork)->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, ((playerEvent2Walk_StructGlobal *)gGameWork)->unkF04);
     temp = arg0->unk24->unk2C;
-    temp->unk12 -= ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unkF0C;
-    if (func_8012AE54(arg0, ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unk198,
-                     ((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unk1A0, 3.0f) == 0) {
+    temp->unk12 -= ((playerEvent2Walk_StructGlobal *)gGameWork)->unkF0C;
+    if (objIsFartherXZ(arg0, ((playerEvent2Walk_StructGlobal *)gGameWork)->unk198,
+                     ((playerEvent2Walk_StructGlobal *)gGameWork)->unk1A0, 3.0f) == 0) {
         gobjSetMidProc(arg0, playerEvent1Stand);
         return;
     }
-    if (((playerEvent2Walk_StructGlobal *)D_801BBBF0)->unk1DA == 1U) {
+    if (((playerEvent2Walk_StructGlobal *)gGameWork)->unk1DA == 1U) {
         sp2C->unk78 = 1;
         gobjSetMidProc(arg0, playerEvent1Stand);
         return;
     }
-    if (func_8012CE9C(arg1, (s32)sp2C, D_801E0B20, 10) == 0) {
-        func_80010550(arg1, sp2C);
+    if (objMotionStep(arg1, (s32)sp2C, D_801E0B20, 10) == 0) {
+        motionPlay(arg1, sp2C);
     }
 }
 
@@ -728,7 +728,7 @@ void playerEvent5Init(struct playerEvent1Stand_Obj *arg0, s32 arg1) {
     extern void gobjSetMidProc();
 
     inner = arg0->unk5C;
-    src = (playerEvent5Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerEvent5Init_StructBBBF0 *) gGameWork;
     D_801E0B20.unk4 = 0;
     D_801E0B20.unk0 = src->unkF10;
     D_801E0B20.unk6 = src->unkF00;
@@ -770,9 +770,9 @@ typedef struct playerEvent5Walk_StructGlobal {
     u16 unkF0C;
 } playerEvent5Walk_StructGlobal;
 
-#define G ((playerEvent5Walk_StructGlobal *)D_801BBBF0)
+#define G ((playerEvent5Walk_StructGlobal *)gGameWork)
 
-extern s32 func_8012A7F4();
+extern s32 objTurnToPoint();
 void playerEvent5Walk(playerEvent5Walk_StructObj *arg0, s32 arg1) {
     struct playerEvent1Stand_Sub *temp_s1;
     playerEvent2Walk_StructRot *temp_v0;
@@ -780,8 +780,8 @@ void playerEvent5Walk(playerEvent5Walk_StructObj *arg0, s32 arg1) {
     temp_v0 = arg0->unk24->unk2C;
     temp_s1 = arg0->unk5C;
     temp_v0->unk12 += G->unkF0C;
-    func_8012A7F4(arg0, G->unk198, G->unk1A0, 0x80);
-    func_8012AEE0(arg0, G->unkF04);
+    objTurnToPoint(arg0, G->unk198, G->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, G->unkF04);
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk12 -= G->unkF0C;
     if (G->unk1DA == 2) {
@@ -790,15 +790,15 @@ void playerEvent5Walk(playerEvent5Walk_StructObj *arg0, s32 arg1) {
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else if (G->unk1DA == 1U) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerEvent1Stand);
-    } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
+    } else if (objIsFartherXZ(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerEvent6Move);
-    } else if (func_8012CE9C(arg1, (s32)temp_s1, D_801E0B20, 10) == 0) {
-        func_80010550(arg1, temp_s1);
+    } else if (objMotionStep(arg1, (s32)temp_s1, D_801E0B20, 10) == 0) {
+        motionPlay(arg1, temp_s1);
     }
 }
 
@@ -829,7 +829,7 @@ struct playerEvent6Move_Obj {
     struct playerEvent1Stand_Sub *unk5C;
 };
 
-extern void func_8012AAE8(void *a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern void objSetVelToPoint(void *a0, s32 a1, s32 a2, s32 a3, f32 f);
 extern struct playerEvent1Stand_Global D_80388500;
 
 void playerEvent6Move(void *arg0, s32 arg1) {
@@ -838,11 +838,11 @@ void playerEvent6Move(void *arg0, s32 arg1) {
 
     sp2C = ((struct playerEvent6Move_Obj *)arg0)->unk5C;
     ((struct playerEvent6Move_Obj *)arg0)->unk54 = 1;
-    bbbf0 = (playerEvent6Move_StructBBBF0 *)D_801BBBF0;
-    func_8012AAE8(arg0, bbbf0->unk198, bbbf0->unkE0->unk2C->unk8, bbbf0->unk1A0, 1.0f);
-    if (func_8012CE9C(arg1, (s32)sp2C, D_80388500, 0xA) == 0) {
-        func_80010550(arg1, sp2C);
-        if (func_8012A7F4(arg0, ((playerEvent6Move_StructBBBF0 *)D_801BBBF0)->unkF14, ((playerEvent6Move_StructBBBF0 *)D_801BBBF0)->unkF18, 0x100) == 0) {
+    bbbf0 = (playerEvent6Move_StructBBBF0 *)gGameWork;
+    objSetVelToPoint(arg0, bbbf0->unk198, bbbf0->unkE0->unk2C->unk8, bbbf0->unk1A0, 1.0f);
+    if (objMotionStep(arg1, (s32)sp2C, D_80388500, 0xA) == 0) {
+        motionPlay(arg1, sp2C);
+        if (objTurnToPoint(arg0, ((playerEvent6Move_StructBBBF0 *)gGameWork)->unkF14, ((playerEvent6Move_StructBBBF0 *)gGameWork)->unkF18, 0x100) == 0) {
             sp2C->unk78 = 1;
             gobjSetMidProc(arg0, (void *)playerEvent1Stand);
         }

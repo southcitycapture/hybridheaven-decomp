@@ -3,11 +3,11 @@
 #define cpuFile063Move cpuFile063Move__cpuFile063MoveInit
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuFile063Move();
 
 void cpuFile063MoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuFile063Move);
 }
 #undef cpuFile063Move
@@ -88,17 +88,17 @@ typedef struct cpuFile063Move_StructA {
     s16 unk9A;
 } cpuFile063Move_StructA;
 
-extern cpuFile063Move_StructG D_801BBBF0;
+extern cpuFile063Move_StructG gGameWork;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90();
-extern s32 func_80228E5C();
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern s32 battleCpuStickBackThenForward();
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
     s16 t;
     s16 sp34;
@@ -108,19 +108,19 @@ void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
     cpuFile063Move_StructP *b;
     f64 d;
 
-    sp34 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    sp30 = (cpuFile063Move_StructC *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
-    a = (cpuFile063Move_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
-    b = (cpuFile063Move_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
-    if (arg0->unk91 == 1 && D_801BBBF0.unk1031 == 7) {
+    sp34 = (s16)(0x2800 - gGameWork.unk232) & 0x1FFF;
+    sp30 = (cpuFile063Move_StructC *)((gGameWork.unkDC == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
+    a = (cpuFile063Move_StructP *)((gGameWork.unkDC == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
+    b = (cpuFile063Move_StructP *)((gGameWork.unkDC == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
+    if (arg0->unk91 == 1 && gGameWork.unk1031 == 7) {
         arg0->unk91 = 2;
     }
     if (a->u30.b.bf9 != 0 && a->u30.b.bf3 != 1) {
-        if (D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 15) {
+        if (gGameWork.unk1031 >= 7 && gGameWork.unk1031 != 15) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if (D_801BBBF0.unk1031 == 5 && a->u30.b.bf13 == 0 && func_80229260(arg0, a, sp30, 10) == 0) {
-            d = D_801BBBF0.unkB90;
+        if (gGameWork.unk1031 == 5 && a->u30.b.bf13 == 0 && battleCpuMashRWhenGrabbed(arg0, a, sp30, 10) == 0) {
+            d = gGameWork.unkB90;
             if (d < 15.0 || arg0->unk95 == 1) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -152,16 +152,16 @@ void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
                                 arg0->unk92 = 4;
                                 return;
                             }
-                            func_80228E5C(arg0, sp30, 7);
+                            battleCpuStickBackThenForward(arg0, sp30, 7);
                             return;
                         }
                         if (a->unk6 >= 0x47 && a->bf38 == 0) {
-                            func_802292D0(sp30, a);
+                            battleCpuPadHoldTechButtons(sp30, a);
                             arg0->unk91 = 1;
                             arg0->unk92 = 4;
                             return;
                         }
-                        func_80228E5C(arg0, sp30, 7);
+                        battleCpuStickBackThenForward(arg0, sp30, 7);
                     } else if (arg0->unk92 == 2) {
                         if (a->bf38 != 0) {
                             arg0->unk92 = 3;
@@ -187,7 +187,7 @@ void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 4) {
                         if (a->unk6 >= 100) {
-                            if (func_80228D90(arg0, a) != 0) {
+                            if (battleCpuFacingOpponent(arg0, a) != 0) {
                                 a->u30.b.bf22 = 0;
                                 sp30->unk4 = 0x8000;
                                 arg0->unk91 = 0;
@@ -195,7 +195,7 @@ void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
                                 return;
                             }
                         }
-                        func_80228E5C(arg0, sp30, 7);
+                        battleCpuStickBackThenForward(arg0, sp30, 7);
                     }
                 }
             } else {
@@ -206,17 +206,17 @@ void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
                     a->u30.b.bf22 = 0;
                 }
                 t = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
-                if (D_801BBBF0.unkB90 > (35.0)) {
+                if (gGameWork.unkB90 > (35.0)) {
                     arg0->unk9A = 30;
                 }
                 if (arg0->unk9A-- > 0) {
                     sp30->unk2 = 0x2000;
-                    sp30->unk6 = -func_8001EB64(t) * 40.0f;
-                    sp30->unk8 = func_8001EAD0(t) * 40.0f;
+                    sp30->unk6 = -mathCosTbl13(t) * 40.0f;
+                    sp30->unk8 = mathSinTbl13(t) * 40.0f;
                     return;
                 }
-                sp30->unk6 = -func_8001EB64(t) * 80.0f;
-                sp30->unk8 = func_8001EAD0(t) * 80.0f;
+                sp30->unk6 = -mathCosTbl13(t) * 80.0f;
+                sp30->unk8 = mathSinTbl13(t) * 80.0f;
             }
         }
     }
@@ -247,7 +247,7 @@ struct cpuFile063ChooseAttack_Struct2 {
     s32 unk30;
 };
 
-void func_80229404(void *arg0);
+void battleCpuPickTechByFacing(void *arg0);
 void battleCpuPickTechnique(void *arg0, void *arg1, s32 arg2);
 s32 battleRand(s32 arg0);
 
@@ -258,7 +258,7 @@ void cpuFile063ChooseAttack(struct cpuFile063ChooseAttack_Struct0 *arg0, struct 
         arg0->unkA0 = (u8) (arg0->unkA0 - 1);
         arg0->unk9A = (s16) (arg0->unk9A | 0x20);
     } else if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = (s16) (arg0->unk9A | 8);
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg0->unk9A = (s16) (arg0->unk9A | 2);
@@ -319,8 +319,8 @@ void cpuFile063AttackThinkInit(struct cpuFile063AttackThinkInit_Struct *arg0, s3
 #undef cpuFile063ChooseAttack
 #undef cpuFile063AttackThink
 
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 typedef struct cpuFile063AttackThink_StructA {
     u8 pad0[0xC];
     void *unkC;
@@ -364,27 +364,27 @@ void cpuFile063AttackThink(cpuFile063AttackThink_StructA *arg0, s32 arg1) {
     cpuFile063AttackThink_StructB *a1;
     cpuFile063AttackThink_StructB *a2;
 
-    a1 = D_801BBBF0.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC03C : (cpuFile063AttackThink_StructB *)D_801BC3D8;
-    a2 = D_801BBBF0.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC3D8 : (cpuFile063AttackThink_StructB *)D_801BC03C;
+    a1 = gGameWork.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC03C : (cpuFile063AttackThink_StructB *)D_801BC3D8;
+    a2 = gGameWork.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC3D8 : (cpuFile063AttackThink_StructB *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL(arg0, a1, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->u30.c.h30 & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((a1->u30.c.h30 & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuFile063AttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if (a1->unk2 < a1->unk0 / 5 && arg0->unkA0 != 0 && !(arg0->unk9A & 0x20)) {
         CALL(arg0, a1, a2);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         CALL(arg0, a1, a2);
         return;
@@ -426,7 +426,7 @@ struct cpuFile063ChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuFile063ChooseDefense(struct cpuFile063ChooseDefense_StructA *arg0, struct cpuFile063ChooseDefense_StructB *arg1)
 {
@@ -456,7 +456,7 @@ void cpuFile063ChooseDefense(struct cpuFile063ChooseDefense_StructA *arg0, struc
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

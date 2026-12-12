@@ -14,11 +14,11 @@ void battleEspSoundMain(void *arg0, s32 arg1) {
     battleMiGoaStandUpWait_StructB *a;
     battleMiGoaStandUpWait_StructB *b;
     void *p = ((battleEspSoundMain_Arg0 *)arg0)->unkC;
-    void *d = D_801BBBF0.unkDC;
+    void *d = gGameWork.unkDC;
 
     a = (d == p) ? (battleMiGoaStandUpWait_StructB *)D_801BC03C : (battleMiGoaStandUpWait_StructB *)D_801BC3D8;
     b = (d != p) ? (battleMiGoaStandUpWait_StructB *)D_801BC03C : (battleMiGoaStandUpWait_StructB *)D_801BC3D8;
-    if ((D_801BBBF0.unk1031 >= 0xB && D_801BBBF0.unk1031 != 0xF) || a->unk2 <= 0 || a->ko != 0 || b->unk2 <= 0 || b->ko != 0) {
+    if ((gGameWork.unk1031 >= 0xB && gGameWork.unk1031 != 0xF) || a->unk2 <= 0 || a->ko != 0 || b->unk2 <= 0 || b->ko != 0) {
         sndPlay(0x6B8);
         gobjSetMidProc((s32)arg0, battleEspSoundDestroy);
         return;

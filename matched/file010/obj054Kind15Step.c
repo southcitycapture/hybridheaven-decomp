@@ -10,14 +10,14 @@ struct obj054Kind06Step_StructPlayer {
     struct obj054Kind06Step_StructInner *inner;
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern void sndPlay(s32);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern s32 randInt();
 extern u16 roomGetStartRoom();
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
@@ -51,11 +51,11 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
+extern s32 obj054Spawn(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
 extern s16 mathAngleStep(s16, s16, s16);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern s32 playerShotRemove(s32);
 struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -104,16 +104,16 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
     case 0:
         return 1;
     case 2:
-        if (func_80150584() == 0) {
+        if (doorIsPassing() == 0) {
             if (a->flags & 1) {
-                sn2 = func_8001EAD0(a->ay);
+                sn2 = mathSinTbl13(a->ay);
                 if (func_801C3D20(sn2 * 35.0f + a->x,
-                    func_8001EB64(a->ay) * 35.0f + a->z, 30.0f) &&
+                    mathCosTbl13(a->ay) * 35.0f + a->z, 30.0f) &&
                     D_801BBCD0->inner->y >= a->y - 15.0f &&
                     D_801BBCD0->inner->y < a->y + 10.0f) {
-                    sn = func_8001EAD0(a->ay);
+                    sn = mathSinTbl13(a->ay);
                     if (colLineTestPlayer(sn * 5.0 + a->x, a->y + 1.0,
-                        func_8001EB64(a->ay) * 5.0 + a->z,
+                        mathCosTbl13(a->ay) * 5.0 + a->z,
                         D_801BBCD0->inner->x, a->y + 1.0, D_801BBCD0->inner->z) == 0) {
                         a->state = 9;
                         a->timer = 0;
@@ -140,7 +140,7 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
         }
         break;
     case 4:
-        angle = func_8001EF38(D_801BBCD0->inner->x - a->x, D_801BBCD0->inner->z - a->z);
+        angle = mathAtan2Tbl13(D_801BBCD0->inner->x - a->x, D_801BBCD0->inner->z - a->z);
         a->ay = mathAngleStep(a->ay, (s16)angle, 0x44);
         if ((time >= 30 && mathAngleWithin(a->ay, (s16)angle, 0x44)) || time >= 90) {
             a->state = 9;
@@ -176,29 +176,29 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
     default:
         break;
     }
-    if (func_80150584() == 0) {
+    if (doorIsPassing() == 0) {
         period = a->duration ? 2 : 4;
         if (time % period == 0) {
             speed = a->duration ? 1.8 : 0.2;
-            sn = func_8001EAD0(a->ay);
-            cs = func_8001EB64(a->ay);
-            sn2 = func_8001EAD0(a->ay);
+            sn = mathSinTbl13(a->ay);
+            cs = mathCosTbl13(a->ay);
+            sn2 = mathSinTbl13(a->ay);
             lift = a->duration ? randInt(35) / 1000.0 + 0.2 : 0.0;
-            shot = func_801FD168(sn * 4.5 + a->x, a->y + 3.2,
+            shot = obj054Spawn(sn * 4.5 + a->x, a->y + 3.2,
                 cs * 4.5 + a->z, sn2 * speed, lift,
-                func_8001EB64(a->ay) * speed,
+                mathCosTbl13(a->ay) * speed,
                 a->ax, a->ay, a->az, 16, 0, a->duration);
-            if (shot) func_801FD260(shot, a);
+            if (shot) obj054AdoptChild(shot, a);
         }
     }
     if (a->state != 7 && a->state != 0) {
-        hit = func_801FD68C((void *)a);
+        hit = obj054CheckShotHit((void *)a);
         if (hit) {
             a->vx = 0.0f;
             a->vz = 0.0f;
             sndPlayAtRange(a->x, a->y, a->z, 400.0f, 0x3AA);
             fxPoolSpawn(a->x, a->y + 2.0f, a->z, 0.0f, 0.0f, 0.0f, 0x21);
-            func_801FDB3C(hit);
+            playerShotRemove(hit);
         }
     }
     (*b)->p->x = a->x;

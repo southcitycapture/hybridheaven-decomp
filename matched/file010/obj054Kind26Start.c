@@ -5,13 +5,13 @@ struct obj054Kind15Start_Local {
     s32 unk8;
     s32 unkC;
 };
-extern struct obj054Kind15Start_Local D_80164F40;
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 extern u8 D_8017AF90[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_80217B60[];
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012C97C(s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetAddr(s32, s32);
 
 
 struct obj054Kind26Start_StructInner {
@@ -46,7 +46,7 @@ struct obj054Kind26Start_StructArg {
 extern s32 D_80006214(void *);
 
 void obj054Kind26Start(struct obj054Kind26Start_StructArg *arg0, struct obj054Kind26Start_StructOuter **arg1) {
-    struct obj054Kind15Start_Local sp20 = D_80164F40;
+    struct obj054Kind15Start_Local sp20 = gSdataModelDobjDesc;
 
     sp20.unk4 = 0x80000900;
     dobjCreate(arg0, &sp20);
@@ -63,13 +63,13 @@ void obj054Kind26Start(struct obj054Kind26Start_StructArg *arg0, struct obj054Ki
     arg1[0]->unk30->unk18 = 0.01f;
     arg1[0]->unk30->unk1C = 0.01f;
     arg1[0]->unk30->unk20 = 0.01f;
-    arg1[0]->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1[0]->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1[0]->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1[0]->unk30->unk4F = D_801BBBF0[0xF35];
+    arg1[0]->unk30->unk4C = gGameWork[0xF32];
+    arg1[0]->unk30->unk4D = gGameWork[0xF33];
+    arg1[0]->unk30->unk4E = gGameWork[0xF34];
+    arg1[0]->unk30->unk4F = gGameWork[0xF35];
     if (!(arg0->unkAC & 0x10)) {
-        func_8012C89C(arg0, 0, 0xE0, 0);
-        func_8012C89C(arg0, 1, 0xE0, 1);
+        objSetDobjKindModel(arg0, 0, 0xE0, 0);
+        objSetDobjKindModel(arg0, 1, 0xE0, 1);
         arg1[1]->unk30->unk24 |= 0x100;
         arg1[1]->unk30->unk30 = (s32) D_80217B60 | 0x40000000;
         arg1[1]->unk30->unk10 = arg0->unkA0;
@@ -82,10 +82,10 @@ void obj054Kind26Start(struct obj054Kind26Start_StructArg *arg0, struct obj054Ki
         arg1[1]->unk30->unk49 = 0;
         arg1[1]->unk30->unk4A = 0;
         arg1[1]->unk30->unk4B = 0xFF;
-        arg0->unk74 = func_8012C97C(0xE0, 2);
+        arg0->unk74 = kindGetAddr(0xE0, 2);
     } else {
-        func_8012C89C(arg0, 0, 0xDD, 0);
-        arg0->unk74 = func_8012C97C(0xDD, 1);
+        objSetDobjKindModel(arg0, 0, 0xDD, 0);
+        arg0->unk74 = kindGetAddr(0xDD, 1);
     }
     arg0->unk3C = 0;
     arg0->unk92 = 0;

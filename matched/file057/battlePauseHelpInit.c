@@ -11,7 +11,7 @@ struct battlePauseHelpInit_Struct {
     u8 unk94;
 };
 
-extern void func_8001F6E4(void);
+extern void gobjPauseOn(void);
 extern s32 camera_create(u16);
 extern s32 gobjCollectDobjs(void *);
 extern s32 contPakRumbleStop(s32);
@@ -27,7 +27,7 @@ void battlePauseHelpInit(struct battlePauseHelpInit_Struct *arg0, s32 arg1) {
 
     sp54[3] = 0;
     i = (s32)((arg0->unk90 == 0) ? D_801BC03C : D_801BC3D8);
-    func_8001F6E4();
+    gobjPauseOn();
     camera_create(0x80);
     battlePauseHelpAddRect(arg0, &sp54[3], 0, 0, 0x140, 0x100, 0x20, 0x20, 0x20, 0x80, 0, 0, 0, 0, 0);
     gobjCollectDobjs(arg0);

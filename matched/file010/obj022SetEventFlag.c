@@ -8,8 +8,8 @@ typedef struct obj022HasNoKillFlag_Struct {
     obj022HasNoKillFlag_Sub *unk38;
 } obj022HasNoKillFlag_Struct;
 extern void (*D_80216D10[])(void *, s32);
-extern void func_80133980(u32);
-extern void func_801339D0(u32);
+extern void evtFlagSet(u32);
+extern void evtFlagClear(u32);
 
 s32 obj022SetEventFlag(arg0, arg1)
 void *arg0;
@@ -20,12 +20,12 @@ u8 arg1;
     if ((((obj022HasNoKillFlag_Struct *)arg0)->unk38->unk14 >> 16) != 0) {
         if (arg1 == 1) {
             v = ((obj022HasNoKillFlag_Struct *)arg0)->unk38->unk14 >> 16;
-            func_80133980(v);
+            evtFlagSet(v);
             return 1;
         }
         if (arg1 == 0) {
             v = ((obj022HasNoKillFlag_Struct *)arg0)->unk38->unk14 >> 16;
-            func_801339D0(v);
+            evtFlagClear(v);
         }
         return 1;
     }

@@ -5,7 +5,7 @@ typedef struct battleStrikeGuardedHit_StructGlobal {
     u8 padE0[0xC];
     s32 unkEC;
 } battleStrikeGuardedHit_StructGlobal;
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 typedef struct battleStrikeHitHeight_Glob {
@@ -14,10 +14,10 @@ typedef struct battleStrikeHitHeight_Glob {
     u8 padE0[0xC];
     s32 unkEC;
 } battleStrikeHitHeight_Glob;
-#define G80364D2C ((battleStrikeHitHeight_Glob *)&D_801BBBF0)
+#define G80364D2C ((battleStrikeHitHeight_Glob *)&gGameWork)
 extern void gobjSetMidProc(s32, void *);
 extern u8 battleFighterDownWaitEnd[];
-extern void func_802237B0(s32, s32);
+extern void battleFighterSetCamFollow(s32, s32);
 extern void battleFighterOpenDefenceCommand();
 
 
@@ -56,7 +56,7 @@ extern u8 D_80386450[];
 extern u8 D_80386470[];
 extern u8 D_80386480[];
 
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 
 void battleStandUp(battleStandUp_StructO *arg0, s32 arg1) {
     battleStandUp_StructA *a;
@@ -101,7 +101,7 @@ void battleStandUp(battleStandUp_StructO *arg0, s32 arg1) {
             return;
         }
     }
-    func_802237B0((s32)arg0, 1);
+    battleFighterSetCamFollow((s32)arg0, 1);
     k = a->u30.bf.b19;
     if (k == 2) {
         o->unk7C = D_80386480;

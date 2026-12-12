@@ -33,21 +33,21 @@ typedef struct obj124Init_StructR {
 struct obj124Main_Struct;
 void obj124Main(struct obj124Main_Struct *arg0, s32 arg1);
 extern void gobjDestroy(void *);
-extern void func_8001F74C(void *);
-extern s32 func_80126CC0(void *, void *);
-extern s32 func_80133A24(s32);
-extern u8 func_80126EAC[];
+extern void gobjSetPausable(void *);
+extern s32 objStructStart(void *, void *);
+extern s32 evtFlagTest(s32);
+extern u8 objCommonDestruct[];
 
 void obj124Init(obj124Init_StructQ *arg0, s32 arg1) {
     u16 t;
     obj124Init_StructB *b;
     t = ((obj124Init_StructR *)arg0)->unk38->unk14 & 0xFFFF;
-    if (t != 0 && func_80133A24(t) != 0) {
+    if (t != 0 && evtFlagTest(t) != 0) {
         gobjDestroy(arg0);
         return;
     }
-    func_8001F74C(arg0);
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    gobjSetPausable(arg0);
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         b = (obj124Init_StructB *)((obj124Init_Struct *)arg0)->unk38;
         arg0->unk90 = (f32)b->unk6 / 10.0;
         arg0->unk94 = (f32)b->unk8 / 10.0;

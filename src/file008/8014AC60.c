@@ -76,7 +76,7 @@ extern void *itemObjFind(u16 arg0);
 extern s32 itemObjFindSaved(u16);
 s32 itemObjCreate(f32, f32, s32, s16, void *, u8, u16);
 
-struct func_8014ADB4_Struct {
+struct itemObjSpawn_Struct {
     u8 unk0;
     u8 unk1;
     u16 unk2;
@@ -85,8 +85,8 @@ struct func_8014ADB4_Struct {
     u8 unk9;
 };
 
-u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16 arg6) {
-    struct func_8014ADB4_Struct *p;
+u16 itemObjSpawn(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16 arg6) {
+    struct itemObjSpawn_Struct *p;
     s32 sp2C;
 
     if (arg5 >= 0x2E) {
@@ -104,7 +104,7 @@ u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16
             return 0;
         }
     }
-    p = (struct func_8014ADB4_Struct *)itemObjAlloc();
+    p = (struct itemObjSpawn_Struct *)itemObjAlloc();
     if (p != NULL) {
         p->unk0 = 1;
         p->unk1 = 0;
@@ -439,14 +439,14 @@ s32 itemObjSetPos(u16 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
 }
 
 
-struct func_8014B4A0_StructOutput {
+struct itemObjGetPos_StructOutput {
     f32 x;
     f32 y;
     f32 z;
     s16 angle;
 };
 
-s32 func_8014B4A0(u16 arg0, struct func_8014B4A0_StructOutput *arg1) {
+s32 itemObjGetPos(u16 arg0, struct itemObjGetPos_StructOutput *arg1) {
     struct itemObjSetPos_Struct *entry;
 
     entry = D_8014B7CC(arg0);
@@ -843,8 +843,8 @@ void itemObjRemoveMarked(void)
 #define gItemObjHitSpheres gItemObjHitSpheres__itemObjFindNear
 #define gItemBoxHitSpheres gItemBoxHitSpheres__itemObjFindNear
 #define D_8019026C D_8019026C__itemObjFindNear
-#define func_8001EAD0 func_8001EAD0__itemObjFindNear
-#define func_8001EB64 func_8001EB64__itemObjFindNear
+#define mathSinTbl13 mathSinTbl13__itemObjFindNear
+#define mathCosTbl13 mathCosTbl13__itemObjFindNear
 #define func_8002FC20 func_8002FC20__itemObjFindNear
 #define itemObjGetParam itemObjGetParam__itemObjFindNear
 #define itemObjGetFlags itemObjGetFlags__itemObjFindNear
@@ -943,8 +943,8 @@ typedef struct {
     u8 padA[2];
 } itemObjFindNear_Entry;
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 f32 func_8002FC20(f32);
 extern itemObjFindNear_Elem *gItemObjHitSpheres[];
 extern itemObjFindNear_Elem *gItemBoxHitSpheres[];
@@ -954,8 +954,8 @@ extern f32 D_8019026C;
 
 #undef gItemObjHitSpheres
 #undef gItemBoxHitSpheres
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef func_8002FC20
 #undef itemObjGetParam
 #undef itemObjGetFlags
@@ -977,8 +977,8 @@ extern f32 D_8019026C;
 #undef func_801C0B8C
 #define gItemObjHitSpheres gItemObjHitSpheres__itemObjFindNear_72cbb827
 #define gItemBoxHitSpheres gItemBoxHitSpheres__itemObjFindNear_72cbb827
-#define func_8001EAD0 func_8001EAD0__itemObjFindNear_72cbb827
-#define func_8001EB64 func_8001EB64__itemObjFindNear_72cbb827
+#define mathSinTbl13 mathSinTbl13__itemObjFindNear_72cbb827
+#define mathCosTbl13 mathCosTbl13__itemObjFindNear_72cbb827
 #define func_8002FC20 func_8002FC20__itemObjFindNear_72cbb827
 #define itemObjGetParam itemObjGetParam__itemObjFindNear_72cbb827
 #define itemObjGetFlags itemObjGetFlags__itemObjFindNear_72cbb827
@@ -1080,23 +1080,23 @@ typedef struct {
     u8 padA[2];
 } itemObjFindNear_Entry;
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 f32 func_8002FC20(f32);
 extern itemObjFindNear_Elem *gItemObjHitSpheres[];
 extern itemObjFindNear_Elem *gItemBoxHitSpheres[];
 #undef gItemObjHitSpheres
 #undef gItemBoxHitSpheres
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef func_8002FC20
 #undef itemObjFindNear_Elem
 #undef itemObjFindNear_Entry
 #undef itemObjFindNear_Obj
 #define gItemObjHitSpheres gItemObjHitSpheres__itemObjFindNear_9ba62877
 #define gItemBoxHitSpheres gItemBoxHitSpheres__itemObjFindNear_9ba62877
-#define func_8001EAD0 func_8001EAD0__itemObjFindNear_9ba62877
-#define func_8001EB64 func_8001EB64__itemObjFindNear_9ba62877
+#define mathSinTbl13 mathSinTbl13__itemObjFindNear_9ba62877
+#define mathCosTbl13 mathCosTbl13__itemObjFindNear_9ba62877
 #define func_8002FC20 func_8002FC20__itemObjFindNear_9ba62877
 #define itemObjFindNear_Elem itemObjFindNear_Elem__itemObjFindNear_9ba62877
 #define itemObjFindNear_Entry itemObjFindNear_Entry__itemObjFindNear_9ba62877
@@ -1143,8 +1143,8 @@ typedef struct itemObjFindNear_StructQuery {
     itemObjFindNear_Entry *entry;
     itemObjFindNear_Elem **table;
 } itemObjFindNear_Query;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 extern itemObjFindNear_Elem *gItemObjHitSpheres[];
 extern itemObjFindNear_Elem *gItemBoxHitSpheres[];
@@ -1186,8 +1186,8 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                 continue;
             }
             do {
-                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EB64(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EAD0(ang);
-                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EAD0(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EB64(ang);
+                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathCosTbl13(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathSinTbl13(ang);
+                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathSinTbl13(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathCosTbl13(ang);
                 o = query.entry->obj;
                 query.dx = query.x - (o->x + query.rotated_x);
                 query.dz = query.z - (o->z + query.rotated_z);
@@ -1219,8 +1219,8 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                 continue;
             }
             do {
-                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EB64(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EAD0(ang);
-                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EAD0(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EB64(ang);
+                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathCosTbl13(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathSinTbl13(ang);
+                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathSinTbl13(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathCosTbl13(ang);
                 o = query.entry->obj;
                 query.dx = query.x - (o->x + query.rotated_x);
                 query.dz = query.z - (o->z + query.rotated_z);
@@ -1246,24 +1246,24 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 }
 #undef gItemObjHitSpheres
 #undef gItemBoxHitSpheres
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef func_8002FC20
 #undef itemObjFindNear_Elem
 #undef itemObjFindNear_Entry
 #undef itemObjFindNear_Obj
 #define gItemObjHitSpheres gItemObjHitSpheres__itemObjFindNear_72cbb827
 #define gItemBoxHitSpheres gItemBoxHitSpheres__itemObjFindNear_72cbb827
-#define func_8001EAD0 func_8001EAD0__itemObjFindNear_72cbb827
-#define func_8001EB64 func_8001EB64__itemObjFindNear_72cbb827
+#define mathSinTbl13 mathSinTbl13__itemObjFindNear_72cbb827
+#define mathCosTbl13 mathCosTbl13__itemObjFindNear_72cbb827
 #define func_8002FC20 func_8002FC20__itemObjFindNear_72cbb827
 #define itemObjFindNear_Elem itemObjFindNear_Elem__itemObjFindNear_72cbb827
 #define itemObjFindNear_Entry itemObjFindNear_Entry__itemObjFindNear_72cbb827
 #define itemObjFindNear_Obj itemObjFindNear_Obj__itemObjFindNear_72cbb827
 #undef gItemObjHitSpheres
 #undef gItemBoxHitSpheres
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef func_8002FC20
 #undef itemObjGetParam
 #undef itemObjGetFlags
@@ -1288,8 +1288,8 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 #undef func_801C0B8C
 #define gItemObjHitSpheres gItemObjHitSpheres__itemObjFindNear
 #define gItemBoxHitSpheres gItemBoxHitSpheres__itemObjFindNear
-#define func_8001EAD0 func_8001EAD0__itemObjFindNear
-#define func_8001EB64 func_8001EB64__itemObjFindNear
+#define mathSinTbl13 mathSinTbl13__itemObjFindNear
+#define mathCosTbl13 mathCosTbl13__itemObjFindNear
 #define func_8002FC20 func_8002FC20__itemObjFindNear
 #define itemObjGetParam itemObjGetParam__itemObjFindNear
 #define itemObjGetFlags itemObjGetFlags__itemObjFindNear
@@ -1314,8 +1314,8 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 #undef gItemObjHitSpheres
 #undef gItemBoxHitSpheres
 #undef D_8019026C
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef func_8002FC20
 #undef itemObjGetParam
 #undef itemObjGetFlags

@@ -11,8 +11,8 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
-extern s32 func_8001EF38(f32, f32);
+extern cam_battle_init1_Struct gGameWork;
+extern s32 mathAtan2Tbl13(f32, f32);
 typedef struct { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[8]; f32 unk18; f32 unk1C; f32 unk20; } cam_free2_init1_S4;
 typedef struct { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; cam_free2_init1_S4 *unk30; } cam_free2_init1_S5;
 typedef struct { u8 pad0[4]; cam_free2_init1_S5 *unk4; } cam_free2_init1_S1;
@@ -71,7 +71,7 @@ typedef struct cam_free2_main_StructD {
     s32 a[7];
 } cam_free2_main_StructD;
 
-#define X (*(cam_free2_main_StructG *)&D_801BBBF0)
+#define X (*(cam_free2_main_StructG *)&gGameWork)
 extern void dbgPrintf();
 extern void D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern cam_free2_main_StructD D_80163A90;
@@ -305,7 +305,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
     arg1->unk4->unk30->unk8 = X.unkE8->unk2C->unk40;
     arg1->unk4->unk30->unkC = X.unkE8->unk2C->unk44;
     p = X.unkE8->unk2C;
-    X.unk232 = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
+    X.unk232 = mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30);
     camGetViewAngles(&D_80163A10, &D_80163A14);
     p = X.unkE8->unk2C;
     D_8011A148(D_80163A10, D_80163A14, D_80163A18, &p->unk48, &p->unk4C, &p->unk50);

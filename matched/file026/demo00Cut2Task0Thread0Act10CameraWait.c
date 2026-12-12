@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 extern f32 D_801FC2DC;
 extern f32 D_801FC2E0;
 extern f32 D_801FC2E4;
@@ -24,11 +24,11 @@ s32 demo00Cut2Task0Thread0Act10CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-196.9f), 12.4f, -5.7f);
         return 0xB;
     }
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x30) = *(f32 *)(temp_v1 + 0x30) + (-0.12166667f);
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x34) = *(f32 *)(temp_v1 + 0x34) + 0.02f;
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x38) = *(f32 *)(temp_v1 + 0x38) + (-0.008333334f);
     return 0xA;
 }

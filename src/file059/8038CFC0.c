@@ -2,39 +2,39 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuSickleManMoveInit();
 extern void cpuSickleManAttackThinkInit();
-u32 D_8038D960[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuSickleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuSickleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D960[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuSickleManMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuSickleManAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern void cpuSickleManMove();
 
 void cpuSickleManMoveInit(s32 arg0, s32 arg1) {
-    func_80229500();
+    battleCpuMoveReset();
     gobjSetMidProc(arg0, &cpuSickleManMove);
 }
 
 #define D_8001EAD0 D_8001EAD0__cpuSickleManMove
 #define D_8001EB64 D_8001EB64__cpuSickleManMove
-#define D_801BBBF0 D_801BBBF0__cpuSickleManMove
+#define gGameWork gGameWork__cpuSickleManMove
 #define D_801BBC8C D_801BBC8C__cpuSickleManMove
 #define D_801BBCAC D_801BBCAC__cpuSickleManMove
 #define D_801BC03C D_801BC03C__cpuSickleManMove
 #define D_801BC3D8 D_801BC3D8__cpuSickleManMove
-#define func_8022559C func_8022559C__cpuSickleManMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuSickleManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuSickleManMove
-#define func_80228D90 func_80228D90__cpuSickleManMove
-#define func_80228FD0 func_80228FD0__cpuSickleManMove
-#define func_802291FC func_802291FC__cpuSickleManMove
-#define func_802292D0 func_802292D0__cpuSickleManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuSickleManMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuSickleManMove
+#define battleCpuMashRInGrab battleCpuMashRInGrab__cpuSickleManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuSickleManMove
 #define cpuSickleManAttackThink_StructG cpuSickleManAttackThink_StructG__cpuSickleManMove
 struct cpuSickleManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-extern struct cpuSickleManAttackThink_StructG D_801BBBF0;
+extern struct cpuSickleManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -43,12 +43,12 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
-extern s32 func_8022559C(s32);
+extern s32 battleMotionIndexOf(s32);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_802291FC();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRInGrab();
+extern void battleCpuPadHoldTechButtons();
 
 typedef struct cpuSickleManMove_StructT {
     u8 pad0[0x1C];
@@ -106,17 +106,17 @@ typedef struct cpuSickleManMove_StructO {
     s16 unk8;
 } cpuSickleManMove_StructO;
 
-#define GG D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define GEC (*(cpuSickleManMove_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
+#define GG gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
+#define GEC (*(cpuSickleManMove_StructU **)((u8 *)&gGameWork + 0xEC))
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
 #undef B32
 #undef D_8001EAD0
 #undef D_8001EB64
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
@@ -126,26 +126,26 @@ typedef struct cpuSickleManMove_StructO {
 #undef GEC
 #undef GG
 #undef H30
-#undef func_8022559C
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_802291FC
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRInGrab
+#undef battleCpuPadHoldTechButtons
 #undef cpuSickleManAttackThink_StructG
 #define D_8001EAD0 D_8001EAD0__cpuSickleManMove_9c5122fd
 #define D_8001EB64 D_8001EB64__cpuSickleManMove_9c5122fd
-#define D_801BBBF0 D_801BBBF0__cpuSickleManMove_9c5122fd
+#define gGameWork gGameWork__cpuSickleManMove_9c5122fd
 #define D_801BBC8C D_801BBC8C__cpuSickleManMove_9c5122fd
 #define D_801BBCAC D_801BBCAC__cpuSickleManMove_9c5122fd
 #define D_801BC03C D_801BC03C__cpuSickleManMove_9c5122fd
 #define D_801BC3D8 D_801BC3D8__cpuSickleManMove_9c5122fd
-#define func_8022559C func_8022559C__cpuSickleManMove_9c5122fd
+#define battleMotionIndexOf battleMotionIndexOf__cpuSickleManMove_9c5122fd
 #define battleAngleToOpponent battleAngleToOpponent__cpuSickleManMove_9c5122fd
-#define func_80228D90 func_80228D90__cpuSickleManMove_9c5122fd
-#define func_80228FD0 func_80228FD0__cpuSickleManMove_9c5122fd
-#define func_802291FC func_802291FC__cpuSickleManMove_9c5122fd
-#define func_802292D0 func_802292D0__cpuSickleManMove_9c5122fd
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuSickleManMove_9c5122fd
+#define battleCpuStickSideways battleCpuStickSideways__cpuSickleManMove_9c5122fd
+#define battleCpuMashRInGrab battleCpuMashRInGrab__cpuSickleManMove_9c5122fd
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuSickleManMove_9c5122fd
 #define cpuSickleManMove_StructO cpuSickleManMove_StructO__cpuSickleManMove_9c5122fd
 #define cpuSickleManMove_StructP cpuSickleManMove_StructP__cpuSickleManMove_9c5122fd
 #define cpuSickleManMove_StructS cpuSickleManMove_StructS__cpuSickleManMove_9c5122fd
@@ -153,7 +153,7 @@ typedef struct cpuSickleManMove_StructO {
 #define cpuSickleManMove_StructU cpuSickleManMove_StructU__cpuSickleManMove_9c5122fd
 #define cpuSickleManAttackThink_StructG cpuSickleManAttackThink_StructG__cpuSickleManMove_9c5122fd
 struct cpuSickleManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-extern struct cpuSickleManAttackThink_StructG D_801BBBF0;
+extern struct cpuSickleManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -162,12 +162,12 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
-extern s32 func_8022559C();
+extern s32 battleMotionIndexOf();
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_802291FC();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRInGrab();
+extern void battleCpuPadHoldTechButtons();
 
 typedef struct cpuSickleManMove_StructT {
     u8 pad0[0x1C];
@@ -225,10 +225,10 @@ typedef struct cpuSickleManMove_StructO {
     s16 unk8;
 } cpuSickleManMove_StructO;
 
-#define GG D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define GEC (*(cpuSickleManMove_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
+#define GG gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
+#define GEC (*(cpuSickleManMove_StructU **)((u8 *)&gGameWork + 0xEC))
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
@@ -257,12 +257,12 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
     } else {
         t0 = (cpuSickleManMove_StructS *)D_801BC03C;
     }
-    if ((s32)t0 == (s32)&D_801BBBF0 + 0x44C) {
+    if ((s32)t0 == (s32)&gGameWork + 0x44C) {
         arg1 = ((cpuSickleManMove_StructU *)GG.unkDC)->unk5C->unk1C;
     } else {
         arg1 = GEC->unk5C->unk1C;
     }
-    sp27 = func_8022559C(arg1, a1);
+    sp27 = battleMotionIndexOf(arg1, a1);
     if ((arg0->unk91 == 1) && (GG.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
@@ -282,7 +282,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                     }
                     return;
                 }
-                r = (s16)func_802291FC(arg0, a1, sp34, 0x3C);
+                r = (s16)battleCpuMashRInGrab(arg0, a1, sp34, 0x3C);
                 if (r == 2) {
                     arg0->unk92 = 4;
                     return;
@@ -303,12 +303,12 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                 if (state == 1) {
                     distance = a1->unk6;
                     if ((distance >= 0x47) || ((t0->unk385 < 8) && (distance >= 0x33))) {
-                        func_802292D0(sp34, a1);
+                        battleCpuPadHoldTechButtons(sp34, a1);
                         arg0->unk91 = 1;
                         arg0->unk92 = 2;
                         return;
                     }
-                    func_80228FD0(arg0, sp34, 4);
+                    battleCpuStickSideways(arg0, sp34, 4);
                     return;
                 }
                 if (state == 2) {
@@ -319,14 +319,14 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                         arg0->unk92 = 1;
                     }
                 } else if (state == 3) {
-                    if (((a1->unk6 >= 0x64) || (t0->unk385 < 8)) && (func_80228D90(arg0, a1) != 0)) {
+                    if (((a1->unk6 >= 0x64) || (t0->unk385 < 8)) && (battleCpuFacingOpponent(arg0, a1) != 0)) {
                         B32(a1) = B32(a1) & 0xFFFC;
                         sp34->unk4 = 0x8000;
                         arg0->unk91 = 0;
                         arg0->unk98 = 0x32;
                         return;
                     }
-                    func_80228FD0(arg0, sp34, 4);
+                    battleCpuStickSideways(arg0, sp34, 4);
                 } else if (state == 4) {
                     sp3E = (s16)(battleAngleToOpponent(arg0) + sp3A) & 0x1FFF;
                     sp34->unk6 = -D_8001EB64(sp3E) * 80.0f;
@@ -379,17 +379,17 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
 #undef H30
 #undef D_8001EAD0
 #undef D_8001EB64
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8022559C
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_802291FC
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRInGrab
+#undef battleCpuPadHoldTechButtons
 #undef cpuSickleManMove_StructO
 #undef cpuSickleManMove_StructP
 #undef cpuSickleManMove_StructS
@@ -399,22 +399,22 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define D_8001EAD0 D_8001EAD0__cpuSickleManMove
 #define D_8001EB64 D_8001EB64__cpuSickleManMove
-#define D_801BBBF0 D_801BBBF0__cpuSickleManMove
+#define gGameWork gGameWork__cpuSickleManMove
 #define D_801BBC8C D_801BBC8C__cpuSickleManMove
 #define D_801BBCAC D_801BBCAC__cpuSickleManMove
 #define D_801BC03C D_801BC03C__cpuSickleManMove
 #define D_801BC3D8 D_801BC3D8__cpuSickleManMove
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define GEC (*(cpuSickleManMove_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
-#define GG D_801BBBF0
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
+#define GEC (*(cpuSickleManMove_StructU **)((u8 *)&gGameWork + 0xEC))
+#define GG gGameWork
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
-#define func_8022559C func_8022559C__cpuSickleManMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuSickleManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuSickleManMove
-#define func_80228D90 func_80228D90__cpuSickleManMove
-#define func_80228FD0 func_80228FD0__cpuSickleManMove
-#define func_802291FC func_802291FC__cpuSickleManMove
-#define func_802292D0 func_802292D0__cpuSickleManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuSickleManMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuSickleManMove
+#define battleCpuMashRInGrab battleCpuMashRInGrab__cpuSickleManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuSickleManMove
 #define cpuSickleManAttackThink_StructG cpuSickleManAttackThink_StructG__cpuSickleManMove
 #undef GG
 #undef G232
@@ -424,17 +424,17 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
 #undef H30
 #undef D_8001EAD0
 #undef D_8001EB64
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8022559C
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_802291FC
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRInGrab
+#undef battleCpuPadHoldTechButtons
 #undef cpuSickleManAttackThink_StructG
 
 struct cpuSickleManChooseAttack_Struct2 {
@@ -460,7 +460,7 @@ struct cpuSickleManChooseAttack_Struct3 {
     u8 u2D8;
     u8 u2D9;
 };
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -469,7 +469,7 @@ void cpuSickleManChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuSickleManChooseAttack_Struct3 *a1 = arg1;
     struct cpuSickleManChooseAttack_Struct2 *a2 = arg2;
     if (a2->f30 != 0) {
-        func_802294BC(a1);
+        battleCpuPickCommand8Tech(a1);
         a0->u9A = 8;
     } else if (a2->u385 < 8) {
         a1->u2D8 = 0;
@@ -509,7 +509,7 @@ void cpuSickleManAttackThinkInit(struct cpuSickleManAttackThinkInit_Struct *arg0
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuSickleManChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuSickleManAttackThink);
 }
@@ -518,10 +518,10 @@ void cpuSickleManAttackThinkInit(struct cpuSickleManAttackThinkInit_Struct *arg0
 struct cpuSickleManAttackThink_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0xA8-0x92]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
 struct cpuSickleManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
 struct cpuSickleManAttackThink_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
-extern struct cpuSickleManAttackThink_StructG D_801BBBF0;
-extern u8 func_8022B3E0[];
+extern struct cpuSickleManAttackThink_StructG gGameWork;
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038D7D4[];
-extern s32 func_8022AB58();
+extern s32 battleCpuLimbBreakChanged();
 
 void cpuSickleManAttackThink(struct cpuSickleManAttackThink_StructA *arg0, s32 arg1) {
     struct cpuSickleManAttackThink_StructB *a1;
@@ -530,23 +530,23 @@ void cpuSickleManAttackThink(struct cpuSickleManAttackThink_StructA *arg0, s32 a
     u32 v;
     s32 t;
 
-    a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuSickleManAttackThink_StructB *)D_801BC03C : (struct cpuSickleManAttackThink_StructB *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuSickleManAttackThink_StructB *)D_801BC3D8 : (struct cpuSickleManAttackThink_StructB *)D_801BC03C;
+    a1 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuSickleManAttackThink_StructB *)D_801BC03C : (struct cpuSickleManAttackThink_StructB *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuSickleManAttackThink_StructB *)D_801BC3D8 : (struct cpuSickleManAttackThink_StructB *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuSickleManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->unk30.h & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((a1->unk30.h & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D7D4;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuSickleManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         return;
@@ -566,10 +566,10 @@ void cpuSickleManAttackThink(struct cpuSickleManAttackThink_StructA *arg0, s32 a
     }
 }
 
-extern void func_8022A834(void *, void *);
+extern void battleCpuPickEvadeDir(void *, void *);
 
-void cpuSickleManChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
-    func_8022A834(arg0, arg1);
+void cpuSickleManChooseDefense(s32 arg0, struct battleCpuPickEvadeDir_Struct *arg1) {
+    battleCpuPickEvadeDir(arg0, arg1);
 }
 
 

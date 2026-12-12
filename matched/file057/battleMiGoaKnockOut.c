@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80011198(s32 arg0, void *arg1);
+extern void motionResetBlend(s32 arg0, void *arg1);
 extern void battleMiGoaKnockOutPlay();
 extern u8 D_803868C8[];
 extern u8 D_803868D8[];
@@ -31,7 +31,7 @@ void battleMiGoaKnockOut(s32 arg0, s32 arg1) {
     }
     temp_a1 = *(battleMiGoaKnockOut_Struct2 **) (arg0 + 0x5C);
     var_v0->unk392 = 0;
-    func_80011198(arg1, temp_a1);
+    motionResetBlend(arg1, temp_a1);
     if ((((u32) var_v0->unk30 << 27) >> 30) != 0 && (var_v0->unk390 == 2 || var_v0->unk390 == 2)) {
         temp_a1->unk7C = D_803868C8;
     } else {

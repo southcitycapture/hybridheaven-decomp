@@ -12,14 +12,14 @@ typedef struct obj024TriggerMain_Struct {
     u16 unk90;
 } obj024TriggerMain_Struct;
 
-s32 func_8012A630(obj024TriggerMain_Struct *arg0, f32 arg1);
-void func_80133980(u32 arg0);
+s32 objIsPlayerNear(obj024TriggerMain_Struct *arg0, f32 arg1);
+void evtFlagSet(u32 arg0);
 extern void gobjSetMidProc();
 extern void obj024TriggerDone();
 
 void obj024TriggerMain(obj024TriggerMain_Struct *arg0, s32 arg1) {
-    if (func_8012A630(arg0, (f32) (arg0->unk90 * 0xA)) != 0) {
-        func_80133980(arg0->unk38->unk14 >> 0x10);
+    if (objIsPlayerNear(arg0, (f32) (arg0->unk90 * 0xA)) != 0) {
+        evtFlagSet(arg0->unk38->unk14 >> 0x10);
         gobjSetMidProc(arg0, obj024TriggerDone);
     }
 }

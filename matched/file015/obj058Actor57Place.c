@@ -21,7 +21,7 @@ struct obj058Actor57Place_StructArg {
 
 
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8013A1B4();
+extern s32 humanoidSetNodesMotion();
 extern struct obj058Actor57Place_StructTriple D_8025211C;
 extern f32 D_80258638;
 extern f32 D_8025863C;
@@ -32,7 +32,7 @@ void obj058Actor57Place(struct obj058Actor57Place_StructArg *arg0, void **arg1) 
     ((struct obj058Actor57Place_StructOuter *) *arg1)->unk2C->unk8 = 0.0f;
     ((struct obj058Actor57Place_StructOuter *) *arg1)->unk2C->unkC = 286.100006f;
     ((struct obj058Actor57Place_StructOuter *) *arg1)->unk2C->unk12 = 0x1C00;
-    func_8013A1B4(arg1, D_8025211C, 0xFFFFFF);
+    humanoidSetNodesMotion(arg1, D_8025211C, 0xFFFFFF);
     arg0->unk90 = 0;
     gobjSetMidProc(arg0, obj058Actor57WaitCue);
 }

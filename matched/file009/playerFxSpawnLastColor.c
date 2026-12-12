@@ -1,6 +1,6 @@
 #include "common.h"
 typedef struct { s32 a[4]; } playerFxSpawnLastColor_S4;
-extern playerFxSpawnLastColor_S4 D_80164F40;
+extern playerFxSpawnLastColor_S4 gSdataModelDobjDesc;
 extern s32 D_801BBC2C;
 typedef struct { s32 a[5]; } playerFxSpawnLastColor_S5;
 extern playerFxSpawnLastColor_S5 D_801E2070;
@@ -17,9 +17,9 @@ extern playerFxSpawnLastColor_E D_801E2118[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern s32 resFindFile(u16);
-extern void *func_8012C4D0(s32, playerFxSpawnLastColor_S5, s32);
-extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void *objCreate(s32, playerFxSpawnLastColor_S5, s32);
+extern void objSetDobjKindModel(void *, s32, u16, u16);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 
 typedef struct { u8 pad[4]; f32 f4, f8, fC; s16 s10,s12,s14; u8 pad16[2]; f32 f18,f1C,f20; s32 i24; u8 pad28[8]; u32 flags; u8 pad34[0x14]; u8 b48,b49,b4A,b4B,b4C,b4D,b4E,b4F; } playerFxSpawnLastColor_StructInner;
 typedef struct { u8 pad[0x30]; playerFxSpawnLastColor_StructInner *in; } playerFxSpawnLastColor_StructMid;
@@ -32,7 +32,7 @@ s32 playerFxSpawnLastColor(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     {
         playerFxSpawnLastColor_S4 sp3C;
         playerFxSpawnLastColor_StructObj *o;
-        o = func_8012C4D0(D_801BBC2C, D_801E2070, 4);
+        o = objCreate(D_801BBC2C, D_801E2070, 4);
         if (o != NULL) {
             o->f40 = arg3;
             o->f44 = arg4;
@@ -43,7 +43,7 @@ s32 playerFxSpawnLastColor(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
             o->b90 = arg8;
             o->h3C = 0;
             o->f2C |= 0x60;
-            sp3C = D_80164F40;
+            sp3C = gSdataModelDobjDesc;
             sp3C.a[1] = D_801E2118[arg8].u10;
             dobjCreate(o, &sp3C);
             gobjCollectDobjs(o);
@@ -64,12 +64,12 @@ s32 playerFxSpawnLastColor(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
             o->m->in->b4D = D_801E2108;
             o->m->in->b4E = D_801E210C;
             o->m->in->b4F = D_801E2110;
-            func_8012C89C(o, 0, e->u2, e->u4);
+            objSetDobjKindModel(o, 0, e->u2, e->u4);
             if (D_801E2118[arg8].u6) {
                 if (arg9 & 1) {
-                    func_8012D814(o, e->u6, e->u8, 1.0f, 1);
+                    objTexAnimStartRoot(o, e->u6, e->u8, 1.0f, 1);
                 } else {
-                    func_8012D814(o, e->u6, e->u8, 1.0f, 0);
+                    objTexAnimStartRoot(o, e->u6, e->u8, 1.0f, 0);
                 }
             }
             o->m->in->i24 = e->u14;

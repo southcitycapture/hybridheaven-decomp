@@ -17,7 +17,7 @@ void savePointWaitMotion(struct savePointWaitMotion_Struct *arg0, s32 arg1) {
 
     temp = arg0->unk5C;
     if (temp->unk1C != 0x01680041) {
-        if (func_80010550(arg1, temp) != 0 &&
+        if (motionPlay(arg1, temp) != 0 &&
             D_80011140(arg1, temp, D_80216B90, 15) != 0) {
             gobjSetMidProc(arg0, savePointSaveMenuInit);
         }

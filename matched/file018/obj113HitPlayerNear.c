@@ -19,7 +19,7 @@ struct obj113HitPlayerNear_Top {
 extern f32 D_8025BF58;
 extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 s32 obj113HitPlayerNear(arg)
 struct obj113HitPlayerNear_Top *arg;

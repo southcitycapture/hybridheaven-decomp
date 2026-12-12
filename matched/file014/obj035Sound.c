@@ -5,7 +5,7 @@ struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 
 struct obj035Sound_Sub {
     u8 pad0[4];
@@ -38,6 +38,6 @@ void obj035Sound(struct obj035Sound_Obj *arg0, s32 arg1) {
     arg0->unk2C &= ~0x3C0;
     c->unk78 = 1;
     D_801BBF7C[0x10] = 0;
-    func_80020744(0x13E);
+    sndPlay2(0x13E);
     gobjSetMidProc(arg0, obj035BlendMotion11);
 }

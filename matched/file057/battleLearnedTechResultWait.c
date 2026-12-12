@@ -8,7 +8,7 @@ typedef struct battleLearnedTechResultWait_Struct {
 } battleLearnedTechResultWait_Struct;
 extern u8 D_800892B0[];
 extern const u8 D_8038CB1C[];
-extern void func_8001B204();
+extern void msgPrintf();
 
 void battleLearnedTechResultWait(battleLearnedTechResultWait_Struct *arg0, s32 arg1) {
     s8 i;
@@ -23,7 +23,7 @@ void battleLearnedTechResultWait(battleLearnedTechResultWait_Struct *arg0, s32 a
             i = 4;
             if ((t % 5) == 0) {
                 do {
-                    func_8001B204((u8)i, 0, 0, D_8038CB1C);
+                    msgPrintf((u8)i, 0, 0, D_8038CB1C);
                     dobjDestroy(((s32 *)arg1)[i + 2]);
                     i--;
                 } while (i >= 0);

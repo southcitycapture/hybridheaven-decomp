@@ -11,34 +11,34 @@ void battlePullUpStart(s32 arg0, s32 arg1) {
     battleDownEvadeRoll_Struct3 sp30;
 
     sp44 = ((battleDownAttackStart_Arg *)arg0)->unk5C;
-    if ((void *)arg0 == (void *)D_801BBBF0.unkDC) {
+    if ((void *)arg0 == (void *)gGameWork.unkDC) {
         v0 = (void *)D_801BC03C;
     } else {
         v0 = (void *)D_801BC3D8;
     }
-    if ((void *)arg0 != (void *)D_801BBBF0.unkDC) {
+    if ((void *)arg0 != (void *)gGameWork.unkDC) {
         a2 = (void *)D_801BC03C;
     } else {
         a2 = (void *)D_801BC3D8;
     }
-    if (*((u8 *)&D_801BBBF0 + 0x1031) != 0xF) {
+    if (*((u8 *)&gGameWork + 0x1031) != 0xF) {
         if ((v0->unk2 <= 0) || (v0->b != 0)) {
-            D_802233B0(arg0, arg1, a2, &D_801BBBF0);
+            D_802233B0(arg0, arg1, a2, &gGameWork);
             return;
         }
         if (v0->d == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        func_80224AC4(arg0, 0, a2, &D_801BBBF0);
+        battleFighterRotateToOpponent(arg0, 0, a2, &gGameWork);
         if ((a2->c == 0) || (a2->b != 0) || (a2->unk2 <= 0)) {
-            func_80011198(arg1, sp44);
+            motionResetBlend(arg1, sp44);
             gobjSetMidProc(arg0, battleFighterControl);
             return;
         }
-        sp30 = func_80225664(arg0, 0x019001C0);
+        sp30 = battleFighterMotionRequest(arg0, 0x019001C0);
         *(f32 *)&sp30.w[2] = (1.2f);
-        if (func_80011140(arg1, sp44, sp30, 5) != 0) {
+        if (motionBlendToAll(arg1, sp44, sp30, 5) != 0) {
             gobjSetMidProc(arg0, battlePullUpPlay);
         }
     }

@@ -7,7 +7,7 @@ typedef struct {
     f32 unk8;
     u8 pad1[0x14 - 0xC];
 } doorType32Open_Struct14;
-extern doorType32Open_Struct14 D_8018294C[];
+extern doorType32Open_Struct14 gDoorKindTable[];
 extern f32 D_80182954[];
 typedef struct {
     u8 pad0[4];
@@ -33,12 +33,12 @@ typedef struct {
     f32 unk32C;
     f32 unk330;
 } doorType32Open_StructBBF0;
-extern doorType32Open_StructBBF0 D_801BBBF0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801C2F0C(u16, void *);
-extern s32 func_801C3B5C(void);
+extern doorType32Open_StructBBF0 gGameWork;
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 playerActStart(u16, void *);
+extern s32 playerTakeReport(void);
 typedef struct {
     u8 pad0[0x30];
     doorType32Open_Struct30 *unk30;
@@ -85,30 +85,30 @@ s32 doorType32Open(doorType32Open_Struct *arg0, s32 arg1) {
     if (arg0->unk93 == 4) goto c4;
     return 1;
 c1:
-    arg0->unk24->unk30->unk4 += func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
-    arg0->unk24->unk30->unkC -= func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
-    e = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 += mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)gDoorKindTable[arg0->unk90].unk8;
+    arg0->unk24->unk30->unkC -= mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)gDoorKindTable[arg0->unk90].unk8;
+    e = &gDoorKindTable[arg0->unk90];
     arg0->unk94 = t = arg0->unk94 + (f64)e->unk8;
-    if ((f32)(u32)e->unk6 <= t && doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+    if ((f32)(u32)e->unk6 <= t && doorWalkPlayerThrough(gGameWork.unk198, gGameWork.unk1A0) != 0) {
         arg0->unk93 = 2;
         arg0->unk94 = 0.0f;
     }
     goto end;
 c2:
-    if (func_801C3B5C() == 4) {
+    if (playerTakeReport() == 4) {
         sp68.unk0 = 0x1000;
         sp68.unk4 = 0x01680041;
         sp68.unkC = 0xA;
         sp68.unk8 = 1.0f;
-        func_801C2F0C(3, &sp68);
+        playerActStart(3, &sp68);
         arg0->unk93 = 3;
         arg0->unk94 = 0.0f;
     }
     goto end;
 c3:
-    arg0->unk24->unk30->unk4 -= func_8001EB64(arg0->unk24->unk30->unk12) * (f64)*(f32 *)((u8 *)D_80182954 + arg0->unk90 * 20);
-    arg0->unk24->unk30->unkC += func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
-    e = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 -= mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)*(f32 *)((u8 *)D_80182954 + arg0->unk90 * 20);
+    arg0->unk24->unk30->unkC += mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)gDoorKindTable[arg0->unk90].unk8;
+    e = &gDoorKindTable[arg0->unk90];
     arg0->unk94 = t = arg0->unk94 + (f64)e->unk8;
     if ((f32)(u32)e->unk6 <= t) {
         arg0->unk24->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;
@@ -119,8 +119,8 @@ c3:
     goto end;
 c4:
     if (arg0->unk94++ >= 90.0f) {
-        func_8011AAF4(D_801E3994, 0x4B6, arg0, 2, 1, 0.0f, D_801BBBF0.unk328, D_801BBBF0.unk32C, D_801BBBF0.unk330, 0.0f, D_801BBBF0.unkE0->unk2C->unk4, D_801BBBF0.unkE0->unk2C->unk8 + 15.0f, D_801BBBF0.unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
-        func_801C2F0C(1, NULL);
+        camera_changeEX(D_801E3994, 0x4B6, arg0, 2, 1, 0.0f, gGameWork.unk328, gGameWork.unk32C, gGameWork.unk330, 0.0f, gGameWork.unkE0->unk2C->unk4, gGameWork.unkE0->unk2C->unk8 + 15.0f, gGameWork.unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
+        playerActStart(1, NULL);
         return 0;
     }
 end:

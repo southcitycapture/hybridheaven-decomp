@@ -32,8 +32,8 @@ typedef struct messengerMotionStep_StructArg {
 extern messengerMotionStep_Arg *D_80388728[][6];
 extern messengerMotionStep_Arg *D_80388698[][3];
 extern messengerMotionStep_Arg *D_803885D8[][8];
-extern s32 func_8012CE9C(s32, messengerCanTalk_Obj *, messengerMotionStep_Arg, s32);
-extern s32 func_80010550();
+extern s32 objMotionStep(s32, messengerCanTalk_Obj *, messengerMotionStep_Arg, s32);
+extern s32 motionPlay();
 
 s32 messengerMotionStep(messengerCanTalk_Arg *arg0, s32 arg1, u8 arg2, u8 arg3) {
     messengerCanTalk_Obj *obj;
@@ -81,23 +81,23 @@ s32 messengerMotionStep(messengerCanTalk_Arg *arg0, s32 arg1, u8 arg2, u8 arg3) 
     }
     switch (obj->unkE) {
     case 45:
-        if (func_8012CE9C(arg1, obj, *D_80388728[var_v1][arg3], var_t0) != 0) {
+        if (objMotionStep(arg1, obj, *D_80388728[var_v1][arg3], var_t0) != 0) {
             return 1;
         }
         break;
     case 47:
-        if (func_8012CE9C(arg1, obj, *D_80388698[var_v1][arg3], var_t0) != 0) {
+        if (objMotionStep(arg1, obj, *D_80388698[var_v1][arg3], var_t0) != 0) {
             return 1;
         }
         break;
     case 88:
     case 89:
     default:
-        if (func_8012CE9C(arg1, obj, *D_803885D8[var_v1][arg3], var_t0) != 0) {
+        if (objMotionStep(arg1, obj, *D_803885D8[var_v1][arg3], var_t0) != 0) {
             return 1;
         }
         break;
     }
-    func_80010550(arg1, obj);
+    motionPlay(arg1, obj);
     return 0;
 }

@@ -4,31 +4,31 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern void func_8012E584();
-extern void func_8012E654();
 extern void func_802408F0();
 extern void obj165SkipWaitStart();
 extern void obj165SpriteLoopInit();
 extern void obj165SpriteOnceInit();
+extern void objCommonAft();
+extern void objCommonPre();
 
 u32 D_802467C0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)func_802408F0,
+    (u32)objCommonAft,
 };
 
 u32 D_802467D4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj165SkipWaitStart,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj165SkipWaitStart,
+    (u32)objCommonAft,
 };
 
 u32 D_802467E8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj165SpriteOnceInit,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj165SpriteOnceInit,
+    (u32)objCommonAft,
 };
 
 u32 D_802467FC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj165SpriteLoopInit,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj165SpriteLoopInit,
+    (u32)objCommonAft,
 };
 
 u32 D_80246810[0x3] = {

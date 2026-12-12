@@ -1,12 +1,12 @@
 #include "common.h"
 #define ZP(a, b) ZP2(a, b)
 #define ZP2(a, b) a##_##b
-#define zB_77 D_801BBBF0_ctx77
-#define zB_92 D_801BBBF0
-extern u8 D_801BBBF0[];
+#define zB_77 gGameWork_ctx77
+#define zB_92 gGameWork
+extern u8 gGameWork[];
 #define ZP2(a, b) a##_##b
 #define ZP(a, b) ZP2(a, b)
-#define zB_77 D_801BBBF0_ctx77
+#define zB_77 gGameWork_ctx77
 
 
 
@@ -33,11 +33,11 @@ typedef struct messengerTalkCamera_StructGlobal {
     u8 pad0[0xE0];
     messengerTalkCamera_StructMid *mid;
 } messengerTalkCamera_StructGlobal;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_8011AAF4(u8 *, s32, s32, u8, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 camera_changeEX(u8 *, s32, s32, u8, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 randInt(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
@@ -66,7 +66,7 @@ s32 messengerTalkCamera(messengerTalkCamera_StructArg *arg0, u8 arg1) {
     count = 0;
     angle = randInt(0x20) << 8;
     dx = (player = actor->mid->pos,
-          other = ((messengerTalkCamera_StructGlobal *)&D_801BBBF0)->mid->pos,
+          other = ((messengerTalkCamera_StructGlobal *)&gGameWork)->mid->pos,
           player->x - other->x);
     dy = player->y - other->y;
     dz = player->z - other->z;
@@ -89,26 +89,26 @@ loop_3:
         var_fs1 = (f32)((f64)player->y + 15.0);
         var_fs2 = player->z;
         var_fs3 = (f32)((f64)var_fs1 - 5.0);
-        var_fs4 = (f32)(((f64)func_8001EAD0((s16)(player->angle - 0x400)) * 20.0) + (f64)var_fs0);
+        var_fs4 = (f32)(((f64)mathSinTbl13((s16)(player->angle - 0x400)) * 20.0) + (f64)var_fs0);
         v[5] = var_fs3;
-        *destZ = (f32)(((f64)func_8001EB64((s16)(actor->mid->pos->angle - 0x400)) * 20.0) + (f64)var_fs2);
-        func_8011AAF4(D_80388F60, 0x170, actor, NULL, 1, 10.0f, var_fs4, var_fs3, *destZ, 10.0f, var_fs0, var_fs1, var_fs2, 0.0f, 35.0f, -1, -1);
+        *destZ = (f32)(((f64)mathCosTbl13((s16)(actor->mid->pos->angle - 0x400)) * 20.0) + (f64)var_fs2);
+        camera_changeEX(D_80388F60, 0x170, actor, NULL, 1, 10.0f, var_fs4, var_fs3, *destZ, 10.0f, var_fs0, var_fs1, var_fs2, 0.0f, 35.0f, -1, -1);
         break;
     default:
 generic:
-        other = ((messengerTalkCamera_StructGlobal *)&D_801BBBF0)->mid->pos;
+        other = ((messengerTalkCamera_StructGlobal *)&gGameWork)->mid->pos;
         player = actor->mid->pos;
         var_fs0 = (f32)((f64)(other->x + player->x) * 0.5);
         var_fs1 = (f32)(((f64)(other->y + player->y) * 0.5) + 15.0);
         var_fs2 = (f32)((f64)(other->z + player->z) * 0.5);
-        var_fs4 = (*distancePtr * func_8001EAD0(angle)) + var_fs0;
+        var_fs4 = (*distancePtr * mathSinTbl13(angle)) + var_fs0;
         v[5] = (f32)((f64)((f32)randInt(0xA) + var_fs1) - 5.0);
-        *destZ = (*distancePtr * func_8001EB64(angle)) + var_fs2;
+        *destZ = (*distancePtr * mathCosTbl13(angle)) + var_fs2;
         break;
     }
-    if (func_8010843C(var_fs0, var_fs1, var_fs2, var_fs4, v[5], *destZ) == 0) {
+    if (colLineTest(var_fs0, var_fs1, var_fs2, var_fs4, v[5], *destZ) == 0) {
         f32 radius = 10.0f;
-        func_8011AAF4(D_80388FA0, 0x181, actor, NULL, 1, radius, var_fs4, v[5], *destZ, radius, var_fs0, var_fs1, var_fs2, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80388FA0, 0x181, actor, NULL, 1, radius, var_fs4, v[5], *destZ, radius, var_fs0, var_fs1, var_fs2, 0.0f, 35.0f, -1, -1);
         return 1;
     }
     if ((angle += 0x200, ++count) < 0xA) {

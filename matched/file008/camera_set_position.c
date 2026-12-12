@@ -28,7 +28,7 @@ typedef struct camChangeFinishInstant_Struct {
     u8 unk2B4;
     u8 unk2B5;
 } camChangeFinishInstant_Struct;
-extern camChangeFinishInstant_Struct D_801BBBF0;
+extern camChangeFinishInstant_Struct gGameWork;
 typedef struct camGetViewAngles_Inner {
     u8 pad0[0x30];
     f32 unk30;
@@ -44,8 +44,8 @@ typedef struct camGetViewAngles_Outer {
 } camGetViewAngles_Outer;
 extern f32 D_8002FC20(f32);
 
-#define ROOT ((camGetViewAngles_Outer *) D_801BBBF0.unkE8)
-#define F(off) (*(f32 *)((u8 *)&D_801BBBF0 + arg0 * 4 + (off)))
+#define ROOT ((camGetViewAngles_Outer *) gGameWork.unkE8)
+#define F(off) (*(f32 *)((u8 *)&gGameWork + arg0 * 4 + (off)))
 #define DX (F(0x2E4) - F(0x2BC))
 #define DY (F(0x2F0) - F(0x2C8))
 #define DZ (F(0x2FC) - F(0x2D4))

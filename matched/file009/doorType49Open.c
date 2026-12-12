@@ -10,16 +10,16 @@ struct doorType49Open_Struct {
     u8 unk90; u8 unk91; u8 pad92; u8 unk93; f32 unk94; s32 unk98;
 };
 extern s32 doorIsPlayerTarget(void *);
-extern void func_801C3B7C(s32);
+extern void playerSetContactObj(s32);
 
 s32 doorType49Open(struct doorType49Open_Struct *arg0, s32 arg1) {
     doorType32Open_Struct14 *e;
     f32 t;
 
-    if (func_80133A24(0x7F) != 0) {
+    if (evtFlagTest(0x7F) != 0) {
         doorSetKind(arg0, 0x2A);
         arg0->unk91 = 0;
-        arg0->unk98 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295A + arg0->unk90 * 0x14));
+        arg0->unk98 = kindGetAddr(arg0->unk36, *(u16 *)(D_8018295A + arg0->unk90 * 0x14));
         return 0;
     }
     if (arg0->unk93 == 0) goto c0;
@@ -29,16 +29,16 @@ s32 doorType49Open(struct doorType49Open_Struct *arg0, s32 arg1) {
     goto c3;
 c0:
     if (doorIsPlayerTarget(arg0) != 0) {
-        func_801C3B7C(0);
+        playerSetContactObj(0);
         arg0->unk93 = 1;
         arg0->unk94 = 0.0f;
         sndPlay(0x122);
     }
     goto end;
 c1:
-    arg0->unk24->unk30->unk4 += (f64)func_8001EB64(arg0->unk24->unk30->unk12) * D_8018294C[arg0->unk90].unk8;
-    arg0->unk24->unk30->unkC -= (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * D_8018294C[arg0->unk90].unk8;
-    e = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 += (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * gDoorKindTable[arg0->unk90].unk8;
+    arg0->unk24->unk30->unkC -= (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * gDoorKindTable[arg0->unk90].unk8;
+    e = &gDoorKindTable[arg0->unk90];
     t = (f64)arg0->unk94 + (f64)e->unk8;
     arg0->unk94 = t;
     if ((f32)e->unk6 <= t) {
@@ -48,16 +48,16 @@ c1:
     goto end;
 c2:
     if (doorIsPlayerTarget(arg0) != 0) {
-        func_801C3B7C(0);
+        playerSetContactObj(0);
         arg0->unk93 = 3;
         arg0->unk94 = 0.0f;
         sndPlay(0x122);
     }
     goto end;
 c3:
-    arg0->unk24->unk30->unk4 -= (f64)func_8001EB64(arg0->unk24->unk30->unk12) * *(f32 *)((u8 *)D_80182954 + arg0->unk90 * 20);
-    arg0->unk24->unk30->unkC += (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * D_8018294C[arg0->unk90].unk8;
-    e = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 -= (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * *(f32 *)((u8 *)D_80182954 + arg0->unk90 * 20);
+    arg0->unk24->unk30->unkC += (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * gDoorKindTable[arg0->unk90].unk8;
+    e = &gDoorKindTable[arg0->unk90];
     t = (f64)arg0->unk94 + (f64)e->unk8;
     arg0->unk94 = t;
     if ((f32)e->unk6 <= t) {

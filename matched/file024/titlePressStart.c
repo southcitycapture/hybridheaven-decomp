@@ -1,7 +1,7 @@
 #include "context.h"
 extern s32 gTitleLogoObj;
 extern void gobjSetMidProc(s32, void *);
-extern void func_8001B204();
+extern void msgPrintf();
 extern s32 titlePadPressed();
 
 extern void sndPlay(s32);
@@ -20,7 +20,7 @@ void titlePressStart(struct titlePressStart_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     if (titlePadPressed() & 0xB000) {
-        func_8001B204(0, 0x7D0, 0xA2, D_801CEB9C, 4);
+        msgPrintf(0, 0x7D0, 0xA2, D_801CEB9C, 4);
         gobjSetMidProc(gTitleLogoObj, (void *) titleLogoSlideUp);
         gobjSetMidProc((s32) arg0, (void *) titleMenuOpen);
         arg0->unk3C = 0x1E;

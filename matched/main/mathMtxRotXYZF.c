@@ -1,6 +1,6 @@
 #include "common.h"
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 
 
 void mathMtxRotXYZF(f32 arg0[4][4], s16 arg1, s16 arg2, s16 arg3) {
@@ -12,13 +12,13 @@ void mathMtxRotXYZF(f32 arg0[4][4], s16 arg1, s16 arg2, s16 arg3) {
     f32 cz;
     f32 (*m)[4];
 
-    sx = func_8001EAD0(arg1);
-    cx = func_8001EB64(arg1);
-    sy = func_8001EAD0(arg2);
+    sx = mathSinTbl13(arg1);
+    cx = mathCosTbl13(arg1);
+    sy = mathSinTbl13(arg2);
     cz = sx * sz;
-    cy = func_8001EB64(arg2);
-    sz = func_8001EAD0(arg3);
-    cz = func_8001EB64(arg3);
+    cy = mathCosTbl13(arg2);
+    sz = mathSinTbl13(arg3);
+    cz = mathCosTbl13(arg3);
     m = arg0;
     m[0][0] = cy * cz;
     m[0][1] = sx * cz * sy + cx * sz;

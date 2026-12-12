@@ -204,7 +204,7 @@ extern void D_8038C158(void);
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 demoCopyTask(s32, void *);
 extern void demoTimerStop(s32, s32);
 extern s32 demoSyncSet(s32, void *);
@@ -717,12 +717,12 @@ s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_8038D88C);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x263, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x267, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x263, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x267, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x267, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x263, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x267, 0);
     for (i = 0; i < 12; i++) {
-        func_8012C89C(D_8038D8CC, i + 4, 0x445, 0);
+        objSetDobjKindModel(D_8038D8CC, i + 4, 0x445, 0);
     }
     P->unk0[0]->unk30->unk4 = -49.0f;
     P->unk0[0]->unk30->unk8 = 0.0f;

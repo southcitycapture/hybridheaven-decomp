@@ -6,7 +6,7 @@ extern void battleListThrowTechs();
 extern void battleListReversalTechs();
 extern void battleListDownAttackTechs();
 extern void battleListHoldTechs(void *);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -19,7 +19,7 @@ void battleBuildTechList(battleBuildTechList_Arg0 *arg0) {
     u8 *var_v0;
     u32 temp_v1;
 
-    if ((u32) arg0 == (u32) &D_801BBBF0 + 0x44C) {
+    if ((u32) arg0 == (u32) &gGameWork + 0x44C) {
         var_v0 = &D_801BC3D8;
     } else {
         var_v0 = &D_801BC03C;

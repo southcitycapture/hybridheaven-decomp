@@ -21,7 +21,7 @@ typedef struct demoFadeBoardMain_Struct {
 } demoFadeBoardMain_Struct;
 
 extern s32 mainIsHiRes(f32);
-extern s32 func_801302CC(f32);
+extern s32 gfxIsHiResVariant1(f32);
 extern demoFadeBoardMain_StructGfx *D_801DA2AC;
 extern demoFadeBoardMain_StructGfx gDemoFadeBoardGfx[];
 
@@ -58,7 +58,7 @@ void demoFadeBoardMain(demoFadeBoardMain_Struct *arg0, s32 arg1) {
         GFX01(0xE3001402, 0xC00);
         GFX10(0xE3001001, 0);
         if (mainIsHiRes(max) != 0) {
-            if (func_801302CC(max) != 0) {
+            if (gfxIsHiResVariant1(max) != 0) {
                 GFX01(0xED080168, 0x980618);
             } else {
                 GFX01(0xED080040, 0x980740);

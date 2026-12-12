@@ -28,10 +28,10 @@ typedef struct battleMgrStepMain_Struct {
 void battleMgrStepMain(u8 *arg0, s32 arg1) {
     battleMgrStepMain_Struct *temp_v0;
 
-    if (D_801BBBF0[0x1031] == 0xF) {
-        D_801BBBF0[0x1031] = 5;
+    if (gGameWork[0x1031] == 0xF) {
+        gGameWork[0x1031] = 5;
     }
-    func_8021B790();
+    battleUpdateFighterDistance();
     battleCalcDelayRate(D_801BC03C);
     battleCalcDelayRate(D_801BC3D8);
     battleUpdatePartBreakTimers(D_801BC03C);
@@ -50,28 +50,28 @@ void battleMgrStepMain(u8 *arg0, s32 arg1) {
     battleUpdatePoison(D_801BC3D8);
     battleUpdateStunTimer(D_801BC03C);
     battleUpdateStunTimer(D_801BC3D8);
-    if (*(s16 *)&D_801BBBF0[0x44E] <= 0 || *(s16 *)&D_801BBBF0[0x7EA] <= 0) {
-        if (*(s16 *)&D_801BBBF0[0x44E] <= 0) {
-            D_801BBBF0[0x744] = 5;
-            *(u16 *)&D_801BBBF0[0x4EA] = 0xFFFF;
+    if (*(s16 *)&gGameWork[0x44E] <= 0 || *(s16 *)&gGameWork[0x7EA] <= 0) {
+        if (*(s16 *)&gGameWork[0x44E] <= 0) {
+            gGameWork[0x744] = 5;
+            *(u16 *)&gGameWork[0x4EA] = 0xFFFF;
         } else {
-            D_801BBBF0[0xAE0] = 5;
-            *(u16 *)&D_801BBBF0[0x886] = 0xFFFF;
+            gGameWork[0xAE0] = 5;
+            *(u16 *)&gGameWork[0x886] = 0xFFFF;
         }
         arg0[0xAE] = 1;
-        D_801BBBF0[0x1031] = 8;
+        gGameWork[0x1031] = 8;
         gobjSetMidProc(arg0, battleMgrJudgeKo);
         return;
     }
-    if (D_801BBBF0[0x1031] == 6) {
+    if (gGameWork[0x1031] == 6) {
         gobjSetMidProc(arg0, battleMgrStepSelect);
         return;
     }
-    if ((*(u16 *)&D_80089474[4] & 0x1000) && *(u16 *)&D_801BBBF0[0x2C] != 0xA && *(u16 *)&D_801BBBF0[0x2C] != 0xB && *(u16 *)&D_801BBBF0[0x2C] != 0xF && gameFlag1ASet() == 0) {
+    if ((*(u16 *)&D_80089474[4] & 0x1000) && *(u16 *)&gGameWork[0x2C] != 0xA && *(u16 *)&gGameWork[0x2C] != 0xB && *(u16 *)&gGameWork[0x2C] != 0xF && gameFlag1ASet() == 0) {
         temp_v0 = (battleMgrStepMain_Struct *)gobjCreateChild(arg0, D_80389AE8);
         temp_v0->unkA4 = (s32)arg0;
         temp_v0->unk94 = 0;
-        D_801BBBF0[0x1031] = 0xF;
+        gGameWork[0x1031] = 0xF;
         gobjSetMidProc(arg0, battleMgrPaused);
     }
 }

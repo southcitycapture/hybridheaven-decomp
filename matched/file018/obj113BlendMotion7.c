@@ -18,8 +18,8 @@ extern struct obj113WaitFlag140_Cfg D_80258DB0;
 extern s32 D_80242714(void *);
 extern void D_80243B94();
 extern void obj113BlendMotion12();
-extern s32 func_8012A564(void *, f32);
-extern s32 func_8012A94C(void *, s32);
+extern s32 objPlayerWithinXZ(void *, f32);
+extern s32 objTurnToPlayer(void *, s32);
 extern void obj113Motion();
 
 void obj113BlendMotion7(struct obj113BlendMotion7_Struct *arg0, s32 arg1) {
@@ -29,8 +29,8 @@ void obj113BlendMotion7(struct obj113BlendMotion7_Struct *arg0, s32 arg1) {
     s32 flags;
     s32 done;
 
-    if (obj113HitPlayerNear() == 0 && D_80242714(arg0) == 0 && func_8012CE9C(arg1, sp2C, D_80258DB0, 10) == 0) {
-        func_80010550(arg1, *pp);
+    if (obj113HitPlayerNear() == 0 && D_80242714(arg0) == 0 && objMotionStep(arg1, sp2C, D_80258DB0, 10) == 0) {
+        motionPlay(arg1, *pp);
         done = arg0->unk94-- == 0;
         if (done) {
             (*pp)->unk78 = 1;
@@ -48,14 +48,14 @@ void obj113BlendMotion7(struct obj113BlendMotion7_Struct *arg0, s32 arg1) {
             gobjSetMidProc(arg0, D_80243B94);
             return;
         }
-        if (func_8012A564(arg0, 72.0f) != 0) {
+        if (objPlayerWithinXZ(arg0, 72.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk94 = 1;
             c = arg0->unk24->unk2C;
-            func_80127430(c->unk4, c->unk8, c->unkC, 0x66D, 1.20000005f, 1.0f);
+            sndPlayPositional(c->unk4, c->unk8, c->unkC, 0x66D, 1.20000005f, 1.0f);
             gobjSetMidProc(arg0, obj113Motion);
             return;
         }
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
 }

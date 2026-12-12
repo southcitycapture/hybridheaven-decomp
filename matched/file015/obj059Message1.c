@@ -1,10 +1,10 @@
 #include "context.h"
 void gobjSetMidProc(s32, void *);
-void func_800179B0(void *);
+void msgStart(void *);
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C3044();
 
-extern void func_800208C4(s32);
+extern void sndPlayMusic(s32);
 extern u8 D_80252A84[];
 extern void obj059WaitPlayerAct();
 
@@ -25,8 +25,8 @@ void obj059Message1(s32 arg0, s32 arg1) {
         sp18.d = 0x14;
         sp18.c = 1.0f;
         func_801C2F0C(3, (s16 *)&sp18);
-        func_800179B0(D_80252A84);
-        func_800208C4(0x7C);
+        msgStart(D_80252A84);
+        sndPlayMusic(0x7C);
         gobjSetMidProc(arg0, (void *)obj059WaitPlayerAct);
     }
 }

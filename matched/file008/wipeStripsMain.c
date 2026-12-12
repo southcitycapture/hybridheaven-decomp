@@ -25,8 +25,8 @@ typedef struct wipeStripsMain_Struct {
     s16 unk96;
 } wipeStripsMain_Struct;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void wipeStripsMain(wipeStripsMain_Struct *arg0, wipeStripsMain_StructC **arg1) {
     f64 d;
@@ -46,17 +46,17 @@ void wipeStripsMain(wipeStripsMain_Struct *arg0, wipeStripsMain_StructC **arg1) 
             (*p)->unk30->unk4B = arg0->unk94 * 2;
             d = (f64)(a / 38);
             t = (s32)(d + d);
-            r = func_8001EAD0(t);
+            r = mathSinTbl13(t);
             (*p)->unk30->unk4 = (f64)(*p)->unk30->unk4 + (f64)r;
-            r = func_8001EB64(t);
+            r = mathCosTbl13(t);
             (*p)->unk30->unk8 = (f64)(*p)->unk30->unk8 + (f64)r;
             k = (s32)(d * 1.5);
             (*p)->unk30->unkC = (*p)->unk30->unkC + 1.0f;
-            r = func_8001EAD0(k) * 56.0f;
+            r = mathSinTbl13(k) * 56.0f;
             (*p)->unk30->unk10 = (f64)(*p)->unk30->unk10 + (f64)r;
-            r = func_8001EB64(k) * 56.0f;
+            r = mathCosTbl13(k) * 56.0f;
             (*p)->unk30->unk12 = (f64)(*p)->unk30->unk12 + (f64)r;
-            r = func_8001EB64(k) * 56.0f;
+            r = mathCosTbl13(k) * 56.0f;
             (*p)->unk30->unk14 = (f64)(*p)->unk30->unk14 + (f64)r;
             i++;
             p++;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void camFixChaseSmoothSwitch(s32 arg0, s32 arg1);
 extern void camGetViewAngles(s16 *, s16 *);
 extern void camGetRoll(s16 *);
@@ -51,9 +51,9 @@ typedef struct cam_fix_chase_main_Struct {
     f32 f304;
 } cam_fix_chase_main_Struct;
 
-#define G ((cam_fix_chase_main_Struct *)D_801BBBF0)
+#define G ((cam_fix_chase_main_Struct *)gGameWork)
 /* second view of the same data, used for the translation reads; the (u32) is needed to match */
-#define H ((cam_fix_chase_main_Struct *)(u32)D_801BBBF0)
+#define H ((cam_fix_chase_main_Struct *)(u32)gGameWork)
 #define VEC3F_SET(dx, dy, dz, x, y, z) \
     do {                               \
         dx = x;                        \

@@ -35,9 +35,9 @@ typedef struct cpuJerryAttackThink_G {
     u8 pad1[0xAB0];
     f32 unkB90;
 } cpuJerryAttackThink_G;
-extern u8 D_801BBBF0[];
-extern u8 func_8022B3E0[];
-extern s32 func_8022AB58();
+extern u8 gGameWork[];
+extern u8 battleCpuThinkCommitAtMain[];
+extern s32 battleCpuLimbBreakChanged();
 
 extern s32 cpuJerryChooseAttack();
 extern void gobjSetMidProc(void *, s32);
@@ -48,7 +48,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
   u32 t;
   u32 f;
   ;
-  if (arg0->unkC == ((cpuJerryAttackThink_G *) D_801BBBF0)->unkDC)
+  if (arg0->unkC == ((cpuJerryAttackThink_G *) gGameWork)->unkDC)
   {
     a1 = (cpuJerryAttackThink_A *) (&D_801BC03C);
   }
@@ -56,7 +56,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
   {
     a1 = (cpuJerryAttackThink_A *) (&D_801BC3D8);
   }
-  if (arg0->unkC == ((cpuJerryAttackThink_G *) D_801BBBF0)->unkDC)
+  if (arg0->unkC == ((cpuJerryAttackThink_G *) gGameWork)->unkDC)
   {
     a2 = (cpuJerryAttackThink_B *) (&D_801BC3D8);
   }
@@ -70,15 +70,15 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     arg0->unkA8 = 0;
     return;
   }
-  if (((a1->unk30 & 7) != 0) || (D_801BBBF0[0x1031] == 6))
+  if (((a1->unk30 & 7) != 0) || (gGameWork[0x1031] == 6))
   {
     arg0->unkA8 = 1;
     return;
   }
-  if (D_801BBBF0[0x1031] == 7)
+  if (gGameWork[0x1031] == 7)
   {
     arg0->unkB0 = (s32) cpuJerryAttackThink;
-    gobjSetMidProc((s32) arg0, func_8022B3E0);
+    gobjSetMidProc((s32) arg0, battleCpuThinkCommitAtMain);
     return;
   }
   if (((a1->unk2 < (a1->unk0 / 5)) && (arg0->unkA0 != 0)) && (!(arg0->unk9A & 0x20)))
@@ -86,7 +86,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     cpuJerryChooseAttack();
     return;
   }
-  if (func_8022AB58(arg0, a1, a2) != 0)
+  if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0)
   {
     arg0->unk91 = 0;
     cpuJerryChooseAttack();
@@ -98,7 +98,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     cpuJerryChooseAttack();
     return;
   }
-  if (((cpuJerryAttackThink_G *) D_801BBBF0)->unkB90 > 20.0f)
+  if (((cpuJerryAttackThink_G *) gGameWork)->unkB90 > 20.0f)
   {
     if (arg0->unk9A == 0)
     {
@@ -107,7 +107,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
       return;
     }
   }
-  if (((cpuJerryAttackThink_G *) D_801BBBF0)->unkB90 <= 15.0f)
+  if (((cpuJerryAttackThink_G *) gGameWork)->unkB90 <= 15.0f)
   {
     if (arg0->unk9A & 0x100)
     {

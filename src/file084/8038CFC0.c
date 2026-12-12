@@ -2,37 +2,37 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuPigManMoveInit();
 extern void cpuPigManAttackThinkInit();
-u32 D_8038DC10[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuPigManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuPigManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DC10[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuPigManMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuPigManAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuPigManMove();
 
 void cpuPigManMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuPigManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuPigManMove
+#define gGameWork gGameWork__cpuPigManMove
 #define D_801BBC8C D_801BBC8C__cpuPigManMove
 #define D_801BBCAC D_801BBCAC__cpuPigManMove
 #define D_801BC03C D_801BC03C__cpuPigManMove
 #define D_801BC3D8 D_801BC3D8__cpuPigManMove
-#define func_8001EAD0 func_8001EAD0__cpuPigManMove
-#define func_8001EB64 func_8001EB64__cpuPigManMove
-#define func_8001EF38 func_8001EF38__cpuPigManMove
-#define func_8022559C func_8022559C__cpuPigManMove
+#define mathSinTbl13 mathSinTbl13__cpuPigManMove
+#define mathCosTbl13 mathCosTbl13__cpuPigManMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuPigManMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuPigManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuPigManMove
-#define func_80228D90 func_80228D90__cpuPigManMove
-#define func_80228E5C func_80228E5C__cpuPigManMove
-#define func_80229260 func_80229260__cpuPigManMove
-#define func_802292D0 func_802292D0__cpuPigManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuPigManMove
+#define battleCpuStickBackThenForward battleCpuStickBackThenForward__cpuPigManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuPigManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuPigManMove
 #define cpuPigManAttackThink_StructG cpuPigManAttackThink_StructG__cpuPigManMove
 struct cpuPigManAttackThink_StructG {
     u8 pad0[0xDC];
@@ -42,7 +42,7 @@ struct cpuPigManAttackThink_StructG {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuPigManAttackThink_StructG D_801BBBF0;
+extern struct cpuPigManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 
@@ -115,7 +115,7 @@ struct cpuPigManMove_StructC {
     s16 unk8;
 };
 
-#define G0 (*(struct cpuPigManMove_StructG *)&D_801BBBF0)
+#define G0 (*(struct cpuPigManMove_StructG *)&gGameWork)
 #define U16_30(p) (*(u16 *)((u8 *)(p) + 0x30))
 struct cpuPigManMove_Bits38 {
     u32 f38_0:1;
@@ -128,18 +128,18 @@ struct cpuPigManMove_Bits38 {
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8022559C(s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 battleMotionIndexOf(s32);
 extern s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90(void *);
-extern void func_80228E5C(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent(void *);
+extern void battleCpuStickBackThenForward(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 #undef BF38
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
@@ -147,30 +147,30 @@ extern void func_802292D0(void *, void *);
 #undef G0
 #undef U16_30
 #undef U8_32
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228E5C
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickBackThenForward
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuPigManAttackThink_StructG
-#define D_801BBBF0 D_801BBBF0__cpuPigManMove_53656a1d
+#define gGameWork gGameWork__cpuPigManMove_53656a1d
 #define D_801BBC8C D_801BBC8C__cpuPigManMove_53656a1d
 #define D_801BBCAC D_801BBCAC__cpuPigManMove_53656a1d
 #define D_801BC03C D_801BC03C__cpuPigManMove_53656a1d
 #define D_801BC3D8 D_801BC3D8__cpuPigManMove_53656a1d
-#define func_8001EAD0 func_8001EAD0__cpuPigManMove_53656a1d
-#define func_8001EB64 func_8001EB64__cpuPigManMove_53656a1d
-#define func_8001EF38 func_8001EF38__cpuPigManMove_53656a1d
-#define func_8022559C func_8022559C__cpuPigManMove_53656a1d
+#define mathSinTbl13 mathSinTbl13__cpuPigManMove_53656a1d
+#define mathCosTbl13 mathCosTbl13__cpuPigManMove_53656a1d
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuPigManMove_53656a1d
+#define battleMotionIndexOf battleMotionIndexOf__cpuPigManMove_53656a1d
 #define battleAngleToOpponent battleAngleToOpponent__cpuPigManMove_53656a1d
-#define func_80228D90 func_80228D90__cpuPigManMove_53656a1d
-#define func_80228E5C func_80228E5C__cpuPigManMove_53656a1d
-#define func_80229260 func_80229260__cpuPigManMove_53656a1d
-#define func_802292D0 func_802292D0__cpuPigManMove_53656a1d
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuPigManMove_53656a1d
+#define battleCpuStickBackThenForward battleCpuStickBackThenForward__cpuPigManMove_53656a1d
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuPigManMove_53656a1d
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuPigManMove_53656a1d
 #define cpuPigManMove_Bits38 cpuPigManMove_Bits38__cpuPigManMove_53656a1d
 #define cpuPigManMove_StructAA cpuPigManMove_StructAA__cpuPigManMove_53656a1d
 #define cpuPigManMove_StructB cpuPigManMove_StructB__cpuPigManMove_53656a1d
@@ -188,7 +188,7 @@ struct cpuPigManAttackThink_StructG {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuPigManAttackThink_StructG D_801BBBF0;
+extern struct cpuPigManAttackThink_StructG gGameWork;
 
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
@@ -215,24 +215,24 @@ struct cpuPigManMove_StructB {
     s16 unk312; u8 pad6[0x328 - 0x314]; u8 unk328; u8 unk329; s16 unk32A;
 };
 struct cpuPigManMove_StructC { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6; s16 unk8; };
-#define G0 (*(struct cpuPigManMove_StructG *)&D_801BBBF0)
+#define G0 (*(struct cpuPigManMove_StructG *)&gGameWork)
 #define U16_30(p) (*(u16 *)((u8 *)(p) + 0x30))
 struct cpuPigManMove_Bits38 { u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 f38_4:28; };
 #define BF38(p) ((struct cpuPigManMove_Bits38 *)((u8 *)(p) + 0x38))
 #define U8_32(p) (((u8 *)(p))[0x32])
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8022559C(s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 battleMotionIndexOf(s32);
 extern s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90(void *);
-extern void func_80228E5C(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent(void *);
+extern void battleCpuStickBackThenForward(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons();
 #undef BF38
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
@@ -240,15 +240,15 @@ extern void func_802292D0();
 #undef G0
 #undef U16_30
 #undef U8_32
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228E5C
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickBackThenForward
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuPigManMove_StructAA
 #undef cpuPigManMove_StructB
 #undef cpuPigManMove_StructC
@@ -257,20 +257,20 @@ extern void func_802292D0();
 #undef cpuPigManMove_StructP
 #undef cpuPigManMove_StructQ
 #undef cpuPigManAttackThink_StructG
-#define D_801BBBF0 D_801BBBF0__cpuPigManMove_93f2cda0
+#define gGameWork gGameWork__cpuPigManMove_93f2cda0
 #define D_801BBC8C D_801BBC8C__cpuPigManMove_93f2cda0
 #define D_801BBCAC D_801BBCAC__cpuPigManMove_93f2cda0
 #define D_801BC03C D_801BC03C__cpuPigManMove_93f2cda0
 #define D_801BC3D8 D_801BC3D8__cpuPigManMove_93f2cda0
-#define func_8001EAD0 func_8001EAD0__cpuPigManMove_93f2cda0
-#define func_8001EB64 func_8001EB64__cpuPigManMove_93f2cda0
-#define func_8001EF38 func_8001EF38__cpuPigManMove_93f2cda0
-#define func_8022559C func_8022559C__cpuPigManMove_93f2cda0
+#define mathSinTbl13 mathSinTbl13__cpuPigManMove_93f2cda0
+#define mathCosTbl13 mathCosTbl13__cpuPigManMove_93f2cda0
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuPigManMove_93f2cda0
+#define battleMotionIndexOf battleMotionIndexOf__cpuPigManMove_93f2cda0
 #define battleAngleToOpponent battleAngleToOpponent__cpuPigManMove_93f2cda0
-#define func_80228D90 func_80228D90__cpuPigManMove_93f2cda0
-#define func_80228E5C func_80228E5C__cpuPigManMove_93f2cda0
-#define func_80229260 func_80229260__cpuPigManMove_93f2cda0
-#define func_802292D0 func_802292D0__cpuPigManMove_93f2cda0
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuPigManMove_93f2cda0
+#define battleCpuStickBackThenForward battleCpuStickBackThenForward__cpuPigManMove_93f2cda0
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuPigManMove_93f2cda0
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuPigManMove_93f2cda0
 #define cpuPigManMove_StructAA cpuPigManMove_StructAA__cpuPigManMove_93f2cda0
 #define cpuPigManMove_StructB cpuPigManMove_StructB__cpuPigManMove_93f2cda0
 #define cpuPigManMove_StructC cpuPigManMove_StructC__cpuPigManMove_93f2cda0
@@ -287,7 +287,7 @@ struct cpuPigManAttackThink_StructG {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuPigManAttackThink_StructG D_801BBBF0;
+extern struct cpuPigManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 
@@ -314,22 +314,22 @@ struct cpuPigManMove_StructB {
     s16 unk312; u8 pad6[0x328 - 0x314]; u8 unk328; u8 unk329; s16 unk32A;
 };
 struct cpuPigManMove_StructC { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6; s16 unk8; };
-#define G0 (*(struct cpuPigManMove_StructG *)&D_801BBBF0)
+#define G0 (*(struct cpuPigManMove_StructG *)&gGameWork)
 #define U16_30(p) (*(u16 *)((u8 *)(p) + 0x30))
 struct cpuPigManMove_StructBits38 { u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 f38_4:28; };
 #define BF38(p) ((struct cpuPigManMove_StructBits38 *)((u8 *)(p) + 0x38))
 #define U8_32(p) (((u8 *)(p))[0x32])
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8022559C();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 battleMotionIndexOf();
 extern s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90(void *);
-extern void func_80228E5C(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent(void *);
+extern void battleCpuStickBackThenForward(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons();
 void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
     s16 temp_a1;
     s16 sp3C;
@@ -342,19 +342,19 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
     s32 ent;
     s32 arg;
     s32 a0;
-    ent = D_801BBBF0.unkDC;
+    ent = gGameWork.unkDC;
     sp3C = (s16)(0x2800 - G0.unk232) & 0x1FFF;
     if (ent == (s32)arg0->unkC->unkC) { sp38 = (void *)D_801BBC8C; } else { sp38 = (void *)D_801BBCAC; }
     if (ent == (s32)arg0->unkC->unkC) { var_a1 = (void *)&D_801BC03C; } else { var_a1 = (void *)D_801BC3D8; }
     if (ent == (s32)arg0->unkC->unkC) { var_t1 = (void *)D_801BC3D8; } else { var_t1 = (void *)&D_801BC03C; }
-    if ((s32)var_t1 == (s32)&D_801BBBF0 + 0x44C) { v = ((struct cpuPigManMove_StructP *)ent)->unk5C->unk1C; } else { v = G0.unkEC->unk5C->unk1C; }
-    sp2B = func_8022559C(v, var_a1);
-    if (arg0->unk91 == 1) { if (D_801BBBF0.unk1031 == 7) { arg0->unk91 = 2; } }
+    if ((s32)var_t1 == (s32)&gGameWork + 0x44C) { v = ((struct cpuPigManMove_StructP *)ent)->unk5C->unk1C; } else { v = G0.unkEC->unk5C->unk1C; }
+    sp2B = battleMotionIndexOf(v, var_a1);
+    if (arg0->unk91 == 1) { if (gGameWork.unk1031 == 7) { arg0->unk91 = 2; } }
     if (var_a1->f30_9 == 0) { return; }
     if (var_a1->f30_3 == 1) { return; }
     if (G0.unk1031 != 5) { return; }
     if (U16_30(var_a1) & 7) { return; }
-    if (func_80229260(arg0, var_a1, sp38, 10) != 0) { return; }
+    if (battleCpuMashRWhenGrabbed(arg0, var_a1, sp38, 10) != 0) { return; }
     if (G0.unkB90 < 15.0 || arg0->unk95 == 1) {
         if (arg0->unk95 == 0) { arg0->unk95 = 1; arg0->unk92 = 1; return; }
         if (G0.unkB90 > 20.0) { arg0->unk95 = arg0->unk92 = 0; return; }
@@ -373,9 +373,9 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
                     arg0->unk92 = 5;
                     return;
                 }
-                func_802292D0(sp38); arg0->unk91 = 1; arg0->unk92 = 2; return;
+                battleCpuPadHoldTechButtons(sp38); arg0->unk91 = 1; arg0->unk92 = 2; return;
             }
-            func_80228E5C(arg0, sp38, 4);
+            battleCpuStickBackThenForward(arg0, sp38, 4);
         } else if (arg0->unk92 == 2) {
             if ((var_a1->unk38 >> 31) != 0) { arg0->unk92 = 4; }
             if ((U8_32(var_a1) & 3) == 2U) { arg0->unk92 = 4; }
@@ -388,17 +388,17 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
             if (BF38(var_a1)->f38_1 == 0 && BF38(var_a1)->f38_0 == 0) { arg0->unk92 = 1; }
         } else if (arg0->unk92 == 4) {
             if (var_a1->unk6 >= 100) {
-                if (func_80228D90(arg0) != 0) {
+                if (battleCpuFacingOpponent(arg0) != 0) {
                     U8_32(var_a1) &= 0xFFFC; sp38->unk4 = 0x8000; arg0->unk91 = 0; arg0->unk98++; return;
                 }
             }
-            func_80228E5C(arg0, sp38, 4);
+            battleCpuStickBackThenForward(arg0, sp38, 4);
         } else if (arg0->unk92 == 5) {
             arg0->unk90++;
             var_a1->unk328 = 3;
             var_a1->unk329 = 0;
-            sp24 = (f64)(func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
-            var_a1->unk32A = (s16)(func_8001EF38(sp24, (f64)(func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - sp3C) & 0x1FFF;
+            sp24 = (f64)(mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
+            var_a1->unk32A = (s16)(mathAtan2Tbl13(sp24, (f64)(mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - sp3C) & 0x1FFF;
             a0 = BF38(var_a1)->f38_0;
             if (a0 != 0 && BF38(var_a1)->f38_3) { arg0->unk92 = 4; a0 = BF38(var_a1)->f38_0; }
             if (a0 == 0) { arg0->unk92 = 1; }
@@ -411,30 +411,30 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
         temp_a1 = (s16)(battleAngleToOpponent(arg0) + sp3C) & 0x1FFF;
         if (G0.unkB90 > 35.0f) { arg0->unk9A = 30; }
         v = arg0->unk9A-- > 0;
-        if (v) { sp38->unk2 = 0x2000; sp38->unk6 = -func_8001EB64(temp_a1) * 40.0f; sp38->unk8 = func_8001EAD0(temp_a1) * 40.0f; return; }
-        if (sp2B >= 21) { sp38->unk6 = -func_8001EB64(temp_a1) * 80.0f; sp38->unk8 = func_8001EAD0(temp_a1) * 80.0f; return; }
-        sp38->unk6 = -func_8001EB64(temp_a1) * 40.0f;
-        sp38->unk8 = func_8001EAD0(temp_a1) * 40.0f;
+        if (v) { sp38->unk2 = 0x2000; sp38->unk6 = -mathCosTbl13(temp_a1) * 40.0f; sp38->unk8 = mathSinTbl13(temp_a1) * 40.0f; return; }
+        if (sp2B >= 21) { sp38->unk6 = -mathCosTbl13(temp_a1) * 80.0f; sp38->unk8 = mathSinTbl13(temp_a1) * 80.0f; return; }
+        sp38->unk6 = -mathCosTbl13(temp_a1) * 40.0f;
+        sp38->unk8 = mathSinTbl13(temp_a1) * 40.0f;
     }
 }
 #undef G0
 #undef U16_30
 #undef BF38
 #undef U8_32
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228E5C
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickBackThenForward
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuPigManMove_StructAA
 #undef cpuPigManMove_StructB
 #undef cpuPigManMove_StructC
@@ -444,23 +444,23 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
 #undef cpuPigManMove_StructQ
 #undef cpuPigManAttackThink_StructG
 #define BF38(p) ((struct cpuPigManMove_Bits38 *)((u8 *)(p) + 0x38))
-#define D_801BBBF0 D_801BBBF0__cpuPigManMove_53656a1d
+#define gGameWork gGameWork__cpuPigManMove_53656a1d
 #define D_801BBC8C D_801BBC8C__cpuPigManMove_53656a1d
 #define D_801BBCAC D_801BBCAC__cpuPigManMove_53656a1d
 #define D_801BC03C D_801BC03C__cpuPigManMove_53656a1d
 #define D_801BC3D8 D_801BC3D8__cpuPigManMove_53656a1d
-#define G0 (*(struct cpuPigManMove_StructG *)&D_801BBBF0)
+#define G0 (*(struct cpuPigManMove_StructG *)&gGameWork)
 #define U16_30(p) (*(u16 *)((u8 *)(p) + 0x30))
 #define U8_32(p) (((u8 *)(p))[0x32])
-#define func_8001EAD0 func_8001EAD0__cpuPigManMove_53656a1d
-#define func_8001EB64 func_8001EB64__cpuPigManMove_53656a1d
-#define func_8001EF38 func_8001EF38__cpuPigManMove_53656a1d
-#define func_8022559C func_8022559C__cpuPigManMove_53656a1d
+#define mathSinTbl13 mathSinTbl13__cpuPigManMove_53656a1d
+#define mathCosTbl13 mathCosTbl13__cpuPigManMove_53656a1d
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuPigManMove_53656a1d
+#define battleMotionIndexOf battleMotionIndexOf__cpuPigManMove_53656a1d
 #define battleAngleToOpponent battleAngleToOpponent__cpuPigManMove_53656a1d
-#define func_80228D90 func_80228D90__cpuPigManMove_53656a1d
-#define func_80228E5C func_80228E5C__cpuPigManMove_53656a1d
-#define func_80229260 func_80229260__cpuPigManMove_53656a1d
-#define func_802292D0 func_802292D0__cpuPigManMove_53656a1d
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuPigManMove_53656a1d
+#define battleCpuStickBackThenForward battleCpuStickBackThenForward__cpuPigManMove_53656a1d
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuPigManMove_53656a1d
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuPigManMove_53656a1d
 #define cpuPigManMove_StructAA cpuPigManMove_StructAA__cpuPigManMove_53656a1d
 #define cpuPigManMove_StructB cpuPigManMove_StructB__cpuPigManMove_53656a1d
 #define cpuPigManMove_StructC cpuPigManMove_StructC__cpuPigManMove_53656a1d
@@ -473,20 +473,20 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
 #undef U16_30
 #undef BF38
 #undef U8_32
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228E5C
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickBackThenForward
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuPigManMove_Bits38
 #undef cpuPigManMove_StructAA
 #undef cpuPigManMove_StructB
@@ -497,42 +497,42 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
 #undef cpuPigManMove_StructQ
 #undef cpuPigManAttackThink_StructG
 #define BF38(p) ((struct cpuPigManMove_Bits38 *)((u8 *)(p) + 0x38))
-#define D_801BBBF0 D_801BBBF0__cpuPigManMove
+#define gGameWork gGameWork__cpuPigManMove
 #define D_801BBC8C D_801BBC8C__cpuPigManMove
 #define D_801BBCAC D_801BBCAC__cpuPigManMove
 #define D_801BC03C D_801BC03C__cpuPigManMove
 #define D_801BC3D8 D_801BC3D8__cpuPigManMove
-#define G0 (*(struct cpuPigManMove_StructG *)&D_801BBBF0)
+#define G0 (*(struct cpuPigManMove_StructG *)&gGameWork)
 #define U16_30(p) (*(u16 *)((u8 *)(p) + 0x30))
 #define U8_32(p) (((u8 *)(p))[0x32])
-#define func_8001EAD0 func_8001EAD0__cpuPigManMove
-#define func_8001EB64 func_8001EB64__cpuPigManMove
-#define func_8001EF38 func_8001EF38__cpuPigManMove
-#define func_8022559C func_8022559C__cpuPigManMove
+#define mathSinTbl13 mathSinTbl13__cpuPigManMove
+#define mathCosTbl13 mathCosTbl13__cpuPigManMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuPigManMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuPigManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuPigManMove
-#define func_80228D90 func_80228D90__cpuPigManMove
-#define func_80228E5C func_80228E5C__cpuPigManMove
-#define func_80229260 func_80229260__cpuPigManMove
-#define func_802292D0 func_802292D0__cpuPigManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuPigManMove
+#define battleCpuStickBackThenForward battleCpuStickBackThenForward__cpuPigManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuPigManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuPigManMove
 #define cpuPigManAttackThink_StructG cpuPigManAttackThink_StructG__cpuPigManMove
 #undef G0
 #undef U16_30
 #undef BF38
 #undef U8_32
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228E5C
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickBackThenForward
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuPigManAttackThink_StructG
 
 extern u8 D_801BC3D8[];
@@ -560,13 +560,13 @@ struct cpuPigManChooseAttack_StructC {
     u32 unk30;
 };
 
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
 s32 cpuPigManChooseAttack(struct cpuPigManChooseAttack_StructA *arg0, struct cpuPigManChooseAttack_StructB *arg1, struct cpuPigManChooseAttack_StructC *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = (s16) (arg0->unk9A | 8);
     } else if ((*(f32 *) ((u8 *) &D_801BC3D8 + 0x3A8) > 30.0f) && !(arg1->unkA6 & 1)) {
         arg1->unk2D8 = 0xBU;
@@ -669,9 +669,9 @@ struct cpuPigManAttackThink_StructC {
     u32 f11:2;
     u32 rest:19;
 };
-extern struct cpuPigManAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern struct cpuPigManAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038D8D8[];
 
 #define B struct cpuPigManAttackThink_StructB
@@ -679,7 +679,7 @@ extern u8 D_8038D8D8[];
 
 #undef B
 #undef CALL
-#define D_801BBBF0 D_801BBBF0__cpuPigManAttackThink
+#define gGameWork gGameWork__cpuPigManAttackThink
 #define cpuPigManAttackThink_StructA cpuPigManAttackThink_StructA__cpuPigManAttackThink
 #define cpuPigManAttackThink_StructB cpuPigManAttackThink_StructB__cpuPigManAttackThink
 #define cpuPigManAttackThink_StructC cpuPigManAttackThink_StructC__cpuPigManAttackThink
@@ -734,7 +734,7 @@ struct cpuPigManAttackThink_StructC {
     u32 f11:2;
     u32 rest:19;
 };
-extern struct cpuPigManAttackThink_StructG D_801BBBF0;
+extern struct cpuPigManAttackThink_StructG gGameWork;
 
 #define B struct cpuPigManAttackThink_StructB
 #define CALL() cpuPigManChooseAttack((void *)arg0, (void *)((s32)a3 * 1), (void *)a2)
@@ -743,32 +743,32 @@ void cpuPigManAttackThink(struct cpuPigManAttackThink_StructA *arg0, s32 arg1) {
     B *a3;
     B *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (B *)&D_801BC03C : (B *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (B *)D_801BC3D8 : (B *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (B *)&D_801BC03C : (B *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (B *)D_801BC3D8 : (B *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if (a3->request || D_801BBBF0.unk1031 == 6) {
+    if (a3->request || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D8D8;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
     }
-    if (D_801BBBF0.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 1)) {
+    if (gGameWork.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 1)) {
         CALL();
         return;
     }
-    if (D_801BBBF0.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
+    if (gGameWork.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
         CALL();
         return;
@@ -801,7 +801,7 @@ void cpuPigManAttackThink(struct cpuPigManAttackThink_StructA *arg0, s32 arg1) {
 }
 #undef B
 #undef CALL
-#undef D_801BBBF0
+#undef gGameWork
 #undef cpuPigManAttackThink_StructA
 #undef cpuPigManAttackThink_StructB
 #undef cpuPigManAttackThink_StructC
@@ -823,7 +823,7 @@ struct cpuPigManChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuPigManChooseDefense(struct cpuPigManChooseDefense_StructA *arg0, struct cpuPigManChooseDefense_StructB *arg1)
 {
@@ -853,7 +853,7 @@ void cpuPigManChooseDefense(struct cpuPigManChooseDefense_StructA *arg0, struct 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

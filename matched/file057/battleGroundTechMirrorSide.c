@@ -20,7 +20,7 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_8038CC60;
@@ -36,18 +36,18 @@ s32 battleGroundTechMirrorSide(struct battleGroundTechApproachSide_Obj1__battleG
     u32 t;
     s16 s;
 
-    if ((void *)arg0 == D_801BBBF0.unkDC) {
+    if ((void *)arg0 == gGameWork.unkDC) {
         p = D_801BC03C;
     } else {
         p = D_801BC3D8;
     }
     if (p[0x2D8] == 6 || p[0x2D8] == 8) {
-        if ((void *)arg0 != D_801BBBF0.unkDC) {
+        if ((void *)arg0 != gGameWork.unkDC) {
             v1 = 0;
         } else {
             v1 = 0x1000;
         }
-        s = (s16)(v1 + D_801BBBF0.unkB98);
+        s = (s16)(v1 + gGameWork.unkB98);
         s &= 0x1FFF;
         if (((s16)(s - arg1) & 0x1FFF) >= 0x1001) {
             return 1;

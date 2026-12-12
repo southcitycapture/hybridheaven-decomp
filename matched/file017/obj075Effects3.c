@@ -1,16 +1,16 @@
 #include "common.h"
 #define LP(p,l) LQ(p,l)
 #define LQ(p,l) p##_##l
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 D_8025DDF0;
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void sndPlay(s32);
-extern s32 func_801515B0(void *, u8, u8);
-extern s32 func_801516CC(s32 arg0);
+extern s32 motionModelSetPartAlpha(void *, u8, u8);
+extern s32 motionModelGetPartCount(s32 arg0);
 extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
-typedef struct func_8024D030_Inner {
+typedef struct obj075Init_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -35,24 +35,24 @@ typedef struct func_8024D030_Inner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8024D030_Inner;
-typedef struct func_8024D030_Node {
+} obj075Init_Inner;
+typedef struct obj075Init_Node {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_8024D030_Inner *unk30;
-} func_8024D030_Node;
-typedef struct func_8024D030_Args {
-    func_8024D030_Node *unk0;
-    func_8024D030_Node *unk4;
-    func_8024D030_Node *unk8;
-    func_8024D030_Node *unkC;
-    func_8024D030_Node *unk10;
-    func_8024D030_Node *unk14;
-    func_8024D030_Node *unk18;
-    func_8024D030_Node *unk1C;
-} func_8024D030_Args;
-struct func_8024D650_Struct {
+    obj075Init_Inner *unk30;
+} obj075Init_Node;
+typedef struct obj075Init_Args {
+    obj075Init_Node *unk0;
+    obj075Init_Node *unk4;
+    obj075Init_Node *unk8;
+    obj075Init_Node *unkC;
+    obj075Init_Node *unk10;
+    obj075Init_Node *unk14;
+    obj075Init_Node *unk18;
+    obj075Init_Node *unk1C;
+} obj075Init_Args;
+struct obj075Main_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0xC];
@@ -70,9 +70,9 @@ extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 extern void obj075CamLine354();
 
-#define GB(t, o) (*(t *)(D_801BBBF0 + (o)))
+#define GB(t, o) (*(t *)(gGameWork + (o)))
 
-void obj075Effects3(struct func_8024D650_Struct *arg0, func_8024D030_Args *arg1) {
+void obj075Effects3(struct obj075Main_Struct *arg0, obj075Init_Args *arg1) {
     s32 i;
     s32 sp38;
     obj075Sound_P *p;
@@ -84,8 +84,8 @@ void obj075Effects3(struct func_8024D650_Struct *arg0, func_8024D030_Args *arg1)
     if (arg0->unk98 < 0xFB) {
         arg0->unk98 += 4;
     }
-    for (i = 0; i < func_801516CC(D_8025DDF0); i++) {
-        func_801515B0(D_8025DDF0, i, arg0->unk98);
+    for (i = 0; i < motionModelGetPartCount(D_8025DDF0); i++) {
+        motionModelSetPartAlpha(D_8025DDF0, i, arg0->unk98);
     }
     if (sp38 >= 0x34) {
         if (sp38 == 0x34) {
@@ -100,11 +100,11 @@ void obj075Effects3(struct func_8024D650_Struct *arg0, func_8024D030_Args *arg1)
             arg1->unk18->unk22 = 0;
             arg1->unk10->unk22 = 1;
             arg1->unk14->unk22 = 1;
-            d = func_8001EAD0(((obj075Sound_G *)D_801BBBF0)->unkE0->unk2C->unk12) * 20.0f;
-            p = ((obj075Sound_G *)D_801BBBF0)->unkE0->unk2C;
+            d = mathSinTbl13(((obj075Sound_G *)gGameWork)->unkE0->unk2C->unk12) * 20.0f;
+            p = ((obj075Sound_G *)gGameWork)->unkE0->unk2C;
             p->unk4 += d;
-            d = func_8001EB64(((obj075Sound_G *)D_801BBBF0)->unkE0->unk2C->unk12) * 20.0f;
-            p = ((obj075Sound_G *)D_801BBBF0)->unkE0->unk2C;
+            d = mathCosTbl13(((obj075Sound_G *)gGameWork)->unkE0->unk2C->unk12) * 20.0f;
+            p = ((obj075Sound_G *)gGameWork)->unkE0->unk2C;
             p->unkC += d;
             GB(u8, 0xF20) = 0x64;
             GB(s8, 0xF21) = 0x32;

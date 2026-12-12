@@ -18,8 +18,8 @@ typedef struct fxType4Main_Struct {
     s16 unk92;
     f32 unk94;
 } fxType4Main_Struct;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void gobjDestroy(void *);
 void fxType4Main(fxType4Main_Struct *arg0, fxType4Main_StructF **arg1) {
     f64 v;
@@ -34,8 +34,8 @@ void fxType4Main(fxType4Main_Struct *arg0, fxType4Main_StructF **arg1) {
     if (arg0->unk92 < 0x169) {
         arg0->unk92 = arg0->unk92 - 0x168;
     }
-    (*arg1)->unk30->unk18 += arg0->unk94 * ((0.03) + (0.01) * func_8001EAD0((s16)(s32)(arg0->unk92 / (0.0439453125))));
-    (*arg1)->unk30->unk1C += arg0->unk94 * ((0.03) + (0.01) * func_8001EB64((s16)(s32)(arg0->unk92 / (0.0439453125))));
+    (*arg1)->unk30->unk18 += arg0->unk94 * ((0.03) + (0.01) * mathSinTbl13((s16)(s32)(arg0->unk92 / (0.0439453125))));
+    (*arg1)->unk30->unk1C += arg0->unk94 * ((0.03) + (0.01) * mathCosTbl13((s16)(s32)(arg0->unk92 / (0.0439453125))));
     if ((f64)(u32)arg0->unk90 < (6.888888888888889)) {
         gobjDestroy(arg0);
     }

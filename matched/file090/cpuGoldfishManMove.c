@@ -72,17 +72,17 @@ typedef struct cpuGoldfishManMove_StructA {
     u32 unk9C;
 } cpuGoldfishManMove_StructA;
 
-extern cpuGoldfishManMove_StructG D_801BBBF0;
+extern cpuGoldfishManMove_StructG gGameWork;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90();
-extern s32 func_80228E5C();
-extern s32 func_802291FC(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern s32 battleCpuStickBackThenForward();
+extern s32 battleCpuMashRInGrab(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
     s16 t;
@@ -92,19 +92,19 @@ void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
     cpuGoldfishManMove_StructP *b;
     f64 d;
 
-    sp2C = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    sp28 = (cpuGoldfishManMove_StructC *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
-    a = (cpuGoldfishManMove_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
-    b = (cpuGoldfishManMove_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
-    if (arg0->unk91 == 1 && D_801BBBF0.unk1031 == 7) {
+    sp2C = (s16)(0x2800 - gGameWork.unk232) & 0x1FFF;
+    sp28 = (cpuGoldfishManMove_StructC *)((gGameWork.unkDC == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
+    a = (cpuGoldfishManMove_StructP *)((gGameWork.unkDC == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
+    b = (cpuGoldfishManMove_StructP *)((gGameWork.unkDC == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
+    if (arg0->unk91 == 1 && gGameWork.unk1031 == 7) {
         arg0->unk91 = 2;
     }
     if (a->u30.b.bf9 != 0 && a->u30.b.bf3 != 1) {
-        if (D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 15) {
+        if (gGameWork.unk1031 >= 7 && gGameWork.unk1031 != 15) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if (D_801BBBF0.unk1031 == 5 && a->u30.b.bf13 == 0 && func_802291FC(arg0, a, sp28, 30) == 0) {
-            d = D_801BBBF0.unkB90;
+        if (gGameWork.unk1031 == 5 && a->u30.b.bf13 == 0 && battleCpuMashRInGrab(arg0, a, sp28, 30) == 0) {
+            d = gGameWork.unkB90;
             if ((d < 15.0 || arg0->unk95 == 1) && (arg0->unk9C & 0x100)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -130,12 +130,12 @@ void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
                             return;
                         }
                         if (a->unk6 >= 0x47) {
-                            func_802292D0(sp28, a);
+                            battleCpuPadHoldTechButtons(sp28, a);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_80228E5C(arg0, sp28, 7);
+                        battleCpuStickBackThenForward(arg0, sp28, 7);
                     } else if (arg0->unk92 == 2) {
                         if (a->bf38 != 0) {
                             arg0->unk92 = 3;
@@ -148,7 +148,7 @@ void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 3) {
                         if (a->unk6 >= 100) {
-                            if (func_80228D90(arg0, a) != 0) {
+                            if (battleCpuFacingOpponent(arg0, a) != 0) {
                                 a->u30.b.bf22 = 0;
                                 sp28->unk4 = 0x8000;
                                 arg0->unk91 = 0;
@@ -165,16 +165,16 @@ void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
                 }
                 if ((arg0->unk9C & 0xFF) > 160) {
                     t = (s16)(battleAngleToOpponent(arg0) + sp2C) & 0x1FFF;
-                    if (D_801BBBF0.unkB90 > 50.0f) {
+                    if (gGameWork.unkB90 > 50.0f) {
                         arg0->unk9A = 30;
                     }
                     if (arg0->unk9A-- > 0) {
                         sp28->unk2 = 0x2000;
                     }
-                    sp28->unk6 = -func_8001EB64(t) * 40.0f;
-                    sp28->unk8 = func_8001EAD0(t) * 40.0f;
+                    sp28->unk6 = -mathCosTbl13(t) * 40.0f;
+                    sp28->unk8 = mathSinTbl13(t) * 40.0f;
                     if (a->unk6 >= 100) {
-                        if (func_80228D90(arg0, a) != 0 && arg0->unkC->unk98 != 0 && D_801BBBF0.unkB90 < 25.0) {
+                        if (battleCpuFacingOpponent(arg0, a) != 0 && arg0->unkC->unk98 != 0 && gGameWork.unkB90 < 25.0) {
                             a->u30.b.bf22 = 0;
                             sp28->unk4 = 0x8000;
                             arg0->unkC->unk98--;

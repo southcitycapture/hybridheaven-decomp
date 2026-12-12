@@ -29,16 +29,16 @@ typedef struct battleDownAttackStart_Struct_G {
     u8 pad1[0xEC - 0xE0];
     battleDownAttackStart_Arg *unkEC;
 } battleDownAttackStart_Struct_G;
-extern battleDownAttackStart_Struct_G D_801BBBF0;
+extern battleDownAttackStart_Struct_G gGameWork;
 extern battleDownAttackStart_Struct_State D_801BC03C;
 extern battleDownAttackStart_Struct_State D_801BC3D8;
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern s8 D_8038CC61;
 extern void gobjSetMidProc(s32, void *);
 extern void gobjCollectDobjs(void *);
-extern s32 func_80011140(s32, s32, battleDownEvadeRoll_Struct3, s32);
-extern void func_80011198(s32, s32);
-extern battleDownEvadeRoll_Struct3 func_802256E4(void *, s32);
+extern s32 motionBlendToAll(s32, s32, battleDownEvadeRoll_Struct3, s32);
+extern void motionResetBlend(s32, s32);
+extern battleDownEvadeRoll_Struct3 battleFighterMotionRequestIdx(void *, s32);
 extern battleDownEvadeRoll_Struct3 D_80225664(s32, s32);
 extern void D_8013A28C(void *, battleDownEvadeRoll_Struct3);
 extern void battleStrikeClearHitNodes(void *, s32);
@@ -58,11 +58,11 @@ void battleDownAttackStart(battleDownAttackStart_Arg *arg0, s32 arg1) {
     s32 otherAnim;
     battleDownEvadeRoll_Struct3 anim;
 
-    player = D_801BBBF0.unkDC;
+    player = gGameWork.unkDC;
     if (arg0 != player) {
         other = player;
     } else {
-        other = D_801BBBF0.unkEC;
+        other = gGameWork.unkEC;
     }
     if (arg0 == player) {
         state = &D_801BC03C;
@@ -83,10 +83,10 @@ void battleDownAttackStart(battleDownAttackStart_Arg *arg0, s32 arg1) {
     state->unk2EC = 1.0f;
     battleStrikeClearHitNodes(arg0, arg1);
     state->unk2F4 = 0.0f;
-    func_80011198(arg1, model);
+    motionResetBlend(arg1, model);
     animIndex = 0;
-    anim = func_802256E4(arg0, animIndex);
-    func_80011140(arg1, model, anim, 1);
+    anim = battleFighterMotionRequestIdx(arg0, animIndex);
+    motionBlendToAll(arg1, model, anim, 1);
     gobjSetMidProc((s32)arg0, battleDownAttackApproachStart);
     type = otherState->unk30_f;
     if (type == 2) {
@@ -97,8 +97,8 @@ void battleDownAttackStart(battleDownAttackStart_Arg *arg0, s32 arg1) {
         otherAnim = 0x01900017;
     }
     gobjCollectDobjs(other);
-    otherBuf = D_8008DA88;
-    func_80011198((s32)otherBuf, otherModel);
+    otherBuf = gProcDobjs;
+    motionResetBlend((s32)otherBuf, otherModel);
     anim = D_80225664((s32)other, otherAnim);
     D_8013A28C(otherBuf, anim);
     gobjCollectDobjs(arg0);

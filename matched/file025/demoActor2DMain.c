@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_80171CF0[];
 extern u8 D_801BC025[];
 extern s32 D_801DAD10;
@@ -10,10 +10,10 @@ extern s32 D_801DAD38;
 extern s32 D_801DAD3C;
 extern u8 *D_801DAD50;
 extern void gobjSetMidProc(void *, void (*)(void));
-extern s32 func_80010550(void *, void *);
+extern s32 motionPlay(void *, void *);
 struct demoActor30Main_Struct { s32 x; s32 y; f32 z; };
-extern s32 func_80011140(void *, void *, struct demoActor30Main_Struct, u32);
-extern void func_8013A28C(u8 *, struct demoActor30Main_Struct);
+extern s32 motionBlendToAll(void *, void *, struct demoActor30Main_Struct, u32);
+extern void humanoidSetBodyMotion(u8 *, struct demoActor30Main_Struct);
 extern s32 demoActorsWaiting();
 struct demoActor30Main_Q { u8 pad[0x76]; u8 f; };
 struct demoActor30Main_P { u8 pad[0x5C]; struct demoActor30Main_Q *q; };
@@ -62,7 +62,7 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
   if (D_801DAD28 != 0)
   {
     gobjCollectDobjs(arg0);
-    func_8013A28C(D_8008DA88, *((struct demoActor30Main_Struct *) D_801DAD28));
+    humanoidSetBodyMotion(gProcDobjs, *((struct demoActor30Main_Struct *) D_801DAD28));
     q = ((struct demoActor30Main_P *) arg0)->q;
     q->f = 1;
     D_801DAD28 = 0;
@@ -70,14 +70,14 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
   p = (struct demoActor30Main_Struct *) D_801DAD2C;
   if (p != 0)
   {
-    if (func_80011140(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->z) != 0)
+    if (motionBlendToAll(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->z) != 0)
     {
       D_801DAD2C = 0;
     }
   }
   else
   {
-    if (func_80010550(arg1, *((void **) (arg0 + 0x5C))) != 0)
+    if (motionPlay(arg1, *((void **) (arg0 + 0x5C))) != 0)
     {
       D_801DAD34 = 1;
     }
@@ -95,7 +95,7 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
   if (D_801DAD38 != 0)
   {
     u8 *g = D_80171CF0;
-    u8 *h = D_8008DA88;
+    u8 *h = gProcDobjs;
     *((s32 *) ((*((u8 **) ((*((u8 **) (h + 0x24))) + 0x2C))) + 0x28)) = *(*((s32 **) ((*((u8 **) (g + 0xDC))) + 4)));
     *(*((u16 **) ((*((u8 **) (h + 0x24))) + 0x2C))) = *(*((u16 **) (*((u8 **) (g + 0xDC)))));
     *((u16 *) ((*((u8 **) ((*((u8 **) (h + 0x24))) + 0x2C))) + 0x2C)) = (*((u16 **) (*((u8 **) (g + 0xDC)))))[1];

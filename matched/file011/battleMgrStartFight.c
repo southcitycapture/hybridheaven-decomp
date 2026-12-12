@@ -27,9 +27,9 @@ extern u8 D_80389718[];
 void battleMgrStartFight(battleMgrStartFight_StructA *arg0, s32 arg1) {
     if (arg0->unk9C->unk90 != 0) {
         if ((D_801BBC1C != 0xA) && (D_801BBC1C != 0xB)) {
-            battleCreateCpuObjects(*(s32 *)(D_801BBBF0 + 0xEC));
-            if (*(u16 *)(D_801BBBF0 + 0x2C) == 0xF) {
-                battleCreateCpuObjects(*(s32 *)(D_801BBBF0 + 0xDC));
+            battleCreateCpuObjects(*(s32 *)(gGameWork + 0xEC));
+            if (*(u16 *)(gGameWork + 0x2C) == 0xF) {
+                battleCreateCpuObjects(*(s32 *)(gGameWork + 0xDC));
             }
         }
         ((battleMgrStartFight_StructB *)gobjCreateChild(arg0, D_80389704))->unkA8 = 0;

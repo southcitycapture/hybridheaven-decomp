@@ -1,12 +1,12 @@
 #include "common.h"
-typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_8024A610_V;
-extern func_8024A610_V D_80164F40;
-extern u8 D_801BBBF0[];
+typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } obj074Init_V;
+extern obj074Init_V gSdataModelDobjDesc;
+extern u8 gGameWork[];
 extern void gobjSetMidProc(s32, void (*)());
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, u16);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, u16);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 struct obj074ChildAWaitFlag132_Arg {
     u8 pad[0x3C];
     u16 unk3C;
@@ -54,13 +54,13 @@ extern u8 D_80258FE0[];
 extern f32 D_8025D028;
 
 void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructNode **arg1) {
-    func_8024A610_V sp20 = D_80164F40;
+    obj074Init_V sp20 = gSdataModelDobjDesc;
 
     sp20.b = 0x80000300;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x4B3, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x4B3, 0);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (u32) D_80258FE0 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -72,13 +72,13 @@ void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructN
     (*arg1)->unk30->unk10 = 0x1800;
     (*arg1)->unk30->unk12 = 0;
     (*arg1)->unk30->unk14 = 0;
-    (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
-    (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
-    (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
+    (*arg1)->unk30->unk48 = gGameWork[0x204];
+    (*arg1)->unk30->unk49 = gGameWork[0x205];
+    (*arg1)->unk30->unk4A = gGameWork[0x206];
     (*arg1)->unk30->unk4B = 0;
-    (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
+    (*arg1)->unk30->unk4C = gGameWork[0x208];
+    (*arg1)->unk30->unk4D = gGameWork[0x209];
+    (*arg1)->unk30->unk4E = gGameWork[0x20A];
     arg0->unk3C = 0;
     *(s16 *)&arg0->unk90 = 0;
     gobjSetMidProc((s32)arg0, obj074ChildAWaitFlag132);

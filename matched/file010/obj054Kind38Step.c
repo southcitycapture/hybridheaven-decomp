@@ -61,11 +61,11 @@ c7:
     }
 block:
     ang = (s16)(t * 150) & 0x1FFF;
-    arg1[1]->unk30->unk48 = (func_8001EAD0(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4];
-    arg1[1]->unk30->unk49 = (func_8001EAD0(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 1];
-    arg1[1]->unk30->unk4A = (func_8001EAD0(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 2];
+    arg1[1]->unk30->unk48 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4];
+    arg1[1]->unk30->unk49 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 1];
+    arg1[1]->unk30->unk4A = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 2];
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {
-        ret = func_801FD68C((obj054Kind24Step_Struct *)arg0);
+        ret = obj054CheckShotHit((obj054Kind24Step_Struct *)arg0);
         if (ret != 0) {
             if (--arg0->unkB0 == 0) {
                 arg0->unk90 = 7;
@@ -74,7 +74,7 @@ block:
                 sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
                 fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
             }
-            func_801FDB3C(ret);
+            playerShotRemove(ret);
         }
     }
     return 1;

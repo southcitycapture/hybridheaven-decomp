@@ -23,7 +23,7 @@ struct obj116Main_Leaf {
 extern f32 D_8025BF7C;
 
 void obj116Main(struct obj116Main_Struct0 *arg0, s32 arg1) {
-    if (func_80133A24(0x144) != 0) {
+    if (evtFlagTest(0x144) != 0) {
         arg0->unk24->unk30->unk4 = 3000.0f;
     }
 }

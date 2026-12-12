@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_80133A24(s32);
+s32 evtFlagTest(s32);
 void doorSetKind(void *, s32);
 
 
@@ -49,10 +49,10 @@ typedef struct {
     s32 unk4;
     doorType15Open_Arg arg;
 } doorType15Open_ArgBlock;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801C2F0C(u16, void *);
-extern s32 func_801C3B5C(void);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 playerActStart(u16, void *);
+extern s32 playerTakeReport(void);
 extern f32 D_80182954[];
 extern doorType15Open_Struct14 B_8018294C[];
 
@@ -69,8 +69,8 @@ s32 doorType15Open(doorType15Open_Struct *arg0, s32 arg1) {
     if (state == 3) goto case3;
     return 1;
 case1:
-    arg0->unk24->unk30->unk4 += (f64) func_8001EB64(arg0->unk24->unk30->unk12) * B_8018294C[arg0->unk90].unk8;
-    arg0->unk24->unk30->unkC -= (f64) func_8001EAD0(arg0->unk24->unk30->unk12) * B_8018294C[arg0->unk90].unk8;
+    arg0->unk24->unk30->unk4 += (f64) mathCosTbl13(arg0->unk24->unk30->unk12) * B_8018294C[arg0->unk90].unk8;
+    arg0->unk24->unk30->unkC -= (f64) mathSinTbl13(arg0->unk24->unk30->unk12) * B_8018294C[arg0->unk90].unk8;
     p = &B_8018294C[arg0->unk90];
     g = (f64) arg0->unk94 + p->unk8;
     arg0->unk94 = g;
@@ -88,23 +88,23 @@ case2:
             sp28.arg.unk4 = 0x04100045;
             sp28.arg.unk8 = 1.0f;
             sp28.arg.unkC = 0xA;
-            func_801C2F0C(3, &sp28.arg);
+            playerActStart(3, &sp28.arg);
         }
-    } else if (func_80133A24(0xB) != 0) {
+    } else if (evtFlagTest(0xB) != 0) {
         arg0->unk93 = 3;
         arg0->unk94 = 0.0f;
     }
     goto end;
 case3:
-    arg0->unk24->unk30->unk4 -= (f64) func_8001EB64(arg0->unk24->unk30->unk12) * *(f32 *) ((u8 *) D_80182954 + arg0->unk90 * 20);
-    arg0->unk24->unk30->unkC += (f64) func_8001EAD0(arg0->unk24->unk30->unk12) * B_8018294C[arg0->unk90].unk8;
+    arg0->unk24->unk30->unk4 -= (f64) mathCosTbl13(arg0->unk24->unk30->unk12) * *(f32 *) ((u8 *) D_80182954 + arg0->unk90 * 20);
+    arg0->unk24->unk30->unkC += (f64) mathSinTbl13(arg0->unk24->unk30->unk12) * B_8018294C[arg0->unk90].unk8;
     p = &B_8018294C[arg0->unk90];
     g = (f64) arg0->unk94 + p->unk8;
     arg0->unk94 = g;
     if ((f32) (u32) p->unk6 <= g) {
         doorSetKind(arg0, 0xE);
         arg0->unkA0 = 8;
-        func_801C3B5C();
+        playerTakeReport();
         return 0;
     }
 end:

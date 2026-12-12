@@ -9,10 +9,10 @@ struct obj067Message1_Top {
     u8 pad[0xDC];
     struct obj067Message1_Sub *unkDC;
 };
-extern struct obj067Message1_Top D_801BBBF0;
+extern struct obj067Message1_Top gGameWork;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80133980(s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void evtFlagSet(s32);
 void obj067WaitCue(void *arg0, void *arg1);
 
 extern s32 func_801C2F0C(s32, void *);
@@ -51,20 +51,20 @@ void obj067PlayerAct5(void *arg0, s32 arg1) {
         sp50.d = 0x14;
         sp50.c = 10.0f;
         func_801C2F0C(5, (f32 *)&sp50);
-        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1E8 = 577.5f;
-        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1EC = -117.0f;
-        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F0 = (-118.199997f);
-        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F4 = 592.400024f;
-        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F8 = (-123.599998f);
-        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1FC = (-41.5999985f);
-        func_8011AAF4(D_80259850, 0x14B, arg0, 0, 1, 0.0f,
-                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1E8,
-                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1EC,
-                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F0, 0.0f,
-                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F4,
-                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F8,
-                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1FC, 0.0f, 35.0f, -1, -1);
-        func_80133980(0x73);
+        ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1E8 = 577.5f;
+        ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1EC = -117.0f;
+        ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1F0 = (-118.199997f);
+        ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1F4 = 592.400024f;
+        ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1F8 = (-123.599998f);
+        ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1FC = (-41.5999985f);
+        camera_changeEX(D_80259850, 0x14B, arg0, 0, 1, 0.0f,
+                      ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1E8,
+                      ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1EC,
+                      ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1F0, 0.0f,
+                      ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1F4,
+                      ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1F8,
+                      ((obj067PlayerAct5_Struct2 *)&gGameWork)->unk1FC, 0.0f, 35.0f, -1, -1);
+        evtFlagSet(0x73);
         gobjSetMidProc(arg0, obj067WaitCue);
     }
 }

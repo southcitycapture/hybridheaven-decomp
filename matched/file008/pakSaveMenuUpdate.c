@@ -4,7 +4,7 @@ void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2);
 s32 pakReadDirByPort(u8 arg0, u8 *arg1);
 extern void joyResetRepeat(s32);
 extern void contPakRumbleInit(s32);
-extern void func_80017990(void *);
+extern void msgStartIfIdle(void *);
 extern s32 pakSaveSelectedSlot(void);
 extern void pakSlotHighlight(u8, u8);
 extern void pakSlotUnhighlightAll(void);
@@ -17,7 +17,7 @@ extern u16 D_801BBF42;
 
 s32 pakSaveMenuUpdate(void) {
     s32 state;
-    if (func_800178E8() == 0) return 0;
+    if (msgIsDone() == 0) return 0;
     if (*(u8 *)&D_801BEC03 == 1) {
         pakSlotUnhighlightAll();
         if (pakScrollStep() != 0) D_801BEC03 = 0;
@@ -38,7 +38,7 @@ state0:
     goto done;
 state1:
     if (D_80089474[2] & 0xB000) {
-        func_80017990(D_801808E8);
+        msgStartIfIdle(D_801808E8);
         D_801BEBCC = 2;
     }
     pakCursorMoveLeft(0, 4, (s32)D_801BEB84);
@@ -46,8 +46,8 @@ state1:
     return 0;
 state2:
     if (D_801BBF42 == 0) {
-        if (pakSaveSelectedSlot() == 0) func_80017990(D_801809CC);
-        else func_80017990(D_80180A04);
+        if (pakSaveSelectedSlot() == 0) msgStartIfIdle(D_801809CC);
+        else msgStartIfIdle(D_80180A04);
     }
     D_801BEBCC = 3;
     goto done;

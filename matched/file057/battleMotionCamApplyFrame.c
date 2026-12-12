@@ -8,7 +8,7 @@ struct battleMotionCamSetCursor_StructOut {
     f32 unk8;
 };
 extern struct battleMotionCamSetCursor_StructOut D_8038CCB0;
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct battleMotionCamLastFrame_Struct {
     u16 unk0;
     u16 unk2;
@@ -95,7 +95,7 @@ s32 battleMotionCamApplyFrame(s32 arg0) {
     x2 = s3 * b + x + res.m5 * a;
     z2 = z - s3 * a + res.m5 * b;
     y2 = y + res.m4;
-    func_8011AAF4(D_8038B520, 0x192, arg0, 0, 1,
+    camera_changeEX(D_8038B520, 0x192, arg0, 0, 1,
                   1.0f, x1, y1, z1,
                   1.0f, x2, y2, z2,
                   1.0f, res.m6, 1, res.h);

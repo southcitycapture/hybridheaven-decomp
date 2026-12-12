@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern u8 D_801BEB00[];
+extern u8 gModelsUsed[];
 
 extern void func_800279F0(void *a0, s32 a1);
 
-void func_8013B130(void) {
-    func_800279F0(&D_801BEB00, 0x14);
+void modelsReset(void) {
+    func_800279F0(&gModelsUsed, 0x14);
 }
 
 
@@ -14,7 +14,7 @@ s32 modelsFindFree(void) {
     s32 var_v1;
 
     for (var_v1 = 0; var_v1 < 0x14; var_v1 = (var_v1 + 1) & 0xFF) {
-        if (D_801BEB00[var_v1] == 0) {
+        if (gModelsUsed[var_v1] == 0) {
             return var_v1;
         }
     }
@@ -49,15 +49,15 @@ struct modelsFree_Struct {
     u8 unk60;
 };
 
-extern u8 D_801BD980[];
+extern u8 gModels[];
 
 s32 modelsFree(struct modelsFree_Struct *arg0) {
     u8 temp_v0;
 
     temp_v0 = arg0->unk60;
     if ((s32) temp_v0 < 0x14) {
-        D_801BEB00[temp_v0] = 0;
-        func_800279F0(&D_801BD980[arg0->unk60 * 0xE0], 0xE0);
+        gModelsUsed[temp_v0] = 0;
+        func_800279F0(&gModels[arg0->unk60 * 0xE0], 0xE0);
         return 0;
     }
     return 1;
@@ -68,18 +68,18 @@ s32 modelsFree(struct modelsFree_Struct *arg0) {
 #define D_8017BE08 D_8017BE08__modelCreateEx
 #define D_8017D08C D_8017D08C__modelCreateEx
 #define gSkeletonSetups gSkeletonSetups__modelCreateEx
-#define D_801BBBF0 D_801BBBF0__modelCreateEx
+#define gGameWork gGameWork__modelCreateEx
 #define D_801BBC8C D_801BBC8C__modelCreateEx
 #define D_801BBCAC D_801BBCAC__modelCreateEx
 #define D_801BC034 D_801BC034__modelCreateEx
 #define D_801BC038 D_801BC038__modelCreateEx
-#define T_D_801BBBF0 T_D_801BBBF0__modelCreateEx
+#define T_gGameWork T_gGameWork__modelCreateEx
 #define T_bootSoundInit_a0 T_bootSoundInit_a0__modelCreateEx
-#define T_func_8012636C_a0 T_func_8012636C_a0__modelCreateEx
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelCreateEx
+#define T_objSetDobjFromPlacement_a0 T_objSetDobjFromPlacement_a0__modelCreateEx
+#define T_objMotionStep_a1 T_objMotionStep_a1__modelCreateEx
 #define gobjCreateChild gobjCreateChild__modelCreateEx
 #define gobjSetMidProc gobjSetMidProc__modelCreateEx
-#define func_80126944 func_80126944__modelCreateEx
+#define battleIsActive battleIsActive__modelCreateEx
 #define modelsFindFree modelsFindFree__modelCreateEx
 #define skeletonSetupFind skeletonSetupFind__modelCreateEx
 #define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelCreateEx
@@ -89,20 +89,20 @@ s32 modelsFree(struct modelsFree_Struct *arg0) {
 #define modelDefaultNextProc modelDefaultNextProc__modelCreateEx
 #define modelDefaultNextProc_Obj modelDefaultNextProc_Obj__modelCreateEx
 #define modelDefaultNextProc_Struct modelDefaultNextProc_Struct__modelCreateEx
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+#define G ((T_gGameWork *)gGameWork)
 struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
 extern struct skeletonSetupFind_Struct gSkeletonSetups[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
     /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_bootSoundInit_a0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
@@ -128,14 +128,14 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields
     /* 0x1124 */ f32 unk1124; /* 3 uses */
     /* 0x1128 */ f32 unk1128; /* 3 uses */
     /* 0x112C */ u8 pad112C[0x28];
-} T_D_801BBBF0;
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+} T_gGameWork;
+#define G ((T_gGameWork *)gGameWork)
 extern s32 gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 s32 modelsFindFree(void);
 s32 skeletonSetupFind(u16 arg0);
-typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
+typedef struct T_objMotionStep_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ u16 count; /* 91 uses */
     /* 0x00E */ u16 unkE; /* 25 uses */
@@ -145,10 +145,10 @@ typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fiel
     /* 0x09E */ u16 unk9E; /* 8 uses */
     /* 0x0A0 */ u16 unkA0; /* 9 uses */
     /* 0x0A2 */ u8 padA2[0x3E];
-} T_func_8012CE9C_a1;
-typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
+} T_objMotionStep_a1;
+typedef struct T_objSetDobjFromPlacement_a0 { /* size >= 0xB0 */
     /* 0x000 */ u8 pad0[0xC];
-    /* 0x00C */ struct T_func_8012636C_a0_pC *unkC; /* 1 use */
+    /* 0x00C */ struct T_objSetDobjFromPlacement_a0_pC *unkC; /* 1 use */
     /* 0x010 */ s32 unk10; /* 1 use */
     /* 0x014 */ u8 pad14[0x4];
     /* 0x018 */ s32 unk18; /* 1 use */
@@ -160,7 +160,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x030 */ s32 unk30; /* 30 uses */
     /* 0x034 */ u8 pad34[0x2];
     /* 0x036 */ u16 unk36; /* 22 uses */
-    /* 0x038 */ struct T_func_8012636C_a0_p38 *unk38; /* 109 uses */
+    /* 0x038 */ struct T_objSetDobjFromPlacement_a0_p38 *unk38; /* 109 uses */
     /* 0x03C */ u8 pad3C[0x2];
     /* 0x03E */ u8 unk3E; /* 2 uses */
     /* 0x03F */ u8 unk3F; /* 2 uses */
@@ -175,7 +175,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x051 */ u8 pad51[0x3];
     /* 0x054 */ s32 unk54; /* 1 use */
     /* 0x058 */ s32 unk58; /* 2 uses */
-    /* 0x05C */ struct T_func_8012CE9C_a1 *obj; /* 34 uses */
+    /* 0x05C */ struct T_objMotionStep_a1 *obj; /* 34 uses */
     /* 0x060 */ u8 pad60[0x1];
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
@@ -200,7 +200,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A0 */ s32 unkA0; /* 1 use */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
-} T_func_8012636C_a0;
+} T_objSetDobjFromPlacement_a0;
 typedef struct modelBuildProc_StructT {
     u8 pad0[4];
     f32 unk4;
@@ -215,7 +215,7 @@ typedef struct modelBuildProc_StructO {
     u8 pad[0x2C];
     modelBuildProc_StructT *unk2C;
 } modelBuildProc_StructO;
-void modelBuildProc(T_func_8012636C_a0 *arg0, modelBuildProc_StructO **arg1);
+void modelBuildProc(T_objSetDobjFromPlacement_a0 *arg0, modelBuildProc_StructO **arg1);
 struct modelDefaultNextProc_Struct {
     u8 pad[0x18];
     u16 unk18;
@@ -294,19 +294,19 @@ extern u8 D_80089474[];
 #undef D_8017BE08
 #undef D_8017D08C
 #undef gSkeletonSetups
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC034
 #undef D_801BC038
 #undef G
-#undef T_D_801BBBF0
+#undef T_gGameWork
 #undef T_bootSoundInit_a0
-#undef T_func_8012636C_a0
-#undef T_func_8012CE9C_a1
+#undef T_objSetDobjFromPlacement_a0
+#undef T_objMotionStep_a1
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_80126944
+#undef battleIsActive
 #undef modelsFindFree
 #undef skeletonSetupFind
 #undef skeletonSetupFind_Struct
@@ -321,18 +321,18 @@ extern u8 D_80089474[];
 #define D_8017BE08 D_8017BE08__modelCreateEx_a4fe2a34
 #define D_8017D08C D_8017D08C__modelCreateEx_a4fe2a34
 #define gSkeletonSetups gSkeletonSetups__modelCreateEx_a4fe2a34
-#define D_801BBBF0 D_801BBBF0__modelCreateEx_a4fe2a34
+#define gGameWork gGameWork__modelCreateEx_a4fe2a34
 #define D_801BBC8C D_801BBC8C__modelCreateEx_a4fe2a34
 #define D_801BBCAC D_801BBCAC__modelCreateEx_a4fe2a34
 #define D_801BC034 D_801BC034__modelCreateEx_a4fe2a34
 #define D_801BC038 D_801BC038__modelCreateEx_a4fe2a34
-#define T_D_801BBBF0 T_D_801BBBF0__modelCreateEx_a4fe2a34
+#define T_gGameWork T_gGameWork__modelCreateEx_a4fe2a34
 #define T_bootSoundInit_a0 T_bootSoundInit_a0__modelCreateEx_a4fe2a34
-#define T_func_8012636C_a0 T_func_8012636C_a0__modelCreateEx_a4fe2a34
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelCreateEx_a4fe2a34
+#define T_objSetDobjFromPlacement_a0 T_objSetDobjFromPlacement_a0__modelCreateEx_a4fe2a34
+#define T_objMotionStep_a1 T_objMotionStep_a1__modelCreateEx_a4fe2a34
 #define gobjCreateChild gobjCreateChild__modelCreateEx_a4fe2a34
 #define gobjSetMidProc gobjSetMidProc__modelCreateEx_a4fe2a34
-#define func_80126944 func_80126944__modelCreateEx_a4fe2a34
+#define battleIsActive battleIsActive__modelCreateEx_a4fe2a34
 #define modelsFindFree modelsFindFree__modelCreateEx_a4fe2a34
 #define skeletonSetupFind skeletonSetupFind__modelCreateEx_a4fe2a34
 #define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelCreateEx_a4fe2a34
@@ -346,20 +346,20 @@ extern u8 D_80089474[];
 #define modelDefaultNextProc modelDefaultNextProc__modelCreateEx_a4fe2a34
 #define modelDefaultNextProc_Obj modelDefaultNextProc_Obj__modelCreateEx_a4fe2a34
 #define modelDefaultNextProc_Struct modelDefaultNextProc_Struct__modelCreateEx_a4fe2a34
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+#define G ((T_gGameWork *)gGameWork)
 struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
 extern struct skeletonSetupFind_Struct gSkeletonSetups[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
     /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_bootSoundInit_a0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
@@ -385,14 +385,14 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields
     /* 0x1124 */ f32 unk1124; /* 3 uses */
     /* 0x1128 */ f32 unk1128; /* 3 uses */
     /* 0x112C */ u8 pad112C[0x28];
-} T_D_801BBBF0;
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+} T_gGameWork;
+#define G ((T_gGameWork *)gGameWork)
 extern s32 gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 s32 modelsFindFree(void);
 s32 skeletonSetupFind(u16 arg0);
-typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
+typedef struct T_objMotionStep_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ u16 count; /* 91 uses */
     /* 0x00E */ u16 unkE; /* 25 uses */
@@ -402,10 +402,10 @@ typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fiel
     /* 0x09E */ u16 unk9E; /* 8 uses */
     /* 0x0A0 */ u16 unkA0; /* 9 uses */
     /* 0x0A2 */ u8 padA2[0x3E];
-} T_func_8012CE9C_a1;
-typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
+} T_objMotionStep_a1;
+typedef struct T_objSetDobjFromPlacement_a0 { /* size >= 0xB0 */
     /* 0x000 */ u8 pad0[0xC];
-    /* 0x00C */ struct T_func_8012636C_a0_pC *unkC; /* 1 use */
+    /* 0x00C */ struct T_objSetDobjFromPlacement_a0_pC *unkC; /* 1 use */
     /* 0x010 */ s32 unk10; /* 1 use */
     /* 0x014 */ u8 pad14[0x4];
     /* 0x018 */ s32 unk18; /* 1 use */
@@ -417,7 +417,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x030 */ s32 unk30; /* 30 uses */
     /* 0x034 */ u8 pad34[0x2];
     /* 0x036 */ u16 unk36; /* 22 uses */
-    /* 0x038 */ struct T_func_8012636C_a0_p38 *unk38; /* 109 uses */
+    /* 0x038 */ struct T_objSetDobjFromPlacement_a0_p38 *unk38; /* 109 uses */
     /* 0x03C */ u8 pad3C[0x2];
     /* 0x03E */ u8 unk3E; /* 2 uses */
     /* 0x03F */ u8 unk3F; /* 2 uses */
@@ -432,7 +432,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x051 */ u8 pad51[0x3];
     /* 0x054 */ s32 unk54; /* 1 use */
     /* 0x058 */ s32 unk58; /* 2 uses */
-    /* 0x05C */ struct T_func_8012CE9C_a1 *obj; /* 34 uses */
+    /* 0x05C */ struct T_objMotionStep_a1 *obj; /* 34 uses */
     /* 0x060 */ u8 pad60[0x1];
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
@@ -457,7 +457,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A0 */ s32 unkA0; /* 1 use */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
-} T_func_8012636C_a0;
+} T_objSetDobjFromPlacement_a0;
 typedef struct modelBuildProc_StructT {
     u8 pad0[4];
     f32 unk4;
@@ -472,7 +472,7 @@ typedef struct modelBuildProc_StructO {
     u8 pad[0x2C];
     modelBuildProc_StructT *unk2C;
 } modelBuildProc_StructO;
-void modelBuildProc(T_func_8012636C_a0 *arg0, modelBuildProc_StructO **arg1);
+void modelBuildProc(T_objSetDobjFromPlacement_a0 *arg0, modelBuildProc_StructO **arg1);
 struct modelDefaultNextProc_Struct {
     u8 pad[0x18];
     u16 unk18;
@@ -573,8 +573,8 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
     }
     if (obj != NULL) {
         obj->unk36 = arg1 & 0xFFF;
-        D_801BEB00[index] = 1;
-        data = &((modelCreateEx_Data *)D_801BD980)[index];
+        gModelsUsed[index] = 1;
+        data = &((modelCreateEx_Data *)gModels)[index];
         data->unkC = entry->unk10;
         data->unkE = arg1;
         data->unk4 = entry->unk0;
@@ -594,18 +594,18 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
         obj->unk63 = 0;
         if (arg3 != 0 && (G->unk2C == 5 || G->unk2C == 10 ||
                           G->unk2C == 11 || G->unk2C == 15 ||
-                          (G->unk2C == 4 && func_80126944() != 0))) {
+                          (G->unk2C == 4 && battleIsActive() != 0))) {
             obj->unk2C |= 0x3E0;
         }
         switch (arg3) {
         case 0:
-            *(modelCreateEx_Obj **)(D_801BBBF0 + 0xDC) = obj;
+            *(modelCreateEx_Obj **)(gGameWork + 0xDC) = obj;
             D_801BC034 = data;
             obj->unk68 = D_801BBC8C;
             obj->unk2C |= 0x3E0;
             break;
         case 2:
-            *(modelCreateEx_Obj **)(D_801BBBF0 + 0xDC) = obj;
+            *(modelCreateEx_Obj **)(gGameWork + 0xDC) = obj;
             D_801BC034 = data;
             obj->unk68 = D_801BBC8C;
             arg0->unk2C |= 0x3E0;
@@ -613,7 +613,7 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
             break;
         case 1:
         case 3:
-            *(modelCreateEx_Obj **)(D_801BBBF0 + 0xEC) = obj;
+            *(modelCreateEx_Obj **)(gGameWork + 0xEC) = obj;
             D_801BC038 = data;
             obj->unk68 = D_801BBCAC;
             obj->unk54 |= 0x1E1;
@@ -640,18 +640,18 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef D_8017BE08
 #undef D_8017D08C
 #undef gSkeletonSetups
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC034
 #undef D_801BC038
-#undef T_D_801BBBF0
+#undef T_gGameWork
 #undef T_bootSoundInit_a0
-#undef T_func_8012636C_a0
-#undef T_func_8012CE9C_a1
+#undef T_objSetDobjFromPlacement_a0
+#undef T_objMotionStep_a1
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_80126944
+#undef battleIsActive
 #undef modelsFindFree
 #undef skeletonSetupFind
 #undef skeletonSetupFind_Struct
@@ -670,19 +670,19 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
 #define D_8017BE08 D_8017BE08__modelCreateEx
 #define D_8017D08C D_8017D08C__modelCreateEx
 #define gSkeletonSetups gSkeletonSetups__modelCreateEx
-#define D_801BBBF0 D_801BBBF0__modelCreateEx
+#define gGameWork gGameWork__modelCreateEx
 #define D_801BBC8C D_801BBC8C__modelCreateEx
 #define D_801BBCAC D_801BBCAC__modelCreateEx
 #define D_801BC034 D_801BC034__modelCreateEx
 #define D_801BC038 D_801BC038__modelCreateEx
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
-#define T_D_801BBBF0 T_D_801BBBF0__modelCreateEx
+#define G ((T_gGameWork *)gGameWork)
+#define T_gGameWork T_gGameWork__modelCreateEx
 #define T_bootSoundInit_a0 T_bootSoundInit_a0__modelCreateEx
-#define T_func_8012636C_a0 T_func_8012636C_a0__modelCreateEx
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelCreateEx
+#define T_objSetDobjFromPlacement_a0 T_objSetDobjFromPlacement_a0__modelCreateEx
+#define T_objMotionStep_a1 T_objMotionStep_a1__modelCreateEx
 #define gobjCreateChild gobjCreateChild__modelCreateEx
 #define gobjSetMidProc gobjSetMidProc__modelCreateEx
-#define func_80126944 func_80126944__modelCreateEx
+#define battleIsActive battleIsActive__modelCreateEx
 #define modelsFindFree modelsFindFree__modelCreateEx
 #define skeletonSetupFind skeletonSetupFind__modelCreateEx
 #define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelCreateEx
@@ -699,18 +699,18 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef D_8017BE08
 #undef D_8017D08C
 #undef gSkeletonSetups
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC034
 #undef D_801BC038
-#undef T_D_801BBBF0
+#undef T_gGameWork
 #undef T_bootSoundInit_a0
-#undef T_func_8012636C_a0
-#undef T_func_8012CE9C_a1
+#undef T_objSetDobjFromPlacement_a0
+#undef T_objMotionStep_a1
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_80126944
+#undef battleIsActive
 #undef modelsFindFree
 #undef skeletonSetupFind
 #undef skeletonSetupFind_Struct
@@ -721,17 +721,17 @@ modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef modelDefaultNextProc_Obj
 #undef modelDefaultNextProc_Struct
 
-#define func_8013B570 func_8013B570_ctx
-#undef func_8013B570
+#define modelCreate modelCreate_ctx
+#undef modelCreate
 
 extern void *D_8013B268(void *, u16, u8, u8, s32, s32);
 
-void *func_8013B570(void *arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
+void *modelCreate(void *arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return D_8013B268(arg0, arg1, arg2, arg3, arg4, 0x1000);
 }
 
 extern void *D_8013B570(void *, u16, s32, s32, s32);
-#define func_8013B570 D_8013B570
+#define modelCreate D_8013B570
 
 #define gKindVoiceTable gKindVoiceTable__modelPlayVoice
 #define D_8017D252 D_8017D252__modelPlayVoice
@@ -856,31 +856,31 @@ struct modelSetPosFromPlacement_Outer {
     struct modelSetPosFromPlacement_Mid *unkC;
 };
 
-extern struct modelSetPosFromPlacement_Obj *D_8008DA88[];
+extern struct modelSetPosFromPlacement_Obj *gProcDobjs[];
 
 void modelSetPosFromPlacement(struct modelSetPosFromPlacement_Outer *arg0, s32 arg1) {
     struct modelSetPosFromPlacement_Inner *temp_v0;
 
     temp_v0 = arg0->unkC->unk38;
-    D_8008DA88[arg1]->unk2C->unk4 = (f32) ((f64) (f32) temp_v0->unk6 / 10.0);
-    D_8008DA88[arg1]->unk2C->unk8 = (f32) ((f64) (f32) temp_v0->unk8 / 10.0);
-    D_8008DA88[arg1]->unk2C->unkC = (f32) ((f64) (f32) temp_v0->unkA / 10.0);
-    D_8008DA88[arg1]->unk2C->unk12 = temp_v0->unkC;
+    gProcDobjs[arg1]->unk2C->unk4 = (f32) ((f64) (f32) temp_v0->unk6 / 10.0);
+    gProcDobjs[arg1]->unk2C->unk8 = (f32) ((f64) (f32) temp_v0->unk8 / 10.0);
+    gProcDobjs[arg1]->unk2C->unkC = (f32) ((f64) (f32) temp_v0->unkA / 10.0);
+    gProcDobjs[arg1]->unk2C->unk12 = temp_v0->unkC;
 }
 
 #define D_8017D1D4 D_8017D1D4__modelBuildProc
 #define D_8017D244 D_8017D244__modelBuildProc
 #define gSkeletonSetups gSkeletonSetups__modelBuildProc
 #define gLimbHitParts gLimbHitParts__modelBuildProc
-#define D_801BBBF0 D_801BBBF0__modelBuildProc
+#define gGameWork gGameWork__modelBuildProc
 #define D_801E1460 D_801E1460__modelBuildProc
 #define gobjCreateChild gobjCreateChild__modelBuildProc
 #define gobjDestroy gobjDestroy__modelBuildProc
 #define gobjSetMidProc gobjSetMidProc__modelBuildProc
-#define func_8012636C func_8012636C__modelBuildProc
+#define objSetDobjFromPlacement objSetDobjFromPlacement__modelBuildProc
 #define colObjCalcProbes colObjCalcProbes__modelBuildProc
-#define func_8012D844 func_8012D844__modelBuildProc
-#define func_8012D894 func_8012D894__modelBuildProc
+#define objSetSeg9FromKind objSetSeg9FromKind__modelBuildProc
+#define objSetSeg10FromKind objSetSeg10FromKind__modelBuildProc
 #define humanoidNodeFlagsClear humanoidNodeFlagsClear__modelBuildProc
 #define humanoidNodeFlagSet humanoidNodeFlagSet__modelBuildProc
 #define humanoidBuildSkeleton humanoidBuildSkeleton__modelBuildProc
@@ -907,7 +907,7 @@ struct skeletonSetupFind_Struct {
 };
 extern struct skeletonSetupFind_Struct gSkeletonSetups[];
 extern u16 gLimbHitParts[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct T_D_80162DD0 { /* size >= 0x14 */
     /* 0x000 */ s32 unk0; /* 1 use */
     /* 0x004 */ s32 unk4; /* 3 uses */
@@ -945,7 +945,7 @@ typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fiel
     /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_bootSoundInit_a0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
@@ -971,8 +971,8 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields
     /* 0x1124 */ f32 unk1124; /* 3 uses */
     /* 0x1128 */ f32 unk1128; /* 3 uses */
     /* 0x112C */ u8 pad112C[0x28];
-} T_D_801BBBF0;
-typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
+} T_gGameWork;
+typedef struct T_objMotionStep_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ u16 count; /* 91 uses */
     /* 0x00E */ u16 unkE; /* 25 uses */
@@ -982,10 +982,10 @@ typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fiel
     /* 0x09E */ u16 unk9E; /* 8 uses */
     /* 0x0A0 */ u16 unkA0; /* 9 uses */
     /* 0x0A2 */ u8 padA2[0x3E];
-} T_func_8012CE9C_a1;
-typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
+} T_objMotionStep_a1;
+typedef struct T_objSetDobjFromPlacement_a0 { /* size >= 0xB0 */
     /* 0x000 */ u8 pad0[0xC];
-    /* 0x00C */ struct T_func_8012636C_a0_pC *unkC; /* 1 use */
+    /* 0x00C */ struct T_objSetDobjFromPlacement_a0_pC *unkC; /* 1 use */
     /* 0x010 */ s32 unk10; /* 1 use */
     /* 0x014 */ u8 pad14[0x4];
     /* 0x018 */ s32 unk18; /* 1 use */
@@ -997,7 +997,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x030 */ s32 unk30; /* 30 uses */
     /* 0x034 */ u8 pad34[0x2];
     /* 0x036 */ u16 unk36; /* 22 uses */
-    /* 0x038 */ struct T_func_8012636C_a0_p38 *unk38; /* 109 uses */
+    /* 0x038 */ struct T_objSetDobjFromPlacement_a0_p38 *unk38; /* 109 uses */
     /* 0x03C */ u8 pad3C[0x2];
     /* 0x03E */ u8 unk3E; /* 2 uses */
     /* 0x03F */ u8 unk3F; /* 2 uses */
@@ -1012,7 +1012,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x051 */ u8 pad51[0x3];
     /* 0x054 */ s32 unk54; /* 1 use */
     /* 0x058 */ s32 unk58; /* 2 uses */
-    /* 0x05C */ struct T_func_8012CE9C_a1 *obj; /* 34 uses */
+    /* 0x05C */ struct T_objMotionStep_a1 *obj; /* 34 uses */
     /* 0x060 */ u8 pad60[0x1];
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
@@ -1037,11 +1037,11 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A0 */ s32 unkA0; /* 1 use */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
-} T_func_8012636C_a0;
+} T_objSetDobjFromPlacement_a0;
 extern void gobjDestroy(s32);
 extern void gobjSetMidProc(void *, void *);
-extern void func_8012D844(void *, u16, u16);
-extern void func_8012D894(void *, u16, u16);
+extern void objSetSeg9FromKind(void *, u16, u16);
+extern void objSetSeg10FromKind(void *, u16, u16);
 s32 skeletonSetupFind(u16 arg0);
 struct modelSetPosFromPlacement_Inner {
     s16 pad[3];
@@ -1088,28 +1088,28 @@ typedef struct modelBuildProc_StructO {
     modelBuildProc_StructT *unk2C;
 } modelBuildProc_StructO;
 extern s32 gobjCreateChild(void *, void *);
-extern void func_8012636C(void *, s32);
+extern void objSetDobjFromPlacement(void *, s32);
 extern void colObjCalcProbes(void *, s32);
 extern void humanoidNodeFlagsClear(void);
 extern void humanoidNodeFlagSet(s32);
 extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+#define G ((T_gGameWork *)gGameWork)
 
 #undef D_8017D1D4
 #undef D_8017D244
 #undef gSkeletonSetups
 #undef gLimbHitParts
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E1460
 #undef G
 #undef gobjCreateChild
 #undef gobjDestroy
 #undef gobjSetMidProc
-#undef func_8012636C
+#undef objSetDobjFromPlacement
 #undef colObjCalcProbes
-#undef func_8012D844
-#undef func_8012D894
+#undef objSetSeg9FromKind
+#undef objSetSeg10FromKind
 #undef humanoidNodeFlagsClear
 #undef humanoidNodeFlagSet
 #undef humanoidBuildSkeleton
@@ -1126,19 +1126,19 @@ extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 #define D_8017D244 D_8017D244__modelBuildProc_9809c7c4
 #define gSkeletonSetups gSkeletonSetups__modelBuildProc_9809c7c4
 #define gLimbHitParts gLimbHitParts__modelBuildProc_9809c7c4
-#define D_801BBBF0 D_801BBBF0__modelBuildProc_9809c7c4
+#define gGameWork gGameWork__modelBuildProc_9809c7c4
 #define D_801E1460 D_801E1460__modelBuildProc_9809c7c4
-#define T_D_801BBBF0 T_D_801BBBF0__modelBuildProc_9809c7c4
+#define T_gGameWork T_gGameWork__modelBuildProc_9809c7c4
 #define T_bootSoundInit_a0 T_bootSoundInit_a0__modelBuildProc_9809c7c4
-#define T_func_8012636C_a0 T_func_8012636C_a0__modelBuildProc_9809c7c4
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelBuildProc_9809c7c4
+#define T_objSetDobjFromPlacement_a0 T_objSetDobjFromPlacement_a0__modelBuildProc_9809c7c4
+#define T_objMotionStep_a1 T_objMotionStep_a1__modelBuildProc_9809c7c4
 #define gobjCreateChild gobjCreateChild__modelBuildProc_9809c7c4
 #define gobjDestroy gobjDestroy__modelBuildProc_9809c7c4
 #define gobjSetMidProc gobjSetMidProc__modelBuildProc_9809c7c4
-#define func_8012636C func_8012636C__modelBuildProc_9809c7c4
+#define objSetDobjFromPlacement objSetDobjFromPlacement__modelBuildProc_9809c7c4
 #define colObjCalcProbes colObjCalcProbes__modelBuildProc_9809c7c4
-#define func_8012D844 func_8012D844__modelBuildProc_9809c7c4
-#define func_8012D894 func_8012D894__modelBuildProc_9809c7c4
+#define objSetSeg9FromKind objSetSeg9FromKind__modelBuildProc_9809c7c4
+#define objSetSeg10FromKind objSetSeg10FromKind__modelBuildProc_9809c7c4
 #define humanoidNodeFlagsClear humanoidNodeFlagsClear__modelBuildProc_9809c7c4
 #define humanoidNodeFlagSet humanoidNodeFlagSet__modelBuildProc_9809c7c4
 #define humanoidBuildSkeleton humanoidBuildSkeleton__modelBuildProc_9809c7c4
@@ -1153,7 +1153,7 @@ extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 #define humanoidSetNode22To24Motion humanoidSetNode22To24Motion__modelBuildProc_9809c7c4
 #define humanoidSetNode22To24Motion_Struct humanoidSetNode22To24Motion_Struct__modelBuildProc_9809c7c4
 #define humanoidSetNode22To24Motion_StructInner humanoidSetNode22To24Motion_StructInner__modelBuildProc_9809c7c4
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+#define G ((T_gGameWork *)gGameWork)
 extern u16 D_8017D1D4[];
 struct skeletonSetupFind_Struct {
     u8 pad[4];
@@ -1161,13 +1161,13 @@ struct skeletonSetupFind_Struct {
     u8 pad6[0x1A];
 };
 extern struct skeletonSetupFind_Struct gSkeletonSetups[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
     /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_bootSoundInit_a0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
@@ -1193,9 +1193,9 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields
     /* 0x1124 */ f32 unk1124; /* 3 uses */
     /* 0x1128 */ f32 unk1128; /* 3 uses */
     /* 0x112C */ u8 pad112C[0x28];
-} T_D_801BBBF0;
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
-typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
+} T_gGameWork;
+#define G ((T_gGameWork *)gGameWork)
+typedef struct T_objMotionStep_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ u16 count; /* 91 uses */
     /* 0x00E */ u16 unkE; /* 25 uses */
@@ -1205,10 +1205,10 @@ typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fiel
     /* 0x09E */ u16 unk9E; /* 8 uses */
     /* 0x0A0 */ u16 unkA0; /* 9 uses */
     /* 0x0A2 */ u8 padA2[0x3E];
-} T_func_8012CE9C_a1;
-typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
+} T_objMotionStep_a1;
+typedef struct T_objSetDobjFromPlacement_a0 { /* size >= 0xB0 */
     /* 0x000 */ u8 pad0[0xC];
-    /* 0x00C */ struct T_func_8012636C_a0_pC *unkC; /* 1 use */
+    /* 0x00C */ struct T_objSetDobjFromPlacement_a0_pC *unkC; /* 1 use */
     /* 0x010 */ s32 unk10; /* 1 use */
     /* 0x014 */ u8 pad14[0x4];
     /* 0x018 */ s32 unk18; /* 1 use */
@@ -1220,7 +1220,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x030 */ s32 unk30; /* 30 uses */
     /* 0x034 */ u8 pad34[0x2];
     /* 0x036 */ u16 unk36; /* 22 uses */
-    /* 0x038 */ struct T_func_8012636C_a0_p38 *unk38; /* 109 uses */
+    /* 0x038 */ struct T_objSetDobjFromPlacement_a0_p38 *unk38; /* 109 uses */
     /* 0x03C */ u8 pad3C[0x2];
     /* 0x03E */ u8 unk3E; /* 2 uses */
     /* 0x03F */ u8 unk3F; /* 2 uses */
@@ -1235,7 +1235,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x051 */ u8 pad51[0x3];
     /* 0x054 */ s32 unk54; /* 1 use */
     /* 0x058 */ s32 unk58; /* 2 uses */
-    /* 0x05C */ struct T_func_8012CE9C_a1 *obj; /* 34 uses */
+    /* 0x05C */ struct T_objMotionStep_a1 *obj; /* 34 uses */
     /* 0x060 */ u8 pad60[0x1];
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
@@ -1260,12 +1260,12 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A0 */ s32 unkA0; /* 1 use */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
-} T_func_8012636C_a0;
+} T_objSetDobjFromPlacement_a0;
 extern s32 gobjCreateChild(void *, void *);
 extern void gobjDestroy(s32);
 extern void gobjSetMidProc(void *, void *);
-extern void func_8012D844(void *, u16, u16);
-extern void func_8012D894(void *, u16, u16);
+extern void objSetSeg9FromKind(void *, u16, u16);
+extern void objSetSeg10FromKind(void *, u16, u16);
 s32 skeletonSetupFind(u16 arg0);
 struct modelSetPosFromPlacement_Inner {
     s16 pad[3];
@@ -1339,20 +1339,20 @@ typedef struct modelBuildProc_StructSelection {
 extern modelBuildProc_StructPair D_8017D244;
 extern u16 gLimbHitParts[];
 extern u8 D_801E1460[];
-extern void func_8012636C(void *, s32);
+extern void objSetDobjFromPlacement(void *, s32);
 extern void colObjCalcProbes(void *, s32);
 extern void humanoidNodeFlagsClear(void);
 extern void humanoidNodeFlagSet(s32);
 extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
-void modelBuildProc(T_func_8012636C_a0 *arg0, modelBuildProc_StructO **arg1) {
+void modelBuildProc(T_objSetDobjFromPlacement_a0 *arg0, modelBuildProc_StructO **arg1) {
     modelBuildProc_StructSelection selection;
     modelBuildProc_StructEntry *e;
     s32 gameMode;
     u16 sp26;
     s32 mode;
     u8 i;
-    T_func_8012CE9C_a1 *obj;
+    T_objMotionStep_a1 *obj;
     modelBuildProc_StructT *v1;
     modelBuildProc_StructPair *p;
 
@@ -1391,7 +1391,7 @@ zero:
         v1->unk12 = G->unk1128;
     } else {
         if ((arg0->unk61 & 0xF) == 2) {
-            func_8012636C(arg0, 0);
+            objSetDobjFromPlacement(arg0, 0);
         } else if ((arg0->unk61 & 0xF) == 3) {
             modelSetPosFromPlacement((void *)arg0, 0);
         }
@@ -1401,15 +1401,15 @@ zero:
     }
     p = e->unk14;
     if (p != NULL) {
-        func_8012D844(arg0, p->unk0, p->unk4);
+        objSetSeg9FromKind(arg0, p->unk0, p->unk4);
         obj->unk9E = 1;
     }
     if (obj->unkE == 0x11D) {
-        func_8012D844(arg0, D_8017D244.unk0, D_8017D244.unk4);
+        objSetSeg9FromKind(arg0, D_8017D244.unk0, D_8017D244.unk4);
         obj->unkA0 = 1;
     }
     if (obj->unkE == 0x141 || obj->unkE == 0x142) {
-        func_8012D894(arg0, ((modelBuildProc_StructPair *)D_8017D1D4)->unk0, ((modelBuildProc_StructPair *)D_8017D1D4)->unk4);
+        objSetSeg10FromKind(arg0, ((modelBuildProc_StructPair *)D_8017D1D4)->unk0, ((modelBuildProc_StructPair *)D_8017D1D4)->unk4);
         obj->unkA0 = 1;
     }
     if (obj->mode == 0 || obj->mode == 2) {
@@ -1444,19 +1444,19 @@ zero:
 #undef D_8017D244
 #undef gSkeletonSetups
 #undef gLimbHitParts
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E1460
-#undef T_D_801BBBF0
+#undef T_gGameWork
 #undef T_bootSoundInit_a0
-#undef T_func_8012636C_a0
-#undef T_func_8012CE9C_a1
+#undef T_objSetDobjFromPlacement_a0
+#undef T_objMotionStep_a1
 #undef gobjCreateChild
 #undef gobjDestroy
 #undef gobjSetMidProc
-#undef func_8012636C
+#undef objSetDobjFromPlacement
 #undef colObjCalcProbes
-#undef func_8012D844
-#undef func_8012D894
+#undef objSetSeg9FromKind
+#undef objSetSeg10FromKind
 #undef humanoidNodeFlagsClear
 #undef humanoidNodeFlagSet
 #undef humanoidBuildSkeleton
@@ -1475,16 +1475,16 @@ zero:
 #define D_8017D244 D_8017D244__modelBuildProc
 #define gSkeletonSetups gSkeletonSetups__modelBuildProc
 #define gLimbHitParts gLimbHitParts__modelBuildProc
-#define D_801BBBF0 D_801BBBF0__modelBuildProc
+#define gGameWork gGameWork__modelBuildProc
 #define D_801E1460 D_801E1460__modelBuildProc
-#define G ((T_D_801BBBF0 *)D_801BBBF0)
+#define G ((T_gGameWork *)gGameWork)
 #define gobjCreateChild gobjCreateChild__modelBuildProc
 #define gobjDestroy gobjDestroy__modelBuildProc
 #define gobjSetMidProc gobjSetMidProc__modelBuildProc
-#define func_8012636C func_8012636C__modelBuildProc
+#define objSetDobjFromPlacement objSetDobjFromPlacement__modelBuildProc
 #define colObjCalcProbes colObjCalcProbes__modelBuildProc
-#define func_8012D844 func_8012D844__modelBuildProc
-#define func_8012D894 func_8012D894__modelBuildProc
+#define objSetSeg9FromKind objSetSeg9FromKind__modelBuildProc
+#define objSetSeg10FromKind objSetSeg10FromKind__modelBuildProc
 #define humanoidNodeFlagsClear humanoidNodeFlagsClear__modelBuildProc
 #define humanoidNodeFlagSet humanoidNodeFlagSet__modelBuildProc
 #define humanoidBuildSkeleton humanoidBuildSkeleton__modelBuildProc
@@ -1502,15 +1502,15 @@ zero:
 #undef D_8017D244
 #undef gSkeletonSetups
 #undef gLimbHitParts
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E1460
 #undef gobjCreateChild
 #undef gobjDestroy
 #undef gobjSetMidProc
-#undef func_8012636C
+#undef objSetDobjFromPlacement
 #undef colObjCalcProbes
-#undef func_8012D844
-#undef func_8012D894
+#undef objSetSeg9FromKind
+#undef objSetSeg10FromKind
 #undef humanoidNodeFlagsClear
 #undef humanoidNodeFlagSet
 #undef humanoidBuildSkeleton
@@ -1540,7 +1540,7 @@ struct modelDefaultNextProc_Obj {
     u8 pad58[4];
     struct modelDefaultNextProc_Struct *unk5C;
 };
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 modelDebugMain[];
 extern u8 battleFighterInit[];
 extern void gobjSetMidProc(void *, void *);
@@ -1548,10 +1548,10 @@ void modelDefaultNextProc(struct modelDefaultNextProc_Obj *arg0, s32 arg1) {
     struct modelDefaultNextProc_Struct *s = arg0->unk5C;
     s->unk9D = 2;
     if ((s->unk18 & 0x3000) == 0x1000) {
-        if (*(void **)(D_801BBBF0 + 0xDC) == (void *)arg0) {
+        if (*(void **)(gGameWork + 0xDC) == (void *)arg0) {
             arg0->unk3F = 0;
             arg0->unk4F = 1;
-            arg0->unk54 = *(s32 *)(D_801BBBF0 + 0xEFC) = 0xE7F;
+            arg0->unk54 = *(s32 *)(gGameWork + 0xEFC) = 0xE7F;
         }
         gobjSetMidProc(arg0, battleFighterInit);
         return;
@@ -1608,7 +1608,7 @@ void obj027Main(struct obj027Main_Struct *arg0, s32 arg1) {
     arg0->unk4C = 0xA;
     arg0->unk4D = 0x12;
     arg0->unk4E = 0xA;
-    func_8013B570(arg0, arg0->unk36, 2, 4, 0);
+    modelCreate(arg0, arg0->unk36, 2, 4, 0);
 }
 
 
@@ -1627,7 +1627,7 @@ void obj029Main(u8 *arg0, s32 arg1) {
     } else {
         var_v0 = 3;
     }
-    func_8013B570(arg0, *(u16 *)(arg0 + 0x36), 2, var_v0 & 0xFF, 0);
+    modelCreate(arg0, *(u16 *)(arg0 + 0x36), 2, var_v0 & 0xFF, 0);
 }
 
 
@@ -1655,7 +1655,7 @@ void obj030Main(struct obj030Main_Struct *arg0, s32 arg1) {
     arg0->unk3E = 5;
     arg0->unk4F = 1;
     arg0->unk54 = arg0->unk54 | 0xE1;
-    func_8013B570(arg0, arg0->unk36, 2, 2, 0);
+    modelCreate(arg0, arg0->unk36, 2, 2, 0);
 }
 
 
@@ -1676,7 +1676,7 @@ void battleVsP1ModelMain(struct battleVsP1ModelMain_Struct *arg0, s32 arg1) {
     arg0->unk4D = 0x12;
     arg0->unk3E = 5;
     arg0->unk4F = 1;
-    func_8013B570(arg0, arg0->unk36, 2, 0, (s32)battleVsP1FighterStart);
+    modelCreate(arg0, arg0->unk36, 2, 0, (s32)battleVsP1FighterStart);
 }
 
 struct battleVsP1FighterStart_Struct {
@@ -1693,7 +1693,7 @@ extern void func_801C4A5C(void *, s32);
 
 void battleVsP1FighterStart(struct battleVsP1FighterStart_Struct *arg0, s32 arg1)
 {
-  u8 *g = D_801BBBF0;
+  u8 *g = gGameWork;
   arg0->unk3F = 0;
   arg0->unk4F = 1;
   arg0->unk54 = (*((s32 *) (g + 0xEFC)) = 0xE7F);
@@ -1706,8 +1706,8 @@ void battleVsP1FighterStart(struct battleVsP1FighterStart_Struct *arg0, s32 arg1
 struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
 struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
 extern s32 randInt(s32);
-extern void func_8012D844(void *, u16, u16);
-extern void func_8012D894(void *, u16, u16);
+extern void objSetSeg9FromKind(void *, u16, u16);
+extern void objSetSeg10FromKind(void *, u16, u16);
 extern u16 D_8017D1D4[];
 extern u16 D_8017D1D6;
 extern u16 D_8017D1DC[];
@@ -1731,20 +1731,20 @@ void modelFaceIdle(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
     if (s0->unk9E != 0) {
         s0->unk9E--;
         if (s0->unk9E == 0) {
-            func_8012D844(arg0, arg1[0], arg1[2]);
+            objSetSeg9FromKind(arg0, arg1[0], arg1[2]);
         }
     } else {
         if (D_801BBC20 & 1) return;
         sp24 = randInt(0x2BC);
         if ((arg1[1] & 0x100) && sp24 >= 0x119 && sp24 < 0x12D) {
-            func_8012D844(arg0, arg1[0], arg1[3]);
+            objSetSeg9FromKind(arg0, arg1[0], arg1[3]);
             s0->unk9E = randInt(0xA) + 5;
         }
         v0 = arg1[1] & 0xFF;
         if (v0 != 0) {
             v1 = (sp24 / 20) & 0xFF;
             if (v1 < v0) {
-                func_8012D844(arg0, arg1[0], arg1[4 + v1]);
+                objSetSeg9FromKind(arg0, arg1[0], arg1[4 + v1]);
                 s0->unk9E = randInt(0xA) + 5;
             }
         }
@@ -1753,12 +1753,12 @@ void modelFaceIdle(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
         if (s0->unkA0 != 0) {
             s0->unkA0--;
             if (s0->unkA0 == 0) {
-                func_8012D894(arg0, D_8017D1D4[0], D_8017D1D4[2]);
+                objSetSeg10FromKind(arg0, D_8017D1D4[0], D_8017D1D4[2]);
             }
         } else if (D_801BBC20 & 1) {
             secondaryRoll = randInt(0x2BC);
             if (secondaryRoll < 0x28) {
-                func_8012D894(arg0, arg1[0], D_8017D1DC[randInt(D_8017D1D6 & 0xFF) & 0xFF]);
+                objSetSeg10FromKind(arg0, arg1[0], D_8017D1DC[randInt(D_8017D1D6 & 0xFF) & 0xFF]);
                 s0->unkA0 = randInt(0xA) + 5;
             }
         }
@@ -1780,11 +1780,11 @@ void modelFaceBlink(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
     temp_v1 = arg0->unk5C;
     if (temp_v1->unk9E != 0) {
         if (--temp_v1->unk9E == 0) {
-            func_8012D844(arg0, arg1[0], arg1[2]);
+            objSetSeg9FromKind(arg0, arg1[0], arg1[2]);
         }
     } else if ((arg1[1] & 0x100) && (D_801BBC20 & 1)) {
         if (randInt(0x2BC) < 0x14) {
-            func_8012D844(arg0, arg1[0], arg1[3]);
+            objSetSeg9FromKind(arg0, arg1[0], arg1[3]);
             temp_v1->unk9E = randInt(0xA) + 5;
         }
     }
@@ -1874,7 +1874,7 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
 
     inner = ((struct modelFaceIdle_Struct *)arg0)->unk5C;
     id = inner->unkE;
-    switch (((modelFaceTalk_G *)D_801BBBF0)->unk350) {
+    switch (((modelFaceTalk_G *)gGameWork)->unk350) {
     case 0x10:
         result = 4;
         break;
@@ -1893,7 +1893,7 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
         result = 2;
         break;
     }
-    if ((((modelFaceTalk_G *)D_801BBBF0)->unk34E == 0) ||
+    if ((((modelFaceTalk_G *)gGameWork)->unk34E == 0) ||
         (modelIsSpeaker((struct modelIsSpeaker_Obj *)arg0) == 0)) {
         result = 2;
         inner->unkA0 = 1;
@@ -1903,12 +1903,12 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
         inner->unkA0 = 3;
     }
     if ((id == 0x141) || (id == 0x142)) {
-        func_8012D894(arg0, D_8017D1D4[0], D_8017D1D4[result]);
+        objSetSeg10FromKind(arg0, D_8017D1D4[0], D_8017D1D4[result]);
     } else {
         if ((arg1[1] & 0xFF) == 0) {
             return result;
         }
-        func_8012D844(arg0, arg1[0], arg1[result]);
+        objSetSeg9FromKind(arg0, arg1[0], arg1[result]);
     }
     return result;
 }
@@ -1919,7 +1919,7 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
 #undef modelIsSpeaker_Obj
 
 
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 extern f64 D_8018E288;
 extern f64 D_8018E290;
 extern void *D_801BBCCC;
@@ -1934,7 +1934,7 @@ void modelFaceByHp(void *arg0, u16 *arg1) {
     struct modelFaceByHp_Struct *ptr;
     s32 index;
 
-    if (func_80126944() != 1) {
+    if (battleIsActive() != 1) {
         index = 2;
     } else {
         ptr = (arg0 == D_801BBCCC) ? &D_801BC03C : &D_801BC3D8;
@@ -1946,7 +1946,7 @@ void modelFaceByHp(void *arg0, u16 *arg1) {
             index = 5;
         }
     }
-    func_8012D844(arg0, *arg1, arg1[index]);
+    objSetSeg9FromKind(arg0, *arg1, arg1[index]);
 }
 
 #define D_8013BFB8 D_8013BFB8__modelFaceUpdate
@@ -1955,7 +1955,7 @@ void modelFaceByHp(void *arg0, u16 *arg1) {
 #define D_8017D474 D_8017D474__modelFaceUpdate
 #define D_801BCAE0 D_801BCAE0__modelFaceUpdate
 #define T_bootSoundInit_a0 T_bootSoundInit_a0__modelFaceUpdate
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelFaceUpdate
+#define T_objMotionStep_a1 T_objMotionStep_a1__modelFaceUpdate
 #define skeletonSetupFind skeletonSetupFind__modelFaceUpdate
 #define modelFaceIdle_Struct modelFaceIdle_Struct__modelFaceUpdate
 #define modelFaceIdle_Struct2 modelFaceIdle_Struct2__modelFaceUpdate
@@ -1965,16 +1965,16 @@ typedef struct T_D_8017D474_elem { /* size 0x20 */
     /* 0x000 */ u16 *unk0; /* 1 use */
     /* 0x004 */ u8 pad4[0x1C];
 } T_D_8017D474_elem;
-typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 2 of 64 fields this function uses (full type: include/types/main.h) */
+typedef struct T_objMotionStep_a1 { /* size >= 0xE0; compacted: the 2 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xE];
     /* 0x00E */ u16 unkE; /* 25 uses */
     /* 0x010 */ u8 pad10[0x8D];
     /* 0x09D */ u8 unk9D; /* 2 uses */
     /* 0x09E */ u8 pad9E[0x42];
-} T_func_8012CE9C_a1;
+} T_objMotionStep_a1;
 typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x5C];
-    /* 0x05C */ struct T_func_8012CE9C_a1 *anim; /* 532 uses */
+    /* 0x05C */ struct T_objMotionStep_a1 *anim; /* 532 uses */
     /* 0x060 */ u8 pad60[0x54];
 } T_bootSoundInit_a0;
 s32 skeletonSetupFind(u16 arg0);
@@ -1990,7 +1990,7 @@ extern void D_8013BFB8(void *, u16 *, u16);
 extern void D_8013C184(void *, u16 *, u16);
 
 void modelFaceUpdate(T_bootSoundInit_a0 *arg0) {
-    T_func_8012CE9C_a1 *v;
+    T_objMotionStep_a1 *v;
     s32 i;
     u16 *a;
     u16 t;
@@ -2029,7 +2029,7 @@ void modelFaceUpdate(T_bootSoundInit_a0 *arg0) {
 #undef D_8017D474
 #undef D_801BCAE0
 #undef T_bootSoundInit_a0
-#undef T_func_8012CE9C_a1
+#undef T_objMotionStep_a1
 #undef skeletonSetupFind
 #undef modelFaceIdle_Struct
 #undef modelFaceIdle_Struct2
@@ -2048,7 +2048,7 @@ struct humanoidSetNode22To24Motion_Struct {
     struct humanoidSetNode22To24Motion_StructInner *unk5C;
 };
 extern struct modelGetExtraMotion_Struct D_8017DC20;
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 
 #define D_8017D478 D_8017D478__humanoidSetNode22To24Motion
 #define D_8017DC20 D_8017DC20__humanoidSetNode22To24Motion
@@ -2102,7 +2102,7 @@ void humanoidSetNode22To24Motion(struct humanoidSetNode22To24Motion_Struct *arg0
             index = skeletonSetupFind(arg0->unk36);
             sp2C = *D_8017D478[index].unk0;
         }
-        func_8013A1B4(arg1, sp2C, 0xE00000);
+        humanoidSetNodesMotion(arg1, sp2C, 0xE00000);
     }
 }
 #undef D_8017D478
@@ -2192,7 +2192,7 @@ void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
             } else {
                 loc.s = *D_8017D478[skeletonSetupFind(temp_a0)].unk0;
             }
-            func_8013A1B4(arg1, loc.s, 0x40000);
+            humanoidSetNodesMotion(arg1, loc.s, 0x40000);
         }
     }
 }

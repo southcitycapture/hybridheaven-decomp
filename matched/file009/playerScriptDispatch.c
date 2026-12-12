@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerRequest1Run_StructDC {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -27,7 +27,7 @@ typedef struct playerRequest5Walk_StructGlobal {
     u8 pad8[4];
     u16 unkF0C;
 } playerRequest5Walk_StructGlobal;
-#define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
+#define G ((playerRequest5Walk_StructGlobal *)gGameWork)
 extern void gobjSetMidProc(void *a, void *b);
 struct playerRequest1Stand_Sub {
     u8 pad[0x78];
@@ -44,7 +44,7 @@ struct playerRequest1Stand_Obj {
     struct playerRequest1Stand_Sub *unk5C;
 };
 void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1);
-extern void func_801E5010();
+extern void playerMoveMain();
 extern void obj096PlayerScriptStart();
 extern void playerActDispatch();
 extern void playerEventDispatch();
@@ -64,7 +64,7 @@ void playerScriptDispatch(void *arg0, s32 arg1)
             gobjSetMidProc(arg0, playerRequestDispatch);
             break;
         case 2:
-            D_801BBBF0[0x230] = 0;
+            gGameWork[0x230] = 0;
             gobjSetMidProc(arg0, playerActDispatch);
             break;
         case 3:
@@ -73,6 +73,6 @@ void playerScriptDispatch(void *arg0, s32 arg1)
         }
     } else {
         G->unk18E = 0;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }

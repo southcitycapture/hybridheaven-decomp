@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -28,10 +28,10 @@ void battleDownMarkInit(battleDownMarkInit_Struct *arg0, s32 arg1) {
         var_v0 = D_801BC3D8;
     }
     if (((u32) (*(u32 *)(var_v0 + 0x30) << 11) >> 30) != 0) {
-        if (var_v0 == D_801BBBF0 + 0x44C) {
+        if (var_v0 == gGameWork + 0x44C) {
             arg0->unkA4 = 0xDC, arg0->unkA6 = 0xE;
-        } else if ((*(u16 *)(D_801BBBF0 + 0x2C) == 0xA) ||
-                   (*(u16 *)(D_801BBBF0 + 0x2C) == 0xB)) {
+        } else if ((*(u16 *)(gGameWork + 0x2C) == 0xA) ||
+                   (*(u16 *)(gGameWork + 0x2C) == 0xB)) {
             arg0->unkA4 = 0x50;
             arg0->unkA6 = 0xAC;
         } else {

@@ -1,9 +1,9 @@
 #include "context.h"
-extern struct obj054Kind15Start_Local D_80164F40;
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 extern u8 D_8017B5A8[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 
 typedef struct {
     u8 pad0[0x10];
@@ -45,11 +45,11 @@ typedef struct {
 void obj054Kind03Start(obj054Kind03Start_Arg0 *arg0, obj054Kind03Start_Outer **arg1) {
     obj054Kind03Start_Local sp20;
 
-    sp20 = *(obj054Kind03Start_Local *) &D_80164F40;
+    sp20 = *(obj054Kind03Start_Local *) &gSdataModelDobjDesc;
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCF, 7);
+    objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
     (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
     (*arg1)->unk30->unk1C = (0.005f);

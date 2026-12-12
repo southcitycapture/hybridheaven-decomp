@@ -19,20 +19,20 @@ struct obj022EncounterStart_StructD {
     s16 unk192;
 };
 
-extern s32 func_80126968(void);
+extern s32 sndBgmSave(void);
 extern u16 modelPlayVoice(s32, volatile u16);
-extern struct obj022EncounterStart_StructD D_801BBBF0;
+extern struct obj022EncounterStart_StructD gGameWork;
 
 void obj022EncounterStart(struct obj022EncounterStart_StructArg *arg0) {
     struct obj022EncounterStart_StructB *sp1C;
 
     sp1C = arg0->unk5C;
-    func_80126968();
+    sndBgmSave();
     if (arg0->unkAF != 2) {
         modelPlayVoice(arg0, 0);
     }
-    D_801BBBF0.unk190 = 1;
-    D_801BBBF0.unk192 = 1;
-    D_801BBBF0.unk18E = 1;
+    gGameWork.unk190 = 1;
+    gGameWork.unk192 = 1;
+    gGameWork.unk18E = 1;
     sp1C->unk78 = 1;
 }

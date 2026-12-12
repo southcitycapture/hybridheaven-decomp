@@ -2,7 +2,7 @@
 extern void battleStrikeClearHitNodes();
 extern void battleGetUpBlend();
 extern void gobjSetMidProc(s32, void *);
-extern void func_80011198(s32 arg0, void *arg1);
+extern void motionResetBlend(s32 arg0, void *arg1);
 
 typedef struct battleGetUpStart_Struct {
     u8 pad0[0x30];
@@ -25,20 +25,20 @@ void battleGetUpStart(u8 *arg0, s32 arg1) {
     battleGetUpStart_Struct *v;
     s32 a3;
 
-    if ((s32)arg0 == *(s32 *)((u8 *)&D_801BBBF0 + 0xDC)) {
+    if ((s32)arg0 == *(s32 *)((u8 *)&gGameWork + 0xDC)) {
         v = (battleGetUpStart_Struct *)&D_801BC03C;
     } else {
         v = (battleGetUpStart_Struct *)&D_801BC3D8;
     }
     a3 = *(s32 *)(arg0 + 0x5C);
-    if (*((u8 *)&D_801BBBF0 + 0x1031) != 0xF) {
+    if (*((u8 *)&gGameWork + 0x1031) != 0xF) {
         v->unk2FA = 0;
         v->b31 = 0;
         v->a38 = 0;
         v->c38 = 0;
         v->b38 = 0;
         battleStrikeClearHitNodes(arg0, arg1);
-        func_80011198(arg1, (void *)a3);
+        motionResetBlend(arg1, (void *)a3);
         gobjSetMidProc((s32)arg0, battleGetUpBlend);
     }
 }

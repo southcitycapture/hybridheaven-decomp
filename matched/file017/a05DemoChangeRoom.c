@@ -27,12 +27,12 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_80133980(u16);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern void evtFlagSet(u16);
 extern s32 func_801C3044();
 
 
@@ -48,13 +48,13 @@ void a05DemoIdle(s32 arg0, s32 arg1);
 
 void a05DemoChangeRoom(a05DemoChangeRoom_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
-        func_80133980(arg0->unk9E);
-        func_80133980(arg0->unkA0);
-        func_8012D918(arg0, 0x2F8, 9, 0, 0);
-        *(u16 *)((u8 *)&D_801BBBF0 + 6) = 0;
-        *((u8 *)&D_801BBBF0 + 0x3A6) = 0;
-        *(u16 *)((u8 *)&D_801BBBF0 + 4) = arg0->unkA4;
-        func_8012FE50(9, *(u16 *)((u8 *)&D_801BBBF0 + 4), 1, 1, 1);
+        evtFlagSet(arg0->unk9E);
+        evtFlagSet(arg0->unkA0);
+        dobjSetSegFromKind(arg0, 0x2F8, 9, 0, 0);
+        *(u16 *)((u8 *)&gGameWork + 6) = 0;
+        *((u8 *)&gGameWork + 0x3A6) = 0;
+        *(u16 *)((u8 *)&gGameWork + 4) = arg0->unkA4;
+        roomRequestChange(9, *(u16 *)((u8 *)&gGameWork + 4), 1, 1, 1);
         sndPlay(0x14E);
         gobjSetMidProc(arg0, a05DemoIdle);
     }

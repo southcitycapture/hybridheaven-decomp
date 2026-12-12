@@ -1,8 +1,8 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-extern s32 func_80133A24(u32);
+extern s32 evtFlagTest(u32);
 typedef struct obj160WaitClose_StructInner {
     u8 pad0[0x10];
     u32 unk10;
@@ -51,7 +51,7 @@ void obj149FireTrail(obj149FireTrail_Struct *arg0, s32 arg1) {
         sp6C = randInt(0x14);
         sp70 = randInt(0x14);
         sp74 = randInt(0x14);
-        func_80129FB8(((f32) sp6C + arg0->unk94) - 10.0f, (f32) (((f64) sp70 + 20.0) - 10.0), ((f32) sp74 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, (f32) ((f64) (f32) randInt(0xF) / 20.0), 0xA, 0);
+        fxSpawnParticle(((f32) sp6C + arg0->unk94) - 10.0f, (f32) (((f64) sp70 + 20.0) - 10.0), ((f32) sp74 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, (f32) ((f64) (f32) randInt(0xF) / 20.0), 0xA, 0);
         return;
     case1:
         selection.effect = 0xB;
@@ -72,9 +72,9 @@ void obj149FireTrail(obj149FireTrail_Struct *arg0, s32 arg1) {
         sp6C = randInt(0x1F);
         sp70 = randInt(0x1F);
         sp74 = randInt(0x1F);
-        func_80129FB8(((f32) sp5C + arg0->unk94) - 10.0f, (f32) (((f64) sp60 + 20.0) - 10.0), ((f32) sp64 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, sp68, sp6C + 0xE0, sp70, sp74, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 40.0), selection.effect, 0);
+        fxSpawnParticle(((f32) sp5C + arg0->unk94) - 10.0f, (f32) (((f64) sp60 + 20.0) - 10.0), ((f32) sp64 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, sp68, sp6C + 0xE0, sp70, sp74, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 40.0), selection.effect, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10) == 0) {
         gobjSetMidProc(arg0, obj149FireTrailDone);
     }
 }

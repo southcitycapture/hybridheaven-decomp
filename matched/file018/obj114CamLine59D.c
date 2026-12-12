@@ -28,11 +28,11 @@ extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 motionPlay();
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 objTurnToPlayer(s32, s16);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 
 
 void obj114CamLine5AE();
@@ -78,12 +78,12 @@ void obj114CamLine59D(obj114CamLine59D_Struct *arg0, s32 arg1) {
     sp80 = arg0->unk5C;
     D_80258FD8 = 0;
     D_8025C708 = 0;
-    if (func_8012CE9C(arg1, sp80, D_80258F3C, 0xA) != 0) {
+    if (objMotionStep(arg1, sp80, D_80258F3C, 0xA) != 0) {
         return;
     }
     {
-        func_80010550(arg1, sp80);
-        v = (arg0->unk24->unk2C->unk12 - func_8001EF38(D_8025C70C - arg0->unk24->unk2C->unk4, D_8025C714 - arg0->unk24->unk2C->unkC)) & 0x1FFF;
+        motionPlay(arg1, sp80);
+        v = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(D_8025C70C - arg0->unk24->unk2C->unk4, D_8025C714 - arg0->unk24->unk2C->unkC)) & 0x1FFF;
         if (D_8025C7E8 != 0) {
             sp80->unk78 = 1;
             arg0->unk90 = 0x20;
@@ -112,10 +112,10 @@ void obj114CamLine59D(obj114CamLine59D_Struct *arg0, s32 arg1) {
             }
             if ((var_fa1 + var_ft4) > 50.0f) {
                 D_8025C704 = 0;
-                func_8011AAF4(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+                camera_changeEX(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
             }
             gobjSetMidProc(arg0, obj114CamLine5AE);
         }
-        func_8012A94C(arg0, 0x80);
+        objTurnToPlayer(arg0, 0x80);
     }
 }

@@ -20,8 +20,8 @@ void obj035CamLine52E(struct obj035CamLine52E_StructObj *arg0, s32 arg1) {
     f32 sp50[3];
 
     sp5C = arg0->unk5C;
-    func_8013A334(sp50, arg1, sp5C, 6);
-    func_8011AAF4(D_8024A914, 0x52E, arg0, 0, 1,
+    humanoidGetNodePos(sp50, arg1, sp5C, 6);
+    camera_changeEX(D_8024A914, 0x52E, arg0, 0, 1,
         4294967296.0f, 144.0f, (-146.5f), (-334.5f), 4.0f,
         sp50[0], sp50[1], sp50[2], 0.0f, 35.0f, -1, -1);
     if (D_80010550(arg1, sp5C) != 0) {

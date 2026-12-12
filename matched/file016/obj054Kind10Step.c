@@ -22,14 +22,14 @@ typedef struct obj054Kind10Step_Obj {
     u8 padA0[2];
     u16 unkA2;
 } obj054Kind10Step_Obj;
-extern void *func_801FD168(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
+extern void *obj054Spawn(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
 
 s32 obj054Kind10Step(obj054Kind10Step_Obj *arg0, obj054Kind10Step_StructA **arg1) {
     if (D_801BBCD0->unk2C->unk4 + 60.0f <= arg0->unk94) {
         return 0;
     }
-    func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, arg0->unkA2, 0, 0xB, 0, 0);
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.1f, 0x800, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 70.0f))) {
+    obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, arg0->unkA2, 0, 0xB, 0, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 0.1f, 0x800, 1.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * 70.0f))) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 1);
         return 0;
     }

@@ -38,7 +38,7 @@ void obj035CamLine569(obj035CamLine569_Obj *arg0, s32 arg1) {
 
     child = arg0->unk5C;
     D_8013A334(vec, arg1, child, 6);
-    if (func_8011AAF4(D_8024A94C, 0x569, arg0, 0, 2, 4294967296.0f,
+    if (camera_changeEX(D_8024A94C, 0x569, arg0, 0, 2, 4294967296.0f,
                        (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0,
                        4.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8,
                        arg0->unk24->unk2C->unkC, 0.0f, 35.0f, -1, -1) == 0) {

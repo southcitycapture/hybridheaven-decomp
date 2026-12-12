@@ -32,7 +32,7 @@ extern obj114CamLine5AE_StructG *D_801BBCD8;
 extern obj114BlendMotion16_StructGlobal D_80258F30;
 extern const u8 D_8025C468[];
 extern f32 D_8025C5D8;
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 extern u8 obj114CamLine5C9[];
 
 void obj114CamLine5AE(obj114CamLine5AE_StructP *arg0, s32 arg1) {
@@ -55,17 +55,17 @@ void obj114CamLine5AE(obj114CamLine5AE_StructP *arg0, s32 arg1) {
         b = v->unk38 - D_8025C724;
     }
     if (b + a > 50.0f) {
-        func_8011AAF4(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
     }
-    if (obj114FightUpdate(arg0) == 0 && func_8012CE9C(arg1, sp5C, D_80258F30, 0xA) == 0) {
-        func_80010550(arg1, sp5C);
+    if (obj114FightUpdate(arg0) == 0 && objMotionStep(arg1, sp5C, D_80258F30, 0xA) == 0) {
+        motionPlay(arg1, sp5C);
         t = arg0->unk90;
         arg0->unk90 = t - 1;
         if (t == 0) {
             sp5C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             arg0->unk90 = 0x28;
-            func_80127430(((obj114CamLine5AE_StructQ *)arg0->unk24)->unk2C->unk4, ((obj114CamLine5AE_StructQ *)arg0->unk24)->unk2C->unk8, ((obj114CamLine5AE_StructQ *)arg0->unk24)->unk2C->unkC, 0x6C9, 1.79999995f, 1.0f);
+            sndPlayPositional(((obj114CamLine5AE_StructQ *)arg0->unk24)->unk2C->unk4, ((obj114CamLine5AE_StructQ *)arg0->unk24)->unk2C->unk8, ((obj114CamLine5AE_StructQ *)arg0->unk24)->unk2C->unkC, 0x6C9, 1.79999995f, 1.0f);
             gobjSetMidProc(arg0, obj114CamLine5C9);
         }
     }

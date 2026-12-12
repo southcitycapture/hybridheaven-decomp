@@ -25,7 +25,7 @@ struct cpuWhaleManChooseAttack_StructC {
 };
 
 s32 battleRand(s32);
-void func_802294BC(void *);
+void battleCpuPickCommand8Tech(void *);
 void battleCpuPickTechnique(void *, void *, s32);
 extern u8 D_801BC3D8[];
 
@@ -42,7 +42,7 @@ void cpuWhaleManChooseAttack(void *arg0, void *arg1, void *arg2) {
         a1->unk2D8 = 0x13;
         a1->unk2D9 = 6;
     } else if (((u32) (a2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         a0->unk9A = 8;
     } else if (battleRand(2) == 0) {
         a1->unk2D8 = 0;

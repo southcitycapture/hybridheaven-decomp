@@ -17,11 +17,11 @@ typedef struct obj024PanelStartUse_StructBBBF0 {
     u8 pad2[0x4];
     s32 unkF10;
 } obj024PanelStartUse_StructBBBF0;
-extern obj024PanelStartUse_StructBBBF0 D_801BBBF0;
+extern obj024PanelStartUse_StructBBBF0 gGameWork;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801268F4(s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 camRequestOperation1(s32);
 typedef struct obj024PanelWait_StructPos {
     u8 pad[4];
     f32 x;
@@ -63,17 +63,17 @@ void obj024PanelWait(obj024PanelWait_Struct *arg0, s32 arg1)
 {
   if (obj024PlayerInFront(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 5.0f))
   {
-    func_801268F4(0);
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->state = 5;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->x = (func_8001EAD0(arg0->link->pos->angle) * 7.0) + arg0->link->pos->x;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->z = (func_8001EB64(arg0->link->pos->angle) * 7.0) + arg0->link->pos->z;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->x2 = (func_8001EAD0(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->x;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->z2 = (func_8001EB64(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->z;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->value = (0.3f);
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->flags = 0x0168003E;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->zero = 0;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->mode = 0x1100;
-    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->scale = 1.0f;
+    camRequestOperation1(0);
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->state = 5;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->x = (mathSinTbl13(arg0->link->pos->angle) * 7.0) + arg0->link->pos->x;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->z = (mathCosTbl13(arg0->link->pos->angle) * 7.0) + arg0->link->pos->z;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->x2 = (mathSinTbl13(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->x;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->z2 = (mathCosTbl13(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->z;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->value = (0.3f);
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->flags = 0x0168003E;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->zero = 0;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->mode = 0x1100;
+    ((obj024PanelWait_StructGlobal *) (&gGameWork))->scale = 1.0f;
     gobjSetMidProc(arg0, obj024PanelReady);
   }
 }

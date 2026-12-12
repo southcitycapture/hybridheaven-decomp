@@ -2,7 +2,7 @@
 
 void playerClearFlags(u16 arg0) {
     s32 temp_a2;
-    func_801E4F60_Struct *temp_a0;
+    playerSetFlags_Struct *temp_a0;
 
     temp_a2 = arg0;
     temp_a0 = D_801BBCCC;

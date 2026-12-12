@@ -39,7 +39,7 @@ void demoActor29SetXlu(s32 arg0) {
     temp_t0 = ((struct demoActor29SetXlu_StructRoot *)D_801DAC50)->unk5C;
     p = temp_t0->unk4;
     for (i = 1; i < temp_t0->unkC; i++) {
-        slot = (struct demoActor29SetXlu_StructObj **)((u8 *)&D_8008DA88 + i * 4);
+        slot = (struct demoActor29SetXlu_StructObj **)((u8 *)&gProcDobjs + i * 4);
         if (p[i] < 0) {
         } else {
             if (((*slot)->unk2C->unk24 & 0xFF) == 0x15) {

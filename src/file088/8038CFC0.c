@@ -2,34 +2,34 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuRedEyeMoveInit();
 extern void cpuRedEyeAttackThinkInit();
-u32 D_8038D980[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuRedEyeMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuRedEyeAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D980[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuRedEyeMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuRedEyeAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuRedEyeMove();
 
 void cpuRedEyeMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuRedEyeMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuRedEyeMove
+#define gGameWork gGameWork__cpuRedEyeMove
 #define D_801BBC8C D_801BBC8C__cpuRedEyeMove
 #define D_801BBCAC D_801BBCAC__cpuRedEyeMove
 #define D_801BC03C D_801BC03C__cpuRedEyeMove
 #define D_801BC3D8 D_801BC3D8__cpuRedEyeMove
-#define func_8001EAD0 func_8001EAD0__cpuRedEyeMove
-#define func_8022559C func_8022559C__cpuRedEyeMove
+#define mathSinTbl13 mathSinTbl13__cpuRedEyeMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuRedEyeMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuRedEyeMove
-#define func_80228E5C func_80228E5C__cpuRedEyeMove
-#define func_80229260 func_80229260__cpuRedEyeMove
-#define func_802292D0 func_802292D0__cpuRedEyeMove
+#define battleCpuStickBackThenForward battleCpuStickBackThenForward__cpuRedEyeMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuRedEyeMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuRedEyeMove
 #define cpuRedEyeAttackThink_StructG cpuRedEyeAttackThink_StructG__cpuRedEyeMove
 typedef struct {
     u8 pad0[0xDC];
@@ -37,7 +37,7 @@ typedef struct {
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 } cpuRedEyeAttackThink_StructG;
-extern cpuRedEyeAttackThink_StructG D_801BBBF0;
+extern cpuRedEyeAttackThink_StructG gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -62,15 +62,15 @@ typedef struct cpuRedEyeMove_StructGlobal {
     u8 pad[0xdc]; Obj *first; u8 pade0[12]; Obj *second; u8 padf0[0x232-0xf0];
     s16 angle; u8 pad234[0x44c-0x234]; State firstState; u8 padAfter[0xb90-0x44c-sizeof(State)]; f32 distance, range; u8 padb98[0x1031-0xb98]; u8 status;
 } Global;
-#define G ((Global *)&D_801BBBF0)
+#define G ((Global *)&gGameWork)
 extern Input D_801BBC8C[];
 extern Input D_801BBCAC[];
-extern f32 func_8001EAD0(s16), func_8001EB64(s16);
-extern u8 func_8022559C(s32);
-extern s32 battleAngleToOpponent(void *), func_80228D90(void *);
-extern void func_80228E5C(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *,void *);
+extern f32 mathSinTbl13(s16), mathCosTbl13(s16);
+extern u8 battleMotionIndexOf(s32);
+extern s32 battleAngleToOpponent(void *), battleCpuFacingOpponent(void *);
+extern void battleCpuStickBackThenForward(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *,void *);
 
 void cpuRedEyeMove(Arg *a, s32 unused) {
     u8 byte;
@@ -88,13 +88,13 @@ void cpuRedEyeMove(Arg *a, s32 unused) {
     in = a->child->obj == first ? D_801BBC8C : D_801BBCAC;
     self = a->child->obj == first ? (State *)&D_801BC03C : (State *)&D_801BC3D8;
     other = (State *)(a->child->obj == first ? &D_801BC3D8 : &D_801BC03C);
-    rating = func_8022559C(&G->firstState == other ? first->inner->id : G->second->inner->id);
+    rating = battleMotionIndexOf(&G->firstState == other ? first->inner->id : G->second->inner->id);
     if (a->phase == 1 && G->status == 7) a->phase = 2;
     if (self->flags.bits.active && self->flags.bits.action != 1U) {
         if (G->status >= 7 && G->status != 15) a->state = a->close = 0;
         if (G->status != 5) return;
         if (self->flags.half[0] & 7) return;
-        if (!func_80229260(a,self,in,10)) {
+        if (!battleCpuMashRWhenGrabbed(a,self,in,10)) {
             distance = G->distance;
             if (!(distance < 15.0) && a->close != 1) goto far;
             {
@@ -109,18 +109,18 @@ void cpuRedEyeMove(Arg *a, s32 unused) {
                     if (self->flags38 >> 31) { a->state = 3; a->timer = 0; return; }
                     if (a->count % 3 == 0) { in->pressed = 0x10; a->state = 3; return; }
                     if (self->energy >= 70) {
-                        func_802292D0(in,self);
+                        battleCpuPadHoldTechButtons(in,self);
                         a->phase = 1;
                         a->state = 2;
                         return;
                     }
-                    func_80228E5C(a,in,7); return;
+                    battleCpuStickBackThenForward(a,in,7); return;
                 }
                 else if (a->state == 2) {
                     if (self->flags38 >> 31) { a->state = 3; a->timer = 0; return; }
                     if ((self->flags.byte[2] & 3) == 2U) { a->state = 4; return; }
                     if (!(self->flags.byte[2] & 3)) { a->state = 1; return; }
-                    func_80228E5C(a,in,7); return;
+                    battleCpuStickBackThenForward(a,in,7); return;
                 }
                 else if (a->state == 3) {
                     if (self->flags38 >> 31) {
@@ -128,10 +128,10 @@ void cpuRedEyeMove(Arg *a, s32 unused) {
                     }
                     if (!(self->flags38 << 1 >> 30) && !(self->flags38 >> 31)) a->state = 1;
                 } else if (a->state == 4) {
-                    if (self->energy >= 100 && func_80228D90(a)) {
+                    if (self->energy >= 100 && battleCpuFacingOpponent(a)) {
                         self->flags.byte[2] &= 0xfffc; in->pressed = 0x8000; a->phase = 0; return;
                     }
-                    func_80228E5C(a,in,7);
+                    battleCpuStickBackThenForward(a,in,7);
                 }
                 return;
             }
@@ -143,31 +143,31 @@ far:
                 direction = (s16)(angle + battleAngleToOpponent(a)) & 0x1fff;
                 if ((G->range > 35.0f && ((u32)self->flags.half[1] >> 13) == 3) || G->range > 60.0f) {
                     in->held = 0x2000;
-                    in->x = (s32)(-func_8001EB64(direction)*40.0f);
-                    in->y = (s32)(func_8001EAD0(direction)*40.0f); return;
+                    in->x = (s32)(-mathCosTbl13(direction)*40.0f);
+                    in->y = (s32)(mathSinTbl13(direction)*40.0f); return;
                 }
                 if (rating >= 21) {
-                    in->x = (s32)(-func_8001EB64(direction)*80.0f);
-                    in->y = (s32)(func_8001EAD0(direction)*80.0f); return;
+                    in->x = (s32)(-mathCosTbl13(direction)*80.0f);
+                    in->y = (s32)(mathSinTbl13(direction)*80.0f); return;
                 }
-                in->x = (s32)(-func_8001EB64(direction)*40.0f);
-                in->y = (s32)(func_8001EAD0(direction)*40.0f);
+                in->x = (s32)(-mathCosTbl13(direction)*40.0f);
+                in->y = (s32)(mathSinTbl13(direction)*40.0f);
             }
         }
     }
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8022559C
+#undef mathSinTbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228E5C
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuStickBackThenForward
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef cpuRedEyeAttackThink_StructG
 
 
@@ -192,7 +192,7 @@ struct cpuRedEyeChooseAttack_StructC {
     s32 unk30;
 };
 
-void func_80229404(void *);
+void battleCpuPickTechByFacing(void *);
 void battleCpuPickTechnique(void *, void *, s32);
 s32 battleRand(s32);
 
@@ -205,7 +205,7 @@ void cpuRedEyeChooseAttack(void *arg0, void *arg1, void *arg2) {
     a1 = arg1;
     a2 = arg2;
     if (((u32) (a2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
     } else if ((a1->unk38 >> 0x1F) != 0) {
         a1->unk2D8 = 2;
         a0->unk9A = (s16) (a0->unk9A | 2);
@@ -252,10 +252,10 @@ void cpuRedEyeAttackThinkInit(struct cpuRedEyeAttackThinkInit_Struct *arg0, s32 
     gobjSetMidProc(arg0, (void *)cpuRedEyeAttackThink);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuRedEyeAttackThink
+#define gGameWork gGameWork__cpuRedEyeAttackThink
 #define D_8038D724 D_8038D724__cpuRedEyeAttackThink
-#define func_8022AB58 func_8022AB58__cpuRedEyeAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuRedEyeAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuRedEyeAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuRedEyeAttackThink
 
 typedef struct {
     u8 pad0[0xC];
@@ -300,9 +300,9 @@ typedef struct {
     u8 unk1031;
 } cpuRedEyeAttackThink_StructG;
 
-extern cpuRedEyeAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern cpuRedEyeAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038D724[];
 
 void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
@@ -310,23 +310,23 @@ void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
     cpuRedEyeAttackThink_StructC *b;
     u32 v1;
 
-    a = (cpuRedEyeAttackThink_StructB *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8);
-    b = (cpuRedEyeAttackThink_StructC *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C);
+    a = (cpuRedEyeAttackThink_StructB *)((gGameWork.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8);
+    b = (cpuRedEyeAttackThink_StructC *)((gGameWork.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C);
     if (arg0->unkA8 == 2) {
         cpuRedEyeChooseAttack(arg0, a, b);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D724;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a, b) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a, b) != 0) {
         arg0->unk91 = 0;
         cpuRedEyeChooseAttack(arg0, a, b);
         return;
@@ -350,10 +350,10 @@ void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
         cpuRedEyeChooseAttack(arg0, a, b);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8038D724
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 
 /* starting point: func_8038D900 (file061), whose assembly is 91% the same as this function's */
 
@@ -369,7 +369,7 @@ struct cpuRedEyeChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuRedEyeChooseDefense(struct cpuRedEyeChooseDefense_StructA *arg0, struct cpuRedEyeChooseDefense_StructB *arg1)
 {
@@ -399,7 +399,7 @@ void cpuRedEyeChooseDefense(struct cpuRedEyeChooseDefense_StructA *arg0, struct 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

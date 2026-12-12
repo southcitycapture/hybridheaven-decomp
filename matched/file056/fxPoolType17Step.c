@@ -9,7 +9,7 @@ typedef struct fxPoolType17Step_Struct {
     f32 unk9C;
 } fxPoolType17Step_Struct;
 
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern f32 D_80389C88;
 extern f32 D_80389C8C;
 extern f32 D_80389C90;
@@ -28,20 +28,20 @@ void fxPoolType17Step(fxPoolType17Step_Struct *arg0, s32 arg1) {
     if (cnt == 0) {
         f32 fs2;
         fs1 = 0.0f;
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0x9A, 0, 0xB4, -4, 0.0700000003f, 5, 0);
+        fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0x9A, 0, 0xB4, -4, 0.0700000003f, 5, 0);
         for (fs2 = 0.00999999978f, fs1 = (-0.0199999996f), i = 0; i != 4; i++) {
             r0 = randInt(0x190);
             r1 = randInt(0x190);
-            func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (r0 - 0xC8) / 100.0, (r1 - 0x96) / 100.0, -((randInt(0x190) - 0xC8) / 100.0), fs1, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0xDC, -0xE, fs2, 0x15, 0);
+            fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, (r0 - 0xC8) / 100.0, (r1 - 0x96) / 100.0, -((randInt(0x190) - 0xC8) / 100.0), fs1, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0xDC, -0xE, fs2, 0x15, 0);
             r0 = randInt(0x190);
             r1 = randInt(0x190);
-            func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (r0 - 0xC8) / 100.0, (r1 - 0x96) / 100.0, -((randInt(0x190) - 0xC8) / 100.0), fs1, 0, 0xFF, 0, 0, 0x40, 0, 0xDC, -0xE, fs2, 0x15, 0);
+            fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, (r0 - 0xC8) / 100.0, (r1 - 0x96) / 100.0, -((randInt(0x190) - 0xC8) / 100.0), fs1, 0, 0xFF, 0, 0, 0x40, 0, 0xDC, -0xE, fs2, 0x15, 0);
         }
     }
     r2 = randInt(0x3E8);
     r0 = randInt(0x3E8);
     r1 = randInt(0x3E8);
-    func_80129FB8((r2 - 0x1F4) / 100.0 + arg0->unk94, (r0 - 0x1F4) / 100.0 + arg0->unk98, (r1 - 0x1F4) / 100.0 + arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0x78, -4, randInt(0x3C) / 1000.0 + 0.08, 0, 0);
+    fxSpawnParticle((r2 - 0x1F4) / 100.0 + arg0->unk94, (r0 - 0x1F4) / 100.0 + arg0->unk98, (r1 - 0x1F4) / 100.0 + arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0x78, -4, randInt(0x3C) / 1000.0 + 0.08, 0, 0);
     if (cnt == 0xA) {
         gobjDestroy(arg0);
     }

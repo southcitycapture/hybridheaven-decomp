@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8012C97C(s32, s32);
+extern s32 kindGetAddr(s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 struct obj088Init_StructB {
     u8 pad0[4];
@@ -57,9 +57,9 @@ struct a05S06DemoPlayerAct4_StructParams {
     f32 scale;
     s16 duration;
 };
-extern f32 func_8001EB64();
-extern f32 func_8001EAD0();
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern f32 mathCosTbl13();
+extern f32 mathSinTbl13();
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void a05S06DemoPlayerAct4(struct a05S06DemoPlayerAct4_StructObj *arg0,struct obj088Init_StructN **arg1) {
     f32 offsetX;
@@ -75,17 +75,17 @@ void a05S06DemoPlayerAct4(struct a05S06DemoPlayerAct4_StructObj *arg0,struct obj
         func_801C2F0C(4, &params);
         D_80258A88 = 1;
     }
-    offsetX = func_8001EB64(arg0->unk9C);
+    offsetX = mathCosTbl13(arg0->unk9C);
     modelX = (*arg1)->unk30;
     modelX->unk4 = (f64) modelX->unk4 - (f64) offsetX;
-    offsetZ = func_8001EAD0(arg0->unk9C);
+    offsetZ = mathSinTbl13(arg0->unk9C);
     modelZ = (*arg1)->unk30;
     modelZ->unkC = (f64) modelZ->unkC + (f64) offsetZ;
     arg0->unkA0 = (f64) arg0->unkA0 + 1.0;
     if ((f64) arg0->unkA0 >= 46.0) {
-        func_8011AAF4(D_8025CA08, 0x172, arg0, 2, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025CA08, 0x172, arg0, 2, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
         arg0->unk2C = 0x800;
-        arg0->unk74 = func_8012C97C(0x30A, 1);
+        arg0->unk74 = kindGetAddr(0x30A, 1);
         arg0->unk84 = 0;
         arg0->unk88 = 0;
         arg0->unk78 = arg0->unk90;

@@ -30,11 +30,11 @@ extern f32 D_8021A828;
 
 void obj054Kind20Start(obj054Kind20Start_Arg0 *arg0, obj054Kind20Start_Outer **arg1) {
     obj054Kind20Start_Struct sp;
-    sp = *(obj054Kind20Start_Struct *)&D_80164F40;
+    sp = *(obj054Kind20Start_Struct *)&gSdataModelDobjDesc;
     sp.w[1] = 0x80000600;
     dobjCreate(arg0, &sp);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xD0, 0);
+    objSetDobjKindModel(arg0, 0, 0xD0, 0);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
     (*arg1)->unk30->unk1C = (0.009999999776482582f);

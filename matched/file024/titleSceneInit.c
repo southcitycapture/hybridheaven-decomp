@@ -1,11 +1,11 @@
 #include "common.h"
 typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
-extern titleIntroPartsInit_V D_80164F40;
+extern titleIntroPartsInit_V gSdataModelDobjDesc;
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_8000C3B0(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D918(s32, s32, s32, u8, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, u8, s32);
 struct titleSceneScroll_Struct_Arg0 {
     u8 pad[0x3C];
     u16 unk3C;
@@ -77,12 +77,12 @@ extern void *dobjCreate(s32, void *);
 void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     titleIntroPartsInit_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((s32)arg0, 0, 0x228, 0x2B);
+    objSetDobjKindModel((s32)arg0, 0, 0x228, 0x2B);
     arg1->unk0->unk30->unk24 = 0x14;
-    arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);
+    arg1->unk0->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk0);
     arg1->unk0->unk30->unk4 = 0;
     arg1->unk0->unk30->unk8 = 0;
     arg1->unk0->unk30->unkC = 0;
@@ -92,9 +92,9 @@ void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     arg1->unk0->unk30->unk12 = 0;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((s32)arg0, 1, 0x228, 0x2C);
+    objSetDobjKindModel((s32)arg0, 1, 0x228, 0x2C);
     arg1->unk4->unk30->unk24 = 0x14;
-    arg1->unk4->unk30->unk30 = func_8000C3B0(arg1->unk4);
+    arg1->unk4->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk4);
     arg1->unk4->unk30->unk4 = -500.0f;
     arg1->unk4->unk30->unk8 = 200.0f;
     arg1->unk4->unk30->unkC = 0.0f;
@@ -104,8 +104,8 @@ void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     arg1->unk4->unk30->unk12 = 0x1800;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((s32)arg0, 2, 0x228, 0x2D);
-    func_8012D918((s32)arg0, 0x228, 0x2E, 2, 0);
+    objSetDobjKindModel((s32)arg0, 2, 0x228, 0x2D);
+    dobjSetSegFromKind((s32)arg0, 0x228, 0x2E, 2, 0);
     arg1->unk8->unk30->unk24 |= 0x4100;
     arg1->unk8->unk30->unk30 = (u32)D_801CC8D8 | 0x40000000;
     arg1->unk8->unk30->unk4 = -500.0f;

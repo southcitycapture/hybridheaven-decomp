@@ -23,37 +23,37 @@ struct cpuMasterAttackThink_StructA {
 };
 
 
-extern struct cpuMasterAttackThink_StructG D_801BBBF0;
+extern struct cpuMasterAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_8022B3E0();
+extern void battleCpuThinkCommitAtMain();
 
-extern s32 func_8022AB58();
+extern s32 battleCpuLimbBreakChanged();
 void cpuMasterAttackThink(struct cpuMasterAttackThink_Struct *arg0, s32 arg1) {
     struct cpuMasterAttackThink_StructA *var_a1;
     struct cpuMasterAttackThink_StructA *var_a2;
 
-    var_a1 = (D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8;
-    var_a2 = (D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C;
+    var_a1 = (gGameWork.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8;
+    var_a2 = (gGameWork.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuMasterChooseAttack(arg0, var_a1, var_a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((var_a1->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((var_a1->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuMasterAttackThink;
-        gobjSetMidProc(arg0, func_8022B3E0, var_a2);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain, var_a2);
         return;
     }
     if ((var_a1->unk2 < (var_a1->unk0 / 5)) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20) && ((((*(u32 *)&var_a1->unk30) << 0x1B) >> 0x1E) == 0)) {
         cpuMasterChooseAttack(arg0, var_a1, var_a2);
         return;
     }
-    if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
         cpuMasterChooseAttack(arg0, var_a1, var_a2);
     }

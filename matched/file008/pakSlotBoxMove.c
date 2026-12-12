@@ -4,7 +4,7 @@
 #define DPRINT(args) ((void)(args))
 
 extern void D_8001A804(u8, u8 *, ...);
-extern void func_8001B194(u8, s16, s16, u8);
+extern void msgSetLinePos(u8, s16, s16, u8);
 extern const u8 D_8018F7D4[];
 
 void pakSlotBoxMove(a0, a1, a2, a3, a4)
@@ -34,17 +34,17 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
     }
     y = (s16)(4 + a1);
     if (n < a2 + 10) v = (u32)(a2 + 10) - a4 + 1;
-    func_8001B194(a0 << 2, 4 + a1, a2 - 2, v);
+    msgSetLinePos(a0 << 2, 4 + a1, a2 - 2, v);
     v = 0;
     y = a2 + 12;
     if (y < a3 + 2) v = y - a3 - 2;
     n = y + 10;
     if (a4 - 1 < n) v = n - a4 + 1;
-    func_8001B194((a0 << 2) + 1, 4 + a1, a2 + 10, v);
+    msgSetLinePos((a0 << 2) + 1, 4 + a1, a2 + 10, v);
     v = 0;
     y = a2 + 24;
     if (y < a3 + 2) v = y - a3 - 2;
     n = y + 10;
     if (a4 - 1 < n) v = n - a4 + 1;
-    func_8001B194((a0 << 2) + 2, 4 + a1, a2 + 22, v);
+    msgSetLinePos((a0 << 2) + 2, 4 + a1, a2 + 22, v);
 }

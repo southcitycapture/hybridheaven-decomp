@@ -23,9 +23,9 @@ typedef struct battleStandUpPlay_StructO {
     battleStandUpPlay_StructI *unk5C;
 } battleStandUpPlay_StructO;
 
-extern s32 func_802242D0();
-extern s32 func_802320E8(void *);
-extern void func_802237B0(s32, s32);
+extern s32 battleFighterFacingOpponent();
+extern s32 battleOpponentEnemyByte56(void *);
+extern void battleFighterSetCamFollow(s32, s32);
 extern void battleStrikeReturn();
 
 void battleStandUpPlay(s32 arg0, s32 arg1) {
@@ -33,7 +33,7 @@ void battleStandUpPlay(s32 arg0, s32 arg1) {
     battleStandUpPlay_StructI *p;
     s32 v;
 
-    if (arg0 == *(s32 *)((u8 *)&D_801BBBF0 + 0xDC)) {
+    if (arg0 == *(s32 *)((u8 *)&gGameWork + 0xDC)) {
         a = (battleStandUpPlay_StructA *)&D_801BC03C;
     } else {
         a = (battleStandUpPlay_StructA *)&D_801BC3D8;
@@ -44,7 +44,7 @@ void battleStandUpPlay(s32 arg0, s32 arg1) {
         gobjSetMidProc(arg0, battleFighterDownWaitEnd);
         return;
     }
-    if (((u8 *)&D_801BBBF0)[0x1031] != 0xF) {
+    if (((u8 *)&gGameWork)[0x1031] != 0xF) {
         if ((*(u16 *)&a->unk30 & 7) == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
@@ -55,13 +55,13 @@ void battleStandUpPlay(s32 arg0, s32 arg1) {
         } else if (v == 0x01900075 || v == 0x01900077) {
             a->unk31_b = 0;
         }
-        if (func_802242D0(arg0, a) != 0 || func_802320E8(a) == 0) {
+        if (battleFighterFacingOpponent(arg0, a) != 0 || battleOpponentEnemyByte56(a) == 0) {
             a->unk33_a = 0;
         } else {
             a->unk33_a = 1;
         }
         if (func_801DB6B8(arg0, arg1, 0) != 0) {
-            func_802237B0(arg0, 0);
+            battleFighterSetCamFollow(arg0, 0);
             gobjSetMidProc(arg0, battleStrikeReturn);
         }
     }

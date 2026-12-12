@@ -1,0 +1,94 @@
+#include "common.h"
+extern u8 gGameWork[];
+extern u8 D_801BC03C[];
+struct battleRollGuard_Inner {
+    u8 pad0[4];
+    u8 unk4;
+    u8 pad5[5];
+    u8 unkA;
+    u8 pad0B[0x15 - 0xB];
+    s8 unk15[1];
+};
+struct battleRollGuard_Struct {
+    u8 pad0[0x2D];
+    s8 unk2D;
+    u8 pad2E[0x38 - 0x2E];
+    u32 unk38;
+    u8 pad3C[0x52 - 0x3C];
+    u16 unk52;
+    u16 unk54;
+    s16 unk56;
+    u8 pad58[0xAA - 0x58];
+    s16 unkAA;
+    u8 unkAC;
+    u8 pad_AD[0x2D4 - 0xAD];
+    struct battleRollGuard_Inner *unk2D4;
+    u8 pad2D8[2];
+    u8 unk2DA;
+    u8 unk2DB;
+    u8 pad2DC[0x399 - 0x2DC];
+    u8 unk399;
+};
+#define arg0 ((struct battleRollGuard_Struct *)a0)
+s32 battleRand(u16 arg0);
+
+extern s32 itemGetCount(u8, s32);
+extern s32 itemGetName(u8);
+extern s32 itemObjSpawn(f32, f32, s32, s16, s32, u8, s32);
+extern s32 itemObjMarkRemove(s32);
+extern s32 battleItemDropUnsuitable(void *, u8);
+extern u8 D_8017DD92;
+extern u16 D_801BBC1C;
+extern s32 D_8022B640();
+
+u8 battleDropItem(f32 x, f32 y, s32 z, s16 angle, u8 spawn) {
+    u8 tries;
+    u8 id;
+    s32 v;
+    s32 t;
+
+    tries = 0;
+    if (gGameWork[0x74B] < 2) {
+        if ((*(u16 *)&gGameWork[0x2C] != 0xA && *(u16 *)&gGameWork[0x2C] != 0xB &&
+             *(u16 *)&gGameWork[4] != 0x21 && *(u16 *)&gGameWork[4] != 0x1B &&
+             *(u16 *)&gGameWork[4] != 0x5F && *(u16 *)&gGameWork[4] < 0xB5) || D_8017DD92 != 0) {
+            if (gGameWork[0x74B] == 0) {
+                t = D_8022B640(0x25, gGameWork) + 1;
+                id = t;
+                while (battleItemDropUnsuitable(D_801BC03C, t) != 0 && tries < 0x64) {
+                    itemGetName(id);
+                    t = battleRand(0x25) + 1;
+                    id = t;
+                    tries++;
+                }
+                if (tries >= 0x64) {
+                    id = 0xA;
+                    itemGetName(0xA);
+                } else {
+                    itemGetName(id);
+                }
+            } else {
+                v = *(s16 *)D_801BC03C;
+                if (v < 0x1F4) {
+                    if ((battleRand(v / 100) & 0xFF) < 3) id = 1; else id = 2;
+                } else if (v < 0x3E8) {
+                    if ((battleRand(v / 100 - 4) & 0xFF) < 2) id = 2; else id = 3;
+                } else {
+                    if ((battleRand(v / 100 - 9) & 0xFF) < 2) id = 3; else id = 4;
+                }
+                itemGetName(id);
+            }
+            if (id && id < 0x26) {
+                if (itemGetCount(id, 1) < 0x63) {
+                    if (spawn != 0 && D_801BBC1C != 5) {
+                        itemObjMarkRemove(itemObjSpawn(x, y, z, angle, 0, id, 0) & 0xFFFF);
+                        return 0;
+                    }
+                    D_801BC03C[id + 0x337]++;
+                    return id;
+                }
+            }
+        }
+    }
+    return 0;
+}

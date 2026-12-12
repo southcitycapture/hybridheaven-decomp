@@ -5,14 +5,14 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 typedef struct battleShockwaveWindup_StructD {
     u8 pad0[0xDC];
     void *unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleShockwaveWindup_StructD;
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
@@ -20,7 +20,7 @@ extern void battleFighterControl();
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenAttackCommand();
 extern void battleFighterOpenDefenceCommand();
-extern s32 func_80224AC4(void *, s32);
+extern s32 battleFighterRotateToOpponent(void *, s32);
 #include "ctxfix.h"
 
 typedef struct battleEspChargeMain_StructS {
@@ -89,7 +89,7 @@ void battleEspChargeMain(battleEspChargeMain_Arg *arg0, s32 arg1) {
         return;
     }
     if (DA->unk1031 != 0xF) {
-        func_80224AC4(arg0, 0);
+        battleFighterRotateToOpponent(arg0, 0);
         if (s->b13 == 5) {
             battleFighterOpenDefenceCommand(arg0, arg1, a2);
             return;

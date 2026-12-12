@@ -1,18 +1,18 @@
 #include "common.h"
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80250F40[];
 extern void gobjSetMidProc(s32, void *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, u32);
-extern void func_8001F74C();
-extern void func_8012636C(void *, s32);
-extern s32 func_80126CC0(s32, void *);
-extern void func_80126EAC();
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_80133A24(s32 arg0);
+extern void gobjSetPausable();
+extern void objSetDobjFromPlacement(void *, s32);
+extern s32 objStructStart(s32, void *);
+extern void objCommonDestruct();
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 evtFlagTest(s32 arg0);
 typedef struct obj135Init_Sub {
     u8 pad0[0x10];
     u32 unk10;
@@ -56,13 +56,13 @@ typedef struct obj135Init_Arg1 {
 void obj135WaitFlag1A5(s32 arg0, struct obj135WaitFlag1A5_Outer *arg1);
 extern void obj135Destroy();
 void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
-    func_8001F74C();
-    if (func_80126CC0((s32)arg0, func_80126EAC) != 0) {
-        func_80005F6C(arg0, D_80164F40);
-        func_80005F6C(arg0, D_80164F40);
-        func_80005F6C(arg0, D_80164F40);
+    gobjSetPausable();
+    if (objStructStart((s32)arg0, objCommonDestruct) != 0) {
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
 
         arg1->unk0->unk30->unk24 |= 0x60300;
         arg1->unk0->unk30->unk30 = (s32)D_80250F40 | 0x40000000;
@@ -74,8 +74,8 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk0->unk30->unk4E = 0xFF;
         arg1->unk0->unk30->unk4B = 0x55;
         dobjSetPriority(arg1->unk0, 0x80000500);
-        func_8012C89C(arg0, 0, 3, 4);
-        func_8012D918(arg0, 0x502, 6, 0, 0);
+        objSetDobjKindModel(arg0, 0, 3, 4);
+        dobjSetSegFromKind(arg0, 0x502, 6, 0, 0);
         arg1->unk0->unk30->unk18 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
         arg1->unk0->unk30->unk1C = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0 / 1.3;
         arg1->unk0->unk30->unk20 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
@@ -90,8 +90,8 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk4->unk30->unk4E = 0xFF;
         arg1->unk4->unk30->unk4B = 0x55;
         dobjSetPriority(arg1->unk4, 0x80000500);
-        func_8012C89C(arg0, 1, 3, 4);
-        func_8012D918(arg0, 0x502, 6, 1, 0);
+        objSetDobjKindModel(arg0, 1, 3, 4);
+        dobjSetSegFromKind(arg0, 0x502, 6, 1, 0);
         arg1->unk4->unk30->unk18 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
         arg1->unk4->unk30->unk1C = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0 / 1.3;
         arg1->unk4->unk30->unk20 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
@@ -109,8 +109,8 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk8->unk30->unk4E = 0xFF;
         arg1->unk8->unk30->unk4B = 0x55;
         dobjSetPriority(arg1->unk8, 0x80000500);
-        func_8012C89C(arg0, 2, 3, 4);
-        func_8012D918(arg0, 0x502, 6, 2, 0);
+        objSetDobjKindModel(arg0, 2, 3, 4);
+        dobjSetSegFromKind(arg0, 0x502, 6, 2, 0);
         arg1->unk8->unk30->unk18 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
         arg1->unk8->unk30->unk1C = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0 / 1.3;
         arg1->unk8->unk30->unk20 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
@@ -121,7 +121,7 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk0->unk22 = 0;
         arg1->unk4->unk22 = 0;
         arg1->unk8->unk22 = 0;
-        if (func_80133A24(0x1A5) != 0) {
+        if (evtFlagTest(0x1A5) != 0) {
             gobjSetMidProc((s32)arg0, obj135Destroy);
         } else {
             gobjSetMidProc((s32)arg0, obj135WaitFlag1A5);

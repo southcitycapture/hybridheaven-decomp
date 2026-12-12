@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern u8 D_801BC3D8[];
-extern s32 func_802242D0(s32);
-extern void func_8022AAA8(void *, void *);
+extern s32 battleFighterFacingOpponent(s32);
+extern void battleCpuPickEvadeDirByArms(void *, void *);
 typedef struct func_80242B2C_StructA {
     u8 pad0[0xC];
     s32 unkC;
@@ -53,7 +53,7 @@ void func_80242B2C(func_80242B2C_StructA *arg0, func_80242B2C_StructB *arg1) {
         arg0->unkA5 = 2;
         return;
     }
-    if (((s32)arg1->unk30_3 == 1) || ((s32)arg1->unk30_3 == 4) || (((func_80242B2C_StructC *)arg1)->b7 == 1) || (func_802242D0(arg0->unkC) == 0)) {
+    if (((s32)arg1->unk30_3 == 1) || ((s32)arg1->unk30_3 == 4) || (((func_80242B2C_StructC *)arg1)->b7 == 1) || (battleFighterFacingOpponent(arg0->unkC) == 0)) {
         arg0->unkA5 = 2;
         arg1->unk2D9 = 0;
     }
@@ -75,5 +75,5 @@ void func_80242B2C(func_80242B2C_StructA *arg0, func_80242B2C_StructB *arg1) {
         arg1->unk2D9 = 4;
         return;
     }
-    func_8022AAA8(arg0, arg1);
+    battleCpuPickEvadeDirByArms(arg0, arg1);
 }

@@ -19,7 +19,7 @@ typedef struct objApplySharedDelta_StructA {
     s32 unk2C;
 } objApplySharedDelta_StructA;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void objApplySharedDelta(void *arg0) {
     objApplySharedDelta_StructA *obj;
@@ -28,10 +28,10 @@ void objApplySharedDelta(void *arg0) {
     obj = arg0;
     if (obj->unk2C & 0x80) {
         temp = obj->unk24->unk2C;
-        temp->unk4 += (f64)*(f32 *)(D_801BBBF0 + 0x438);
+        temp->unk4 += (f64)*(f32 *)(gGameWork + 0x438);
         temp = obj->unk24->unk2C;
-        temp->unk8 += (f64)*(f32 *)(D_801BBBF0 + 0x43C);
+        temp->unk8 += (f64)*(f32 *)(gGameWork + 0x43C);
         temp = obj->unk24->unk2C;
-        temp->unkC += (f64)*(f32 *)(D_801BBBF0 + 0x440);
+        temp->unkC += (f64)*(f32 *)(gGameWork + 0x440);
     }
 }

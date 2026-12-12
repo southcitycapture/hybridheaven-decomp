@@ -8,7 +8,7 @@ extern u8 D_8017DCDE[];
 extern u8 gBattleModeRecord[];
 extern saveUnpackP2Data_StructC gCustomCombosP2[];
 extern u8 D_80183CE0[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void saveUnpackP2Data(u8 **arg0) {
     u8 i;
@@ -23,7 +23,7 @@ void saveUnpackP2Data(u8 **arg0) {
         p->c = *(*arg0)++;
     }
     for (i = 0; i < 0x2D; i++) {
-        (D_801BBBF0 + 0xB20)[i] = *(*arg0)++;
+        (gGameWork + 0xB20)[i] = *(*arg0)++;
     }
     for (i = 0; i < 3; i++) {
         gCustomCombosP2[i] = *(saveUnpackP2Data_StructC *)*arg0;

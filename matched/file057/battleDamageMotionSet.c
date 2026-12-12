@@ -5,15 +5,15 @@ typedef struct battleStrikeGuardedHit_StructGlobal {
     u8 padE0[0xC];
     s32 unkEC;
 } battleStrikeGuardedHit_StructGlobal;
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32, void *);
-extern void func_80011198(s32 arg0, void *arg1);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void motionResetBlend(s32 arg0, void *arg1);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void humanoidSetNode22To24Motion(s32, s32, s32);
-extern void func_802237B0(s32, s32);
+extern void battleFighterSetCamFollow(s32, s32);
 extern void battleStrikeClearHitNodes();
 typedef struct battleDamageMotionCue_Struct2 {
     s32 unk0;
@@ -113,7 +113,7 @@ extern battleDamageMotionSet_Blob D_803869AC;
 extern u8 D_8038691C[];
 extern u8 D_80386898[];
 extern u8 D_80386660[];
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 extern void humanoidSetHandModels();
 extern s32 D_802254F8();
 extern void battleSunglassesFlyOff();
@@ -133,12 +133,12 @@ void battleDamageMotionSet(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
     u8 t0;
     u8 sp34;
 
-    if (arg0_ == D_801BBBF0.unkDC) {
+    if (arg0_ == gGameWork.unkDC) {
         v1 = (battleDamageMotionSet_StructBank *)&D_801BC03C;
     } else {
         v1 = (battleDamageMotionSet_StructBank *)&D_801BC3D8;
     }
-    if (arg0_ != D_801BBBF0.unkDC) {
+    if (arg0_ != gGameWork.unkDC) {
         t1 = (battleDamageMotionSet_StructBank *)&D_801BC03C;
     } else {
         t1 = (battleDamageMotionSet_StructBank *)&D_801BC3D8;
@@ -149,12 +149,12 @@ void battleDamageMotionSet(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
     sp3C = D_803869AC;
     sp36 = 0;
     sp34 = 0;
-    if (((u8 *)&D_801BBBF0)[0x1031] == 0xF) return;
+    if (((u8 *)&gGameWork)[0x1031] == 0xF) return;
     if (a1->unk9C == 1 || a1->unk9C == 2) a1->unk9C = 3;
     if (v1->unk2F8 == 0) return;
     if (v1->unk2F8 == 5) v1->unk2F8 = 4;
-    func_80011198((s32)arg1, a1);
-    func_800113D0(arg1, &a1->unk22);
+    motionResetBlend((s32)arg1, a1);
+    motionClearHold(arg1, &a1->unk22);
     t1->unk2DE = 0;
     t1->unk2EC = 1.0f;
     if (arg0->unk36 == 0x11D) {
@@ -175,7 +175,7 @@ void battleDamageMotionSet(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
             return;
         }
     }
-    func_802237B0(arg0_, 1);
+    battleFighterSetCamFollow(arg0_, 1);
     v1->unk320 = arg2;
     v1->unk321 = arg3;
     v1->fd = 1;
@@ -279,7 +279,7 @@ void battleDamageMotionSet(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
     a1->unk82 = 3;
     a1->unk80 = 3;
     if (a1->unk22 & 1) {
-        func_800113D0(arg1, &a1->unk22);
+        motionClearHold(arg1, &a1->unk22);
     }
     if (v1->fl != 0) {
         if (arg0->unk36 == 0x11D && v1->unk390 == 2) {
@@ -294,9 +294,9 @@ void battleDamageMotionSet(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
     if (v1->unk2F8 >= 3 || v1->unk2F8 < 6) {
         v1->unk365 = 0;
         if (arg3 == 2) {
-            func_8013A334(v1->unk368, (s32)arg1, (s32)a1, 0x1C);
+            humanoidGetNodePos(v1->unk368, (s32)arg1, (s32)a1, 0x1C);
         } else {
-            func_8013A334(v1->unk368, (s32)arg1, (s32)a1, 0x20);
+            humanoidGetNodePos(v1->unk368, (s32)arg1, (s32)a1, 0x20);
         }
     }
     if (sp36) {

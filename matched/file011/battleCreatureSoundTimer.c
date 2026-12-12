@@ -1,21 +1,21 @@
 #include "common.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-typedef struct func_80226710_StructC {
+typedef struct battlePlaySoundAtObj_StructC {
     u8 pad0[0x4];
     f32 x;
     f32 y;
     f32 z;
-} func_80226710_StructC;
-typedef struct func_80226710_StructB {
+} battlePlaySoundAtObj_StructC;
+typedef struct battlePlaySoundAtObj_StructB {
     u8 pad0[0x2C];
-    func_80226710_StructC *unk2C;
-} func_80226710_StructB;
-typedef struct func_80226710_StructA {
+    battlePlaySoundAtObj_StructC *unk2C;
+} battlePlaySoundAtObj_StructB;
+typedef struct battlePlaySoundAtObj_StructA {
     u8 pad0[0x24];
-    func_80226710_StructB *unk24;
-} func_80226710_StructA;
-void func_80226710(func_80226710_StructA *arg0, u16 arg1, f32 arg2);
+    battlePlaySoundAtObj_StructB *unk24;
+} battlePlaySoundAtObj_StructA;
+void battlePlaySoundAtObj(battlePlaySoundAtObj_StructA *arg0, u16 arg1, f32 arg2);
 
 
 typedef struct battleCreatureSoundTimer_State {
@@ -55,7 +55,7 @@ void battleCreatureSoundTimer(u8 *arg0, s32 arg1) {
         if (s0->unk30_11 == 0) {
             *p = *p + 1;
             if (*p >= 0x12D) {
-                func_80226710(*(void **)(arg0 + 0xC), 0x507, 1.0f);
+                battlePlaySoundAtObj(*(void **)(arg0 + 0xC), 0x507, 1.0f);
                 *p = 0;
             }
         }

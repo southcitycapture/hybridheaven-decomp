@@ -14,7 +14,7 @@ extern s32 D_801D8D90;
 extern s32 D_801D8D94;
 extern s32 D_801D8D98;
 extern s32 D_801DE830;
-extern s32 func_8001B204();
+extern s32 msgPrintf();
 extern s32 demoTimerWaitIsActive();
 extern s32 demoTimerWaitKeyPressed();
 extern s32 demoTimerWaitTimedOut();
@@ -475,10 +475,10 @@ s32 demoTimerWaitKeyPressed() {
         D_801D8D94 = D_801D8D98;
         if (D_80089474[1] & 0x1000) {
             D_801D8D98 = 1;
-            func_8001B204(7, 0x14, 0x28, D_801DCE70);
+            msgPrintf(7, 0x14, 0x28, D_801DCE70);
         } else {
             D_801D8D98 = 0;
-            func_8001B204(7, 0x14, 0x28, D_801DCE90);
+            msgPrintf(7, 0x14, 0x28, D_801DCE90);
         }
         return (D_801D8D98 == 1) && (D_801D8D94 == 0);
     }

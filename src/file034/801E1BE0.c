@@ -462,7 +462,7 @@ typedef struct demo08Cut0Task2Thread0Act1_P {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 D_8017AF38[];
 extern u8 D_8038D840[];
 extern s32 D_8038D850;
@@ -471,7 +471,7 @@ extern demo08Cut0Task2Thread0Act1_P **D_8038D854;
 s32 demo08Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D850, D_8038D840);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0x288, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0x288, 0);
     (*D_8038D854)->unk2C->unk4 = 0.0f;
     (*D_8038D854)->unk2C->unk8 = 0.0f;
     (*D_8038D854)->unk2C->unkC = 0.0f;
@@ -610,16 +610,16 @@ s32 demo08Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, D_8038D89C);
     dobjCreate(D_8038D8CC, D_8038D8BC);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x294, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x298, 2);
-    func_8012C89C(D_8038D8CC, 2, 0x298, 3);
-    func_8012C89C(D_8038D8CC, 3, 0x298, 0);
-    func_8012C89C(D_8038D8CC, 4, 0x298, 1);
-    func_8012C89C(D_8038D8CC, 5, 0x295, 0);
-    func_8012C89C(D_8038D8CC, 6, 0x288, 8);
-    func_8012C89C(D_8038D8CC, 7, 0x288, 3);
-    func_8012C89C(D_8038D8CC, 8, 0x288, 6);
-    func_8012C89C(D_8038D8CC, 9, 0x288, 7);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x294, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x298, 2);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x298, 3);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x298, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x298, 1);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x295, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x288, 8);
+    objSetDobjKindModel(D_8038D8CC, 7, 0x288, 3);
+    objSetDobjKindModel(D_8038D8CC, 8, 0x288, 6);
+    objSetDobjKindModel(D_8038D8CC, 9, 0x288, 7);
     lst = (demo08Cut0Task3Thread0Act1_O ***)&D_8038D8D0;
     e0 = (-60.6f);
     e4 = (290.5f);

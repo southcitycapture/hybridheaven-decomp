@@ -29,9 +29,9 @@ struct obj113WaitFlag140_Cfg {
 };
 extern struct obj113WaitFlag140_Cfg D_80258D8C;
 void gobjSetMidProc(void *, void (*)());
-extern s32 func_80010550();
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8012A94C(void *, s32);
+extern s32 motionPlay();
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 objTurnToPlayer(void *, s32);
 extern s32 obj113HitPlayerNear();
 struct obj113CheckInterrupt_Inner {
     u8 pad0[0x78];
@@ -74,7 +74,7 @@ void obj113Motion3(struct obj113Motion3_StructObj *arg0, s32 arg1) {
         arg0->unk94 = 0;
     }
     if (obj113HitPlayerNear(arg0) == 0) {
-        func_80010550(arg1, sp20);
+        motionPlay(arg1, sp20);
         angle = arg0->unk94;
         if (angle != 0) {
             arg0->unk94 = angle - 1;
@@ -82,11 +82,11 @@ void obj113Motion3(struct obj113Motion3_StructObj *arg0, s32 arg1) {
         }
         pos0 = (struct obj113Motion3_StructSub *)D_801BBCD0->unk2C;
         pos1 = arg0->unk24->unk2C;
-        angle = (arg0->unk24->unk2C->unk12 - func_8001EF38(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC)) & 0x1FFF & 0xFFFF;
+        angle = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC)) & 0x1FFF & 0xFFFF;
         if (angle < 0x200 || (angle >= 0x1E01 && angle < 0x1FFF)) {
             sp20->unk78 = 1;
             gobjSetMidProc(arg0, obj113BlendMotion4);
         }
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
 }

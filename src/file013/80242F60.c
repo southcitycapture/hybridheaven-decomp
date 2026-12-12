@@ -6,22 +6,22 @@ extern f32 D_80249B64;
 extern f64 D_80249B48;
 extern f64 D_80249B50;
 extern f64 D_80249B58;
-extern s32 func_80010550();
-extern s32 func_80126CC0(void *, void *);
+extern s32 motionPlay();
+extern s32 objStructStart(void *, void *);
 extern s32 randInt();
-extern s32 func_8012CE9C();
-extern s32 func_80133A24(s32);
+extern s32 objMotionStep();
+extern s32 evtFlagTest(s32);
 extern u8 D_80246C64[];
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *, void *);
-extern void func_8001F74C(void *);
-extern void func_80020744(s32);
-extern void func_8012636C(void *, s32);
-extern void func_80127014(void *, s32);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern void func_8013A1B4();
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void gobjSetPausable(void *);
+extern void sndPlay2(s32);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objCommonHumanDestruct(void *, s32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
+extern void humanoidSetNodesMotion();
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern void obj045ToggleBit10(void *, void *);
 extern void obj045AInit();
 extern void obj045Walk();
@@ -178,7 +178,7 @@ typedef struct obj045Main_StructA {
 } obj045Main_StructA;
 
 
-#define func_8013B570 func_8013B570__obj045Main
+#define modelCreate modelCreate__obj045Main
 #define obj045Main_StructA obj045Main_StructA__obj045Main
 #define obj045Main_StructB obj045Main_StructB__obj045Main
 #define obj045AInit obj045AInit__obj045Main
@@ -198,22 +198,22 @@ typedef struct obj045Main_StructA {
 } obj045Main_StructA;
 extern void obj045AInit();
 extern void obj045BInit();
-extern s32 func_8013B570();
+extern s32 modelCreate();
 
 void obj045Main(obj045Main_StructA *arg0, s32 arg1) {
-    func_8001F74C(arg0);
-    if (func_80126CC0(arg0, func_80127014) != 0) {
+    gobjSetPausable(arg0);
+    if (objStructStart(arg0, objCommonHumanDestruct) != 0) {
         switch (arg0->unk38->unk10 >> 16) {
         case 0:
-            func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj045AInit);
+            modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj045AInit);
             break;
         case 1:
-            func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj045BInit);
+            modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj045BInit);
             break;
         }
     }
 }
-#undef func_8013B570
+#undef modelCreate
 #undef obj045Main_StructA
 #undef obj045Main_StructB
 #undef obj045AInit
@@ -264,7 +264,7 @@ void obj045AInit(obj045AInit_Struct *arg0, s32 arg1) {
     temp_v1 = arg0->unk5C;
     arg0->unk9C = (s32)(temp_v0->unk4 + temp_v0->unkC);
     temp_v1->unk78 = 1;
-    func_8013A1B4(arg1, *(obj045AInit_StructD *)D_80246C64, 0x1FFFFF);
+    humanoidSetNodesMotion(arg1, *(obj045AInit_StructD *)D_80246C64, 0x1FFFFF);
     gobjSetMidProc(arg0, obj045Walk);
 }
 
@@ -309,8 +309,8 @@ typedef struct obj045Walk_Struct {
     s16 unkA0;
 } obj045Walk_Struct;
 
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_801475C8(void *);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 plVecNormalize(void *);
 extern f32 D_80249B40;
 #define obj045TurnBack obj045TurnBack__decl227
 extern u8 obj045TurnBack[];
@@ -559,7 +559,7 @@ void obj045Walk(obj045Walk_Struct *arg0, s32 arg1) {
     v1 = arg0->unk94;
     if ((v1 % 70) == 0) {
         v = arg0->unk24->unk2C;
-        func_80127430(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65E, (1.2f), 1.0f);
+        sndPlayPositional(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65E, (1.2f), 1.0f);
         v1 = arg0->unk94;
     }
     arg0->unk94 = v1 - 1;
@@ -571,17 +571,17 @@ void obj045Walk(obj045Walk_Struct *arg0, s32 arg1) {
     d.x = arg0->unk24->unk2C->unk4;
     d.y = arg0->unk24->unk2C->unk8;
     d.z = arg0->unk24->unk2C->unkC;
-    func_80010550(arg1, sp44);
+    motionPlay(arg1, sp44);
     d.x = arg0->unk24->unk2C->unk4 - d.x;
     d.y = arg0->unk24->unk2C->unk8 - d.y;
     d.z = arg0->unk24->unk2C->unkC - d.z;
-    func_801475C8((f32 *)&d);
+    plVecNormalize((f32 *)&d);
     arg0->unkA0 = arg0->unkA0 - 1;
     if (arg0->unkA0 < 0) {
         arg0->unkA0 = 0;
     }
     v = arg0->unk24->unk2C;
-    if (func_8010843C(v->unk4, v->unk8, v->unkC, v->unk4 + d.x * 20.0f, v->unk8 + d.y * 20.0f, v->unkC + d.z * 20.0f) != 0) {
+    if (colLineTest(v->unk4, v->unk8, v->unkC, v->unk4 + d.x * 20.0f, v->unk8 + d.y * 20.0f, v->unkC + d.z * 20.0f) != 0) {
         arg0->unk96 = 0;
         sp44->unk78 = 1;
         arg0->unk98 = (s32)arg0->unk24->unk2C->unk4;
@@ -691,13 +691,13 @@ void obj045TurnBack(obj045TurnBack_Struct *arg0, s32 arg1) {
         temp_v0->unk4 += temp_fv0;
         temp_v0 = arg0->unk24->unk2C;
         temp_v0->unkC = temp_v0->unkC + temp_fa0;
-        if (func_80010550(arg1, sp2C) != 0) {
+        if (motionPlay(arg1, sp2C) != 0) {
             sp2C->unk78 = 1;
             arg0->unk95 ^= 1;
             arg0->unk90 = 1;
             ((u16 *)D_80246C64)[2] = 0;
             obj045ClearBit10(D_80246C64);
-            func_8013A1B4(arg1, *(obj045TurnBack_V *)D_80246C64, 0x1FFFFF);
+            humanoidSetNodesMotion(arg1, *(obj045TurnBack_V *)D_80246C64, 0x1FFFFF);
             gobjSetMidProc(arg0, obj045Walk);
         }
     }
@@ -735,14 +735,14 @@ void obj045Act(obj045BAct_Struct *arg0, s32 arg1) {
     void *sp2C;
 
     sp2C = arg0->unk5C;
-    if (func_8012CE9C(arg1, (s32)sp2C, D_80246C7C, 0xA) == 0) {
+    if (objMotionStep(arg1, (s32)sp2C, D_80246C7C, 0xA) == 0) {
         if (arg0->unk70 == 0x14) {
-            func_80020744(0x13B);
+            sndPlay2(0x13B);
         }
-        if (func_80010550(arg1, sp2C) != 0) {
+        if (motionPlay(arg1, sp2C) != 0) {
             if ((--arg0->unk92 == 0) || (obj045PlayerNear((obj045PlayerNear_StructA *)arg0) == 0)) {
                 obj045ToggleBit10(arg0, &D_80246C88);
-                func_8013A1B4(arg1, D_80246C88, 0x1FFFFF);
+                humanoidSetNodesMotion(arg1, D_80246C88, 0x1FFFFF);
                 gobjSetMidProc(arg0, obj045Retreat);
             }
         }
@@ -767,7 +767,7 @@ void obj045Retreat(obj045Retreat_Struct *arg0, s32 arg1) {
     sp1C = arg0->unk5C;
     arg0->unk24->unk2C->unkC = (f32) ((f64) arg0->unk24->unk2C->unkC - sub);
     arg0->unk24->unk2C->unk4 = (f32) ((f64) arg0->unk24->unk2C->unk4 - sub);
-    if (func_80010550(arg1, sp1C, arg0) != 0) {
+    if (motionPlay(arg1, sp1C, arg0) != 0) {
         sp1C->unk78 = 1;
         arg0->unkA0 = 0x50;
         obj045ToggleBit10(arg0, D_80246C64);
@@ -786,7 +786,7 @@ typedef struct obj045Settle_S {
     s16 unk9C;
 } obj045Settle_S;
 
-#define func_8012CE9C func_8012CE9C__obj045Settle
+#define objMotionStep objMotionStep__obj045Settle
 #define obj045Walk obj045Walk__obj045Settle
 #define obj045Settle_S obj045Settle_S__obj045Settle
 
@@ -798,7 +798,7 @@ typedef struct obj045Settle_S {
     u8 pad60[0x9C - 0x60];
     s16 unk9C;
 } obj045Settle_S;
-extern s32 func_8012CE9C(s32, s32, obj045Settle_V, s32);
+extern s32 objMotionStep(s32, s32, obj045Settle_V, s32);
 extern void obj045Walk();
 void obj045Settle(obj045Settle_S *arg0, s32 arg1) {
     s32 a5c;
@@ -808,15 +808,15 @@ void obj045Settle(obj045Settle_S *arg0, s32 arg1) {
     d = (f64)((f32)arg0->unk9C - (arg0->unk24->unk2C->unk4 + arg0->unk24->unk2C->unkC)) * (0.3);
     arg0->unk24->unk2C->unk4 += d;
     arg0->unk24->unk2C->unkC += d;
-    if (func_8012CE9C(arg1, a5c, *(obj045Settle_V *)D_80246C64, 3) == 0) {
+    if (objMotionStep(arg1, a5c, *(obj045Settle_V *)D_80246C64, 3) == 0) {
         if (!((0.01) < (f64)((d < 0.0f) ? -d : d))) {
-            func_8013A1B4(arg1, *(obj045Settle_V *)D_80246C64, 0x1FFFFF);
-            func_80010550(arg1, a5c);
+            humanoidSetNodesMotion(arg1, *(obj045Settle_V *)D_80246C64, 0x1FFFFF);
+            motionPlay(arg1, a5c);
             gobjSetMidProc(arg0, obj045Walk);
         }
     }
 }
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj045Walk
 #undef obj045Settle_S
 
@@ -833,12 +833,12 @@ void obj045BInit(u8 *arg0, s32 arg1) {
     u8 *sp2C;
 
     sp2C = *(u8 **)(arg0 + 0x5C);
-    func_8012636C(arg0, 0);
+    objSetDobjFromPlacement(arg0, 0);
     *(s16 *)(sp2C + 0x78) = 1;
     *(f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x24) + 0x2C) + 0xC) = -30.0f;
     arg0[0x94] = 0;
     arg0[0x91] = 0;
-    func_8013A1B4(arg1, D_8017DC2C, 0xE00000);
+    humanoidSetNodesMotion(arg1, D_8017DC2C, 0xE00000);
     gobjSetMidProc(arg0, (void *)obj045BIdle);
 }
 
@@ -881,13 +881,13 @@ void obj045BIdle(obj045BIdle_Struct *arg0, s32 arg1) {
     s32 c;
 
     sp2C = arg0->unk5C;
-    if (func_8012CE9C(arg1, (s32)sp2C, D_80246C94, 0x14) == 0) {
-        func_80010550(arg1, sp2C);
+    if (objMotionStep(arg1, (s32)sp2C, D_80246C94, 0x14) == 0) {
+        motionPlay(arg1, sp2C);
         arg0->unk24->unk2C->unkC = -30.0f;
         c = arg0->unk94;
         if ((c % 70) == 0x23) {
             v = arg0->unk24->unk2C;
-            func_80127430(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65F, (1.2f), 1.0f);
+            sndPlayPositional(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65F, (1.2f), 1.0f);
             c = arg0->unk94;
         }
         arg0->unk94 = c - 1;
@@ -908,15 +908,15 @@ void obj045BIdle(obj045BIdle_Struct *arg0, s32 arg1) {
 
 extern obj045BInit_StructD D_80246CA0;
 
-#define func_80010550 func_80010550__obj045BAct
-#define func_8012CE9C func_8012CE9C__obj045BAct
-extern s32 func_80010550(s32, void *);
-extern s32 func_8012CE9C(s32, void *, obj045BInit_StructD, s32);
+#define motionPlay motionPlay__obj045BAct
+#define objMotionStep objMotionStep__obj045BAct
+extern s32 motionPlay(s32, void *);
+extern s32 objMotionStep(s32, void *, obj045BInit_StructD, s32);
 
-#undef func_80010550
-#undef func_8012CE9C
+#undef motionPlay
+#undef objMotionStep
 #define D_80246CA0 D_80246CA0__obj045BAct_988b8c50
-#define func_8012CE9C func_8012CE9C__obj045BAct_988b8c50
+#define objMotionStep objMotionStep__obj045BAct_988b8c50
 #define obj045PlayerNear_StructB obj045PlayerNear_StructB__obj045BAct_988b8c50
 #define obj045PlayerNear_StructC obj045PlayerNear_StructC__obj045BAct_988b8c50
 #define obj045Retreat_StructE obj045Retreat_StructE__obj045BAct_988b8c50
@@ -924,7 +924,7 @@ extern s32 func_8012CE9C(s32, void *, obj045BInit_StructD, s32);
 #define obj045BIdle obj045BIdle__obj045BAct_988b8c50
 #define obj045BAct_Struct obj045BAct_Struct__obj045BAct_988b8c50
 typedef struct obj045Settle_V { s32 a; s32 b; s32 c; } obj045Settle_V;
-extern s32 func_8012CE9C(s32, s32, obj045Settle_V, s32);
+extern s32 objMotionStep(s32, s32, obj045Settle_V, s32);
 typedef struct obj045Retreat_StructE {
     u8 pad0[0x78];
     u16 unk78;
@@ -959,14 +959,14 @@ void obj045BAct(obj045BAct_Struct *arg0, s32 arg1) {
     obj045Retreat_StructE *sp2C;
 
     sp2C = arg0->unk5C;
-    if (func_8012CE9C(arg1, (s32)sp2C, D_80246CA0, 10) == 0) {
-        func_80010550(arg1, sp2C);
+    if (objMotionStep(arg1, (s32)sp2C, D_80246CA0, 10) == 0) {
+        motionPlay(arg1, sp2C);
         arg0->unk24->unk2C->unkC = -30.0f;
         if (arg0->unk70 == 0x19) {
             if (arg0->unk91 == 0) {
-                func_80020744(0x322);
+                sndPlay2(0x322);
             } else {
-                func_80020744(0x323);
+                sndPlay2(0x323);
             }
             arg0->unk91 = (u8)(arg0->unk91 ^ 1);
         }
@@ -980,17 +980,17 @@ void obj045BAct(obj045BAct_Struct *arg0, s32 arg1) {
     }
 }
 #undef D_80246CA0
-#undef func_8012CE9C
+#undef objMotionStep
 #undef obj045PlayerNear_StructB
 #undef obj045PlayerNear_StructC
 #undef obj045Retreat_StructE
 #undef obj045Settle_V
 #undef obj045BIdle
 #undef obj045BAct_Struct
-#define func_80010550 func_80010550__obj045BAct
-#define func_8012CE9C func_8012CE9C__obj045BAct
-#undef func_80010550
-#undef func_8012CE9C
+#define motionPlay motionPlay__obj045BAct
+#define objMotionStep objMotionStep__obj045BAct
+#undef motionPlay
+#undef objMotionStep
 
 
 typedef struct obj124Init_StructB {
@@ -1030,12 +1030,12 @@ void obj124Init(obj124Init_StructQ *arg0, s32 arg1) {
     u16 t;
     obj124Init_StructB *b;
     t = ((obj124Init_StructR *)arg0)->unk38->unk14 & 0xFFFF;
-    if (t != 0 && func_80133A24(t) != 0) {
+    if (t != 0 && evtFlagTest(t) != 0) {
         gobjDestroy(arg0);
         return;
     }
-    func_8001F74C(arg0);
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    gobjSetPausable(arg0);
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         b = (obj124Init_StructB *)((obj124Init_Struct *)arg0)->unk38;
         arg0->unk90 = (f32)b->unk6 / 10.0;
         arg0->unk94 = (f32)b->unk8 / 10.0;
@@ -1058,7 +1058,7 @@ typedef struct obj124Main_Struct {
 
 void obj124Main(obj124Main_Struct *arg0, s32 arg1) {
     if (((s32) arg0->unk3C % 180) == 0) {
-        func_80127430(arg0->unk90, arg0->unk94, arg0->unk98, 0x660, 1.5f, 1.0f);
+        sndPlayPositional(arg0->unk90, arg0->unk94, arg0->unk98, 0x660, 1.5f, 1.0f);
     }
     arg0->unk3C = (u16) (arg0->unk3C + 1);
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
@@ -28,9 +28,9 @@ void obj078ChildAEffects(obj078ChildAEffects_A0 *arg0, obj078ChildAEffects_A1 *a
     if (timer >= 0x78) {
         fxPoolSpawn(arg0->unk98, arg0->unk9C + 45.0f, arg0->unkA0, 0.0f, 0.0f, 0.0f, 7);
         arg0->unk9C = arg0->unk9C + 45.0f;
-        arg0->unk40 = (((obj078ChildAEffects_G *)D_801BBBF0)->unkE0->unk2C->unk4 - arg0->unk98) / 20.0;
-        arg0->unk44 = ((((obj078ChildAEffects_G *)D_801BBBF0)->unkE0->unk2C->unk8 + 10.0f) - arg0->unk9C) / 20.0;
-        arg0->unk48 = (((obj078ChildAEffects_G *)D_801BBBF0)->unkE0->unk2C->unkC - arg0->unkA0) / 20.0;
+        arg0->unk40 = (((obj078ChildAEffects_G *)gGameWork)->unkE0->unk2C->unk4 - arg0->unk98) / 20.0;
+        arg0->unk44 = ((((obj078ChildAEffects_G *)gGameWork)->unkE0->unk2C->unk8 + 10.0f) - arg0->unk9C) / 20.0;
+        arg0->unk48 = (((obj078ChildAEffects_G *)gGameWork)->unkE0->unk2C->unkC - arg0->unkA0) / 20.0;
         arg0->unk92 = 0;
         sndPlay(0x190);
         gobjSetMidProc(arg0, obj078ChildAPlayerAct0);

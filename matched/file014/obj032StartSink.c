@@ -6,13 +6,13 @@ typedef struct obj032StartSink_Struct {
 } obj032StartSink_Struct;
 
 extern void gobjSetMidProc(void *, void *);
-extern void func_80020744(s32);
-extern void func_80133980(s32);
+extern void sndPlay2(s32);
+extern void evtFlagSet(s32);
 extern void obj032Sink();
 
 void obj032StartSink(obj032StartSink_Struct *arg0, s32 arg1) {
     arg0->unk94 = 0xA0;
-    func_80133980(0x4E);
-    func_80020744(0x143);
+    evtFlagSet(0x4E);
+    sndPlay2(0x143);
     gobjSetMidProc(arg0, obj032Sink);
 }

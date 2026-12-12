@@ -1,6 +1,6 @@
 #include "common.h"
-extern u8 D_8008DA88[];
-extern u8 D_801BBBF0[];
+extern u8 gProcDobjs[];
+extern u8 gGameWork[];
 typedef struct battleGrappleMoveLandByTech_Struct {
     u8 pad0;
     u8 unk1;
@@ -14,8 +14,8 @@ extern struct battleGrappleMoveLandByTech_Struct D_801BC3D8;
 extern u8 D_80387254;
 extern void gobjSetMidProc(s32, void *);
 s32 gobjCollectDobjs();
-extern s32 func_8000E634(void *);
-extern void func_800112B0(s32, void *);
+extern s32 motionGetLength(void *);
+extern void motionSetReverse(s32, void *);
 battleGrappleMoveLandByTech_Struct *battleGrappleMoveFind(u8);
 void battleGrappleMovePartnerWait(s32 arg0, s32 arg1);
 typedef struct battleGrappleMoveWaitStep_Struct {
@@ -77,7 +77,7 @@ typedef struct battleGrappleMoveStart_Globals {
     battleGrappleMoveWaitStep_Struct *unkEC;
 } battleGrappleMoveStart_Globals;
 
-#define GL ((battleGrappleMoveStart_Globals *)D_801BBBF0)
+#define GL ((battleGrappleMoveStart_Globals *)gGameWork)
 
 extern u8 gTechTable[];
 
@@ -90,8 +90,8 @@ void battleGrappleMoveStart(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) {
     battleGrappleMoveStart_Record *rec;
     s32 t;
     battleGrappleMoveStart_Copy *copy;
-extern void func_80011198();
-extern s32 func_80011258(s32 *, u16 *);
+extern void motionResetBlend();
+extern s32 motionClearLoop(s32 *, u16 *);
 
     if (arg0 != GL->unkDC) {
         other = (s32)GL->unkDC;
@@ -132,7 +132,7 @@ extern s32 func_80011258(s32 *, u16 *);
     }
     v1->unk2FA = 0;
     a3->unk2FA = 0;
-    func_80011198(arg1, (s32)sub);
+    motionResetBlend(arg1, (s32)sub);
     sub->unk7C = rec->unkC;
     v1->unk32 = 0;
     a3->unk30 = 1;
@@ -153,14 +153,14 @@ extern s32 func_80011258(s32 *, u16 *);
     case 0x19000A3:
     case 0x19000A4:
     case 0x19000A5:
-        func_80011258(arg1, &copy->unk6);
+        motionClearLoop(arg1, &copy->unk6);
         gobjCollectDobjs(other);
-        func_80011258(D_8008DA88, &otherSub->unk1C.unk6);
+        motionClearLoop(gProcDobjs, &otherSub->unk1C.unk6);
         gobjCollectDobjs((s32)arg0);
-        if ((s32)copy->unk4 < (func_8000E634(copy) / 2)) {
-            func_800112B0(arg1, &copy->unk6);
+        if ((s32)copy->unk4 < (motionGetLength(copy) / 2)) {
+            motionSetReverse(arg1, &copy->unk6);
             gobjCollectDobjs(other);
-            func_800112B0((s32)D_8008DA88, &otherSub->unk1C.unk6);
+            motionSetReverse((s32)gProcDobjs, &otherSub->unk1C.unk6);
             gobjCollectDobjs((s32)arg0);
         }
         gobjSetMidProc((s32)arg0, battleGrappleMoveWaitStep);

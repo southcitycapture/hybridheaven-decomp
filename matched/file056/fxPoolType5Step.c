@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 struct fxPoolType5Step_StructArg0 {
     u8 pad0[0x3C];
@@ -32,12 +32,12 @@ struct fxPoolType5Step_StructOuter {
 };
 
 void fxPoolType5Step(struct fxPoolType5Step_StructArg0 *arg0, struct fxPoolType5Step_StructOuter **arg1) {
-    (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
-    (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
-    (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
-    (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
+    (*arg1)->unk30->unk48 = gGameWork[0x204];
+    (*arg1)->unk30->unk49 = gGameWork[0x205];
+    (*arg1)->unk30->unk4A = gGameWork[0x206];
+    (*arg1)->unk30->unk4C = gGameWork[0x208];
+    (*arg1)->unk30->unk4D = gGameWork[0x209];
+    (*arg1)->unk30->unk4E = gGameWork[0x20A];
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_80011198();
+extern void motionResetBlend();
 extern void gobjSetMidProc(void *a0, void *a1);
 extern void func_8024092C();
 
@@ -13,7 +13,7 @@ typedef struct func_802408F0_Struct {
 void func_802408F0(func_802408F0_Struct *arg0, s32 arg1) {
     void *temp = arg0->unk5C;
 
-    func_80011198(arg1, temp, arg1);
+    motionResetBlend(arg1, temp, arg1);
     gobjSetMidProc(arg0, func_8024092C);
 }
 
@@ -23,9 +23,9 @@ static const u8 hh_strings_80248F90[] = {
 };
 #define D_80248C48 D_80248C48__func_8024092C
 #define D_80249500 D_80249500__func_8024092C
-#define func_8000E634 func_8000E634__func_8024092C
+#define motionGetLength motionGetLength__func_8024092C
 #define randInt randInt__func_8024092C
-#define func_8013A28C func_8013A28C__func_8024092C
+#define humanoidSetBodyMotion humanoidSetBodyMotion__func_8024092C
 #define func_80240BD4 func_80240BD4__func_8024092C
 #define func_80240DA4 func_80240DA4__func_8024092C
 #define func_80240DA4_SB func_80240DA4_SB__func_8024092C
@@ -53,16 +53,16 @@ typedef struct func_8024092C_StructC {
     s32 param;
 } func_8024092C_StructC;
 extern s32 randInt(s32);
-extern u32 func_8000E634(func_8024092C_StructB *);
+extern u32 motionGetLength(func_8024092C_StructB *);
 extern void func_80240BD4(void *, s32);
 extern u16 D_80249500;
 extern func_8024092C_StructC D_80248C48[];
 
 #undef D_80248C48
 #undef D_80249500
-#undef func_8000E634
+#undef motionGetLength
 #undef randInt
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_80240BD4
 #undef func_80240DA4
 #undef func_80240DA4_SB
@@ -70,9 +70,9 @@ extern func_8024092C_StructC D_80248C48[];
 #undef func_80240DA4_SH
 #define D_80248C48 D_80248C48__func_8024092C_8fb45857
 #define D_80249500 D_80249500__func_8024092C_8fb45857
-#define func_8000E634 func_8000E634__func_8024092C_8fb45857
+#define motionGetLength motionGetLength__func_8024092C_8fb45857
 #define randInt randInt__func_8024092C_8fb45857
-#define func_8013A28C func_8013A28C__func_8024092C_8fb45857
+#define humanoidSetBodyMotion humanoidSetBodyMotion__func_8024092C_8fb45857
 #define func_802408F0_Struct func_802408F0_Struct__func_8024092C_8fb45857
 #define func_8024092C_StructA func_8024092C_StructA__func_8024092C_8fb45857
 #define func_8024092C_StructB func_8024092C_StructB__func_8024092C_8fb45857
@@ -111,8 +111,8 @@ typedef struct func_8024092C_StructC {
     s32 param;
 } func_8024092C_StructC;
 extern s32 randInt(s32);
-extern void func_8013A28C(s32, func_8024092C_StructB);
-extern u32 func_8000E634(func_8024092C_StructB *);
+extern void humanoidSetBodyMotion(s32, func_8024092C_StructB);
+extern u32 motionGetLength(func_8024092C_StructB *);
 
 void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
 {
@@ -185,16 +185,16 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
     local.f = entry->f;
     local.y = 0;
     local.x = 0;
-    func_8013A28C(arg1, local);
-    time = func_8000E634(&local);
+    humanoidSetBodyMotion(arg1, local);
+    time = motionGetLength(&local);
     func_80240DA4((func_80240DA4_SC *) arg0, entry->param, time / 10.0, 10);
     gobjSetMidProc(arg0, func_80240BD4);
 }
 #undef D_80248C48
 #undef D_80249500
-#undef func_8000E634
+#undef motionGetLength
 #undef randInt
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_802408F0_Struct
 #undef func_8024092C_StructA
 #undef func_8024092C_StructB
@@ -206,9 +206,9 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
 #undef func_80240DA4_SH
 #define D_80248C48 D_80248C48__func_8024092C
 #define D_80249500 D_80249500__func_8024092C
-#define func_8000E634 func_8000E634__func_8024092C
+#define motionGetLength motionGetLength__func_8024092C
 #define randInt randInt__func_8024092C
-#define func_8013A28C func_8013A28C__func_8024092C
+#define humanoidSetBodyMotion humanoidSetBodyMotion__func_8024092C
 #define func_80240BD4 func_80240BD4__func_8024092C
 #define func_80240DA4 func_80240DA4__func_8024092C
 #define func_80240DA4_SB func_80240DA4_SB__func_8024092C
@@ -216,9 +216,9 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
 #define func_80240DA4_SH func_80240DA4_SH__func_8024092C
 #undef D_80248C48
 #undef D_80249500
-#undef func_8000E634
+#undef motionGetLength
 #undef randInt
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef func_80240BD4
 #undef func_80240DA4
 #undef func_80240DA4_SB
@@ -227,10 +227,10 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
 
 typedef struct func_80240BD4_StructA { u8 pad[0x20]; u16 w20; u8 pad22[2]; f32 f24; } func_80240BD4_StructA;
 typedef struct func_80240BD4_StructB { u8 pad[8]; u8 b8; u8 b9; } func_80240BD4_StructB;
-extern s32 func_80010550(s32 a0, void *a1);
-extern u16 func_80011590(u16 a0);
+extern s32 motionPlay(s32 a0, void *a1);
+extern u16 motionScaleFrames(u16 a0);
 extern void modelPlayVoiceResetExtra(void *a0, s32 a1, u8 a2);
-extern void func_80226710(void *, u16, f32);
+extern void battlePlaySoundAtObj(void *, u16, f32);
 extern u8 D_80248C48[];
 extern u16 D_80249500;
 void func_80240D98(s32 arg0, s32 arg1);
@@ -241,18 +241,18 @@ void func_80240BD4(func_802408F0_Struct *arg0, s32 arg1) {
 
     sa = arg0->unk5C;
     sb = (func_80240BD4_StructB *)(D_80248C48 + D_80249500 * 16);
-    if (sa->w20 == func_80011590((u32)(sa->f24 * sb->b8))) {
+    if (sa->w20 == motionScaleFrames((u32)(sa->f24 * sb->b8))) {
         if ((D_80249500 == 2) || (D_80249500 == 3)) {
-            func_80226710(arg0, 0x509, 1.0f);
+            battlePlaySoundAtObj(arg0, 0x509, 1.0f);
         } else if ((D_80249500 == 0xB) || (D_80249500 == 0xC) || (D_80249500 == 0xD)) {
-            func_80226710(arg0, 0x229, 1.0f);
+            battlePlaySoundAtObj(arg0, 0x229, 1.0f);
         } else if ((D_80249500 == 6) || (D_80249500 == 7)) {
-            func_80226710(arg0, 0x5D7, 1.0f);
+            battlePlaySoundAtObj(arg0, 0x5D7, 1.0f);
         } else {
             modelPlayVoiceResetExtra(arg0, arg1, sb->b9);
         }
     }
-    if (func_80010550(arg1, sa) != 0) {
+    if (motionPlay(arg1, sa) != 0) {
         gobjSetMidProc(arg0, (void *)func_80240D98);
     }
 }
@@ -265,7 +265,7 @@ void func_80240D98(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct func_80240DA4_SB { u8 pad[0x4]; f32 f4; f32 f8; f32 fC; u8 pad2[2]; s16 s12; } func_80240DA4_SB;
 typedef struct func_80240DA4_SH { u8 pad[0x2C]; func_80240DA4_SB *p2C; } func_80240DA4_SH;
@@ -276,12 +276,12 @@ typedef struct func_80240DA4_SD { u8 pad[0x2C]; void *p2C; u8 pad30[4]; f32 f34,
 typedef struct func_80240DA4_SF { u8 pad[0xE8]; func_80240DA4_SG *pE8; u8 padEC[0x1118-0xEC]; func_80240DA4_SD *p1118; } func_80240DA4_SF;
 
 extern func_80240DA4_SD *gobjCreateChild();
-extern f32 func_8001EAD0();
-extern f32 func_8001EB64();
+extern f32 mathSinTbl13();
+extern f32 mathCosTbl13();
 extern s32 battleMotionCamCheckTrack();
 extern u8 D_80248DA8[];
 
-#define G ((func_80240DA4_SF *)D_801BBBF0)
+#define G ((func_80240DA4_SF *)gGameWork)
 
 void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
     func_80240DA4_SD *v;
@@ -296,8 +296,8 @@ void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
             G->p1118->f38 = t->f8;
             G->p1118->f3C = t->fC;
             G->p1118->s40 = t->s12;
-            G->p1118->f44 = func_8001EAD0(G->p1118->s40);
-            G->p1118->f48 = func_8001EB64(G->p1118->s40);
+            G->p1118->f44 = mathSinTbl13(G->p1118->s40);
+            G->p1118->f48 = mathCosTbl13(G->p1118->s40);
             G->p1118->b4C = 0;
             G->p1118->f50 = arg2;
             G->p1118->w54 = 0;
@@ -323,10 +323,10 @@ extern void func_80240FA0();
 void func_80240F44(s32 arg0, s32 arg1) {
     u16 *temp_v0;
 
-    temp_v0 = *(u16 **) (*(u8 **) (D_801BBBF0 + 0x1118) + 0x58);
-    *(u16 *) (*(u8 **) (D_801BBBF0 + 0x1118) + 0x30) = temp_v0[0];
-    *(u16 *) (*(u8 **) (D_801BBBF0 + 0x1118) + 0x32) = temp_v0[1];
-    battleMotionCamSetCursor(arg0, D_801BBBF0);
+    temp_v0 = *(u16 **) (*(u8 **) (gGameWork + 0x1118) + 0x58);
+    *(u16 *) (*(u8 **) (gGameWork + 0x1118) + 0x30) = temp_v0[0];
+    *(u16 *) (*(u8 **) (gGameWork + 0x1118) + 0x32) = temp_v0[1];
+    battleMotionCamSetCursor(arg0, gGameWork);
     gobjSetMidProc(arg0, func_80240FA0);
 }
 

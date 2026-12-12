@@ -12,7 +12,7 @@ struct cpuBackHornManChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuBackHornManChooseDefense(struct cpuBackHornManChooseDefense_StructA *arg0, struct cpuBackHornManChooseDefense_StructB *arg1)
 {
@@ -40,14 +40,14 @@ void cpuBackHornManChooseDefense(struct cpuBackHornManChooseDefense_StructA *arg
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case2:
   if (arg1->unk6 >= 0x64)
   {
-    func_8022A834();
+    battleCpuPickEvadeDir();
     arg1->unk333 = (u8) (arg1->unk333 + 1);
   }
   else

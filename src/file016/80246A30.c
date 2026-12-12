@@ -10,12 +10,12 @@ extern u8 D_80249B94[];
 extern f32 D_8024F500;
 extern void *gobjCreateChild(void *, s32 *);
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern void func_8001F74C(s32 arg0);
+extern void gobjSetPausable(s32 arg0);
 extern void obj098Main(s32 arg0, s32 arg1);
 void obj098Init(s32 arg0, s32 arg1) {
     D_8024F500 = 100000.0f;
     gobjCreateChild(arg0, D_80249B94);
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     gobjSetMidProc(arg0, obj098Main);
 }
 #undef obj098Main
@@ -23,11 +23,11 @@ void obj098Init(s32 arg0, s32 arg1) {
 #define obj098WaitBattleEnd obj098WaitBattleEnd__obj098Main
 
 extern void sndPlay(s32);
-s32 func_80126944(void);
+s32 battleIsActive(void);
 extern void obj098WaitBattleEnd(s32 arg0, s32 arg1);
 void obj098Main(s32 arg0, s32 arg1) {
     D_8024F500 = 100000.0f;
-    if (func_80126944() == 1) {
+    if (battleIsActive() == 1) {
         sndPlay(0x65B);
         gobjSetMidProc(arg0, obj098WaitBattleEnd);
     }
@@ -39,7 +39,7 @@ void obj098Main(s32 arg0, s32 arg1) {
 extern void obj098Main(s32 arg0, s32 arg1);
 void obj098WaitBattleEnd(s32 arg0, s32 arg1) {
     D_8024F500 = 100000.0f;
-    if (func_80126944() != 1) {
+    if (battleIsActive() != 1) {
         sndPlay(0x173);
         gobjSetMidProc(arg0, obj098Main);
     }
@@ -73,35 +73,35 @@ struct obj098ChildSetup_StructObj {
     u8 pad[0x30];
     struct obj098ChildSetup_StructData *unk30;
 };
-extern struct obj098ChildSetup_StructInit D_80164F40;
+extern struct obj098ChildSetup_StructInit gSdataModelDobjDesc;
 extern u8 D_8017AF90[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_80133A24(s32 arg0);
+extern void objSetDobjKindModel(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 evtFlagTest(s32 arg0);
 extern void obj098ChildWaitPlayer(s32 arg0, s32 arg1);
 
 void obj098ChildSetup(s32 arg0, struct obj098ChildSetup_StructObj **arg1) {
-    struct obj098ChildSetup_StructInit sp20 = D_80164F40;
+    struct obj098ChildSetup_StructInit sp20 = gSdataModelDobjDesc;
 
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    if (func_80133A24(0xBF) != 0) {
-        func_8012C89C((void *)arg0, 0, 0x3A0, 0xA);
+    if (evtFlagTest(0xBF) != 0) {
+        objSetDobjKindModel((void *)arg0, 0, 0x3A0, 0xA);
     } else {
-        func_8012C89C((void *)arg0, 0, 0x3A0, 9);
+        objSetDobjKindModel((void *)arg0, 0, 0x3A0, 9);
     }
     (*arg1)->unk30->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
     (*arg1)->unk30->unk4 = 0.0f;
     (*arg1)->unk30->unk8 = 0.0f;
     (*arg1)->unk30->unkC = 0.0f;
-    (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*arg1)->unk30->unk4C = gGameWork[0xF32];
+    (*arg1)->unk30->unk4D = gGameWork[0xF33];
+    (*arg1)->unk30->unk4E = gGameWork[0xF34];
+    (*arg1)->unk30->unk4F = gGameWork[0xF35];
     gobjSetMidProc(arg0, obj098ChildWaitPlayer);
 }
 #undef obj098ChildWaitPlayer
@@ -111,12 +111,12 @@ void obj098ChildSetup(s32 arg0, struct obj098ChildSetup_StructObj **arg1) {
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_801FBB30(void);
+extern void hudHpHide(void);
 extern void obj098ChildPlayerAct6();
 
 void obj098ChildWaitPlayer(s32 arg0, s32 arg1) {
     if (func_801C3D20(18.0f, -18.0f, 10.0f) != 0) {
-        func_801FBB30();
+        hudHpHide();
         func_801C3B2C(2);
         func_801C3B10(1);
         gobjSetMidProc(arg0, obj098ChildPlayerAct6);
@@ -189,9 +189,9 @@ struct obj098ChildToggle_Struct {
 };
 
 extern void obj098ChildWaitLeave();
-extern void func_80133980(s32 arg0);
-extern void func_801339D0(s32 arg0);
-extern void func_801FBB20(void);
+extern void evtFlagSet(s32 arg0);
+extern void evtFlagClear(s32 arg0);
+extern void hudHpShow(void);
 
 void obj098ChildToggle(struct obj098ChildToggle_Struct *arg0, s32 arg1) {
     s32 flag;
@@ -199,18 +199,18 @@ void obj098ChildToggle(struct obj098ChildToggle_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         if (arg0->unk3C == 0) {
             sndPlay(0x14E);
-            if (func_80133A24(0xBF) == 0) {
-                func_80133980(0xBF);
-                func_8012C89C(arg0, 0, 0x3A0, 0xA);
+            if (evtFlagTest(0xBF) == 0) {
+                evtFlagSet(0xBF);
+                objSetDobjKindModel(arg0, 0, 0x3A0, 0xA);
             } else {
-                func_801339D0(0xBF);
-                func_8012C89C(arg0, 0, 0x3A0, 9);
+                evtFlagClear(0xBF);
+                objSetDobjKindModel(arg0, 0, 0x3A0, 9);
             }
         }
         flag = arg0->unk3C >= 0xF;
         arg0->unk3C = arg0->unk3C + 1;
         if (flag) {
-            func_801FBB20();
+            hudHpShow();
             func_801C2F0C(1, 0);
             gobjSetMidProc((s32)arg0, obj098ChildWaitLeave);
         }
@@ -265,19 +265,19 @@ struct obj099Init_Arg {
 
 extern u8 D_80249BC0[];
 extern void obj099Main();
-extern void func_8012636C(void *arg0, s32 arg1);
-extern s32 func_8012C97C(s32 arg0, s32 arg1);
-extern void func_8012D918(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void objSetDobjFromPlacement(void *arg0, s32 arg1);
+extern s32 kindGetAddr(s32 arg0, s32 arg1);
+extern void dobjSetSegFromKind(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void obj099Init(struct obj099Init_Arg *arg0, struct obj098ChildSetup_StructObj **arg1) {
     struct obj098ChildSetup_StructInit sp28;
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.unk4 = 0x80000900;
     dobjCreate((s32)arg0, &sp28);
     gobjCollectDobjs((s32)arg0);
-    func_8012636C(arg0, 0);
-    func_8012C89C(arg0, 0, 0x3A0, 5);
-    func_8012D918(arg0, 0x3A0, 7, 0, 0);
+    objSetDobjFromPlacement(arg0, 0);
+    objSetDobjKindModel(arg0, 0, 0x3A0, 5);
+    dobjSetSegFromKind(arg0, 0x3A0, 7, 0, 0);
     (*arg1)->unk30->unk24 |= 0x4000;
     (*arg1)->unk30->unk30 = (s32) D_80249BC0 | 0x40000000;
     (*arg1)->unk30->unk4C = 0;
@@ -285,14 +285,14 @@ void obj099Init(struct obj099Init_Arg *arg0, struct obj098ChildSetup_StructObj *
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
     arg0->unk2C = 0x800;
-    arg0->unk74 = func_8012C97C(0x3A0, 6);
+    arg0->unk74 = kindGetAddr(0x3A0, 6);
     arg0->unk78 = arg0->unk24->unk30->unk4;
     arg0->unk7C = arg0->unk24->unk30->unk8;
     arg0->unk80 = arg0->unk24->unk30->unkC;
     arg0->unk84 = 0;
     arg0->unk86 = arg0->unk24->unk30->unk12;
     arg0->unk88 = 0;
-    func_8001F74C((s32) arg0);
+    gobjSetPausable((s32) arg0);
     gobjSetMidProc((s32) arg0, obj099Main);
 }
 #undef obj099Main
@@ -301,8 +301,8 @@ void obj099Init(struct obj099Init_Arg *arg0, struct obj098ChildSetup_StructObj *
 struct obj099Main_SC { u8 pad[0x30]; s32 unk30; f32 unk34; f32 unk38; };
 struct obj099Main_SB { u8 pad[0x2C]; struct obj099Main_SC *unk2C; };
 extern struct obj099Main_SB *D_801BBCD8;
-extern f32 func_8012FFDC(f32, f32, f32, s32, f32, f32);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
+extern f32 mathDist3(f32, f32, f32, s32, f32, f32);
+extern void sndSetVolByDist(f32, f32, f32, f32, s32);
 struct obj099Main_S6 { u8 pad[6]; s16 unk6; s16 unk8; s16 unkA; u8 padC[4]; u32 unk10; };
 struct obj099Main_SE { u8 pad[0x4D]; u8 unk4D; };
 struct obj099Main_SD { u8 pad[0x30]; struct obj099Main_SE *unk30; };
@@ -314,13 +314,13 @@ void obj099Main(struct obj099Main_SO *arg0, struct obj099Main_SA *arg1) {
     struct obj099Main_S6 *s;
 
     s = arg0->unk38;
-    t = func_8012FFDC((f32)s->unk6 / 10.0, (f32)s->unk8 / 10.0, (f32)s->unkA / 10.0, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
+    t = mathDist3((f32)s->unk6 / 10.0, (f32)s->unk8 / 10.0, (f32)s->unkA / 10.0, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
     if (t < D_8024F500) {
         D_8024F500 = t;
-        func_801FCA4C((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x173);
+        sndSetVolByDist((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x173);
     }
     sp2C = (arg0->unk38->unk10 >> 16) / 10.0;
-    if (func_80133A24(0xBF)) {
+    if (evtFlagTest(0xBF)) {
         sp2C = -sp2C;
     }
     arg0->unk90 = arg0->unk90 - sp2C * (5.12);
@@ -355,7 +355,7 @@ s32 obj099GetFloorMove(struct obj099GetFloorMove_StructA *arg0, struct obj099Get
     arg1->unk4 = (f32)arg0->unk38->unk8 / 10.0;
     arg1->unk8 = (f32)arg0->unk38->unkA / 10.0;
     arg1->unkC = arg0->unk38->unkC;
-    if (func_80133A24(0xBF)) {
+    if (evtFlagTest(0xBF)) {
         arg1->unk10 = (f64)(arg0->unk38->unk10 >> 16) / 10.0;
     } else {
         arg1->unk10 = -(f32)((f64)(arg0->unk38->unk10 >> 16) / 10.0);

@@ -30,14 +30,14 @@ extern u8 D_801BCB0F[];
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern s32 func_80130264();
-extern s32 func_80130290();
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern s32 gfxIsHiRes();
+extern s32 gfxIsHiResVariant0();
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
-extern void func_801FBB30();
+extern void hudHpHide();
 extern f32 a10FallSpeedStep(f32);
 extern f32 a10SinOffset(f32, u16, f32, u16);
 extern s32 a10FlashPattern(u16);
@@ -53,12 +53,12 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
     f32 sp6C;
     u16 sp6A;
 
-    if (((obj153Main_StructG *)&D_801BBBF0)->pDC != NULL) {
-        if (((obj153Main_StructG *)&D_801BBBF0)->pDC->p24 != NULL) {
-            if (((obj153Main_StructG *)&D_801BBBF0)->bF5 != 0) {
+    if (((obj153Main_StructG *)&gGameWork)->pDC != NULL) {
+        if (((obj153Main_StructG *)&gGameWork)->pDC->p24 != NULL) {
+            if (((obj153Main_StructG *)&gGameWork)->bF5 != 0) {
                 u8 i;
-                ((obj153Main_StructG *)&D_801BBBF0)->pDC->p24->b22 = 0;
-                func_801FBB30();
+                ((obj153Main_StructG *)&gGameWork)->pDC->p24->b22 = 0;
+                hudHpHide();
                 D_801BCAE0 = 0x10;
                 func_801C3B2C(0);
                 func_801C3B10(0);
@@ -123,13 +123,13 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     }
                 } else if (D_802528E6 > 0x1F4) {
                     if (a10FlashPattern(D_802528E6) != 0) {
-                        D_801BBBF0.color0 = (u32)D_801BBBF0.color0 + (0xFF - D_801BBBF0.color0) * 0.25;
-                        D_801BBBF0.color1 = (u32)D_801BBBF0.color1 + (0x64 - D_801BBBF0.color1) * 0.25;
-                        D_801BBBF0.color2 = (u32)D_801BBBF0.color2 + (0x64 - D_801BBBF0.color2) * 0.25;
+                        gGameWork.color0 = (u32)gGameWork.color0 + (0xFF - gGameWork.color0) * 0.25;
+                        gGameWork.color1 = (u32)gGameWork.color1 + (0x64 - gGameWork.color1) * 0.25;
+                        gGameWork.color2 = (u32)gGameWork.color2 + (0x64 - gGameWork.color2) * 0.25;
                     } else {
-                        D_801BBBF0.color0 = (u32)D_801BBBF0.color0 + (D_80252914 - D_801BBBF0.color0) * 0.25;
-                        D_801BBBF0.color1 = (u32)D_801BBBF0.color1 + (D_80252915 - D_801BBBF0.color1) * 0.25;
-                        D_801BBBF0.color2 = (u32)D_801BBBF0.color2 + (D_80252916 - D_801BBBF0.color2) * 0.25;
+                        gGameWork.color0 = (u32)gGameWork.color0 + (D_80252914 - gGameWork.color0) * 0.25;
+                        gGameWork.color1 = (u32)gGameWork.color1 + (D_80252915 - gGameWork.color1) * 0.25;
+                        gGameWork.color2 = (u32)gGameWork.color2 + (D_80252916 - gGameWork.color2) * 0.25;
                     }
                 }
                 i = 0;
@@ -148,45 +148,45 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 } while (i < 11);
                 obj153SpawnParticles(D_802528E6);
                 if (D_802528E6 == 0x5A) {
-                    func_801518D4(0, 0, 0x3C);
+                    rumblePlay(0, 0, 0x3C);
                 }
                 if (D_802528E6 == 0x96) {
-                    func_801518D4(0, 3, 0x5A);
+                    rumblePlay(0, 3, 0x5A);
                 }
                 if (D_802528E6 == 0xFA) {
-                    func_801518D4(0, 1, 0x32);
+                    rumblePlay(0, 1, 0x32);
                 }
                 if (D_802528E6 == 0x12C) {
-                    func_801518D4(0, 3, 0xC8);
+                    rumblePlay(0, 3, 0xC8);
                 }
                 if (D_802528E6 == 0x1F4) {
-                    func_801518D4(0, 1, 0x1E);
+                    rumblePlay(0, 1, 0x1E);
                 }
                 if (D_802528E6 >= 0x212 && D_802528E6 < 0x33E) {
                     if (a10RumblePattern(D_802528E6) != 0) {
-                        func_801518D4(0, 7, 0xA);
+                        rumblePlay(0, 7, 0xA);
                     } else {
-                        func_801518D4(0, 0, 0xA);
+                        rumblePlay(0, 0, 0xA);
                     }
                 }
                 if (D_802528E6 == 0x33E) {
-                    func_801518D4(0, 0, 0x32);
+                    rumblePlay(0, 0, 0x32);
                 }
                 if (D_802528E6 == 0x370) {
-                    func_801518D4(0, 1, 0x14);
+                    rumblePlay(0, 1, 0x14);
                 }
                 if (D_802528E6 == 0x384) {
-                    func_801518D4(0, 2, 0x3C);
+                    rumblePlay(0, 2, 0x3C);
                 }
                 if (D_802528E6 >= 0x3C0) {
                     if (a10RumblePattern(D_802528E6) != 0) {
-                        func_801518D4(0, 7, 0xA);
+                        rumblePlay(0, 7, 0xA);
                     } else {
-                        func_801518D4(0, 0, 0xA);
+                        rumblePlay(0, 0, 0xA);
                     }
                 }
-                if (func_80130264() != 0) {
-                    if (func_80130290() != 0) {
+                if (gfxIsHiRes() != 0) {
+                    if (gfxIsHiResVariant0() != 0) {
                         sp6A = 0x900;
                     } else {
                         sp6A = 0x700;
@@ -227,11 +227,11 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                         fv1 = (-758.0f);
                     }
                 }
-                func_8011AAF4(D_8025272C, 0x243, arg0, 0, 1, 10.0f, sp80, sp7C, sp78, 10.0f, sp74, fv1, sp6C, 0.0f, 35.0f, -1, -1);
+                camera_changeEX(D_8025272C, 0x243, arg0, 0, 1, 10.0f, sp80, sp7C, sp78, 10.0f, sp74, fv1, sp6C, 0.0f, 35.0f, -1, -1);
                 if (D_802528E6++ == 0x3FC) {
                     sndPlay(0x6BF);
-                    ((obj153Main_StructG *)&D_801BBBF0)->h2 = 4;
-                    func_8012FE50(0xF, 0x5D, 2, 2, 2);
+                    ((obj153Main_StructG *)&gGameWork)->h2 = 4;
+                    roomRequestChange(0xF, 0x5D, 2, 2, 2);
                 }
             }
         }

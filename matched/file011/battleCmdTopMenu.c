@@ -46,12 +46,12 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
     v = arg0->unkA2;
     if (v == 0) {
         if ((p94->unkC & 0x200) && (arg0->unkA9 & 2)) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
             arg0->unkA2 = 1;
             arg0->unkA1 = -1;
             battleCmdBuildItemMenu(arg0, arg1);
         } else if (((p94->unkC & 0x100) || (p94->unk4 & 0x8000)) && (arg0->unkA9 & 1)) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
             arg0->unkA2 = -1;
             battleCmdBuildAttackMenu(arg0, arg1);
         } else if (p94->unk4 & 0x4000) {

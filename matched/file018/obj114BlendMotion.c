@@ -1,13 +1,13 @@
 #include "context.h"
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
+extern s32 motionPlay();
 void obj114WaitFlag13F(void *arg0, s32 arg1);
 typedef struct obj114BlendMotion16_StructGlobal {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } obj114BlendMotion16_StructGlobal;
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 struct obj114BlendMotion23_StructC {
     s32 unk0;
     s32 unk4;
@@ -57,8 +57,8 @@ void obj114BlendMotion(u8 *arg0, obj114BlendMotion_Obj **arg1) {
 
     s0 = *(obj114BlendMotion_Ctl **)(arg0 + 0x5C);
     D_8025C6F0 = arg0;
-    if (func_8012CE9C((s32)arg1, s0, *(obj114BlendMotion16_StructGlobal *)&D_80258F0C, 10) == 0) {
-        func_80010550(arg1, s0);
+    if (objMotionStep((s32)arg1, s0, *(obj114BlendMotion16_StructGlobal *)&D_80258F0C, 10) == 0) {
+        motionPlay(arg1, s0);
         k = 0.0109999999f;
         (*arg1)->unk2C->unk18 = k;
         (*arg1)->unk2C->unk1C = k;

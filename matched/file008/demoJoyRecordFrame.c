@@ -3,7 +3,7 @@ u8 demoGetIndex(void);
 
 
 extern u16 D_801BBD5E;
-extern s32 func_80150584(void);
+extern s32 doorIsPassing(void);
 
 void demoJoyRecordFrame(void)
 {
@@ -15,7 +15,7 @@ void demoJoyRecordFrame(void)
     }
     counter = &D_801BBD5E;
     if (D_801BBD5E % 30 == 0) {
-        func_80150584();
+        doorIsPassing();
     }
     D_801BBD5E = *counter + 1;
 }

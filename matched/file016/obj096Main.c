@@ -9,7 +9,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern s32 D_8024F510;
 extern s32 D_8024F518;
 struct obj096PlayerScriptWalk_StrData {
@@ -32,10 +32,10 @@ struct obj096PlayerScriptWalk_StrGlob {
     u8 pad4[0xF0C - 0xEF2];
     u16 unkF0C;
 };
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 extern void gobjDestroy(void *arg0);
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 
 
 typedef struct obj096Main_StructData {
@@ -83,15 +83,15 @@ typedef struct obj096Main_StructOwner {
     obj096Main_StructEnt *unk24;
 } obj096Main_StructOwner;
 #undef G
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
 #define OWNER ((obj096Main_StructOwner *)D_8024F510)
 #define NODES ((obj096Main_StructNode **)arg1)
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801FA2E0(void);
-extern void func_801FBB20(void);
-extern void func_801FBB30(void);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 encounterBannerShow(void);
+extern void hudHpShow(void);
+extern void hudHpHide(void);
 extern void obj096CamScriptStep(void);
 extern s16 D_8024F51C;
 
@@ -124,13 +124,13 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
             G.unk18E = 1;
             G.unk190 = 0;
             D_8024F518 = 1;
-            func_801FBB30();
+            hudHpHide();
             D_8024F51C = 0;
         }
         return;
     }
     case 1:
-        func_8011AAF4(FILEPATH, 0x1C1, arg0, 0, 1, 10.0f, -100.0f, 10.0f, -55.0f, 10.0f, -33.0f, -12.2f, -18.6f, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(FILEPATH, 0x1C1, arg0, 0, 1, 10.0f, -100.0f, 10.0f, -55.0f, 10.0f, -33.0f, -12.2f, -18.6f, 0.0f, 35.0f, -1, -1);
         return;
     case 2:
         obj096CamScriptStep();
@@ -164,8 +164,8 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
             camera3 = (f64)G.unkE8->unk2C->unk3C + 1020.0;
             camera4 = (f64)(G.unkE8->unk2C->unk40 - NODES[0]->unk30->unk8) - 180.0;
             camera5 = (f64)(G.unkE8->unk2C->unk44 - NODES[0]->unk30->unkC) + 120.0;
-            func_8011AAF4(FILEPATH, 0x1E8, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
-            func_801FA2E0();
+            camera_changeEX(FILEPATH, 0x1E8, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
+            encounterBannerShow();
             D_8024F518 = 7;
         }
         if ((f64)arg0->unkA0 < 1.0) arg0->unkA0 = (f64)arg0->unkA0 + 0.01;
@@ -204,8 +204,8 @@ loop6:
         camera3 = (f64)G.unkE8->unk2C->unk3C - 1020.0;
         camera4 = ((f64)G.unkE8->unk2C->unk40 - -180.0) - 340.5;
         camera5 = ((f64)G.unkE8->unk2C->unk44 - 120.0) + 310.5;
-        func_8011AAF4(FILEPATH "\0EVSPEED %f \n", 0x21B, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
-        func_801FBB30();
+        camera_changeEX(FILEPATH "\0EVSPEED %f \n", 0x21B, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
+        hudHpHide();
         D_8024F518 = 10;
         return;
     }
@@ -221,7 +221,7 @@ loop6:
         if ((f64)arg0->unkA0 < 0.01) {
             sndPlay(0x175);
             sndPlay(0x1FA);
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
             i = 0;
 loop11a:
             NODES[i]->unk30->unk8 = -520.0f;
@@ -241,21 +241,21 @@ loop11a:
             G.unkE0->unk2C->unkC += arg0->unkA0;
         }
         if ((f64)NODES[0]->unk30->unk8 <= -400.0) {
-            func_8011AAF4(FILEPATH, 0x244, arg0, 0, 1, 10.0f, 54.7f, -498.7f, 663.7f, 10.0f, 22.4f, -490.2f, 595.8f, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(FILEPATH, 0x244, arg0, 0, 1, 10.0f, 54.7f, -498.7f, 663.7f, 10.0f, 22.4f, -490.2f, 595.8f, 0.0f, 35.0f, -1, -1);
         } else {
-            func_8011AAF4(FILEPATH, 0x249, arg0, 0, 1, 10.0f, G.unkE8->unk2C->unk30, G.unkE8->unk2C->unk34 -= arg0->unkA0, G.unkE8->unk2C->unk38 += arg0->unkA0, 10.0f, G.unkE8->unk2C->unk3C, G.unkE8->unk2C->unk40 -= arg0->unkA0, G.unkE8->unk2C->unk44 += arg0->unkA0, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(FILEPATH, 0x249, arg0, 0, 1, 10.0f, G.unkE8->unk2C->unk30, G.unkE8->unk2C->unk34 -= arg0->unkA0, G.unkE8->unk2C->unk38 += arg0->unkA0, 10.0f, G.unkE8->unk2C->unk3C, G.unkE8->unk2C->unk40 -= arg0->unkA0, G.unkE8->unk2C->unk44 += arg0->unkA0, 0.0f, 35.0f, -1, -1);
         }
         return;
     }
     case 12: {
         if ((f64)(NODES[1]->unk30->unkC += 0.5) >= (f64)NODES[0]->unk30->unkC + 30.0) {
             sndPlay(0x1FC);
-            func_801FBB20();
+            hudHpShow();
             D_8024F518 = 13;
-            func_8011AAF4(FILEPATH, 0x254, arg0, 2, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(FILEPATH, 0x254, arg0, 2, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
             return;
         }
-        func_8011AAF4(FILEPATH "\0ok!\n", 0x259, arg0, 0, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(FILEPATH "\0ok!\n", 0x259, arg0, 0, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
         break;
     }
     }

@@ -28,10 +28,10 @@ typedef struct obj139WaitFlag1A2_Struct {
     u8 pad1[0x1044 - 0xF26];
     struct obj139WaitFlag1A2_Inner *unk1044;
 } obj139WaitFlag1A2_Struct;
-extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
+extern struct obj139WaitFlag1A2_Struct gGameWork;
 extern void gobjSetMidProc(s32, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
-extern s32 func_80133A24(s32 arg0);
+extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
+extern s32 evtFlagTest(s32 arg0);
 struct obj145Main_Struct3 {
     u8 pad0[0x10];
     s16 unk10;
@@ -53,15 +53,15 @@ struct obj145PulseDown_Global {
     u8 green;
     u8 blue;
 };
-#define COLOR ((struct obj145PulseDown_Global *)&D_801BBBF0)
+#define COLOR ((struct obj145PulseDown_Global *)&gGameWork)
 
 void obj145PulseDown(s32 arg0, struct obj145Main_Struct2 **arg1) {
     struct obj145Main_Struct3 *y;
     s32 old_timer;
 
     if ((A->unk38->unk10 >> 24) == 3) {
-        if (func_80133A24(0x1AD) != 0) {
-            if (func_8012AAE8(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0) {
+        if (evtFlagTest(0x1AD) != 0) {
+            if (objSetVelToPoint(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0) {
                 y = (*arg1)->unk30;
                 y->unk10 = y->unk10 + 5;
             }

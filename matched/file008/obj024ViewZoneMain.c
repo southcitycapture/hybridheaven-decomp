@@ -1,5 +1,5 @@
 #include "context.h"
-s32 func_80150584();
+s32 doorIsPassing();
 void obj024ViewZoneIdle(s32 arg0, s32 arg1);
 
 typedef struct obj024ViewZoneMain_StructInner {
@@ -29,16 +29,16 @@ typedef struct obj024ViewZoneMain_StructGlobal {
 } obj024ViewZoneMain_StructGlobal;
 
 void obj024ViewZoneMain(obj024ViewZoneMain_Struct *arg0, s32 arg1) {
-    if (func_80150584() != 0) {
-        ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk29C = ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A4;
-        ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A0 = ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A8;
-        ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unkF35 = ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unkF48;
+    if (doorIsPassing() != 0) {
+        ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk29C = ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk2A4;
+        ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk2A0 = ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk2A8;
+        ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unkF35 = ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unkF48;
         return;
     }
-    ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unkF35 = ((u32)arg0->unk38->unk10 >> 16) & 0xFF;
-    ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk29C = (f32)arg0->unk38->unk14;
-    ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A0 = (f32)arg0->unk38->unk18;
-    if (((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk110 == 1) {
+    ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unkF35 = ((u32)arg0->unk38->unk10 >> 16) & 0xFF;
+    ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk29C = (f32)arg0->unk38->unk14;
+    ((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk2A0 = (f32)arg0->unk38->unk18;
+    if (((obj024ViewZoneMain_StructGlobal *)&gGameWork)->unk110 == 1) {
         gobjSetMidProc(arg0, obj024ViewZoneIdle);
     }
 }

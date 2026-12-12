@@ -1,8 +1,8 @@
 #include "common.h"
 extern void gobjSetMidProc();
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 extern s32 (*D_802171F0[])();
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 struct obj054Start_Struct {
     u8 pad0[0x38];
     s32 unk38;
@@ -34,7 +34,7 @@ struct obj054Init_Struct {
     u32 unkA8;
     u8 unkAC;
 };
-extern s32 func_80126CC0(void *, void *);
+extern s32 objStructStart(void *, void *);
 
 void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
     struct obj054Init_Struct *inner;
@@ -43,7 +43,7 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
     s32 id;
     u16 flag;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         inner = arg0->unk38;
         upper = inner->src18 >> 16;
         id = (u16)upper;
@@ -55,7 +55,7 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
         }
         flag = (u16)(bits >> 16);
         if ((flag & 4) && id != 0 &&
-            (bits = bits % 1U + (u32)id, func_80133A24(bits, (void *)upper) != 0)) {
+            (bits = bits % 1U + (u32)id, evtFlagTest(bits, (void *)upper) != 0)) {
                     gobjSetMidProc(arg0, obj054EndStart);
                     return;
         }

@@ -5,7 +5,7 @@ struct obj165CamLine678_Node { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; struct ob
 struct obj165CamLine678_Arg1 { u8 pad0[0x18]; struct obj165CamLine678_Node *unk18; };
 struct obj165CamLine678_Arg0 { u8 pad0[0x3C]; u16 unk3C; u8 pad3E[0x56]; f32 unk94; };
 #undef F
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 void obj165SpriteOnceSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern u8 D_80247E38[];
 extern f64 D_802485D8, D_802485E0, D_802485E8, D_802485F0, D_802485F8, D_80248600, D_80248608, D_80248610, D_80248618;
@@ -45,7 +45,7 @@ l8:
 l12:
     obj165SpriteOnceSpawn(0.0f, 56.0f, 10.0f, 0.5f);
 done:
-    func_8011AAF4(D_80247E38, 0x678, *pp, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247E38, 0x678, *pp, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     F(0x1E8) = F(0x1E8) + (-0.9422222222222221);
     F(0x1EC) = F(0x1EC) + 0.19555555555555557;
     F(0x1F0) = F(0x1F0) + (-0.6133333333333332);
@@ -65,9 +65,9 @@ done:
         F(0x1F4) = 5.9000001f;
         F(0x1F8) = 18.3999996f;
         F(0x1FC) = (-140.600006f);
-        func_801512CC(D_80248800, 8.0f, 0.0f, -138.0f);
-        func_80151430(D_80248800, 0xF49);
-        func_8015115C(D_80248800, D_80246888);
+        motionModelSetPos(D_80248800, 8.0f, 0.0f, -138.0f);
+        motionModelSetRotY(D_80248800, 0xF49);
+        motionModelPlay(D_80248800, D_80246888);
         (*pp)->unk3C = 0;
         gobjSetMidProc(*pp, obj165CamLine69E);
     }

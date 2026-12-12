@@ -13,9 +13,9 @@ typedef struct demo18Sprite733AInit_StructE {
 extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
 extern s32 D_801DA718;
 extern void gobjDestroy(s32 arg0);
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 typedef struct demo10Sprite1138Main_Inner {
     u8 pad[0x10];
     s16 unk10;
@@ -46,14 +46,14 @@ void demo15Sprite733LoopMain(demo15Sprite733LoopMain_StructArg *arg0, demo10Spri
     demo18Sprite733AInit_StructD *temp;
 
     index = (u32)(((f32)(u32)arg0->unkA8 / (f32)(u32)arg0->unkAA) * 20.0f) % 20U;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DAA60[index]);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DAA60[index]);
     dx = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     dz = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    yaw = func_8001EF38(dx, dz) + 0x1000;
+    yaw = mathAtan2Tbl13(dx, dz) + 0x1000;
     (*arg1)->unk30->unk12 = yaw & 0x1FFF;
     dist = func_8002FC20(dx * dx + dz * dz);
     temp = D_801BBCD8->unk2C;
-    (*arg1)->unk30->unk10 = func_8001EF38(temp->unk40 - temp->unk34, dist) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(temp->unk40 - temp->unk34, dist) & 0x1FFF;
     arg0->unkA8++;
     if (arg0->unkA8 >= (s32)arg0->unkAA) {
         if (arg0->unk90 != 0) {

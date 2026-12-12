@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
 struct obj094Init_Obj {
@@ -53,17 +53,17 @@ struct obj094Init_Ent {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *arg0, s32 arg1);
+extern void objSetDobjFromPlacement(void *arg0, s32 arg1);
 extern void dobjSetPriority(void *arg0, u32 arg1);
-extern s32 func_8000C3B0(void *arg0);
-extern void func_8012C89C(void *arg0, s32 arg1, u32 arg2, s32 arg3);
+extern s32 dobjFlagsToDisplayList(void *arg0);
+extern void objSetDobjKindModel(void *arg0, s32 arg1, u32 arg2, s32 arg3);
 extern s32 resSegToAddr(u16 arg0, s32 arg1);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern struct obj094Init_Ent *gKindTable[];
 extern void obj094Main();
 
 #define gKindTable gKindTable__obj094Init
-#define D_801BBBF0 D_801BBBF0__obj094Init
+#define gGameWork gGameWork__obj094Init
 #define obj094Init_Cfg obj094Init_Cfg__obj094Init
 #define obj094Init_Data obj094Init_Data__obj094Init
 #define obj094Init_Ent obj094Init_Ent__obj094Init
@@ -82,7 +82,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 
 struct obj094Init_Obj {
     u8 pad0[0x2C];
@@ -139,19 +139,19 @@ void obj094Init(struct obj094Init_Obj *arg0, struct obj094Init_Node **arg1) {
     s32 var_v0;
     s8 var_s0;
 
-    if (*(s32 *)((u8 *)&D_801BBBF0 + 0xE0) != 0) {
+    if (*(s32 *)((u8 *)&gGameWork + 0xE0) != 0) {
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            dobjCreate(arg0, D_80164F40);
+            dobjCreate(arg0, gSdataModelDobjDesc);
         }
         gobjCollectDobjs(arg0);
         arg0->unk2C = arg0->unk2C | 0xC00;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         arg1[1]->unk30->unk4 = (f32) ((f64) arg1[0]->unk30->unk4 + 60.0);
         arg1[1]->unk30->unk8 = arg1[0]->unk30->unk8;
         arg1[1]->unk30->unkC = arg1[0]->unk30->unkC;
         arg1[1]->unk30->unk12 = arg1[0]->unk30->unk12;
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            func_8012C89C(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
+            objSetDobjKindModel(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
         }
         temp_v0 = gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*temp_v0->unk0, temp_v0->unk4->unk8);
@@ -160,18 +160,18 @@ void obj094Init(struct obj094Init_Obj *arg0, struct obj094Init_Node **arg1) {
         }
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
             arg1[var_s0]->unk30->unk24 = 0x13;
-            var_v0 = func_8000C3B0(arg1[0]);
+            var_v0 = dobjFlagsToDisplayList(arg1[0]);
             arg1[var_s0]->unk30->unk30 = var_v0;
-            arg1[var_s0]->unk30->unk4C = *((u8 *)&D_801BBBF0 + 0xF32);
-            arg1[var_s0]->unk30->unk4D = *((u8 *)&D_801BBBF0 + 0xF33);
-            arg1[var_s0]->unk30->unk4E = *((u8 *)&D_801BBBF0 + 0xF34);
-            arg1[var_s0]->unk30->unk4F = *((u8 *)&D_801BBBF0 + 0xF35);
+            arg1[var_s0]->unk30->unk4C = *((u8 *)&gGameWork + 0xF32);
+            arg1[var_s0]->unk30->unk4D = *((u8 *)&gGameWork + 0xF33);
+            arg1[var_s0]->unk30->unk4E = *((u8 *)&gGameWork + 0xF34);
+            arg1[var_s0]->unk30->unk4F = *((u8 *)&gGameWork + 0xF35);
         }
         gobjSetMidProc(arg0, obj094Main);
     }
 }
 #undef gKindTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef obj094Init_Cfg
 #undef obj094Init_Data
 #undef obj094Init_Ent
@@ -193,11 +193,11 @@ struct obj096PlayerScriptStart_StructArg {
 };
 
 extern void gobjDestroy(void *arg0);
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 extern s32 D_8024F518;
 
 void obj094Main(struct obj096PlayerScriptStart_StructArg *arg0, s32 arg1) {
-    if (D_8024F518 == 8 && func_80126944() == 1) {
+    if (D_8024F518 == 8 && battleIsActive() == 1) {
         arg0->unk2C &= ~0xC00;
     } else {
         arg0->unk2C |= 0xC00;
@@ -243,16 +243,16 @@ void obj095Init(void *arg0, void **arg1) {
     u8 *b;
 
     if (D_801BBCD0 != 0) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         a0->unk2C = a0->unk2C | 0x20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         temp_v0 = a0->unk38->unk18;
-        func_8012C89C(arg0, 0, temp_v0 >> 0x10, temp_v0 & 0xFFFF);
+        objSetDobjKindModel(arg0, 0, temp_v0 >> 0x10, temp_v0 & 0xFFFF);
         dobjSetPriority(*arg1, 0x80000C00);
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk24 = 0x13;
-        ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        b = (u8 *) &D_801BBBF0;
+        ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        b = (u8 *) &gGameWork;
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk4C = b[0xF32];
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk4D = b[0xF33];
         ((struct obj095Init_StructArg1 *) *arg1)->unk30->unk4E = b[0xF34];
@@ -264,7 +264,7 @@ void obj095Init(void *arg0, void **arg1) {
 
 void obj095Main(void *arg0, struct obj094Init_Node **arg1)
 {
-    u8 *b = (u8 *)&D_801BBBF0;
+    u8 *b = (u8 *)&gGameWork;
 
     (*arg1)->unk30->unk4C = b[0xF32];
     (*arg1)->unk30->unk4D = b[0xF33];
@@ -336,7 +336,7 @@ struct obj096Init_Ent {
 extern void obj096Main();
 extern void obj096ResetState();
 
-#define D_801BBBF0 D_801BBBF0__obj096Init
+#define gGameWork gGameWork__obj096Init
 #define obj096Init_Cfg obj096Init_Cfg__obj096Init
 #define obj096Init_Data obj096Init_Data__obj096Init
 #define obj096Init_Ent obj096Init_Ent__obj096Init
@@ -357,7 +357,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 
 struct obj096Init_Obj {
     u8 pad0[0x2C];
@@ -414,19 +414,19 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
     s32 var_v0;
     s8 var_s0;
 
-    if (*(s32 *)((u8 *)&D_801BBBF0 + 0xE0) != 0) {
+    if (*(s32 *)((u8 *)&gGameWork + 0xE0) != 0) {
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            dobjCreate(arg0, D_80164F40);
+            dobjCreate(arg0, gSdataModelDobjDesc);
         }
         gobjCollectDobjs(arg0);
         arg0->unk2C = arg0->unk2C | 0xC20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         arg1[1]->unk30->unk4 = (f32) ((f64) arg1[0]->unk30->unk4 + 60.0);
         arg1[1]->unk30->unk8 = arg1[0]->unk30->unk8;
         arg1[1]->unk30->unkC = (f32) ((f64) arg1[0]->unk30->unkC + 30.0);
         arg1[1]->unk30->unk12 = arg1[0]->unk30->unk12;
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            func_8012C89C(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
+            objSetDobjKindModel(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
         }
         temp_v0 = (struct obj096Init_Ent *) gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*temp_v0->unk0, temp_v0->unk4->unk8);
@@ -435,19 +435,19 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
         }
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
             arg1[var_s0]->unk30->unk24 = 0x13;
-            var_v0 = func_8000C3B0(arg1[0]);
+            var_v0 = dobjFlagsToDisplayList(arg1[0]);
             arg1[var_s0]->unk30->unk30 = var_v0;
-            arg1[var_s0]->unk30->unk4C = *((u8 *)&D_801BBBF0 + 0xF32);
-            arg1[var_s0]->unk30->unk4D = *((u8 *)&D_801BBBF0 + 0xF33);
-            arg1[var_s0]->unk30->unk4E = *((u8 *)&D_801BBBF0 + 0xF34);
-            arg1[var_s0]->unk30->unk4F = *((u8 *)&D_801BBBF0 + 0xF35);
+            arg1[var_s0]->unk30->unk4C = *((u8 *)&gGameWork + 0xF32);
+            arg1[var_s0]->unk30->unk4D = *((u8 *)&gGameWork + 0xF33);
+            arg1[var_s0]->unk30->unk4E = *((u8 *)&gGameWork + 0xF34);
+            arg1[var_s0]->unk30->unk4F = *((u8 *)&gGameWork + 0xF35);
         }
         D_8024F518 = 0;
         obj096ResetState();
         gobjSetMidProc(arg0, obj096Main);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef obj096Init_Cfg
 #undef obj096Init_Data
 #undef obj096Init_Ent
@@ -458,22 +458,22 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj096ResetState
 
-#define D_801BBBF0 D_801BBBF0__obj096Main
+#define gGameWork gGameWork__obj096Main
 #define D_8024F510 D_8024F510__obj096Main
 #define D_8024F51C D_8024F51C__obj096Main
 #define sndPlay sndPlay__obj096Main
 #define func_8002FC20 func_8002FC20__obj096Main
-#define func_8011AAF4 func_8011AAF4__obj096Main
-#define func_801518D4 func_801518D4__obj096Main
-#define func_801FA2E0 func_801FA2E0__obj096Main
-#define func_801FBB20 func_801FBB20__obj096Main
-#define func_801FBB30 func_801FBB30__obj096Main
+#define camera_changeEX camera_changeEX__obj096Main
+#define rumblePlay rumblePlay__obj096Main
+#define encounterBannerShow encounterBannerShow__obj096Main
+#define hudHpShow hudHpShow__obj096Main
+#define hudHpHide hudHpHide__obj096Main
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096Main
 #define obj096PlayerScriptWalk_StrData obj096PlayerScriptWalk_StrData__obj096Main
 #define obj096PlayerScriptWalk_StrGlob obj096PlayerScriptWalk_StrGlob__obj096Main
 #define obj096PlayerScriptWalk_StrNode obj096PlayerScriptWalk_StrNode__obj096Main
 #define obj096CamScriptStep obj096CamScriptStep__obj096Main
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad0[0x198];
     f32 unk198;
@@ -484,7 +484,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern s32 D_8024F510;
 struct obj096PlayerScriptWalk_StrData {
     u8 pad0[0x12];
@@ -506,9 +506,9 @@ struct obj096PlayerScriptWalk_StrGlob {
     u8 pad4[0xF0C - 0xEF2];
     u16 unkF0C;
 };
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 
 
 typedef struct obj096Main_StructData {
@@ -556,19 +556,19 @@ typedef struct obj096Main_StructOwner {
     obj096Main_StructEnt *unk24;
 } obj096Main_StructOwner;
 #undef G
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
 #define OWNER ((obj096Main_StructOwner *)D_8024F510)
 #define NODES ((obj096Main_StructNode **)arg1)
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801FA2E0(void);
-extern void func_801FBB20(void);
-extern void func_801FBB30(void);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 encounterBannerShow(void);
+extern void hudHpShow(void);
+extern void hudHpHide(void);
 extern void obj096CamScriptStep(void);
 extern s16 D_8024F51C;
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8024F510
 #undef D_8024F51C
 #undef FILEPATH
@@ -577,26 +577,26 @@ extern s16 D_8024F51C;
 #undef OWNER
 #undef sndPlay
 #undef func_8002FC20
-#undef func_8011AAF4
-#undef func_801518D4
-#undef func_801FA2E0
-#undef func_801FBB20
-#undef func_801FBB30
+#undef camera_changeEX
+#undef rumblePlay
+#undef encounterBannerShow
+#undef hudHpShow
+#undef hudHpHide
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj096PlayerScriptWalk_StrData
 #undef obj096PlayerScriptWalk_StrGlob
 #undef obj096PlayerScriptWalk_StrNode
 #undef obj096CamScriptStep
-#define D_801BBBF0 D_801BBBF0__obj096Main_01ad169c
+#define gGameWork gGameWork__obj096Main_01ad169c
 #define D_8024F510 D_8024F510__obj096Main_01ad169c
 #define D_8024F51C D_8024F51C__obj096Main_01ad169c
 #define sndPlay sndPlay__obj096Main_01ad169c
 #define func_8002FC20 func_8002FC20__obj096Main_01ad169c
-#define func_8011AAF4 func_8011AAF4__obj096Main_01ad169c
-#define func_801518D4 func_801518D4__obj096Main_01ad169c
-#define func_801FA2E0 func_801FA2E0__obj096Main_01ad169c
-#define func_801FBB20 func_801FBB20__obj096Main_01ad169c
-#define func_801FBB30 func_801FBB30__obj096Main_01ad169c
+#define camera_changeEX camera_changeEX__obj096Main_01ad169c
+#define rumblePlay rumblePlay__obj096Main_01ad169c
+#define encounterBannerShow encounterBannerShow__obj096Main_01ad169c
+#define hudHpShow hudHpShow__obj096Main_01ad169c
+#define hudHpHide hudHpHide__obj096Main_01ad169c
 #define obj096Main_StructAnim obj096Main_StructAnim__obj096Main_01ad169c
 #define obj096Main_StructData obj096Main_StructData__obj096Main_01ad169c
 #define obj096Main_StructEnt obj096Main_StructEnt__obj096Main_01ad169c
@@ -610,7 +610,7 @@ extern s16 D_8024F51C;
 #define obj096PlayerScriptWalk_StrGlob obj096PlayerScriptWalk_StrGlob__obj096Main_01ad169c
 #define obj096PlayerScriptWalk_StrNode obj096PlayerScriptWalk_StrNode__obj096Main_01ad169c
 #define obj096CamScriptStep obj096CamScriptStep__obj096Main_01ad169c
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad0[0x198];
     f32 unk198;
@@ -621,7 +621,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern s32 D_8024F510;
 struct obj096PlayerScriptWalk_StrData {
     u8 pad0[0x12];
@@ -643,9 +643,9 @@ struct obj096PlayerScriptWalk_StrGlob {
     u8 pad4[0xF0C - 0xEF2];
     u16 unkF0C;
 };
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 
 
 typedef struct obj096Main_StructData {
@@ -693,15 +693,15 @@ typedef struct obj096Main_StructOwner {
     obj096Main_StructEnt *unk24;
 } obj096Main_StructOwner;
 #undef G
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
 #define OWNER ((obj096Main_StructOwner *)D_8024F510)
 #define NODES ((obj096Main_StructNode **)arg1)
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801FA2E0(void);
-extern void func_801FBB20(void);
-extern void func_801FBB30(void);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 encounterBannerShow(void);
+extern void hudHpShow(void);
+extern void hudHpHide(void);
 extern void obj096CamScriptStep(void);
 extern s16 D_8024F51C;
 
@@ -734,13 +734,13 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
             G.unk18E = 1;
             G.unk190 = 0;
             D_8024F518 = 1;
-            func_801FBB30();
+            hudHpHide();
             D_8024F51C = 0;
         }
         return;
     }
     case 1:
-        func_8011AAF4(FILEPATH, 0x1C1, arg0, 0, 1, 10.0f, -100.0f, 10.0f, -55.0f, 10.0f, -33.0f, -12.2f, -18.6f, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(FILEPATH, 0x1C1, arg0, 0, 1, 10.0f, -100.0f, 10.0f, -55.0f, 10.0f, -33.0f, -12.2f, -18.6f, 0.0f, 35.0f, -1, -1);
         return;
     case 2:
         obj096CamScriptStep();
@@ -774,8 +774,8 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
             camera3 = (f64)G.unkE8->unk2C->unk3C + 1020.0;
             camera4 = (f64)(G.unkE8->unk2C->unk40 - NODES[0]->unk30->unk8) - 180.0;
             camera5 = (f64)(G.unkE8->unk2C->unk44 - NODES[0]->unk30->unkC) + 120.0;
-            func_8011AAF4(FILEPATH, 0x1E8, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
-            func_801FA2E0();
+            camera_changeEX(FILEPATH, 0x1E8, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
+            encounterBannerShow();
             D_8024F518 = 7;
         }
         if ((f64)arg0->unkA0 < 1.0) arg0->unkA0 = (f64)arg0->unkA0 + 0.01;
@@ -814,8 +814,8 @@ loop6:
         camera3 = (f64)G.unkE8->unk2C->unk3C - 1020.0;
         camera4 = ((f64)G.unkE8->unk2C->unk40 - -180.0) - 340.5;
         camera5 = ((f64)G.unkE8->unk2C->unk44 - 120.0) + 310.5;
-        func_8011AAF4(FILEPATH "\0EVSPEED %f \n", 0x21B, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
-        func_801FBB30();
+        camera_changeEX(FILEPATH "\0EVSPEED %f \n", 0x21B, arg0, 0, 1, 10.0f, camera0, camera1, camera2, 10.0f, camera3, camera4, camera5, 0.0f, 35.0f, -1, -1);
+        hudHpHide();
         D_8024F518 = 10;
         return;
     }
@@ -831,7 +831,7 @@ loop6:
         if ((f64)arg0->unkA0 < 0.01) {
             sndPlay(0x175);
             sndPlay(0x1FA);
-            func_801518D4(0, 7, 6);
+            rumblePlay(0, 7, 6);
             i = 0;
 loop11a:
             NODES[i]->unk30->unk8 = -520.0f;
@@ -851,21 +851,21 @@ loop11a:
             G.unkE0->unk2C->unkC += arg0->unkA0;
         }
         if ((f64)NODES[0]->unk30->unk8 <= -400.0) {
-            func_8011AAF4(FILEPATH, 0x244, arg0, 0, 1, 10.0f, 54.7f, -498.7f, 663.7f, 10.0f, 22.4f, -490.2f, 595.8f, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(FILEPATH, 0x244, arg0, 0, 1, 10.0f, 54.7f, -498.7f, 663.7f, 10.0f, 22.4f, -490.2f, 595.8f, 0.0f, 35.0f, -1, -1);
         } else {
-            func_8011AAF4(FILEPATH, 0x249, arg0, 0, 1, 10.0f, G.unkE8->unk2C->unk30, G.unkE8->unk2C->unk34 -= arg0->unkA0, G.unkE8->unk2C->unk38 += arg0->unkA0, 10.0f, G.unkE8->unk2C->unk3C, G.unkE8->unk2C->unk40 -= arg0->unkA0, G.unkE8->unk2C->unk44 += arg0->unkA0, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(FILEPATH, 0x249, arg0, 0, 1, 10.0f, G.unkE8->unk2C->unk30, G.unkE8->unk2C->unk34 -= arg0->unkA0, G.unkE8->unk2C->unk38 += arg0->unkA0, 10.0f, G.unkE8->unk2C->unk3C, G.unkE8->unk2C->unk40 -= arg0->unkA0, G.unkE8->unk2C->unk44 += arg0->unkA0, 0.0f, 35.0f, -1, -1);
         }
         return;
     }
     case 12: {
         if ((f64)(NODES[1]->unk30->unkC += 0.5) >= (f64)NODES[0]->unk30->unkC + 30.0) {
             sndPlay(0x1FC);
-            func_801FBB20();
+            hudHpShow();
             D_8024F518 = 13;
-            func_8011AAF4(FILEPATH, 0x254, arg0, 2, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(FILEPATH, 0x254, arg0, 2, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
             return;
         }
-        func_8011AAF4(FILEPATH "\0ok!\n", 0x259, arg0, 0, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(FILEPATH "\0ok!\n", 0x259, arg0, 0, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);
         break;
     }
     }
@@ -873,16 +873,16 @@ loop11a:
 #undef OWNER
 #undef NODES
 #undef FILEPATH
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8024F510
 #undef D_8024F51C
 #undef sndPlay
 #undef func_8002FC20
-#undef func_8011AAF4
-#undef func_801518D4
-#undef func_801FA2E0
-#undef func_801FBB20
-#undef func_801FBB30
+#undef camera_changeEX
+#undef rumblePlay
+#undef encounterBannerShow
+#undef hudHpShow
+#undef hudHpHide
 #undef obj096Main_StructAnim
 #undef obj096Main_StructData
 #undef obj096Main_StructEnt
@@ -896,20 +896,20 @@ loop11a:
 #undef obj096PlayerScriptWalk_StrGlob
 #undef obj096PlayerScriptWalk_StrNode
 #undef obj096CamScriptStep
-#define D_801BBBF0 D_801BBBF0__obj096Main
+#define gGameWork gGameWork__obj096Main
 #define D_8024F510 D_8024F510__obj096Main
 #define D_8024F51C D_8024F51C__obj096Main
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
 #define NODES ((obj096Main_StructNode **)arg1)
 #define OWNER ((obj096Main_StructOwner *)D_8024F510)
 #define sndPlay sndPlay__obj096Main
 #define func_8002FC20 func_8002FC20__obj096Main
-#define func_8011AAF4 func_8011AAF4__obj096Main
-#define func_801518D4 func_801518D4__obj096Main
-#define func_801FA2E0 func_801FA2E0__obj096Main
-#define func_801FBB20 func_801FBB20__obj096Main
-#define func_801FBB30 func_801FBB30__obj096Main
+#define camera_changeEX camera_changeEX__obj096Main
+#define rumblePlay rumblePlay__obj096Main
+#define encounterBannerShow encounterBannerShow__obj096Main
+#define hudHpShow hudHpShow__obj096Main
+#define hudHpHide hudHpHide__obj096Main
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096Main
 #define obj096PlayerScriptWalk_StrData obj096PlayerScriptWalk_StrData__obj096Main
 #define obj096PlayerScriptWalk_StrGlob obj096PlayerScriptWalk_StrGlob__obj096Main
@@ -918,16 +918,16 @@ loop11a:
 #undef OWNER
 #undef NODES
 #undef FILEPATH
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8024F510
 #undef D_8024F51C
 #undef sndPlay
 #undef func_8002FC20
-#undef func_8011AAF4
-#undef func_801518D4
-#undef func_801FA2E0
-#undef func_801FBB20
-#undef func_801FBB30
+#undef camera_changeEX
+#undef rumblePlay
+#undef encounterBannerShow
+#undef hudHpShow
+#undef hudHpHide
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj096PlayerScriptWalk_StrData
 #undef obj096PlayerScriptWalk_StrGlob
@@ -951,11 +951,11 @@ extern u8 D_80249CB8;
 extern void obj096PlayerScriptWalk();
 
 void obj096PlayerScriptStart(struct obj096PlayerScriptStart_StructArg *arg0, s32 arg1) {
-    D_801BBBF0.unkF0C = 0;
-    D_801BBBF0.unk198 = -10.0f;
-    D_801BBBF0.unk1A0 = 10.0f;
-    D_80249CB8 = D_801BBBF0.unk39C;
-    D_801BBBF0.unk39C = 0;
+    gGameWork.unkF0C = 0;
+    gGameWork.unk198 = -10.0f;
+    gGameWork.unk1A0 = 10.0f;
+    D_80249CB8 = gGameWork.unk39C;
+    gGameWork.unk39C = 0;
     arg0->unk2C &= ~0x80;
     arg0->unk2C |= 0x60;
     arg0->unk54 = 1;
@@ -964,17 +964,17 @@ void obj096PlayerScriptStart(struct obj096PlayerScriptStart_StructArg *arg0, s32
     gobjSetMidProc(arg0, obj096PlayerScriptWalk);
 }
 
-#define D_801BBBF0 D_801BBBF0__obj096PlayerScriptMotions
+#define gGameWork gGameWork__obj096PlayerScriptMotions
 #define D_80249CB0 D_80249CB0__obj096PlayerScriptMotions
 #define D_80249D34 D_80249D34__obj096PlayerScriptMotions
 #define D_8024F51E D_8024F51E__obj096PlayerScriptMotions
 #define D_8024F51F D_8024F51F__obj096PlayerScriptMotions
 #define D_8024F520 D_8024F520__obj096PlayerScriptMotions
-#define func_80010550 func_80010550__obj096PlayerScriptMotions
-#define func_80011140 func_80011140__obj096PlayerScriptMotions
-#define func_800111E0 func_800111E0__obj096PlayerScriptMotions
+#define motionPlay motionPlay__obj096PlayerScriptMotions
+#define motionBlendToAll motionBlendToAll__obj096PlayerScriptMotions
+#define motionSetLoop motionSetLoop__obj096PlayerScriptMotions
 #define sndPlay sndPlay__obj096PlayerScriptMotions
-#define func_8013A28C func_8013A28C__obj096PlayerScriptMotions
+#define humanoidSetBodyMotion humanoidSetBodyMotion__obj096PlayerScriptMotions
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096PlayerScriptMotions
 #define obj097PlayerScriptWait_StructCBC obj097PlayerScriptWait_StructCBC__obj096PlayerScriptMotions
 #define obj097SetMotion_Struct3 obj097SetMotion_Struct3__obj096PlayerScriptMotions
@@ -990,25 +990,25 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern u8 D_8024F51E[];
 extern u8 D_8024F51F;
 extern u8 D_8024F520;
-extern s32 func_80010550();
+extern s32 motionPlay();
 typedef struct obj097PlayerScriptWait_StructCBC {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } obj097PlayerScriptWait_StructCBC;
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
-extern void func_800111E0();
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern void motionSetLoop();
 extern void sndPlay(s32);
 struct obj097SetMotion_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern void func_8013A28C(s32, struct obj097SetMotion_Struct3);
+extern void humanoidSetBodyMotion(s32, struct obj097SetMotion_Struct3);
 typedef struct {
     obj097PlayerScriptWait_StructCBC *p;
     u8 b;
@@ -1046,12 +1046,12 @@ void obj096PlayerScriptMotions(struct obj096PlayerScriptMotions_StructArg *arg0,
             D_8024F518 = 5;
         }
     } else if ((D_8024F51E__obj096PlayerScriptMotions_r != 0) && (item->unk0 == TABLE[INDEX].p->unk0)) {
-        if (func_80010550(arg1, data) != 0) {
+        if (motionPlay(arg1, data) != 0) {
             if (TABLE[INDEX + 1].p == NULL) {
                 if (D_8024F518 == 4) {
                     D_8024F518 = 5;
                 }
-                func_800111E0(arg1, item->unk6);
+                motionSetLoop(arg1, item->unk6);
                 return;
             }
             if (TABLE[INDEX].p->unk0 == TABLE[INDEX + 1].p->unk0) {
@@ -1063,45 +1063,45 @@ void obj096PlayerScriptMotions(struct obj096PlayerScriptMotions_StructArg *arg0,
         }
     } else if (TABLE[INDEX].b == 0) {
         FLAG = 1;
-        func_8013A28C(arg1, *(struct obj097SetMotion_Struct3 *)TABLE[INDEX].p);
-        func_80010550(arg1, data);
+        humanoidSetBodyMotion(arg1, *(struct obj097SetMotion_Struct3 *)TABLE[INDEX].p);
+        motionPlay(arg1, data);
         if ((INDEX > 0) &&
             (TABLE[INDEX - 1].p->unk0 == 0x04100030 || TABLE[INDEX - 1].p->unk0 == 0x01680043)) {
-            frame.angle = ((struct obj096PlayerScriptMotions_StructWorld *)&D_801BBBF0)->unkE0->unk2C;
+            frame.angle = ((struct obj096PlayerScriptMotions_StructWorld *)&gGameWork)->unkE0->unk2C;
             frame.angle->unk12 += 0x1000;
-            frame.angle = ((struct obj096PlayerScriptMotions_StructWorld *)&D_801BBBF0)->unkE0->unk2C;
+            frame.angle = ((struct obj096PlayerScriptMotions_StructWorld *)&gGameWork)->unkE0->unk2C;
             frame.angle->unk12 &= 0x1FFF;
-            func_80010550(arg1, data);
+            motionPlay(arg1, data);
         }
     } else {
-        func_80011140(arg1, data, *TABLE[INDEX].p, TABLE[INDEX].b);
+        motionBlendToAll(arg1, data, *TABLE[INDEX].p, TABLE[INDEX].b);
     }
 }
 #undef FLAG
 #undef INDEX
 #undef TABLE
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249CB0
 #undef D_80249D34
 #undef D_8024F51E
 #undef D_8024F51F
 #undef D_8024F520
-#undef func_80010550
-#undef func_80011140
-#undef func_800111E0
+#undef motionPlay
+#undef motionBlendToAll
+#undef motionSetLoop
 #undef sndPlay
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj097PlayerScriptWait_StructCBC
 #undef obj097SetMotion_Struct3
 #undef obj097BlendMotion_Ent
 
-#define D_801BBBF0 D_801BBBF0__obj096PlayerScriptWalk
+#define gGameWork gGameWork__obj096PlayerScriptWalk
 #define D_80249CB0 D_80249CB0__obj096PlayerScriptWalk
 #define D_80249CC8 D_80249CC8__obj096PlayerScriptWalk
-#define func_80010550 func_80010550__obj096PlayerScriptWalk
-#define func_80011140 func_80011140__obj096PlayerScriptWalk
-#define func_8012AE54 func_8012AE54__obj096PlayerScriptWalk
+#define motionPlay motionPlay__obj096PlayerScriptWalk
+#define motionBlendToAll motionBlendToAll__obj096PlayerScriptWalk
+#define objIsFartherXZ objIsFartherXZ__obj096PlayerScriptWalk
 #define func_801C4908 func_801C4908__obj096PlayerScriptWalk
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096PlayerScriptWalk
 #define obj096PlayerScriptMotions obj096PlayerScriptMotions__obj096PlayerScriptWalk
@@ -1116,14 +1116,14 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
-extern s32 func_80010550();
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
+extern s32 motionPlay();
 typedef struct obj097PlayerScriptWait_StructCBC {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } obj097PlayerScriptWait_StructCBC;
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
 
 
 struct obj096PlayerScriptWalk_StrData {
@@ -1162,30 +1162,30 @@ struct obj096PlayerScriptWalk_StrGlob {
     u16 unkF0C;
 };
 extern s32 func_801C4908(void *, f32, f32, s16);
-extern s32 func_8012AE54(void *, f32, f32, f32);
+extern s32 objIsFartherXZ(void *, f32, f32, f32);
 extern s8 D_80249CB0;
 extern obj097PlayerScriptWait_StructCBC D_80249CC8;
 extern void obj096PlayerScriptMotions(void *, s32);
 
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249CB0
 #undef D_80249CC8
 #undef G
-#undef func_80010550
-#undef func_80011140
-#undef func_8012AE54
+#undef motionPlay
+#undef motionBlendToAll
+#undef objIsFartherXZ
 #undef func_801C4908
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj096PlayerScriptMotions
 #undef obj097PlayerScriptWait_StructCBC
-#define D_801BBBF0 D_801BBBF0__obj096PlayerScriptWalk_be3be37a
+#define gGameWork gGameWork__obj096PlayerScriptWalk_be3be37a
 #define D_80249CB0 D_80249CB0__obj096PlayerScriptWalk_be3be37a
 #define D_80249CC8 D_80249CC8__obj096PlayerScriptWalk_be3be37a
-#define func_80010550 func_80010550__obj096PlayerScriptWalk_be3be37a
-#define func_80011140 func_80011140__obj096PlayerScriptWalk_be3be37a
-#define func_8012AE54 func_8012AE54__obj096PlayerScriptWalk_be3be37a
+#define motionPlay motionPlay__obj096PlayerScriptWalk_be3be37a
+#define motionBlendToAll motionBlendToAll__obj096PlayerScriptWalk_be3be37a
+#define objIsFartherXZ objIsFartherXZ__obj096PlayerScriptWalk_be3be37a
 #define func_801C4908 func_801C4908__obj096PlayerScriptWalk_be3be37a
 #define obj096Main_StructAnim obj096Main_StructAnim__obj096PlayerScriptWalk_be3be37a
 #define obj096Main_StructData obj096Main_StructData__obj096PlayerScriptWalk_be3be37a
@@ -1200,7 +1200,7 @@ extern void obj096PlayerScriptMotions(void *, s32);
 #define obj096PlayerScriptWalk_StrGlob obj096PlayerScriptWalk_StrGlob__obj096PlayerScriptWalk_be3be37a
 #define obj096PlayerScriptWalk_StrNode obj096PlayerScriptWalk_StrNode__obj096PlayerScriptWalk_be3be37a
 #define obj097PlayerScriptWait_StructCBC obj097PlayerScriptWait_StructCBC__obj096PlayerScriptWalk_be3be37a
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
 struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad0[0x198];
     f32 unk198;
@@ -1211,7 +1211,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 typedef struct obj096Main_StructData {
     u8 pad[4];
     f32 unk4, unk8, unkC;
@@ -1244,14 +1244,14 @@ typedef struct obj096Main_StructGlobal {
     u16 unk18E;
     s16 unk190;
 } obj096Main_StructGlobal;
-#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
-extern s32 func_80010550();
+#define G (*(obj096Main_StructGlobal *)&gGameWork)
+extern s32 motionPlay();
 typedef struct obj097PlayerScriptWait_StructCBC {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } obj097PlayerScriptWait_StructCBC;
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
 struct obj096PlayerScriptWalk_StrData {
     u8 pad0[0x12];
     s16 unk12;
@@ -1290,13 +1290,13 @@ struct obj096PlayerScriptWalk_StrArg {
     u8 *unk5C;
 };
 extern s32 func_801C4908(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, s32, s32, f32);
+extern s32 objIsFartherXZ(void *, s32, s32, f32);
 extern s8 D_80249CB0;
 extern obj097PlayerScriptWait_StructCBC D_80249CC8;
 extern void obj096PlayerScriptMotions();
 
 #undef G
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
 
 void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1) {
     u8 *anim;
@@ -1307,7 +1307,7 @@ void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1
     arg0->unk24->unk2C->unk12 = (s16) (arg0->unk24->unk2C->unk12 + G->unkF0C);
     func_801C4908(arg0, G->unk198, G->unk1A0, 0x80);
     arg0->unk24->unk2C->unk12 = (s16) (arg0->unk24->unk2C->unk12 - G->unkF0C);
-    if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
+    if (objIsFartherXZ(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         arg0->unk48 = 0.0f;
         arg0->unk40 = 0.0f;
         D_80249CB0 = 0;
@@ -1318,17 +1318,17 @@ void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1
         return;
     }
     if ((key->unk0 == 0x0168003E) && (key->unk6 == 0x100)) {
-        func_80010550(arg1, anim);
+        motionPlay(arg1, anim);
         return;
     }
-    func_80011140(arg1, anim, D_80249CC8, 0xA);
+    motionBlendToAll(arg1, anim, D_80249CC8, 0xA);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249CB0
 #undef D_80249CC8
-#undef func_80010550
-#undef func_80011140
-#undef func_8012AE54
+#undef motionPlay
+#undef motionBlendToAll
+#undef objIsFartherXZ
 #undef func_801C4908
 #undef obj096Main_StructAnim
 #undef obj096Main_StructData
@@ -1343,31 +1343,31 @@ void obj096PlayerScriptWalk(struct obj096PlayerScriptWalk_StrArg *arg0, s32 arg1
 #undef obj096PlayerScriptWalk_StrGlob
 #undef obj096PlayerScriptWalk_StrNode
 #undef obj097PlayerScriptWait_StructCBC
-#define D_801BBBF0 D_801BBBF0__obj096PlayerScriptWalk
+#define gGameWork gGameWork__obj096PlayerScriptWalk
 #define D_80249CB0 D_80249CB0__obj096PlayerScriptWalk
 #define D_80249CC8 D_80249CC8__obj096PlayerScriptWalk
-#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
-#define func_80010550 func_80010550__obj096PlayerScriptWalk
-#define func_80011140 func_80011140__obj096PlayerScriptWalk
-#define func_8012AE54 func_8012AE54__obj096PlayerScriptWalk
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &gGameWork)
+#define motionPlay motionPlay__obj096PlayerScriptWalk
+#define motionBlendToAll motionBlendToAll__obj096PlayerScriptWalk
+#define objIsFartherXZ objIsFartherXZ__obj096PlayerScriptWalk
 #define func_801C4908 func_801C4908__obj096PlayerScriptWalk
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096PlayerScriptWalk
 #define obj096PlayerScriptMotions obj096PlayerScriptMotions__obj096PlayerScriptWalk
 #define obj097PlayerScriptWait_StructCBC obj097PlayerScriptWait_StructCBC__obj096PlayerScriptWalk
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249CB0
 #undef D_80249CC8
-#undef func_80010550
-#undef func_80011140
-#undef func_8012AE54
+#undef motionPlay
+#undef motionBlendToAll
+#undef objIsFartherXZ
 #undef func_801C4908
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj096PlayerScriptMotions
 #undef obj097PlayerScriptWait_StructCBC
 
-extern void func_800111E0();
-extern s32 func_800113D0(s32 *, u16 *);
+extern void motionSetLoop();
+extern s32 motionClearHold(s32 *, u16 *);
 void obj097PlayerScriptWait(void *arg0, s32 arg1);
 
 typedef struct {
@@ -1376,8 +1376,8 @@ typedef struct {
     s16 unk190;
 } obj097PlayerScriptStart_Struct;
 
-#define D_801BBBF0 D_801BBBF0__obj097PlayerScriptStart
-#define func_80010550 func_80010550__obj097PlayerScriptStart
+#define gGameWork gGameWork__obj097PlayerScriptStart
+#define motionPlay motionPlay__obj097PlayerScriptStart
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj097PlayerScriptStart
 #define obj097PlayerScriptStart_Struct obj097PlayerScriptStart_Struct__obj097PlayerScriptStart
 struct obj096PlayerScriptStart_StructBBBF0 {
@@ -1390,8 +1390,8 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
-extern s32 func_80010550();
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
+extern s32 motionPlay();
 
 typedef struct {
     u8 pad0[0x18E];
@@ -1408,16 +1408,16 @@ void obj097PlayerScriptStart(u8 *arg0, s32 arg1) {
     u8 *t;
     obj097PlayerScriptStart_StructData data;
     t = *(u8 **)(arg0 + 0x5C);
-    ((obj097PlayerScriptStart_Struct *)&D_801BBBF0)->unk18E = 2;
-    ((obj097PlayerScriptStart_Struct *)&D_801BBBF0)->unk190 = 0;
+    ((obj097PlayerScriptStart_Struct *)&gGameWork)->unk18E = 2;
+    ((obj097PlayerScriptStart_Struct *)&gGameWork)->unk190 = 0;
     D_8024F518 = 9;
-    func_800111E0(arg1, (data.ptr = t) + 0x22);
-    func_800113D0(arg1, data.address + 0x22);
-    func_80010550(arg1, data.address);
+    motionSetLoop(arg1, (data.ptr = t) + 0x22);
+    motionClearHold(arg1, data.address + 0x22);
+    motionPlay(arg1, data.address);
     gobjSetMidProc(arg0, obj097PlayerScriptWait);
 }
-#undef D_801BBBF0
-#undef func_80010550
+#undef gGameWork
+#undef motionPlay
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj097PlayerScriptStart_Struct
 
@@ -1442,10 +1442,10 @@ struct obj097PlayerScriptWait_StructBBBF0 {
     s32 unkEFC;
 };
 
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
-extern s32 func_80010550();
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern s32 motionPlay();
 extern void func_801C4A5C(void *, s32);
-extern void func_801E5010(void *, s32);
+extern void playerMoveMain(void *, s32);
 extern obj097PlayerScriptWait_StructCBC D_80249CBC;
 
 typedef struct obj097PlayerScriptWait_Arg0 {
@@ -1457,19 +1457,19 @@ void obj097PlayerScriptWait(void *arg0, s32 arg1) {
 
     sp24 = ((obj097PlayerScriptWait_Arg0 *)arg0)->unk5C;
     if (D_8024F518 == 0xD) {
-        func_80011140(arg1, sp24, D_80249CBC, 0xA);
+        motionBlendToAll(arg1, sp24, D_80249CBC, 0xA);
         if (*(s32 *)(sp24 + 0x1C) == 0x1680041) {
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unk39C = D_80249CB8;
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unk18E = 4;
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unk190 = 0;
-            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkDC + 0x2C) = 0x3E0;
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkEF0 = 0x80;
-            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkDC + 0x54) = ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkEFC;
-            func_801C4A5C(((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkDC, 0);
-            gobjSetMidProc(arg0, func_801E5010);
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unk39C = D_80249CB8;
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unk18E = 4;
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unk190 = 0;
+            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkDC + 0x2C) = 0x3E0;
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkEF0 = 0x80;
+            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkDC + 0x54) = ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkEFC;
+            func_801C4A5C(((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkDC, 0);
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     } else {
-        func_80010550(arg1, sp24);
+        motionPlay(arg1, sp24);
     }
 }
 
@@ -1492,10 +1492,10 @@ struct obj097SetMotion_Struct1 {
 };
 void obj097SetMotion(struct obj097SetMotion_Struct1 *arg0, s32 arg1);
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 
 void obj097Main(void *arg0, s32 arg1) {
-    func_8013B570(arg0, 0xF5, 2, 3, obj097SetMotion);
+    modelCreate(arg0, 0xF5, 2, 3, obj097SetMotion);
 }
 
 
@@ -1505,7 +1505,7 @@ struct obj097SetMotion_Struct3 {
     s32 unk8;
 };
 
-extern void func_8013A28C(s32, struct obj097SetMotion_Struct3);
+extern void humanoidSetBodyMotion(s32, struct obj097SetMotion_Struct3);
 extern struct obj097SetMotion_Struct3 D_80249D7C;
 extern s8 D_80249CB4;
 extern void obj097BlendMotion();
@@ -1516,8 +1516,8 @@ void obj097SetMotion(struct obj097SetMotion_Struct1 *arg0, s32 arg1) {
     temp_v0 = arg0->unk5C;
     temp_v0->unk78 = 1;
     D_80249CB4 = 0;
-    func_8013A28C(arg1, D_80249D7C);
-    func_80010550(arg1, temp_v0);
+    humanoidSetBodyMotion(arg1, D_80249D7C);
+    motionPlay(arg1, temp_v0);
     gobjSetMidProc((void *)arg0, (void *)obj097BlendMotion);
 }
 
@@ -1530,7 +1530,7 @@ extern u8 D_8024F51F;
 #define F4 D_8024F51F
 #define F5 D_8024F51E[1]
 extern void sndPlay(s32);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 void obj097StartBattle(s32 arg0, s32 arg1);
 
 typedef struct {
@@ -1547,8 +1547,8 @@ typedef struct {
 extern obj097BlendMotion_Ent D_80249DA0[];
 
 #define D_80249DA0 D_80249DA0__obj097BlendMotion
-#define func_80011140 func_80011140__obj097BlendMotion
-#define func_8013A28C func_8013A28C__obj097BlendMotion
+#define motionBlendToAll motionBlendToAll__obj097BlendMotion
+#define humanoidSetBodyMotion humanoidSetBodyMotion__obj097BlendMotion
 #define obj097PlayerScriptWait_StructCBC obj097PlayerScriptWait_StructCBC__obj097BlendMotion
 #define obj097SetMotion_Struct3 obj097SetMotion_Struct3__obj097BlendMotion
 #define obj097BlendMotion_Ent obj097BlendMotion_Ent__obj097BlendMotion
@@ -1558,13 +1558,13 @@ typedef struct obj097PlayerScriptWait_StructCBC {
     s32 unk4;
     s32 unk8;
 } obj097PlayerScriptWait_StructCBC;
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
 struct obj097SetMotion_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern void func_8013A28C(s32, struct obj097SetMotion_Struct3);
+extern void humanoidSetBodyMotion(s32, struct obj097SetMotion_Struct3);
 typedef struct {
     obj097PlayerScriptWait_StructCBC *p;
     u8 b;
@@ -1603,15 +1603,15 @@ void obj097BlendMotion(obj097BlendMotion_Arg0 *arg0, s32 arg1) {
             }
             if (D_80249DA0[*(u8 *)&D_80249CB4].p != NULL) {
                 if (D_8024F51F != 0 && D_80249DA0[*(u8 *)&D_80249CB4].p->unk0 == a3->unk0) {
-                    done = func_80010550(arg1, sp2C, D_80249DA0, a3);
+                    done = motionPlay(arg1, sp2C, D_80249DA0, a3);
                     if (done != 0) {
                         if (D_80249DA0[*(u8 *)&D_80249CB4 + 1].p == NULL) {
                             if (D_8024F518 == 5) {
                                 D_8024F518 = 6;
                                 sndPlay(0x174);
-                                func_801518D4(0, 7, 6);
+                                rumblePlay(0, 7, 6);
                             }
-                            func_800111E0(arg1, &a3->unk6);
+                            motionSetLoop(arg1, &a3->unk6);
                             return;
                         }
                         if (D_80249DA0[*(u8 *)&D_80249CB4].p->unk0 == D_80249DA0[*(u8 *)&D_80249CB4 + 1].p->unk0) {
@@ -1624,11 +1624,11 @@ void obj097BlendMotion(obj097BlendMotion_Arg0 *arg0, s32 arg1) {
                 } else {
                     if (D_80249DA0[*(u8 *)&D_80249CB4].b == 0) {
                         D_8024F51E[1] = 1;
-                        func_8013A28C(arg1, *(struct obj097SetMotion_Struct3 *)D_80249DA0[*(u8 *)&D_80249CB4].p);
-                        func_80010550(arg1, sp2C);
+                        humanoidSetBodyMotion(arg1, *(struct obj097SetMotion_Struct3 *)D_80249DA0[*(u8 *)&D_80249CB4].p);
+                        motionPlay(arg1, sp2C);
                         return;
                     }
-                    func_80011140(arg1, sp2C, *D_80249DA0[*(u8 *)&D_80249CB4].p, D_80249DA0[*(u8 *)&D_80249CB4].b);
+                    motionBlendToAll(arg1, sp2C, *D_80249DA0[*(u8 *)&D_80249CB4].p, D_80249DA0[*(u8 *)&D_80249CB4].b);
                 }
             }
         }
@@ -1637,8 +1637,8 @@ void obj097BlendMotion(obj097BlendMotion_Arg0 *arg0, s32 arg1) {
     }
 }
 #undef D_80249DA0
-#undef func_80011140
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef humanoidSetBodyMotion
 #undef obj097PlayerScriptWait_StructCBC
 #undef obj097SetMotion_Struct3
 #undef obj097BlendMotion_Ent
@@ -1667,23 +1667,23 @@ struct obj097StartBattle_Obj {
     u8 unk1034;
 };
 
-extern s32 func_801270C0(s32 arg0);
-extern s32 func_80126968(void);
-extern void func_80020744(s32 arg0);
-extern s32 func_801268CC(u16);
+extern s32 battleStartFromField(s32 arg0);
+extern s32 sndBgmSave(void);
+extern void sndPlay2(s32 arg0);
+extern s32 roomQueueStateMask(u16);
 
 void obj097StartBattle(s32 arg0, s32 arg1) {
-    ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unk1034 = 0;
-    if (func_801270C0(arg0) != 0) {
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkF8 = (s32) obj097PlayerScriptStart;
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unk3A4 = 0;
-        func_80126968();
-        func_80020744(0xA);
-        func_801268CC(0);
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkDC->unk2C = 0x3E0;
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkEF0 = 0x80;
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkDC->unk54 = ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkEFC;
-        func_801C4A5C(((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkDC, 0);
+    ((struct obj097StartBattle_Obj *) &gGameWork)->unk1034 = 0;
+    if (battleStartFromField(arg0) != 0) {
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkF8 = (s32) obj097PlayerScriptStart;
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unk3A4 = 0;
+        sndBgmSave();
+        sndPlay2(0xA);
+        roomQueueStateMask(0);
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkDC->unk2C = 0x3E0;
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkEF0 = 0x80;
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkDC->unk54 = ((struct obj097StartBattle_Obj *) &gGameWork)->unkEFC;
+        func_801C4A5C(((struct obj097StartBattle_Obj *) &gGameWork)->unkDC, 0);
     }
 }
 
@@ -1709,7 +1709,7 @@ const u8 D_8024F380[0x4C] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c\000"
     "\317\242\302\263\306\260\272\356\n\000\000";
 
-#define D_801BBBF0 D_801BBBF0__obj096CamLine3E9
+#define gGameWork gGameWork__obj096CamLine3E9
 #define D_80249DD0 D_80249DD0__obj096CamLine3E9
 #define D_8024F318 D_8024F318__obj096CamLine3E9
 #define D_8024F330 D_8024F330__obj096CamLine3E9
@@ -1718,11 +1718,11 @@ const u8 D_8024F380[0x4C] =
 #define D_8024F522 D_8024F522__obj096CamLine3E9
 #define D_8024F524 D_8024F524__obj096CamLine3E9
 #define D_8024F528 D_8024F528__obj096CamLine3E9
-#define func_8001A804 func_8001A804__obj096CamLine3E9
+#define winSet winSet__obj096CamLine3E9
 #define func_8002FC20 func_8002FC20__obj096CamLine3E9
-#define func_8011AAF4 func_8011AAF4__obj096CamLine3E9
-#define func_80130264 func_80130264__obj096CamLine3E9
-#define func_801302CC func_801302CC__obj096CamLine3E9
+#define camera_changeEX camera_changeEX__obj096CamLine3E9
+#define gfxIsHiRes gfxIsHiRes__obj096CamLine3E9
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__obj096CamLine3E9
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096CamLine3E9
 struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad0[0x198];
@@ -1734,7 +1734,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 
 
 typedef struct obj096CamScriptStep_StructEnt {
@@ -1750,11 +1750,11 @@ typedef struct obj096CamScriptStep_StructE8 {
     u8 pad0[0x2C];
     obj096CamScriptStep_StructPos *unk2C;
 } obj096CamScriptStep_StructE8;
-extern void func_8001A804();
+extern void winSet();
 extern f32 func_8002FC20(f32);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80130264(void);
-extern s32 func_801302CC(void);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 gfxIsHiRes(void);
+extern s32 gfxIsHiResVariant1(void);
 extern u8 D_80249DD0[];
 extern const u8 D_8024F318[];
 extern const u8 D_8024F330[];
@@ -1763,12 +1763,12 @@ extern const u8 D_8024F380[];
 extern u16 D_8024F522;
 extern f32 D_8024F524;
 extern f32 D_8024F528;
-#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&D_801BBBF0 + 0xE8))
-#define BB_DC (*(s32 *)((u8 *)&D_801BBBF0 + 0xDC))
+#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&gGameWork + 0xE8))
+#define BB_DC (*(s32 *)((u8 *)&gGameWork + 0xDC))
 
 #undef BB_DC
 #undef BB_E8
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249DD0
 #undef D_8024F318
 #undef D_8024F330
@@ -1777,13 +1777,13 @@ extern f32 D_8024F528;
 #undef D_8024F522
 #undef D_8024F524
 #undef D_8024F528
-#undef func_8001A804
+#undef winSet
 #undef func_8002FC20
-#undef func_8011AAF4
-#undef func_80130264
-#undef func_801302CC
+#undef camera_changeEX
+#undef gfxIsHiRes
+#undef gfxIsHiResVariant1
 #undef obj096PlayerScriptStart_StructBBBF0
-#define D_801BBBF0 D_801BBBF0__obj096CamLine3E9_0944d7af
+#define gGameWork gGameWork__obj096CamLine3E9_0944d7af
 #define D_80249DD0 D_80249DD0__obj096CamLine3E9_0944d7af
 #define D_8024F318 D_8024F318__obj096CamLine3E9_0944d7af
 #define D_8024F330 D_8024F330__obj096CamLine3E9_0944d7af
@@ -1792,11 +1792,11 @@ extern f32 D_8024F528;
 #define D_8024F522 D_8024F522__obj096CamLine3E9_0944d7af
 #define D_8024F524 D_8024F524__obj096CamLine3E9_0944d7af
 #define D_8024F528 D_8024F528__obj096CamLine3E9_0944d7af
-#define func_8001A804 func_8001A804__obj096CamLine3E9_0944d7af
+#define winSet winSet__obj096CamLine3E9_0944d7af
 #define func_8002FC20 func_8002FC20__obj096CamLine3E9_0944d7af
-#define func_8011AAF4 func_8011AAF4__obj096CamLine3E9_0944d7af
-#define func_80130264 func_80130264__obj096CamLine3E9_0944d7af
-#define func_801302CC func_801302CC__obj096CamLine3E9_0944d7af
+#define camera_changeEX camera_changeEX__obj096CamLine3E9_0944d7af
+#define gfxIsHiRes gfxIsHiRes__obj096CamLine3E9_0944d7af
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__obj096CamLine3E9_0944d7af
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096CamLine3E9_0944d7af
 #define obj096CamScriptStep_StructE8 obj096CamScriptStep_StructE8__obj096CamLine3E9_0944d7af
 #define obj096CamScriptStep_StructEnt obj096CamScriptStep_StructEnt__obj096CamLine3E9_0944d7af
@@ -1811,7 +1811,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 
 
 typedef struct obj096CamScriptStep_StructEnt {
@@ -1827,11 +1827,11 @@ typedef struct obj096CamScriptStep_StructE8 {
     u8 pad0[0x2C];
     obj096CamScriptStep_StructPos *unk2C;
 } obj096CamScriptStep_StructE8;
-extern void func_8001A804();
+extern void winSet();
 extern f32 func_8002FC20(f32);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80130264(void);
-extern s32 func_801302CC(void);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 gfxIsHiRes(void);
+extern s32 gfxIsHiResVariant1(void);
 extern u8 D_80249DD0[];
 extern const u8 D_8024F318[];
 extern const u8 D_8024F330[];
@@ -1840,8 +1840,8 @@ extern const u8 D_8024F380[];
 extern u16 D_8024F522;
 extern f32 D_8024F524;
 extern f32 D_8024F528;
-#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&D_801BBBF0 + 0xE8))
-#define BB_DC (*(s32 *)((u8 *)&D_801BBBF0 + 0xDC))
+#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&gGameWork + 0xE8))
+#define BB_DC (*(s32 *)((u8 *)&gGameWork + 0xDC))
 
 void obj096CamScriptStep(void) {
     f32 x1, y1, z1, x2, y2, fcount, z2, dx, dy, dz, dx2, dy2, dz2;
@@ -1859,14 +1859,14 @@ void obj096CamScriptStep(void) {
         if (hi == 0x20) sndPlay(0x219);
         if (hi == 0x10) {
             if (D_8024F522 == 0) {
-                if (func_80130264() != 0 && func_801302CC() != 0) {
-                    func_8001A804(0, D_8024F318, 0x10, 0x2D, 0x120, 0x96, 0, 0x60, 0, 0x60);
+                if (gfxIsHiRes() != 0 && gfxIsHiResVariant1() != 0) {
+                    winSet(0, D_8024F318, 0x10, 0x2D, 0x120, 0x96, 0, 0x60, 0, 0x60);
                 } else {
-                    func_8001A804(0, D_8024F330, 0, 0, 0x140, 0xF0, 0, 0x60, 0, 0x60);
+                    winSet(0, D_8024F330, 0, 0, 0x140, 0xF0, 0, 0x60, 0, 0x60);
                 }
             }
         } else if (D_8024F522 == 0) {
-            func_8001A804(0, D_8024F348, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            winSet(0, D_8024F348, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         }
         mode = lo;
         if (mode == 0) return;
@@ -1905,7 +1905,7 @@ void obj096CamScriptStep(void) {
             D_8024F528 = 1.0f;
             D_8024F524 = 1.0f;
         }
-        if (func_8011AAF4(D_8024F380, 0x3E9, BB_DC, 0, mode, D_8024F524, x1, y1, z1, D_8024F528, x2, y2, z2, 0.0f, 35.0f, -1, -1) != 0) return;
+        if (camera_changeEX(D_8024F380, 0x3E9, BB_DC, 0, mode, D_8024F524, x1, y1, z1, D_8024F528, x2, y2, z2, 0.0f, 35.0f, -1, -1) != 0) return;
         D_8024F521 = 0;
         D_8024F520++;
         if (lo != 2) return;
@@ -1914,7 +1914,7 @@ void obj096CamScriptStep(void) {
 }
 #undef BB_E8
 #undef BB_DC
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249DD0
 #undef D_8024F318
 #undef D_8024F330
@@ -1923,18 +1923,18 @@ void obj096CamScriptStep(void) {
 #undef D_8024F522
 #undef D_8024F524
 #undef D_8024F528
-#undef func_8001A804
+#undef winSet
 #undef func_8002FC20
-#undef func_8011AAF4
-#undef func_80130264
-#undef func_801302CC
+#undef camera_changeEX
+#undef gfxIsHiRes
+#undef gfxIsHiResVariant1
 #undef obj096PlayerScriptStart_StructBBBF0
 #undef obj096CamScriptStep_StructE8
 #undef obj096CamScriptStep_StructEnt
 #undef obj096CamScriptStep_StructPos
-#define BB_DC (*(s32 *)((u8 *)&D_801BBBF0 + 0xDC))
-#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&D_801BBBF0 + 0xE8))
-#define D_801BBBF0 D_801BBBF0__obj096CamLine3E9
+#define BB_DC (*(s32 *)((u8 *)&gGameWork + 0xDC))
+#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&gGameWork + 0xE8))
+#define gGameWork gGameWork__obj096CamLine3E9
 #define D_80249DD0 D_80249DD0__obj096CamLine3E9
 #define D_8024F318 D_8024F318__obj096CamLine3E9
 #define D_8024F330 D_8024F330__obj096CamLine3E9
@@ -1943,15 +1943,15 @@ void obj096CamScriptStep(void) {
 #define D_8024F522 D_8024F522__obj096CamLine3E9
 #define D_8024F524 D_8024F524__obj096CamLine3E9
 #define D_8024F528 D_8024F528__obj096CamLine3E9
-#define func_8001A804 func_8001A804__obj096CamLine3E9
+#define winSet winSet__obj096CamLine3E9
 #define func_8002FC20 func_8002FC20__obj096CamLine3E9
-#define func_8011AAF4 func_8011AAF4__obj096CamLine3E9
-#define func_80130264 func_80130264__obj096CamLine3E9
-#define func_801302CC func_801302CC__obj096CamLine3E9
+#define camera_changeEX camera_changeEX__obj096CamLine3E9
+#define gfxIsHiRes gfxIsHiRes__obj096CamLine3E9
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__obj096CamLine3E9
 #define obj096PlayerScriptStart_StructBBBF0 obj096PlayerScriptStart_StructBBBF0__obj096CamLine3E9
 #undef BB_E8
 #undef BB_DC
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80249DD0
 #undef D_8024F318
 #undef D_8024F330
@@ -1960,10 +1960,10 @@ void obj096CamScriptStep(void) {
 #undef D_8024F522
 #undef D_8024F524
 #undef D_8024F528
-#undef func_8001A804
+#undef winSet
 #undef func_8002FC20
-#undef func_8011AAF4
-#undef func_80130264
-#undef func_801302CC
+#undef camera_changeEX
+#undef gfxIsHiRes
+#undef gfxIsHiResVariant1
 #undef obj096PlayerScriptStart_StructBBBF0
 

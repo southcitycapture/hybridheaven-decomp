@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef s32 (*battleGrabEffectEmit_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void *func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 Vec3f battlePartsMidpoint9C(void *arg1, void *arg2);
@@ -35,7 +35,7 @@ void battleEspGlowInit(battleEspGlowInit_Struct *arg0, s32 arg1) {
 
     model = arg0->unkC;
     gobjCollectDobjs(model);
-    v = battlePartsMidpoint9C(arg0->unkC, D_8008DA88);
+    v = battlePartsMidpoint9C(arg0->unkC, gProcDobjs);
     gobjCollectDobjs(arg0);
     arg0->unk6C = v.x;
     arg0->unk70 = v.y;

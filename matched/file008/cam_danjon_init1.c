@@ -83,15 +83,15 @@ extern u8 D_801638FC[];
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F74C();
+extern void gobjSetPausable();
 extern void camSetSlotInstant();
 extern void camChangeFinishInstant();
 extern void camMoveSmoothOrFinish();
-extern void func_8012C89C();
+extern void objSetDobjKindModel();
 void camDanjonSmoothSwitch(void *arg0, s32 arg1);
 extern void cam_danjon_main();
 
-#define G ((cam_danjon_init1_StructG *)D_801BBBF0)
+#define G ((cam_danjon_init1_StructG *)gGameWork)
 
 void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg1 *arg1) {
     extern void camGetViewAngles();
@@ -123,13 +123,13 @@ void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg
     arg0->f94 = G->fE8->f2C->f34;
     arg0->f98 = G->fE8->f2C->f38;
     camGetViewAngles(D_801BBAE8, D_801BBAEA);
-    func_8012C89C(arg0, 1, 0xCA, 1);
+    objSetDobjKindModel(arg0, 1, 0xCA, 1);
     arg1->f4->f30->f20 = (0.005f);
     arg1->f4->f30->f18 = arg1->f4->f30->f1C = arg1->f4->f30->f20;
     arg1->f4->f30->f4 = G->fE8->f2C->f3C;
     arg1->f4->f30->f8 = G->fE8->f2C->f40;
     arg1->f4->f30->fC = G->fE8->f2C->f44;
-    func_8012C89C(arg0, 2, 0xCA, 2);
+    objSetDobjKindModel(arg0, 2, 0xCA, 2);
     arg1->f8->f30->f20 = (0.005f);
     arg1->f8->f30->f18 = arg1->f8->f30->f1C = arg1->f8->f30->f20;
     arg1->f8->f30->f4 = G->fE8->f2C->f3C;
@@ -145,5 +145,5 @@ void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg
     } else {
         gobjSetMidProc(arg0, cam_danjon_main);
     }
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
 }

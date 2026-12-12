@@ -22,12 +22,12 @@ typedef struct camEventRun_P {
     u8 pad0[8]; camEventRun_K **unk8; camEventRun_K *unkC; camEventRun_K **unk10;
 } camEventRun_P;
 
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, s16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, s16);
 extern u8 D_80189EDC[];
 extern camEventRun_O *D_801BBBC4;
 extern camEventRun_P gCamEventTable;
 extern u8 camEventMain[];
-#define G ((camEventRun_G *)&D_801BBBF0)
+#define G ((camEventRun_G *)&gGameWork)
 
 void camEventRun(s32 arg0, s32 arg1) {
     camEventRun_F *f;
@@ -37,7 +37,7 @@ void camEventRun(s32 arg0, s32 arg1) {
         D_801BBBC4->unk14->unk18 = G->unkE0->unk2C->unk4;
     }
     f = D_801BBBC4->unk14;
-    if (!(func_8011AAF4(D_80189EDC, 0x113, arg0, f->unk1, f->unk2, f->unk4, f->unk8, f->unkC, f->unk10, f->unk14, f->unk18, f->unk1C, f->unk20, f->unk24, f->unk28, -1, -1) & 0xFF)) {
+    if (!(camera_changeEX(D_80189EDC, 0x113, arg0, f->unk1, f->unk2, f->unk4, f->unk8, f->unkC, f->unk10, f->unk14, f->unk18, f->unk1C, f->unk20, f->unk24, f->unk28, -1, -1) & 0xFF)) {
         if ((G->unk254 == 3) && (G->unk255 == 1) && (G->unk256 == 1)) {
             (*gCamEventTable.unk8)->unk4->unk19 = 0;
         }

@@ -153,7 +153,7 @@ extern void D_8038BD88(f32, f32, f32);
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 demoCopyTask(s32, void *);
 extern s32 demoLoadKindFiles(s32, void *);
 extern void demoFadeBoardDestroy(void);
@@ -1084,7 +1084,7 @@ extern struct demo06Cut0Task2Thread0Act1_StructP *func_8038D854;
 s32 demo06Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x43A, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x43A, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -1152,7 +1152,7 @@ s32 demo06Cut0Task3Thread0Act0(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#define D_801BBBF0 D_801BBBF0__demo06Cut0Task3Thread0Act1
+#define gGameWork gGameWork__demo06Cut0Task3Thread0Act1
 #define D_801DA0E8 D_801DA0E8__demo06Cut0Task3Thread0Act1
 #define D_8038D8CC D_8038D8CC__demo06Cut0Task3Thread0Act1
 #define D_8038D8D0 D_8038D8D0__demo06Cut0Task3Thread0Act1
@@ -1205,7 +1205,7 @@ struct demo06Cut0Task3Thread0Act1_StructA {
 };
 extern s32 D_8038D8CC;
 extern struct demo06Cut0Task3Thread1Act4Wait_StructA *D_8038D8D0;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801DA0E8[];
 
 #define P ((struct demo06Cut0Task3Thread0Act1_StructA **)&D_8038D8D0)
@@ -1217,8 +1217,8 @@ s32 demo06Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x43A, 2);
-    func_8012C89C(D_8038D8CC, 1, 0x43A, 1);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x43A, 2);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x43A, 1);
     P[0]->unk0->unk30->unk4 = 0.0f;
     P[0]->unk0->unk30->unk8 = 0.0f;
     P[0]->unk0->unk30->unkC = 65.0f;
@@ -1227,10 +1227,10 @@ s32 demo06Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     P[0]->unk0->unk30->unk1C = 1.0f;
     P[0]->unk0->unk30->unk20 = 1.0f;
     P[0]->unk0->unk30->unk24 = 0x400;
-    P[0]->unk0->unk30->unk4C = D_801BBBF0[0xF32];
-    P[0]->unk0->unk30->unk4D = D_801BBBF0[0xF33];
-    P[0]->unk0->unk30->unk4E = D_801BBBF0[0xF34];
-    P[0]->unk0->unk30->unk4F = D_801BBBF0[0xF35];
+    P[0]->unk0->unk30->unk4C = gGameWork[0xF32];
+    P[0]->unk0->unk30->unk4D = gGameWork[0xF33];
+    P[0]->unk0->unk30->unk4E = gGameWork[0xF34];
+    P[0]->unk0->unk30->unk4F = gGameWork[0xF35];
     P[0]->unk0->unk30->unk30 = (s32)D_801DA0E8 | 0x40000000;
     P[0]->unk4->unk30->unk4 = 5120.0f;
     P[0]->unk4->unk30->unk8 = 0.0f;
@@ -1242,7 +1242,7 @@ s32 demo06Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 #undef P
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801DA0E8
 #undef D_8038D8CC
 #undef D_8038D8D0

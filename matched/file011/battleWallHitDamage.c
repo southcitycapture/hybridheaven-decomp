@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC20;
@@ -39,7 +39,7 @@ s32 battleWallHitDamage(void *arg0) {
         s->unk40 = v;
         r = (struct battleWallHitDamage_StructR *)gobjCreateChild(arg0, D_802176F0);
         r->unk94 = v;
-        if ((u32)s == (u32)D_801BBBF0 + 0x44C) {
+        if ((u32)s == (u32)gGameWork + 0x44C) {
             r->unk96 = 0;
         } else {
             r->unk96 = 1;

@@ -15,6 +15,6 @@ void obj054EndWait(struct obj054EndWait_Struct *arg0, s32 arg1) {
     if ((arg0->unk3C++ >= 0x1E) && (D_801BBD6E[3] == 0)) {
         arg0->unk18 = 0;
         arg0->unk20 = 0;
-        gobjSetMidProc(arg0, func_80126EAC);
+        gobjSetMidProc(arg0, objCommonDestruct);
     }
 }

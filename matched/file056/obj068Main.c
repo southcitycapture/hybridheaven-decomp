@@ -34,7 +34,7 @@ typedef struct {
     u8 padEC[0xEF0 - 0xEC];
     u16 unkEF0;
 } playerDemoPlace_Glob;
-extern playerDemoPlace_Glob D_801BBBF0;
+extern playerDemoPlace_Glob gGameWork;
 extern f32 func_8002FC20(f32);
 typedef struct {
     s32 unk0;
@@ -59,19 +59,19 @@ void obj068Main(s32 arg0, s32 arg1) {
     playerDemoPlace_S1 *q;
     f32 dx, dy, dz;
 
-    if (D_801BBBF0.unkDC != NULL && ((obj068Main_StructB *)D_801BBBF0.unkDC)->f24 != 0 && D_801BBBF0.padEC[9] != 0) {
-        q = ((obj068Main_StructB *)D_801BBBF0.unkDC)->f5C;
+    if (gGameWork.unkDC != NULL && ((obj068Main_StructB *)gGameWork.unkDC)->f24 != 0 && gGameWork.padEC[9] != 0) {
+        q = ((obj068Main_StructB *)gGameWork.unkDC)->f5C;
         if (q->unk1C.unk0 == 0x1680015 || *(u32 *)&q->unk1C == 0x1680017) {
             pos[0] = 37.0f;
             pos[1] = 0.200000003f;
             pos[2] = 308.0f;
-            p = D_801BBBF0.unkE0->unk2C;
+            p = gGameWork.unkE0->unk2C;
             dz = p->unkC - pos[2];
             dx = p->unk4 - pos[0];
             dy = p->unk8 - pos[1];
             if ((f64)func_8002FC20(dz * dz + (dx * dx + dy * dy)) < 5.0) {
-                D_801BBBF0.unkEF0 |= 0x4000;
-                func_801BF1A0(0, &D_801BBBF0);
+                gGameWork.unkEF0 |= 0x4000;
+                func_801BF1A0(0, &gGameWork);
                 gobjDestroy(arg0);
             }
         }

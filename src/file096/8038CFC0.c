@@ -2,39 +2,39 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuJerryMoveInit();
 extern void cpuJerryAttackThinkInit();
-u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuJerryMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuJerryAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuJerryMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuJerryAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern void cpuJerryMove();
 
 void cpuJerryMoveInit(s32 arg0, s32 arg1) {
-    func_80229500();
+    battleCpuMoveReset();
     gobjSetMidProc(arg0, &cpuJerryMove);
 }
 
 #define D_8001EAD0 D_8001EAD0__cpuJerryMove
 #define D_8001EB64 D_8001EB64__cpuJerryMove
-#define D_801BBBF0 D_801BBBF0__cpuJerryMove
+#define gGameWork gGameWork__cpuJerryMove
 #define D_801BBC8C D_801BBC8C__cpuJerryMove
 #define D_801BBCAC D_801BBCAC__cpuJerryMove
 #define D_801BC03C D_801BC03C__cpuJerryMove
 #define D_801BC3D8 D_801BC3D8__cpuJerryMove
-#define func_8001EAD0 func_8001EAD0__cpuJerryMove
-#define func_8001EB64 func_8001EB64__cpuJerryMove
-#define func_8022559C func_8022559C__cpuJerryMove
+#define mathSinTbl13 mathSinTbl13__cpuJerryMove
+#define mathCosTbl13 mathCosTbl13__cpuJerryMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuJerryMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuJerryMove
-#define func_80228D90 func_80228D90__cpuJerryMove
-#define func_802290C8 func_802290C8__cpuJerryMove
-#define func_80229260 func_80229260__cpuJerryMove
-#define func_802292D0 func_802292D0__cpuJerryMove
-extern u8 D_801BBBF0[];
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuJerryMove
+#define battleCpuStickSidewaysByDist battleCpuStickSidewaysByDist__cpuJerryMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuJerryMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuJerryMove
+extern u8 gGameWork[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 
@@ -111,18 +111,18 @@ typedef struct cpuJerryMove_StructO {
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
-extern s32 func_8022559C();
+extern s32 battleMotionIndexOf();
 extern s16 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_802290C8(void *, void *, u8, f32);
-extern s32 func_80229260();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSidewaysByDist(void *, void *, u8, f32);
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons();
 
-#define GG (*(cpuJerryMove_StructG *)D_801BBBF0)
+#define GG (*(cpuJerryMove_StructG *)gGameWork)
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
@@ -156,12 +156,12 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
     } else {
         t1 = (cpuJerryMove_StructS *)&D_801BC03C;
     }
-    if ((s32)t1 == (s32)D_801BBBF0 + 0x44C) {
+    if ((s32)t1 == (s32)gGameWork + 0x44C) {
         arg1 = ((cpuJerryMove_StructU *)activeEntity)->unk5C->unk1C;
     } else {
         arg1 = GG.unkEC->unk5C->unk1C;
     }
-    sp2B = func_8022559C(arg1, a1);
+    sp2B = battleMotionIndexOf(arg1, a1);
     if ((arg0->unk91 == 1) && (GG.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
@@ -170,7 +170,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
             arg0->unk98 = 0;
             arg0->unk92 = arg0->unk95 = arg0->unk98;
         }
-        if (!(H30(a1) & 7) && (GG.unk1031 == 5) && (func_80229260(arg0, a1, sp38, 10) == 0)) {
+        if (!(H30(a1) & 7) && (GG.unk1031 == 5) && (battleCpuMashRWhenGrabbed(arg0, a1, sp38, 10) == 0)) {
             if (((fv = GG.unkB90) < 15.0) || (arg0->unk95 == 1)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = arg0->unk92 = 1;
@@ -196,12 +196,12 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                             return;
                         }
                         if (a1->unk6 >= 0x47) {
-                            func_802292D0(sp38, a1);
+                            battleCpuPadHoldTechButtons(sp38, a1);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_802290C8(arg0, sp38, 4, 15.0f);
+                        battleCpuStickSidewaysByDist(arg0, sp38, 4, 15.0f);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -229,7 +229,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                             arg0->unk90 = 1;
                         }
                     } else if (arg0->unk92 == 4) {
-                        if ((a1->unk6 >= 0x64) && (func_80228D90(arg0, a1) != 0)) {
+                        if ((a1->unk6 >= 0x64) && (battleCpuFacingOpponent(arg0, a1) != 0)) {
                             B32(a1) = B32(a1) & 0xFFFC;
                             sp38->unk4 = 0x8000;
                             arg0->unk91 = 0;
@@ -239,7 +239,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                             }
                             return;
                         }
-                        func_802290C8(arg0, sp38, 4, 15.0f);
+                        battleCpuStickSidewaysByDist(arg0, sp38, 4, 15.0f);
                         return;
                     }
                 }
@@ -250,7 +250,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                 if ((B32(a1) & 3) == 2U) {
                     B32(a1) = B32(a1) & 0xFFFC;
                 }
-                if ((a1->unk6 >= 0x64) && (a1->unk2D8 == 0xC) && (func_80228D90(arg0) != 0)) {
+                if ((a1->unk6 >= 0x64) && (a1->unk2D8 == 0xC) && (battleCpuFacingOpponent(arg0) != 0)) {
                     sp38->unk4 = 0x8000;
                     arg0->unk91 = 0;
                     return;
@@ -284,19 +284,19 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
 #undef H30
 #undef D_8001EAD0
 #undef D_8001EB64
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_802290C8
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSidewaysByDist
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 
 extern u8 D_801BC3D8[];
 
@@ -327,7 +327,7 @@ typedef struct cpuJerryChooseAttack_StructC {
     u32 unk30;
 } cpuJerryChooseAttack_StructC;
 
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -345,7 +345,7 @@ s32 cpuJerryChooseAttack(cpuJerryChooseAttack_StructA *x0, cpuJerryChooseAttack_
         arg0->unkA0 = arg0->unkA0 - 1;
         arg0->unk9A = arg0->unk9A | 0x20;
     } else if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
@@ -397,16 +397,16 @@ void cpuJerryAttackThinkInit(cpuJerryAttackThinkInit_Struct *arg0, void *arg1) {
     } else {
         var_a2 = &D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unkA0 = 5;
     cpuJerryChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuJerryAttackThink);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink
+#define gGameWork gGameWork__cpuJerryAttackThink
 #define gobjSetMidProc gobjSetMidProc__cpuJerryAttackThink
-#define func_8022AB58 func_8022AB58__cpuJerryAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuJerryAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuJerryAttackThink
 #define cpuJerryChooseAttack cpuJerryChooseAttack__cpuJerryAttackThink
 
 typedef struct cpuJerryAttackThink_Struct {
@@ -444,16 +444,16 @@ typedef struct cpuJerryAttackThink_G {
     u8 pad1[0xAB0];
     f32 unkB90;
 } cpuJerryAttackThink_G;
-extern u8 D_801BBBF0[];
-extern u8 func_8022B3E0[];
-extern s32 func_8022AB58();
+extern u8 gGameWork[];
+extern u8 battleCpuThinkCommitAtMain[];
+extern s32 battleCpuLimbBreakChanged();
 
-#undef D_801BBBF0
-#undef func_8022AB58
-#undef func_8022B3E0
-#define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink_c88d5c24
-#define func_8022AB58 func_8022AB58__cpuJerryAttackThink_c88d5c24
-#define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink_c88d5c24
+#undef gGameWork
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
+#define gGameWork gGameWork__cpuJerryAttackThink_c88d5c24
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuJerryAttackThink_c88d5c24
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuJerryAttackThink_c88d5c24
 #define cpuJerryAttackThink_A cpuJerryAttackThink_A__cpuJerryAttackThink_c88d5c24
 #define cpuJerryAttackThink_B cpuJerryAttackThink_B__cpuJerryAttackThink_c88d5c24
 #define cpuJerryAttackThink_G cpuJerryAttackThink_G__cpuJerryAttackThink_c88d5c24
@@ -494,9 +494,9 @@ typedef struct cpuJerryAttackThink_G {
     u8 pad1[0xAB0];
     f32 unkB90;
 } cpuJerryAttackThink_G;
-extern u8 D_801BBBF0[];
-extern u8 func_8022B3E0[];
-extern s32 func_8022AB58();
+extern u8 gGameWork[];
+extern u8 battleCpuThinkCommitAtMain[];
+extern s32 battleCpuLimbBreakChanged();
 
 extern s32 cpuJerryChooseAttack();
 extern void gobjSetMidProc(void *, s32);
@@ -507,7 +507,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
   u32 t;
   u32 f;
   ;
-  if (arg0->unkC == ((cpuJerryAttackThink_G *) D_801BBBF0)->unkDC)
+  if (arg0->unkC == ((cpuJerryAttackThink_G *) gGameWork)->unkDC)
   {
     a1 = (cpuJerryAttackThink_A *) (&D_801BC03C);
   }
@@ -515,7 +515,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
   {
     a1 = (cpuJerryAttackThink_A *) (&D_801BC3D8);
   }
-  if (arg0->unkC == ((cpuJerryAttackThink_G *) D_801BBBF0)->unkDC)
+  if (arg0->unkC == ((cpuJerryAttackThink_G *) gGameWork)->unkDC)
   {
     a2 = (cpuJerryAttackThink_B *) (&D_801BC3D8);
   }
@@ -529,15 +529,15 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     arg0->unkA8 = 0;
     return;
   }
-  if (((a1->unk30 & 7) != 0) || (D_801BBBF0[0x1031] == 6))
+  if (((a1->unk30 & 7) != 0) || (gGameWork[0x1031] == 6))
   {
     arg0->unkA8 = 1;
     return;
   }
-  if (D_801BBBF0[0x1031] == 7)
+  if (gGameWork[0x1031] == 7)
   {
     arg0->unkB0 = (s32) cpuJerryAttackThink;
-    gobjSetMidProc((s32) arg0, func_8022B3E0);
+    gobjSetMidProc((s32) arg0, battleCpuThinkCommitAtMain);
     return;
   }
   if (((a1->unk2 < (a1->unk0 / 5)) && (arg0->unkA0 != 0)) && (!(arg0->unk9A & 0x20)))
@@ -545,7 +545,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     cpuJerryChooseAttack();
     return;
   }
-  if (func_8022AB58(arg0, a1, a2) != 0)
+  if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0)
   {
     arg0->unk91 = 0;
     cpuJerryChooseAttack();
@@ -557,7 +557,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     cpuJerryChooseAttack();
     return;
   }
-  if (((cpuJerryAttackThink_G *) D_801BBBF0)->unkB90 > 20.0f)
+  if (((cpuJerryAttackThink_G *) gGameWork)->unkB90 > 20.0f)
   {
     if (arg0->unk9A == 0)
     {
@@ -566,7 +566,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
       return;
     }
   }
-  if (((cpuJerryAttackThink_G *) D_801BBBF0)->unkB90 <= 15.0f)
+  if (((cpuJerryAttackThink_G *) gGameWork)->unkB90 <= 15.0f)
   {
     if (arg0->unk9A & 0x100)
     {
@@ -598,26 +598,26 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
     cpuJerryChooseAttack();
   }
 }
-#undef D_801BBBF0
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef gGameWork
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 #undef cpuJerryAttackThink_A
 #undef cpuJerryAttackThink_B
 #undef cpuJerryAttackThink_G
 #undef cpuJerryAttackThink_Struct
-#define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink
-#define func_8022AB58 func_8022AB58__cpuJerryAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink
-#undef D_801BBBF0
+#define gGameWork gGameWork__cpuJerryAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuJerryAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuJerryAttackThink
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 #undef cpuJerryChooseAttack
 
-extern void func_8022A834(void *, void *);
+extern void battleCpuPickEvadeDir(void *, void *);
 
-void cpuJerryChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
-    func_8022A834(arg0, arg1);
+void cpuJerryChooseDefense(s32 arg0, struct battleCpuPickEvadeDir_Struct *arg1) {
+    battleCpuPickEvadeDir(arg0, arg1);
 }
 
 

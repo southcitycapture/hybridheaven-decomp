@@ -27,14 +27,14 @@ typedef struct obj076PartsAnimate_StructE {
     obj076PartsAnimate_StructB *unk14;
 } obj076PartsAnimate_StructE;
 
-extern void func_8012C89C(void *, s32, s32, u16);
+extern void objSetDobjKindModel(void *, s32, s32, u16);
 extern u16 D_80259488[];
 
 void obj076PartsAnimate(obj076PartsAnimate_StructA *arg0, obj076PartsAnimate_StructE *arg1) {
     s32 temp_hi;
     obj076PartsAnimate_StructC *temp_v0;
 
-    func_8012C89C(arg0, 5, 0x302, D_80259488[(s32) ((s32) arg0->unk90 / 15) % 5]);
+    objSetDobjKindModel(arg0, 5, 0x302, D_80259488[(s32) ((s32) arg0->unk90 / 15) % 5]);
     temp_hi = (s32) arg0->unk90 % 15;
     if (temp_hi == 0) {
         arg1->unk14->unk22 = 1;

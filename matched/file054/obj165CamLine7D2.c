@@ -8,12 +8,12 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern struct obj165RequestNextRoom_Struct gGameWork;
 extern s32 D_80248804;
 extern void gobjSetMidProc(void *, void (*)(void));
-extern s32 func_800178E8(void);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80151790(s32);
+extern s32 msgIsDone(void);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionModelIsBusy(s32);
 typedef struct obj165CamLine6DC_Obj {
     u8 pad0[0x3C];
     u16 unk3C;
@@ -51,7 +51,7 @@ extern f32 D_80248744;
 extern f32 D_80248748;
 extern f32 D_8024874C;
 
-#define CAMERA ((obj165CamLine7D2_StructCamera *)&D_801BBBF0)
+#define CAMERA ((obj165CamLine7D2_StructCamera *)&gGameWork)
 
 void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
     s32 timer;
@@ -62,7 +62,7 @@ void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
     if (arg0->unk3C >= 0x1000) {
         arg0->unk3C -= 0x100;
     }
-    func_8011AAF4(D_80248018, 0x7D2, arg0, 0, 1, 0.0f,
+    camera_changeEX(D_80248018, 0x7D2, arg0, 0, 1, 0.0f,
                   CAMERA->unk1E8, CAMERA->unk1EC, CAMERA->unk1F0,
                   0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC,
                   0.0f, 25.5f, -1, -1);
@@ -80,7 +80,7 @@ void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
         step = -0.5;
     }
     CAMERA->unk1EC += step;
-    if (func_800178E8() && !func_80151790(D_80248804)) {
+    if (msgIsDone() && !motionModelIsBusy(D_80248804)) {
         CAMERA->unk1E8 = (9.699999809265137f);
         CAMERA->unk1EC = (8.600000381469727f);
         CAMERA->unk1F0 = (-120.19999694824219f);

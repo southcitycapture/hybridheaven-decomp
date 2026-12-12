@@ -31,7 +31,7 @@ extern void battleFighterEndAction();
 extern void battleCounterStart(void *, s32);
 
 void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0, s32 arg1) {
-    extern s32 func_80224F5C();
+    extern s32 battleFighterFaceOpponentStep();
     struct battleFighterDefenceTurnWait_Struct *v1;
     u32 a0;
     u32 t;
@@ -45,7 +45,7 @@ void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0,
     if (arg0->unk36 == 0x11D) {
         a0 = 0;
     } else {
-        a0 = func_80224F5C(arg0, arg1) & 0xFFFF;
+        a0 = battleFighterFaceOpponentStep(arg0, arg1) & 0xFFFF;
     }
     if (a0 == 0) {
         t = v1->unk2D8;

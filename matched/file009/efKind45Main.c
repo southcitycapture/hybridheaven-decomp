@@ -27,9 +27,9 @@ extern f64 D_801E36A0;
 void efKind45Main(efKind45Main_StructA *arg0, efKind45Main_StructC **arg1) {
     efKind45Main_StructB *p;
     s32 i;
-    extern void func_801CD878();
+    extern void efFadeColorsByAge();
 
-    func_801CD878();
+    efFadeColorsByAge();
     i = 0;
     if (arg0->unk94 > 0) {
         do {

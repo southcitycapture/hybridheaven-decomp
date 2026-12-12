@@ -29,14 +29,14 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
+extern cam_battle_init1_Struct gGameWork;
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 extern void gobjSetMidProc(void *, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_main[];
 extern void camBattleStepSwitchStub();
 extern void camBattleActionSwitchStub();
@@ -91,10 +91,10 @@ typedef struct cam_battle_init2_StructState {
     u8 pad44C[0x1031 - 0x44C];
     u8 unk1031;
 } cam_battle_init2_StructState;
-#define GW (*(cam_battle_init2_StructState *)&D_801BBBF0)
+#define GW (*(cam_battle_init2_StructState *)&gGameWork)
 
 extern f32 D_8002FC20(f32);
-extern s32 func_8022560C(s32);
+extern s32 battleFighterMotionIndex(s32);
 extern void camBattlePickFreeDirection(s16, f32, f32, s32, s16 *);
 extern s32 D_80163A04;
 extern f32 D_801639F4;
@@ -199,7 +199,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         sp6C = D_801BBB00 - D_801BBAF4;
         sp64 = D_801BBB08 - D_801BBAFC;
         sp60 = func_8002FC20(sp6C * sp6C + sp64 * sp64, sp6C);
-        sp78 = func_8001EF38(sp64, sp6C);
+        sp78 = mathAtan2Tbl13(sp64, sp6C);
         p = GW.unkE0->unk2C;
         DPRINT((D_8002FC20(SQ(p->unk4 - D_801639F4) + SQ(p->unkC - D_801639FC))));
         if (D_801636F4 != 0) {
@@ -264,7 +264,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
                 DPRINT((w));
             }
         }
-        if (D_80163A00 != 0 && func_8022560C(sp54) == 1) {
+        if (D_80163A00 != 0 && battleFighterMotionIndex(sp54) == 1) {
             if (D_801636F4 != 0) {
                 dh = hn[0] - ANGLE;
                 v = WRAP(dh);
@@ -299,15 +299,15 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
                 DPRINT((hn[0]));
             }
         }
-        sp60 = func_8001EB64(hn[0]) * sp5C;
+        sp60 = mathCosTbl13(hn[0]) * sp5C;
         p = GW.unkE8->unk2C;
         p->unk30 = p->unk3C - sp60;
         GW.unkE8->unk2C->unk34 = (D_801BBAF8 + D_801BBB04) * 0.5 + 35.0;
-        sp60 = func_8001EAD0(hn[0]) * sp5C;
+        sp60 = mathSinTbl13(hn[0]) * sp5C;
         p = GW.unkE8->unk2C;
         p->unk38 = p->unk44 - sp60;
         p = GW.unkE8->unk2C;
-        if (func_801084C4(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
+        if (colLineTestCamera(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
             GW.unkE8->unk2C->unk30 = GW.unk380;
             GW.unkE8->unk2C->unk38 = GW.unk388;
         }
@@ -316,7 +316,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         D_80163984 = GW.unkE8->unk2C->unk40;
         D_80163988 = GW.unkE8->unk2C->unk44;
         p = GW.unkE8->unk2C;
-        hd = (d = func_8001EF38(D_801BBAFC - p->unk38, D_801BBAF4 - p->unk30));
+        hd = (d = mathAtan2Tbl13(D_801BBAFC - p->unk38, D_801BBAF4 - p->unk30));
         v = d - hn[0];
         v = (s16)v;
         if (v & 0x1000) {
@@ -329,34 +329,34 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         }
         if (a > 0x180) {
             a = (s16)(hd - 0x180);
-            sp60 = func_8001EB64(a);
+            sp60 = mathCosTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk3C = sp60 * sp5C + p->unk30;
-            sp60 = func_8001EAD0(a);
+            sp60 = mathSinTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk44 = sp60 * sp5C + p->unk38;
         } else if (a < -0x180) {
             a = (s16)(hd + 0x180);
-            sp60 = func_8001EB64(a);
+            sp60 = mathCosTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk3C = sp60 * sp5C + p->unk30;
-            sp60 = func_8001EAD0(a);
+            sp60 = mathSinTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk44 = sp60 * sp5C + p->unk38;
         }
         p = GW.unkE8->unk2C;
-        sp42 = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+        sp42 = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
         p = GW.unkE8->unk2C;
-        if ((s16)(sp42 - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
+        if ((s16)(sp42 - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
             p = GW.unkE8->unk2C;
-            sp40 = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+            sp40 = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
             p = GW.unkE8->unk2C;
-            D_8016398C = ((s16)(sp40 - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
+            D_8016398C = ((s16)(sp40 - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
         } else {
             p = GW.unkE8->unk2C;
-            sp3E = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+            sp3E = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
             p = GW.unkE8->unk2C;
-            D_8016398C = (s16)(sp3E - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
+            D_8016398C = (s16)(sp3E - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
         }
         GW.unk232 = hn[0];
         p = GW.unkE8->unk2C;

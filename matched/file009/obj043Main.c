@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 struct obj046Init_Struct3 { u8 pad[0x24]; s32 unk24; };
 struct obj046Init_Struct4 { u8 pad[0x4]; f32 unk4; f32 unk8; f32 unkC; };
 struct obj046Init_Struct5 { u8 pad[0x2C]; struct obj046Init_Struct4 *unk2C; };
@@ -16,10 +16,10 @@ struct obj046Init_Struct2 {
     u8 pad4[2];
     s32 unkEF8;
 };
-#define g ((struct obj046Init_Struct2 *)&D_801BBBF0)
+#define g ((struct obj046Init_Struct2 *)&gGameWork)
 
-extern void func_800208C4(u16);
-extern s32 func_80020DAC(u16);
+extern void sndPlayMusic(u16);
+extern s32 sndIsPlaying(u16);
 extern u8 D_801E0C84;
 extern u8 B_801E0C84;
 extern f32 func_8002FC20(f32);
@@ -39,21 +39,21 @@ void obj043Main(struct obj043Main_Arg *arg0, s32 arg1) {
     s8 i;
     struct obj043Main_Pos *p;
 
-    if (((struct obj043Main_G *)&D_801BBBF0)->unkDC != NULL) {
-      if (((struct obj043Main_G *)&D_801BBBF0)->unkDC->unk24 != 0 && ((struct obj043Main_G *)&D_801BBBF0)->unkF5 != 0) {
-        if (((struct obj043Main_G *)&D_801BBBF0)->unk2C == 4) {
+    if (((struct obj043Main_G *)&gGameWork)->unkDC != NULL) {
+      if (((struct obj043Main_G *)&gGameWork)->unkDC->unk24 != 0 && ((struct obj043Main_G *)&gGameWork)->unkF5 != 0) {
+        if (((struct obj043Main_G *)&gGameWork)->unk2C == 4) {
             for (i = 1; (f32)arg0->unk38[i].unk6 / 10.0 != 0.0; i++) {
                 v[0] = (f32)arg0->unk38[i].unk6 / 10.0;
                 v[1] = (f32)arg0->unk38[i].unk8 / 10.0;
                 v[2] = (f32)arg0->unk38[i].unkA / 10.0;
-                p = ((struct obj043Main_G *)&D_801BBBF0)->unkE0->unk2C;
+                p = ((struct obj043Main_G *)&gGameWork)->unkE0->unk2C;
                 dz = p->z - v[2];
                 dx = p->x - v[0];
                 dy = p->y - v[1];
                 d = func_8002FC20(dz * dz + (dx * dx + dy * dy));
                 if (!(d < (f32)arg0->unk38[i].unkC)) goto next;
-                if (D_801E0C84 == 0 && func_80020DAC(arg0->unk38[i].unk12) == 0) {
-                    func_800208C4(arg0->unk38[i].unk12);
+                if (D_801E0C84 == 0 && sndIsPlaying(arg0->unk38[i].unk12) == 0) {
+                    sndPlayMusic(arg0->unk38[i].unk12);
                     B_801E0C84 = 1;
                 }
                 return;

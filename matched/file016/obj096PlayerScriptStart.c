@@ -13,16 +13,16 @@ struct obj096PlayerScriptStart_StructBBBF0 {
 };
 
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern u8 D_80249CB8;
 extern void obj096PlayerScriptWalk();
 
 void obj096PlayerScriptStart(struct obj096PlayerScriptStart_StructArg *arg0, s32 arg1) {
-    D_801BBBF0.unkF0C = 0;
-    D_801BBBF0.unk198 = -10.0f;
-    D_801BBBF0.unk1A0 = 10.0f;
-    D_80249CB8 = D_801BBBF0.unk39C;
-    D_801BBBF0.unk39C = 0;
+    gGameWork.unkF0C = 0;
+    gGameWork.unk198 = -10.0f;
+    gGameWork.unk1A0 = 10.0f;
+    D_80249CB8 = gGameWork.unk39C;
+    gGameWork.unk39C = 0;
     arg0->unk2C &= ~0x80;
     arg0->unk2C |= 0x60;
     arg0->unk54 = 1;

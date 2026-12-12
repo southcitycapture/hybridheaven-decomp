@@ -28,13 +28,13 @@ struct obj012MoveToStart_Struct0 {
     u8 pad28[0x10];
     struct obj012MoveToStart_Struct3 *unk38;
 };
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
 extern void obj012Main(obj012Main_Arg0 *arg0, s32 arg1);
 
 extern void gobjSetMidProc(s32, void *);
 void obj012MoveToStart(struct obj012MoveToStart_Struct0 *arg0, void *arg1) {
     struct obj012MoveToStart_Struct1 *v = (struct obj012MoveToStart_Struct1 *)arg0->unk24->unk30;
-    if (func_8012AAE8(arg0, v->unk4, (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5), v->unkC, (f32)(arg0->unk38->unk10 & 0xFFFF)) == 0) {
+    if (objSetVelToPoint(arg0, v->unk4, (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5), v->unkC, (f32)(arg0->unk38->unk10 & 0xFFFF)) == 0) {
         ((struct obj012MoveToStart_Struct2 *)arg0->unk24->unk30)->unk8 = (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5);
         gobjSetMidProc((s32)arg0, obj012Main);
     }

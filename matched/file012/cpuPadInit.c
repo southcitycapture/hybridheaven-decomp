@@ -5,7 +5,7 @@ struct func_80242D80_Struct {
     u8 pad[4];
     u16 unk4;
 };
-extern struct func_80242D80_Struct D_801BBBF0;
+extern struct func_80242D80_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void *gobjCreateChild(void *, void *);
@@ -116,7 +116,7 @@ void cpuPadInit(struct cpuPadInit_Struct *arg0, u8 arg1)
     if (!((u16) (a1->unk30 & 4))) {
         goto finish;
     }
-        if ((u32) &D_801BBBF0 + 0x44C == (u32) a1) {
+        if ((u32) &gGameWork + 0x44C == (u32) a1) {
             p = D_801BC3D8;
         } else {
             p = D_801BC03C;

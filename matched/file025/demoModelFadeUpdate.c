@@ -27,7 +27,7 @@ typedef struct demoModelFadeUpdate_StructObject {
     u8 *unk2C;
 } demoModelFadeUpdate_StructObject;
 extern s32 demoTimerElapsed(s32, s32, f32);
-extern demoModelFadeUpdate_StructObject *D_8008DA88[];
+extern demoModelFadeUpdate_StructObject *gProcDobjs[];
 extern demoModelFadeUpdate_StructObject *D_8008DA90;
 
 s32 demoModelFadeUpdate(demoModelFadeUpdate_StructArg *arg0) {
@@ -58,7 +58,7 @@ s32 demoModelFadeUpdate(demoModelFadeUpdate_StructArg *arg0) {
     ptr = data->unk4;
     for (; i < data->unkC; i++, off += 4) {
         if (ptr[i] >= 0) {
-            (*(demoModelFadeUpdate_StructObject **)((u8 *)D_8008DA88 + off))->unk2C[0x4B] = (u32)((end - start) * ((f32)(time / 1000000.0) / duration) + start);
+            (*(demoModelFadeUpdate_StructObject **)((u8 *)gProcDobjs + off))->unk2C[0x4B] = (u32)((end - start) * ((f32)(time / 1000000.0) / duration) + start);
         }
     }
     if (flag != 0) {

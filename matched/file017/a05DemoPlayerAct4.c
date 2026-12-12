@@ -34,7 +34,7 @@ struct a05DemoPlayerAct4_StructD {
 };
 
 extern struct a05DemoPlayerAct4_StructA *D_801BBCD0;
-extern s16 func_801FD284(s16, s16, f32);
+extern s16 mathAngleLerp(s16, s16, f32);
 extern s32 func_801C3044();
 extern s32 func_801C2F0C(u16, void *);
 extern void gobjSetMidProc(void *, void *);
@@ -42,7 +42,7 @@ extern void gobjSetMidProc(void *, void *);
 void a05DemoPlayerAct4(struct a05DemoPlayerAct4_StructC *arg0, void *arg1) {
     struct a05DemoPlayerAct4_StructD sp18;
 
-    D_801BBCD0->unk2C->unk12 = func_801FD284(D_801BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0.1f);
+    D_801BBCD0->unk2C->unk12 = mathAngleLerp(D_801BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0.1f);
     if (func_801C3044() == 0) {
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x0168002D;

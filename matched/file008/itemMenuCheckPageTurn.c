@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 gItemMenuPageDobjs;
 extern s32 gItemMenuPageTabs;
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
@@ -41,7 +41,7 @@ s32 itemMenuCheckPageTurn(itemMenuCheckPageTurn_Struct *arg0, s32 arg1)
     result = new_var;
     new_var2 = arg0->unkA4;
     if ((new_var2->unk4 & 0x10) || (new_var2->unk4 & 0x2000)) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         dobjListDestroy(gItemMenuPageDobjs);
         arg0->unk91++;
         arg0->unk91 %= arg0->unk93;

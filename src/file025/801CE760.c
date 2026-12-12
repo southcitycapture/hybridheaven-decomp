@@ -2,7 +2,7 @@
 
 #define demoActor2DWaitModel demoActor2DWaitModel__demoActor2DInit
 
-extern s32 func_8013B570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+extern s32 modelCreate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 extern void demoActor2DWaitModel();
 extern s32 D_801DAD10;
 extern s32 D_801DAD28;
@@ -20,7 +20,7 @@ void demoActor2DInit(s32 arg0, s32 arg1) {
     D_801DAD10 = 0;
     D_801DAD38 = 0;
     D_801DAD3C = 0;
-    func_8013B570(arg0, 0x2D, 0, 4, demoActor2DWaitModel);
+    modelCreate(arg0, 0x2D, 0, 4, demoActor2DWaitModel);
 }
 #undef demoActor2DWaitModel
 
@@ -31,13 +31,13 @@ struct demoActor2DWaitModel_Struct {
     s32 unk24;
 };
 
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern void gobjSetMidProc(void *, void (*)(void));
 extern void demoActor2DAddChild();
 
 void demoActor2DWaitModel(struct demoActor2DWaitModel_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_8012D844(arg0, 0x2D, 0);
+        objSetSeg9FromKind(arg0, 0x2D, 0);
         gobjSetMidProc(arg0, demoActor2DAddChild);
         return;
     }
@@ -156,12 +156,12 @@ void demoActor2DAddChild(struct demoActor2DWaitModel_Struct *arg0, struct demoAc
 
 #define demoActor2DTalkAnimStep demoActor2DTalkAnimStep__demoActor2DMain
 #define demoActor2DAlphaFadeStep demoActor2DAlphaFadeStep__demoActor2DMain
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801BC025[];
-extern s32 func_80010550(void *, void *);
+extern s32 motionPlay(void *, void *);
 struct demoActor30Main_Struct { s32 x; s32 y; f32 z; };
-extern s32 func_80011140(void *, void *, struct demoActor30Main_Struct, u32);
-extern void func_8013A28C(u8 *, struct demoActor30Main_Struct);
+extern s32 motionBlendToAll(void *, void *, struct demoActor30Main_Struct, u32);
+extern void humanoidSetBodyMotion(u8 *, struct demoActor30Main_Struct);
 extern s32 demoActorsWaiting();
 struct demoActor30Main_Q { u8 pad[0x76]; u8 f; };
 struct demoActor30Main_P { u8 pad[0x5C]; struct demoActor30Main_Q *q; };
@@ -205,7 +205,7 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
   if (D_801DAD28 != 0)
   {
     gobjCollectDobjs(arg0);
-    func_8013A28C(D_8008DA88, *((struct demoActor30Main_Struct *) D_801DAD28));
+    humanoidSetBodyMotion(gProcDobjs, *((struct demoActor30Main_Struct *) D_801DAD28));
     q = ((struct demoActor30Main_P *) arg0)->q;
     q->f = 1;
     D_801DAD28 = 0;
@@ -213,14 +213,14 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
   p = (struct demoActor30Main_Struct *) D_801DAD2C;
   if (p != 0)
   {
-    if (func_80011140(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->z) != 0)
+    if (motionBlendToAll(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->z) != 0)
     {
       D_801DAD2C = 0;
     }
   }
   else
   {
-    if (func_80010550(arg1, *((void **) (arg0 + 0x5C))) != 0)
+    if (motionPlay(arg1, *((void **) (arg0 + 0x5C))) != 0)
     {
       D_801DAD34 = 1;
     }
@@ -238,7 +238,7 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
   if (D_801DAD38 != 0)
   {
     u8 *g = D_80171CF0;
-    u8 *h = D_8008DA88;
+    u8 *h = gProcDobjs;
     *((s32 *) ((*((u8 **) ((*((u8 **) (h + 0x24))) + 0x2C))) + 0x28)) = *(*((s32 **) ((*((u8 **) (g + 0xDC))) + 4)));
     *(*((u16 **) ((*((u8 **) (h + 0x24))) + 0x2C))) = *(*((u16 **) (*((u8 **) (g + 0xDC)))));
     *((u16 *) ((*((u8 **) ((*((u8 **) (h + 0x24))) + 0x2C))) + 0x2C)) = (*((u16 **) (*((u8 **) (g + 0xDC)))))[1];
@@ -277,7 +277,7 @@ void demoActor2DTalkAnim(s32 arg0) {
         D_801E1220 = 0;
         return;
     }
-    func_8012D844((void *)D_801E11F0, 0x2D, 0);
+    objSetSeg9FromKind((void *)D_801E11F0, 0x2D, 0);
 }
 
 
@@ -390,13 +390,13 @@ void demoActor2DTalkAnimStep(void *arg0) {
         if (t != 2) goto end;
         if (1) goto c2;
     c0:
-        func_8012D844(arg0, 0x2D, 0);
+        objSetSeg9FromKind(arg0, 0x2D, 0);
         goto end;
     c1:
-        func_8012D844(arg0, 0x2D, 1);
+        objSetSeg9FromKind(arg0, 0x2D, 1);
         goto end;
     c2:
-        func_8012D844(arg0, 0x2D, 2);
+        objSetSeg9FromKind(arg0, 0x2D, 2);
     end:
         n = ++D_801E1220;
         if (n >= 0xF) {

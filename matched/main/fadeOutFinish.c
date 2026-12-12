@@ -21,7 +21,7 @@ struct fadeEndHold_Struct {
 };
 
 
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 extern void gobjDestroy();
 extern s32 camera_delete(s32);
 extern s16 D_80089354;
@@ -29,8 +29,8 @@ extern s32 D_801BBD50;
 
 void fadeOutFinish(s32 arg0, s32 arg1) {
     D_80089354 = 2;
-    ((fadeInit_StructState *)&D_801BBBF0)->unk15D = 0;
-    ((fadeInit_StructState *)&D_801BBBF0)->unk164 = 0;
+    ((fadeInit_StructState *)&gGameWork)->unk15D = 0;
+    ((fadeInit_StructState *)&gGameWork)->unk164 = 0;
     gobjDestroy(arg0);
     D_801BBD50 = 0;
     camera_delete(4);

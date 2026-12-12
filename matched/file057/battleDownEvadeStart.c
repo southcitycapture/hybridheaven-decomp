@@ -17,7 +17,7 @@ struct battleDownEvadeStart_StructState {
 
 extern s32 battleStepEvadeDirOk(void *);
 extern s32 battleStepEvadePathClear(void *);
-extern void func_80011198(s32, s32);
+extern void motionResetBlend(s32, s32);
 extern void battleGetUpStart(void *, s32);
 extern void battleDownEvadeRoll();
 
@@ -33,7 +33,7 @@ void battleDownEvadeStart(struct battleDownEvadeStart_StructArg *arg0, s32 arg1)
     }
     if (battleStepEvadeDirOk(arg0) != 0) {
         if (battleStepEvadePathClear(arg0) != 0) {
-            func_80011198(arg1, sp24);
+            motionResetBlend(arg1, sp24);
             gobjSetMidProc((s32)arg0, battleDownEvadeRoll);
             return;
         }

@@ -2,7 +2,7 @@
 
 extern s32 D_801DA138;
 
-#define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(D_8008DA88 + i * 4))
+#define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(gProcDobjs + i * 4))
 
 void demo25Actor11DSetWhiteAlpha(u8 arg0) {
     s32 entries;

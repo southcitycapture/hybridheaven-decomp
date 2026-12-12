@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 
 typedef struct obj124Main_Struct {
     u8 pad0[0x3C];
@@ -13,7 +13,7 @@ typedef struct obj124Main_Struct {
 
 void obj124Main(obj124Main_Struct *arg0, s32 arg1) {
     if (((s32) arg0->unk3C % 180) == 0) {
-        func_80127430(arg0->unk90, arg0->unk94, arg0->unk98, 0x660, 1.5f, 1.0f);
+        sndPlayPositional(arg0->unk90, arg0->unk94, arg0->unk98, 0x660, 1.5f, 1.0f);
     }
     arg0->unk3C = (u16) (arg0->unk3C + 1);
 }

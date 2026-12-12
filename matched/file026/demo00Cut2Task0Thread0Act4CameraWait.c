@@ -13,7 +13,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 void D_8038BD88(f32, f32, f32);
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();
@@ -43,7 +43,7 @@ struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
 };
-#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C)
+#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut2Task0Thread0Act4CameraWait(s32 arg0, s32 arg1) {
     f64 t;

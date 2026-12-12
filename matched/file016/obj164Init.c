@@ -30,28 +30,28 @@ typedef struct obj164Init_Obj {
 void obj164CheckFlagBD(void *arg0, void *arg1);
 void obj164Idle(s32 arg0, s32 arg1);
 extern u8 D_8017B608[];
-extern s32 func_8012C97C(s32, s32);
+extern s32 kindGetAddr(s32, s32);
 
 void obj164Init(obj164Init_Obj *arg0, obj164Init_Struct1 **arg1) {
     obj110Init_Struct3 sp20;
-    extern s32 func_80133A24();
+    extern s32 evtFlagTest();
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0 && func_801C3D90() != 0) {
-        if (func_80133A24(0xBE) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0 && func_801C3D90() != 0) {
+        if (evtFlagTest(0xBE) != 0) {
             gobjSetMidProc(arg0, obj164Idle);
         }
-        sp20 = D_80164F40;
+        sp20 = gSdataModelDobjDesc;
         sp20.unk4 = 0x80000400;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x39E, 5);
+        objSetDobjKindModel(arg0, 0, 0x39E, 5);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
         (*arg1)->unk30->unk48 = 0;
         (*arg1)->unk30->unk49 = 0xFE;
         (*arg1)->unk30->unk4A = 0xFF;
         (*arg1)->unk30->unk4B = 0;
-        arg0->unk74 = func_8012C97C(0x39E, 6);
+        arg0->unk74 = kindGetAddr(0x39E, 6);
         arg0->unk84 = 0;
         arg0->unk86 = 0;
         arg0->unk88 = 0;

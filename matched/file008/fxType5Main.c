@@ -18,8 +18,8 @@ typedef struct fxType5Main_StructArg {
     s16 s92;
     f32 f94;
 } fxType5Main_StructArg;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void gobjDestroy(void *);
 void fxType5Main(fxType5Main_StructArg *arg0, fxType5Main_StructB **arg1) {
     arg0->b90 -= (6.888888888888889);
@@ -31,8 +31,8 @@ void fxType5Main(fxType5Main_StructArg *arg0, fxType5Main_StructB **arg1) {
     if (arg0->s92 < 0x169) {
         arg0->s92 = arg0->s92 - 0x168;
     }
-    (*arg1)->p30->f18 += arg0->f94 * ((0.3) + 0.5 * func_8001EAD0((s16)(arg0->s92 / (0.0439453125))));
-    (*arg1)->p30->f1C += arg0->f94 * ((0.3) + 0.5 * func_8001EB64((s16)(arg0->s92 / (0.0439453125))));
+    (*arg1)->p30->f18 += arg0->f94 * ((0.3) + 0.5 * mathSinTbl13((s16)(arg0->s92 / (0.0439453125))));
+    (*arg1)->p30->f1C += arg0->f94 * ((0.3) + 0.5 * mathCosTbl13((s16)(arg0->s92 / (0.0439453125))));
     if (arg0->b90 < (6.888888888888889)) {
         gobjDestroy(arg0);
     }

@@ -6,7 +6,7 @@ struct battleCmdCButtonMenu_Struct {
 };
 
 extern void dobjListSetVisible(s32, s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void dobjListDestroy(s32);
 extern void itemMenuSetProcDelayed(void *, void *, s32, s32);
 extern void battleSetOutsideItemScreen(s32);
@@ -39,7 +39,7 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
     dobjListSetVisible(arg0->unk24, 1);
     a = sp23;
     if ((a != 0) && (battleCmdCButtonLevelTest(a) != 0)) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         if (D_802408A0 == 0) {
             if (battleCmdOtherFlag19Set(arg0) != 0) {
                 if (sp23 == 3) {

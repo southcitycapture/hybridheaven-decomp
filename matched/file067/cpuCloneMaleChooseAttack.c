@@ -25,7 +25,7 @@ typedef struct cpuCloneMaleChooseAttack_StructC {
     s32 v30;
 } cpuCloneMaleChooseAttack_StructC;
 
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -36,7 +36,7 @@ void cpuCloneMaleChooseAttack(cpuCloneMaleChooseAttack_StructA *a, cpuCloneMaleC
         a->vA0 = a->vA0 - 1;
         a->v9A = 0x20;
     } else if (((u32)(c->v30 << 11) >> 30) != 0) {
-        func_80229404(b);
+        battleCpuPickTechByFacing(b);
         a->v9A = 8;
     } else if (a->v92 == 0) {
         b->v2D8 = 0;

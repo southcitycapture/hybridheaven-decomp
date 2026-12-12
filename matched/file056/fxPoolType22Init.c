@@ -15,12 +15,12 @@ void fxPoolType22Init(struct fxPoolType22Init_Arg0 *arg0, struct fxPoolType6Init
     struct fxPoolType6Init_Struct16 sp30;
     f32 t;
 
-    sp30 = D_80164F40;
+    sp30 = gSdataModelDobjDesc;
     sp30.b = 0x80000300;
     dobjCreate(arg0, &sp30);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 4);
-    func_8012D814(arg0, 1, 1, 1.0f, 0);
+    objSetDobjKindModel(arg0, 0, 3, 4);
+    objTexAnimStartRoot(arg0, 1, 1, 1.0f, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80388E98 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

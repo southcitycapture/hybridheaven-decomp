@@ -13,7 +13,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 void D_8038BD88(f32, f32, f32);
 s32 demoTimeElapsed(u64 time);
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
@@ -44,12 +44,12 @@ s32 demo00Cut3Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
     }
     if (demoTimeElapsed(0x2F4D60) != 0) {
         t = (f64)(f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 3.1) / (6.1 - 3.1);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = LERP(t, 19.7, 16.1);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = LERP(t, 4.2, 5.0);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = LERP(t, 8.2, -6.5);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = LERP(t, -3.4, -3.4);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = LERP(t, 14.4, 14.4);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = LERP(t, 1.9, 1.9);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = LERP(t, 19.7, 16.1);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = LERP(t, 4.2, 5.0);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = LERP(t, 8.2, -6.5);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = LERP(t, -3.4, -3.4);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = LERP(t, 14.4, 14.4);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = LERP(t, 1.9, 1.9);
         return 0;
     }
     if (demoTimeElapsed(0x2DC6C0) != 0) {

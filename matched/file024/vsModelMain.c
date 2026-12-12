@@ -3,14 +3,14 @@ extern u8 D_80089474[];
 extern u8 D_801CCC40[];
 extern u8 D_801CCCA8[];
 extern f32 D_801CCF68[][3];
-typedef struct func_801C659C_Arg20 {
+typedef struct obj170Init_Arg20 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801C659C_Arg20;
-extern func_801C659C_Arg20 D_801CD114;
+} obj170Init_Arg20;
+extern obj170Init_Arg20 D_801CD114;
 extern s8 D_801CFDA6[];
 extern u8 D_801CFDA8[];
 extern u16 D_801CFDAC[];
@@ -19,12 +19,12 @@ extern void (*D_801CCB04)(void *, s32, u8);
 extern void *gobjCreateChild(s32, void *);
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *, void *);
-extern void func_80020744(s32);
-typedef struct func_801C659C_Ret {
+extern void sndPlay2(s32);
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
+} obj170Init_Ret;
+extern obj170Init_Ret *objCreate(s32, obj170Init_Arg20, s32);
 extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 extern void gobjOverrideDobjDls(void *, s32);
 s32 vsFlagD0CCIsSet(void);
@@ -35,9 +35,9 @@ extern const u8 D_801CF340[];
 extern const u8 D_801CF348[];
 extern u8 D_801CD128[];
 extern s32 D_801BBC2C;
-extern u8 func_80127014[];
+extern u8 objCommonHumanDestruct[];
 extern s32 battleModeGetCreatureName(u16);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
 typedef struct vsModelMain_Obj {
     u8 pad0[8];
@@ -66,7 +66,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
     s16 w;
     s32 t;
     u8 *p;
-    func_801C659C_Ret *r;
+    obj170Init_Ret *r;
     void *q;
 
     L.sp46 = *(u16 *)(D_80089474 + arg0->unk90 * 32 + 0xC);
@@ -74,9 +74,9 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
     if (vsSelectBothConfirmed() == 0) {
         t = battleModeGetCreatureName(D_801CFDAC[arg0->unk90]);
         if (D_801CFDA6[arg0->unk90] == 1) {
-            func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF340, 0xDD, t);
+            msgPrintf(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF340, 0xDD, t);
         } else {
-            func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF348, 0x78, t);
+            msgPrintf(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF348, 0x78, t);
         }
     }
     if (D_801CFDA6[arg0->unk90] == 1 && vsFlagD0CCIsSet() == 0) {
@@ -101,8 +101,8 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
         }
     }
     if (L.sp45 != 0) {
-        func_80020744(0x300);
-        r = func_8012C4D0(D_801BBC2C, D_801CD114, 3);
+        sndPlay2(0x300);
+        r = objCreate(D_801BBC2C, D_801CD114, 3);
         if (r != NULL) {
             r->unk90 = arg0->unk90;
         }
@@ -110,7 +110,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
             arg0->unk24[0x22] = 0;
             gobjDestroy(arg0->unk8);
         }
-        gobjSetMidProc(arg0, func_80127014);
+        gobjSetMidProc(arg0, objCommonHumanDestruct);
         return;
     }
     if (vsSelectTakenByOther(arg0->unk90) != 0) {

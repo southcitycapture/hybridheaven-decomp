@@ -33,12 +33,12 @@ void cpuMiGoaChooseDefense(struct cpuMiGoaChooseDefense_StructObj *arg0, struct 
     s32 angle;
     s32 nstate = 2;
 
-    if (arg1 == (struct cpuMiGoaChooseDefense_StructObj *)((u8 *)&D_801BBBF0 + 0x44C)) {
+    if (arg1 == (struct cpuMiGoaChooseDefense_StructObj *)((u8 *)&gGameWork + 0x44C)) {
         other = (struct cpuMiGoaChooseDefense_StructObj *)D_801BC3D8;
     } else {
         other = (struct cpuMiGoaChooseDefense_StructObj *)D_801BC03C;
     }
-    angle = (s16)((*(((struct cpuMiGoaChooseDefense_StructGlobal *)&D_801BBBF0)->link))->link->link->angle - ((struct cpuMiGoaChooseDefense_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
+    angle = (s16)((*(((struct cpuMiGoaChooseDefense_StructGlobal *)&gGameWork)->link))->link->link->angle - ((struct cpuMiGoaChooseDefense_StructGlobal *)&gGameWork)->angle) & 0x1FFF;
     if (angle < 0x400 || angle >= 0x1801) {
         arg1->flag = 1;
         arg0->state = 3;

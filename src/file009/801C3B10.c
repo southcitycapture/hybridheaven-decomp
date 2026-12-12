@@ -4,7 +4,7 @@
 
 extern s16 D_801BBD7E;
 
-void func_801C3B10(s32 arg0) {
+void playerSetScriptState(s32 arg0) {
     s32 *p;
     p = &arg0;
     D_801BBD7E = *p;
@@ -12,13 +12,13 @@ void func_801C3B10(s32 arg0) {
 
 
 
-u16 func_801C3B20(void) {
+u16 playerGetScriptState(void) {
     return D_801BBD7E;
 }
 
 
 
-void func_801C3B2C(u16 arg0) {
+void playerSetScriptMode(u16 arg0) {
     (&D_801BBD7E)[1] = arg0;
 }
 
@@ -26,7 +26,7 @@ void func_801C3B2C(u16 arg0) {
 
 extern u16 D_801BBD80;
 
-u16 func_801C3B3C(void) {
+u16 playerGetScriptMode(void) {
     return D_801BBD80;
 }
 
@@ -43,25 +43,25 @@ s32 playerSetReport(s32 arg0) {
     return 1;
 }
 
-struct func_801C3D90_StructB {
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
+extern struct playerIsReady_StructA gGameWork;
 
 
-struct func_801C3B5C_Struct {
+struct playerTakeReport_Struct {
     u8 pad[0x1A4];
     u16 unk1A4;
 };
 
-u16 func_801C3B5C(void) {
-    struct func_801C3B5C_Struct *s = (struct func_801C3B5C_Struct *)&D_801BBBF0;
+u16 playerTakeReport(void) {
+    struct playerTakeReport_Struct *s = (struct playerTakeReport_Struct *)&gGameWork;
     u16 value;
 
     value = s->unk1A4;
@@ -77,7 +77,7 @@ void playerClearReport(void) {
 
 extern s32 D_801BBD98;
 
-void func_801C3B7C(s32 arg0) {
+void playerSetContactObj(s32 arg0) {
     D_801BBD98 = arg0;
 }
 
@@ -120,73 +120,73 @@ u16 playerGetAct(void) {
 }
 
 
-void func_801C3BC8(void) {
+void playerProbeMaskSave(void) {
     u32 base;
 
-    base = (u32) &D_801BBBF0;
+    base = (u32) &gGameWork;
     if (*(s32 *) (base + 0x1E4) == 0) {
         *(s32 *) (base + 0x1E4) = *(s32 *) (*(u32 *) (base + 0xDC) + 0x54);
     }
 }
 
-#define func_801C4A5C func_801C4A5C__playerProbeMaskRestore
+#define playerProbeSetPoints playerProbeSetPoints__playerProbeMaskRestore
 
-extern void func_801C4A5C(void *, s32);
+extern void playerProbeSetPoints(void *, s32);
 
 void playerProbeMaskRestore(void) {
     s32 val;
 
-    val = *(s32 *) ((u8 *) &D_801BBBF0 + 0x1E4);
+    val = *(s32 *) ((u8 *) &gGameWork + 0x1E4);
     if (val != 0) {
-        *(s32 *) (*(u8 **) ((u8 *) &D_801BBBF0 + 0xDC) + 0x54) = val;
-        func_801C4A5C(*(void **) ((u8 *) &D_801BBBF0 + 0xDC), 0);
-        *(s32 *) ((u8 *) &D_801BBBF0 + 0x1E4) = 0;
+        *(s32 *) (*(u8 **) ((u8 *) &gGameWork + 0xDC) + 0x54) = val;
+        playerProbeSetPoints(*(void **) ((u8 *) &gGameWork + 0xDC), 0);
+        *(s32 *) ((u8 *) &gGameWork + 0x1E4) = 0;
     }
 }
-#undef func_801C4A5C
+#undef playerProbeSetPoints
 
 
-void func_801C3C3C(s32 arg0) {
-    if (*(s32 *)((u8 *)&D_801BBBF0 + 0x1E4) != 0) {
-        *(s32 *)((u8 *)*(void **)((u8 *)&D_801BBBF0 + 0xDC) + 0x54) = arg0;
+void playerProbeMaskSetIfSaved(s32 arg0) {
+    if (*(s32 *)((u8 *)&gGameWork + 0x1E4) != 0) {
+        *(s32 *)((u8 *)*(void **)((u8 *)&gGameWork + 0xDC) + 0x54) = arg0;
     }
 }
 
 
 extern f32 func_8002FC20(f32);
 
-struct func_801C3C60_Vec {
+struct objApplySharedDeltaWithin_Vec {
     u8 pad[0x438];
     f32 unk438;
     f32 unk43C;
     f32 unk440;
 };
 
-struct func_801C3C60_Node {
+struct objApplySharedDeltaWithin_Node {
     u8 pad[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
 };
 
-struct func_801C3C60_Mid {
+struct objApplySharedDeltaWithin_Mid {
     u8 pad[0x2C];
-    struct func_801C3C60_Node *unk2C;
+    struct objApplySharedDeltaWithin_Node *unk2C;
 };
 
-struct func_801C3C60_Actor {
+struct objApplySharedDeltaWithin_Actor {
     u8 pad[0x24];
-    struct func_801C3C60_Mid *unk24;
+    struct objApplySharedDeltaWithin_Mid *unk24;
 };
 
-s32 func_801C3C60(struct func_801C3C60_Actor *arg0, f32 arg1) {
+s32 objApplySharedDeltaWithin(struct objApplySharedDeltaWithin_Actor *arg0, f32 arg1) {
     f32 temp_fv1;
     f32 temp_fa1;
     f32 temp_ft4;
 
-    temp_fv1 = ((struct func_801C3C60_Vec *) &D_801BBBF0)->unk438;
-    temp_fa1 = ((struct func_801C3C60_Vec *) &D_801BBBF0)->unk43C;
-    temp_ft4 = ((struct func_801C3C60_Vec *) &D_801BBBF0)->unk440;
+    temp_fv1 = ((struct objApplySharedDeltaWithin_Vec *) &gGameWork)->unk438;
+    temp_fa1 = ((struct objApplySharedDeltaWithin_Vec *) &gGameWork)->unk43C;
+    temp_ft4 = ((struct objApplySharedDeltaWithin_Vec *) &gGameWork)->unk440;
     if (func_8002FC20((temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1) + (temp_ft4 * temp_ft4)) <= arg1) {
         arg0->unk24->unk2C->unk4 = arg0->unk24->unk2C->unk4 + temp_fv1;
         arg0->unk24->unk2C->unk8 = arg0->unk24->unk2C->unk8 + temp_fa1;
@@ -208,7 +208,7 @@ struct objAngleToPlayer2_Obj {
 };
 extern struct objAngleToPlayer2_Obj *D_801BBCD0;
 
-s32 func_801C3D20(f32 arg0, f32 arg1, f32 arg2) {
+s32 playerIsNear(f32 arg0, f32 arg1, f32 arg2) {
     struct objAngleToPlayer2_Vec *temp_v0;
     f32 temp_fv0;
     f32 temp_fv1;
@@ -222,32 +222,32 @@ s32 func_801C3D20(f32 arg0, f32 arg1, f32 arg2) {
     return 0;
 }
 
-#define D_801BBBF0 D_801BBBF0__func_801C3D90
-#define func_801C3D90_StructA func_801C3D90_StructA__func_801C3D90
-#define func_801C3D90_StructB func_801C3D90_StructB__func_801C3D90
+#define gGameWork gGameWork__playerIsReady
+#define playerIsReady_StructA playerIsReady_StructA__playerIsReady
+#define playerIsReady_StructB playerIsReady_StructB__playerIsReady
 
-struct func_801C3D90_StructB {
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
 
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
 
-extern struct func_801C3D90_StructA D_801BBBF0;
+extern struct playerIsReady_StructA gGameWork;
 
-s32 func_801C3D90(void) {
-    if ((D_801BBBF0.unkE0 != 0) && (D_801BBBF0.unkDC->unk63 != 0)) {
+s32 playerIsReady(void) {
+    if ((gGameWork.unkE0 != 0) && (gGameWork.unkDC->unk63 != 0)) {
         return 1;
     }
     return 0;
 }
-#undef D_801BBBF0
-#undef func_801C3D90_StructA
-#undef func_801C3D90_StructB
+#undef gGameWork
+#undef playerIsReady_StructA
+#undef playerIsReady_StructB
 
 /* Readonly diagnostics, formerly D_801E29D0.s. */
 const u8 D_801E29D0[0x16C] =
@@ -261,7 +261,7 @@ const u8 D_801E29D0[0x16C] =
     "\245\327\245\354\245\244\245\344\241\274\305\366\244\277\244\352\310\275\304\352\260\314\303\326\244\362\300\337\304\352\244\267\244\336\244\267\244\277\n\000"
     "\245\327\245\354\245\244\245\344\241\274\305\366\244\277\244\352\310\275\304\352\260\314\303\326\244\362\302\340\310\362\244\267\244\306\244\244\244\312\244\244\244\316\244\307\300\337\304\352\244\267\244\336\244\273\244\363\n\000\000";
 
-/* Readonly diagnostics, formerly _ro_func_801C3DC8.s. */
+/* Readonly diagnostics, formerly _ro_playerDemoCamApproach.s. */
 const u8 D_801E2B3C[0x44] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_demo_sub.c\000";
 const u8 D_801E2B80[0x44] =
@@ -269,25 +269,25 @@ const u8 D_801E2B80[0x44] =
 
 extern const u8 D_801E2B3C[];
 extern const u8 D_801E2B80[];
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 #ifdef D
 #define N (D_801BBCD8->n)
 #else
-struct func_801C3DC8_Node {
+struct playerDemoCamApproach_Node {
     u8 pad0[0x30];
     f32 u30, u34, u38, u3C, u40, u44;
 };
-struct func_801C3DC8_Struct {
+struct playerDemoCamApproach_Struct {
     u8 pad0[0x2C];
-    struct func_801C3DC8_Node *n;
+    struct playerDemoCamApproach_Node *n;
 };
-extern struct func_801C4058_Struct *D_801BBCD8;
-#define N (((struct func_801C3DC8_Struct *)D_801BBCD8)->n)
+extern struct playerDemoCamOrbit_Struct *D_801BBCD8;
+#define N (((struct playerDemoCamApproach_Struct *)D_801BBCD8)->n)
 #endif
 
-s32 func_801C3DC8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8) {
-    func_8011AAF4(D_801E2B3C, 0x18C, arg0, 0, 1, 0.0f,
+s32 playerDemoCamApproach(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8) {
+    camera_changeEX(D_801E2B3C, 0x18C, arg0, 0, 1, 0.0f,
         N->u30 + ((arg1 - N->u30) * arg7),
         N->u34 + ((arg2 - N->u34) * arg7),
         N->u38 + ((arg3 - N->u38) * arg7), 0.0f,
@@ -295,36 +295,36 @@ s32 func_801C3DC8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         N->u40 + ((arg5 - N->u40) * arg7),
         N->u44 + ((arg6 - N->u44) * arg7), 0.0f, arg8, -1, -1);
     if (((s32) ((f64) (arg1 - N->u30) * 0.5) == 0) && ((s32) ((f64) (arg2 - N->u34) * 0.5) == 0) && ((s32) ((f64) (arg3 - N->u38) * 0.5) == 0) && ((s32) ((f64) (arg4 - N->u3C) * 0.5) == 0) && ((s32) ((f64) (arg5 - N->u40) * 0.5) == 0) && ((s32) ((f64) (arg6 - N->u44) * 0.5) == 0)) {
-        func_8011AAF4(D_801E2B80, 0x194, arg0, 0, 1, 0.0f, arg1, arg2, arg3, 0.0f, arg4, arg5, arg6, 0.0f, arg8, -1, -1);
+        camera_changeEX(D_801E2B80, 0x194, arg0, 0, 1, 0.0f, arg1, arg2, arg3, 0.0f, arg4, arg5, arg6, 0.0f, arg8, -1, -1);
         return 0;
     }
     return 1;
 }
 #undef N
 
-/* Readonly diagnostics, formerly _ro_func_801C4058.s. */
+/* Readonly diagnostics, formerly _ro_playerDemoCamOrbit.s. */
 const u8 D_801E2BC4[0x44] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_demo_sub.c\000";
 
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
 extern const u8 D_801E2BC4[];
 extern s16 D_8001EF38(f32, f32);
-struct func_801C4058_Struct {
+struct playerDemoCamOrbit_Struct {
     u8 pad0[0x2C];
-    struct func_801C4058_Node *n;
+    struct playerDemoCamOrbit_Node *n;
 };
-struct func_801C4058_Node {
+struct playerDemoCamOrbit_Node {
     u8 pad0[0x30];
     f32 u30, u34, u38, u3C, u40, u44;
 };
 
-void func_801C4058(s32 arg0, f32 arg1, f32 arg2, s16 arg3) {
+void playerDemoCamOrbit(s32 arg0, f32 arg1, f32 arg2, s16 arg3) {
     u16 angle;
     f32 dx, dz, d;
     s32 b;
     f32 c;
-    struct func_801C4058_Node *n;
+    struct playerDemoCamOrbit_Node *n;
     s16 a;
     f32 s;
 
@@ -335,12 +335,12 @@ void func_801C4058(s32 arg0, f32 arg1, f32 arg2, s16 arg3) {
     angle = a & 0x1FFF;
     d = func_8002FC20(dx * dx + dz * dz) + arg2;
     b = (s16)angle;
-    s = func_8001EAD0(b);
-    c = func_8001EB64(b);
-    func_8011AAF4(D_801E2BC4, 0x1B6, arg0, 0, 1, 0.0f, s * d + D_801BBCD8->n->u3C, D_801BBCD8->n->u34 + arg1, c * d + D_801BBCD8->n->u44, 0.0f, D_801BBCD8->n->u3C, D_801BBCD8->n->u40, D_801BBCD8->n->u44, 0.0f, 35.0f, -1, -1);
+    s = mathSinTbl13(b);
+    c = mathCosTbl13(b);
+    camera_changeEX(D_801E2BC4, 0x1B6, arg0, 0, 1, 0.0f, s * d + D_801BBCD8->n->u3C, D_801BBCD8->n->u34 + arg1, c * d + D_801BBCD8->n->u44, 0.0f, D_801BBCD8->n->u3C, D_801BBCD8->n->u40, D_801BBCD8->n->u44, 0.0f, 35.0f, -1, -1);
 }
 
-/* Readonly diagnostics, formerly _ro_func_801C419C.s. */
+/* Readonly diagnostics, formerly _ro_playerDemoCamOrbitFov.s. */
 const u8 D_801E2C08[0x1C0] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_demo_sub.c\000\000"
     "\000\000\000\000"
@@ -356,26 +356,26 @@ const u8 D_801E2C08[0x1C0] =
     "\244\242\244\267\244\310\244\242\244\277\244\336\244\254\244\304\244\303\244\253\244\250\244\306\244\333\244\325\244\257\244\307\244\255\244\336\244\273\244\363\241\243\n\000"
     "\244\265\244\346\244\246\244\254\244\304\244\303\244\253\244\250\244\306\244\333\244\325\244\257\244\307\244\255\244\336\244\273\244\363\241\243\n\000\000";
 
-#define D_801BBCD8 D_801BBCD8__func_801C419C
-#define func_801C4058_Node func_801C4058_Node__func_801C419C
-#define func_801C4058_Struct func_801C4058_Struct__func_801C419C
-struct func_801C4058_Struct {
+#define D_801BBCD8 D_801BBCD8__playerDemoCamOrbitFov
+#define playerDemoCamOrbit_Node playerDemoCamOrbit_Node__playerDemoCamOrbitFov
+#define playerDemoCamOrbit_Struct playerDemoCamOrbit_Struct__playerDemoCamOrbitFov
+struct playerDemoCamOrbit_Struct {
     u8 pad0[0x2C];
-    struct func_801C4058_Node *n;
+    struct playerDemoCamOrbit_Node *n;
 };
-struct func_801C4058_Node {
+struct playerDemoCamOrbit_Node {
     u8 pad0[0x30];
     f32 u30, u34, u38, u3C, u40, u44;
 };
-extern struct func_801C4058_Struct *D_801BBCD8;
+extern struct playerDemoCamOrbit_Struct *D_801BBCD8;
 extern const u8 D_801E2C08[];
 
-void func_801C419C(s32 arg0, f32 arg1, f32 arg2, s16 arg3, f32 arg4) {
+void playerDemoCamOrbitFov(s32 arg0, f32 arg1, f32 arg2, s16 arg3, f32 arg4) {
     s16 a;
     f32 dx, dz, d;
     s32 b;
     f32 c;
-    struct func_801C4058_Node *n;
+    struct playerDemoCamOrbit_Node *n;
     f32 sq;
     f32 s;
 
@@ -387,17 +387,17 @@ void func_801C419C(s32 arg0, f32 arg1, f32 arg2, s16 arg3, f32 arg4) {
     sq = dx * dx + dz * dz;
     d = func_8002FC20(sq) + arg2;
     b = a;
-    s = func_8001EAD0((s16)b);
-    c = func_8001EB64((s16)b);
-    func_8011AAF4(D_801E2C08, 0x1D5, arg0, 0, 1, 0.0f, s * d + D_801BBCD8->n->u3C, D_801BBCD8->n->u34 + arg1, c * d + D_801BBCD8->n->u44, 0.0f, D_801BBCD8->n->u3C, D_801BBCD8->n->u40, D_801BBCD8->n->u44, 0.0f, arg4, -1, -1);
+    s = mathSinTbl13((s16)b);
+    c = mathCosTbl13((s16)b);
+    camera_changeEX(D_801E2C08, 0x1D5, arg0, 0, 1, 0.0f, s * d + D_801BBCD8->n->u3C, D_801BBCD8->n->u34 + arg1, c * d + D_801BBCD8->n->u44, 0.0f, D_801BBCD8->n->u3C, D_801BBCD8->n->u40, D_801BBCD8->n->u44, 0.0f, arg4, -1, -1);
 }
 #undef D_801BBCD8
-#undef func_801C4058_Node
-#undef func_801C4058_Struct
+#undef playerDemoCamOrbit_Node
+#undef playerDemoCamOrbit_Struct
 
-#define stepTowardF32 stepTowardF32__func_801C42DC
+#define stepTowardF32 stepTowardF32__roomLightFogStepTo
 
-typedef struct func_801C42DC_Struct {
+typedef struct roomLightFogStepTo_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
     f32 unk2A0;
@@ -422,14 +422,14 @@ typedef struct func_801C42DC_Struct {
     u8 unkF33;
     u8 unkF34;
     u8 unkF35;
-} func_801C42DC_Struct;
+} roomLightFogStepTo_Struct;
 
 extern s32 D_801C4700(s32, s32, u32);
 f32 stepTowardF32(f32 arg0, f32 arg1, f32 arg2);
 
-#define D (*(func_801C42DC_Struct *)&D_801BBBF0)
+#define D (*(roomLightFogStepTo_Struct *)&gGameWork)
 
-s32 func_801C42DC(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, s8 arg6, s8 arg7, s8 arg8, u8 arg9, u8 arg10, u8 arg11, s8 arg12, s8 arg13, s8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, f32 arg19, f32 arg20, u8 arg21, f32 arg22) {
+s32 roomLightFogStepTo(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, s8 arg6, s8 arg7, s8 arg8, u8 arg9, u8 arg10, u8 arg11, s8 arg12, s8 arg13, s8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, f32 arg19, f32 arg20, u8 arg21, f32 arg22) {
     D.unkF20 = D_801C4700(D.unkF20, arg0, arg21);
     D.unkF21 = D_801C4700(D.unkF21, arg1, arg21);
     D.unkF22 = D_801C4700(D.unkF22, arg2, arg21);
@@ -504,9 +504,9 @@ f32 stepTowardF32(f32 arg0, f32 arg1, f32 arg2) {
 }
 
 #define D_801BBCD0 D_801BBCD0__objIsNearPlayerXZ
-#define func_801C3C60_Actor func_801C3C60_Actor__objIsNearPlayerXZ
-#define func_801C3C60_Mid func_801C3C60_Mid__objIsNearPlayerXZ
-#define func_801C3C60_Node func_801C3C60_Node__objIsNearPlayerXZ
+#define objApplySharedDeltaWithin_Actor objApplySharedDeltaWithin_Actor__objIsNearPlayerXZ
+#define objApplySharedDeltaWithin_Mid objApplySharedDeltaWithin_Mid__objIsNearPlayerXZ
+#define objApplySharedDeltaWithin_Node objApplySharedDeltaWithin_Node__objIsNearPlayerXZ
 #define objAngleToPlayer2_Obj objAngleToPlayer2_Obj__objIsNearPlayerXZ
 #define objAngleToPlayer2_Vec objAngleToPlayer2_Vec__objIsNearPlayerXZ
 struct objAngleToPlayer2_Vec {
@@ -520,23 +520,23 @@ struct objAngleToPlayer2_Obj {
     struct objAngleToPlayer2_Vec *vec;
 };
 extern struct objAngleToPlayer2_Obj *D_801BBCD0;
-struct func_801C3C60_Node {
+struct objApplySharedDeltaWithin_Node {
     u8 pad[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
 };
-struct func_801C3C60_Mid {
+struct objApplySharedDeltaWithin_Mid {
     u8 pad[0x2C];
-    struct func_801C3C60_Node *unk2C;
+    struct objApplySharedDeltaWithin_Node *unk2C;
 };
-struct func_801C3C60_Actor {
+struct objApplySharedDeltaWithin_Actor {
     u8 pad[0x24];
-    struct func_801C3C60_Mid *unk24;
+    struct objApplySharedDeltaWithin_Mid *unk24;
 };
 
 
-s32 objIsNearPlayerXZ(struct func_801C3C60_Actor *arg0, f32 arg1) {
+s32 objIsNearPlayerXZ(struct objApplySharedDeltaWithin_Actor *arg0, f32 arg1) {
     f32 d;
 
     d = ((arg0->unk24->unk2C->unk4 - D_801BBCD0->vec->x) * (arg0->unk24->unk2C->unk4 - D_801BBCD0->vec->x)) +
@@ -547,9 +547,9 @@ s32 objIsNearPlayerXZ(struct func_801C3C60_Actor *arg0, f32 arg1) {
     return 0;
 }
 #undef D_801BBCD0
-#undef func_801C3C60_Actor
-#undef func_801C3C60_Mid
-#undef func_801C3C60_Node
+#undef objApplySharedDeltaWithin_Actor
+#undef objApplySharedDeltaWithin_Mid
+#undef objApplySharedDeltaWithin_Node
 #undef objAngleToPlayer2_Obj
 #undef objAngleToPlayer2_Vec
 
@@ -561,7 +561,7 @@ struct objAngleToPlayer2_Arg {
     struct objAngleToPlayer2_Obj *obj;
 };
 
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 
 void objAngleToPlayer2(struct objAngleToPlayer2_Arg *arg0) {
     struct objAngleToPlayer2_Vec *a;
@@ -569,7 +569,7 @@ void objAngleToPlayer2(struct objAngleToPlayer2_Arg *arg0) {
 
     a = D_801BBCD0->vec;
     b = arg0->obj->vec;
-    func_8001EF38(a->x - b->x, a->y - b->y);
+    mathAtan2Tbl13(a->x - b->x, a->y - b->y);
 }
 
 
@@ -615,14 +615,14 @@ s32 objTurnToAngle2(objTurnToAngle2_StructA *arg0, s16 arg1, s16 arg2) {
 }
 
 
-struct func_801C4908_B { u8 pad0[4]; f32 x; u8 pad1[4]; f32 z; u8 pad2[2]; s16 unk12; };
-struct func_801C4908_M { u8 pad[0x2C]; struct func_801C4908_B *b; };
-struct func_801C4908_A { u8 pad[0x24]; struct func_801C4908_M *m; };
+struct objTurnToPoint2_B { u8 pad0[4]; f32 x; u8 pad1[4]; f32 z; u8 pad2[2]; s16 unk12; };
+struct objTurnToPoint2_M { u8 pad[0x2C]; struct objTurnToPoint2_B *b; };
+struct objTurnToPoint2_A { u8 pad[0x24]; struct objTurnToPoint2_M *m; };
 
-s32 func_801C4908(struct func_801C4908_A *arg0, f32 arg1, f32 arg2, s16 arg3) {
+s32 objTurnToPoint2(struct objTurnToPoint2_A *arg0, f32 arg1, f32 arg2, s16 arg3) {
     s16 v0;
     s16 a0;
-    struct func_801C4908_B *b;
+    struct objTurnToPoint2_B *b;
 
     b = arg0->m->b;
     v0 = D_8001EF38(arg1 - b->x, arg2 - b->z);
@@ -649,57 +649,57 @@ s32 func_801C4908(struct func_801C4908_A *arg0, f32 arg1, f32 arg2, s16 arg3) {
     return 2;
 }
 
-#define D_801BBBF0 D_801BBBF0__func_801C4A5C
-#define func_801C3D90_StructA func_801C3D90_StructA__func_801C4A5C
-#define func_801C3D90_StructB func_801C3D90_StructB__func_801C4A5C
-struct func_801C3D90_StructB {
+#define gGameWork gGameWork__playerProbeSetPoints
+#define playerIsReady_StructA playerIsReady_StructA__playerProbeSetPoints
+#define playerIsReady_StructB playerIsReady_StructB__playerProbeSetPoints
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
+extern struct playerIsReady_StructA gGameWork;
 
 
-typedef struct func_801C4A5C_StructNode {
+typedef struct playerProbeSetPoints_StructNode {
     u8 pad[4]; f32 x, y, z; u8 pad10[2]; s16 angle;
-} func_801C4A5C_StructNode;
-typedef struct func_801C4A5C_StructMid {
-    u8 pad[0x2C]; func_801C4A5C_StructNode *a, *b;
-} func_801C4A5C_StructMid;
-typedef struct func_801C4A5C_StructActor {
-    u8 pad[0x24]; func_801C4A5C_StructMid *mid;
+} playerProbeSetPoints_StructNode;
+typedef struct playerProbeSetPoints_StructMid {
+    u8 pad[0x2C]; playerProbeSetPoints_StructNode *a, *b;
+} playerProbeSetPoints_StructMid;
+typedef struct playerProbeSetPoints_StructActor {
+    u8 pad[0x24]; playerProbeSetPoints_StructMid *mid;
     u8 pad28[0x24]; u8 width, height, depth; s8 offset;
     u8 pad50[4]; u32 flags;
-} func_801C4A5C_StructActor;
-typedef struct func_801C4A5C_StructGlobal {
-    u8 pad[0xE0]; func_801C4A5C_StructMid *mid;
+} playerProbeSetPoints_StructActor;
+typedef struct playerProbeSetPoints_StructGlobal {
+    u8 pad[0xE0]; playerProbeSetPoints_StructMid *mid;
     u8 padE4[0xD40 - 0xE4]; f32 x[16], y[16], z[16];
     u8 padE00[0xC0]; u32 flags; u8 padEC4[0x2C]; u16 state;
-} func_801C4A5C_StructGlobal;
-typedef struct func_801C4A5C_StructEntry { u16 flag, index; } func_801C4A5C_StructEntry;
-extern func_801C4A5C_StructEntry D_801E0B30[];
+} playerProbeSetPoints_StructGlobal;
+typedef struct playerProbeSetPoints_StructEntry { u16 flag, index; } playerProbeSetPoints_StructEntry;
+extern playerProbeSetPoints_StructEntry D_801E0B30[];
 extern u8 D_801E0B74;
 extern f32 D_801E4020[6];
 extern f32 D_801BC918[];
 
-#define g ((func_801C4A5C_StructGlobal *)&D_801BBBF0)
+#define g ((playerProbeSetPoints_StructGlobal *)&gGameWork)
 extern void mathRot2D(s16, f32 *, f32 *);
 
-#define act ((func_801C4A5C_StructActor *)arg0)
-void func_801C4A5C(void *arg0, s32 arg1)
+#define act ((playerProbeSetPoints_StructActor *)arg0)
+void playerProbeSetPoints(void *arg0, s32 arg1)
 {
     s8 i;
     f32 *px, *py, *pz;
-    func_801C4A5C_StructMid *mid;
+    playerProbeSetPoints_StructMid *mid;
     s16 *angle;
-    func_801C4A5C_StructNode *node;
+    playerProbeSetPoints_StructNode *node;
     f32 dx, dy, dz;
     f32 *outx, *outy, *outz;
-    func_801C4A5C_StructEntry *entry;
+    playerProbeSetPoints_StructEntry *entry;
     u32 flag;
 
     g->flags = act->flags;
@@ -880,49 +880,49 @@ void func_801C4A5C(void *arg0, s32 arg1)
         entry++;
     }
 }
-#undef D_801BBBF0
-#undef func_801C3D90_StructA
-#undef func_801C3D90_StructB
+#undef gGameWork
+#undef playerIsReady_StructA
+#undef playerIsReady_StructB
 
 
 extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 
-s32 func_801C5A1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 playerColLineTest(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     if (colLineTestBattle(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
     return 0;
 }
 
-#define D_801BBBF0 D_801BBBF0__playerProbeTestAll_431a40b2
+#define gGameWork gGameWork__playerProbeTestAll_431a40b2
 #define D_801E0B30 D_801E0B30__playerProbeTestAll_431a40b2
-#define func_801C3B20 func_801C3B20__playerProbeTestAll_431a40b2
+#define playerGetScriptState playerGetScriptState__playerProbeTestAll_431a40b2
 #define playerSetReport playerSetReport__playerProbeTestAll_431a40b2
-#define func_801C3B7C func_801C3B7C__playerProbeTestAll_431a40b2
-#define func_801C3D90_StructA func_801C3D90_StructA__playerProbeTestAll_431a40b2
-#define func_801C3D90_StructB func_801C3D90_StructB__playerProbeTestAll_431a40b2
-#define func_801C4A5C_StructEntry func_801C4A5C_StructEntry__playerProbeTestAll_431a40b2
-#define func_801C5A1C func_801C5A1C__playerProbeTestAll_431a40b2
+#define playerSetContactObj playerSetContactObj__playerProbeTestAll_431a40b2
+#define playerIsReady_StructA playerIsReady_StructA__playerProbeTestAll_431a40b2
+#define playerIsReady_StructB playerIsReady_StructB__playerProbeTestAll_431a40b2
+#define playerProbeSetPoints_StructEntry playerProbeSetPoints_StructEntry__playerProbeTestAll_431a40b2
+#define playerColLineTest playerColLineTest__playerProbeTestAll_431a40b2
 #define playerCheckBodyClearance playerCheckBodyClearance__playerProbeTestAll_431a40b2
-struct func_801C3D90_StructB {
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
-typedef struct func_801C4A5C_StructEntry { u16 flag, index; } func_801C4A5C_StructEntry;
-extern func_801C4A5C_StructEntry D_801E0B30[];
-u16 func_801C3B20(void);
+extern struct playerIsReady_StructA gGameWork;
+typedef struct playerProbeSetPoints_StructEntry { u16 flag, index; } playerProbeSetPoints_StructEntry;
+extern playerProbeSetPoints_StructEntry D_801E0B30[];
+u16 playerGetScriptState(void);
 s32 playerSetReport(s32 arg0);
-void func_801C3B7C(s32 arg0);
-extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+void playerSetContactObj(s32 arg0);
+extern s32 playerColLineTest(f32, f32, f32, f32, f32, f32);
 s32 playerCheckBodyClearance(void);
 
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 extern u16 D_8017DC42;
 
 struct playerProbeTestAll_StructIn2 {
@@ -1009,10 +1009,10 @@ struct playerProbeTestAll_StructFlag {
     unsigned int index : 16;
 };
 
-#define H ((struct playerProbeTestAll_StructGlobal *)&D_801BBBF0)
-/* its own private alias of func_801C5A1C (6 float args), not playerCheckBodyClearance's */
-s32 func_801C5A1C__playerProbeTestAll(f32, f32, f32, f32, f32, f32);
-#define COLLISION func_801C5A1C__playerProbeTestAll
+#define H ((struct playerProbeTestAll_StructGlobal *)&gGameWork)
+/* its own private alias of playerColLineTest (6 float args), not playerCheckBodyClearance's */
+s32 playerColLineTest__playerProbeTestAll(f32, f32, f32, f32, f32, f32);
+#define COLLISION playerColLineTest__playerProbeTestAll
 #define SQRT_TWO(x, y) func_8002FC20(x)
 #define FABS(x) ((x) < 0.0f ? -(x) : (x))
 
@@ -1085,7 +1085,7 @@ u16 playerProbeTestAll(void *a0) {
                                 if ((s32) D_8017DC42 > 0) {
                                     t = s6->unk1C;
                                     if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                        func_801C3B7C(H->unk38C);
+                                        playerSetContactObj(H->unk38C);
                                         H->unkEF2 = (u16) (H->unkEF0 | 0x200);
                                         break;
                                     }
@@ -1114,7 +1114,7 @@ u16 playerProbeTestAll(void *a0) {
                                     if ((s32) D_8017DC42 > 0) {
                                         t = s6->unk1C;
                                         if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                            func_801C3B7C(H->unk38C);
+                                            playerSetContactObj(H->unk38C);
                                             H->unkEF2 = (u16) (H->unkEF0 | 0x200);
                                             H->unkEF0 = (u16) (H->unkEF0 | 1);
                                             break;
@@ -1126,9 +1126,9 @@ u16 playerProbeTestAll(void *a0) {
                                     H->unkEF0 = (u16) (H->unkEF0 | 0x8000);
                                     break;
                                 } else {
-                                    if ((H->unk35A == 0x13) && (func_801C3B20() == 0)) {
+                                    if ((H->unk35A == 0x13) && (playerGetScriptState() == 0)) {
                                         playerSetReport(1);
-                                        func_801C3B7C(H->unk38C);
+                                        playerSetContactObj(H->unk38C);
                                         arg0->unk40 = 0.0f;
                                         arg0->unk48 = 0.0f;
                                     }
@@ -1179,12 +1179,12 @@ u16 playerProbeTestAll(void *a0) {
                                     if ((H->unk368 != 0.0f) || (H->unk370 != 0.0f)) {
                                         H->unkEC4 |= *p;
                                     }
-                                    if (!(H->unkEF0 & 0x1000) && (t = s6->unk1C, (t != 0x0168004C)) && (t != 0x0168004F) && (t != 0x01680050) && (t != 0x0168002A) && (t != 0x01680053) && (t != 0x0168003A) && (t != 0x0168003B) && (t != 0x01680051) && (t != 0x01680052) && (H->unkEF8 == 0) && (func_80126944() != 1)) {
+                                    if (!(H->unkEF0 & 0x1000) && (t = s6->unk1C, (t != 0x0168004C)) && (t != 0x0168004F) && (t != 0x01680050) && (t != 0x0168002A) && (t != 0x01680053) && (t != 0x0168003A) && (t != 0x0168003B) && (t != 0x01680051) && (t != 0x01680052) && (H->unkEF8 == 0) && (battleIsActive() != 1)) {
                                         if (!(H->unkEF0 & 0x1000) && !(H->unkEF0 & 0x8000) && (H->unk35A == 0x1A)) {
                                             if ((s32) D_8017DC42 > 0) {
                                                 t = s6->unk1C;
                                                 if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                                    func_801C3B7C(H->unk38C);
+                                                    playerSetContactObj(H->unk38C);
                                                     H->unkEF2 = H->unkEF0;
                                                     break;
                                                 }
@@ -1196,16 +1196,16 @@ u16 playerProbeTestAll(void *a0) {
                                             break;
                                         } else if ((H->unk35A == 0xB) && (H->unkEC4 & 1)) {
                                             s1 = 0;
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
                                                 s1 = 1;
                                             }
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
                                                 s1 = (s1 + 2) & 0xFF;
                                             }
                                             if ((s1 != 1) && (s1 != 2) && (s1 == 3) && (H->unkEF5 == 0)) {
@@ -1215,16 +1215,16 @@ u16 playerProbeTestAll(void *a0) {
                                             }
                                         } else if ((H->unk35A == 0xC) && (H->unkEC4 & 1)) {
                                             s1 = 0;
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
                                                 s1 = 1;
                                             }
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
                                                 s1 = (s1 + 2) & 0xFF;
                                             }
                                             if ((s1 != 1) && (s1 != 2) && (s1 == 3) && (H->unkEF5 == 0)) {
@@ -1241,16 +1241,16 @@ u16 playerProbeTestAll(void *a0) {
                                         } else if ((H->unk35A == 0x1C) || (H->unk35A == 0x17)) {
                                             sp93 = H->unk35A;
                                             s1 = 0;
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
                                                 s1 = 1;
                                             }
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
                                                 s1 = (s1 + 2) & 0xFF;
                                             }
                                             if ((s1 != 1) && (s1 != 2) && (s1 == 3)) {
@@ -1270,17 +1270,17 @@ u16 playerProbeTestAll(void *a0) {
                                                 continue;
                                             }
                                         } else if ((H->unk35A == 6) && (H->unkEF5 == 0)) {
-                                            if (func_801C3B20() == 0) {
+                                            if (playerGetScriptState() == 0) {
                                                 playerSetReport(1);
-                                                func_801C3B7C(H->unk38C);
+                                                playerSetContactObj(H->unk38C);
                                                 arg0->unk40 = 0.0f;
                                                 arg0->unk48 = 0.0f;
                                                 continue;
                                             }
                                         } else if ((H->unk35A == 7) && (H->unkEF5 == 0)) {
-                                            if (func_801C3B20() == 0) {
+                                            if (playerGetScriptState() == 0) {
                                                 playerSetReport(2);
-                                                func_801C3B7C(H->unk38C);
+                                                playerSetContactObj(H->unk38C);
                                                 arg0->unk40 = 0.0f;
                                                 arg0->unk48 = 0.0f;
                                                 continue;
@@ -1317,7 +1317,7 @@ u16 playerProbeTestAll(void *a0) {
                                     if ((s32) D_8017DC42 > 0) {
                                         t = s6->unk1C;
                                         if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                            func_801C3B7C(H->unk38C);
+                                            playerSetContactObj(H->unk38C);
                                             H->unkEF2 = H->unkEF0;
                                             break;
                                         }
@@ -1464,19 +1464,19 @@ u16 playerProbeTestAll(void *a0) {
         *sp9C += fs5;
         *sp98 += spA8;
         *sp94 += fs4;
-        return ((struct playerProbeTestAll_StructResult *)&D_801BBBF0)->flags;
+        return ((struct playerProbeTestAll_StructResult *)&gGameWork)->flags;
     }
     return 0;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E0B30
-#undef func_801C3B20
+#undef playerGetScriptState
 #undef playerSetReport
-#undef func_801C3B7C
-#undef func_801C3D90_StructA
-#undef func_801C3D90_StructB
-#undef func_801C4A5C_StructEntry
-#undef func_801C5A1C
+#undef playerSetContactObj
+#undef playerIsReady_StructA
+#undef playerIsReady_StructB
+#undef playerProbeSetPoints_StructEntry
+#undef playerColLineTest
 #undef playerCheckBodyClearance
 
 #define playerProbeTestAll playerProbeTestAll__playerProbeCollide
@@ -1502,7 +1502,7 @@ extern u16 playerProbeTestAll(void *);
 struct playerProbeCollide_StructP { s32 a, b; };
 extern struct playerProbeCollide_StructP D_801E0B78;
 
-#define G ((struct playerProbeCollide_StructG *)&D_801BBBF0)
+#define G ((struct playerProbeCollide_StructG *)&gGameWork)
 
 void playerProbeCollide(struct playerProbeCollide_StructA *arg0) {
     Vec3f sp60[2];
@@ -1558,20 +1558,20 @@ void playerProbeCollide(struct playerProbeCollide_StructA *arg0) {
 }
 #undef playerProbeTestAll
 
-#define D_801BBBF0 D_801BBBF0__playerCheckBodyClearance
-#define func_801C3D90_StructA func_801C3D90_StructA__playerCheckBodyClearance
-#define func_801C3D90_StructB func_801C3D90_StructB__playerCheckBodyClearance
-#define func_801C5A1C func_801C5A1C__playerCheckBodyClearance
-struct func_801C3D90_StructB {
+#define gGameWork gGameWork__playerCheckBodyClearance
+#define playerIsReady_StructA playerIsReady_StructA__playerCheckBodyClearance
+#define playerIsReady_StructB playerIsReady_StructB__playerCheckBodyClearance
+#define playerColLineTest playerColLineTest__playerCheckBodyClearance
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
+extern struct playerIsReady_StructA gGameWork;
 
 
 typedef struct playerCheckBodyClearance_Node { u8 pad0[4]; f32 x, y, z; u8 pad10[2]; s16 angle; } playerCheckBodyClearance_Node;
@@ -1587,11 +1587,11 @@ typedef struct playerCheckBodyClearance_G {
     Vec3f v380;
 } playerCheckBodyClearance_G;
 
-#define GG ((playerCheckBodyClearance_G *)&D_801BBBF0)
+#define GG ((playerCheckBodyClearance_G *)&gGameWork)
 #define U(x) ((f32)(u32)(x))
 #define NODE (GG->mid->node)
 
-s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+s32 playerColLineTest(f32, f32, f32, f32, f32, f32);
 extern f32 mathVec3Dist();
 
 s32 playerCheckBodyClearance(void) {
@@ -1604,7 +1604,7 @@ s32 playerCheckBodyClearance(void) {
     u8 hit2;
     f32 v[3];
 
-    if (func_801C5A1C(NODE->x, NODE->y + 2.0, NODE->z, NODE->x, NODE->y - 5.0, NODE->z) != 0) {
+    if (playerColLineTest(NODE->x, NODE->y + 2.0, NODE->z, NODE->x, NODE->y - 5.0, NODE->z) != 0) {
         v[0] = GG->v35C.x;
         v[1] = GG->v35C.y;
         v[2] = GG->v35C.z;
@@ -1615,15 +1615,15 @@ s32 playerCheckBodyClearance(void) {
         return 0;
     }
     y = (f32)GG->inner->unk4F + (NODE->y + U(GG->inner->unk4D) * 0.0625);
-    dx = func_8001EAD0(NODE->angle);
+    dx = mathSinTbl13(NODE->angle);
     dx = U(GG->inner->unk4D) * dx;
-    dz = func_8001EB64(NODE->angle);
+    dz = mathCosTbl13(NODE->angle);
     dz = U(GG->inner->unk4D) * dz;
-    hit1 = func_801C5A1C(NODE->x, y, NODE->z, NODE->x + dx, y, NODE->z + dz);
+    hit1 = playerColLineTest(NODE->x, y, NODE->z, NODE->x + dx, y, NODE->z + dz);
     a.x = GG->v380.x;
     a.y = GG->v380.y;
     a.z = GG->v380.z;
-    hit2 = func_801C5A1C(NODE->x, y, NODE->z, NODE->x - dx, y, NODE->z - dz);
+    hit2 = playerColLineTest(NODE->x, y, NODE->z, NODE->x - dx, y, NODE->z - dz);
     b.x = GG->v380.x;
     b.y = GG->v380.y;
     b.z = GG->v380.z;
@@ -1632,15 +1632,15 @@ s32 playerCheckBodyClearance(void) {
             return 0;
         }
     }
-    dx = func_8001EAD0((s16)(NODE->angle + 0x800));
+    dx = mathSinTbl13((s16)(NODE->angle + 0x800));
     dx = U(GG->inner->unk4C) * dx * 1.5;
-    dz = func_8001EB64((s16)(NODE->angle + 0x800));
+    dz = mathCosTbl13((s16)(NODE->angle + 0x800));
     dz = U(GG->inner->unk4C) * dz * 1.5;
-    hit1 = func_801C5A1C(NODE->x, y, NODE->z, NODE->x + dx, y, NODE->z + dz);
+    hit1 = playerColLineTest(NODE->x, y, NODE->z, NODE->x + dx, y, NODE->z + dz);
     a.x = GG->v380.x;
     a.y = GG->v380.y;
     a.z = GG->v380.z;
-    hit2 = func_801C5A1C(NODE->x, y, NODE->z, NODE->x - dx, y, NODE->z - dz);
+    hit2 = playerColLineTest(NODE->x, y, NODE->z, NODE->x - dx, y, NODE->z - dz);
     b.x = GG->v380.x;
     b.y = GG->v380.y;
     b.z = GG->v380.z;
@@ -1651,35 +1651,35 @@ s32 playerCheckBodyClearance(void) {
     }
     return 1;
 }
-#undef D_801BBBF0
-#undef func_801C3D90_StructA
-#undef func_801C3D90_StructB
-#undef func_801C5A1C
+#undef gGameWork
+#undef playerIsReady_StructA
+#undef playerIsReady_StructB
+#undef playerColLineTest
 
-#define D_801BBBF0 D_801BBBF0__playerColSnapToGround
-#define func_801C3D90_StructA func_801C3D90_StructA__playerColSnapToGround
-#define func_801C3D90_StructB func_801C3D90_StructB__playerColSnapToGround
-struct func_801C3D90_StructB {
+#define gGameWork gGameWork__playerColSnapToGround
+#define playerIsReady_StructA playerIsReady_StructA__playerColSnapToGround
+#define playerIsReady_StructB playerIsReady_StructB__playerColSnapToGround
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
+extern struct playerIsReady_StructA gGameWork;
 
-s32 func_8010843C(f32, f32, f32, s32, f32, f32);
+s32 colLineTest(f32, f32, f32, s32, f32, f32);
 
 void playerColSnapToGround(f32 arg0, f32 arg1, f32 arg2, void *arg3, void *arg4, void *arg5) {
-    if (func_8010843C(arg0, arg1, arg2, *(s32 *)arg3, *(f32 *)arg4, *(f32 *)arg5) == 1) {
-        *(f32 *)arg3 = *(f32 *)((u8 *)&D_801BBBF0 + 0x374);
-        *(f32 *)arg4 = *(f32 *)((u8 *)&D_801BBBF0 + 0x378);
-        *(f32 *)arg5 = *(f32 *)((u8 *)&D_801BBBF0 + 0x37C);
+    if (colLineTest(arg0, arg1, arg2, *(s32 *)arg3, *(f32 *)arg4, *(f32 *)arg5) == 1) {
+        *(f32 *)arg3 = *(f32 *)((u8 *)&gGameWork + 0x374);
+        *(f32 *)arg4 = *(f32 *)((u8 *)&gGameWork + 0x378);
+        *(f32 *)arg5 = *(f32 *)((u8 *)&gGameWork + 0x37C);
     }
 }
-#undef D_801BBBF0
-#undef func_801C3D90_StructA
-#undef func_801C3D90_StructB
+#undef gGameWork
+#undef playerIsReady_StructA
+#undef playerIsReady_StructB
 

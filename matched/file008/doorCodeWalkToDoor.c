@@ -11,11 +11,11 @@ typedef struct obj013Init_Struct_Table {
     u16 unk10;
     u8 pad12[2];
 } obj013Init_Struct_Table;
-extern obj013Init_Struct_Table D_8018294C[];
+extern obj013Init_Struct_Table gDoorKindTable[];
 void gobjSetMidProc();
-s32 func_800178E8();
-float func_8001EAD0(short);
-float func_8001EB64(short);
+s32 msgIsDone();
+float mathSinTbl13(short);
+float mathCosTbl13(short);
 typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
@@ -73,14 +73,14 @@ void doorCodeWalkToDoor(doorStartFrontCamera_Struct *arg0, s32 arg1) {
     doorCodeWalkToDoor_Struct_Local sp28;
     s16 angle;
 
-    if (func_800178E8() != 0) {
+    if (msgIsDone() != 0) {
         if (arg0->unk92 == 1) {
             angle = arg0->unk24->unk30->unk12;
         } else {
             angle = (s16)(arg0->unk24->unk30->unk12 + 0x1000) & 0x1FFF;
         }
-        sp28.x = func_8001EAD0(angle) * ((f32)((doorStartFrontCamera_Struct_Table *)D_8018294C)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unk4;
-        sp28.z = func_8001EB64(angle) * ((f32)((doorStartFrontCamera_Struct_Table *)D_8018294C)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unkC;
+        sp28.x = mathSinTbl13(angle) * ((f32)((doorStartFrontCamera_Struct_Table *)gDoorKindTable)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unk4;
+        sp28.z = mathCosTbl13(angle) * ((f32)((doorStartFrontCamera_Struct_Table *)gDoorKindTable)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unkC;
         sp28.kind = 0x1100;
         sp28.flags = 0x01680003;
         sp28.a = 0;

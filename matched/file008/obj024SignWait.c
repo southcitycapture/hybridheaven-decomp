@@ -7,10 +7,10 @@ typedef struct obj024PanelStartUse_StructBBBF0 {
     u8 pad2[0x4];
     s32 unkF10;
 } obj024PanelStartUse_StructBBBF0;
-extern obj024PanelStartUse_StructBBBF0 D_801BBBF0;
+extern obj024PanelStartUse_StructBBBF0 gGameWork;
 void gobjSetMidProc(void *arg0, void *arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 typedef struct obj024PanelReady_StructInner {
     u8 pad0[0x10];
     u32 unk10;
@@ -56,7 +56,7 @@ typedef struct obj024SignWait_Bss {
     f32 unkF14;
     f32 unkF18;
 } obj024SignWait_Bss;
-#define B ((obj024SignWait_Bss *)&D_801BBBF0)
+#define B ((obj024SignWait_Bss *)&gGameWork)
 
 extern s32 D_801268F4(s32);
 extern s32 D_80135E60(void *, f32, s32, f32);
@@ -66,8 +66,8 @@ void obj024SignWait(obj024SignWait_Struct *arg0, s32 arg1) {
     if (D_80135E60(arg0, (f32)((arg0->unk38->unk10 >> 16) & 0xFF), 0, 0.0f) != 0) {
         D_801268F4(0);
         B->unk192 = 5;
-        B->unk198 = func_8001EAD0(arg0->unk24->unk30->unk12) * 20.0f + arg0->unk24->unk30->unk4;
-        B->unk1A0 = func_8001EB64(arg0->unk24->unk30->unk12) * 20.0f + arg0->unk24->unk30->unkC;
+        B->unk198 = mathSinTbl13(arg0->unk24->unk30->unk12) * 20.0f + arg0->unk24->unk30->unk4;
+        B->unk1A0 = mathCosTbl13(arg0->unk24->unk30->unk12) * 20.0f + arg0->unk24->unk30->unkC;
         B->unkF14 = arg0->unk24->unk30->unk4;
         B->unkF18 = arg0->unk24->unk30->unkC;
         B->unkF04 = 0.3f;

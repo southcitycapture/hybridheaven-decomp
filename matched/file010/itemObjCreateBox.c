@@ -1,7 +1,7 @@
 #include "context.h"
 extern void (*D_8021793C[])();
 extern void (*D_80217948[])();
-extern void *func_8012C4D0(s32, itemObjDestroy_Struct, s32);
+extern void *objCreate(s32, itemObjDestroy_Struct, s32);
 extern s32 D_801BBC2C;
 
 extern itemObjDestroy_Struct D_80217738;
@@ -29,7 +29,7 @@ struct itemObjCreateBox_Struct {
 struct itemObjCreateBox_Struct *itemObjCreateBox(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s32 arg4, u8 arg5, u16 arg6)
 {
   struct itemObjCreateBox_Struct *temp_v0;
-  temp_v0 = func_8012C4D0(D_801BBC2C, D_80217738, 7);
+  temp_v0 = objCreate(D_801BBC2C, D_80217738, 7);
   if (temp_v0 != 0)
   {
     temp_v0->unk9E = 0;

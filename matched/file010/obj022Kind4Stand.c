@@ -10,7 +10,7 @@ struct obj022Kind4Stand_Struct {
     u8 unkAF;
 };
 
-extern s32 func_80010550();
+extern s32 motionPlay();
 extern s32 func_801C3B3C();
 extern s8 obj022EncounterSide(void *);
 extern void obj022Kind4Wander();
@@ -22,7 +22,7 @@ void obj022Kind4Stand(struct obj022Kind4Stand_Struct *arg0, s32 arg1)
   u32 temp_t8;
   f32 var_ft0;
   sp24 = arg0->unk5C;
-  func_80010550(arg1, sp24, arg1);
+  motionPlay(arg1, sp24, arg1);
   
   if (obj022SeesPlayer(arg0, 0xA) != 0)
   {

@@ -1,6 +1,6 @@
 #include "common.h"
 /* lastopen study 2026-12-06 (Fable 5.2). try_func: score 185/197 "instructions match but an address is wrong" (only the function static `counter`, ROM 0x801E0D98). rule_check: no hits. srcbuild infile today: FAIL "unplaced writable storage: .data=0x10"; dry run (lastopen/dry2.py, stand-in span 0x801E0D90+0x10) -> ACC owned-layout-named-isolate-data-only. Needs unit file009/801CBC70 to own its .data up to 0x801E0DA0. Key: all 32 case labels written out (no if(0), no volatile). */
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801E4070[];
 typedef struct itemUseFxEnd_Struct {
     u8 pad[0x34];
@@ -13,7 +13,7 @@ typedef struct itemUseFxEnd_Struct {
 } itemUseFxEnd_Struct;
 extern itemUseFxEnd_Struct *D_801E4080;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 struct itemUsePlayerMotion_Inner {
     u8 pad0[0x7C];
     void *unk7C;
@@ -58,35 +58,35 @@ struct itemUsePlayerLoad_StructGlobal {
 extern u32 D_801E0D68[];
 extern u32 D_801E0D88[];
 extern u8 D_8008D544;
-extern s32 func_80126A0C();
-extern void func_80011198();
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 fileLoadThrottled();
+extern void motionResetBlend();
+extern s32 motionClearHold(s32 *, u16 *);
 #define DATA ((struct itemUsePlayerLoad_StructData *)D_801E4070)
-#define GLOBAL ((struct itemUsePlayerLoad_StructGlobal *)D_801BBBF0)
+#define GLOBAL ((struct itemUsePlayerLoad_StructGlobal *)gGameWork)
 void itemUsePlayerLoad(struct itemUsePlayerLoad_StructOuter *arg0, void *arg1)
 {
     struct itemUsePlayerLoad_StructNode *p;
     static u8 counter = 0;
     p = arg0->node;
-    if (func_80126944() != 1) {
+    if (battleIsActive() != 1) {
         if (counter == 0) {
-            if (func_80126A0C(arg0, 0x1AA, 0, p) != 1) return;
+            if (fileLoadThrottled(arg0, 0x1AA, 0, p) != 1) return;
             counter++;
         }
         if (counter == 1) {
-            if (func_80126A0C(arg0, 0x1AB, 0, p) != 1) return;
+            if (fileLoadThrottled(arg0, 0x1AB, 0, p) != 1) return;
             counter++;
         }
         if (counter == 2) {
-            if (func_80126A0C(arg0, 0x1AC, 0, p) != 1) return;
+            if (fileLoadThrottled(arg0, 0x1AC, 0, p) != 1) return;
             counter++;
         }
         if (counter == 3) {
-            if (func_80126A0C(arg0, 0x1AD, 0, p) != 1) return;
+            if (fileLoadThrottled(arg0, 0x1AD, 0, p) != 1) return;
             counter++;
         }
         if (counter == 4) {
-            if (func_80126A0C(arg0, 0x1AF, 0, p) != 1) return;
+            if (fileLoadThrottled(arg0, 0x1AF, 0, p) != 1) return;
             counter++;
         }
     }
@@ -95,13 +95,13 @@ void itemUsePlayerLoad(struct itemUsePlayerLoad_StructOuter *arg0, void *arg1)
         DATA->unk0 = p->u.v.x;
         DATA->unk4 = p->u.f.unk22 | 1;
         counter = 0;
-        if (func_80126944() == 1) DATA->unk4 &= ~0x10;
+        if (battleIsActive() == 1) DATA->unk4 &= ~0x10;
         DATA->unkC = p->u.f.unk20;
         DATA->unk6 = p->u.v.x;
         DATA->unk8 = 0;
-        func_80011198(arg1, p, DATA);
+        motionResetBlend(arg1, p, DATA);
         if (p->u.f.unk22 & 1) {
-            func_800113D0(arg1, &p->u.f.unk22);
+            motionClearHold(arg1, &p->u.f.unk22);
         }
         switch (((u8 *)D_801E4080)[0x30]) {
         case 16: case 17: case 18: case 30: case 31: case 32:
@@ -117,7 +117,7 @@ void itemUsePlayerLoad(struct itemUsePlayerLoad_StructOuter *arg0, void *arg1)
         }
         p->unk82 = 3;
         p->unk80 = 3;
-        if (func_80126944() == 0) {
+        if (battleIsActive() == 0) {
             GLOBAL->unk47D = (GLOBAL->unk47D & ~0x60) | 0x40;
             if (GLOBAL->unkEF0 & 0x100) {
                 if (D_8008D544 != 0) p->unk82 = 0x82;

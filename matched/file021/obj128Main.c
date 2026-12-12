@@ -14,19 +14,19 @@ struct obj128Main_Struct {
     struct obj128Main_Sub *unk38;
 };
 
-extern s32 func_80126CC0(void *, void *);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern void func_80020744(s32);
-extern void func_80127014();
-extern void func_8012E5B0(void *, s32);
-extern void func_8012E6BC(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern void sndPlay2(s32);
+extern void objCommonHumanDestruct();
+extern void humanoidPre(void *, s32);
+extern void humanoidAft(void *, s32);
 extern void obj128StartScript();
 
 void obj128Main(struct obj128Main_Struct *arg0, s32 arg1) {
-    if (func_80126CC0(arg0, (void *)func_80127014) != 0) {
-        arg0->unk18 = (void *)func_8012E5B0;
-        arg0->unk20 = (void *)func_8012E6BC;
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, (void *)obj128StartScript);
-        func_80020744(0x5C4);
+    if (objStructStart(arg0, (void *)objCommonHumanDestruct) != 0) {
+        arg0->unk18 = (void *)humanoidPre;
+        arg0->unk20 = (void *)humanoidAft;
+        modelCreate(arg0, arg0->unk38->unk2, 2, 4, (void *)obj128StartScript);
+        sndPlay2(0x5C4);
     }
 }

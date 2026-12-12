@@ -24,7 +24,7 @@ struct doorType35Approach_Obj {
 extern struct doorType35Approach_Outer *D_801BBCD8;
 extern u8 D_801E37F0[];
 
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 s32 doorType35Approach(struct doorType35Approach_Obj *arg0, s32 arg1) {
     struct doorType35Approach_Inner *temp_v0;
@@ -32,7 +32,7 @@ s32 doorType35Approach(struct doorType35Approach_Obj *arg0, s32 arg1) {
 
     zero = 0.0f;
     temp_v0 = D_801BBCD8->unk2C;
-    func_8011AAF4(D_801E37F0, 0xD1, arg0, 0, 1, zero, D_801BBCD8->unk2C->unk30, temp_v0->unk34, temp_v0->unk38, zero, temp_v0->unk3C, temp_v0->unk40, temp_v0->unk44, zero, 35.0f, -1, -1);
+    camera_changeEX(D_801E37F0, 0xD1, arg0, 0, 1, zero, D_801BBCD8->unk2C->unk30, temp_v0->unk34, temp_v0->unk38, zero, temp_v0->unk3C, temp_v0->unk40, temp_v0->unk44, zero, 35.0f, -1, -1);
     arg0->unk93 = 1;
     arg0->unk94 = zero;
     return 0;

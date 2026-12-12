@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void gobjSetMidProc(s32, void *);
-extern s32 func_80133A24(s32 arg0);
+extern s32 evtFlagTest(s32 arg0);
 struct obj148Main_Arg0 {
     u8 pad0[0x90];
     u16 unk90;
@@ -19,7 +19,7 @@ void obj148Main(struct obj148Main_Arg0 *arg0, struct obj148Main_Outer **arg1) {
     struct obj148Main_Inner *temp_v0;
     s32 temp_v1;
 
-    if (func_80133A24(0x1AC) != 0) {
+    if (evtFlagTest(0x1AC) != 0) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk10 = (s16) (s32) ((f64) temp_v0->unk10 + (-29.4));
         temp_v1 = arg0->unk90;

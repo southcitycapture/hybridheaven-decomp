@@ -9,15 +9,15 @@ const u8 D_801E3440[0x130] =
     "\245\322\245\303\245\310\315\321\261\354\244\316DOBJ\244\254\272\356\300\256\275\320\315\350\244\336\244\273\244\363\n\000\000";
 
 
-#undef func_801CD500
+#undef efLerpU8
 
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2) {
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2) {
     return (u32)arg0 + (arg1 - arg0) * arg2;
 }
-#define func_801CD500 func_801CD500__decl
+#define efLerpU8 efLerpU8__decl
 
-#define func_801CD500 func_801CD500__decl
-u8 func_801CD500(u8, u8, f32);
+#define efLerpU8 efLerpU8__decl
+u8 efLerpU8(u8, u8, f32);
 
 typedef struct efLerpColor_StructIn {
     u8 pad0[0x78];
@@ -41,10 +41,10 @@ typedef struct efLerpColor_StructOut {
 
 
 void efLerpColor(efLerpColor_StructIn *arg0, efLerpColor_StructOut *arg1, f32 arg2) {
-    arg1->unk48 = func_801CD500(arg0->unk78, arg0->unk7C, arg2);
-    arg1->unk49 = func_801CD500(arg0->unk79, arg0->unk7D, arg2);
-    arg1->unk4A = func_801CD500(arg0->unk7A, arg0->unk7E, arg2);
-    arg1->unk4B = func_801CD500(arg0->unk7B, arg0->unk7F, arg2);
+    arg1->unk48 = efLerpU8(arg0->unk78, arg0->unk7C, arg2);
+    arg1->unk49 = efLerpU8(arg0->unk79, arg0->unk7D, arg2);
+    arg1->unk4A = efLerpU8(arg0->unk7A, arg0->unk7E, arg2);
+    arg1->unk4B = efLerpU8(arg0->unk7B, arg0->unk7F, arg2);
 }
 
 
@@ -88,15 +88,15 @@ typedef struct efLerpColorAll_StructEntry {
     efLerpColorAll_StructOut *unk30;
 } efLerpColorAll_StructEntry;
 
-#undef func_801CD500
+#undef efLerpU8
 #undef efLerpColorAll_StructEntry
 #undef efLerpColorAll_StructIn
 #undef efLerpColorAll_StructOut
-#define func_801CD500 func_801CD500__efLerpColorAll_51ef1e07
+#define efLerpU8 efLerpU8__efLerpColorAll_51ef1e07
 #define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColorAll_51ef1e07
 #define efLerpColorAll_StructIn efLerpColorAll_StructIn__efLerpColorAll_51ef1e07
 #define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColorAll_51ef1e07
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2);
 
 
 typedef struct efLerpColorAll_StructIn {
@@ -130,10 +130,10 @@ void efLerpColorAll(void *input, void **entries, f32 arg2) {
     efLerpColorAll_StructIterator iter;
     efLerpColorAll_StructOut *temp_v1;
 
-    iter.red = func_801CD500(((efLerpColorAll_StructIn *)input)->unk78, ((efLerpColorAll_StructIn *)input)->unk7C, arg2);
-    iter.green = func_801CD500(((efLerpColorAll_StructIn *)input)->unk79, ((efLerpColorAll_StructIn *)input)->unk7D, arg2);
-    iter.blue = func_801CD500(((efLerpColorAll_StructIn *)input)->unk7A, ((efLerpColorAll_StructIn *)input)->unk7E, arg2);
-    iter.alpha = func_801CD500(((efLerpColorAll_StructIn *)input)->unk7B, ((efLerpColorAll_StructIn *)input)->unk7F, arg2);
+    iter.red = efLerpU8(((efLerpColorAll_StructIn *)input)->unk78, ((efLerpColorAll_StructIn *)input)->unk7C, arg2);
+    iter.green = efLerpU8(((efLerpColorAll_StructIn *)input)->unk79, ((efLerpColorAll_StructIn *)input)->unk7D, arg2);
+    iter.blue = efLerpU8(((efLerpColorAll_StructIn *)input)->unk7A, ((efLerpColorAll_StructIn *)input)->unk7E, arg2);
+    iter.alpha = efLerpU8(((efLerpColorAll_StructIn *)input)->unk7B, ((efLerpColorAll_StructIn *)input)->unk7F, arg2);
     iter.index = 0;
     if ((s32)((efLerpColorAll_StructIn *)input)->unk94 > 0) {
         iter.entry = (efLerpColorAll_StructEntry **)entries;
@@ -148,11 +148,11 @@ void efLerpColorAll(void *input, void **entries, f32 arg2) {
         } while (iter.index < (s32)((efLerpColorAll_StructIn *)input)->unk94);
     }
 }
-#undef func_801CD500
+#undef efLerpU8
 #undef efLerpColorAll_StructEntry
 #undef efLerpColorAll_StructIn
 #undef efLerpColorAll_StructOut
-#define func_801CD500 func_801CD500__decl
+#define efLerpU8 efLerpU8__decl
 #define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColorAll
 #define efLerpColorAll_StructIn efLerpColorAll_StructIn__efLerpColorAll
 #define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColorAll
@@ -162,10 +162,10 @@ void efLerpColorAll(void *input, void **entries, f32 arg2) {
 
 
 void efLerpColor2(u8 *arg0, u8 *arg1, f32 arg2) {
-    arg1[0x4C] = func_801CD500(arg0[0x80], arg0[0x84], arg2);
-    arg1[0x4D] = func_801CD500(arg0[0x81], arg0[0x85], arg2);
-    arg1[0x4E] = func_801CD500(arg0[0x82], arg0[0x86], arg2);
-    arg1[0x4F] = func_801CD500(arg0[0x83], arg0[0x87], arg2);
+    arg1[0x4C] = efLerpU8(arg0[0x80], arg0[0x84], arg2);
+    arg1[0x4D] = efLerpU8(arg0[0x81], arg0[0x85], arg2);
+    arg1[0x4E] = efLerpU8(arg0[0x82], arg0[0x86], arg2);
+    arg1[0x4F] = efLerpU8(arg0[0x83], arg0[0x87], arg2);
 }
 
 
@@ -187,16 +187,16 @@ typedef struct efLerpColor2All_StructEntry {
     efLerpColor2All_StructOut *unk30;
 } efLerpColor2All_StructEntry;
 
-#undef func_801CD500
-#define func_801CD500 func_801CD500__efLerpColor2All
+#undef efLerpU8
+#define efLerpU8 efLerpU8__efLerpColor2All
 #define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColor2All
 #define efLerpColorAll_StructIterator efLerpColorAll_StructIterator__efLerpColor2All
 #define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColor2All
 #define efLerpColor2All_StructEntry efLerpColor2All_StructEntry__efLerpColor2All
 #define efLerpColor2All_StructIn efLerpColor2All_StructIn__efLerpColor2All
 #define efLerpColor2All_StructOut efLerpColor2All_StructOut__efLerpColor2All
-#define func_801CE1C8_StructB func_801CE1C8_StructB__efLerpColor2All
-typedef struct func_801CE1C8_StructB {
+#define efSpawn_StructB efSpawn_StructB__efLerpColor2All
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -219,9 +219,9 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
-#define in ((func_801CE1C8_StructB *)arg0)
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+} efSpawn_StructB;
+#define in ((efSpawn_StructB *)arg0)
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2);
 typedef struct efLerpColorAll_StructOut {
     u8 pad0[0x48];
     u8 unk48, unk49, unk4A, unk4B;
@@ -274,10 +274,10 @@ void efLerpColor2All(void *input, void **entries, f32 arg2) {
     efLerpColor2All_StructEntry **var_a0;
     efLerpColor2All_StructOut *temp_v0_2;
 
-    sp2A = func_801CD500(IN->unk80, IN->unk84, arg2);
-    sp28 = func_801CD500(IN->unk81, IN->unk85, arg2);
-    sp26 = func_801CD500(IN->unk82, IN->unk86, arg2);
-    temp_v0 = func_801CD500(IN->unk83, IN->unk87, arg2);
+    sp2A = efLerpU8(IN->unk80, IN->unk84, arg2);
+    sp28 = efLerpU8(IN->unk81, IN->unk85, arg2);
+    sp26 = efLerpU8(IN->unk82, IN->unk86, arg2);
+    temp_v0 = efLerpU8(IN->unk83, IN->unk87, arg2);
     it.index = 0;
     var_a0 = (efLerpColor2All_StructEntry **) entries;
     if ((s32) IN->unk94 > 0) {
@@ -294,34 +294,34 @@ void efLerpColor2All(void *input, void **entries, f32 arg2) {
 }
 #undef in
 #undef IN
-#undef func_801CD500
+#undef efLerpU8
 #undef efLerpColorAll_StructEntry
 #undef efLerpColorAll_StructIterator
 #undef efLerpColorAll_StructOut
 #undef efLerpColor2All_StructEntry
 #undef efLerpColor2All_StructIn
 #undef efLerpColor2All_StructOut
-#undef func_801CE1C8_StructB
-#define func_801CD500 func_801CD500__decl
+#undef efSpawn_StructB
+#define efLerpU8 efLerpU8__decl
 
-#define efLerpColorAll efLerpColorAll__func_801CD878
-#define efLerpColor2All efLerpColor2All__func_801CD878
+#define efLerpColorAll efLerpColorAll__efFadeColorsByAge
+#define efLerpColor2All efLerpColor2All__efFadeColorsByAge
 
-typedef struct func_801CD878_Struct {
+typedef struct efFadeColorsByAge_Struct {
     u8 pad[0x90];
     u16 unk90;
     u16 unk92;
-} func_801CD878_Struct;
+} efFadeColorsByAge_Struct;
 
 extern void efLerpColorAll(void *, void **, f32);
 extern void efLerpColor2All(void *, void **, f32);
 
-void func_801CD878(void *arg0, void **arg1)
+void efFadeColorsByAge(void *arg0, void **arg1)
 {
     f32 ratio;
 
-    ratio = (((func_801CD878_Struct *)arg0)->unk92 + 1.0) /
-            (((func_801CD878_Struct *)arg0)->unk90 + 1.0);
+    ratio = (((efFadeColorsByAge_Struct *)arg0)->unk92 + 1.0) /
+            (((efFadeColorsByAge_Struct *)arg0)->unk90 + 1.0);
     efLerpColorAll(arg0, arg1, ratio);
     efLerpColor2All(arg0, arg1, ratio);
 }
@@ -331,23 +331,23 @@ void func_801CD878(void *arg0, void **arg1)
 
 void fxLightSetAmbient(u8, u8, s32);
 
-void func_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3) {
+void efSetAmbientBlend(u8 arg0, u8 arg1, u8 arg2, f32 arg3) {
     u8 sp1F;
     u8 sp1E;
 
-    sp1F = func_801CD500(0x80, arg0, arg3);
-    sp1E = func_801CD500(0x80, arg1, arg3);
-    fxLightSetAmbient(sp1F, sp1E, func_801CD500(0x80, arg2, arg3) & 0xFF);
+    sp1F = efLerpU8(0x80, arg0, arg3);
+    sp1E = efLerpU8(0x80, arg1, arg3);
+    fxLightSetAmbient(sp1F, sp1E, efLerpU8(0x80, arg2, arg3) & 0xFF);
 }
 
 
 extern void D_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3);
 
-void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+void efSetAmbientBlend256(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     D_801CD924(arg0, arg1, arg2, (f32)((f64)(f32)arg3 * 0.00390625));
 }
 
-#define D_8008DA88 D_8008DA88__efCreateDobjs
+#define gProcDobjs gProcDobjs__efCreateDobjs
 #define gKindTable gKindTable__efCreateDobjs
 #define D_801E0DA0 D_801E0DA0__efCreateDobjs
 #define D_801E0E00 D_801E0E00__efCreateDobjs
@@ -356,13 +356,13 @@ void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 #define D_801E4890 D_801E4890__efCreateDobjs
 #define dobjDestroy dobjDestroy__efCreateDobjs
 #define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs
-#define func_80146088 func_80146088__efCreateDobjs
+#define dobjCreateCount dobjCreateCount__efCreateDobjs
 #define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs
 #define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs
-#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs
+#define efSpawn_StructB efSpawn_StructB__efCreateDobjs
 #define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs
 #define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct efCreateDobjsType0_StructResource {
     u8 pad[4];
     s32 *data;
@@ -374,7 +374,7 @@ typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
 } efCreateDobjsType0_StructPair;
-typedef struct func_801CE1C8_StructB {
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -397,7 +397,7 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
+} efSpawn_StructB;
 typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
@@ -435,14 +435,14 @@ typedef struct efCreateDobjs_StructOut {
     u8 pad34[0x14];
     u8 color[8];
 } efCreateDobjs_StructOut;
-extern u8 func_80146088(void *, void *, s32);
+extern u8 dobjCreateCount(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
 extern efCreateDobjs_StructDesc D_801E13AC;
 extern efCreateDobjs_StructWork D_801E4090[];
 extern efCreateDobjs_StructDesc D_801E4890[];
 
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gKindTable
 #undef D_801E0DA0
 #undef D_801E0E00
@@ -451,13 +451,13 @@ extern efCreateDobjs_StructDesc D_801E4890[];
 #undef D_801E4890
 #undef dobjDestroy
 #undef gobjCollectDobjs
-#undef func_80146088
+#undef dobjCreateCount
 #undef efCreateDobjsType0_StructPair
 #undef efCreateDobjsType0_StructResource
-#undef func_801CE1C8_StructB
+#undef efSpawn_StructB
 #undef efKind34Init_StructObj
 #undef efKind34Init_StructPos
-#define D_8008DA88 D_8008DA88__efCreateDobjs_0b31485b
+#define gProcDobjs gProcDobjs__efCreateDobjs_0b31485b
 #define gKindTable gKindTable__efCreateDobjs_0b31485b
 #define D_801E0DA0 D_801E0DA0__efCreateDobjs_0b31485b
 #define D_801E0E00 D_801E0E00__efCreateDobjs_0b31485b
@@ -466,16 +466,16 @@ extern efCreateDobjs_StructDesc D_801E4890[];
 #define D_801E4890 D_801E4890__efCreateDobjs_0b31485b
 #define dobjDestroy dobjDestroy__efCreateDobjs_0b31485b
 #define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs_0b31485b
-#define func_80146088 func_80146088__efCreateDobjs_0b31485b
+#define dobjCreateCount dobjCreateCount__efCreateDobjs_0b31485b
 #define efCreateDobjs_StructDesc efCreateDobjs_StructDesc__efCreateDobjs_0b31485b
 #define efCreateDobjs_StructOut efCreateDobjs_StructOut__efCreateDobjs_0b31485b
 #define efCreateDobjs_StructWork efCreateDobjs_StructWork__efCreateDobjs_0b31485b
 #define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs_0b31485b
 #define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs_0b31485b
-#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs_0b31485b
+#define efSpawn_StructB efSpawn_StructB__efCreateDobjs_0b31485b
 #define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs_0b31485b
 #define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs_0b31485b
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct efCreateDobjsType0_StructResource {
     u8 pad[4];
     s32 *data;
@@ -487,7 +487,7 @@ typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
 } efCreateDobjsType0_StructPair;
-typedef struct func_801CE1C8_StructB {
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -510,7 +510,7 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
+} efSpawn_StructB;
 typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
@@ -548,14 +548,14 @@ typedef struct efCreateDobjs_StructOut {
     u8 pad34[0x14];
     u8 color[8];
 } efCreateDobjs_StructOut;
-extern u8 func_80146088(void *, void *, s32);
+extern u8 dobjCreateCount(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
 extern efCreateDobjs_StructDesc D_801E13AC;
 extern efCreateDobjs_StructWork D_801E4090[];
 extern efCreateDobjs_StructDesc D_801E4890[];
 
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gKindTable
 #undef D_801E0DA0
 #undef D_801E0E00
@@ -564,16 +564,16 @@ extern efCreateDobjs_StructDesc D_801E4890[];
 #undef D_801E4890
 #undef dobjDestroy
 #undef gobjCollectDobjs
-#undef func_80146088
+#undef dobjCreateCount
 #undef efCreateDobjs_StructDesc
 #undef efCreateDobjs_StructOut
 #undef efCreateDobjs_StructWork
 #undef efCreateDobjsType0_StructPair
 #undef efCreateDobjsType0_StructResource
-#undef func_801CE1C8_StructB
+#undef efSpawn_StructB
 #undef efKind34Init_StructObj
 #undef efKind34Init_StructPos
-#define D_8008DA88 D_8008DA88__efCreateDobjs_9e3cc853
+#define gProcDobjs gProcDobjs__efCreateDobjs_9e3cc853
 #define gKindTable gKindTable__efCreateDobjs_9e3cc853
 #define D_801E0DA0 D_801E0DA0__efCreateDobjs_9e3cc853
 #define D_801E0E00 D_801E0E00__efCreateDobjs_9e3cc853
@@ -582,13 +582,13 @@ extern efCreateDobjs_StructDesc D_801E4890[];
 #define D_801E4890 D_801E4890__efCreateDobjs_9e3cc853
 #define dobjDestroy dobjDestroy__efCreateDobjs_9e3cc853
 #define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs_9e3cc853
-#define func_80146088 func_80146088__efCreateDobjs_9e3cc853
+#define dobjCreateCount dobjCreateCount__efCreateDobjs_9e3cc853
 #define efCreateDobjs_StructDesc efCreateDobjs_StructDesc__efCreateDobjs_9e3cc853
 #define efCreateDobjs_StructOut efCreateDobjs_StructOut__efCreateDobjs_9e3cc853
 #define efCreateDobjs_StructWork efCreateDobjs_StructWork__efCreateDobjs_9e3cc853
 #define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs_9e3cc853
 #define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs_9e3cc853
-#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs_9e3cc853
+#define efSpawn_StructB efSpawn_StructB__efCreateDobjs_9e3cc853
 #define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs_9e3cc853
 #define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs_9e3cc853
 typedef struct efCreateDobjsType0_StructResource {
@@ -600,7 +600,7 @@ typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
 } efCreateDobjsType0_StructPair;
-typedef struct func_801CE1C8_StructB {
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -623,7 +623,7 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
+} efSpawn_StructB;
 typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
@@ -635,7 +635,7 @@ typedef struct efKind34Init_StructObj {
     efKind34Init_StructPos *unk30;
 } efKind34Init_StructObj;
 
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern void dobjDestroy(void *);
 extern s32 gobjCollectDobjs(void *);
 typedef struct efCreateDobjs_StructWork {
@@ -663,7 +663,7 @@ typedef struct efCreateDobjs_StructOut {
     u8 pad34[0x14];
     u8 color[8];
 } efCreateDobjs_StructOut;
-extern u8 func_80146088(void *, void *, s32);
+extern u8 dobjCreateCount(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
 extern efCreateDobjs_StructDesc D_801E13AC;
@@ -690,7 +690,7 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     struct efKind34Init_StructObj **entry;
     efCreateDobjs_StructOut *out;
 
-#define in ((func_801CE1C8_StructB *)arg0)
+#define in ((efSpawn_StructB *)arg0)
     bits = in->unk96;
     data = *(efCreateDobjsType0_StructPair **)gKindTable[arg1];
     desc = D_801E4890;
@@ -731,13 +731,13 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
             desc->flags = 0x1000;
         }
         desc->work = work;
-        bits = func_80146088(in, desc, arg3);
+        bits = dobjCreateCount(in, desc, arg3);
         result = (u8)(result + bits);
         if (result != 0) {
             if (i > 0) {
                 gobjCollectDobjs(in);
                 for (j = 0; j < i; j++) {
-                    dobjDestroy(((s32 *)D_8008DA88)[j]);
+                    dobjDestroy(((s32 *)gProcDobjs)[j]);
                 }
             }
             return result;
@@ -747,7 +747,7 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     i = 0;
     gobjCollectDobjs(in);
-    for (entry = (struct efKind34Init_StructObj **)D_8008DA88; i < in->unk94; i++, entry++) {
+    for (entry = (struct efKind34Init_StructObj **)gProcDobjs; i < in->unk94; i++, entry++) {
         out = (efCreateDobjs_StructOut *)(*entry)->unk30;
         out->texture = texture;
         out->color[0] = in->unk78[0];
@@ -763,7 +763,7 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 }
 #undef efCreateDobjs_GET_PAIR
 #undef in
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gKindTable
 #undef D_801E0DA0
 #undef D_801E0E00
@@ -772,16 +772,16 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef D_801E4890
 #undef dobjDestroy
 #undef gobjCollectDobjs
-#undef func_80146088
+#undef dobjCreateCount
 #undef efCreateDobjs_StructDesc
 #undef efCreateDobjs_StructOut
 #undef efCreateDobjs_StructWork
 #undef efCreateDobjsType0_StructPair
 #undef efCreateDobjsType0_StructResource
-#undef func_801CE1C8_StructB
+#undef efSpawn_StructB
 #undef efKind34Init_StructObj
 #undef efKind34Init_StructPos
-#define D_8008DA88 D_8008DA88__efCreateDobjs_0b31485b
+#define gProcDobjs gProcDobjs__efCreateDobjs_0b31485b
 #define gKindTable gKindTable__efCreateDobjs_0b31485b
 #define D_801E0DA0 D_801E0DA0__efCreateDobjs_0b31485b
 #define D_801E0E00 D_801E0E00__efCreateDobjs_0b31485b
@@ -790,17 +790,17 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #define D_801E4890 D_801E4890__efCreateDobjs_0b31485b
 #define dobjDestroy dobjDestroy__efCreateDobjs_0b31485b
 #define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs_0b31485b
-#define func_80146088 func_80146088__efCreateDobjs_0b31485b
+#define dobjCreateCount dobjCreateCount__efCreateDobjs_0b31485b
 #define efCreateDobjs_StructDesc efCreateDobjs_StructDesc__efCreateDobjs_0b31485b
 #define efCreateDobjs_StructOut efCreateDobjs_StructOut__efCreateDobjs_0b31485b
 #define efCreateDobjs_StructWork efCreateDobjs_StructWork__efCreateDobjs_0b31485b
 #define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs_0b31485b
 #define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs_0b31485b
-#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs_0b31485b
+#define efSpawn_StructB efSpawn_StructB__efCreateDobjs_0b31485b
 #define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs_0b31485b
 #define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs_0b31485b
 #undef in
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gKindTable
 #undef D_801E0DA0
 #undef D_801E0E00
@@ -809,16 +809,16 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef D_801E4890
 #undef dobjDestroy
 #undef gobjCollectDobjs
-#undef func_80146088
+#undef dobjCreateCount
 #undef efCreateDobjs_StructDesc
 #undef efCreateDobjs_StructOut
 #undef efCreateDobjs_StructWork
 #undef efCreateDobjsType0_StructPair
 #undef efCreateDobjsType0_StructResource
-#undef func_801CE1C8_StructB
+#undef efSpawn_StructB
 #undef efKind34Init_StructObj
 #undef efKind34Init_StructPos
-#define D_8008DA88 D_8008DA88__efCreateDobjs
+#define gProcDobjs gProcDobjs__efCreateDobjs
 #define gKindTable gKindTable__efCreateDobjs
 #define D_801E0DA0 D_801E0DA0__efCreateDobjs
 #define D_801E0E00 D_801E0E00__efCreateDobjs
@@ -827,14 +827,14 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #define D_801E4890 D_801E4890__efCreateDobjs
 #define dobjDestroy dobjDestroy__efCreateDobjs
 #define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs
-#define func_80146088 func_80146088__efCreateDobjs
+#define dobjCreateCount dobjCreateCount__efCreateDobjs
 #define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs
 #define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs
-#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs
+#define efSpawn_StructB efSpawn_StructB__efCreateDobjs
 #define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs
 #define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs
 #undef in
-#undef D_8008DA88
+#undef gProcDobjs
 #undef gKindTable
 #undef D_801E0DA0
 #undef D_801E0E00
@@ -843,14 +843,14 @@ s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef D_801E4890
 #undef dobjDestroy
 #undef gobjCollectDobjs
-#undef func_80146088
+#undef dobjCreateCount
 #undef efCreateDobjsType0_StructPair
 #undef efCreateDobjsType0_StructResource
-#undef func_801CE1C8_StructB
+#undef efSpawn_StructB
 #undef efKind34Init_StructObj
 #undef efKind34Init_StructPos
 
-typedef struct func_801CE1C8_StructB {
+typedef struct efSpawn_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
@@ -873,7 +873,7 @@ typedef struct func_801CE1C8_StructB {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801CE1C8_StructB;
+} efSpawn_StructB;
 
 typedef struct efCreateDobjsType0_StructPair {
     u16 id;
@@ -892,9 +892,9 @@ typedef struct efCreateDobjsType0_StructResource {
 extern efCreateDobjsType0_StructTable D_801E13BC;
 extern efCreateDobjsType0_StructResource *gKindTable[];
 extern s32 efCreateDobjs(void *, u16, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 
-u8 efCreateDobjsType0(func_801CE1C8_StructB *arg0, s32 arg1) {
+u8 efCreateDobjsType0(efSpawn_StructB *arg0, s32 arg1) {
     efCreateDobjsType0_StructPair *entry;
     s32 i;
     efCreateDobjsType0_StructTable table = D_801E13BC;
@@ -915,13 +915,13 @@ u8 efCreateDobjsType0(func_801CE1C8_StructB *arg0, s32 arg1) {
     }
     if (arg0->unk97 == 5) {
         for (i = 0; i < arg0->unk94; i++) {
-            func_8012D8C8(arg0, 0x371, 0, 1.0f, 1, i);
+            objTexAnimStart(arg0, 0x371, 0, 1.0f, 1, i);
         }
     }
     return result;
 }
 
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern s32 D_801E13D4[];
 
 typedef struct efCreateDobjsType6_StructEntry {
@@ -940,7 +940,7 @@ typedef struct efCreateDobjsType6_StructTable {
     u16 entries[7][3];
 } efCreateDobjsType6_StructTable;
 extern efCreateDobjsType6_StructTable D_801E13E4;
-extern void func_8012CF8C(void *, s32 *, u16, s32);
+extern void kindGetSegAddr(void *, s32 *, u16, s32);
 
 #define D_801E13E4 D_801E13E4__efCreateDobjsType6
 #define gobjCollectDobjs gobjCollectDobjs__efCreateDobjsType6
@@ -1019,12 +1019,12 @@ u8 efCreateDobjsType6(efCreateDobjsType6_Struct *arg0, s32 arg1) {
             return result;
         }
         data = (s32 *)(arg0->entry->data + 0x40);
-        func_8012CF8C(arg0, data, id, value);
+        kindGetSegAddr(arg0, data, id, value);
         if (arg0->count >= 2) {
             gobjCollectDobjs(arg0);
             i = 1;
             if (arg0->count >= 2) {
-                entry = (void **)&((DObj **)D_8008DA88)[1];
+                entry = (void **)&((DObj **)gProcDobjs)[1];
                 do {
                     ((DObj *)*entry)->sdata->seg9 = *data;
                     i++;
@@ -1097,7 +1097,7 @@ u8 efCreateDobjsType13(efCreateDobjsType13_Struct *arg0, s32 arg1) {
         mode = 2;
     }
     for (i = 0; i < arg0->unk94; i++) {
-        func_8012D8C8(arg0, temp, second, scale, mode, i);
+        objTexAnimStart(arg0, temp, second, scale, mode, i);
     }
     return result;
 }
@@ -1149,26 +1149,26 @@ efKindLookup_Struct *efKindLookup(u8 arg0) {
 }
 
 
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
+} efSpawn_StructA;
 
 
-typedef struct func_801CE1C8_StructC {
+typedef struct efSpawn_StructC {
     s32 unk0;
     u8 unk4;
-} func_801CE1C8_StructC;
+} efSpawn_StructC;
 
 extern u8 D_801E1398[];
-extern func_801CE1C8_StructB *gobjCreateChild(func_801CE1C8_StructA *, void *);
+extern efSpawn_StructB *gobjCreateChild(efSpawn_StructA *, void *);
 
-func_801CE1C8_StructB *func_801CE1C8(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22, f32 arg23, f32 arg24, f32 arg25, f32 arg26, u8 arg27) {
-    func_801CE1C8_StructB *r;
-    func_801CE1C8_StructC *sp18;
+efSpawn_StructB *efSpawn(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22, f32 arg23, f32 arg24, f32 arg25, f32 arg26, u8 arg27) {
+    efSpawn_StructB *r;
+    efSpawn_StructC *sp18;
 
-    sp18 = (func_801CE1C8_StructC *)efKindLookup(arg1);
+    sp18 = (efSpawn_StructC *)efKindLookup(arg1);
     *(s32 *)(D_801E1398 + 0xC) = sp18->unk0;
     r = gobjCreateChild(arg0, &D_801E1398);
     if (r != NULL) {
@@ -1212,21 +1212,21 @@ func_801CE1C8_StructB *func_801CE1C8(func_801CE1C8_StructA *arg0, u8 arg1, f32 a
 }
 
 
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16) {
-    return func_801CE1C8(arg0, arg1, arg2, arg3, arg4, a5, a6, a7, a8, a9, a10, a11, a12, 0, 0, 0, 0, 0, 0, 0, 0, a13, a14, a15, a15, a15, 0.0f, a16);
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16) {
+    return efSpawn(arg0, arg1, arg2, arg3, arg4, a5, a6, a7, a8, a9, a10, a11, a12, 0, 0, 0, 0, 0, 0, 0, 0, a13, a14, a15, a15, a15, 0.0f, a16);
 }
 
 
-void *func_801CE3F8(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u16 arg14, f32 arg15, u8 arg16) {
-    return func_801CE1C8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg15, arg15, 0.0f, arg16);
+void *efSpawnConstColors(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u16 arg14, f32 arg15, u8 arg16) {
+    return efSpawn(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg15, arg15, 0.0f, arg16);
 }
 
 
-void func_801CE4D4(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4,
+void efSpawnAlphaFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4,
     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11,
     u8 arg12, u8 arg13, u8 arg14, u8 arg15, u16 arg16, f32 arg17, u8 arg18)
 {
-    func_801CE1C8(arg0, arg1, arg2, arg3, arg4,
+    efSpawn(arg0, arg1, arg2, arg3, arg4,
         arg5, arg6, arg7, arg8, arg5, arg6, arg7, arg9,
         arg10, arg11, arg12, arg13, arg10, arg11, arg12, arg14, arg15,
         arg16, arg17, arg17, arg17, 0.0f, arg18);
@@ -1328,7 +1328,7 @@ void efKindGenericInit(efKindGenericInit_Struct *arg0, s32 arg1) {
 }
 #undef efKindGenericMain
 
-#define func_801CD878 func_801CD878__efKindGenericMain
+#define efFadeColorsByAge efFadeColorsByAge__efKindGenericMain
 #define efDestroy efDestroy__efKindGenericMain
 
 typedef struct efKindGenericMain_StructB {
@@ -1355,13 +1355,13 @@ typedef struct efKindGenericMain_Struct {
     u8 unk97;
 } efKindGenericMain_Struct;
 
-extern void func_801CD878(void *arg0, void **arg1);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
 extern void efDestroy();
 
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroy
-#define func_8012D7A8 func_8012D7A8__efKindGenericMain_53dc394b
-#define func_801CD878 func_801CD878__efKindGenericMain_53dc394b
+#define objTexAnimStep objTexAnimStep__efKindGenericMain_53dc394b
+#define efFadeColorsByAge efFadeColorsByAge__efKindGenericMain_53dc394b
 #define efKindGenericMain_Struct efKindGenericMain_Struct__efKindGenericMain_53dc394b
 #define efKindGenericMain_StructB efKindGenericMain_StructB__efKindGenericMain_53dc394b
 #define efKindGenericMain_StructC efKindGenericMain_StructC__efKindGenericMain_53dc394b
@@ -1391,7 +1391,7 @@ typedef struct efKindGenericMain_Struct {
     u8 pad94[3];
     u8 unk97;
 } efKindGenericMain_Struct;
-extern void func_801CD878(void *arg0, void **arg1);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
 extern void efDestroy();
 
 void efKindGenericMain(efKindGenericMain_Struct *arg0, efKindGenericMain_StructB **arg1) {
@@ -1400,8 +1400,8 @@ void efKindGenericMain(efKindGenericMain_Struct *arg0, efKindGenericMain_StructB
 
     temp_v1 = (*arg1)->unk30->unk3E;
     if (arg0->unk97 >= 0xD || arg0->unk97 == 5) {
-extern void func_8012D7A8();
-        func_8012D7A8(arg0);
+extern void objTexAnimStep();
+        objTexAnimStep(arg0);
         if (temp_v1 & 1) {
             var_a2 = 1;
         } else if (arg0->unk30 & 0x20) {
@@ -1412,22 +1412,22 @@ extern void func_8012D7A8();
     } else {
         var_a2 = 1;
     }
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     if ((arg0->unk90 < arg0->unk92++ && var_a2 != 0) || (arg0->unkC->unk4C & 0x8000)) {
         efDestroyDobjs((void *)arg0, (s32 *)arg1);
         gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_8012D7A8
-#undef func_801CD878
+#undef objTexAnimStep
+#undef efFadeColorsByAge
 #undef efKindGenericMain_Struct
 #undef efKindGenericMain_StructB
 #undef efKindGenericMain_StructC
 #undef efKindGenericMain_StructD
 #undef efDestroy
-#define func_801CD878 func_801CD878__efKindGenericMain
+#define efFadeColorsByAge efFadeColorsByAge__efKindGenericMain
 #define efDestroy efDestroy__efKindGenericMain
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroy
 
 
@@ -1500,13 +1500,13 @@ void efKind00Init(efKind00Init_Struct *arg0, void **arg1) {
 
 
 
-#define func_801CD878 func_801CD878__efKind00Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind00Main
 #define efDestroyDobjs efDestroyDobjs__efKind00Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind00Main
 #define efDestroy efDestroy__efKind00Main
 #define efDestroy_StructInner efDestroy_StructInner__efKind00Main
 #define efDestroy_StructOuter efDestroy_StructOuter__efKind00Main
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -1545,7 +1545,7 @@ void efKind00Main(efKind00Main_Struct *arg0, efKind00Main_StructA **arg1) {
     u8 i;
     efKind00Main_StructB *p;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     i = 0;
     if (i < arg0->unk94) {
 
@@ -1561,7 +1561,7 @@ void efKind00Main(efKind00Main_Struct *arg0, efKind00Main_StructA **arg1) {
         gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -1636,8 +1636,8 @@ void efKind01Init(efKind01Init_StructTop *arg0, efKind01Init_StructE **arg1) {
 #undef efSetupDobjs
 #undef efKind01Main
 
-#define func_801CD878 func_801CD878__efKind01Main
-#define func_801CD994 func_801CD994__efKind01Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind01Main
+#define efSetAmbientBlend256 efSetAmbientBlend256__efKind01Main
 
 typedef struct efKind01Main_StructInner {
     u8 pad0[0x48];
@@ -1654,10 +1654,10 @@ typedef struct efKind01Main_StructOuter {
 
 
 
-extern void func_8012D7A8(void);
+extern void objTexAnimStep(void);
 extern void fxLightReset(void);
-extern void func_801CD878(void *arg0, void **arg1);
-extern void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
+extern void efSetAmbientBlend256(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 
 void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1) {
     efKind01Main_StructInner *temp_v0;
@@ -1665,9 +1665,9 @@ void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1) {
     s32 temp_v1;
 
     temp_v0 = ((efKind01Main_StructOuter *) *arg1)->unk30;
-    func_8012D7A8();
-    func_801CD878(arg0, arg1);
-    func_801CD994(temp_v0->unk48, temp_v0->unk49, temp_v0->unk4A, temp_v0->unk4B);
+    objTexAnimStep();
+    efFadeColorsByAge(arg0, arg1);
+    efSetAmbientBlend256(temp_v0->unk48, temp_v0->unk49, temp_v0->unk4A, temp_v0->unk4B);
     temp_v0_2 = arg0->unk92;
     temp_v1 = (s32) arg0->unk90 < temp_v0_2;
     arg0->unk92 = (u16) (temp_v0_2 + 1);
@@ -1677,8 +1677,8 @@ void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1) {
         gobjSetMidProc(arg0, (s32) efDestroy);
     }
 }
-#undef func_801CD878
-#undef func_801CD994
+#undef efFadeColorsByAge
+#undef efSetAmbientBlend256
 
 
 typedef struct efKind02Init_StructInner {
@@ -2055,7 +2055,7 @@ typedef struct efKind04Init_Struct {
 #undef efSetupDobjs
 #undef efKind04Main
 #define efSetupDobjs efSetupDobjs__efKind04Init_c6f62ab5
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Init_c6f62ab5
+#define efSpawn_StructA efSpawn_StructA__efKind04Init_c6f62ab5
 #define efKind04Init_Struct efKind04Init_Struct__efKind04Init_c6f62ab5
 #define efKind04Init_Struct1 efKind04Init_Struct1__efKind04Init_c6f62ab5
 #define efKind04Init_Struct2 efKind04Init_Struct2__efKind04Init_c6f62ab5
@@ -2077,14 +2077,14 @@ typedef struct efKind04Main_Slot {
     u8 pad23[0xD];
     efKind04Main_Obj *unk30;
 } efKind04Main_Slot;
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
+} efSpawn_StructA;
 typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
-    func_801CE1C8_StructA *unkC;
+    efSpawn_StructA *unkC;
     u8 pad10[0x3C];
     u16 unk4C;
     u16 unk4E;
@@ -2149,7 +2149,7 @@ void efKind04Init(efKind04Init_Struct *arg0, efKind04Init_Struct1 **arg1) {
     }
 }
 #undef efSetupDobjs
-#undef func_801CE1C8_StructA
+#undef efSpawn_StructA
 #undef efKind04Init_Struct
 #undef efKind04Init_Struct1
 #undef efKind04Init_Struct2
@@ -2166,8 +2166,8 @@ void efKind04Init(efKind04Init_Struct *arg0, efKind04Init_Struct1 **arg1) {
 
 #define D_801CD5E0 D_801CD5E0__efKind04Main
 #define D_801CD728 D_801CD728__efKind04Main
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Main
-#define func_801CE330 func_801CE330__efKind04Main
+#define efSpawn_StructA efSpawn_StructA__efKind04Main
+#define efSpawnColorFade efSpawnColorFade__efKind04Main
 #define efDestroyDobjs efDestroyDobjs__efKind04Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind04Main
 #define efDestroy efDestroy__efKind04Main
@@ -2175,12 +2175,12 @@ void efKind04Init(efKind04Init_Struct *arg0, efKind04Init_Struct1 **arg1) {
 #define efDestroy_StructOuter efDestroy_StructOuter__efKind04Main
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+} efSpawn_StructA;
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -2213,7 +2213,7 @@ typedef struct efKind04Main_Slot {
 } efKind04Main_Slot;
 typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
-    func_801CE1C8_StructA *unkC;
+    efSpawn_StructA *unkC;
     u8 pad10[0x3C];
     u16 unk4C;
     u16 unk4E;
@@ -2235,15 +2235,15 @@ typedef struct efKind04Main_Struct {
 
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE1C8_StructA
-#undef func_801CE330
+#undef efSpawn_StructA
+#undef efSpawnColorFade
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
 #define D_801CD5E0 D_801CD5E0__efKind04Main_a74d747a
 #define D_801CD728 D_801CD728__efKind04Main_a74d747a
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Main_a74d747a
-#define func_801CE330 func_801CE330__efKind04Main_a74d747a
+#define efSpawn_StructA efSpawn_StructA__efKind04Main_a74d747a
+#define efSpawnColorFade efSpawnColorFade__efKind04Main_a74d747a
 #define efDestroyDobjs efDestroyDobjs__efKind04Main_a74d747a
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind04Main_a74d747a
 #define efDestroy efDestroy__efKind04Main_a74d747a
@@ -2252,12 +2252,12 @@ typedef struct efKind04Main_Struct {
 #define efKind04Main_Struct efKind04Main_Struct__efKind04Main_a74d747a
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+} efSpawn_StructA;
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -2280,7 +2280,7 @@ typedef struct efKind04Main_Slot {
 } efKind04Main_Slot;
 typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
-    func_801CE1C8_StructA *unkC;
+    efSpawn_StructA *unkC;
     u8 pad10[0x3C];
     u16 unk4C;
     u16 unk4E;
@@ -2323,7 +2323,7 @@ void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1) {
                 D_801CD728(arg0, o, s);
                 o->unk18 = o->unk1C = o->unk20 = arg0->unk60 * s;
                 if (t == arg0->unk90) {
-                    func_801CE330((func_801CE1C8_StructA *)arg0, 6, arg0->unk6C, o->unk8, arg0->unk74, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 8, 0x18, fs2, 9);
+                    efSpawnColorFade((efSpawn_StructA *)arg0, 6, arg0->unk6C, o->unk8, arg0->unk74, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 8, 0x18, fs2, 9);
                 }
             }
         } while (++i < arg0->unk94);
@@ -2335,8 +2335,8 @@ void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1) {
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE1C8_StructA
-#undef func_801CE330
+#undef efSpawn_StructA
+#undef efSpawnColorFade
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -2345,15 +2345,15 @@ void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1) {
 #undef efKind04Main_Struct
 #define D_801CD5E0 D_801CD5E0__efKind04Main
 #define D_801CD728 D_801CD728__efKind04Main
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Main
-#define func_801CE330 func_801CE330__efKind04Main
+#define efSpawn_StructA efSpawn_StructA__efKind04Main
+#define efSpawnColorFade efSpawnColorFade__efKind04Main
 #define efDestroyDobjs efDestroyDobjs__efKind04Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind04Main
 #define efDestroy efDestroy__efKind04Main
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE1C8_StructA
-#undef func_801CE330
+#undef efSpawn_StructA
+#undef efSpawnColorFade
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -2363,8 +2363,8 @@ void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1) {
 #define efKind06Main efKind06Main__efKind06Init
 
 extern void efKind06Main();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 #undef efKind06Main
 #define efSetupDobjs efSetupDobjs__efKind06Init_20693fe1
@@ -2385,8 +2385,8 @@ void efKind06Init(u8 *arg0, s32 *arg1) {
         for (i = 0; i < arg0[0x94]; i++) {
             temp_s2 = (s16)((i << 13) / arg0[0x94] + temp_s3) & 0x1FFF;
             s0 = (f32 *)*(s32 *)(arg1[i] + 0x30);
-            s0[1] += 6.5 * func_8001EB64(temp_s2);
-            s0[3] += 6.5 * func_8001EAD0(temp_s2);
+            s0[1] += 6.5 * mathCosTbl13(temp_s2);
+            s0[3] += 6.5 * mathSinTbl13(temp_s2);
         }
         gobjSetMidProc(arg0, (s32)efKind06Main);
     }
@@ -2468,8 +2468,8 @@ void efKind06Main(efKind06Main_StructObj *arg0, efKind06Main_StructInput **arg1)
     s32 var_v1;
 
     sp26 = (*arg1)->unk30->unk3E;
-    func_8012D7A8();
-    func_801CD878(arg0, (void **)arg1);
+    objTexAnimStep();
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (sp26 & 1) {
         var_v1 = 1;
     } else {
@@ -2735,7 +2735,7 @@ void efKind07Init(struct efKind07Init_Struct *arg0, struct efKind07Init_Outer **
         temp_fv0 = temp_v0->unk20;
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
-        func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
+        efSetAmbientBlend(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
         gobjSetMidProc(arg0, (s32) efKind07Main);
     }
 }
@@ -2773,8 +2773,8 @@ typedef struct efKind07Main_Struct {
     u8 unk94;
 } efKind07Main_Struct;
 
-#define func_801CD878 func_801CD878__efKind07Main
-#define func_801CD994 func_801CD994__efKind07Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind07Main
+#define efSetAmbientBlend256 efSetAmbientBlend256__efKind07Main
 #define efDestroyDobjs efDestroyDobjs__efKind07Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind07Main
 #define efDestroy efDestroy__efKind07Main
@@ -2782,8 +2782,8 @@ typedef struct efKind07Main_Struct {
 #define efKind07Main_StructC efKind07Main_StructC__efKind07Main
 #define efKind07Main_StructE efKind07Main_StructE__efKind07Main
 #define efKind07Main_StructV efKind07Main_StructV__efKind07Main
-void func_801CD878(void *arg0, void **arg1);
-void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+void efFadeColorsByAge(void *arg0, void **arg1);
+void efSetAmbientBlend256(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -2805,7 +2805,7 @@ void efKind07Main(efKind07Main_Struct *arg0, efKind07Main_StructE **arg1) {
     f32 f;
     u8 i;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     for (i = 0; i < arg0->unk94; i++) {
         v = arg1[i]->unk30;
         f = (((f32)arg0->unk92 + 1.0) / (arg0->unk90 + 1.0)) * arg0->unk60;
@@ -2813,15 +2813,15 @@ void efKind07Main(efKind07Main_Struct *arg0, efKind07Main_StructE **arg1) {
         v->unk1C = f;
         v->unk18 = f;
     }
-    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * 0.8));
+    efSetAmbientBlend256(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * 0.8));
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         fxLightReset();
         efDestroyDobjs((void *)arg0, (s32 *)arg1);
         gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CD878
-#undef func_801CD994
+#undef efFadeColorsByAge
+#undef efSetAmbientBlend256
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -2871,7 +2871,7 @@ void efKind08Init(efKind08Init_Struct *arg0, efKind08Init_StructOuter **arg1) {
         temp_fv0 = temp_v0->unk20;
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
-        func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
+        efSetAmbientBlend(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
         gobjSetMidProc(arg0, (s32) &efKind08Grow);
     }
 }
@@ -2882,21 +2882,21 @@ void efKind08Init(efKind08Init_Struct *arg0, efKind08Init_StructOuter **arg1) {
 struct efKind08Hold_Struct;
 void efKind08Hold(struct efKind08Hold_Struct *arg0, s32 arg1);
 
-void efKind08Grow(func_801CE1C8_StructB *arg0, s32 **arg1) {
+void efKind08Grow(efSpawn_StructB *arg0, s32 **arg1) {
     f32 r;
     u8 i;
 
     r = ((f64)(f32)(u32)arg0->unk92 + 1.0) / ((f64)(u32)arg0->unk90 + 1.0);
     for (i = 0; i < arg0->unk94; i++) {
         f32 v = arg0->unk60 * r;
-        f32 *p = (f32 *)((func_801CE1C8_StructB *)arg1[i])->unk30;
+        f32 *p = (f32 *)((efSpawn_StructB *)arg1[i])->unk30;
         p[8] = v;
         p[7] = v;
         p[6] = v;
     }
     D_801CD924(arg0->unk78[0], arg0->unk78[1], arg0->unk78[2], (f32)(r * 0.8));
     {
-        func_801CE1C8_StructA *q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
+        efSpawn_StructA *q = (efSpawn_StructA *)((GObj *)arg0)->parent;
         s32 c = q->unk4C;
         if (c & 0x8000) {
             q->unk4C = c + 1;
@@ -2904,11 +2904,11 @@ void efKind08Grow(func_801CE1C8_StructB *arg0, s32 **arg1) {
             efDestroyDobjs((void *)arg0, (s32 *)arg1);
             return;
         }
-        q = (func_801CE1C8_StructA *)(u32)arg0->unk92;
+        q = (efSpawn_StructA *)(u32)arg0->unk92;
         c = (s32)arg0->unk90 < (s32)(u32)q;
         arg0->unk92 = (u32)q + 1;
         if (c) {
-            q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
+            q = (efSpawn_StructA *)((GObj *)arg0)->parent;
             arg0->unk92 = 0;
             q->unk4C++;
             gobjSetMidProc(arg0, (s32)&efKind08Hold);
@@ -3023,7 +3023,7 @@ void efKind08Shrink(efKind08Shrink_Struct *arg0, efKind08Shrink_StructE **arg1) 
     s32 c;
 
     t = 1.0 - (((f64)(f32)arg0->unk92 + 1.0) / ((f64)arg0->unk90 + 1.0));
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     for (i = 0; i < arg0->unk94; i++) {
         v = arg1[i]->unk30;
         m = arg0->unk60 * t;
@@ -3031,7 +3031,7 @@ void efKind08Shrink(efKind08Shrink_Struct *arg0, efKind08Shrink_StructE **arg1) 
         v->unk1C = m;
         v->unk18 = m;
     }
-    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)((f64)v->unk4B * 0.8));
+    efSetAmbientBlend256(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)((f64)v->unk4B * 0.8));
     {
         i = 0;
         o = arg0->unk92;
@@ -3388,8 +3388,8 @@ void efKind14Init(efKind14Init_Arg *arg0, efKind14Init_Obj **arg1) {
     efKind14Init_Data *d;
 
     s0 = (s16)(D_801BBE22 - 0x800) & 0x1FFF;
-    fs0 = func_8001EB64(s0);
-    fs1 = func_8001EAD0(s0);
+    fs0 = mathCosTbl13(s0);
+    fs1 = mathSinTbl13(s0);
     sp53 = 0;
     if (efSetupDobjs(arg0, &sp53) == 0) {
         i = 0;
@@ -3398,10 +3398,10 @@ void efKind14Init(efKind14Init_Arg *arg0, efKind14Init_Obj **arg1) {
                 d = arg1[i]->unk30;
                 j = i;
                 s2 = randInt((0x2000 / arg0->unk94) / 2) + ((j << 13) / arg0->unk94);
-                fv = func_8001EB64(s2);
+                fv = mathCosTbl13(s2);
                 d->unk4 = d->unk4 + arg0->unk88 * fv * fs0;
                 d->unkC = d->unkC + arg0->unk88 * fv * fs1;
-                fv = func_8001EAD0(s2);
+                fv = mathSinTbl13(s2);
                 d->unk8 = d->unk8 + arg0->unk88 * fv;
                 i++;
             } while (i < arg0->unk94);
@@ -3490,11 +3490,11 @@ void efKind15Init(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
 #undef efKind15Main_StructC
 #undef efKind15Main_StructD
 
-#define func_801CD878 func_801CD878__efKind15Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind15Main
 #define efDestroyDobjs efDestroyDobjs__efKind15Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind15Main
 #define efDestroy efDestroy__efKind15Main
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -3533,11 +3533,11 @@ typedef struct efKind15Main_StructA {
     u8 unk94;
 } efKind15Main_StructA;
 
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
-#define func_801CD878 func_801CD878__efKind15Main_80cbbed5
+#define efFadeColorsByAge efFadeColorsByAge__efKind15Main_80cbbed5
 #define efDestroyDobjs efDestroyDobjs__efKind15Main_80cbbed5
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind15Main_80cbbed5
 #define efDestroy efDestroy__efKind15Main_80cbbed5
@@ -3545,7 +3545,7 @@ typedef struct efKind15Main_StructA {
 #define efKind15Main_StructB efKind15Main_StructB__efKind15Main_80cbbed5
 #define efKind15Main_StructC efKind15Main_StructC__efKind15Main_80cbbed5
 #define efKind15Main_StructD efKind15Main_StructD__efKind15Main_80cbbed5
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -3588,7 +3588,7 @@ void efKind15Main(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
     u8 i;
     efKind15Main_StructC *p;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     i = 0;
     if (arg0->unk94 > 0) do {
         p = arg1[i]->unk30;
@@ -3602,7 +3602,7 @@ void efKind15Main(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
         gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -3610,11 +3610,11 @@ void efKind15Main(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
 #undef efKind15Main_StructB
 #undef efKind15Main_StructC
 #undef efKind15Main_StructD
-#define func_801CD878 func_801CD878__efKind15Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind15Main
 #define efDestroyDobjs efDestroyDobjs__efKind15Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind15Main
 #define efDestroy efDestroy__efKind15Main
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -3674,7 +3674,7 @@ void efKind16Main(efKind16Main_Struct *arg0, efKind16Main_Obj **arg1) {
     f32 f;
     u32 t;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (arg0->unk92 >= 0x15) {
         i = 0;
         if (arg0->unk94 > 0) {
@@ -3811,7 +3811,7 @@ void efKind17Main(efKind17Main_Struct *arg0, efKind17Main_StructC **arg1) {
     x = arg0->unk6C;
     y = arg0->unk70;
     z = arg0->unk74;
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     for (i = 0; i < arg0->unk94;) {
         v0 = arg1[i]->unk30;
         v0->unk4 = v0->unk4 + (v0->unk4 - x) / ((f64)arg0->unk92 + 1.0);
@@ -3893,7 +3893,7 @@ void efKind18Main(struct efKind18Main_Struct *arg0, s32 *arg1)
   f32 temp_fv0;
   s32 var_v1;
   s32 temp_v0_2;
-  func_801CD878(arg0, (void **) arg1);
+  efFadeColorsByAge(arg0, (void **) arg1);
   var_v1 = 0;
   if (arg0->unk94 > 0)
   {
@@ -4075,8 +4075,8 @@ void efKind22Init(efKind22Init_StructA *arg0, efKind22Init_StructB **arg1) {
     efKind22Init_StructC *p;
 
     temp_s0 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
-    temp_fs3 = func_8001EB64(temp_s0);
-    temp_fs4 = func_8001EAD0(temp_s0);
+    temp_fs3 = mathCosTbl13(temp_s0);
+    temp_fs4 = mathSinTbl13(temp_s0);
     sp5B = 0;
     if (efSetupDobjs(arg0, &sp5B) == 0) {
         i = 0;
@@ -4291,18 +4291,18 @@ void efKind24Init(efKind24Init_Struct *arg0, efKind24Init_StructA **arg1) {
     s8 sp53;
     f32 v;
 
-    fs0 = func_8001EB64(arg0->unk98);
-    fs1 = func_8001EAD0(arg0->unk98);
+    fs0 = mathCosTbl13(arg0->unk98);
+    fs1 = mathSinTbl13(arg0->unk98);
     sp53 = 0;
     if (efSetupDobjs(arg0, &sp53) == 0) {
         s4 = randInt(0x2000);
         for (i = 0; i < arg0->unk94; i++) {
             s2 = i << 13;
             s0 = arg1[i]->unk30;
-            v = func_8001EB64((s16)(s2 / arg0->unk94 + s4));
+            v = mathCosTbl13((s16)(s2 / arg0->unk94 + s4));
             s0->unk4 = s0->unk4 + arg0->unk88 * v * fs0;
             s0->unkC = s0->unkC + arg0->unk88 * v * fs1;
-            v = func_8001EAD0((s16)(s2 / arg0->unk94 + s4));
+            v = mathSinTbl13((s16)(s2 / arg0->unk94 + s4));
             s0->unk8 = s0->unk8 + arg0->unk88 * v;
         }
         gobjSetMidProc(arg0, (s32)efKindGenericMain);
@@ -4334,8 +4334,8 @@ void efKind25Init(efCreateDobjsType13_Struct *arg0, efKind25Init_StructA **arg1)
     f32 fv;
     efKind25Init_StructB *p;
 
-    sp6C = func_8001EB64(temp_s0);
-    sp68 = func_8001EAD0(temp_s0);
+    sp6C = mathCosTbl13(temp_s0);
+    sp68 = mathSinTbl13(temp_s0);
     sp63 = 0;
     if (efCreateDobjsType13(arg0, (s32)&sp63) != 0) {
         gobjSetMidProc(arg0, (s32)efDestroy);
@@ -4349,10 +4349,10 @@ void efKind25Init(efCreateDobjsType13_Struct *arg0, efKind25Init_StructA **arg1)
             temp_s2 = j << 13;
             arg1[i]->unk24 = arg1[i]->unk24 - 1;
             p = arg1[i]->unk30;
-            fv = func_8001EB64((s16)((temp_s2 / arg0->unk94) + temp_s3));
+            fv = mathCosTbl13((s16)((temp_s2 / arg0->unk94) + temp_s3));
             p->unk4 += (f64)fv * sp6C;
             p->unkC += (f64)fv * sp68;
-            fv = func_8001EAD0((s16)((temp_s2 / arg0->unk94) + temp_s3));
+            fv = mathSinTbl13((s16)((temp_s2 / arg0->unk94) + temp_s3));
             p->unk8 += (f64)fv;
             i = (i + 1) & 0xFF;
             j = i;
@@ -5045,8 +5045,8 @@ void efKind12Init(efKind12Init_StructB *arg0, efKind12Init_StructA **arg1) {
             ang = randInt(0x2000);
             s0 = (efKind12Init_StructC *)arg1[i]->unk30;
             s0->unk8 += (f64)(f32)randInt(0xB4) / 10.0;
-            s0->unk4 += spd * func_8001EB64(ang);
-            s0->unkC += spd * func_8001EAD0(ang);
+            s0->unk4 += spd * mathCosTbl13(ang);
+            s0->unkC += spd * mathSinTbl13(ang);
             i = (i + 1) & 0xFF;
         } while (i < arg0->unk94);
     }
@@ -5084,14 +5084,14 @@ typedef struct efKind12Main_Struct {
     u8 unk94;
 } efKind12Main_Struct;
 
-#define func_801CD878 func_801CD878__efKind12Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind12Main
 #define efDestroyDobjs efDestroyDobjs__efKind12Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind12Main
 #define efDestroy efDestroy__efKind12Main
 #define efKind12Main_Inner efKind12Main_Inner__efKind12Main
 #define efKind12Main_Obj efKind12Main_Obj__efKind12Main
 #define efKind12Main_Struct efKind12Main_Struct__efKind12Main
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -5136,7 +5136,7 @@ void efKind12Main(efKind12Main_Struct *arg0, s32 **arg1) {
     f32 x;
     f32 z;
 
-    func_801CD878(arg0, arg1);
+    efFadeColorsByAge(arg0, arg1);
     i = 0;
     if (arg0->unk94 > 0) {
         k1 = 0.1;
@@ -5161,7 +5161,7 @@ void efKind12Main(efKind12Main_Struct *arg0, s32 **arg1) {
         gobjSetMidProc(arg0, (s32)&efDestroy);
     }
 }
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -5205,14 +5205,14 @@ void efKind27Init(efKind27Init_Struct *arg0, s32 arg1) {
     }
 }
 
-#define D_8008DA88 D_8008DA88__efKind27Main
+#define gProcDobjs gProcDobjs__efKind27Main
 #define D_801CD5E0 D_801CD5E0__efKind27Main
 #define D_801CD728 D_801CD728__efKind27Main
 #define gobjCollectDobjs gobjCollectDobjs__efKind27Main
 #define func_8002FC20 func_8002FC20__efKind27Main
-#define func_8013A334 func_8013A334__efKind27Main
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind27Main
-#define func_801CE330 func_801CE330__efKind27Main
+#define humanoidGetNodePos humanoidGetNodePos__efKind27Main
+#define efSpawn_StructA efSpawn_StructA__efKind27Main
+#define efSpawnColorFade efSpawnColorFade__efKind27Main
 #define efDestroyDobjs efDestroyDobjs__efKind27Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind27Main
 #define efDestroy efDestroy__efKind27Main
@@ -5231,18 +5231,18 @@ typedef struct efKind34Init_StructObj {
     u8 pad23[0xD];
     efKind34Init_StructPos *unk30;
 } efKind34Init_StructObj;
-extern struct efKind34Init_StructObj *D_8008DA88[];
+extern struct efKind34Init_StructObj *gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 extern void D_801CD5E0(void *, void *, f32);
 #define efLerpColor D_801CD5E0
 extern void D_801CD728(u8 *, u8 *, f32);
 #define efLerpColor2 D_801CD728
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+} efSpawn_StructA;
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -5300,20 +5300,20 @@ typedef struct efKind27Main_Struct {
     u8 unk94;
 } efKind27Main_Struct;
 extern f32 func_8002FC20(f32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 
 extern int abs(int);
 
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_801CD5E0
 #undef D_801CD728
 #undef gobjCollectDobjs
 #undef func_8002FC20
-#undef func_8013A334
+#undef humanoidGetNodePos
 #undef efLerpColor
 #undef efLerpColor2
-#undef func_801CE1C8_StructA
-#undef func_801CE330
+#undef efSpawn_StructA
+#undef efSpawnColorFade
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -5324,9 +5324,9 @@ extern int abs(int);
 #define D_801CD728 D_801CD728__efKind27Main_56c26b9b
 #define gobjCollectDobjs gobjCollectDobjs__efKind27Main_56c26b9b
 #define func_8002FC20 func_8002FC20__efKind27Main_56c26b9b
-#define func_8013A334 func_8013A334__efKind27Main_56c26b9b
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind27Main_56c26b9b
-#define func_801CE330 func_801CE330__efKind27Main_56c26b9b
+#define humanoidGetNodePos humanoidGetNodePos__efKind27Main_56c26b9b
+#define efSpawn_StructA efSpawn_StructA__efKind27Main_56c26b9b
+#define efSpawnColorFade efSpawnColorFade__efKind27Main_56c26b9b
 #define efDestroyDobjs efDestroyDobjs__efKind27Main_56c26b9b
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind27Main_56c26b9b
 #define efDestroy efDestroy__efKind27Main_56c26b9b
@@ -5339,17 +5339,17 @@ extern int abs(int);
 #define efKind27WaitChildren_StructOuter efKind27WaitChildren_StructOuter__efKind27Main_56c26b9b
 extern s32 gobjCollectDobjs(void *);
 extern f32 func_8002FC20(f32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void D_801CD5E0(void *, void *, f32);
 #define efLerpColor D_801CD5E0
 extern void D_801CD728(void *, void *, f32);
 #define efLerpColor2 D_801CD728
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+} efSpawn_StructA;
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -5400,7 +5400,7 @@ void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
     if (arg0->unkC->unk7C != 0) {
         s0 = arg0->unkC->unk90->unk5C;
         gobjCollectDobjs(arg0->unkC->unk90);
-        func_8013A334(sp, (s32)D_8008DA88, s0, 0x1A);
+        humanoidGetNodePos(sp, (s32)gProcDobjs, s0, 0x1A);
         arg0->unk54 = sp[0];
         arg0->unk58 = sp[1];
         arg0->unk5C = sp[2];
@@ -5433,7 +5433,7 @@ void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
                 s0->unkC = s0->unkC + 5.0f * fs2 / fv0;
             }
             if ((arg0->unk92++ % 2) == 1) {
-                func_801CE330((void *)arg0, 0x1C, s0->unk4, s0->unk8, s0->unkC, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 1, 0x18, k, 5);
+                efSpawnColorFade((void *)arg0, 0x1C, s0->unk4, s0->unk8, s0->unkC, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 1, 0x18, k, 5);
             }
             i++;
             p++;
@@ -5455,9 +5455,9 @@ void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
 #undef D_801CD728
 #undef gobjCollectDobjs
 #undef func_8002FC20
-#undef func_8013A334
-#undef func_801CE1C8_StructA
-#undef func_801CE330
+#undef humanoidGetNodePos
+#undef efSpawn_StructA
+#undef efSpawnColorFade
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -5468,28 +5468,28 @@ void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
 #undef efKind27WaitChildren
 #undef efKind27WaitChildren_StructInner
 #undef efKind27WaitChildren_StructOuter
-#define D_8008DA88 D_8008DA88__efKind27Main
+#define gProcDobjs gProcDobjs__efKind27Main
 #define D_801CD5E0 D_801CD5E0__efKind27Main
 #define D_801CD728 D_801CD728__efKind27Main
 #define gobjCollectDobjs gobjCollectDobjs__efKind27Main
 #define func_8002FC20 func_8002FC20__efKind27Main
-#define func_8013A334 func_8013A334__efKind27Main
-#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind27Main
-#define func_801CE330 func_801CE330__efKind27Main
+#define humanoidGetNodePos humanoidGetNodePos__efKind27Main
+#define efSpawn_StructA efSpawn_StructA__efKind27Main
+#define efSpawnColorFade efSpawnColorFade__efKind27Main
 #define efDestroyDobjs efDestroyDobjs__efKind27Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind27Main
 #define efDestroy efDestroy__efKind27Main
 #define efKind27WaitChildren efKind27WaitChildren__efKind27Main
 #define efKind27WaitChildren_StructInner efKind27WaitChildren_StructInner__efKind27Main
 #define efKind27WaitChildren_StructOuter efKind27WaitChildren_StructOuter__efKind27Main
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_801CD5E0
 #undef D_801CD728
 #undef gobjCollectDobjs
 #undef func_8002FC20
-#undef func_8013A334
-#undef func_801CE1C8_StructA
-#undef func_801CE330
+#undef humanoidGetNodePos
+#undef efSpawn_StructA
+#undef efSpawnColorFade
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -5568,9 +5568,9 @@ void efKind30Init(efKind30Init_Struct *arg0, s32 arg1) {
 
 #define gHumanoidParents gHumanoidParents__efRandomBonePoint
 #define D_801E1448 D_801E1448__efRandomBonePoint
-#define func_8013A334 func_8013A334__efRandomBonePoint
+#define humanoidGetNodePos humanoidGetNodePos__efRandomBonePoint
 typedef struct efRandomBonePoint_T { u16 h[5]; } efRandomBonePoint_T;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern u16 gHumanoidParents[];
 extern efRandomBonePoint_T D_801E1448;
 typedef struct efRandomBonePoint_Arg1 {
@@ -5591,8 +5591,8 @@ Vec3f efRandomBonePoint(efRandomBonePoint_Arg1 *arg1, s32 arg2) {
         v = t.h[randInt(5)];
     }
     w = gHumanoidParents[v];
-    func_8013A334(&a.x, arg2, sp44, v);
-    func_8013A334(&b.x, arg2, sp44, w);
+    humanoidGetNodePos(&a.x, arg2, sp44, v);
+    humanoidGetNodePos(&b.x, arg2, sp44, w);
     a.x += (b.x - a.x) * randInt(100) / 100.0;
     a.y += (b.y - a.y) * randInt(100) / 100.0;
     a.z += (b.z - a.z) * randInt(100) / 100.0;
@@ -5600,15 +5600,15 @@ Vec3f efRandomBonePoint(efRandomBonePoint_Arg1 *arg1, s32 arg2) {
 }
 #undef gHumanoidParents
 #undef D_801E1448
-#undef func_8013A334
+#undef humanoidGetNodePos
 
-#define D_8008DA88 D_8008DA88__efKind33Init
+#define gProcDobjs gProcDobjs__efKind33Init
 
 extern void efKind33Main();
 struct efKind34Init_StructObj;
 #define efRandomBonePoint efRandomBonePoint__decl3257
 extern void efRandomBonePoint(f32 *, void *, struct efKind34Init_StructObj **);
-extern struct efKind34Init_StructObj *D_8008DA88[];
+extern struct efKind34Init_StructObj *gProcDobjs[];
 
 typedef struct efKind33Init_StructObj {
     u8 pad0[0x22];
@@ -5659,16 +5659,16 @@ void efKind33Init(efKind33Init_Struct *arg0, s32 arg1) {
         if (arg0->unk94 > 0) {
             do {
                 gobjCollectDobjs(s6);
-                efRandomBonePoint(sp5C, s6, D_8008DA88);
+                efRandomBonePoint(sp5C, s6, gProcDobjs);
                 gobjCollectDobjs(arg0);
-                s0 = ((efKind33Init_StructObj *)D_8008DA88[i])->unk30;
+                s0 = ((efKind33Init_StructObj *)gProcDobjs[i])->unk30;
                 s0->unk4 = sp5C[0];
                 s0->unk8 = sp5C[1];
                 s0->unkC = sp5C[2];
                 s0->unk18 = s0->unk1C = s0->unk20 = (((f64)randInt(0xA) + 5.0) * arg0->unk60) / 10.0;
                 s0->unk3B = randInt(8);
                 if (i >= 2) {
-                    ((efKind33Init_StructObj *)D_8008DA88[i])->unk22 = 0;
+                    ((efKind33Init_StructObj *)gProcDobjs[i])->unk22 = 0;
                 }
                 i++;
             } while (i < arg0->unk94);
@@ -5677,18 +5677,18 @@ void efKind33Init(efKind33Init_Struct *arg0, s32 arg1) {
     }
 }
 #undef efRandomBonePoint
-#undef D_8008DA88
+#undef gProcDobjs
 
 #define D_801D3060 D_801D3060__efKind33Main
 #define gobjCollectDobjs gobjCollectDobjs__efKind33Main
-#define func_801CD878 func_801CD878__efKind33Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind33Main
 #define efDestroyDobjs efDestroyDobjs__efKind33Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind33Main
 #define efDestroy efDestroy__efKind33Main
 #define efDestroy_StructInner efDestroy_StructInner__efKind33Main
 #define efDestroy_StructOuter efDestroy_StructOuter__efKind33Main
 extern s32 gobjCollectDobjs(void *);
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -5743,13 +5743,13 @@ typedef struct efKind33Main_StructD {
 
 #undef D_801D3060
 #undef gobjCollectDobjs
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
 #define D_801D3060 D_801D3060__efKind33Main_41ca2879
 #define gobjCollectDobjs gobjCollectDobjs__efKind33Main_41ca2879
-#define func_801CD878 func_801CD878__efKind33Main_41ca2879
+#define efFadeColorsByAge efFadeColorsByAge__efKind33Main_41ca2879
 #define efDestroyDobjs efDestroyDobjs__efKind33Main_41ca2879
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind33Main_41ca2879
 #define efDestroy efDestroy__efKind33Main_41ca2879
@@ -5758,7 +5758,7 @@ typedef struct efKind33Main_StructD {
 #define efKind33Main_StructD efKind33Main_StructD__efKind33Main_41ca2879
 #define efKind33Main_StructE efKind33Main_StructE__efKind33Main_41ca2879
 extern s32 gobjCollectDobjs(void *);
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -5808,8 +5808,8 @@ void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
     u8 m;
 
     s6 = arg0->unkC->unkC;
-    func_8012D7A8();
-    func_801CD878(arg0, (void **)arg1);
+    objTexAnimStep();
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (arg0->unkC->unk3E == 1) {
         arg0->unk92 = 1;
     }
@@ -5821,7 +5821,7 @@ void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
         if (m == 0) {
             d->unk22 = 1;
             gobjCollectDobjs(s6);
-            D_801D3060(sp7C, s6, D_8008DA88);
+            D_801D3060(sp7C, s6, gProcDobjs);
             gobjCollectDobjs(arg0);
             ((f32 *)s0)[1] = sp7C[0];
             ((f32 *)s0)[2] = sp7C[1];
@@ -5842,7 +5842,7 @@ void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
 }
 #undef D_801D3060
 #undef gobjCollectDobjs
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -5852,20 +5852,20 @@ void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
 #undef efKind33Main_StructE
 #define D_801D3060 D_801D3060__efKind33Main
 #define gobjCollectDobjs gobjCollectDobjs__efKind33Main
-#define func_801CD878 func_801CD878__efKind33Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind33Main
 #define efDestroyDobjs efDestroyDobjs__efKind33Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind33Main
 #define efDestroy efDestroy__efKind33Main
 #undef D_801D3060
 #undef gobjCollectDobjs
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
 #undef efDestroy_StructInner
 #undef efDestroy_StructOuter
 
-#define D_8008DA88 D_8008DA88__efKind34Init
+#define gProcDobjs gProcDobjs__efKind34Init
 #define efRandomBonePoint efRandomBonePoint__efKind34Init
 
 typedef struct efKind34Init_StructPos {
@@ -5892,7 +5892,7 @@ typedef struct efKind34Init_Struct {
 extern s32 gobjCollectDobjs(void *);
 extern void efRandomBonePoint(f32 *, void *, efKind34Init_StructObj **);
 extern void efKind34Main();
-extern efKind34Init_StructObj *D_8008DA88[];
+extern efKind34Init_StructObj *gProcDobjs[];
 
 void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
     s32 i;
@@ -5910,14 +5910,14 @@ void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
         if ((s32)arg0->unk94 > 0) {
             do {
                 gobjCollectDobjs(inner);
-                efRandomBonePoint(&pos.x, inner, D_8008DA88);
+                efRandomBonePoint(&pos.x, inner, gProcDobjs);
                 gobjCollectDobjs(arg0);
-                dest = D_8008DA88[i]->unk30;
+                dest = gProcDobjs[i]->unk30;
                 dest->x = pos.x;
                 dest->y = pos.y;
                 dest->z = pos.z;
                 if (arg1 >= 2) {
-                    D_8008DA88[i]->unk22 = 0;
+                    gProcDobjs[i]->unk22 = 0;
                 }
                 i = (i + 1) & 0xFF;
                 arg1 = i;
@@ -5926,10 +5926,10 @@ void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
         gobjSetMidProc(arg0, (s32)efKind34Main);
     }
 }
-#undef D_8008DA88
+#undef gProcDobjs
 #undef efRandomBonePoint
 
-#define func_801CD878 func_801CD878__efKind34Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind34Main
 #define efDestroyDobjs efDestroyDobjs__efKind34Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind34Main
 #define efDestroy efDestroy__efKind34Main
@@ -5938,7 +5938,7 @@ void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
 #define efRandomBonePoint efRandomBonePoint__efKind34Main
 #define efKind34Init_StructObj efKind34Init_StructObj__efKind34Main
 #define efKind34Init_StructPos efKind34Init_StructPos__efKind34Main
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -5994,14 +5994,14 @@ typedef struct efKind34Main_StructObj {
     efKind34Main_StructPos *unk30;
 } efKind34Main_StructObj;
 
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
 #undef efRandomBonePoint
 #undef efKind34Init_StructObj
 #undef efKind34Init_StructPos
-#define func_801CD878 func_801CD878__efKind34Main_ffb99b48
+#define efFadeColorsByAge efFadeColorsByAge__efKind34Main_ffb99b48
 #define efDestroyDobjs efDestroyDobjs__efKind34Main_ffb99b48
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind34Main_ffb99b48
 #define efDestroy efDestroy__efKind34Main_ffb99b48
@@ -6012,7 +6012,7 @@ typedef struct efKind34Main_StructObj {
 #define efKind34Main_StructInner efKind34Main_StructInner__efKind34Main_ffb99b48
 #define efKind34Main_StructObj efKind34Main_StructObj__efKind34Main_ffb99b48
 #define efKind34Main_StructPos efKind34Main_StructPos__efKind34Main_ffb99b48
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -6071,7 +6071,7 @@ void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
 
     scale = 0.1;
     parent = arg0->unkC->unkC;
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (arg0->unkC->unk3E == 1) {
         arg0->unk92 = 1;
     }
@@ -6082,7 +6082,7 @@ void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
         if (pad == 0) {
             obj->unk22 = 1;
             gobjCollectDobjs(parent);
-            efRandomBonePoint(pos, parent, (struct efKind34Init_StructObj **)D_8008DA88);
+            efRandomBonePoint(pos, parent, (struct efKind34Init_StructObj **)gProcDobjs);
             gobjCollectDobjs(arg0);
             p->x = pos[0];
             p->y = pos[1];
@@ -6097,7 +6097,7 @@ void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
         gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -6108,14 +6108,14 @@ void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
 #undef efKind34Main_StructInner
 #undef efKind34Main_StructObj
 #undef efKind34Main_StructPos
-#define func_801CD878 func_801CD878__efKind34Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind34Main
 #define efDestroyDobjs efDestroyDobjs__efKind34Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind34Main
 #define efDestroy efDestroy__efKind34Main
 #define efRandomBonePoint efRandomBonePoint__efKind34Main
 #define efKind34Init_StructObj efKind34Init_StructObj__efKind34Main
 #define efKind34Init_StructPos efKind34Init_StructPos__efKind34Main
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -6172,7 +6172,7 @@ void efKind36Main(efKind36Main_Struct0 *arg0, efKind36Main_Struct1 **arg1) {
     s32 c;
     efKind36Main_Struct2 *o;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     i = 0;
     if (arg0->unk94 > 0) do {
         o = arg1[i]->unk30;
@@ -6268,7 +6268,7 @@ void efKind38Init(efKind38Init_StructOuter *arg0, efKind38Init_StructInner **arg
 
 
 #define func_8002FC20 func_8002FC20__efKind38Main
-#define func_801CD878 func_801CD878__efKind38Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind38Main
 
 typedef struct efKind38Main_Entry {
     u8 pad0[0x30];
@@ -6288,7 +6288,7 @@ typedef struct efKind38Main_Object {
     u8 unk94;
 } efKind38Main_Object;
 extern f32 func_8002FC20(f32);
-extern void func_801CD878(void *arg0, void **arg1);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
 
 void efKind38Main(efKind38Main_Object *arg0, efKind38Main_Entry **arg1) {
     f64 var_fs2;
@@ -6301,7 +6301,7 @@ void efKind38Main(efKind38Main_Object *arg0, efKind38Main_Entry **arg1) {
     s32 temp_v1;
     efKind38PlaceDobj_StructB *temp_s0;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     var_s2 = 0;
     if ((s32) arg0->unk94 > 0) {
         var_fs2 = 0.1;
@@ -6340,7 +6340,7 @@ void efKind38Main(efKind38Main_Object *arg0, efKind38Main_Entry **arg1) {
     }
 }
 #undef func_8002FC20
-#undef func_801CD878
+#undef efFadeColorsByAge
 
 #define efSetupDobjs efSetupDobjs__efKind40Init
 #define efKind40Main efKind40Main__efKind40Init
@@ -6401,8 +6401,8 @@ void efKind40Init(efKind40Init_StructA *arg0, efKind40Init_StructC **arg1) {
                     e = e - 2.0;
                 }
                 sc = (f32)(e * 0.2 + 1.0);
-                o->unk4 += sc * func_8001EAD0(ang);
-                o->unkC += sc * func_8001EB64(ang);
+                o->unk4 += sc * mathSinTbl13(ang);
+                o->unkC += sc * mathCosTbl13(ang);
                 t2 = (f32)((f64)(arg0->unk60 * sc) * 0.6);
                 o->unk12 = j << 8;
                 o->unk12 = o->unk12 & 0x1FFF;
@@ -6421,12 +6421,12 @@ void efKind40Init(efKind40Init_StructA *arg0, efKind40Init_StructC **arg1) {
 
 
 
-#undef func_801CD500
-#define func_801CD500 func_801CD500__efKind40Main
+#undef efLerpU8
+#define efLerpU8 efLerpU8__efKind40Main
 #define efDestroyDobjs efDestroyDobjs__efKind40Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind40Main
 #define efDestroy efDestroy__efKind40Main
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -6493,20 +6493,20 @@ void efKind40Main(efKind40Main_Struct *arg0, efKind40Main_StructC **arg1) {
         offset = (s32)(4096.0f * fv1);
         s2 = (s16)(arg0->unk92 * 0x30) + offset;
         fs4 = (f32)(fs0 * 0.2 + 1.0);
-        s0->unk4 = func_8001EAD0(s2) * fs4 + arg0->unk6C;
-        s0->unkC = func_8001EB64(s2) * fs4 + arg0->unk74;
-        s0->unk4B = func_801CD500((u32)((1.0 - fs2) * 255.0), 0, sp60);
+        s0->unk4 = mathSinTbl13(s2) * fs4 + arg0->unk6C;
+        s0->unkC = mathCosTbl13(s2) * fs4 + arg0->unk74;
+        s0->unk4B = efLerpU8((u32)((1.0 - fs2) * 255.0), 0, sp60);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
         gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CD500
+#undef efLerpU8
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
-#define func_801CD500 func_801CD500__decl
+#define efLerpU8 efLerpU8__decl
 
 
 typedef struct efKind42Init_StructB {
@@ -6536,8 +6536,8 @@ void efKind42Init(u8 *arg0, efKind42Init_StructA **arg1) {
         for (i = 0; i < arg0[0x94]; i++) {
             ang = (i << 13) / arg0[0x94];
             p = arg1[i]->unk30;
-            p->unk4 += func_8001EAD0(ang) * 5.0;
-            p->unkC += func_8001EB64(ang) * 5.0;
+            p->unk4 += mathSinTbl13(ang) * 5.0;
+            p->unkC += mathCosTbl13(ang) * 5.0;
             p->unk8 += randInt(200) / 10.0;
             p->unk20 *= randInt(2) + 1.0;
             p->unk1C = p->unk20;
@@ -6618,8 +6618,8 @@ void efKind42Main(efKind42Main_Struct *arg0, efKind42Main_StructC **arg1) {
     efKind42Main_StructB *p;
 
     {
-extern void func_801CD878();
-        func_801CD878();
+extern void efFadeColorsByAge();
+        efFadeColorsByAge();
     }
     i = 0;
     j = 0;
@@ -6627,8 +6627,8 @@ extern void func_801CD878();
         do {
             ang = arg0->unk92 * 0x180 + (j << 13) / arg0->unk94;
             p = arg1[i]->unk30;
-            p->unk4 = func_8001EAD0(ang) * 5.0 + arg0->unk6C;
-            p->unkC = func_8001EB64(ang) * 5.0 + arg0->unk74;
+            p->unk4 = mathSinTbl13(ang) * 5.0 + arg0->unk6C;
+            p->unkC = mathCosTbl13(ang) * 5.0 + arg0->unk74;
             i = (i + 1) & 0xFF;
             p->unk14 = p->unk14 + 4096.0 * ((j - arg0->unk94 / 2) - 0.5);
             j = i;
@@ -6672,8 +6672,8 @@ void efKind41Init(u8 *arg0, s32 *arg1) {
         for (i = 0; i < arg0[0x94]; i++) {
             t = randInt(0x2000);
             p = *(efKind41Init_Struct **)(arg1[i] + 0x30);
-            p->unk4 += func_8001EAD0(t) * 5.0;
-            p->unkC += func_8001EB64((s16)t) * 5.0;
+            p->unk4 += mathSinTbl13(t) * 5.0;
+            p->unkC += mathCosTbl13((s16)t) * 5.0;
             p->unk8 += randInt(0xC8) / 10.0;
             p->unk3B = randInt(8);
             p->unk3D = 0xA;
@@ -6774,15 +6774,15 @@ void efKind41Main(efKind41Main_StructA *arg0, efKind41Main_StructD **arg1) {
     s32 c;
     efKind41Main_StructE *s;
 
-    func_8012D7A8();
+    objTexAnimStep();
     i = 0;
     if (arg0->unk94 > 0) {
         do {
             s = arg1[i]->unk30;
             if (s->unk3B == 0 && s->unk3C != 0) {
                 a = randInt(0x2000);
-                s->unk4 = func_8001EAD0(a) * 5.0 + arg0->unk6C;
-                s->unkC = func_8001EB64(a) * 5.0 + arg0->unk74;
+                s->unk4 = mathSinTbl13(a) * 5.0 + arg0->unk6C;
+                s->unkC = mathCosTbl13(a) * 5.0 + arg0->unk74;
                 s->unk8 = randInt(0xC8) / 10.0 + arg0->unk70;
                 s->unk3B = randInt(3);
             }
@@ -6855,8 +6855,8 @@ void efKind43Init(efKind43Init_StructA *arg0, efKind43Init_StructC **arg1) {
             do {
                 v = randInt(0x2000);
                 p = arg1[i]->unk30;
-                p->unk4 = func_8001EAD0(v) * 5.0 + arg0->unk6C;
-                p->unkC = func_8001EB64(v) * 5.0 + arg0->unk74;
+                p->unk4 = mathSinTbl13(v) * 5.0 + arg0->unk6C;
+                p->unkC = mathCosTbl13(v) * 5.0 + arg0->unk74;
                 p->unk8 = ((randInt(0xF) - 7.0) / 10.0 + arg0->unk70) + (u32)i;
                 p->unk3E |= 1;
                 p->unk3D = (arg0->unk94 * 10) / 24;
@@ -6943,8 +6943,8 @@ void efKind43Main(efKind43Main_StructA *arg0, efKind43Main_StructB **arg1) {
                 s = arg1[i]->unk30;
                 if (s->unk3B == 7 && s->unk3C == 1) {
                     r = randInt(0x2000);
-                    s->unk4 = func_8001EAD0(r) * 5.0 + arg0->unk6C;
-                    s->unkC = func_8001EB64(r) * 5.0 + arg0->unk74;
+                    s->unk4 = mathSinTbl13(r) * 5.0 + arg0->unk6C;
+                    s->unkC = mathCosTbl13(r) * 5.0 + arg0->unk74;
                     s->unk8 = s->unk8 + (f64)(u32)arg0->unk94;
                 }
                 k = (f64)(u32)s->unk3B * 0.125;
@@ -7018,9 +7018,9 @@ typedef struct efKind45Main_StructA {
 void efKind45Main(efKind45Main_StructA *arg0, efKind45Main_StructC **arg1) {
     efKind45Main_StructB *p;
     s32 i;
-    extern void func_801CD878();
+    extern void efFadeColorsByAge();
 
-    func_801CD878();
+    efFadeColorsByAge();
     i = 0;
     if (arg0->unk94 > 0) {
         do {
@@ -7120,7 +7120,7 @@ void efKind49Main(efKind49Main_StructA *arg0, efKind49Main_StructE **arg1) {
     efKind49Main_StructB *s;
 
     if (D_801BCC21 != 6) {
-        func_801CD878(arg0, (void **)arg1);
+        efFadeColorsByAge(arg0, (void **)arg1);
         for (i = 0; i < arg0->unk94; i = (i + 1) & 0xFF) {
             s = arg1[i]->unk30;
             s->unk4 = arg0->unkC->unk6C;
@@ -7438,7 +7438,7 @@ typedef struct efKind50Main_Struct {
 
 #undef efLerpColor
 #undef efLerpColor2
-#define func_801CD878 func_801CD878__efKind50Main
+#define efFadeColorsByAge efFadeColorsByAge__efKind50Main
 #define efDestroyDobjs efDestroyDobjs__efKind50Main
 #define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind50Main
 #define efDestroy efDestroy__efKind50Main
@@ -7447,7 +7447,7 @@ typedef struct efKind50Main_Struct {
 #define efKind50Main_StructObj efKind50Main_StructObj__efKind50Main
 #define efLerpColor D_801CD5E0
 #define efLerpColor2 D_801CD728
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -7498,8 +7498,8 @@ void efKind50Main(efKind50Main_Struct *arg0, efKind50Main_StructObj **arg1) {
 
     if (D_801BCC21 != 6) {
         {
-extern void func_801CD878();
-            func_801CD878();
+extern void efFadeColorsByAge();
+            efFadeColorsByAge();
         }
         q = (f32)((f64)(f32)((f64)arg0->unk92 + 1.0) / ((f64)arg0->unk90 + 1.0));
         i = 0;
@@ -7530,7 +7530,7 @@ extern void func_801CD878();
 }
 #undef efLerpColor
 #undef efLerpColor2
-#undef func_801CD878
+#undef efFadeColorsByAge
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
@@ -7596,8 +7596,8 @@ void efPlaceRings(efPlaceRings_StructC *arg0, efPlaceRings_StructA **arg1, u8 ar
         obj->unk8 = arg5;
         step = 0x2000 / n;
         angle = randInt(step / 2) + ((i << 0xD) / n);
-        obj->unk4 = func_8001EAD0(angle) * arg3 + arg4;
-        obj->unkC = func_8001EB64(angle) * arg3 + arg6;
+        obj->unk4 = mathSinTbl13(angle) * arg3 + arg4;
+        obj->unkC = mathCosTbl13(angle) * arg3 + arg6;
         obj->unk20 *= ((0.1 * ((arg2 * 2) + 0x32)) * (randInt(arg2) + 10.0)) / 10.0;
         obj->unk18 = obj->unk1C = obj->unk20;
     }

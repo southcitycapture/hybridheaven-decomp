@@ -10,18 +10,18 @@ typedef struct itemMenuUseEnd_Struct {
 } itemMenuUseEnd_Struct;
 
 extern void gobjDestroy(s32);
-extern void func_8001F6FC(void);
-extern s32 func_80126944(void);
+extern void gobjPauseOff(void);
+extern s32 battleIsActive(void);
 extern s32 battleCmdDimmerClose(void);
 
 void itemMenuUseEnd(s32 arg0, s32 arg1) {
-    if (((itemMenuUseEnd_Struct *) D_801BBBF0)->unk1035 == 0) {
-        if (func_80126944() == 1) {
+    if (((itemMenuUseEnd_Struct *) gGameWork)->unk1035 == 0) {
+        if (battleIsActive() == 1) {
             battleCmdDimmerClose();
         }
-        ((itemMenuUseEnd_Struct *) D_801BBBF0)->unk168 = 0;
-        ((itemMenuUseEnd_Struct *) D_801BBBF0)->unkEF0 = ((itemMenuUseEnd_Struct *) D_801BBBF0)->unkEF0 & 0xFFEF;
-        func_8001F6FC();
+        ((itemMenuUseEnd_Struct *) gGameWork)->unk168 = 0;
+        ((itemMenuUseEnd_Struct *) gGameWork)->unkEF0 = ((itemMenuUseEnd_Struct *) gGameWork)->unkEF0 & 0xFFEF;
+        gobjPauseOff();
         gobjDestroy(arg0);
     }
 }

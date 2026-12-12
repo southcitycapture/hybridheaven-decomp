@@ -48,7 +48,7 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
         flag = 1;
     }
     if (flag) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         dobjListDestroy(D_80240888);
         battleCmdCButtonSetPageLabels();
         battleCmdCButtonCreateCodeRows((s32)arg0);
@@ -57,7 +57,7 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
     battleCmdCButtonPrintZMarks(0xFF);
     battleCmdCButtonPrintTechRows(0xFF);
     if (battleCmdCButtonReadCode(arg0) != 0) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, battleCmdCButtonCodeTechChosen);
         return;
     }

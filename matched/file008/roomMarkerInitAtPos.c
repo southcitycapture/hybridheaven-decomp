@@ -44,19 +44,19 @@ extern void gobjSetMidProc(void *, s32);
 void roomMarkerInitAtPos(void *arg0, roomMarkerInitAtPos_Mid **arg1) {
     f32 temp;
 
-    func_80005F6C((s32) arg0, D_80164F30);
+    dobjCreateWrapper((s32) arg0, gNdataModelDobjDesc);
     gobjCollectDobjs((s32) arg0);
     if (1) {
         temp = 0.100000001f;
     }
     ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk0 = 0x73;
     ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk28 = D_3000210;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk4 = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk112;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk8 = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk114;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unkC = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk116;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk10 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk118;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk12 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk11A;
-    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk14 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk11C;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk4 = (f32) ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk112;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk8 = (f32) ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk114;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unkC = (f32) ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk116;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk10 = ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk118;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk12 = ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk11A;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk14 = ((roomMarkerInitAtPos_Globals *) &gGameWork)->unk11C;
     (*arg1)->unk2C->unk18 = temp;
     (*arg1)->unk2C->unk1C = temp;
     (*arg1)->unk2C->unk20 = temp;

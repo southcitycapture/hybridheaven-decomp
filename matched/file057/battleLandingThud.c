@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_802254F8(s32, s32, s32);
+extern s32 battleFighterRumblePlay(s32, s32, s32);
 
 
 typedef struct battleLandingThud_StructTable {
@@ -32,5 +32,5 @@ void battleLandingThud(battleLandingThud_StructActor *arg0, s32 arg1, u8 arg2) {
     if (value == 0xF6 || value == 0xF4 || value == 0xF5) {
         sndPlay(0x22E);
     }
-    func_802254F8((s32)arg0, (s16)(arg2 * 10 + 5), (u8)(arg2 * 2 + 1));
+    battleFighterRumblePlay((s32)arg0, (s16)(arg2 * 10 + 5), (u8)(arg2 * 2 + 1));
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_800045E8(u32);
+extern s32 fileLoadAlloc(u32);
 extern s32 fileFillTextures(u16, s32);
 extern s32 resFindFile(u16);
 extern u16 **D_80171CF0[];
@@ -20,7 +20,7 @@ s32 demoLoadKindFiles(s32 arg0, demoLoadKindFiles_Struct *arg1) {
     if (resFindFile(id) == -1) {
         if (id) {
             arg1->unk0 = id;
-            arg1->unkC = func_800045E8(id);
+            arg1->unkC = fileLoadAlloc(id);
             fileFillTextures(id, arg1->unkC);
         }
     }
@@ -28,7 +28,7 @@ s32 demoLoadKindFiles(s32 arg0, demoLoadKindFiles_Struct *arg1) {
     if (resFindFile(id) == -1) {
         if (id) {
             arg1->unk4 = id;
-            arg1->unk10 = func_800045E8(id);
+            arg1->unk10 = fileLoadAlloc(id);
             fileFillTextures(id, arg1->unk10);
         }
     }

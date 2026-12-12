@@ -3,11 +3,11 @@ typedef struct obj053PlayerAct2_StructObj {
     unsigned char pad[0x3C];
     unsigned short counter;
 } obj053PlayerAct2_StructObj;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 D_801C2F0C(s32, void *);
 extern void gobjSetMidProc(void *, s32);
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C();
 
@@ -44,7 +44,7 @@ typedef struct obj053PlayerAct2_StructG {
     u8 pad[0x1E8];
     f32 f1E8, f1EC, f1F0, f1F4, f1F8, f1FC;
 } obj053PlayerAct2_StructG;
-#define G ((obj053PlayerAct2_StructG *)D_801BBBF0)
+#define G ((obj053PlayerAct2_StructG *)gGameWork)
 
 void obj053PlayerAct2(obj053PlayerAct2_StructObj *arg0, s32 arg1)
 {
@@ -81,7 +81,7 @@ void obj053PlayerAct2(obj053PlayerAct2_StructObj *arg0, s32 arg1)
         G->f1F4 = D_80258ABC;
         G->f1F8 = D_80258AC0;
         G->f1FC = D_80258AC4;
-        func_8011AAF4(D_802587C0, 0x24C, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802587C0, 0x24C, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
         arg0->counter = 0;
         sndPlay(7);
         gobjSetMidProc(arg0, obj053CamLine271);

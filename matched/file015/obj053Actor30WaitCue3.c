@@ -6,9 +6,9 @@ struct obj053Actor30Place_Vec {
 };
 extern struct obj053Actor30Place_Vec D_8025294C;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80011140(s32, s32, struct obj053Actor30Place_Vec, s32);
-extern void func_801339D0(s32);
-extern s32 func_80133A24(s32);
+extern s32 motionBlendToAll(s32, s32, struct obj053Actor30Place_Vec, s32);
+extern void evtFlagClear(s32);
+extern s32 evtFlagTest(s32);
 struct obj053Actor30Place_Sub {
     u8 pad[4];
     f32 unk4;
@@ -34,9 +34,9 @@ typedef struct { u8 pad[0x5C]; s32 f5C; u8 pad2[0x30]; s16 f90; } obj053Actor30W
 
 void obj053Actor30WaitCue3(obj053Actor30WaitCue3_Struct *arg0, s32 arg1) {
     s32 a = arg0->f5C;
-    func_80011140(arg1, a, D_8025294C, 0xF);
-    if (func_80133A24(0x73) != 0) {
-        func_801339D0(0x73);
+    motionBlendToAll(arg1, a, D_8025294C, 0xF);
+    if (evtFlagTest(0x73) != 0) {
+        evtFlagClear(0x73);
         arg0->f90 = 0;
         gobjSetMidProc(arg0, obj053Actor30CamLine4D0);
     }

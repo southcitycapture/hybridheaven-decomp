@@ -5,7 +5,7 @@ typedef struct cpuItemManAttackThink_Glob {
     u8 pad1[0xF51];
     u8 unk1031;
 } cpuItemManAttackThink_Glob;
-extern cpuItemManAttackThink_Glob D_801BBBF0;
+extern cpuItemManAttackThink_Glob gGameWork;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -76,18 +76,18 @@ typedef struct cpuItemManMove_G {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuItemManMove_G;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s16 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_802291FC();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRInGrab();
+extern void battleCpuPadHoldTechButtons();
 extern cpuItemManMove_Mov D_801BBC8C;
 extern cpuItemManMove_Mov D_801BBCAC;
 
-#define G ((cpuItemManMove_G *)&D_801BBBF0)
+#define G ((cpuItemManMove_G *)&gGameWork)
 
 void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
     s16 sp46;
@@ -112,7 +112,7 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
         if (G->unk1031 >= 7 && G->unk1031 != 0xF) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if (G->unk1031 == 5 && !self->b5 && func_802291FC(arg0, self, sp40, 0x1E) == 0) {
+        if (G->unk1031 == 5 && !self->b5 && battleCpuMashRInGrab(arg0, self, sp40, 0x1E) == 0) {
             if ((G->unkB90 < 15.0 || arg0->unk95 == 1) && (self->unk0 / 5 < self->unk2 || arg0->unkC->unkA0 == 0)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -135,12 +135,12 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
                     }
                     if (arg0->unk92 == 1) {
                         if (self->unk6 >= 0x47) {
-                            func_802292D0(sp40, self);
+                            battleCpuPadHoldTechButtons(sp40, self);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_80228FD0(arg0, sp40, 4);
+                        battleCpuStickSideways(arg0, sp40, 4);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -152,12 +152,12 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 3) {
                         if (self->b3 != 0 || self->c0 != 0) {
-                            if (self->unk6 >= 0x64 && func_80228D90(arg0) != 0) {
+                            if (self->unk6 >= 0x64 && battleCpuFacingOpponent(arg0) != 0) {
                                 arg0->unk90 = 0;
                                 arg0->unk92 = 4;
                                 return;
                             }
-                            func_80228FD0(arg0, sp40, 4);
+                            battleCpuStickSideways(arg0, sp40, 4);
                         }
                     } else if (arg0->unk92 == 4) {
                         if (self->b3 != 0 || self->c0 != 0) {
@@ -178,7 +178,7 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
                     self->b7 = 0;
                 }
                 if (self->unk0 / 5 >= self->unk2 && arg0->unkC->unkA0 != 0) {
-                    if (self->unk6 >= 0x1F && (G->unkB90 > 30.0f || (sp28 = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF), func_8010843C((p = sp3C[0xB])->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF) * 20.0f) != 0))) {
+                    if (self->unk6 >= 0x1F && (G->unkB90 > 30.0f || (sp28 = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF), colLineTest((p = sp3C[0xB])->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF) * 20.0f) != 0))) {
                         sp40->unk4 = 0x8000;
                         return;
                     }
@@ -186,13 +186,13 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
                     arg0->unk96 = battleAngleToOpponent(arg0) + 0x1000;
                     sp46 = (s16)(arg0->unk96 + sp44) & 0x1FFF;
                 } else {
-                    sp28 = func_8001EB64(battleAngleToOpponent(arg0) & 0x1FFF);
-                    if (func_8010843C((p = sp3C[0xB])->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + func_8001EAD0(battleAngleToOpponent(arg0) & 0x1FFF) * 20.0f) == 0) {
+                    sp28 = mathCosTbl13(battleAngleToOpponent(arg0) & 0x1FFF);
+                    if (colLineTest((p = sp3C[0xB])->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + mathSinTbl13(battleAngleToOpponent(arg0) & 0x1FFF) * 20.0f) == 0) {
                         sp2E = battleAngleToOpponent(arg0);
-                        arg0->unk96 = func_8001EAD0((arg0->unk9C & 0xFF) << 7) * 1024.0f + (f32)sp2E;
+                        arg0->unk96 = mathSinTbl13((arg0->unk9C & 0xFF) << 7) * 1024.0f + (f32)sp2E;
                     } else {
-                        sp28 = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF);
-                        if (func_8010843C((p = sp3C[0xB])->unk4, p->unk8, p->unkC, sp28 * 60.0f + p->unk4, p->unk8, p->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF) * 60.0f) == 0) {
+                        sp28 = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF);
+                        if (colLineTest((p = sp3C[0xB])->unk4, p->unk8, p->unkC, sp28 * 60.0f + p->unk4, p->unk8, p->unkC + mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF) * 60.0f) == 0) {
                             arg0->unk96 = battleAngleToOpponent(arg0) + 0x800;
                         } else {
                             arg0->unk96 = battleAngleToOpponent(arg0) - 0x800;
@@ -207,12 +207,12 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
                 if (arg0->unk9A > 0) {
                     arg0->unk9A = arg0->unk9A - 1;
                     sp40->unk2 = 0x2000;
-                    sp40->unk6 = -func_8001EB64(sp46) * 40.0f;
-                    sp40->unk8 = func_8001EAD0(sp46) * 40.0f;
+                    sp40->unk6 = -mathCosTbl13(sp46) * 40.0f;
+                    sp40->unk8 = mathSinTbl13(sp46) * 40.0f;
                     return;
                 }
-                sp40->unk6 = -func_8001EB64(sp46) * 80.0f;
-                sp40->unk8 = func_8001EAD0(sp46) * 80.0f;
+                sp40->unk6 = -mathCosTbl13(sp46) * 80.0f;
+                sp40->unk8 = mathSinTbl13(sp46) * 80.0f;
             }
         }
     }

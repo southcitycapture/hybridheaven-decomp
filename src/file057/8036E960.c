@@ -4,10 +4,10 @@ extern s32 D_801BBCCC;
 extern s32 D_8038CC14;
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenDefenceCommand();
-extern s32 func_80224AC4(void *, s32);
-extern s32 func_80224F5C();
-extern u16 func_80011590(u16);
-extern u8 D_8008DA88[];
+extern s32 battleFighterRotateToOpponent(void *, s32);
+extern s32 battleFighterFaceOpponentStep();
+extern u16 motionScaleFrames(u16);
+extern u8 gProcDobjs[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80387B60[];
@@ -19,10 +19,10 @@ extern u8 battleEspChargeMain[];
 extern void gobjDestroy();
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs();
-extern void func_80011198(s32, void *);
+extern void motionResetBlend(s32, void *);
 extern void sndPlay(s32);
-extern void func_8013A1B4();
-extern void func_8013A2E0();
+extern void humanoidSetNodesMotion();
+extern void humanoidSetAllMotion();
 extern void humanoidSetHandModels(void *, s32, s32);
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void battleFighterControl();
@@ -59,7 +59,7 @@ const u8 D_8038B140[0x108] =
     "SD_B_ESP \302\324\265\241\n\000\000"
     "SD_B_ESP\245\273\245\303\245\310\n";
 
-#define D_801BBBF0 D_801BBBF0__battleSpecialModeDispatch
+#define gGameWork gGameWork__battleSpecialModeDispatch
 #define battleFighterZMove battleFighterZMove__battleSpecialModeDispatch
 #define battleShockwaveStart battleShockwaveStart__battleSpecialModeDispatch
 #define battleShockwaveWindup_Actor battleShockwaveWindup_Actor__battleSpecialModeDispatch
@@ -72,7 +72,7 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 void battleShockwaveStart(void *arg0, void *arg1);
 typedef struct battleShockwaveWindup_Actor {
     u8 pad0[0x5C];
@@ -96,7 +96,7 @@ typedef struct battleSpecialModeDispatch_Struct {
 void battleSpecialModeDispatch(void *arg0, s32 arg1) {
     battleSpecialModeDispatch_Struct *state;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         state = (battleSpecialModeDispatch_Struct *)D_801BC03C;
     } else {
         state = (battleSpecialModeDispatch_Struct *)D_801BC3D8;
@@ -105,7 +105,7 @@ void battleSpecialModeDispatch(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         switch (state->unk390) {
         case 1:
             battleShockwaveStart(arg0, (void *)arg1);
@@ -124,7 +124,7 @@ void battleSpecialModeDispatch(void *arg0, s32 arg1) {
         }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef battleFighterZMove
 #undef battleShockwaveStart
 #undef battleShockwaveWindup_Actor
@@ -132,18 +132,18 @@ void battleSpecialModeDispatch(void *arg0, s32 arg1) {
 #undef battleMiGoaLieDownStart
 #undef battleMiGoaStandUpWait_StructA
 
-#define func_80011198 func_80011198__battleShockwaveStart
+#define motionResetBlend motionResetBlend__battleShockwaveStart
 #define battleShockwaveWindup battleShockwaveWindup__battleShockwaveStart
 
-extern void func_80011198(void *, void *);
+extern void motionResetBlend(void *, void *);
 extern void battleShockwaveWindup();
 
-#undef func_80011198
+#undef motionResetBlend
 #undef battleShockwaveWindup
 #define gobjSetMidProc gobjSetMidProc__battleShockwaveStart_089c409d
-#define func_80011198 func_80011198__battleShockwaveStart_089c409d
+#define motionResetBlend motionResetBlend__battleShockwaveStart_089c409d
 #define battleShockwaveWindup battleShockwaveWindup__battleShockwaveStart_089c409d
-extern void func_80011198();
+extern void motionResetBlend();
 extern void gobjSetMidProc();
 extern void battleShockwaveWindup();
 
@@ -155,24 +155,24 @@ void battleShockwaveStart(battleShockwaveStart_Arg0 *arg0, void *arg1)
 {
     void *data = arg0->unk5C;
 
-    func_80011198(arg1, (s32)(u64)data, arg0, data);
+    motionResetBlend(arg1, (s32)(u64)data, arg0, data);
     gobjSetMidProc(arg0, battleShockwaveWindup);
 }
 #undef gobjSetMidProc
-#undef func_80011198
+#undef motionResetBlend
 #undef battleShockwaveWindup
-#define func_80011198 func_80011198__battleShockwaveStart
+#define motionResetBlend motionResetBlend__battleShockwaveStart
 #define battleShockwaveWindup battleShockwaveWindup__battleShockwaveStart
-#undef func_80011198
+#undef motionResetBlend
 #undef battleShockwaveWindup
 
 #define gobjSetMidProc gobjSetMidProc__battleShockwaveWindup
-#define func_80011198 func_80011198__battleShockwaveWindup
+#define motionResetBlend motionResetBlend__battleShockwaveWindup
 #define battleShockwaveMain battleShockwaveMain__battleShockwaveWindup
-extern void func_80011198();
+extern void motionResetBlend();
 extern void gobjSetMidProc();
 struct battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
 typedef struct battleShockwaveWindup_StructS {
     u8 pad0[2];
@@ -195,8 +195,8 @@ typedef struct battleShockwaveWindup_Actor {
     u8 pad0[0x5C];
     void *unk5C;
 } battleShockwaveWindup_Actor;
-extern void *func_80225664(void *, s32, s32);
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
 extern void battleShockwaveMain();
 typedef struct battleShockwaveWindup_StructD {
     u8 pad0[0xDC];
@@ -204,14 +204,14 @@ typedef struct battleShockwaveWindup_StructD {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleShockwaveWindup_StructD;
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 
 #undef gobjSetMidProc
 #undef battleShockwaveMain
-#define D_801BBBF0 D_801BBBF0__battleShockwaveWindup_d366ada8
+#define gGameWork gGameWork__battleShockwaveWindup_d366ada8
 #define gobjSetMidProc gobjSetMidProc__battleShockwaveWindup_d366ada8
-#define func_80011140 func_80011140__battleShockwaveWindup_d366ada8
-#define func_80225664 func_80225664__battleShockwaveWindup_d366ada8
+#define motionBlendToAll motionBlendToAll__battleShockwaveWindup_d366ada8
+#define battleFighterMotionRequest battleFighterMotionRequest__battleShockwaveWindup_d366ada8
 #define battleShockwaveWindup_Actor battleShockwaveWindup_Actor__battleShockwaveWindup_d366ada8
 #define battleShockwaveWindup_StructS battleShockwaveWindup_StructS__battleShockwaveWindup_d366ada8
 #define battleShockwaveWindup_Vec battleShockwaveWindup_Vec__battleShockwaveWindup_d366ada8
@@ -223,7 +223,7 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 typedef struct battleShockwaveWindup_Actor {
     u8 pad0[0x5C];
     void *unk5C;
@@ -247,8 +247,8 @@ typedef struct battleShockwaveWindup_StructS {
     u8 pad2[0x392 - 0x34];
     u8 unk392;
 } battleShockwaveWindup_StructS;
-extern void *func_80225664(void *, s32, s32);
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
 extern void battleShockwaveMain();
 
 void battleShockwaveWindup(void *arg0, s32 arg1) {
@@ -257,7 +257,7 @@ void battleShockwaveWindup(void *arg0, s32 arg1) {
     battleShockwaveWindup_Vec sp2C;
 
     sp3C = ((battleShockwaveWindup_Actor *)arg0)->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s = (battleShockwaveWindup_StructS *)D_801BC03C;
     } else {
         s = (battleShockwaveWindup_StructS *)D_801BC3D8;
@@ -267,23 +267,23 @@ void battleShockwaveWindup(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (s->b13 == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
         s->b27 = 1;
         s->b16 = 1;
-        func_80225664(&sp2C, arg0, 0x190013C);
-        if (func_80011140(arg1, sp3C, sp2C, 6) != 0) {
+        battleFighterMotionRequest(&sp2C, arg0, 0x190013C);
+        if (motionBlendToAll(arg1, sp3C, sp2C, 6) != 0) {
             gobjSetMidProc((s32)arg0, battleShockwaveMain);
         }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_80011140
-#undef func_80225664
+#undef motionBlendToAll
+#undef battleFighterMotionRequest
 #undef battleShockwaveWindup_Actor
 #undef battleShockwaveWindup_StructS
 #undef battleShockwaveWindup_Vec
@@ -292,17 +292,17 @@ void battleShockwaveWindup(void *arg0, s32 arg1) {
 #define gobjSetMidProc gobjSetMidProc__battleShockwaveWindup
 #define battleShockwaveMain battleShockwaveMain__battleShockwaveWindup
 #undef gobjSetMidProc
-#undef func_80011198
+#undef motionResetBlend
 #undef battleShockwaveMain
 
-#define D_801BBBF0 D_801BBBF0__battleShockwaveMain
+#define gGameWork gGameWork__battleShockwaveMain
 typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad0[0xDC];
     void *unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern battleMiGoaStandUpWait_StructA gGameWork;
 
 typedef struct battleShockwaveMain_StructD {
     u8 pad0[0xDC];
@@ -376,7 +376,7 @@ typedef struct battleShockwaveMain_Actor {
     void *unk5C;
 } battleShockwaveMain_Actor;
 
-#define DB ((battleShockwaveMain_StructD *)&D_801BBBF0)
+#define DB ((battleShockwaveMain_StructD *)&gGameWork)
 
 
 void battleShockwaveMain(void *arg0, s32 arg1) {
@@ -390,7 +390,7 @@ void battleShockwaveMain(void *arg0, s32 arg1) {
     battleShockwaveMain_StructS *st2;
     s16 ofs;
     battleShockwaveMain_Sub *sub;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
 
     if (arg0 != DB->unkDC) {
         other = DB->unkDC;
@@ -418,11 +418,11 @@ void battleShockwaveMain(void *arg0, s32 arg1) {
     } else {
         dist = obj->unk58;
     }
-    if (sub->unk4 == func_80011590(sub->unk8 * 3.0f)) {
+    if (sub->unk4 == motionScaleFrames(sub->unk8 * 3.0f)) {
         modelPlayVoiceResetExtra(arg0, arg1, 4);
     }
-    if (sub->unk4 >= func_80011590(sub->unk8 * 3.0f)) {
-        if (func_80011590(sub->unk8 * 13.0f) >= sub->unk4) {
+    if (sub->unk4 >= motionScaleFrames(sub->unk8 * 3.0f)) {
+        if (motionScaleFrames(sub->unk8 * 13.0f) >= sub->unk4) {
             battleShockwaveEffect(arg0, arg1);
         }
     }
@@ -441,26 +441,26 @@ void battleShockwaveMain(void *arg0, s32 arg1) {
             st2->unk320 = ((s16)(inner->unk12 - ang + 0x400) & 0x1FFF) / 2048;
             st2->unk2F8 = 4;
             gobjCollectDobjs(other, ofs, inner);
-            battleDamageMotionSet(other, D_8008DA88, st2->unk320, 1);
+            battleDamageMotionSet(other, gProcDobjs, st2->unk320, 1);
             gobjCollectDobjs(arg0);
             st->b27 = 2;
         }
     }
-    if (func_80010550(arg1, obj) != 0) {
+    if (motionPlay(arg1, obj) != 0) {
         st->b16 = 0;
         gobjSetMidProc((s32)arg0, battleFighterEndAction);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 
 void battleEspChargeStart(battleShockwaveWindup_Actor *arg0, void *arg1) {
-    extern void func_80011198();
+    extern void motionResetBlend();
     u8 *s = arg0->unk5C;
-    func_80011198(arg1, s);
+    motionResetBlend(arg1, s);
     *(u8 **)(s + 0x7C) = D_80387B60;
     *(s16 *)(s + 0x82) = 5;
     *(s16 *)(s + 0x80) = 3;
-    func_80224AC4(arg0, 0);
+    battleFighterRotateToOpponent(arg0, 0);
     gobjSetMidProc(arg0, battleEspChargeMain);
 }
 
@@ -477,7 +477,7 @@ typedef struct battleShockwaveWindup_StructD {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleShockwaveWindup_StructD;
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 extern void battleFighterOpenAttackCommand();
 #undef battleEspChargeMain
 
@@ -528,7 +528,7 @@ extern s32 func_801DB480(s32, s32, f32, u8);
 #undef battleFighterOpenAttackCommand
 #undef battleSpecialModeDispatch
 #undef battleShockwaveWindup_StructD
-#define D_801BBBF0 D_801BBBF0__battleEspChargeMain_c060e8b3
+#define gGameWork gGameWork__battleEspChargeMain_c060e8b3
 #define gobjSetMidProc gobjSetMidProc__battleEspChargeMain_c060e8b3
 #define func_801DB480 func_801DB480__battleEspChargeMain_c060e8b3
 #define battleFighterOpenAttackCommand battleFighterOpenAttackCommand__battleEspChargeMain_c060e8b3
@@ -538,21 +538,21 @@ extern s32 func_801DB480(s32, s32, f32, u8);
 #define battleEspChargeMain_Obj battleEspChargeMain_Obj__battleEspChargeMain_c060e8b3
 #define battleEspChargeMain_StructS battleEspChargeMain_StructS__battleEspChargeMain_c060e8b3
 #define battleMiGoaStandUpWait_StructA battleMiGoaStandUpWait_StructA__battleEspChargeMain_c060e8b3
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad0[0xDC];
     void *unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 typedef struct battleShockwaveWindup_StructD {
     u8 pad0[0xDC];
     void *unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleShockwaveWindup_StructD;
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 extern void gobjSetMidProc();
 extern void battleFighterOpenAttackCommand();
 
@@ -622,7 +622,7 @@ void battleEspChargeMain(battleEspChargeMain_Arg *arg0, s32 arg1) {
         return;
     }
     if (DA->unk1031 != 0xF) {
-        func_80224AC4(arg0, 0);
+        battleFighterRotateToOpponent(arg0, 0);
         if (s->b13 == 5) {
             battleFighterOpenDefenceCommand(arg0, arg1, a2);
             return;
@@ -655,7 +655,7 @@ void battleEspChargeMain(battleEspChargeMain_Arg *arg0, s32 arg1) {
     }
 }
 #undef DA
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef func_801DB480
 #undef battleFighterOpenAttackCommand
@@ -665,7 +665,7 @@ void battleEspChargeMain(battleEspChargeMain_Arg *arg0, s32 arg1) {
 #undef battleEspChargeMain_Obj
 #undef battleEspChargeMain_StructS
 #undef battleMiGoaStandUpWait_StructA
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 #define func_801DB480 func_801DB480__battleEspChargeMain
 #define battleFighterOpenAttackCommand battleFighterOpenAttackCommand__battleEspChargeMain
 #define battleSpecialModeDispatch battleSpecialModeDispatch__battleEspChargeMain
@@ -675,7 +675,7 @@ void battleEspChargeMain(battleEspChargeMain_Arg *arg0, s32 arg1) {
 #undef battleFighterOpenAttackCommand
 #undef battleSpecialModeDispatch
 #undef battleShockwaveWindup_StructD
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 #define battleEspChargeMain battleEspChargeMain__decl
 
 typedef struct battleMiGoaProneEnter_Vec {
@@ -709,12 +709,12 @@ void battleMiGoaLieDownStart(battleMiGoaLieDownStart_Arg0 *arg0, s32 arg1) {
     if (arg0->unk36 == 0x11D) {
         sp18.z = var_v0->unk10;
         var_v0->unk31 = (var_v0->unk31 & 0xFF9F) | 0x40;
-        func_8013A2E0(arg1, sp18);
+        humanoidSetAllMotion(arg1, sp18);
         gobjSetMidProc((s32) arg0, battleMiGoaLieDownWait);
     }
 }
 
-#define func_80011258 func_80011258__battleMiGoaLieDownWait
+#define motionClearLoop motionClearLoop__battleMiGoaLieDownWait
 #define battleShockwaveMain_Actor battleShockwaveMain_Actor__battleMiGoaLieDownWait
 #define battleShockwaveMain_Inner battleShockwaveMain_Inner__battleMiGoaLieDownWait
 #define battleShockwaveMain_Mid battleShockwaveMain_Mid__battleMiGoaLieDownWait
@@ -729,7 +729,7 @@ typedef struct battleShotCommandFire_State {
     u8 pad375[0x392 - 0x375];
     u8 unk392;
 } battleShotCommandFire_State;
-extern s32 func_80011258();
+extern s32 motionClearLoop();
 typedef struct battleShockwaveMain_Inner {
     u8 pad0[0x12];
     s16 unk12;
@@ -774,10 +774,10 @@ void battleMiGoaLieDownWait(arg0, arg1)
     battleShockwaveMain_StructS *s;
     u8 *a3;
     u8 *b;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
     extern void battleMiGoaProneEnter();
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s = (battleShockwaveMain_StructS *)D_801BC03C;
     } else {
         s = (battleShockwaveMain_StructS *)D_801BC3D8;
@@ -788,7 +788,7 @@ void battleMiGoaLieDownWait(arg0, arg1)
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if ((*(u16 *)(b + 0x30) & 7) == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
@@ -796,14 +796,14 @@ void battleMiGoaLieDownWait(arg0, arg1)
         b[0x390] = 2;
         b[0x33] = (b[0x33] & 0xFFE7) | 8;
         b[0x32] = (b[0x32] & 0xFF1F) | 0x20;
-        func_80011258(arg1, a3 + 0x22, arg0);
-        if (func_80010550(arg1, a3) != 0) {
+        motionClearLoop(arg1, a3 + 0x22, arg0);
+        if (motionPlay(arg1, a3) != 0) {
             battleMiGoaProneEnter((s32)arg0, arg1);
         }
         s->unk392 = 0;
     }
 }
-#undef func_80011258
+#undef motionClearLoop
 #undef battleShockwaveMain_Actor
 #undef battleShockwaveMain_Inner
 #undef battleShockwaveMain_Mid
@@ -830,7 +830,7 @@ extern battleMiGoaProneEnter_Vec D_80387B7C;
 #define battleMiGoaProneEnter_Vec battleMiGoaProneEnter_Vec__battleMiGoaProneEnter
 #define battleMiGoaProne battleMiGoaProne__battleMiGoaProneEnter
 #ifndef battleShockwaveStart
-extern void func_80011258__f528();
+extern void motionClearLoop__f528();
 #endif
 void battleShockwaveStart(void *arg0, void *arg1);
 typedef struct battleMiGoaProneEnter_Vec {
@@ -869,7 +869,7 @@ void battleMiGoaProneEnter(s32 arg0, s32 arg1) {
     }
     fr.v = D_80387B7C;
     fr.v.z = var_v0->unk10;
-    func_8013A2E0(arg1, fr.v);
+    humanoidSetAllMotion(arg1, fr.v);
     var_v0->unk390 = 2;
     var_v0->unk33 = (u8) ((var_v0->unk33 & 0xFFE7) | 0x10);
     gobjSetMidProc(arg0, &battleMiGoaProne);
@@ -890,7 +890,7 @@ typedef struct battleShockwaveWindup_StructD {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleShockwaveWindup_StructD;
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 typedef struct battleMiGoaProne_S {
     u8 pad0[2];
     s16 unk2;
@@ -921,7 +921,7 @@ void battleMiGoaProne(void *arg0, s32 arg1) {
     battleMiGoaProne_S *v1;
     battleMiGoaProne_S *a2;
     s32 sp18;
-extern s32 func_80010550();
+extern s32 motionPlay();
 
     t0 = ((battleMiGoaProne_Arg *)arg0)->unk68;
     if (arg0 == DA->unkDC) {
@@ -945,8 +945,8 @@ extern s32 func_80010550();
             return;
         }
         if (v1->b3 != 1 || a2->unk2 <= 0 || a2->b1 != 0) {
-            func_80224AC4(arg0, 0);
-            func_80010550(arg1, sp18);
+            battleFighterRotateToOpponent(arg0, 0);
+            motionPlay(arg1, sp18);
             if (!(t0->unk2 & 0x2000)) {
                 v1->b27 = 3;
             }
@@ -964,7 +964,7 @@ extern s32 func_80010550();
 #undef battleFighterOpenAttackCommand
 #undef battleShockwaveWindup_StructD
 #undef battleMiGoaStandUpStart
-#define DA ((battleShockwaveWindup_StructD *)&D_801BBBF0)
+#define DA ((battleShockwaveWindup_StructD *)&gGameWork)
 
 #define battleMiGoaStandUpWait battleMiGoaStandUpWait__battleMiGoaStandUpStart
 void battleMiGoaStandUpWait(void *arg0, s32 arg1);
@@ -994,13 +994,13 @@ void battleMiGoaStandUpStart(battleMiGoaStandUpStart_Arg0 *arg0, s32 arg1) {
     if (arg0->unk36 == 0x11D) {
         sp18.z = var_v0->unk10;
         var_v0->unk31 = (var_v0->unk31 & 0xFF9F) | 0x40;
-        func_8013A2E0(arg1, sp18);
+        humanoidSetAllMotion(arg1, sp18);
         gobjSetMidProc((s32) arg0, battleMiGoaStandUpWait);
     }
 }
 #undef battleMiGoaStandUpWait
 
-#define D_801BBBF0 D_801BBBF0__battleMiGoaStandUpWait
+#define gGameWork gGameWork__battleMiGoaStandUpWait
 
 typedef struct battleMiGoaStandUpWait_StructB {
     u8 pad0[2];
@@ -1020,7 +1020,7 @@ typedef struct battleMiGoaStandUpWait_StructB {
     u8 pad3;
     u8 unk392;
 } battleMiGoaStandUpWait_StructB;
-extern battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern battleMiGoaStandUpWait_StructA gGameWork;
 
 typedef struct battleMiGoaStandUpWait_Arg0 {
     u8 pad0[0x5C];
@@ -1030,7 +1030,7 @@ void battleMiGoaStandUpWait(void *arg0, s32 arg1) {
     battleMiGoaStandUpWait_StructB *v;
     s32 a5c;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         v = (battleMiGoaStandUpWait_StructB *)D_801BC03C;
     } else {
         v = (battleMiGoaStandUpWait_StructB *)D_801BC3D8;
@@ -1040,14 +1040,14 @@ void battleMiGoaStandUpWait(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (v->request == 5) {
             battleFighterOpenDefenceCommand(arg0, a5c);
             return;
         }
         v->unk33_b3 = 1;
         v->unk32_b5 = 1;
-        if (func_80010550(arg1, a5c, arg0) != 0) {
+        if (motionPlay(arg1, a5c, arg0) != 0) {
             v->unk390 = 0;
             v->unk33_b3 = 0;
             gobjSetMidProc((s32)arg0, battleFighterControl);
@@ -1055,7 +1055,7 @@ void battleMiGoaStandUpWait(void *arg0, s32 arg1) {
         v->unk392 = 0;
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 
 #define battleShotCommandTurn battleShotCommandTurn__battleShotCommandInit
 
@@ -1128,7 +1128,7 @@ void battleShotCommandInit(void *arg0, s32 arg1) {
     battleStrikeClearHitNodes(arg0, arg1, obj);
     obj->unk84 = 0;
     self->unk2F4 = 0.0f;
-    func_80011198(arg1, obj);
+    motionResetBlend(arg1, obj);
     humanoidSetHandModels(arg0, arg1, 0);
     gobjSetMidProc((s32) arg0, (void *) battleShotCommandTurn);
 }
@@ -1157,25 +1157,25 @@ void battleShotCommandTurn(battleShotCommandTurn_StructActor *arg0) {
     result = arg0->unk36;
     if (result == 0x11D) {
         if (state[0x2D9] < 5) {
-            result = (u16)func_80224AC4(arg0, 0);
+            result = (u16)battleFighterRotateToOpponent(arg0, 0);
         } else {
             result = 0;
         }
     } else if (result == 0x148 && state[0x2D9] < 5) {
-        result = (u16)func_80224AC4(arg0, 0);
+        result = (u16)battleFighterRotateToOpponent(arg0, 0);
     } else {
-        result = (u16)func_80224F5C(arg0);
+        result = (u16)battleFighterFaceOpponentStep(arg0);
     }
     if (result == 0) {
         gobjSetMidProc(arg0, battleShotCommandBegin);
     }
 }
 
-#define D_801BBBF0 D_801BBBF0__battleShotCommandBegin
+#define gGameWork gGameWork__battleShotCommandBegin
 #define gobjSetMidProc gobjSetMidProc__battleShotCommandBegin
-#define func_80011140 func_80011140__battleShotCommandBegin
-#define func_8013A28C func_8013A28C__battleShotCommandBegin
-#define func_80225664 func_80225664__battleShotCommandBegin
+#define motionBlendToAll motionBlendToAll__battleShotCommandBegin
+#define humanoidSetBodyMotion humanoidSetBodyMotion__battleShotCommandBegin
+#define battleFighterMotionRequest battleFighterMotionRequest__battleShotCommandBegin
 #define battleShockwaveWindup_Vec battleShockwaveWindup_Vec__battleShotCommandBegin
 #define battleMiGoaStandUpWait_StructA battleMiGoaStandUpWait_StructA__battleShotCommandBegin
 #define battleMasterShotWindup battleMasterShotWindup__battleShotCommandBegin
@@ -1187,13 +1187,13 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 extern void gobjSetMidProc();
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
 void battleShotCommandFire(void *arg0, s32 arg1);
 void battleBreathAttack(void *arg0, s32 arg1);
-extern s32 func_80225664(battleShockwaveWindup_Vec *, void *, s32);
+extern s32 battleFighterMotionRequest(battleShockwaveWindup_Vec *, void *, s32);
 
 typedef struct battleShotCommandBegin_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } battleShotCommandBegin_StructSub;
 typedef union battleShotCommandBegin_StructAnim {
@@ -1229,8 +1229,8 @@ typedef struct battleShotCommandBegin_StructFlags {
     u8 flag;
     u16 result;
 } battleShotCommandBegin_StructFlags;
-#define GLOBAL ((battleShotCommandBegin_StructD *)&D_801BBBF0)
-extern void func_8013A28C(s32, battleShockwaveWindup_Vec);
+#define GLOBAL ((battleShotCommandBegin_StructD *)&gGameWork)
+extern void humanoidSetBodyMotion(s32, battleShockwaveWindup_Vec);
 extern void battleMasterShotWindup(void *, s32);
 void battleShotCommandBegin(arg0, arg1)
     battleShotCommandBegin_StructArg *arg0;
@@ -1250,14 +1250,14 @@ void battleShotCommandBegin(arg0, arg1)
     s->unk32D = 0;
     if (arg0->unk36 == 0x11D) {
         if (s->unk2D9 < 5) {
-            flag = func_80224AC4(arg0, 0);
+            flag = battleFighterRotateToOpponent(arg0, 0);
             sp2C = 0x019100A1;
         } else {
             flag = 0;
             sp2C = 0x019100A0;
         }
     } else {
-        flag = func_80224AC4(arg0, 0);
+        flag = battleFighterRotateToOpponent(arg0, 0);
         if (s->unk2D9 < 5) {
             if (arg0->unk36 == 0x148) {
                 sp2C = 0x03200063;
@@ -1283,16 +1283,16 @@ void battleShotCommandBegin(arg0, arg1)
         GLOBAL->unk1030 = 1;
     }
     p.anim = &sp30;
-    func_80225664(p.anim, arg0, sp2C);
+    battleFighterMotionRequest(p.anim, arg0, sp2C);
     if (sp2C == 0x03200063) {
         result = 1;
         ((battleShotCommandBegin_StructSub *)&sp30)->w8 = 2.0f;
-        func_8013A28C(arg1, *p.anim);
+        humanoidSetBodyMotion(arg1, *p.anim);
     } else {
         if (s->unk374 != 0) {
             ((battleShotCommandBegin_StructSub *)&sp30)->w6 |= 0x100;
         }
-        result = (u16)func_80011140(arg1, sp44, *p.anim, 0xA);
+        result = (u16)motionBlendToAll(arg1, sp44, *p.anim, 0xA);
     }
     if (result == 0) return;
     if (flag != 0) return;
@@ -1308,11 +1308,11 @@ void battleShotCommandBegin(arg0, arg1)
     }
 }
 #undef GLOBAL
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_80011140
-#undef func_8013A28C
-#undef func_80225664
+#undef motionBlendToAll
+#undef humanoidSetBodyMotion
+#undef battleFighterMotionRequest
 #undef battleShockwaveWindup_Vec
 #undef battleMiGoaStandUpWait_StructA
 #undef battleMasterShotWindup
@@ -1320,8 +1320,8 @@ void battleShotCommandBegin(arg0, arg1)
 #undef battleBreathAttack
 
 #define gobjSetMidProc gobjSetMidProc__battleMasterShotWindup
-#define func_8013A28C func_8013A28C__battleMasterShotWindup
-#define func_80225664 func_80225664__battleMasterShotWindup
+#define humanoidSetBodyMotion humanoidSetBodyMotion__battleMasterShotWindup
+#define battleFighterMotionRequest battleFighterMotionRequest__battleMasterShotWindup
 #define battleShockwaveWindup_Vec battleShockwaveWindup_Vec__battleMasterShotWindup
 #define battleShotCommandFire battleShotCommandFire__battleMasterShotWindup
 #define battleShotCommandFire_Anim battleShotCommandFire_Anim__battleMasterShotWindup
@@ -1330,7 +1330,7 @@ void battleShotCommandBegin(arg0, arg1)
 #define battleShotCommandFire_State battleShotCommandFire_State__battleMasterShotWindup
 extern void gobjSetMidProc();
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern void *func_80225664(void *, s32, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 void battleShotCommandFire(void *arg0, s32 arg1);
 typedef struct battleShotCommandFire_Anim {
     s32 id;
@@ -1358,8 +1358,8 @@ typedef struct battleShotCommandFire_State {
 } battleShotCommandFire_State;
 
 #undef gobjSetMidProc
-#undef func_8013A28C
-#undef func_80225664
+#undef humanoidSetBodyMotion
+#undef battleFighterMotionRequest
 #undef battleShockwaveWindup_Vec
 #undef battleShotCommandFire
 #undef battleShotCommandFire_Anim
@@ -1367,8 +1367,8 @@ typedef struct battleShotCommandFire_State {
 #undef battleShotCommandFire_Obj
 #undef battleShotCommandFire_State
 #define gobjSetMidProc gobjSetMidProc__battleMasterShotWindup_c9fc9fbb
-#define func_8013A28C func_8013A28C__battleMasterShotWindup_c9fc9fbb
-#define func_80225664 func_80225664__battleMasterShotWindup_c9fc9fbb
+#define humanoidSetBodyMotion humanoidSetBodyMotion__battleMasterShotWindup_c9fc9fbb
+#define battleFighterMotionRequest battleFighterMotionRequest__battleMasterShotWindup_c9fc9fbb
 #define battleShockwaveWindup_Vec battleShockwaveWindup_Vec__battleMasterShotWindup_c9fc9fbb
 #define battleShotCommandBegin_StructAnim battleShotCommandBegin_StructAnim__battleMasterShotWindup_c9fc9fbb
 #define battleShotCommandBegin_StructSub battleShotCommandBegin_StructSub__battleMasterShotWindup_c9fc9fbb
@@ -1379,8 +1379,8 @@ typedef struct battleShotCommandFire_State {
 #define battleShotCommandFire_State battleShotCommandFire_State__battleMasterShotWindup_c9fc9fbb
 extern void gobjSetMidProc();
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern void func_8013A28C(s32, battleShockwaveWindup_Vec);
-extern void *func_80225664(void *, s32, s32);
+extern void humanoidSetBodyMotion(s32, battleShockwaveWindup_Vec);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 typedef struct battleShotCommandBegin_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } battleShotCommandBegin_StructSub;
 typedef union battleShotCommandBegin_StructAnim {
     battleShockwaveWindup_Vec vec;
@@ -1418,7 +1418,7 @@ void battleMasterShotWindup(void *arg0, s32 arg1) {
     battleShotCommandFire_Arg *actor;
     s32 object;
     battleShotCommandBegin_StructAnim anim;
-extern s32 func_80010550();
+extern s32 motionPlay();
 
     if ((s32)arg0 == D_801BBCCC) {
         state = (battleShotCommandFire_State *)D_801BC03C;
@@ -1428,19 +1428,19 @@ extern s32 func_80010550();
     actor = arg0;
     object = (s32)actor->unk5C;
     state->unk392 = 0;
-    if (func_80010550(arg1, object) != 0) {
-        func_80225664((battleShockwaveWindup_Vec *)&anim, arg0, 0x03200064);
+    if (motionPlay(arg1, object) != 0) {
+        battleFighterMotionRequest((battleShockwaveWindup_Vec *)&anim, arg0, 0x03200064);
         anim.fields.w8 = 3.0f;
         if (state->unk374 != 0) {
             anim.fields.w6 |= 0x100;
         }
-        func_8013A28C(arg1, anim.vec);
+        humanoidSetBodyMotion(arg1, anim.vec);
         gobjSetMidProc(arg0, battleShotCommandFire);
     }
 }
 #undef gobjSetMidProc
-#undef func_8013A28C
-#undef func_80225664
+#undef humanoidSetBodyMotion
+#undef battleFighterMotionRequest
 #undef battleShockwaveWindup_Vec
 #undef battleShotCommandBegin_StructAnim
 #undef battleShotCommandBegin_StructSub
@@ -1450,8 +1450,8 @@ extern s32 func_80010550();
 #undef battleShotCommandFire_Obj
 #undef battleShotCommandFire_State
 #define gobjSetMidProc gobjSetMidProc__battleMasterShotWindup
-#define func_8013A28C func_8013A28C__battleMasterShotWindup
-#define func_80225664 func_80225664__battleMasterShotWindup
+#define humanoidSetBodyMotion humanoidSetBodyMotion__battleMasterShotWindup
+#define battleFighterMotionRequest battleFighterMotionRequest__battleMasterShotWindup
 #define battleShockwaveWindup_Vec battleShockwaveWindup_Vec__battleMasterShotWindup
 #define battleShotCommandFire battleShotCommandFire__battleMasterShotWindup
 #define battleShotCommandFire_Anim battleShotCommandFire_Anim__battleMasterShotWindup
@@ -1459,8 +1459,8 @@ extern s32 func_80010550();
 #define battleShotCommandFire_Obj battleShotCommandFire_Obj__battleMasterShotWindup
 #define battleShotCommandFire_State battleShotCommandFire_State__battleMasterShotWindup
 #undef gobjSetMidProc
-#undef func_8013A28C
-#undef func_80225664
+#undef humanoidSetBodyMotion
+#undef battleFighterMotionRequest
 #undef battleShockwaveWindup_Vec
 #undef battleShotCommandFire
 #undef battleShotCommandFire_Anim
@@ -1497,8 +1497,8 @@ typedef struct battleShotCommandFire_State {
     u8 unk392;
 } battleShotCommandFire_State;
 
-extern void func_802237B0();
-extern s32 func_80011258();
+extern void battleFighterSetCamFollow();
+extern s32 motionClearLoop();
 typedef struct battleShotCommandFire_Vec {
     s32 x;
     s32 y;
@@ -1511,7 +1511,7 @@ void battleShotCommandFire(void *arg0, s32 arg1) {
     battleShotCommandFire_State *st;
     battleShotCommandFire_Obj *obj;
     battleShotCommandFire_Anim *a;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
 
     if ((s32)arg0 == D_801BBCCC) {
         st = (battleShotCommandFire_State *)D_801BC03C;
@@ -1521,12 +1521,12 @@ void battleShotCommandFire(void *arg0, s32 arg1) {
     obj = ((battleShotCommandFire_Arg *)arg0)->unk5C;
     a = &obj->anim;
     st->unk392 = 0;
-    func_802237B0(arg0, 1, st);
-    if ((a->id == 0x3200064 && a->frame == func_80011590(a->speed * 4.0f)) ||
-        (a->id == 0x19100AF && a->frame == func_80011590(a->speed * (f32)2.0)) ||
-        (a->id != 0x3200064 && a->id != 0x19100AF && a->frame == func_80011590(a->speed * 16.0f))) {
+    battleFighterSetCamFollow(arg0, 1, st);
+    if ((a->id == 0x3200064 && a->frame == motionScaleFrames(a->speed * 4.0f)) ||
+        (a->id == 0x19100AF && a->frame == motionScaleFrames(a->speed * (f32)2.0)) ||
+        (a->id != 0x3200064 && a->id != 0x19100AF && a->frame == motionScaleFrames(a->speed * 16.0f))) {
         if (st->unk374 < ++st->unk32D) {
-            func_80011258(arg1, &a->flags, st);
+            motionClearLoop(arg1, &a->flags, st);
         }
         if (a->id == 0x1910004 || a->id == 0x19100A1) {
             battleShotFireNodes6And32(arg0, arg1);
@@ -1537,9 +1537,9 @@ void battleShotCommandFire(void *arg0, s32 arg1) {
         }
         sndPlay(0x3A6);
     }
-    if (func_80010550(arg1, obj) != 0) {
+    if (motionPlay(arg1, obj) != 0) {
         if (obj->unkC >= 0x16) {
-            func_8013A1B4(arg1, modelGetExtraMotion(arg0), 0x180000);
+            humanoidSetNodesMotion(arg1, modelGetExtraMotion(arg0), 0x180000);
         }
         gobjSetMidProc((s32)arg0, battleShotWaitEnd);
     }
@@ -1550,8 +1550,8 @@ void battleShotCommandFire(void *arg0, s32 arg1) {
 void battleBreathAttack(void *arg0, s32 arg1) {
     u8 *s;
     battleShotCommandFire_Obj *o;
-    extern s32 func_80010550();
-    extern void func_802237B0();
+    extern s32 motionPlay();
+    extern void battleFighterSetCamFollow();
 
     if ((s32)arg0 == D_801BBCCC) {
         s = D_801BC03C;
@@ -1560,7 +1560,7 @@ void battleBreathAttack(void *arg0, s32 arg1) {
     }
     o = ((battleShotCommandFire_Arg *)arg0)->unk5C;
     s[0x392] = 0;
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     if (o->anim.frame == 0) {
         s[0x2DA] = 0;
         if (((u16 *)arg0)[0x36 / 2] == 0x11D) {
@@ -1576,11 +1576,11 @@ void battleBreathAttack(void *arg0, s32 arg1) {
         battleBreathCreate(arg0, arg1);
         *(s16 *)(s + 0x312) = 0x3C;
     }
-    func_80010550(arg1, o);
+    motionPlay(arg1, o);
     *(s16 *)(s + 0x312) -= 1;
     if (*(s16 *)(s + 0x312) == 0) {
         if (o->unkC >= 0x16) {
-            func_8013A1B4(arg1, modelGetExtraMotion(arg0), 0x180000);
+            humanoidSetNodesMotion(arg1, modelGetExtraMotion(arg0), 0x180000);
         }
         gobjSetMidProc(arg0, battleShotWaitEnd);
     }
@@ -1594,8 +1594,8 @@ void battleEspSoundCreate(s32 a) {
 }
 
 #define D_801BBCD8 D_801BBCD8__battleEspSoundPosition
-#define func_8001EAD0 func_8001EAD0__battleEspSoundPosition
-#define func_8001EF38 func_8001EF38__battleEspSoundPosition
+#define mathSinTbl13 mathSinTbl13__battleEspSoundPosition
+#define mathAtan2Tbl13 mathAtan2Tbl13__battleEspSoundPosition
 #define sndSetParam sndSetParam__battleEspSoundPosition
 #define func_8002FC20 func_8002FC20__battleEspSoundPosition
 
@@ -1605,22 +1605,22 @@ typedef struct battleEspSoundPosition_StructB { u8 pad0[0x2C]; struct battleEspS
 typedef struct battleEspSoundPosition_StructPos { u8 pad0[4]; f32 coords[3]; } battleEspSoundPosition_StructPos;
 typedef struct battleEspSoundPosition_StructC { u8 pad0[0x30]; f32 coords[3]; f32 unk3C; u8 pad2[4]; f32 unk44; } battleEspSoundPosition_StructC;
 typedef struct battleEspSoundPosition_StructD { u8 pad0[0x2C]; battleEspSoundPosition_StructC *unk2C; } battleEspSoundPosition_StructD;
-extern f32 func_8001EAD0(s32);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern void sndSetParam(s32, s32, s16);
 extern f32 func_8002FC20(f32);
 extern battleEspSoundPosition_StructD *D_801BBCD8;
 
 #undef D_801BBCD8
-#undef func_8001EAD0
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
 #undef sndSetParam
 #undef func_8002FC20
 #define D_801BBCD8 D_801BBCD8__battleEspSoundPosition_1f32ea04
-#define func_80011140 func_80011140__battleEspSoundPosition_1f32ea04
-#define func_80011258 func_80011258__battleEspSoundPosition_1f32ea04
-#define func_8001EAD0 func_8001EAD0__battleEspSoundPosition_1f32ea04
-#define func_8001EF38 func_8001EF38__battleEspSoundPosition_1f32ea04
+#define motionBlendToAll motionBlendToAll__battleEspSoundPosition_1f32ea04
+#define motionClearLoop motionClearLoop__battleEspSoundPosition_1f32ea04
+#define mathSinTbl13 mathSinTbl13__battleEspSoundPosition_1f32ea04
+#define mathAtan2Tbl13 mathAtan2Tbl13__battleEspSoundPosition_1f32ea04
 #define sndSetParam sndSetParam__battleEspSoundPosition_1f32ea04
 #define func_8002FC20 func_8002FC20__battleEspSoundPosition_1f32ea04
 #define battleShockwaveWindup_Vec battleShockwaveWindup_Vec__battleEspSoundPosition_1f32ea04
@@ -1629,10 +1629,10 @@ extern battleEspSoundPosition_StructD *D_801BBCD8;
 #define battleEspSoundPosition_StructC battleEspSoundPosition_StructC__battleEspSoundPosition_1f32ea04
 #define battleEspSoundPosition_StructD battleEspSoundPosition_StructD__battleEspSoundPosition_1f32ea04
 #define battleEspSoundPosition_StructPos battleEspSoundPosition_StructPos__battleEspSoundPosition_1f32ea04
-extern s32 func_80011258(s32 *, u16 *);
-#define func_80011140(a, b, c, d) func_80011140()
+extern s32 motionClearLoop(s32 *, u16 *);
+#define motionBlendToAll(a, b, c, d) motionBlendToAll()
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
 
 
 
@@ -1641,8 +1641,8 @@ typedef struct battleEspSoundPosition_StructB { u8 pad0[0x2C]; struct battleEspS
 typedef struct battleEspSoundPosition_StructPos { u8 pad0[4]; f32 coords[3]; } battleEspSoundPosition_StructPos;
 typedef struct battleEspSoundPosition_StructC { u8 pad0[0x30]; f32 coords[3]; f32 unk3C; u8 pad2[4]; f32 unk44; } battleEspSoundPosition_StructC;
 typedef struct battleEspSoundPosition_StructD { u8 pad0[0x2C]; battleEspSoundPosition_StructC *unk2C; } battleEspSoundPosition_StructD;
-extern f32 func_8001EAD0(s32);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern void sndSetParam(s32, s32, s16);
 extern f32 func_8002FC20(f32);
 extern battleEspSoundPosition_StructD *D_801BBCD8;
@@ -1675,22 +1675,22 @@ void battleEspSoundPosition(void *arg0) {
     }
     sndSetParam(0x5C3, 1, t);
     b = D_801BBCD8->unk2C;
-    angle = func_8001EF38(a->coords[2] - b->coords[2], a->coords[0] - b->coords[0]);
+    angle = mathAtan2Tbl13(a->coords[2] - b->coords[2], a->coords[0] - b->coords[0]);
     b = D_801BBCD8->unk2C;
-    angle2 = func_8001EF38(b->unk44 - b->coords[2], b->unk3C - b->coords[0]);
+    angle2 = mathAtan2Tbl13(b->unk44 - b->coords[2], b->unk3C - b->coords[0]);
     /* wrap the 16-bit difference into the signed 13-bit range */
     if ((s16)(angle - angle2) & 0x1000) {
         angle = ((s16)(angle - angle2) & 0x1FFF) - 0x2000;
     } else {
         angle = (s16)(angle - angle2) & 0x1FFF;
     }
-    sndSetParam(0x5C3, 2, (s16)((u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0) & 0xFF));
+    sndSetParam(0x5C3, 2, (s16)((u32)((f64)mathSinTbl13(angle) * 63.0 + 64.0) & 0xFF));
 }
 #undef D_801BBCD8
-#undef func_80011140
-#undef func_80011258
-#undef func_8001EAD0
-#undef func_8001EF38
+#undef motionBlendToAll
+#undef motionClearLoop
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
 #undef sndSetParam
 #undef func_8002FC20
 #undef battleShockwaveWindup_Vec
@@ -1700,13 +1700,13 @@ void battleEspSoundPosition(void *arg0) {
 #undef battleEspSoundPosition_StructD
 #undef battleEspSoundPosition_StructPos
 #define D_801BBCD8 D_801BBCD8__battleEspSoundPosition
-#define func_8001EAD0 func_8001EAD0__battleEspSoundPosition
-#define func_8001EF38 func_8001EF38__battleEspSoundPosition
+#define mathSinTbl13 mathSinTbl13__battleEspSoundPosition
+#define mathAtan2Tbl13 mathAtan2Tbl13__battleEspSoundPosition
 #define sndSetParam sndSetParam__battleEspSoundPosition
 #define func_8002FC20 func_8002FC20__battleEspSoundPosition
 #undef D_801BBCD8
-#undef func_8001EAD0
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
 #undef sndSetParam
 #undef func_8002FC20
 
@@ -1746,7 +1746,7 @@ void battleEspSoundWait(arg0, arg1) struct battleEspSoundWait_Obj *arg0; s32 arg
         sndPlay(0x5C3);
         battleEspSoundPosition(arg0->unkC);
         gobjCollectDobjs(arg0->unkC);
-        battleEspGlowCreate(arg0->unkC, D_8008DA88);
+        battleEspGlowCreate(arg0->unkC, gProcDobjs);
         gobjCollectDobjs(arg0);
         gobjSetMidProc(arg0, battleEspSoundMain);
     }
@@ -1766,11 +1766,11 @@ void battleEspSoundMain(void *arg0, s32 arg1) {
     battleMiGoaStandUpWait_StructB *a;
     battleMiGoaStandUpWait_StructB *b;
     void *p = ((battleEspSoundMain_Arg0 *)arg0)->unkC;
-    void *d = D_801BBBF0.unkDC;
+    void *d = gGameWork.unkDC;
 
     a = (d == p) ? (battleMiGoaStandUpWait_StructB *)D_801BC03C : (battleMiGoaStandUpWait_StructB *)D_801BC3D8;
     b = (d != p) ? (battleMiGoaStandUpWait_StructB *)D_801BC03C : (battleMiGoaStandUpWait_StructB *)D_801BC3D8;
-    if ((D_801BBBF0.unk1031 >= 0xB && D_801BBBF0.unk1031 != 0xF) || a->unk2 <= 0 || a->ko != 0 || b->unk2 <= 0 || b->ko != 0) {
+    if ((gGameWork.unk1031 >= 0xB && gGameWork.unk1031 != 0xF) || a->unk2 <= 0 || a->ko != 0 || b->unk2 <= 0 || b->ko != 0) {
         sndPlay(0x6B8);
         gobjSetMidProc((s32)arg0, battleEspSoundDestroy);
         return;

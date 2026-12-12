@@ -21,11 +21,11 @@ typedef struct objCreateNdata_StructA {
     u8 unk3E;
 } objCreateNdata_StructA;
 
-extern s32 func_80005F6C(void *, void *);
+extern s32 dobjCreateWrapper(void *, void *);
 extern void gobjDestroy(void *);
-extern u8 D_80164F30[];
+extern u8 gNdataModelDobjDesc[];
 
-void *objCreateNdata(s32 arg0, func_8012C4D0_Struct arg1, u8 arg6, f32 arg7, f32 arg8, f32 arg9) {
+void *objCreateNdata(s32 arg0, objCreate_Struct arg1, u8 arg6, f32 arg7, f32 arg8, f32 arg9) {
     objCreateNdata_StructA *sp1C;
     s32 temp_v0;
 
@@ -33,7 +33,7 @@ void *objCreateNdata(s32 arg0, func_8012C4D0_Struct arg1, u8 arg6, f32 arg7, f32
     if (temp_v0 != 0) {
         sp1C = (objCreateNdata_StructA *) gobjCreateChild(temp_v0, &arg1);
         if (sp1C != NULL) {
-            if (func_80005F6C(sp1C, D_80164F30) == 0) {
+            if (dobjCreateWrapper(sp1C, gNdataModelDobjDesc) == 0) {
                 gobjDestroy(sp1C);
                 return NULL;
             }

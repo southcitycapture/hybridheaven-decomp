@@ -24,10 +24,10 @@ typedef struct obj023FollowPoint_Obj {
     obj023FollowPoint_Inner *unk38;
 } obj023FollowPoint_Obj;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void obj023FollowPoint(obj023FollowPoint_Obj *arg0, s32 arg1) {
-    arg0->unk24->unk30->unk4 = (f32) *(s16 *) (D_801BBBF0 + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x11E);
-    arg0->unk24->unk30->unk8 = (f32) *(s16 *) (D_801BBBF0 + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x130);
-    arg0->unk24->unk30->unkC = (f32) *(s16 *) (D_801BBBF0 + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x142);
+    arg0->unk24->unk30->unk4 = (f32) *(s16 *) (gGameWork + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x11E);
+    arg0->unk24->unk30->unk8 = (f32) *(s16 *) (gGameWork + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x130);
+    arg0->unk24->unk30->unkC = (f32) *(s16 *) (gGameWork + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x142);
 }

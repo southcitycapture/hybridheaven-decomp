@@ -21,7 +21,7 @@ typedef struct {
     u16 *unk0;
     s32 *unk4;
 } itemUseWindowPart_Struct3;
-extern void func_80146088(s32, itemUseWindowPart_Struct2 *, s32, u8);
+extern void dobjCreateCount(s32, itemUseWindowPart_Struct2 *, s32, u8);
 extern itemUseWindowPart_Struct3 *D_80172594;
 extern itemUseWindowPart_Struct2 D_80388F14;
 void itemUseWindowPart(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
@@ -41,5 +41,5 @@ void itemUseWindowPart(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
     s.s40 = D_80172594->unk4[arg3 & 0xFFFF];
     s.s50 = 0; s.s52 = 0;
     D_80388F14.unkC = &s.x;
-    func_80146088(arg0, &D_80388F14, arg4, arg3);
+    dobjCreateCount(arg0, &D_80388F14, arg4, arg3);
 }

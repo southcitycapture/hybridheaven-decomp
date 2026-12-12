@@ -39,6 +39,9 @@ def load(path=TABLE):
         seg, *users = seg.split("+")    # "file099+file008": file008's own files also use this scoped row's name
         rows.append(dict(seg=seg, users=users, addr=int(addr, 16), old=old, new=new, kind=kind, status=status,
                          evidence=evidence, line=n))
+    segs = {}
+    for r in rows: segs.setdefault((r["old"], r["addr"]), set()).add(r["seg"])
+    for r in rows: r["overlap"] = len(segs[(r["old"], r["addr"])]) > 1
     return rows
 
 
@@ -133,8 +136,13 @@ def seg_rom(seg, addr):
 def scoped(r):
     """an overlay row whose segment shares its RAM slot with others (exclusive_ram_id): the same address name means a
     different function in each of them (the 41 CPU drivers all begin with func_8038CFC0), so the row renames only its
-    own segment's files (seg_of) and the others keep the address name"""
+    own segment's files (seg_of) and the others keep the address name.
+    Also a row whose address name has rows in other segments too (overlap, set by load): file056 and file057 have
+    slots of their own but overlap in RAM, and the cutscene overlays load over part of file010, so
+    func_8037797C is a function of both file056 and file057; each row renames its own segment's files and the
+    USERS listed after it (names-r2)"""
     if r["seg"] == "main": return False
+    if r.get("overlap"): return True
     seg_rom(r["seg"], 0)
     slot = seg_rom.segs.get(r["seg"], {}).get("slot")
     return bool(slot) and sum(1 for v in seg_rom.segs.values() if v.get("slot") == slot) > 1
@@ -164,9 +172,12 @@ def rows_for(path, rows):
     return [r for r in rows if not scoped(r) or seg in segs_of(r)]
 
 
-def named_block(rows):
+def named_block(rows, hand=()):
+    """the generated block; a name in HAND (defined by a hand-written line outside the block, e.g. file057's
+    battleSpecialShotElement with its size: a jump-table tail follows it) is not written twice"""
     lines = [BEGIN]
     for r in sorted((r for r in rows if r["status"] == "applied"), key=lambda r: (r["seg"], r["addr"])):
+        if r["new"] in hand: continue
         attrs = (["type:func"] if r["old"].startswith("func_") else []) + \
                 (["rom:0x%X" % seg_rom(r["seg"], r["addr"])] if r["seg"] != "main" else [])
         lines.append("%s = 0x%08X;%s" % (r["new"], r["addr"], " // " + " ".join(attrs) if attrs else ""))
@@ -175,7 +186,12 @@ def named_block(rows):
 
 
 def with_block(text, rows):
-    block = named_block(rows)
+    outside = text
+    if BEGIN in text:
+        a = text.index(BEGIN); b = text.index(END, a) + len(END) + 1
+        outside = text[:a] + text[b:]
+    hand = set(re.findall(r"^(\w+) = 0x[0-9A-Fa-f]+;", outside, flags=re.M))
+    block = named_block(rows, hand)
     if BEGIN in text:
         a = text.index(BEGIN); b = text.index(END, a) + len(END) + 1
         return text[:a] + block + text[b:]
@@ -214,10 +230,10 @@ def plan(rows):
 
 
 def block_names(text):
-    """{(name, address)} of symbol_addrs.txt's named block: the names an earlier --apply gave"""
-    if BEGIN not in text: return set()
-    a = text.index(BEGIN); b = text.index(END, a)
-    return {(m.group(1), int(m.group(2), 16)) for m in re.finditer(r"^(\w+) = 0x([0-9A-Fa-f]+);", text[a:b], re.M)}
+    """{(name, address)} of symbol_addrs.txt's named block: the names an earlier --apply gave, and the hand-written
+    lines that carry a given name (named_block leaves those out of the block)"""
+    return {(m.group(1), int(m.group(2), 16)) for m in re.finditer(r"^(\w+) = 0x([0-9A-Fa-f]+);", text, re.M)
+            if not re.match(r"(func|D)_[0-9A-F]{8}$", m.group(1))}
 
 
 def resumable(rows, block):

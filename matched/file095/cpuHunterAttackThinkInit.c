@@ -11,7 +11,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 extern void cpuHunterAttackThink();
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern s32 cpuHunterChooseAttack();
 extern void gobjSetMidProc(void *, s32);
 
@@ -29,7 +29,7 @@ void cpuHunterAttackThinkInit(cpuHunterAttackThinkInit_Struct *arg0, void *arg1)
     } else {
         var_a2 = &D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unkA0 = 1;
     cpuHunterChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuHunterAttackThink);

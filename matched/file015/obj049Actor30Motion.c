@@ -15,7 +15,7 @@ typedef struct obj049Actor30Motion_Obj {
     void *unk5C;
 } obj049Actor30Motion_Obj;
 
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void obj049Actor30Motion2();
 
@@ -23,7 +23,7 @@ void obj049Actor30Motion(obj049Actor30Motion_Obj *arg0, obj049Actor30Motion_Inne
     void *tmp;
 
     tmp = arg0->unk5C;
-    func_80010550(arg1, tmp);
+    motionPlay(arg1, tmp);
     if (((*arg1)->unk2C)->unk4 >= 80.0f) {
         gobjSetMidProc(arg0, obj049Actor30Motion2);
     }

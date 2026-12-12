@@ -9,9 +9,9 @@ typedef struct obj059Main_Struct {
     u8 pad[0xDC];
     obj059Main_Inner *inner;
 } obj059Main_Struct;
-extern obj059Main_Struct D_801BBBF0;
+extern obj059Main_Struct gGameWork;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C3044();
 typedef struct obj059PlayerAct1_StructB {
@@ -57,11 +57,11 @@ void obj059PlayerActs(obj059PlayerActs_StructState *arg0, s32 arg1)
   {
     goto skip;
   }
-  ((obj059PlayerActs_StructGlobal *) (&D_801BBBF0))->p->p->s12 += 22;
+  ((obj059PlayerActs_StructGlobal *) (&gGameWork))->p->p->s12 += 22;
   skip:
-  g = (obj059PlayerActs_StructGlobal *) (&D_801BBBF0);
+  g = (obj059PlayerActs_StructGlobal *) (&gGameWork);
 
-  func_8011AAF4(D_80258C0C, 0x106, (s32) arg0, 0, 2, 0.15f, g->x, g->y, g->z, 0.1f, g->a, g->b, g->c, 0.0f, 35.0f, -1, -1);
+  camera_changeEX(D_80258C0C, 0x106, (s32) arg0, 0, 2, 0.15f, g->x, g->y, g->z, 0.1f, g->a, g->b, g->c, 0.0f, 35.0f, -1, -1);
   if (func_801C3044() == 0)
   {
     switch (arg0->state)

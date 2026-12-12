@@ -33,7 +33,7 @@ extern const f32 D_80248250__load_obj165CamLine406;
 void obj165CamLine406(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_802477A8, 0x406, arg0, 0, 2, D_80248224__load_obj165CamLine406, 0.0f, D_80248228__load_obj165CamLine406, D_8024822C__load_obj165CamLine406, 4294967296.0f, 0.5f, D_80248230__load_obj165CamLine406, D_80248234__load_obj165CamLine406, D_80248238__load_obj165CamLine406, D_8024823C__load_obj165CamLine406, -1, -1) == 0) {
         D_8011AAF4(D_802477E4, 0x40B, arg0, 0, 1, 0.0f, D_80248240__load_obj165CamLine406, D_80248244__load_obj165CamLine406, -22.5f, 0.0f, (D_80248248__load_obj165CamLine406), D_8024824C__load_obj165CamLine406, (D_80248250__load_obj165CamLine406), 0.0f, 35.0f, -1, -1);
-        func_8015115C(D_80248800, D_80246840);
+        motionModelPlay(D_80248800, D_80246840);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine41E);
     }
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
-extern void func_8001F74C(void *);
-extern s32 func_80133A24(u32);
+extern void gobjSetPausable(void *);
+extern s32 evtFlagTest(u32);
 void obj022FlagSet(s32 arg0);
 s32 obj022HasNoKillFlag(void *arg0);
 typedef struct obj022CounterIsSet_SubStruct {
@@ -55,9 +55,9 @@ typedef struct obj022Main_Struct {
     u8 pad3C[0x6C];
     void *unkA8;
 } obj022Main_Struct;
-extern s32 func_80126CC0(void *, void *);
-extern void func_80133980(u32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern s32 objStructStart(void *, void *);
+extern void evtFlagSet(u32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern void evtFlagWriteBits5(u16, u8);
 extern void obj022SetCounterFlags(void *);
 extern s32 D_8021AFE0;
@@ -68,7 +68,7 @@ void obj022Destroy(s32 arg0, s32 arg1);
 
 void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
     D_8021AFE0 = (s32)arg0;
-    if ((arg0->unk38->unk14 & 0xFFFF) != 0 && func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
+    if ((arg0->unk38->unk14 & 0xFFFF) != 0 && evtFlagTest(arg0->unk38->unk14 & 0xFFFF) != 0) {
         gobjDestroy(arg0);
         return;
     }
@@ -84,15 +84,15 @@ void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
             }
         } else {
             evtFlagWriteBits5((arg0->unk38->unk10 >> 16) & 0xFFFF, arg0->unk38->unk10 & 0xFF);
-            func_80133980(arg0->unk38->unk10 >> 16);
+            evtFlagSet(arg0->unk38->unk10 >> 16);
         }
     }
     obj022FlagSet(1);
-    if (func_80126CC0(arg0, obj022Destroy) != 0) {
+    if (objStructStart(arg0, obj022Destroy) != 0) {
         {
-extern void func_8001F74C(arg0);
-            func_8001F74C(arg0);
+extern void gobjSetPausable(arg0);
+            gobjSetPausable(arg0);
         }
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 3, obj022ModelReady);
+        modelCreate(arg0, arg0->unk38->unk2, 2, 3, obj022ModelReady);
     }
 }

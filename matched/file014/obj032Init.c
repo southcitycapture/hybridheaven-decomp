@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern void gobjSetMidProc(void *, void *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *, s32);
-extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void *, s32);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjFromPlacement(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern void objCommonDestruct(void *, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct obj031Main_StructC {
     u8 pad0[4];
     f32 unk4;
@@ -28,15 +28,15 @@ typedef struct obj031Main_StructA {
 } obj031Main_StructA;
 void obj032Main(s32 arg0, s32 arg1);
 void obj032Init(obj031Main_StructA *arg0, s32 arg1) {
-    if (func_80126CC0(arg0, &func_80126EAC) != 0) {
-        func_80005F6C(arg0, D_80164F40);
+    if (objStructStart(arg0, &objCommonDestruct) != 0) {
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         arg0->unk24->unk30->unk4 = -151.0f;
         arg0->unk24->unk30->unk8 = (-489.799988f);
         arg0->unk24->unk30->unkC = (-100.800003f);
         arg0->unk24->unk30->unk12 = 0;
-        func_8012C89C(arg0, 0, 0x23B, 0);
+        objSetDobjKindModel(arg0, 0, 0x23B, 0);
         gobjSetMidProc(arg0, &obj032Main);
     }
 }

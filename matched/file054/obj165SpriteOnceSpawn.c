@@ -16,14 +16,14 @@ struct obj165SpriteOnceSpawn_Obj {
     f32 unk9C;
 };
 
-void *func_8012C4D0(s32, struct obj165SpriteOnceSpawn_Struct, s32); /* extern */
+void *objCreate(s32, struct obj165SpriteOnceSpawn_Struct, s32); /* extern */
 extern s32 D_801BBC2C;
 extern struct obj165SpriteOnceSpawn_Struct D_802467E8;
 
 void obj165SpriteOnceSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     struct obj165SpriteOnceSpawn_Obj *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_802467E8, 4);
+    temp_v0 = objCreate(D_801BBC2C, D_802467E8, 4);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = arg0;
         temp_v0->unk94 = arg1;

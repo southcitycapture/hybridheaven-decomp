@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_80133980();
+extern void evtFlagSet();
 extern void obj019Idle(s32 arg0, s32 arg1);
 
 struct obj019Part1Lower_Struct2 {
@@ -37,7 +37,7 @@ void obj019Part1Lower(struct obj019Part1Lower_Struct3 *arg0, struct obj019Part1L
   if (temp_v1 == 0)
   {
     arg1->unk4->unk30->unk8 = -60.0f;
-    func_80133980(1, arg1);
+    evtFlagSet(1, arg1);
     gobjSetMidProc(temp_a3, obj019Idle);
   }
 }

@@ -27,17 +27,17 @@ struct playerRequest1Stand_Global {
     u16 unk190;
     u16 unk192;
 };
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc();
-extern void func_801E5010();
+extern void playerMoveMain();
 extern void playerRequest1Run();
 
 void playerRequest1Stand(struct playerRequest1Stand_Obj1B38 *arg0, s32 arg1) {
     playerRequest3Init_StructB00 *param = &D_801E0B00;
     struct playerRequest1Stand_Sub1B38 *inner = arg0->unk5C;
 
-    if (((struct playerRequest1Stand_Global *)D_801BBBF0)->unk192 == 7) {
-        gobjSetMidProc(arg0, func_801E5010);
+    if (((struct playerRequest1Stand_Global *)gGameWork)->unk192 == 7) {
+        gobjSetMidProc(arg0, playerMoveMain);
         return;
     }
     arg0->unk2C &= ~0x80;
@@ -45,7 +45,7 @@ void playerRequest1Stand(struct playerRequest1Stand_Obj1B38 *arg0, s32 arg1) {
     arg0->unk44 = 0.0f;
     arg0->unk40 = 0.0f;
     arg0->unk48 = 0.0f;
-    if (((struct playerRequest1Stand_Global *)D_801BBBF0)->unk190 == 4) {
+    if (((struct playerRequest1Stand_Global *)gGameWork)->unk190 == 4) {
         param->unk0 = 0x01680042;
         param->unk8 = 9.0f;
     } else {

@@ -66,9 +66,9 @@ typedef struct obj153Init_StructGlobal {
     u8 env3;
 } obj153Init_StructGlobal;
 
-extern obj153Init_StructConfig D_80164F40;
+extern obj153Init_StructConfig gSdataModelDobjDesc;
 extern obj153Init_StructEntry D_80250454[];
-extern obj153Init_StructGlobal D_801BBBF0;
+extern obj153Init_StructGlobal gGameWork;
 extern u8 D_8017B608[];
 extern u8 D_8017AE98[];
 extern s16 D_802528D0[];
@@ -84,8 +84,8 @@ extern s8 D_8025291B;
 extern s8 D_8025291C;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern u32 func_8000C3B0(obj153Init_StructNode *);
-extern void func_8012C784(s32, s32, u8);
+extern u32 dobjFlagsToDisplayList(obj153Init_StructNode *);
+extern void objSetDobjOwnKindModel(s32, s32, u8);
 extern void obj153Main(s32, void *);
 extern void gobjSetMidProc(s32, void (*)(void));
 
@@ -96,7 +96,7 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
 #define DPRINT(args) ((void)(args))
 
     for (i = 0; i < 11; i++) {
-        configs[i] = D_80164F40;
+        configs[i] = gSdataModelDobjDesc;
         D_802528D0[i] = 0;
         entry = &D_80250454[i];
         D_802528E8[i] = (f32)entry->value;
@@ -114,11 +114,11 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             arg1[i]->object->color1 = entry->color1;
             arg1[i]->object->color2 = entry->color2;
             arg1[i]->object->flags |= 0x400;
-            arg1[i]->object->env0 = D_801BBBF0.env0;
-            arg1[i]->object->env1 = D_801BBBF0.env1;
-            arg1[i]->object->env2 = D_801BBBF0.env2;
-            arg1[i]->object->env3 = D_801BBBF0.env3;
-            func_8012C784(arg0, i, entry->id);
+            arg1[i]->object->env0 = gGameWork.env0;
+            arg1[i]->object->env1 = gGameWork.env1;
+            arg1[i]->object->env2 = gGameWork.env2;
+            arg1[i]->object->env3 = gGameWork.env3;
+            objSetDobjOwnKindModel(arg0, i, entry->id);
             break;
         case 7:
             configs[i].b = 0x80000C00;
@@ -129,15 +129,15 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             arg1[i]->object->model = (u32)D_8017AE98;
             if (entry->mode == 1) {
                 arg1[i]->object->flags = 0x13;
-                arg1[i]->object->model = func_8000C3B0(*arg1);
-                arg1[i]->object->env0 = D_801BBBF0.env0;
-                arg1[i]->object->env1 = D_801BBBF0.env1;
-                arg1[i]->object->env2 = D_801BBBF0.env2;
-                arg1[i]->object->env3 = D_801BBBF0.env3;
+                arg1[i]->object->model = dobjFlagsToDisplayList(*arg1);
+                arg1[i]->object->env0 = gGameWork.env0;
+                arg1[i]->object->env1 = gGameWork.env1;
+                arg1[i]->object->env2 = gGameWork.env2;
+                arg1[i]->object->env3 = gGameWork.env3;
             } else {
                 DPRINT((entry->mode));
             }
-            func_8012C784(arg0, i, entry->id);
+            objSetDobjOwnKindModel(arg0, i, entry->id);
             if (entry->scale == 0) {
                 arg1[i]->object->sx = arg1[i]->object->sy = arg1[i]->object->sz = 1.0f;
             } else {
@@ -148,14 +148,14 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
         }
     }
 #undef DPRINT
-    D_80252914 = D_801BBBF0.color0;
-    D_80252915 = D_801BBBF0.color1;
-    D_80252916 = D_801BBBF0.color2;
-    D_80252917 = D_801BBBF0.color3;
-    D_80252918 = D_801BBBF0.color4;
-    D_80252919 = D_801BBBF0.color5;
-    D_8025291A = D_801BBBF0.color6;
-    D_8025291B = D_801BBBF0.color7;
-    D_8025291C = D_801BBBF0.color8;
+    D_80252914 = gGameWork.color0;
+    D_80252915 = gGameWork.color1;
+    D_80252916 = gGameWork.color2;
+    D_80252917 = gGameWork.color3;
+    D_80252918 = gGameWork.color4;
+    D_80252919 = gGameWork.color5;
+    D_8025291A = gGameWork.color6;
+    D_8025291B = gGameWork.color7;
+    D_8025291C = gGameWork.color8;
     gobjSetMidProc(arg0, obj153Main);
 }

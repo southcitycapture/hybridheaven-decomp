@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 typedef struct battleBlinkLightInit_StructCopy {
@@ -54,7 +54,7 @@ extern void battleBlinkLightEnd();
 u8 func_801CD500(u8, u8, f32);
 
 #define ABS_(x) (((x) < 0) ? -(x) : (x))
-#define G_ ((battleBlinkLightMain_StructGlobal *) D_801BBBF0)
+#define G_ ((battleBlinkLightMain_StructGlobal *) gGameWork)
 
 void battleBlinkLightMain(battleBlinkLightMain_StructArg *arg0, s32 arg1) {
     battleBlinkLightMain_StructFlags *var_v1;

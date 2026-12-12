@@ -55,12 +55,12 @@ s32 obj054Kind29Step(struct obj054Kind29Step_StructA *arg0, struct obj054Kind29S
         return 0;
     }
     if (old % 2 == 0) {
-        func_80129FB8((randInt(0xA0) - 0x50) / 100.0 + arg0->unk94, (randInt(0xA0) - 0x50) / 100.0 + arg0->unk98, (randInt(0xA0) - 0x50) / 100.0 + arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x78, -6, randInt(0x14) / (1e+03) + (0.08), 9, 0);
+        fxSpawnParticle((randInt(0xA0) - 0x50) / 100.0 + arg0->unk94, (randInt(0xA0) - 0x50) / 100.0 + arg0->unk98, (randInt(0xA0) - 0x50) / 100.0 + arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x78, -6, randInt(0x14) / (1e+03) + (0.08), 9, 0);
     }
     if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unk40 + arg0->unk94, arg0->unk44 + arg0->unk98, arg0->unk48 + arg0->unk9C) != 0) {
-        t = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0x1E, 0, 0);
+        t = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0x1E, 0, 0);
         if (t != 0) {
-            func_801FD260(t, arg0);
+            obj054AdoptChild(t, arg0);
             sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x317);
         }
         return 0;

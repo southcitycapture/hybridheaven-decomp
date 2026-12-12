@@ -11,7 +11,7 @@ typedef struct battleMiGoaDamagePlay_Struct {
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80225540(s32 arg0);
+extern void battleFighterRumbleStop(s32 arg0);
 extern void battleMiGoaKnockOut(s32 arg0, s32 arg1);
 extern s32 D_801BBCCC;
 extern battleMiGoaDamagePlay_Struct D_801BC03C;
@@ -28,7 +28,7 @@ void battleMiGoaDamagePlay(s32 arg0, s32 arg1) {
     }
     var_v1->unk392 = 0;
     if (func_801DB6B8(arg0, arg1, 0) != 0) {
-        func_80225540(arg0);
+        battleFighterRumbleStop(arg0);
         var_v1->unk30 = var_v1->unk30 & 0xFFFE;
         if (var_v1->unk2 <= 0 || ((*(u32 *) &var_v1->unk30 << 1) >> 0x1E) != 0) {
             var_v1->unk30 = (var_v1->unk30 & 0xFF9F) | 0x20;

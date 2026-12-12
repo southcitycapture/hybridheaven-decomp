@@ -24,11 +24,11 @@ typedef struct obj114BlendMotion16_StructGlobal {
 extern obj114BlendMotion16_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8001EF38(f32, f32);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 motionPlay();
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
+extern s32 objTurnToPlayer(s32, s16);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -83,10 +83,10 @@ void obj114BlendMotion11(obj114BlendMotion11_Struct *arg0, s32 arg1) {
     sp2C = arg0->unk5C;
     D_8025C708 = 0;
     if (obj114FightUpdate((obj114FightUpdate_Struct *)arg0) == 0) {
-        if (func_8012CE9C(arg1, sp2C, D_80258F3C, 10) == 0) {
+        if (objMotionStep(arg1, sp2C, D_80258F3C, 10) == 0) {
             u32 v;
-            func_80010550(arg1, sp2C);
-            v = (arg0->unk24->unk2C->unk12 - func_8001EF38(((obj114BlendMotion11_StructMid *)D_801BBCD0)->unk2C->unk4 - arg0->unk24->unk2C->unk4, ((obj114BlendMotion11_StructMid *)D_801BBCD0)->unk2C->unkC - arg0->unk24->unk2C->unkC)) & 0x1FFF;
+            motionPlay(arg1, sp2C);
+            v = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(((obj114BlendMotion11_StructMid *)D_801BBCD0)->unk2C->unk4 - arg0->unk24->unk2C->unk4, ((obj114BlendMotion11_StructMid *)D_801BBCD0)->unk2C->unkC - arg0->unk24->unk2C->unkC)) & 0x1FFF;
             v &= 0xFFFF;
             if ((s32)v < 0x200 || ((s32)v >= 0x1E01 && (s32)v < 0x1FFF)) {
                 *(s16 *)(sp2C + 0x78) = 1;
@@ -94,10 +94,10 @@ void obj114BlendMotion11(obj114BlendMotion11_Struct *arg0, s32 arg1) {
                 effect.y = arg0->unk24->unk2C->unk8;
                 effect.z = *(s32 *)&arg0->unk24->unk2C->unkC;
                 effect.effectId = 0x66A;
-                func_80127430(effect.x, effect.y, effect.z, effect.effectId, 1.79999995f, 1.0f);
+                sndPlayPositional(effect.x, effect.y, effect.z, effect.effectId, 1.79999995f, 1.0f);
                 gobjSetMidProc(arg0, obj114BlendMotion12);
             }
-            func_8012A94C(arg0, 0x40);
+            objTurnToPlayer(arg0, 0x40);
         }
     }
 }

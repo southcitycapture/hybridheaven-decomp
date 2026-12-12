@@ -2,8 +2,8 @@
 extern s32 D_8017B3E0;
 extern void gobjSetMidProc(void *, void *);
 extern s8 randInt(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(s32, s32, s32, f32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 
 
 typedef struct fxType7Init_StructB {
@@ -53,9 +53,9 @@ void fxType7Init(fxType7Init_Struct *arg0, fxType7Init_Root **arg1) {
     arg0->unk3C = t - 1;
     if (t == 0) {
         (*arg1)->unk30->unk4B = 0xF8;
-        func_8012C89C(arg0, 0, 3, 2);
+        objSetDobjKindModel(arg0, 0, 3, 2);
         arg0->unk2C |= 0x20;
-        func_8012D814(arg0, 1, 4, 1.0f, 2);
+        objTexAnimStartRoot(arg0, 1, 4, 1.0f, 2);
         ((fxType7Init_StructB *)arg0->unk24->unk30)->unk24 = 0x60100;
         (*arg1)->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg0->unk24->unk24 = 0x80000500;

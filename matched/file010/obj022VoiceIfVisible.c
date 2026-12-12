@@ -12,8 +12,8 @@ struct obj022VoiceIfVisible_S { u8 pad[0x1A]; u16 unk1A; };
 struct obj022Kind0CamRise_A;
 extern struct obj022Kind0CamRise_A *D_801BBCD8;
 extern struct obj022VoiceIfVisible_E gKindVoiceTable[];
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 sndPlayPositional(f32, f32, f32, u16, f32, f32);
 
 void obj022VoiceIfVisible(struct obj022VoiceIfVisible_A *arg0) {
     s32 r;
@@ -29,7 +29,7 @@ void obj022VoiceIfVisible(struct obj022VoiceIfVisible_A *arg0) {
     n = ((struct obj022VoiceIfVisible_M *)D_801BBCD8)->unk2C;
     p = arg0->unk24->unk2C;
     i = 0;
-    r = func_8010843C(n->unk30, n->unk34, n->unk38, p->unk4, p->unk8 + 2.0f, p->unkC);
+    r = colLineTest(n->unk30, n->unk34, n->unk38, p->unk4, p->unk8 + 2.0f, p->unkC);
     if (r == 0) {
         for (; gKindVoiceTable[i].a != 0; i++) {
             if (key == gKindVoiceTable[i].a) break;
@@ -37,7 +37,7 @@ void obj022VoiceIfVisible(struct obj022VoiceIfVisible_A *arg0) {
         id = gKindVoiceTable[i].b;
         if (id != 0) {
             p = arg0->unk24->unk2C;
-            func_80127430(p->unk4, p->unk8, p->unkC, id, 1.0f, 1.0f);
+            sndPlayPositional(p->unk4, p->unk8, p->unkC, id, 1.0f, 1.0f);
         }
     }
 }

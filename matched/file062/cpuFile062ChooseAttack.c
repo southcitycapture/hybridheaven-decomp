@@ -1,12 +1,12 @@
 #include "context.h"
 
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand();
 s32 cpuFile062ChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2) {
     u32 v = *(u32 *)(arg2 + 0x30);
     if ((((v << 11) >> 30) != 0) || (((v << 3) >> 28) == 2)) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         *(s16 *)(arg0 + 0x9A) |= 8;
     } else if ((*(u32 *)(arg1 + 0x38) >> 31) != 0) {
         arg1[0x2D8] = 2;

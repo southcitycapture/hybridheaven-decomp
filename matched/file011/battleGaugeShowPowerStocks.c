@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
@@ -18,17 +18,17 @@ void battleGaugeShowPowerStocks(u8 *arg0, u8 *arg1) {
     u8 *d;
 
     d = arg1 - 0x44C;
-    if (d == D_801BBBF0) {
+    if (d == gGameWork) {
         a2 = ((u8 *)&D_801BEC68)[0x1A];
     } else {
         a2 = ((u8 *)&D_801BEC68)[0x1B];
     }
-    if (d == D_801BBBF0) {
+    if (d == gGameWork) {
         t0 = ((u8 *)&D_801BEC68)[0x1C];
     } else {
         t0 = ((u8 *)&D_801BEC68)[0x1D];
     }
-    if (d == D_801BBBF0) {
+    if (d == gGameWork) {
         a1 = 1;
     } else {
         a1 = battleGaugeOpponentVisible();

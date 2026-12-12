@@ -17,7 +17,7 @@ void obj165CamLine72A(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     f64 d;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80247EEC, 0x72A, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 29.5f, -1, -1);
+    camera_changeEX(D_80247EEC, 0x72A, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 29.5f, -1, -1);
     F(0x1E8) = F(0x1E8) + (-0.006666666666666663);
     F(0x1EC) = F(0x1EC) + 0.04666666666666666;
     F(0x1F0) = F(0x1F0) + 0.16444444444444442;
@@ -43,8 +43,8 @@ void obj165CamLine72A(obj165CamLine6DC_Obj *arg0, s32 arg1) {
         F(0x1F4) = (-1.10000002f);
         F(0x1F8) = 13.8999996f;
         F(0x1FC) = 50.7000008f;
-        func_800179B0(D_80247188);
-        func_8015115C(D_80248804, D_802468DC);
+        msgStart(D_80247188);
+        motionModelPlay(D_80248804, D_802468DC);
         arg0->unk90 = 0;
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165CamLine757);

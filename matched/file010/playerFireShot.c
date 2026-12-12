@@ -13,9 +13,9 @@ typedef struct playerTestFlag20Or880_Struct {
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
 } playerTestFlag20Or880_Struct;
-extern playerTestFlag20Or880_Struct D_801BBBF0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern playerTestFlag20Or880_Struct gGameWork;
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 
 typedef struct playerFireShot_Tab { f32 f[4][3]; } playerFireShot_Tab;
@@ -24,11 +24,11 @@ typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFi
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
 extern playerFireShot_Tab D_80216C50;
 extern playerFireShot_Tab D_80216C80;
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void *playerShotSpawn(f32, f32, f32, f32, f32, f32);
 void playerFireShot(s32);
 
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 
 void playerFireShot(arg0)
 u8 arg0;
@@ -62,15 +62,15 @@ c2:
 end:
     if (G->unkE0->unk22 != 0) {
         if (G->unkF4 != 0) {
-            spB4 = func_8001EAD0(G->unkE0->unk2C->unk12 - 0xB0) * k;
-            c = func_8001EB64(G->unkE0->unk2C->unk12 - 0xB0);
+            spB4 = mathSinTbl13(G->unkE0->unk2C->unk12 - 0xB0) * k;
+            c = mathCosTbl13(G->unkE0->unk2C->unk12 - 0xB0);
         } else {
-            spB4 = func_8001EAD0(G->unkE0->unk2C->unk12 - 0x70) * k;
-            c = func_8001EB64(G->unkE0->unk2C->unk12 - 0x70);
+            spB4 = mathSinTbl13(G->unkE0->unk2C->unk12 - 0x70) * k;
+            c = mathCosTbl13(G->unkE0->unk2C->unk12 - 0x70);
         }
     } else {
-        spB4 = func_8001EAD0(G->unkE0->unk2C->unk12 + 0x18) * k;
-        c = func_8001EB64(G->unkE0->unk2C->unk12 + 0x18);
+        spB4 = mathSinTbl13(G->unkE0->unk2C->unk12 + 0x18) * k;
+        c = mathCosTbl13(G->unkE0->unk2C->unk12 + 0x18);
     }
     if (G->unkE0->unk22 != 0) {
         spCC = G->unkE0->unk2C->unk4 + spB4;
@@ -82,13 +82,13 @@ end:
         spC4 = G->unkE0->unk2C->unkC + c * k;
     }
     if (G->unkE0->unk22 != 0) {
-        spAC = func_8001EAD0(G->unkE0->unk2C->unk12) * k;
-        spA8 = func_8001EB64(G->unkE0->unk2C->unk12) * k;
+        spAC = mathSinTbl13(G->unkE0->unk2C->unk12) * k;
+        spA8 = mathCosTbl13(G->unkE0->unk2C->unk12) * k;
     } else {
-        spAC = func_8001EAD0(G->unkE0->unk2C->unk12 + 0x40) * k;
-        spA8 = func_8001EB64(G->unkE0->unk2C->unk12 + 0x40) * k;
+        spAC = mathSinTbl13(G->unkE0->unk2C->unk12 + 0x40) * k;
+        spA8 = mathCosTbl13(G->unkE0->unk2C->unk12 + 0x40) * k;
     }
-    spBC = func_8001EAD0(spA2) * k;
-    func_801518D4(0, 7, 3);
+    spBC = mathSinTbl13(spA2) * k;
+    rumblePlay(0, 7, 3);
     playerShotSpawn(spCC, spC8, spC4, spAC, spBC, spA8);
 }

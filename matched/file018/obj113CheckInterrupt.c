@@ -3,7 +3,7 @@
 struct obj113BlendMotion13_Top;
 extern struct obj113BlendMotion13_Top *D_8025C6F0;
 void gobjSetMidProc(void *, void (*)());
-extern void func_80020744(s16 arg0);
+extern void sndPlay2(s16 arg0);
 extern void obj113BlendMotion11();
 extern void obj113CamLine35D();
 
@@ -55,9 +55,9 @@ void *arg;
         D_8025C6FD = 0;
         D_8025C700 = 0;
         D_8025C6FC = (u8)D_8025C6FC + 1;
-        func_80020744(0x57B);
+        sndPlay2(0x57B);
         if (D_8025C6E4 < (s32)(u8)D_8025C6FC) {
-            func_80020744(0x279);
+            sndPlay2(0x279);
         }
         gobjSetMidProc(((struct obj113CheckInterrupt_Top *)arg), obj113CamLine35D);
         return 1;

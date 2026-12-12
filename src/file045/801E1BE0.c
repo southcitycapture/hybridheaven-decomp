@@ -29,7 +29,7 @@ s32 demo19Cut0Task0Thread0Act0Camera(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#define D_801BBBF0 D_801BBBF0__demo19Cut0Task0Thread0Act1
+#define gGameWork gGameWork__demo19Cut0Task0Thread0Act1
 #define D_801E8D10 D_801E8D10__demo19Cut0Task0Thread0Act1
 #define D_801E8D14 D_801E8D14__demo19Cut0Task0Thread0Act1
 #define D_801E8D18 D_801E8D18__demo19Cut0Task0Thread0Act1
@@ -56,15 +56,15 @@ struct demo19Cut0Task0Thread0Act1_StructOuter {
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern u32 demoFrameTimerGet(s32, s32);
-extern struct demo19Cut0Task0Thread0Act1_StructOuter D_801BBBF0;
+extern struct demo19Cut0Task0Thread0Act1_StructOuter gGameWork;
 extern f32 D_801E8D10;
 extern f32 D_801E8D14;
 extern f32 D_801E8D18;
 extern f32 D_801E8D1C;
-#define CAMERA (D_801BBBF0.unkE8->unk2C)
+#define CAMERA (gGameWork.unkE8->unk2C)
 
 #undef CAMERA
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E8D10
 #undef D_801E8D14
 #undef D_801E8D18
@@ -73,7 +73,7 @@ extern f32 D_801E8D1C;
 #undef demoFrameTimerStop
 #undef demoFrameTimerGet
 #undef demoSoundPlayAt
-#define D_801BBBF0 D_801BBBF0__demo19Cut0Task0Thread0Act1_ca590867
+#define gGameWork gGameWork__demo19Cut0Task0Thread0Act1_ca590867
 #define D_801E8D10 D_801E8D10__demo19Cut0Task0Thread0Act1_ca590867
 #define D_801E8D14 D_801E8D14__demo19Cut0Task0Thread0Act1_ca590867
 #define D_801E8D18 D_801E8D18__demo19Cut0Task0Thread0Act1_ca590867
@@ -104,13 +104,13 @@ struct demo19Cut0Task0Thread0Act1_StructOuter {
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern u32 demoFrameTimerGet(s32, s32);
-extern struct demo19Cut0Task0Thread0Act1_StructOuter D_801BBBF0;
+extern struct demo19Cut0Task0Thread0Act1_StructOuter gGameWork;
 extern f32 D_801E8D10;
 extern f32 D_801E8D14;
 extern f32 D_801E8D18;
 extern f32 D_801E8D1C;
 #define LERP(from, to, t) ((((to) - (from)) * (t)) + (from))
-#define CAMERA (D_801BBBF0.unkE8->unk2C)
+#define CAMERA (gGameWork.unkE8->unk2C)
 
 s32 demo19Cut0Task0Thread0Act1(s32 arg0, s32 arg1) {
     u32 v;
@@ -194,7 +194,7 @@ edgeloadx:
 }
 #undef LERP
 #undef CAMERA
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E8D10
 #undef D_801E8D14
 #undef D_801E8D18
@@ -206,8 +206,8 @@ edgeloadx:
 #undef demo19Cut0Task0Thread0Act1_StructMid
 #undef demo19Cut0Task0Thread0Act1_StructOuter
 #undef demoSoundPlayAt
-#define CAMERA (D_801BBBF0.unkE8->unk2C)
-#define D_801BBBF0 D_801BBBF0__demo19Cut0Task0Thread0Act1
+#define CAMERA (gGameWork.unkE8->unk2C)
+#define gGameWork gGameWork__demo19Cut0Task0Thread0Act1
 #define D_801E8D10 D_801E8D10__demo19Cut0Task0Thread0Act1
 #define D_801E8D14 D_801E8D14__demo19Cut0Task0Thread0Act1
 #define D_801E8D18 D_801E8D18__demo19Cut0Task0Thread0Act1
@@ -217,7 +217,7 @@ edgeloadx:
 #define demoFrameTimerGet demoFrameTimerGet__demo19Cut0Task0Thread0Act1
 #define demoSoundPlayAt demoSoundPlayAt__demo19Cut0Task0Thread0Act1
 #undef CAMERA
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E8D10
 #undef D_801E8D14
 #undef D_801E8D18
@@ -487,7 +487,7 @@ extern s32 D_8038D850;
 extern struct demo19Cut0Task2Thread0Act1_Node *D_8038D854;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 D_8017AE98;
 
 s32 demo19Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
@@ -495,7 +495,7 @@ s32 demo19Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
 
     dobjCreate(D_8038D850, D_8038D840);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0x463, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0x463, 0);
     v = &D_8038D854;
     (*v)->unk0->unk2C->unk4 = 0.0f;
     (*v)->unk0->unk2C->unk8 = 0.0f;
@@ -595,12 +595,12 @@ s32 demo19Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_801E80E8);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x463, 2);
-    func_8012C89C(D_8038D8CC, 1, 0x463, 3);
-    func_8012C89C(D_8038D8CC, 2, 0x463, 4);
-    func_8012C89C(D_8038D8CC, 3, 0x463, 5);
-    func_8012C89C(D_8038D8CC, 4, 0x464, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x464, 2);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x463, 2);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x463, 3);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x463, 4);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x463, 5);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x464, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x464, 2);
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = 0.0f;
@@ -1844,7 +1844,7 @@ s32 demo19Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
 
     dobjCreate(D_8038D850, D_8038D840);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0x463, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0x463, 0);
     v = &D_8038D854;
     (*v)->unk0->unk2C->unk4 = 0.0f;
     (*v)->unk0->unk2C->unk8 = 0.0f;
@@ -1937,12 +1937,12 @@ s32 demo19Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_801E83A0);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x463, 2);
-    func_8012C89C(D_8038D8CC, 1, 0x463, 3);
-    func_8012C89C(D_8038D8CC, 2, 0x463, 4);
-    func_8012C89C(D_8038D8CC, 3, 0x463, 5);
-    func_8012C89C(D_8038D8CC, 4, 0x464, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x464, 2);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x463, 2);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x463, 3);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x463, 4);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x463, 5);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x464, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x464, 2);
     OBJ4918[0]->unk30->unk4 = 0.0f;
     OBJ4918[0]->unk30->unk8 = 0.0f;
     OBJ4918[0]->unk30->unkC = 0.0f;

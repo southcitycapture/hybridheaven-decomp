@@ -1,8 +1,8 @@
 #include "common.h"
-extern s32 func_80011258(s32 *, u16 *);
-#define func_80011140(a, b, c, d) func_80011140()
+extern s32 motionClearLoop(s32 *, u16 *);
+#define motionBlendToAll(a, b, c, d) motionBlendToAll()
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
 
 
 
@@ -11,8 +11,8 @@ typedef struct battleEspSoundPosition_StructB { u8 pad0[0x2C]; struct battleEspS
 typedef struct battleEspSoundPosition_StructPos { u8 pad0[4]; f32 coords[3]; } battleEspSoundPosition_StructPos;
 typedef struct battleEspSoundPosition_StructC { u8 pad0[0x30]; f32 coords[3]; f32 unk3C; u8 pad2[4]; f32 unk44; } battleEspSoundPosition_StructC;
 typedef struct battleEspSoundPosition_StructD { u8 pad0[0x2C]; battleEspSoundPosition_StructC *unk2C; } battleEspSoundPosition_StructD;
-extern f32 func_8001EAD0(s32);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern void sndSetParam(s32, s32, s16);
 extern f32 func_8002FC20(f32);
 extern battleEspSoundPosition_StructD *D_801BBCD8;
@@ -45,14 +45,14 @@ void battleEspSoundPosition(void *arg0) {
     }
     sndSetParam(0x5C3, 1, t);
     b = D_801BBCD8->unk2C;
-    angle = func_8001EF38(a->coords[2] - b->coords[2], a->coords[0] - b->coords[0]);
+    angle = mathAtan2Tbl13(a->coords[2] - b->coords[2], a->coords[0] - b->coords[0]);
     b = D_801BBCD8->unk2C;
-    angle2 = func_8001EF38(b->unk44 - b->coords[2], b->unk3C - b->coords[0]);
+    angle2 = mathAtan2Tbl13(b->unk44 - b->coords[2], b->unk3C - b->coords[0]);
     /* wrap the 16-bit difference into the signed 13-bit range */
     if ((s16)(angle - angle2) & 0x1000) {
         angle = ((s16)(angle - angle2) & 0x1FFF) - 0x2000;
     } else {
         angle = (s16)(angle - angle2) & 0x1FFF;
     }
-    sndSetParam(0x5C3, 2, (s16)((u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0) & 0xFF));
+    sndSetParam(0x5C3, 2, (s16)((u32)((f64)mathSinTbl13(angle) * 63.0 + 64.0) & 0xFF));
 }

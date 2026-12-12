@@ -18,11 +18,11 @@ void battleVsWinnerFlashTitle(struct battleVsWinnerFlashTitle_StructA *arg0, s32
 
     sp3F = 0;
     if (arg0->unkB0 < 8) {
-        ((struct battleVsWinnerFlashTitle_StructB *)D_8008DA88)->unk30[0xC] = ((struct battleVsWinnerFlashTitle_StructB *)D_8008DA88)->unk30[0xD] = ((struct battleVsWinnerFlashTitle_StructB *)D_8008DA88)->unk30[0xE] = (u32)((func_8001EAD0(arg0->unkB0 << 9) < 0.0f ? -func_8001EAD0(arg0->unkB0 << 9) : func_8001EAD0(arg0->unkB0 << 9)) * 255.0f);
+        ((struct battleVsWinnerFlashTitle_StructB *)gProcDobjs)->unk30[0xC] = ((struct battleVsWinnerFlashTitle_StructB *)gProcDobjs)->unk30[0xD] = ((struct battleVsWinnerFlashTitle_StructB *)gProcDobjs)->unk30[0xE] = (u32)((mathSinTbl13(arg0->unkB0 << 9) < 0.0f ? -mathSinTbl13(arg0->unkB0 << 9) : mathSinTbl13(arg0->unkB0 << 9)) * 255.0f);
         arg0->unkB0++;
         return;
     }
-    ((struct battleVsWinnerFlashTitle_StructB *)D_8008DA88)->unk30[0xC] = ((struct battleVsWinnerFlashTitle_StructB *)D_8008DA88)->unk30[0xD] = ((struct battleVsWinnerFlashTitle_StructB *)D_8008DA88)->unk30[0xE] = 0;
+    ((struct battleVsWinnerFlashTitle_StructB *)gProcDobjs)->unk30[0xC] = ((struct battleVsWinnerFlashTitle_StructB *)gProcDobjs)->unk30[0xD] = ((struct battleVsWinnerFlashTitle_StructB *)gProcDobjs)->unk30[0xE] = 0;
     battleVsWinnerAddSprite(arg0, 0x32, 0x50, arg0->unkA8, 9, &sp3F, 0);
     gobjCollectDobjs(arg0);
     arg0->unkB0 = 0;

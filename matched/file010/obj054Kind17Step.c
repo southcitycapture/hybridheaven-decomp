@@ -11,13 +11,13 @@ struct obj054Kind06Step_StructPlayer {
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern u16 D_801BCAE0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 randInt();
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
@@ -51,11 +51,11 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
+extern s32 obj054Spawn(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
 extern s32 mathAngleWithin(s16, s16, s32);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern s32 playerShotRemove(s32);
 struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -127,7 +127,7 @@ extern f32 D_801BBF44[];
 extern f32 D_801BBF54;
 extern u16 D_80217C88[];
 extern u16 D_80217C90[];
-extern u16 func_801FD284(s16, s16, f32);
+extern u16 mathAngleLerp(s16, s16, f32);
 
 #define PL D_801BBCD0
 
@@ -148,7 +148,7 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
         return 1;
     case 2:
         a->unk48 = a->unk40 = 0.0f;
-        if (func_80150584() == 0) {
+        if (doorIsPassing() == 0) {
             if (a->unkAC & 1) {
                 a->unkA6 = (s16)(s32)((f64)a->unkA6 * 0.6);
                 if ((f64)a->unkA6 < 0.01) {
@@ -158,7 +158,7 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
             }
             if (func_801C3D20(a->unk94, a->unk9C, 70.0f) != 0) {
                 if ((a->unk98 - 18.0f) <= PL->inner->y && PL->inner->y < (a->unk98 + 3.0f) &&
-                    func_8010843C(a->unk94, a->unk98, a->unk9C, PL->inner->x, a->unk98, PL->inner->z) == 0) {
+                    colLineTest(a->unk94, a->unk98, a->unk9C, PL->inner->x, a->unk98, PL->inner->z) == 0) {
                     a->unk90 = 4;
                     a->unk3C = 0;
                     arg1->unk4->unk30->unk48 = 0xFF;
@@ -171,13 +171,13 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
     case 4:
         a->unk48 = a->unk40 = 0.0f;
         angle = (s16)(randInt(0x555) + PL->inner->angle - 0x2AA) & 0x1FFF;
-        tx = func_8001EAD0((s16)angle) * 40.0f + PL->inner->x;
-        tz = func_8001EB64((s16)angle) * 40.0f + PL->inner->z;
-        angle = func_8001EF38(PL->inner->x - a->unk94, PL->inner->z - a->unk9C);
+        tx = mathSinTbl13((s16)angle) * 40.0f + PL->inner->x;
+        tz = mathCosTbl13((s16)angle) * 40.0f + PL->inner->z;
+        angle = mathAtan2Tbl13(PL->inner->x - a->unk94, PL->inner->z - a->unk9C);
         if (!(a->unkAC & 1)) {
-            a->unkA2 = func_801FD284(a->unkA2, (s16)angle, 0.3f);
+            a->unkA2 = mathAngleLerp(a->unkA2, (s16)angle, 0.3f);
         } else {
-            a->unkA2 = func_801FD284(a->unkA2, (s16)angle, 0.5f);
+            a->unkA2 = mathAngleLerp(a->unkA2, (s16)angle, 0.5f);
         }
         if (mathAngleWithin(a->unkA2, (s16)angle, 0x71) != 0) {
             if (!(a->unkAC & 1)) {
@@ -195,10 +195,10 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
         }
         break;
     case 5:
-        a->unkA2 = func_801FD284(a->unkA2, func_8001EF38(PL->inner->x - a->unk94, PL->inner->z - a->unk9C), 0.4f);
-        obj = func_801FD168(a->unk94, a->unk98, a->unk9C, 0.0f, 0.0f, 0.0f, a->unkA0, a->unkA2, a->unkA4, 0x12, 0, 1);
+        a->unkA2 = mathAngleLerp(a->unkA2, mathAtan2Tbl13(PL->inner->x - a->unk94, PL->inner->z - a->unk9C), 0.4f);
+        obj = obj054Spawn(a->unk94, a->unk98, a->unk9C, 0.0f, 0.0f, 0.0f, a->unkA0, a->unkA2, a->unkA4, 0x12, 0, 1);
         if (obj != 0) {
-            func_801FD260(obj, a);
+            obj054AdoptChild(obj, a);
         }
         if (count >= 6) {
             a->unk40 = (f64)a->unk40 * 0.6;
@@ -214,43 +214,43 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
         a->unk48 = a->unk40 = 0.0f;
         if (count == 9) {
             if (!(D_801BCAE0 & 0x100)) {
-                obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 7.9 + a->unk94,
+                obj = obj054Spawn((f64)mathSinTbl13(a->unkA2) * 7.9 + a->unk94,
                                     a->unk98 + 0.3,
-                                    (f64)func_8001EB64(a->unkA2) * 7.9 + a->unk9C,
-                                    (f64)func_8001EAD0(a->unkA2) * 5.0,
-                                    -func_8001EAD0(a->unkA0) * 5.0,
-                                    (f64)func_8001EB64(a->unkA2) * 5.0,
+                                    (f64)mathCosTbl13(a->unkA2) * 7.9 + a->unk9C,
+                                    (f64)mathSinTbl13(a->unkA2) * 5.0,
+                                    -mathSinTbl13(a->unkA0) * 5.0,
+                                    (f64)mathCosTbl13(a->unkA2) * 5.0,
                                     a->unkA0, a->unkA2, a->unkA4, 0x13, 0, 0);
                 if (obj != 0) {
-                    func_801FD260(obj, a);
+                    obj054AdoptChild(obj, a);
                 }
-                obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 3.9 + a->unk94,
+                obj = obj054Spawn((f64)mathSinTbl13(a->unkA2) * 3.9 + a->unk94,
                                     a->unk98 + 0.3,
-                                    (f64)func_8001EB64(a->unkA2) * 3.9 + a->unk9C,
+                                    (f64)mathCosTbl13(a->unkA2) * 3.9 + a->unk9C,
                                     0.0f, 0.0f, 0.0f,
                                     a->unkA0, a->unkA2, a->unkA4, 0x15, 0, 0);
                 if (obj != 0) {
-                    func_801FD260(obj, a);
+                    obj054AdoptChild(obj, a);
                 }
                 sndPlayAtRange(a->unk94, a->unk98, a->unk9C, 400.0f, D_80217C90[obj054GetSoundIndex((void *)a) % 3]);
             } else {
-                obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 1.1 + a->unk94,
+                obj = obj054Spawn((f64)mathSinTbl13(a->unkA2) * 1.1 + a->unk94,
                                     a->unk98 - 6.0,
-                                    (f64)func_8001EB64(a->unkA2) * 1.1 + a->unk9C,
-                                    (f64)func_8001EAD0(a->unkA2) * 4.9,
-                                    -func_8001EAD0(a->unkA0 + 0xE3) * 5.0,
-                                    (f64)func_8001EB64(a->unkA2) * 4.9,
+                                    (f64)mathCosTbl13(a->unkA2) * 1.1 + a->unk9C,
+                                    (f64)mathSinTbl13(a->unkA2) * 4.9,
+                                    -mathSinTbl13(a->unkA0 + 0xE3) * 5.0,
+                                    (f64)mathCosTbl13(a->unkA2) * 4.9,
                                     a->unkA0 + 0xE3, a->unkA2, a->unkA4, 0x13, 0, 0);
                 if (obj != 0) {
-                    func_801FD260(obj, a);
+                    obj054AdoptChild(obj, a);
                 }
-                obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 1.1 + a->unk94,
+                obj = obj054Spawn((f64)mathSinTbl13(a->unkA2) * 1.1 + a->unk94,
                                     a->unk98 - 6.0,
-                                    (f64)func_8001EB64(a->unkA2) * 1.1 + a->unk9C,
+                                    (f64)mathCosTbl13(a->unkA2) * 1.1 + a->unk9C,
                                     0.0f, 0.0f, 0.0f,
                                     a->unkA0 + 0xE3, a->unkA2, a->unkA4, 0x15, 0, 0);
                 if (obj != 0) {
-                    func_801FD260(obj, a);
+                    obj054AdoptChild(obj, a);
                 }
                 sndPlayAtRange(a->unk94, a->unk98, a->unk9C, 400.0f, D_80217C90[obj054GetSoundIndex((void *)a) % 3]);
             }
@@ -266,26 +266,26 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
     case 15:
         rem = count % 6;
         if (rem < 4) {
-            a->unkA2 = func_801FD284(a->unkA2, func_8001EF38(PL->inner->x - a->unk94, PL->inner->z - a->unk9C), 0.4f);
+            a->unkA2 = mathAngleLerp(a->unkA2, mathAtan2Tbl13(PL->inner->x - a->unk94, PL->inner->z - a->unk9C), 0.4f);
         }
         if (rem == 4) {
-            obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 7.9 + a->unk94,
+            obj = obj054Spawn((f64)mathSinTbl13(a->unkA2) * 7.9 + a->unk94,
                                 a->unk98 + 0.3,
-                                (f64)func_8001EB64(a->unkA2) * 7.9 + a->unk9C,
-                                (f64)func_8001EAD0(a->unkA2) * 6.0,
-                                -func_8001EAD0(a->unkA0) * 6.0,
-                                (f64)func_8001EB64(a->unkA2) * 6.0,
+                                (f64)mathCosTbl13(a->unkA2) * 7.9 + a->unk9C,
+                                (f64)mathSinTbl13(a->unkA2) * 6.0,
+                                -mathSinTbl13(a->unkA0) * 6.0,
+                                (f64)mathCosTbl13(a->unkA2) * 6.0,
                                 a->unkA0, a->unkA2, a->unkA4, 0x13, 0, 0);
             if (obj != 0) {
-                func_801FD260(obj, a);
+                obj054AdoptChild(obj, a);
             }
-            obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 3.9 + a->unk94,
+            obj = obj054Spawn((f64)mathSinTbl13(a->unkA2) * 3.9 + a->unk94,
                                 a->unk98 + 0.3,
-                                (f64)func_8001EB64(a->unkA2) * 3.9 + a->unk9C,
+                                (f64)mathCosTbl13(a->unkA2) * 3.9 + a->unk9C,
                                 0.0f, 0.0f, 0.0f,
                                 a->unkA0, a->unkA2, a->unkA4, 0x15, 0, 0);
             if (obj != 0) {
-                func_801FD260(obj, a);
+                obj054AdoptChild(obj, a);
             }
             obj054NextSoundIndex((void *)a);
             sndPlayAtRange(a->unk94, a->unk98, a->unk9C, 400.0f, D_80217C90[obj054GetSoundIndex((void *)a) % 3]);
@@ -322,30 +322,30 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
     }
     if (func_801C3D20(a->unk94, a->unk9C, 8.0f) != 0) {
         if ((f64)a->unk98 - 20.0 <= (f64)PL->inner->y && (f64)PL->inner->y <= (f64)a->unk98 + 4.0) {
-            angle = (s16)(func_8001EF38(a->unk94 - PL->inner->x, a->unk9C - PL->inner->z) + 0x16) & 0x1FFF;
-            speed = func_8001EAD0(angle);
+            angle = (s16)(mathAtan2Tbl13(a->unk94 - PL->inner->x, a->unk9C - PL->inner->z) + 0x16) & 0x1FFF;
+            speed = mathSinTbl13(angle);
             a->unk40 = PL->inner->x + speed * 8.0 - a->unk94;
-            speed = func_8001EB64(angle);
+            speed = mathCosTbl13(angle);
             a->unk48 = PL->inner->z + speed * 8.0 - a->unk9C;
         }
     }
     if (a->unk40 != 0.0f || a->unk44 != 0.0f) {
-        angle = func_8001EF38(a->unk40, a->unk48);
+        angle = mathAtan2Tbl13(a->unk40, a->unk48);
         speed = func_8002FC20(a->unk48 * a->unk48 + a->unk40 * a->unk40);
         if ((f64)speed < 6.0) {
             speed = 6.0f;
         }
-        if (func_8010843C(a->unk94, a->unk98, a->unk9C,
-                          func_8001EAD0((s16)angle) * speed + a->unk94,
+        if (colLineTest(a->unk94, a->unk98, a->unk9C,
+                          mathSinTbl13((s16)angle) * speed + a->unk94,
                           a->unk98,
-                          func_8001EB64((s16)angle) * speed + a->unk9C) != 0) {
-            angle = func_8001EF38(D_801BBF44[2], D_801BBF54);
-            a->unk40 = func_8001EAD0(angle) * 3.0;
-            a->unk48 = func_8001EB64(angle) * 3.0;
+                          mathCosTbl13((s16)angle) * speed + a->unk9C) != 0) {
+            angle = mathAtan2Tbl13(D_801BBF44[2], D_801BBF54);
+            a->unk40 = mathSinTbl13(angle) * 3.0;
+            a->unk48 = mathCosTbl13(angle) * 3.0;
         }
     }
     if (a->unk90 != 7 && a->unk90 != 0) {
-        hit = func_801FD68C((void *)a);
+        hit = obj054CheckShotHit((void *)a);
         if (hit != 0) {
             a->unkB0 = a->unkB0 - 1;
             a->unk48 = a->unk40 = 0.0f;
@@ -361,11 +361,11 @@ s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step
                 arg1->unk4->unk30->unk49 = 0;
                 arg1->unk4->unk30->unk4A = 0;
             }
-            func_801FDB3C(hit);
+            playerShotRemove(hit);
         }
     }
     arg1->unk0->unk30->unk4 = a->unk94;
-    arg1->unk0->unk30->unk8 = func_8001EAD0(a->unk92) * 0.5 + a->unk98;
+    arg1->unk0->unk30->unk8 = mathSinTbl13(a->unk92) * 0.5 + a->unk98;
     arg1->unk0->unk30->unkC = a->unk9C;
     arg1->unk0->unk30->unk10 = 0;
     arg1->unk0->unk30->unk12 = a->unkA2;

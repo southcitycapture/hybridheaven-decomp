@@ -10,7 +10,7 @@ typedef struct vsPanelColorEntries_StructNode {
 } vsPanelColorEntries_StructNode;
 extern vsPanelColorEntries_StructNode *D_801CFD88[];
 extern u8 *D_801CFD90[];
-typedef struct func_801C659C_Obj30 {
+typedef struct obj170Init_Obj30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -23,11 +23,11 @@ typedef struct func_801C659C_Obj30 {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801C659C_Obj30;
-typedef struct func_801C659C_Obj {
+} obj170Init_Obj30;
+typedef struct obj170Init_Obj {
     u8 pad[0x30];
-    func_801C659C_Obj30 *unk30;
-} func_801C659C_Obj;
+    obj170Init_Obj30 *unk30;
+} obj170Init_Obj;
 extern void (*D_801CCB04)(void *, s32, u8);
 
 #undef ZP
@@ -55,8 +55,8 @@ typedef struct vsPanelSetAlphaFromTurn_StructD {
     vsPanelSetAlphaFromTurn_StructC *unk30;
 } vsPanelSetAlphaFromTurn_StructD;
 
-extern struct func_801C659C_Obj *D_801CFD80[];
-extern f32 func_8001EB64(s16, s32);
+extern struct obj170Init_Obj *D_801CFD80[];
+extern f32 mathCosTbl13(s16, s32);
 
 void vsPanelSetAlphaFromTurn(u8 arg0) {
     s32 a1;
@@ -75,7 +75,7 @@ void vsPanelSetAlphaFromTurn(u8 arg0) {
     if (v0 < 0x800) {
         a0 = 0;
     } else {
-        a0 = (u32)(-func_8001EB64(a1, a1) * 255.0f);
+        a0 = (u32)(-mathCosTbl13(a1, a1) * 255.0f);
     }
     p = (vsPanelSetAlphaFromTurn_StructA *)D_801CFD88[arg0];
     i = 0;

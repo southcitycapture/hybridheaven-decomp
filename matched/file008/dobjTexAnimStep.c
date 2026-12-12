@@ -1,21 +1,21 @@
 #include "common.h"
-typedef struct func_8012C784_StructA {
+typedef struct objSetDobjOwnKindModel_StructA {
     u16 unk0;
     u8 pad2[0x26];
     s32 unk28;
     u16 unk2C;
-} func_8012C784_StructA;
-typedef struct func_8012C784_StructB {
+} objSetDobjOwnKindModel_StructA;
+typedef struct objSetDobjOwnKindModel_StructB {
     u8 pad[0x2C];
-    func_8012C784_StructA *unk2C;
-    func_8012C784_StructA *unk30;
-} func_8012C784_StructB;
-extern func_8012C784_StructB *D_8008DA88[];
-typedef struct func_8012C784_StructE {
+    objSetDobjOwnKindModel_StructA *unk2C;
+    objSetDobjOwnKindModel_StructA *unk30;
+} objSetDobjOwnKindModel_StructB;
+extern objSetDobjOwnKindModel_StructB *gProcDobjs[];
+typedef struct objSetDobjOwnKindModel_StructE {
     u16 *unk0;
     s32 *unk4;
-} func_8012C784_StructE;
-extern func_8012C784_StructE *D_80171CF0[];
+} objSetDobjOwnKindModel_StructE;
+extern objSetDobjOwnKindModel_StructE *D_80171CF0[];
 extern int resFileAddr(unsigned short);
 extern void resFindFile(u16, u8 *, u8 *, u8 *);
 typedef struct dobjTexAnimSet_Elem {
@@ -40,15 +40,15 @@ typedef struct dobjTexAnimSet_StructO {
     dobjTexAnimSet_StructV *unk2C;
     dobjTexAnimSet_StructV *unk30;
 } dobjTexAnimSet_StructO;
-typedef struct func_8012D7A8_Node {
+typedef struct objTexAnimStep_Node {
     u8 pad[0x10];
-    struct func_8012D7A8_Node *unk10;
-} func_8012D7A8_Node;
+    struct objTexAnimStep_Node *unk10;
+} objTexAnimStep_Node;
 
 
 typedef struct dobjTexAnimStep_StructArg {
     u8 pad0[0x24];
-    func_8012D7A8_Node *unk24;
+    objTexAnimStep_Node *unk24;
     u8 pad28[8];
     s32 unk30;
 } dobjTexAnimStep_StructArg;
@@ -67,13 +67,13 @@ void dobjTexAnimStep(void *arg0, s32 arg1)
     u8 *a3, *a1, *t2;
     u16 *t0;
     u32 idx, val;
-    func_8012C784_StructE *t;
+    objSetDobjOwnKindModel_StructE *t;
     dobjTexAnimSet_StructO **dst;
-    func_8012D7A8_Node *n;
+    objTexAnimStep_Node *n;
     u32 index;
 
     index = *(u32 *)&arg1 & 255;
-    slot = (dobjTexAnimSet_StructO **)&D_8008DA88[index];
+    slot = (dobjTexAnimSet_StructO **)&gProcDobjs[index];
     v1 = (u8 *)*slot;
     v = ((dobjTexAnimSet_StructO *)v1)->unk2C;
     if (v != NULL) {

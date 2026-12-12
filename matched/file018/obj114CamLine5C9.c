@@ -35,12 +35,12 @@ extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionPlay();
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct obj114BlendMotion21_Struct5 {
     s32 a, b, c, d, e;
 } obj114BlendMotion21_Struct5;
-extern void *func_8012C4D0(void *, obj114BlendMotion21_Struct5, s32);
+extern void *objCreate(void *, obj114BlendMotion21_Struct5, s32);
 typedef struct obj114BlendMotion21_StructE {
     u8 unk0;
     u8 pad1[3];
@@ -110,9 +110,9 @@ void obj114CamLine5C9(obj114CamLine5C9_Struct *arg0, s32 arg1) {
         dz = b - D_8025C724;
     }
     if ((dz + dx) > 50.0f && D_8025C7E8 == 0) {
-        func_8011AAF4(D_8025C4C0, 0x5C9, arg0, 0, 1, 4.0f, a, v->f[1], b, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025C4C0, 0x5C9, arg0, 0, 1, 4.0f, a, v->f[1], b, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
     }
-    func_80010550(arg1, sp7C);
+    motionPlay(arg1, sp7C);
     if (D_80258FD8 != 4) {
         if ((arg0->unk90 % 12) == 0) {
             e = (obj114BlendMotion21_StructE *)D_8025C728;
@@ -122,7 +122,7 @@ void obj114CamLine5C9(obj114CamLine5C9_Struct *arg0, s32 arg1) {
                 }
             }
             if (i != 8) {
-                obj = func_8012C4D0(arg0, D_80258EB8, 3);
+                obj = objCreate(arg0, D_80258EB8, 3);
                 if (obj != NULL) {
                     obj->unk90 = i;
                     obj->unk9A = D_80258FD8;

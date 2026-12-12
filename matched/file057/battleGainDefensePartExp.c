@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -63,20 +63,20 @@ u8 battleGainDefensePartExp(void) {
     t3 = 0;
     t4 = 0;
     result = 0;
-    if (D_801BBBF0[0x1030] == 0) {
+    if (gGameWork[0x1030] == 0) {
         self = (struct battleGainDefensePartExp_Struct *)&D_801BC03C;
     } else {
         self = (struct battleGainDefensePartExp_Struct *)&D_801BC3D8;
     }
-    if (D_801BBBF0[0x1030] == 0) {
+    if (gGameWork[0x1030] == 0) {
         other = (struct battleGainDefensePartExp_Struct *)&D_801BC3D8;
     } else {
         other = (struct battleGainDefensePartExp_Struct *)&D_801BC03C;
     }
-    if (*(u16 *)&D_801BBBF0[0x2C] == 10) {
+    if (*(u16 *)&gGameWork[0x2C] == 10) {
         return 0;
     }
-    if (*(u16 *)&D_801BBBF0[0x2C] == 11) {
+    if (*(u16 *)&gGameWork[0x2C] == 11) {
         return 0;
     }
     if (other->unk2D8 == 13) {

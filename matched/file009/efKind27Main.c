@@ -1,17 +1,17 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern s32 gobjCollectDobjs(void *);
 extern f32 func_8002FC20(f32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void efLerpColor(void *, void *, f32);
 extern void efLerpColor2(void *, void *, f32);
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+} efSpawn_StructA;
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -63,7 +63,7 @@ void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
     if (arg0->unkC->unk7C != 0) {
         s0 = arg0->unkC->unk90->unk5C;
         gobjCollectDobjs(arg0->unkC->unk90);
-        func_8013A334(sp, (s32)D_8008DA88, s0, 0x1A);
+        humanoidGetNodePos(sp, (s32)gProcDobjs, s0, 0x1A);
         arg0->unk54 = sp[0];
         arg0->unk58 = sp[1];
         arg0->unk5C = sp[2];
@@ -96,7 +96,7 @@ void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
                 s0->unkC = s0->unkC + 5.0f * fs2 / fv0;
             }
             if ((arg0->unk92++ % 2) == 1) {
-                func_801CE330((void *)arg0, 0x1C, s0->unk4, s0->unk8, s0->unkC, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 1, 0x18, k, 5);
+                efSpawnColorFade((void *)arg0, 0x1C, s0->unk4, s0->unk8, s0->unkC, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 1, 0x18, k, 5);
             }
             i++;
             p++;

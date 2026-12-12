@@ -1,6 +1,6 @@
 #include "common.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u32 *gKindTable[];
 struct liftMoveAttached_Node {
     u8 pad0[0x8];
@@ -27,15 +27,15 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 resSegToAddr(u16, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8000C3B0(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C89C(void *, s32, u32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjKindModel(void *, s32, u32, s32);
 typedef struct {
     u8 pad0[8];
     f32 unk8;
@@ -123,7 +123,7 @@ typedef struct {
     f32 unkA4;
 } obj012Init_Arg0;
 
-#define BASE ((u8 *)&D_801BBBF0)
+#define BASE ((u8 *)&gGameWork)
 
 extern u8 D_8017B608[];
 
@@ -134,10 +134,10 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
     f64 h;
 
     if (*(s32 *)(BASE + 0xE0) != 0) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         arg0->unk2C |= 0xC20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         x = arg0->unk38;
         h = (f32)((obj012Init_Data *)x)->unk8 / 10.0 + 0.5;
         b = ABS((s16)(((f32)(s16)(((obj012Init_Data *)x)->unk10 >> 16) + 0.5 - h) / 2.0));
@@ -149,7 +149,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
         } else {
             arg0->unk24->unk30->unk8 = (f32)((obj012Init_Data *)x)->unk8 / 10.0 + 0.5;
         }
-        func_8012C89C(arg0, 0, arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
+        objSetDobjKindModel(arg0, 0, arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
         arg0->unk74 = resSegToAddr(*(u16 *)gKindTable[arg0->unk36][0],
                                     ((s32 *)gKindTable[arg0->unk36][1])[((arg0->unk38->unk18 >> 16) & 0xF) + 1]);
         dobjSetPriority(arg1[0], 0x80000C00);
@@ -158,7 +158,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             i = 0;
             do {
                 arg1[i]->unk30->unk24 = 0x13;
-                arg1[i]->unk30->unk30 = func_8000C3B0(arg1[0]);
+                arg1[i]->unk30->unk30 = dobjFlagsToDisplayList(arg1[0]);
                 arg1[i]->unk30->unk4C = BASE[0xF32];
                 arg1[i]->unk30->unk4D = BASE[0xF33];
                 arg1[i]->unk30->unk4E = BASE[0xF34];
@@ -168,11 +168,11 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
         }
         if ((arg0->unk38->unk18 >> 8) & 0xFF) {
             x = &arg1[1];
-            spawn = *(obj012Init_Spawn *)D_80164F40;
+            spawn = *(obj012Init_Spawn *)gSdataModelDobjDesc;
             spawn.unk4 = 0x80000400;
             dobjCreate(arg0, &spawn);
             gobjCollectDobjs(arg0);
-            func_8012636C(arg0, 1);
+            objSetDobjFromPlacement(arg0, 1);
             (*(obj012Init_Mid **)x)->unk30->unk8 = arg1[0]->unk30->unk8;
             (*(obj012Init_Mid **)x)->unk30->unk24 |= 0x100;
             (*(obj012Init_Mid **)x)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
@@ -180,7 +180,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             (*(obj012Init_Mid **)x)->unk30->unk48 = 0xFF;
             (*(obj012Init_Mid **)x)->unk30->unk49 = 0xFF;
             (*(obj012Init_Mid **)x)->unk30->unk4A = 0xFF;
-            func_8012C89C(arg0, 1, arg0->unk38->unk18 >> 20, ((arg0->unk38->unk18 >> 16) & 0xF) + 2);
+            objSetDobjKindModel(arg0, 1, arg0->unk38->unk18 >> 20, ((arg0->unk38->unk18 >> 16) & 0xF) + 2);
         }
         gobjSetMidProc(arg0, obj012Main);
     }

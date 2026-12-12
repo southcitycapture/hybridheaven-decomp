@@ -8,7 +8,7 @@ typedef struct battleCreateCpuObjects_Struct {
 
 void *gobjCreateChild();
 
-extern u8 func_80248E18[];
+extern u8 obj049WaitCueCamLine208[];
 extern u8 D_8023E2E0[];
 extern u8 D_8038D8F4[];
 extern u8 D_8038D8E0[];
@@ -190,7 +190,7 @@ void battleCreateCpuObjects(battleCreateCpuObjects_Struct *arg0) {
         PAIR(D_8038E0A4, D_8038E090);
         break;
     case 0x29:
-        PAIR(func_80248E18 + 0xDC, func_80248E18 + 0xC8);
+        PAIR(obj049WaitCueCamLine208 + 0xDC, obj049WaitCueCamLine208 + 0xC8);
         break;
     case 0x32:
         PAIR(D_8038DBD4, D_8038DBC0);

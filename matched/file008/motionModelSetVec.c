@@ -8,7 +8,7 @@ typedef struct motionModelSetVec_Struct {
 } motionModelSetVec_Struct;
 
 s32 motionModelSetVec(motionModelSetVec_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    if (func_801517CC() != 0) {
+    if (motionModelIsValid() != 0) {
         arg0->unk40 = arg1;
         arg0->unk44 = arg2;
         arg0->unk48 = arg3;

@@ -32,20 +32,20 @@ typedef struct obj122Init_Struct_Outer {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F74C(s32);
-extern void func_8012D918(s32, s32, s32, s32, s32);
-extern obj122Init_Union_Quad D_80164F40;
+extern void gobjSetPausable(s32);
+extern void dobjSetSegFromKind(s32, s32, s32, s32, s32);
+extern obj122Init_Union_Quad gSdataModelDobjDesc;
 extern u32 D_80244338[];
 
 void obj122Init(s32 arg0, obj122Init_Struct_Outer **arg1) {
     obj122Init_Union_Quad sp28;
 
-    sp28.w = D_80164F40.w;
+    sp28.w = gSdataModelDobjDesc.w;
     sp28.w.unk4 = 0x80000600;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C((void *) arg0, 0, 0x293, 2);
-    func_8012D918(arg0, 0x293, 3, 0, 0);
+    objSetDobjKindModel((void *) arg0, 0, 0x293, 2);
+    dobjSetSegFromKind(arg0, 0x293, 3, 0, 0);
     (*arg1)->unk30->unk24 |= 0x4100;
     (*arg1)->unk30->unk30 = (s32) D_80244338 | 0x40000000;
     (*arg1)->unk30->unk4B = 0x80;
@@ -53,6 +53,6 @@ void obj122Init(s32 arg0, obj122Init_Struct_Outer **arg1) {
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     gobjSetMidProc((void *) arg0, (void *) obj122Main);
 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct battleDownAttackFindRecord_Entry {
     u8 pad[0x1C];
 } battleDownAttackFindRecord_Entry;
@@ -24,14 +24,14 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern void gobjCollectDobjs(void *);
 typedef struct battleDownEvadeRoll_Struct3 { s32 w[3]; } battleDownEvadeRoll_Struct3;
-extern s32 func_80011140(s32, s32, battleDownEvadeRoll_Struct3, s32);
-extern void func_80011198(s32, s32);
+extern s32 motionBlendToAll(s32, s32, battleDownEvadeRoll_Struct3, s32);
+extern void motionResetBlend(s32, s32);
 typedef struct battleGroundTechToGrappleMove_Struct {
     u32 unk0;
     u8 pad[0xC - 4];
@@ -79,29 +79,29 @@ void battleGroundTechStart(battleGroundTechStart_StructS *arg0, s32 arg1) {
     s16 ang;
     battleGroundTechToGrappleMove_Struct *r;
 
-    if (arg0 != (battleGroundTechStart_StructS *)D_801BBBF0.unkDC) {
-        t1 = (battleGroundTechStart_StructS *)D_801BBBF0.unkDC;
+    if (arg0 != (battleGroundTechStart_StructS *)gGameWork.unkDC) {
+        t1 = (battleGroundTechStart_StructS *)gGameWork.unkDC;
     } else {
-        t1 = (battleGroundTechStart_StructS *)D_801BBBF0.unkEC;
+        t1 = (battleGroundTechStart_StructS *)gGameWork.unkEC;
     }
-    if (arg0 == (battleGroundTechStart_StructS *)D_801BBBF0.unkDC) {
+    if (arg0 == (battleGroundTechStart_StructS *)gGameWork.unkDC) {
         a2 = (battleGroundTechStart_StructD *)D_801BC03C;
     } else {
         a2 = (battleGroundTechStart_StructD *)D_801BC3D8;
     }
-    if (arg0 != (battleGroundTechStart_StructS *)D_801BBBF0.unkDC) {
+    if (arg0 != (battleGroundTechStart_StructS *)gGameWork.unkDC) {
         a3 = (battleGroundTechStart_StructD *)D_801BC03C;
     } else {
         a3 = (battleGroundTechStart_StructD *)D_801BC3D8;
     }
     p2 = arg0->unk5C;
     p1 = t1->unk5C;
-    if (t1 != (battleGroundTechStart_StructS *)D_801BBBF0.unkDC) {
+    if (t1 != (battleGroundTechStart_StructS *)gGameWork.unkDC) {
         ang = 0;
     } else {
         ang = 0x1000;
     }
-    v0 = ang + D_801BBBF0.unkB98;
+    v0 = ang + gGameWork.unkB98;
     v0 = v0 & 0x1FFF;
     v1 = v0 - t1->unk24->unk2C->unk12;
     if (v1 & 0x1000) {
@@ -136,7 +136,7 @@ void battleGroundTechStart(battleGroundTechStart_StructS *arg0, s32 arg1) {
             a2->unk2D4 = &gTechTable[a2->unk2D9];
         }
     }
-    func_80011198(arg1, (s32)p2);
+    motionResetBlend(arg1, (s32)p2);
     a2->unk32_b12 = 0;
     a3->unk30_b24 = 1;
     a3->unk32_b12 = 1;
@@ -146,10 +146,10 @@ void battleGroundTechStart(battleGroundTechStart_StructS *arg0, s32 arg1) {
     p2->unk82 = p1->unk82 = 10;
     p2->unk80 = p1->unk80 = 3;
     anim = D_802256E4((s32)arg0, 0, (s32)p2);
-    func_80011140(arg1, (s32)p2, anim, 1);
+    motionBlendToAll(arg1, (s32)p2, anim, 1);
     gobjSetMidProc((s32)arg0, battleGroundTechApproachStart);
     gobjCollectDobjs(t1);
-    func_80011198((s32)D_8008DA88, (s32)p1);
+    motionResetBlend((s32)gProcDobjs, (s32)p1);
     gobjCollectDobjs(arg0);
     gobjSetMidProc((s32)t1, battleGroundTechVictimWait);
 }

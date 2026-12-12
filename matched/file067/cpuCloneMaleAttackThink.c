@@ -5,7 +5,7 @@ typedef struct cpuCloneMaleAttackThink_G {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuCloneMaleAttackThink_G;
-extern cpuCloneMaleAttackThink_G D_801BBBF0;
+extern cpuCloneMaleAttackThink_G gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -57,10 +57,10 @@ struct cpuCloneMaleAttackThink_Bits {
     u32 a : 2;
     u32 rest : 19;
 };
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038DA54[];
-#define g (&D_801BBBF0)
+#define g (&gGameWork)
 void cpuCloneMaleAttackThink(struct cpuCloneMaleAttackThink_Struct *arg0, s32 arg1) {
     cpuCloneMaleChooseAttack_StructB *a1;
     cpuCloneMaleChooseAttack_StructC *a3;
@@ -79,14 +79,14 @@ void cpuCloneMaleAttackThink(struct cpuCloneMaleAttackThink_Struct *arg0, s32 ar
     if (g->unk1031 == 7) {
         arg0->unkAC = D_8038DA54;
         arg0->unkB0 = D_8038DA54;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if ((a1->v2 < (a1->v0 / 5)) && !(arg0->unk9A & 0x20) && (arg0->unkA0 != 0)) {
         cpuCloneMaleChooseAttack((cpuCloneMaleChooseAttack_StructA *)arg0, a1, a3);
         return;
     }
-    if (func_8022AB58(arg0, a1, g) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, g) != 0) {
         arg0->unk91 = 0;
         cpuCloneMaleChooseAttack((cpuCloneMaleChooseAttack_StructA *)arg0, a1, a3);
         return;

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
     u16 unk30;
@@ -15,9 +15,9 @@ typedef struct camShakeUpdate_Struct {
     f32 unk1148;
     f32 unk114C;
 } camShakeUpdate_Struct;
-#define G ((camShakeUpdate_Struct *)D_801BBBF0)
+#define G ((camShakeUpdate_Struct *)gGameWork)
 
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 
 void camShakeUpdate(void) {
     s32 v;
@@ -29,7 +29,7 @@ void camShakeUpdate(void) {
             if (v >= 8) {
                 v = 7;
             }
-            func_801518D4(0, v, 8);
+            rumblePlay(0, v, 8);
         }
         if (G->unk1138 != 0) {
             if (--G->unk1138 == 0) {

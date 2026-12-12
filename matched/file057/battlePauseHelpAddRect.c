@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern u8 D_80389AD8[];
-extern void func_80146088(void *, void *, s8 *);
+extern void dobjCreateCount(void *, void *, s8 *);
 
 struct battlePauseHelpAddRect_Struct {
     s16 s1C; s16 s1E; s16 s20; s16 s22; u8 b24; u8 b25; u8 b26; u8 b27;
@@ -27,5 +27,5 @@ void *a0; s8 *a1; s16 a2; s16 a3; s16 a4; s16 a5; u8 a6; u8 a7; u8 a8; u8 a9; u1
     s.s2C = 0xB;
     s.s2E = a10;
     *(void **)(D_80389AD8 + 0xC) = &s;
-    func_80146088(a0, D_80389AD8, a1);
+    dobjCreateCount(a0, D_80389AD8, a1);
 }

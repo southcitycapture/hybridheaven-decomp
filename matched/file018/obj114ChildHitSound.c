@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 D_8025C7E8;
 
 typedef struct obj114ChildHitSound_Struct {
@@ -16,16 +16,16 @@ void obj114ChildHitSound(obj114ChildHitSound_Struct *arg0) {
         if (arg0->unk98 != 3) return;
         goto case3a;
 case0a:
-        func_80020744(0x5CC);
+        sndPlay2(0x5CC);
         return;
 case1a:
-        func_80020744(0x5CD);
+        sndPlay2(0x5CD);
         return;
 case2a:
-        func_80020744(0x5CE);
+        sndPlay2(0x5CE);
         return;
 case3a:
-        func_80020744(0x5CF);
+        sndPlay2(0x5CF);
         return;
     } else {
         if (arg0->unk98 == 0) goto case0b;
@@ -34,16 +34,16 @@ case3a:
         if (arg0->unk98 != 3) return;
         goto case3b;
 case0b:
-        func_80020744(0x577);
+        sndPlay2(0x577);
         return;
 case1b:
-        func_80020744(0x578);
+        sndPlay2(0x578);
         return;
 case2b:
-        func_80020744(0x579);
+        sndPlay2(0x579);
         return;
 case3b:
-        func_80020744(0x57A);
+        sndPlay2(0x57A);
         return;
     }
 }

@@ -17,7 +17,7 @@ void hudHpInit(s32 arg0, s32 arg1) {
         gobjDestroy(arg0);
         return;
     }
-    func_801FBB20();
+    hudHpShow();
     D_802170F4 = 0;
     a = (u32)gPlayerParams[1];
     D_8021B0E0 = a;

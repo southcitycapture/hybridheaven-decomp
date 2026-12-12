@@ -39,40 +39,40 @@ typedef struct func_802408F0_StructA {
 } func_802408F0_StructA;
 
 extern void gobjSetMidProc(void *, void *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *, s32);
-extern void func_80126EAC(void *, s32);
-extern s32 func_80126CC0(void *, void *);
-extern void func_8001F74C();
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objCommonDestruct(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern void gobjSetPausable();
 extern void obj025Main();
-extern u8 D_80164F40[];
-extern u8 D_801BBBF0[];
+extern u8 gSdataModelDobjDesc[];
+extern u8 gGameWork[];
 extern s32 resSegToAddr();
-extern s32 func_8000C3B0(void *);
-extern void func_8012C784(void *, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
 extern func_802408F0_StructE *gKindTable[];
 
 void func_802408F0(func_802408F0_StructA *arg0, func_802408F0_StructD **arg1) {
     func_802408F0_StructE *temp;
 
-    func_8001F74C();
-    if (func_80126CC0(arg0, &func_80126EAC) != 0) {
-        func_80005F6C(arg0, &D_80164F40);
+    gobjSetPausable();
+    if (objStructStart(arg0, &objCommonDestruct) != 0) {
+        dobjCreateWrapper(arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
-        func_8012C784(arg0, 0, ((u32) arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjFromPlacement(arg0, 0);
+        objSetDobjOwnKindModel(arg0, 0, ((u32) arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-        (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-        (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-        (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = gGameWork[0xF32];
+        (*arg1)->unk30->unk4D = gGameWork[0xF33];
+        (*arg1)->unk30->unk4E = gGameWork[0xF34];
+        (*arg1)->unk30->unk4F = gGameWork[0xF35];
         (*arg1)->unk30->unk18 = 1.0f;
         (*arg1)->unk30->unk1C = 1.0f;
         (*arg1)->unk30->unk20 = 1.0f;
         temp = gKindTable[arg0->unk36];
-        arg0->unk74 = resSegToAddr(*temp->unk0, temp->unk4[((u32) arg0->unk38->unk10 >> 8) & 0xFF], D_801BBBF0);
+        arg0->unk74 = resSegToAddr(*temp->unk0, temp->unk4[((u32) arg0->unk38->unk10 >> 8) & 0xFF], gGameWork);
         arg0->unk2C = 0xC00;
         gobjSetMidProc(arg0, &obj025Main);
     }
@@ -81,9 +81,9 @@ void func_802408F0(func_802408F0_StructA *arg0, func_802408F0_StructD **arg1) {
 
 #define obj025MoveAway obj025MoveAway__obj025Main
 #define obj025CamMove obj025CamMove__obj025Main
-extern void func_80020744(s32);
-extern s32 func_801268F4(s32);
-extern s32 func_80133A24(s32);
+extern void sndPlay2(s32);
+extern s32 camRequestOperation1(s32);
+extern s32 evtFlagTest(s32);
 
 typedef struct obj025Main_StructB {
     u8 pad0[0x10];
@@ -103,18 +103,18 @@ extern void obj025MoveAway();
 extern void obj025CamMove();
 
 void obj025Main(obj025Main_StructA *arg0, s32 arg1) {
-    *(f32 *) (D_801BBBF0 + 0x390) = 0.0f;
-    *(f32 *) (D_801BBBF0 + 0x394) = 0.0f;
-    *(f32 *) (D_801BBBF0 + 0x398) = 0.0f;
+    *(f32 *) (gGameWork + 0x390) = 0.0f;
+    *(f32 *) (gGameWork + 0x394) = 0.0f;
+    *(f32 *) (gGameWork + 0x398) = 0.0f;
     if ((arg0->unk38->unk10 >> 0x18) == 0) {
-        if (func_80133A24(0x50) != 0) {
+        if (evtFlagTest(0x50) != 0) {
             gobjSetMidProc(arg0, obj025CamMove);
             arg0->unk2C = 0xC60;
             arg0->unk3E = 0;
-            func_801268F4(0);
+            camRequestOperation1(0);
         }
-    } else if (func_80133A24(0x4F) != 0) {
-        func_80020744(0x144);
+    } else if (evtFlagTest(0x4F) != 0) {
+        sndPlay2(0x144);
         gobjSetMidProc(arg0, obj025MoveAway);
         arg0->unk2C = 0xC20;
     }
@@ -144,19 +144,19 @@ typedef struct obj025MoveAway_StructA {
 } obj025MoveAway_StructA;
 
 extern void obj025Hidden(s32 arg0, s32 arg1);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
 
 void obj025MoveAway(obj025MoveAway_StructA *arg0, s32 arg1) {
-    if (func_8012AAE8(arg0, -4e+02f, -141.0f, -2.9e+02f, 0.5f) != 0) {
-        *(f32 *) &D_801BBBF0[0x390] = arg0->unk40;
-        *(f32 *) &D_801BBBF0[0x394] = arg0->unk44;
-        *(f32 *) &D_801BBBF0[0x398] = arg0->unk48;
+    if (objSetVelToPoint(arg0, -4e+02f, -141.0f, -2.9e+02f, 0.5f) != 0) {
+        *(f32 *) &gGameWork[0x390] = arg0->unk40;
+        *(f32 *) &gGameWork[0x394] = arg0->unk44;
+        *(f32 *) &gGameWork[0x398] = arg0->unk48;
         return;
     }
-    func_80020744(0x6AF);
-    *(f32 *) &D_801BBBF0[0x390] = 0.0f;
-    *(f32 *) &D_801BBBF0[0x394] = 0.0f;
-    *(f32 *) &D_801BBBF0[0x398] = 0.0f;
+    sndPlay2(0x6AF);
+    *(f32 *) &gGameWork[0x390] = 0.0f;
+    *(f32 *) &gGameWork[0x394] = 0.0f;
+    *(f32 *) &gGameWork[0x398] = 0.0f;
     arg0->unk24->unk30->unk8 = -4000.0f;
     gobjSetMidProc(arg0, &obj025Hidden);
 }
@@ -182,15 +182,15 @@ typedef struct obj025CamMove_Struct {
     u8 unk3E;
 } obj025CamMove_Struct;
 
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s16 D_801BBD84;
 extern u8 D_8024A240[];
 
 void obj025CamMove(obj025CamMove_Struct *arg0, s32 arg1) {
-    if (func_8011AAF4(D_8024A240, 0x87, arg0, 0, 2, 4.0f, (-413.0f), -54.0f, -250.0f, 4.0f, -380.0f, -90.0f, (-311.0f), 0.0f, 35.0f, -1, -1) == 0) {
+    if (camera_changeEX(D_8024A240, 0x87, arg0, 0, 2, 4.0f, (-413.0f), -54.0f, -250.0f, 4.0f, -380.0f, -90.0f, (-311.0f), 0.0f, 35.0f, -1, -1) == 0) {
         arg0->unk3E = 0xA;
         D_801BBD84 = 2;
-        func_80020744(0x145);
+        sndPlay2(0x145);
         gobjSetMidProc(arg0, &obj025Idle);
     }
 }

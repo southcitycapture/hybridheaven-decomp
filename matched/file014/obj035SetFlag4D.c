@@ -32,9 +32,9 @@ struct obj035SetFlag4D_Obj {
 
 
 extern f32 D_8024AB20;
-extern void func_80133980(s32);
-extern s32 func_801268F4(s32);
-extern void func_801FBB30();
+extern void evtFlagSet(s32);
+extern s32 camRequestOperation1(s32);
+extern void hudHpHide();
 extern void obj035CamLine519();
 
 void obj035SetFlag4D(struct obj035SetFlag4D_Obj *arg0, s32 arg1)
@@ -49,15 +49,15 @@ void obj035SetFlag4D(struct obj035SetFlag4D_Obj *arg0, s32 arg1)
   if (temp_v0 == 0)
   {
     arg0->unkA2 = arg0->unkA2 + 1;
-    func_80133980(0x4D);
+    evtFlagSet(0x4D);
     arg0->unk24->unk2C->unk4 = 204.0f;
     arg0->unk24->unk2C->unk8 = 50.0f;
     arg0->unk24->unk2C->unkC = (-267.0f);
     arg0->unk24->unk2C->unk12 = 0xDA3;
     arg0->unk3E = 0xA;
-    func_801268F4(0);
+    camRequestOperation1(0);
     sp24->unk78 = 1;
-    func_801FBB30();
+    hudHpHide();
     gobjSetMidProc(arg0, obj035CamLine519);
   }
 }

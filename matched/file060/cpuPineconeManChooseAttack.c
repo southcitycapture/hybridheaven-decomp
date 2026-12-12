@@ -26,7 +26,7 @@ struct cpuPineconeManChooseAttack_Arg2 {
     u8 unk388;
 };
 
-void func_802294BC(void *);
+void battleCpuPickCommand8Tech(void *);
 void battleCpuPickTechnique(void *, void *, s32);
 s32 battleRand(s32);
 
@@ -36,7 +36,7 @@ void cpuPineconeManChooseAttack(struct cpuPineconeManChooseAttack_Arg0 *arg0, st
   temp_v0 = arg2->unk30;
   if ((((((u32) (temp_v0 << 0xB)) >> 0x1E) != 0) || ((((u32) (temp_v0 * 8)) >> 0x1C) == 2)) && (((s32) arg2->unk2D1) >= 5))
   {
-    func_802294BC(arg1);
+    battleCpuPickCommand8Tech(arg1);
     arg0->unk9A = (s16) (arg0->unk9A | 8);
   }
   else

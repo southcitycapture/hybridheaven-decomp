@@ -27,8 +27,8 @@ typedef struct efKind40Init_StructA {
     u8 pad64[0x30];
     u8 unk94;
 } efKind40Init_StructA;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 #define D_801E3678 0.2
 #define D_801E3680 0.6
 #define D_801E3688 255.0
@@ -62,8 +62,8 @@ void efKind40Init(efKind40Init_StructA *arg0, efKind40Init_StructC **arg1) {
                     e = e - 2.0;
                 }
                 sc = (f32)(e * 0.2 + 1.0);
-                o->unk4 += sc * func_8001EAD0(ang);
-                o->unkC += sc * func_8001EB64(ang);
+                o->unk4 += sc * mathSinTbl13(ang);
+                o->unkC += sc * mathCosTbl13(ang);
                 t2 = (f32)((f64)(arg0->unk60 * sc) * 0.6);
                 o->unk12 = j << 8;
                 o->unk12 = o->unk12 & 0x1FFF;

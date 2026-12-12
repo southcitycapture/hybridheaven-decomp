@@ -7,8 +7,8 @@ struct obj072StartScript_Struct {
     u8 pad2[0x10A0 - 0x108C];
     s32 unk10A0;
 };
-extern struct obj072StartScript_Struct D_801BBBF0;
-typedef struct func_802409B4_Globals {
+extern struct obj072StartScript_Struct gGameWork;
+typedef struct obj071Main_Globals {
     u8 pad0[0x40];
     s32 unk40;
     s32 unk44;
@@ -25,13 +25,13 @@ typedef struct func_802409B4_Globals {
     u8 pad6[0x1100 - 0x10D4];
     s32 unk1100;
     s32 unk1104;
-} func_802409B4_Globals;
-#define G ((func_802409B4_Globals *)&D_801BBBF0)
-extern void func_8001F74C();
-extern void func_8012E5B0(void *, s32);
-extern void func_8012E6BC(void *, s32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern s32 func_80203830(void *, s32);
+} obj071Main_Globals;
+#define G ((obj071Main_Globals *)&gGameWork)
+extern void gobjSetPausable();
+extern void humanoidPre(void *, s32);
+extern void humanoidAft(void *, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern s32 kugutuScriptInit(void *, s32);
 void obj069ScriptBegin(s32 arg0, s32 arg1);
 
 typedef struct obj069Main_Struct {
@@ -45,11 +45,11 @@ typedef struct obj069Main_Struct {
 extern u8 D_802545D0[];
 
 void obj069Main(obj069Main_Struct *arg0, s32 arg1) {
-    func_8001F74C();
-    func_80203830((s32)arg0, D_802545D0);
-    arg0->unk18 = func_8012E5B0;
-    arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj069ScriptBegin);
+    gobjSetPausable();
+    kugutuScriptInit((s32)arg0, D_802545D0);
+    arg0->unk18 = humanoidPre;
+    arg0->unk20 = humanoidAft;
+    modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj069ScriptBegin);
     G->unk1088 = (s32)arg0;
     G->unk10A0 = G->unk40;
 }

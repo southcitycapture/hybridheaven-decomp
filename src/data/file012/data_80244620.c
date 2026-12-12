@@ -5,10 +5,10 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern void battleCpuClearPad();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuVsP1AttackThinkInit();
 extern void cpuVsP1MoveInit();
-extern void func_8022B394();
-extern void func_8022B4A4();
 extern void func_80240F44();
 extern void obj177Init();
 extern void obj178Init();
@@ -1744,8 +1744,8 @@ u32 D_80248E78[0x24] = {
     (u32)D_80000000, 0x00000000, (u32)obj179Init, 0x00000000,
     0x00000000, (u32)D_80000000, 0x00000000, (u32)obj180Init,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)battleCpuClearPad, (u32)cpuVsP1MoveInit, (u32)func_8022B394, 0x00000000,
-    (u32)D_80000000, 0x00000000, (u32)cpuVsP1AttackThinkInit, (u32)func_8022B4A4,
+    (u32)battleCpuClearPad, (u32)cpuVsP1MoveInit, (u32)battleCpuMoveCountFrames, 0x00000000,
+    (u32)D_80000000, 0x00000000, (u32)cpuVsP1AttackThinkInit, (u32)battleCpuThinkAft,
 };
 
 char D_80248F08[0xC] = "%&')*,/34";

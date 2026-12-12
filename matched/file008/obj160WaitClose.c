@@ -13,14 +13,14 @@ typedef struct obj160WaitClose_Struct {
     s16 unk90;
 } obj160WaitClose_Struct;
 
-extern s32 func_80133A24(u32);
+extern s32 evtFlagTest(u32);
 extern void obj160SlideClose();
 
 void obj160WaitClose(void *arg0, void *arg1) {
     obj160WaitClose_Struct *s;
 
     s = arg0;
-    if (func_80133A24(s->unk38->unk14 >> 16) == 0) {
+    if (evtFlagTest(s->unk38->unk14 >> 16) == 0) {
         s->unk90 = (s16) ((s->unk38->unk10 >> 16) & 0xFF);
         gobjSetMidProc(s, obj160SlideClose);
     }

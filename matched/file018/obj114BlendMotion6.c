@@ -6,8 +6,8 @@ typedef struct obj114BlendMotion16_StructGlobal {
 } obj114BlendMotion16_StructGlobal;
 extern struct obj114BlendMotion16_StructGlobal D_80258F48;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 motionPlay();
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -80,10 +80,10 @@ void obj114BlendMotion6(obj114BlendMotion6_Struct *arg0, s32 arg1) {
     if (obj114FightUpdate(arg0) != 0) {
         return;
     }
-    if (func_8012CE9C(arg1, sp24, D_80258F48, 0xA) != 0) {
+    if (objMotionStep(arg1, sp24, D_80258F48, 0xA) != 0) {
         return;
     }
-    func_80010550(arg1, sp24);
+    motionPlay(arg1, sp24);
     D_8012A7F4(arg0, 0.0f, 350.0f, 0x100);
     n = arg0->unk24->unk2C;
     x = n->unk4;

@@ -5,7 +5,7 @@
  * show what it is. Unknown bytes stay pad/unkXX. The snippets do not use these types yet: they document the layouts
  * the names rest on, and a later pass can apply them through reconcile.
  *
- * Game work gGameWork (D_801BBBF0, Konami's "gw"), field-side offsets (battle-side offsets: include/battle.h):
+ * Game work gGameWork (gGameWork, Konami's "gw"), field-side offsets (battle-side offsets: include/battle.h):
  *   +0x002  u16  stateMask: placements spawn only when their stateMask matches (roomSpawnPlacementGroupList);
  *                plReturnFromBattle copies the pending mask +0x3A2 into it
  *   +0x004  s16  stage/room number: baseLoadStage picks the area overlay from it; roomRunScript(gw + 4)
@@ -32,7 +32,7 @@
  *   +0xF20..+0xF35  room lights and fog: ambient, light 1/2 colour and direction, fog colour
  *                   (roomRunScript ops 4-9, roomLightMain)
  *   +0x112C  camera shake (camShakeStart / camShakeUpdate)
- * The labels stay until D_801BBBF0 gets its struct (it is used by almost every overlay). */
+ * The labels stay until gGameWork gets its struct (it is used by almost every overlay). */
 
 /* gRoomTable[room] points at one of these, in the area overlay. */
 typedef struct RoomDesc {

@@ -8,7 +8,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
     /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
@@ -19,7 +19,7 @@ typedef struct T_cam_fix_init1_a0 { /* size >= 0xB4; compacted: the 1 of 45 fiel
     /* 0x024 */ struct T_dobjListFadeAlpha_a0 *unk24; /* 23 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_cam_fix_init1_a0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 14 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x1D];
     /* 0x01D */ u8 unk1D; /* 13 uses */
     /* 0x01E */ u8 pad1E[0xC];
@@ -45,14 +45,14 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields
     /* 0x183 */ u8 pad183[0xD6D];
     /* 0xEF0 */ u16 unkEF0; /* 297 uses */
     /* 0xEF2 */ u8 padEF2[0x262];
-} T_D_801BBBF0;
+} T_gGameWork;
 extern void gobjSetMidProc(s32, void *);
 void baseWaitFadeIn(s32 arg0, s32 arg1);
 extern void baseMain();
 
 
 extern u8 B_801BBBF0[];
-#define S ((T_D_801BBBF0 *)B_801BBBF0)
+#define S ((T_gGameWork *)B_801BBBF0)
 extern u8 demoGetNextMode();
 extern void demoSetMode(u8, s32);
 extern void itemObjRestoreRoom();
@@ -78,7 +78,7 @@ void baseSetPlayerTask(s32 arg0, s32 arg1) {
             }
             itemObjRestoreRoom();
 #undef S
-#define S ((T_D_801BBBF0 *)&D_801BBBF0)
+#define S ((T_gGameWork *)&gGameWork)
             S->unkE4 = S->unk54;
             S->unkE8 = S->unkE4->unk24;
             if (roomStartEntryFade(arg0) != 0) {

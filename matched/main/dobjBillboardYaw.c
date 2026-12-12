@@ -24,7 +24,7 @@ typedef struct dobjBillboardYaw_StructC {
     f32 unk44;
 } dobjBillboardYaw_StructC;
 
-s32 func_8001EF38(f32, f32);
+s32 mathAtan2Tbl13(f32, f32);
 extern void *D_80089460;
 
 void dobjBillboardYaw(dobjBillboardYaw_Struct *arg0)
@@ -44,6 +44,6 @@ void dobjBillboardYaw(dobjBillboardYaw_Struct *arg0)
   }
   temp_v0_2 = ((dobjBillboardYaw_StructB *) D_80089460)->unk2C;
   sp1C = var_v1;
-  ((dobjBillboardYaw_Struct *) sp1C)->unk12 = (s16) ((((short) func_8001EF38(temp_v0_2->unk3C - temp_v0_2->unk30, temp_v0_2->unk44 - temp_v0_2->unk38)) + 0x1000) & 0x1FFF);
+  ((dobjBillboardYaw_Struct *) sp1C)->unk12 = (s16) ((((short) mathAtan2Tbl13(temp_v0_2->unk3C - temp_v0_2->unk30, temp_v0_2->unk44 - temp_v0_2->unk38)) + 0x1000) & 0x1FFF);
   ((dobjBillboardYaw_Struct *) sp1C)->unk10 = 0;
 }

@@ -45,21 +45,21 @@ typedef struct obj155ScriptRun_Glob {
     s32 unk1060;
 } obj155ScriptRun_Glob;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
-extern void func_8001E978(s32, u8, u8, u8, u16, u16, u8, u8);
-extern void func_80020744(s32 arg0);
-extern s32 func_801268F4(s32);
+extern void fadeStart(s32, u8, u8, u8, u16, u16, u8, u8);
+extern void sndPlay2(s32 arg0);
+extern s32 camRequestOperation1(s32);
 extern u16 randInt(s32 arg0, void *arg1, void *arg2);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_80133980(s32);
-extern s32 func_80133A24(s32);
-extern void *func_801505AC(s32);
-extern s32 func_80203830(void *, s32);
-extern s32 func_802039B0();
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern void evtFlagSet(s32);
+extern s32 evtFlagTest(s32);
+extern void *doorGetByIndex(s32);
+extern s32 kugutuScriptInit(void *, s32);
+extern s32 kugutuScriptRun();
 extern void obj154Main(u64 arg0);
 extern void obj154ScriptRun();
 extern void obj155Main();
@@ -73,7 +73,7 @@ extern void obj158Main();
 extern void obj158Fall();
 extern void obj157Main(u8 *arg0, void **arg1);
 extern void obj157ScaleByCButtons();
-extern void func_802428B8();
+extern void obj159Main();
 extern void obj159FlashDown(void *arg0, void *arg1);
 typedef struct obj131StartScript_Struct {
     u8 pad0[0x40];
@@ -85,11 +85,11 @@ typedef struct obj131StartScript_Struct {
     u8 pad3[0x1104 - 0x10A4];
     s32 unk1104;
 } obj131StartScript_Struct;
-extern obj131StartScript_Struct D_801BBBF0;
+extern obj131StartScript_Struct gGameWork;
 extern s32 D_801BCCF0;
 extern u8 D_8024FDC0[];
 extern u8 D_80250054[];
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF38[];
 extern u8 D_80250310[];
 extern u16 D_80089474[];
@@ -98,9 +98,9 @@ extern u16 D_80089474[];
 
 
 void obj154ScriptFadeOut(void) {
-    *(s16 *)((u8 *)&D_801BBBF0 + 2) = 2;
-    func_80020744(7);
-    func_8001E978(D_801BCCF0, 0, 0, 0, 0xF, 0, 1, 0);
+    *(s16 *)((u8 *)&gGameWork + 2) = 2;
+    sndPlay2(7);
+    fadeStart(D_801BCCF0, 0, 0, 0, 0xF, 0, 1, 0);
 }
 
 
@@ -136,17 +136,17 @@ void obj154Init(s32 arg0, s32 arg1) {
     f32 dy;
     f32 dz;
 
-    if (((obj154Init_StructGlob *)&D_801BBBF0)->unkDC->unk63 != 0) {
-        v = ((obj154Init_StructGlob *)&D_801BBBF0)->unkE0->unk2C;
+    if (((obj154Init_StructGlob *)&gGameWork)->unkDC->unk63 != 0) {
+        v = ((obj154Init_StructGlob *)&gGameWork)->unkE0->unk2C;
         dy = 193.0f - v->unk4;
         dx = (-619.0f) - v->unk8;
         dz = -25.0f - v->unkC;
         if (!((dy * dy + dx * dx + dz * dz) > 900.0f)) {
-            func_801268F4(0);
-            func_80203830(arg0, D_8024FDC0);
-            ((obj154Init_StructGlob *)&D_801BBBF0)->unk1100 = arg0;
-            ((obj154Init_StructGlob *)&D_801BBBF0)->unk10A0 = (s32) ((obj154Init_StructGlob *)&D_801BBBF0)->unk40;
-            r = func_801505AC(0);
+            camRequestOperation1(0);
+            kugutuScriptInit(arg0, D_8024FDC0);
+            ((obj154Init_StructGlob *)&gGameWork)->unk1100 = arg0;
+            ((obj154Init_StructGlob *)&gGameWork)->unk10A0 = (s32) ((obj154Init_StructGlob *)&gGameWork)->unk40;
+            r = doorGetByIndex(0);
             r->unk24->unk22 = 0;
             r->unk74 = 0;
             gobjSetMidProc(arg0, &obj154Main);
@@ -156,9 +156,9 @@ void obj154Init(s32 arg0, s32 arg1) {
 
 
 
-extern s32 func_8020394C();
+extern s32 kugutuActorsReady();
 void obj154Main(u64 arg0) {
-    if (func_8020394C(arg0) != 0) {
+    if (kugutuActorsReady(arg0) != 0) {
         gobjSetMidProc(*(s32 *)&arg0, &obj154ScriptRun);
     }
 }
@@ -195,23 +195,23 @@ typedef struct obj154ScriptRun_Glob {
 
 void obj154ScriptRun(void) {
 
-    ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk104C = (s32) (((obj154ScriptRun_Glob *) &D_801BBBF0)->unkE8->unk2C->unk30 * 1000.0f);
-    ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk1050 = (s32) (((obj154ScriptRun_Glob *) &D_801BBBF0)->unkE8->unk2C->unk34 * 1000.0f);
-    ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk1054 = (s32) (((obj154ScriptRun_Glob *) &D_801BBBF0)->unkE8->unk2C->unk38 * 1000.0f);
-    ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk1058 = (s32) (((obj154ScriptRun_Glob *) &D_801BBBF0)->unkE8->unk2C->unk3C * 1000.0f);
-    ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk105C = (s32) (((obj154ScriptRun_Glob *) &D_801BBBF0)->unkE8->unk2C->unk40 * 1000.0f);
-    ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk1060 = (s32) (((obj154ScriptRun_Glob *) &D_801BBBF0)->unkE8->unk2C->unk44 * 1000.0f);
-    if (func_802039B0() != 0) {
-        ((obj154ScriptRun_Glob *) &D_801BBBF0)->unk2 = 2;
-        func_8012FE50(0x10, 0x60, 1, 6, 2);
+    ((obj154ScriptRun_Glob *) &gGameWork)->unk104C = (s32) (((obj154ScriptRun_Glob *) &gGameWork)->unkE8->unk2C->unk30 * 1000.0f);
+    ((obj154ScriptRun_Glob *) &gGameWork)->unk1050 = (s32) (((obj154ScriptRun_Glob *) &gGameWork)->unkE8->unk2C->unk34 * 1000.0f);
+    ((obj154ScriptRun_Glob *) &gGameWork)->unk1054 = (s32) (((obj154ScriptRun_Glob *) &gGameWork)->unkE8->unk2C->unk38 * 1000.0f);
+    ((obj154ScriptRun_Glob *) &gGameWork)->unk1058 = (s32) (((obj154ScriptRun_Glob *) &gGameWork)->unkE8->unk2C->unk3C * 1000.0f);
+    ((obj154ScriptRun_Glob *) &gGameWork)->unk105C = (s32) (((obj154ScriptRun_Glob *) &gGameWork)->unkE8->unk2C->unk40 * 1000.0f);
+    ((obj154ScriptRun_Glob *) &gGameWork)->unk1060 = (s32) (((obj154ScriptRun_Glob *) &gGameWork)->unkE8->unk2C->unk44 * 1000.0f);
+    if (kugutuScriptRun() != 0) {
+        ((obj154ScriptRun_Glob *) &gGameWork)->unk2 = 2;
+        roomRequestChange(0x10, 0x60, 1, 6, 2);
     }
 }
 
 
 
 void obj155ScriptFadeOut(void) {
-    func_80020744(7);
-    func_8001E978(D_801BCCF0, 0, 0, 0, 0xF, 0, 1, 0);
+    sndPlay2(7);
+    fadeStart(D_801BCCF0, 0, 0, 0, 0xF, 0, 1, 0);
 }
 
 
@@ -240,16 +240,16 @@ void obj155Init(s32 arg0, s32 arg1) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    if (*(u8 *)((u8 *) ((obj155Init_Struct *) &D_801BBBF0)->unkDC + 0x63) != 0) {
-        temp_v0 = *(void **)((u8 *) ((obj155Init_Struct *) &D_801BBBF0)->unkE0 + 0x2C);
+    if (*(u8 *)((u8 *) ((obj155Init_Struct *) &gGameWork)->unkDC + 0x63) != 0) {
+        temp_v0 = *(void **)((u8 *) ((obj155Init_Struct *) &gGameWork)->unkE0 + 0x2C);
         temp_fv0 = -52.0f - temp_v0->unk4;
         temp_fv1 = (-329.0f) - temp_v0->unk8;
         temp_fa0 = (281.0f) - temp_v0->unkC;
         if (!(((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0)) > 900.0f)) {
-            func_801268F4(0);
-            func_80203830(arg0, D_80250054);
-            ((obj155Init_Struct *) &D_801BBBF0)->unk1100 = arg0;
-            ((obj155Init_Struct *) &D_801BBBF0)->unk10A0 = ((obj155Init_Struct *) &D_801BBBF0)->unk40;
+            camRequestOperation1(0);
+            kugutuScriptInit(arg0, D_80250054);
+            ((obj155Init_Struct *) &gGameWork)->unk1100 = arg0;
+            ((obj155Init_Struct *) &gGameWork)->unk10A0 = ((obj155Init_Struct *) &gGameWork)->unk40;
             gobjSetMidProc((void *) arg0, (void *) obj155Main);
         }
     }
@@ -257,9 +257,9 @@ void obj155Init(s32 arg0, s32 arg1) {
 
 
 
-extern s32 func_8020394C();
+extern s32 kugutuActorsReady();
 void obj155Main(u64 arg0) {
-    if (func_8020394C(arg0) != 0) {
+    if (kugutuActorsReady(arg0) != 0) {
         gobjSetMidProc(*(s32 *)&arg0, &obj155ScriptRun);
     }
 }
@@ -269,7 +269,7 @@ void obj155Main(u64 arg0) {
 
 
 void obj155ScriptRun(void) {
-    obj155ScriptRun_Glob *g = (obj155ScriptRun_Glob *) &D_801BBBF0;
+    obj155ScriptRun_Glob *g = (obj155ScriptRun_Glob *) &gGameWork;
 
     g->unk104C = (s32) (g->unkE8->unk2C->unk30 * 1000.0f);
     g->unk1050 = (s32) (g->unkE8->unk2C->unk34 * 1000.0f);
@@ -277,8 +277,8 @@ void obj155ScriptRun(void) {
     g->unk1058 = (s32) (g->unkE8->unk2C->unk3C * 1000.0f);
     g->unk105C = (s32) (g->unkE8->unk2C->unk40 * 1000.0f);
     g->unk1060 = (s32) (g->unkE8->unk2C->unk44 * 1000.0f);
-    if (func_802039B0() != 0) {
-        func_8012FE50(0x10, 0x61, 1, 6, 2);
+    if (kugutuScriptRun() != 0) {
+        roomRequestChange(0x10, 0x61, 1, 6, 2);
     }
 }
 
@@ -308,16 +308,16 @@ void obj156Init(s32 arg0, void **arg1) {
     f32 temp_fv0;
     obj156Init_Inner *temp_v0;
 
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
     dobjSetPriority(*arg1, 0x80000C00);
     ((obj156Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
     ((obj156Init_Outer *) *arg1)->unk30->unk24 = 0x400;
-    ((obj156Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &D_801BBBF0)[0xF32];
-    ((obj156Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &D_801BBBF0)[0xF33];
-    ((obj156Init_Outer *) *arg1)->unk30->unk4E = ((u8 *) &D_801BBBF0)[0xF34];
-    ((obj156Init_Outer *) *arg1)->unk30->unk4F = ((u8 *) &D_801BBBF0)[0xF35];
-    func_8012C89C(arg0, 0, 0x52D, 1);
+    ((obj156Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
+    ((obj156Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
+    ((obj156Init_Outer *) *arg1)->unk30->unk4E = ((u8 *) &gGameWork)[0xF34];
+    ((obj156Init_Outer *) *arg1)->unk30->unk4F = ((u8 *) &gGameWork)[0xF35];
+    objSetDobjKindModel(arg0, 0, 0x52D, 1);
     ((obj156Init_Outer *) *arg1)->unk30->unk20 = 1.0f;
     temp_v0 = ((obj156Init_Outer *) *arg1)->unk30;
     temp_fv0 = temp_v0->unk20;
@@ -329,7 +329,7 @@ void obj156Init(s32 arg0, void **arg1) {
 
 
 void obj156Main(s32 arg0, s32 arg1) {
-    if (func_80133A24(493) != 0) {
+    if (evtFlagTest(493) != 0) {
         gobjSetMidProc(arg0, obj156Rise);
     }
 }
@@ -359,7 +359,7 @@ void obj156Rise(obj156Rise_Struct *arg0, void *arg1) {
     temp_v0->unk8 = temp_v0->unk8 + 1.0f;
     var_fv0 = arg0->unk24->unk30->unk8;
     if (var_fv0 > 210.0f) {
-        func_80133980(0x1EE);
+        evtFlagSet(0x1EE);
         var_fv0 = arg0->unk24->unk30->unk8;
     }
     if (!(var_fv0 < 309.0f)) {
@@ -370,7 +370,7 @@ void obj156Rise(obj156Rise_Struct *arg0, void *arg1) {
 
 
 void obj156WaitFlag1ED(s32 arg0, s32 arg1) {
-    if (func_80133A24(0x1ED) == 0) {
+    if (evtFlagTest(0x1ED) == 0) {
         gobjSetMidProc(arg0, obj156Lower);
     }
 }
@@ -448,19 +448,19 @@ void obj158Init(void *arg0, void **arg1) {
     f32 temp_fv0;
     obj158Init_Inner *temp_v0;
 
-    func_80005F6C((s32) arg0, D_80164F40);
+    dobjCreateWrapper((s32) arg0, gSdataModelDobjDesc);
     gobjCollectDobjs((s32) arg0);
     dobjSetPriority(*arg1, 0x80000C00);
     ((obj158Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
     ((obj158Init_Outer *) *arg1)->unk30->unk24 = 0x400;
-    ((obj158Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &D_801BBBF0)[0xF32];
-    ((obj158Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &D_801BBBF0)[0xF33];
-    ((obj158Init_Outer *) *arg1)->unk30->unk4E = ((u8 *) &D_801BBBF0)[0xF34];
-    ((obj158Init_Outer *) *arg1)->unk30->unk4F = ((u8 *) &D_801BBBF0)[0xF35];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4E = ((u8 *) &gGameWork)[0xF34];
+    ((obj158Init_Outer *) *arg1)->unk30->unk4F = ((u8 *) &gGameWork)[0xF35];
     if (((((obj158Init_Arg0 *) arg0)->unk38->unk10) >> 0x18) != 0) {
-        func_8012C89C((s32) arg0, 0, 0x52E, 3);
+        objSetDobjKindModel((s32) arg0, 0, 0x52E, 3);
     } else {
-        func_8012C89C((s32) arg0, 0, 0x52E, 4);
+        objSetDobjKindModel((s32) arg0, 0, 0x52E, 4);
     }
     ((obj158Init_Outer *) *arg1)->unk30->unk20 = 1.0f;
     temp_v0 = ((obj158Init_Outer *) *arg1)->unk30;
@@ -484,12 +484,12 @@ typedef struct obj158Main_Outer {
 
 void obj158Main(obj158Main_Outer *arg0, void *arg1) {
     if ((arg0->unk38->unk10 >> 0x18) != 0) {
-        if (func_80133A24(0x1EF) == 0) {
+        if (evtFlagTest(0x1EF) == 0) {
             return;
         }
         goto block_4;
     }
-    if (func_80133A24(0x1F0) != 0) {
+    if (evtFlagTest(0x1F0) != 0) {
 block_4:
         gobjSetMidProc(arg0, obj158Fall);
     }
@@ -598,11 +598,11 @@ typedef struct obj157Init_A0 {
 
 
 void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
-    if (func_80133A24(0x1F2) != 0) {
-        func_80005F6C(arg0, D_80164F40);
+    if (evtFlagTest(0x1F2) != 0) {
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 9, 3);
-        func_8012D8C8(arg0, 9, 0, 1.0f, 1, 0);
+        objSetDobjKindModel(arg0, 0, 9, 3);
+        objTexAnimStart(arg0, 9, 0, 1.0f, 1, 0);
         arg1->unk0->unk30->unk24 |= 0x300;
         arg1->unk0->unk30->unk30 = (s32)D_80250310 | 0x40000000;
         arg1->unk0->unk30->unk48 = 0xFF;
@@ -698,26 +698,26 @@ typedef struct obj159Init_StructArg {
 
 void obj159Init(obj159Init_StructArg *arg0, s32 arg1) {
     extern u16 randInt();
-    if ((((obj159Init_StructGlobal *)&D_801BBBF0)->unk4 == 0x5A) || (func_80133A24(0x1F4) != 0)) {
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF22 = 0xA;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF23 = 0xFF;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF24 = 0xC8;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF25 = 0xB4;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF20 = 0;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF21 = 0;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF26 = 0x1F;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF27 = 0x3C;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF28 = 0x48;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF29 = 0x96;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2A = 0x5A;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2B = 0x32;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2C = -0x1F;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2D = -0x7D;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2E = 0x7D;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF35 = 0xC4;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unk2A0 = 1800.0f;
+    if ((((obj159Init_StructGlobal *)&gGameWork)->unk4 == 0x5A) || (evtFlagTest(0x1F4) != 0)) {
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF22 = 0xA;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF23 = 0xFF;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF24 = 0xC8;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF25 = 0xB4;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF20 = 0;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF21 = 0;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF26 = 0x1F;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF27 = 0x3C;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF28 = 0x48;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF29 = 0x96;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2A = 0x5A;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2B = 0x32;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2C = -0x1F;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2D = -0x7D;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2E = 0x7D;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF35 = 0xC4;
+        ((obj159Init_StructGlobal *)&gGameWork)->unk2A0 = 1800.0f;
         arg0->unk90 = randInt(0x32);
-        gobjSetMidProc((s32)arg0, func_802428B8);
+        gobjSetMidProc((s32)arg0, obj159Main);
     }
 }
 
@@ -727,15 +727,15 @@ typedef struct obj159FlashUp_Struct {
 } obj159FlashUp_Struct;
 void obj159FlashUp(obj159FlashUp_Struct *arg0, void *arg1);
 
-struct func_802428B8_Struct {
+struct obj159Main_Struct {
     u8 pad[0x90];
     u16 unk90;
 };
 
 #undef obj159FlashUp
-#define gobjSetMidProc gobjSetMidProc__func_802428B8
-#define obj159FlashUp obj159FlashUp__func_802428B8
-#define obj159FlashUp_Struct obj159FlashUp_Struct__func_802428B8
+#define gobjSetMidProc gobjSetMidProc__obj159Main
+#define obj159FlashUp obj159FlashUp__obj159Main
+#define obj159FlashUp_Struct obj159FlashUp_Struct__obj159Main
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 typedef struct obj159FlashUp_Struct {
     u8 pad0[0x90];
@@ -744,7 +744,7 @@ typedef struct obj159FlashUp_Struct {
 void obj159FlashUp(obj159FlashUp_Struct *arg0, void *arg1);
 
 
-void func_802428B8(obj159FlashUp_Struct *arg0, s32 arg1)
+void obj159Main(obj159FlashUp_Struct *arg0, s32 arg1)
 {
     void (*next)(obj159FlashUp_Struct *, void *) = obj159FlashUp;
     if (arg0->unk90--) {
@@ -761,7 +761,7 @@ void func_802428B8(obj159FlashUp_Struct *arg0, s32 arg1)
 
 
 #undef obj159FlashUp
-#define D_801BBBF0 D_801BBBF0__obj159FlashUp
+#define gGameWork gGameWork__obj159FlashUp
 #define gobjSetMidProc gobjSetMidProc__obj159FlashUp
 #define a10ScriptFadeInClear_Struct a10ScriptFadeInClear_Struct__obj159FlashUp
 #define obj159Init_StructGlobal obj159Init_StructGlobal__obj159FlashUp
@@ -774,7 +774,7 @@ typedef struct a10ScriptFadeInClear_Struct {
     u8 pad2[0x1104 - 0x165];
     s32 unk1104;
 } a10ScriptFadeInClear_Struct;
-extern a10ScriptFadeInClear_Struct D_801BBBF0;
+extern a10ScriptFadeInClear_Struct gGameWork;
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 typedef struct obj159Init_StructGlobal {
     u8 pad0[4];
@@ -808,14 +808,14 @@ typedef struct obj159FlashUp_Struct {
 
 void obj159FlashUp(obj159FlashUp_Struct *arg0, void *arg1)
 {
-    ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF20 += 0x4B;
+    ((obj159Init_StructGlobal *)&gGameWork)->unkF20 += 0x4B;
     if (arg0->unk90--) {
         return;
     }
     arg0->unk90 = 3;
     gobjSetMidProc((s32)arg0, obj159FlashDown);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef a10ScriptFadeInClear_Struct
 #undef obj159Init_StructGlobal
@@ -831,13 +831,13 @@ typedef struct obj159FlashDown_Arg0 {
 void obj159FlashDown(void *arg0, void *arg1) {
     s32 temp_v0;
 
-    ((u8 *) &D_801BBBF0)[0xF20] = (u8) (((u8 *) &D_801BBBF0)[0xF20] - 0x4B);
+    ((u8 *) &gGameWork)[0xF20] = (u8) (((u8 *) &gGameWork)[0xF20] - 0x4B);
     temp_v0 = ((obj159FlashDown_Arg0 *)arg0)->unk90;
     ((obj159FlashDown_Arg0 *)arg0)->unk90 = (u16) (temp_v0 - 1);
     if (temp_v0 == 0) {
-        ((u8 *) &D_801BBBF0)[0xF20] = 0;
-        ((obj159FlashDown_Arg0 *)arg0)->unk90 = randInt(0x32, &D_801BBBF0, arg0);
-        gobjSetMidProc(arg0, func_802428B8);
+        ((u8 *) &gGameWork)[0xF20] = 0;
+        ((obj159FlashDown_Arg0 *)arg0)->unk90 = randInt(0x32, &gGameWork, arg0);
+        gobjSetMidProc(arg0, obj159Main);
     }
 }
 /* hh-placed-function obj155Init */

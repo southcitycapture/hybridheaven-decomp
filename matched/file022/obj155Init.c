@@ -1,5 +1,5 @@
 #include "context.h"
-extern a10ScriptFadeInClear_Struct D_801BBBF0;
+extern a10ScriptFadeInClear_Struct gGameWork;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 
 typedef struct obj155Init_Struct {
@@ -14,8 +14,8 @@ typedef struct obj155Init_Struct {
     s32 unk1100;
 } obj155Init_Struct;
 
-extern s32 func_801268F4(s32);
-extern s32 func_80203830(void *, s32);
+extern s32 camRequestOperation1(s32);
+extern s32 kugutuScriptInit(void *, s32);
 extern void obj155Main();
 extern u8 D_80250054[];
 
@@ -32,16 +32,16 @@ void obj155Init(s32 arg0, s32 arg1) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    if (*(u8 *)((u8 *) ((obj155Init_Struct *) &D_801BBBF0)->unkDC + 0x63) != 0) {
-        temp_v0 = *(void **)((u8 *) ((obj155Init_Struct *) &D_801BBBF0)->unkE0 + 0x2C);
+    if (*(u8 *)((u8 *) ((obj155Init_Struct *) &gGameWork)->unkDC + 0x63) != 0) {
+        temp_v0 = *(void **)((u8 *) ((obj155Init_Struct *) &gGameWork)->unkE0 + 0x2C);
         temp_fv0 = -52.0f - temp_v0->unk4;
         temp_fv1 = (-329.0f) - temp_v0->unk8;
         temp_fa0 = (281.0f) - temp_v0->unkC;
         if (!(((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0)) > 900.0f)) {
-            func_801268F4(0);
-            func_80203830(arg0, D_80250054);
-            ((obj155Init_Struct *) &D_801BBBF0)->unk1100 = arg0;
-            ((obj155Init_Struct *) &D_801BBBF0)->unk10A0 = ((obj155Init_Struct *) &D_801BBBF0)->unk40;
+            camRequestOperation1(0);
+            kugutuScriptInit(arg0, D_80250054);
+            ((obj155Init_Struct *) &gGameWork)->unk1100 = arg0;
+            ((obj155Init_Struct *) &gGameWork)->unk10A0 = ((obj155Init_Struct *) &gGameWork)->unk40;
             gobjSetMidProc((void *) arg0, (void *) obj155Main);
         }
     }

@@ -8,8 +8,8 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern battleMiGoaStandUpWait_StructA D_801BBBF0;
-extern s32 func_80010550(s32, s32, void *);
+extern battleMiGoaStandUpWait_StructA gGameWork;
+extern s32 motionPlay(s32, s32, void *);
 
 typedef struct battleShockwaveMain_StructD {
     u8 pad0[0xDC];
@@ -83,16 +83,16 @@ typedef struct battleShockwaveMain_Actor {
     void *unk5C;
 } battleShockwaveMain_Actor;
 
-#define DB ((battleShockwaveMain_StructD *)&D_801BBBF0)
+#define DB ((battleShockwaveMain_StructD *)&gGameWork)
 
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenDefenceCommand();
 extern s32 gobjCollectDobjs();
-extern u16 func_80011590(u16);
+extern u16 motionScaleFrames(u16);
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void battleDamageMotionSet(void *, void *, u8, s32);
 extern void battleShockwaveEffect(void *, s32);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern void battleFighterEndAction();
 
 void battleShockwaveMain(void *arg0, s32 arg1) {
@@ -106,7 +106,7 @@ void battleShockwaveMain(void *arg0, s32 arg1) {
     battleShockwaveMain_StructS *st2;
     s16 ofs;
     battleShockwaveMain_Sub *sub;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
 
     if (arg0 != DB->unkDC) {
         other = DB->unkDC;
@@ -134,11 +134,11 @@ void battleShockwaveMain(void *arg0, s32 arg1) {
     } else {
         dist = obj->unk58;
     }
-    if (sub->unk4 == func_80011590(sub->unk8 * 3.0f)) {
+    if (sub->unk4 == motionScaleFrames(sub->unk8 * 3.0f)) {
         modelPlayVoiceResetExtra(arg0, arg1, 4);
     }
-    if (sub->unk4 >= func_80011590(sub->unk8 * 3.0f)) {
-        if (func_80011590(sub->unk8 * 13.0f) >= sub->unk4) {
+    if (sub->unk4 >= motionScaleFrames(sub->unk8 * 3.0f)) {
+        if (motionScaleFrames(sub->unk8 * 13.0f) >= sub->unk4) {
             battleShockwaveEffect(arg0, arg1);
         }
     }
@@ -157,12 +157,12 @@ void battleShockwaveMain(void *arg0, s32 arg1) {
             st2->unk320 = ((s16)(inner->unk12 - ang + 0x400) & 0x1FFF) / 2048;
             st2->unk2F8 = 4;
             gobjCollectDobjs(other, ofs, inner);
-            battleDamageMotionSet(other, D_8008DA88, st2->unk320, 1);
+            battleDamageMotionSet(other, gProcDobjs, st2->unk320, 1);
             gobjCollectDobjs(arg0);
             st->b27 = 2;
         }
     }
-    if (func_80010550(arg1, obj) != 0) {
+    if (motionPlay(arg1, obj) != 0) {
         st->b16 = 0;
         gobjSetMidProc((s32)arg0, battleFighterEndAction);
     }

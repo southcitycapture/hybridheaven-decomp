@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 typedef struct battleMotionCamStart_StructCam {
@@ -70,9 +70,9 @@ typedef struct battleMotionCamStart_StructGlobal {
     u8 padF0[0x1118 - 0xF0];
     battleMotionCamStart_StructNew *unk1118;
 } battleMotionCamStart_StructGlobal;
-#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+#define G ((battleMotionCamStart_StructGlobal *)gGameWork)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 s32 battleMotionCamTrack(u16 arg0, u16 arg1);
 typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
@@ -99,7 +99,7 @@ typedef struct battleMotionCamPathClear_StructSide {
     u8 pad34[0x2D8 - 0x34];
     u8 unk2D8;
 } battleMotionCamPathClear_StructSide;
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 
 s32 battleMotionCamPathClear(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     battleMotionCamPathClear_StructSide *side;
@@ -138,15 +138,15 @@ s32 battleMotionCamPathClear(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     } else {
         arg3 = 0;
     }
-    if (*(u16 *)(D_801BBBF0 + 0x2C) == 10 || *(u16 *)(D_801BBBF0 + 0x2C) == 11) {
+    if (*(u16 *)(gGameWork + 0x2C) == 10 || *(u16 *)(gGameWork + 0x2C) == 11) {
         return (u8)(arg3 + 1);
     }
     if (side->unk2D8 == 5) {
-        s = func_8001EAD0(pos->unk12 + 0x1000);
-        c = func_8001EB64(pos->unk12 + 0x1000);
+        s = mathSinTbl13(pos->unk12 + 0x1000);
+        c = mathCosTbl13(pos->unk12 + 0x1000);
     } else {
-        s = func_8001EAD0(pos->unk12);
-        c = func_8001EB64(pos->unk12);
+        s = mathSinTbl13(pos->unk12);
+        c = mathCosTbl13(pos->unk12);
     }
     r = (battleMotionCamPathClear_StructRes *)battleMotionCamTrack(arg1, arg2);
     a = r->a;
@@ -170,7 +170,7 @@ s32 battleMotionCamPathClear(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     for (i = 1; i < 3; i++) {
         for (j = 1; j < 3; j++) {
             for (k = 1; k < 3; k++) {
-                if (func_801084C4(xs[0], ys[0], zs[0], xs[i], ys[j], zs[k]) != 0) {
+                if (colLineTestCamera(xs[0], ys[0], zs[0], xs[i], ys[j], zs[k]) != 0) {
                     return 0;
                 }
             }
@@ -178,7 +178,7 @@ s32 battleMotionCamPathClear(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     }
     for (i = 0; i < 3; i++) {
         for (j = i; j < 4; j++) {
-            if (func_801084C4(xs[(u8)(i / 2 + 1)], ys[1], zs[(u8)(i % 2 + 1)],
+            if (colLineTestCamera(xs[(u8)(i / 2 + 1)], ys[1], zs[(u8)(i % 2 + 1)],
                               xs[(u8)(j / 2 + 1)], ys[1], zs[(u8)(j % 2 + 1)]) != 0) {
                 return 0;
             }

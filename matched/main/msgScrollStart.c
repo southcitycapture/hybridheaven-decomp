@@ -1,5 +1,5 @@
 #include "common.h"
-unsigned short func_80017014(int arg0);            /* identical to context.h:323 */
+unsigned short resGetFile(int arg0);            /* identical to context.h:323 */
 int resSetFile(int arg0, unsigned short arg1);  /* identical to context.h:378 */
 extern void *D_80044124[];
 extern u16 D_800892B0[];

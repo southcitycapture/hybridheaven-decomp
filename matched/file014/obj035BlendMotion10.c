@@ -7,7 +7,7 @@ struct obj035Think_Table {
 };
 extern struct obj035Think_Table D_802484DC;
 extern s32 randInt(s32);
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035Motion2_StructSub {
     u8 pad0[4];
     f32 unk4;
@@ -71,7 +71,7 @@ struct obj035BlendMotion10_Mid {
     u8 pad0[0x2C];
     struct obj035BlendMotion10_Leaf *unk2C;
 };
-extern s32 func_8012A988(void *, s32, s32, s32, s32);
+extern s32 objTurnToPointOffset(void *, s32, s32, s32, s32);
 
 void obj035BlendMotion10(struct obj035BlendMotion10_Struct *arg0, s32 arg1) {
     struct obj035BlendMotion10_Inner *sp2C;
@@ -79,10 +79,10 @@ void obj035BlendMotion10(struct obj035BlendMotion10_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
-    if (obj035CheckEvents() == 0 && func_8012CE9C(arg1, sp2C, D_802484DC, 0xA) == 0) {
+    if (obj035CheckEvents() == 0 && objMotionStep(arg1, sp2C, D_802484DC, 0xA) == 0) {
         D_80010550(arg1, sp2C);
         temp_v1 = ((struct obj035BlendMotion10_Mid *) D_801BBCD0)->unk2C;
-        if (func_8012A988(arg0, ((s32 *) temp_v1)[1], ((s32 *) temp_v1)[3], 0x30, 0x1000) == 0) {
+        if (objTurnToPointOffset(arg0, ((s32 *) temp_v1)[1], ((s32 *) temp_v1)[3], 0x30, 0x1000) == 0) {
             arg0->unk94 = randInt(0x40) + 0x80;
             sp2C->unk78 = 1;
             gobjSetMidProc(arg0, obj035Motion2);

@@ -15,11 +15,11 @@ struct battleWinSummaryClose_Struct {
 void battleWinSummaryClose(struct battleWinSummaryClose_Struct *arg0, s32 arg1) {
     extern void gobjCreateChild();
 
-    func_8001B204(2, 0, 0, D_8038CA7C);
-    func_8001B204(3, 0, 0, D_8038CA80);
-    func_8001B204(4, 0, 0, D_8038CA84);
-    func_8001B204(5, 0, 0, D_8038CA88);
-    func_8001B204(6, 0, 0, D_8038CA8C);
+    msgPrintf(2, 0, 0, D_8038CA7C);
+    msgPrintf(3, 0, 0, D_8038CA80);
+    msgPrintf(4, 0, 0, D_8038CA84);
+    msgPrintf(5, 0, 0, D_8038CA88);
+    msgPrintf(6, 0, 0, D_8038CA8C);
     gobjCreateChild(arg0->unkC, D_80389B14);
     gobjDestroy(arg0);
 }

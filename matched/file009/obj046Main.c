@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern struct playerStateSave_Fwd D_801E4048;
 extern s32 D_801E4054;
 extern s32 D_801E4058;
@@ -59,7 +59,7 @@ typedef struct obj046Main_StructParams48 {
     u8 pad0[0x18];
     f32 speed1;
 } obj046Main_StructParams48;
-extern s32 func_8011AAF4(char *, s32, void *, s32, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(char *, s32, void *, s32, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_801E4060;
 extern f32 D_801E4064;
 
@@ -103,7 +103,7 @@ loop:
         } else {
         if (type == 2) {
             if (arg0->unk99 == 0) {
-                p = ((obj046Main_StructGlobal *)D_801BBBF0)->unkE8->unk2C;
+                p = ((obj046Main_StructGlobal *)gGameWork)->unkE8->unk2C;
                 dx = p->unk30 - x1;
                 dy = p->unk34 - y1;
                 distance = func_8002FC20(dx * dx
@@ -111,7 +111,7 @@ loop:
                                        + (p->unk38 - z1) * (p->unk38 - z1));
                 div = (u32)count;
                 D_801E4060 = distance / div;
-                p = ((obj046Main_StructGlobal *)D_801BBBF0)->unkE8->unk2C;
+                p = ((obj046Main_StructGlobal *)gGameWork)->unkE8->unk2C;
                 dx2 = p->unk3C - x2;
                 dy2 = p->unk40 - y2;
                 D_801E4064 = func_8002FC20(dx2 * dx2
@@ -123,7 +123,7 @@ loop:
             D_801E4064 = 1.0f;
             ((obj046Main_StructParams48 *)&D_801E4048)->speed1 = 1.0f;
         }
-        if (func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/player/p1.c", 0x37C, arg0, 0, type,
+        if (camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/player/p1.c", 0x37C, arg0, 0, type,
                           ((obj046Main_StructParams58 *)&D_801E4058)->speed1, x1, y1, z1, ((obj046Main_StructParams54 *)&D_801E4054)->speed2, x2, y2, z2, 0.0f, 35.0f, -1, -1) == 0) {
             arg0->unk99 = 0;
             arg0->unk98++;
@@ -143,8 +143,8 @@ loop:
         }
         }
     } else {
-        if (func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/player/p1.c", 0x388, arg0, 2, 1,
-                          1.0f, (p = ((obj046Main_StructGlobal *)D_801BBBF0)->unkE8->unk2C)->unk30, p->unk34, p->unk38, 1.0f, p->unk3C, p->unk40, p->unk44, 0.0f, 35.0f, -1, -1) == 0) {
+        if (camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/player/p1.c", 0x388, arg0, 2, 1,
+                          1.0f, (p = ((obj046Main_StructGlobal *)gGameWork)->unkE8->unk2C)->unk30, p->unk34, p->unk38, 1.0f, p->unk3C, p->unk40, p->unk44, 0.0f, 35.0f, -1, -1) == 0) {
             gobjSetMidProc(arg0, obj046Init);
         }
     }

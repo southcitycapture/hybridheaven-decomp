@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(s32, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
 void obj010Kind0Turn();
 
 typedef struct obj010Kind0MoveIn_Inner {
@@ -42,7 +42,7 @@ void obj010Kind0MoveIn(void *arg0, void **arg1) {
     ((obj010Kind0MoveIn_Mid *) (*arg1))->unk2C->unk4F = 0;
     ((obj010Kind0MoveIn_Arg0 *) arg0)->unk90 =
         (f32) ((f64) ((obj010Kind0MoveIn_Arg0 *) arg0)->unk90 + 0.5);
-    if (func_8012AAE8(arg0, 0.0f, 3.0f, -20.0f, (0.14f)) == 0) {
+    if (objSetVelToPoint(arg0, 0.0f, 3.0f, -20.0f, (0.14f)) == 0) {
         gobjSetMidProc((s32) arg0, (void *) obj010Kind0Turn);
     }
 }

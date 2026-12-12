@@ -1,7 +1,7 @@
 #include "context.h"
 extern void gobjSetMidProc(void *, void *);
-extern void func_80133980(s32);
-extern s32 func_80133A24(s32);
+extern void evtFlagSet(s32);
+extern s32 evtFlagTest(s32);
 
 struct obj064PlayerAct2B_Struct {
     u8 pad[0x3C];
@@ -20,7 +20,7 @@ struct obj064PlayerAct2B_Init {
     s32 pad;
 };
 
-extern void func_801339D0(s32);
+extern void evtFlagClear(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern void obj064CamLine2DA();
 extern f32 D_8025A05C;
@@ -33,10 +33,10 @@ void obj064PlayerAct2B(struct obj064PlayerAct2B_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unk3C;
     arg0->unk3C = temp_v0 + 1;
     if (temp_v0 == 0x3C) {
-        func_80133980(0x73);
+        evtFlagSet(0x73);
     }
-    if (func_80133A24(0x77) != 0) {
-        func_801339D0(0x77);
+    if (evtFlagTest(0x77) != 0) {
+        evtFlagClear(0x77);
         sp20.unkC = 0x1100;
         sp20.unk10 = 0x0168003F;
         sp20.unk18 = 0;

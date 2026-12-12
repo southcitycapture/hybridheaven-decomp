@@ -26,7 +26,7 @@ typedef struct dobjCreateFillRect_Global {
 } dobjCreateFillRect_Global;
 
 extern dobjCreateFillRect_Global gSpriteDobjDesc;
-extern s32 func_80146088();
+extern s32 dobjCreateCount();
 
 s32 dobjCreateFillRect(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
     dobjCreateFillRect_Struct sp1C;
@@ -42,5 +42,5 @@ s32 dobjCreateFillRect(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg
     sp1C.unkC = arg7 & 2;
     sp1C.unkE = 0;
     gSpriteDobjDesc.unkC = &sp1C;
-    return func_80146088(arg1, &gSpriteDobjDesc, arg2, arg4);
+    return dobjCreateCount(arg1, &gSpriteDobjDesc, arg2, arg4);
 }

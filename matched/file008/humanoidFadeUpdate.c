@@ -3,7 +3,7 @@
 
 extern s32 D_8017BAD8;
 extern u8 D_801BCC21;
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 
 typedef struct humanoidFadeUpdate_StructData {
     u8 pad0[0x24];
@@ -39,7 +39,7 @@ void humanoidFadeUpdate(void *arg0, s32 arg1) {
 
     temp_t2 = ((humanoidFadeUpdate_StructObj *)arg0)->unk5C;
     sp24 = temp_t2->unk4;
-    if (((func_80126944() != 1) || (((s32) D_801BCC21 > 0) && ((s32) D_801BCC21 < 0xA))) && ((temp_t2->unk9C == 1) || (temp_t2->unk9C == 3))) {
+    if (((battleIsActive() != 1) || (((s32) D_801BCC21 > 0) && ((s32) D_801BCC21 < 0xA))) && ((temp_t2->unk9C == 1) || (temp_t2->unk9C == 3))) {
         var_t1 = ((humanoidFadeUpdate_StructNode **)arg1)[1]->unk2C->unk4B;
         if (temp_t2->unk9C == 1) {
             var_t1 -= 0x19;

@@ -28,7 +28,7 @@ void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1) {
         } while (node != NULL);
     }
     savedValue = value;
-    if (func_80126944() == 1 && itemIsInstantInBattle(savedValue) != 0) {
+    if (battleIsActive() == 1 && itemIsInstantInBattle(savedValue) != 0) {
         gobjDestroyDobjs((s32)arg0);
         itemMenuSetProcDelayed(arg0, itemMenuUseEnd, 2, 0);
         return;

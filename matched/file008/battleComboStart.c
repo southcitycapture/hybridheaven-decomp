@@ -9,7 +9,7 @@ typedef struct battleComboFindMatch_Struct {
 } battleComboFindMatch_Struct;
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2);
 
 extern u8 gTechTable[];
@@ -40,12 +40,12 @@ s32 battleComboStart(battleComboStart_Struct *arg0, u8 arg1, u8 arg2) {
     s32 j;
     u8 n;
 
-    if (arg0 == (battleComboStart_Struct *)(D_801BBBF0 + 0x7E8) && arg1 >= 2) {
+    if (arg0 == (battleComboStart_Struct *)(gGameWork + 0x7E8) && arg1 >= 2) {
         idx = arg1;
     } else {
         idx = arg1;
     }
-    if (arg0 == (battleComboStart_Struct *)(D_801BBBF0 + 0x44C)) {
+    if (arg0 == (battleComboStart_Struct *)(gGameWork + 0x44C)) {
         tbl = &gCustomCombosP1[idx - 2];
     } else {
         tbl = &gCustomCombosP2[idx - 2];

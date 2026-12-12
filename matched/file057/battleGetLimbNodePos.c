@@ -13,7 +13,7 @@ typedef struct battleGetLimbNodePos_Quad {
 } battleGetLimbNodePos_Quad;
 
 extern battleGetLimbNodePos_Quad D_803863EC;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 
 void battleGetLimbNodePos(void *arg0, battleGetLimbNodePos_Struct *arg1, s32 arg2, u8 arg3) {
     s32 val;
@@ -21,5 +21,5 @@ void battleGetLimbNodePos(void *arg0, battleGetLimbNodePos_Struct *arg1, s32 arg
 
     val = arg1->unk5C;
     local = D_803863EC;
-    func_8013A334(arg0, arg2, val, ((u16 *) &local)[arg3]);
+    humanoidGetNodePos(arg0, arg2, val, ((u16 *) &local)[arg3]);
 }

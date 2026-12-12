@@ -6,7 +6,7 @@ void battleGaugeSyncPowerStocks(void *arg0) {
     u8 i;
     s32 k;
 
-    if (arg0 == D_801BBBF0 + 0x44C) {
+    if (arg0 == gGameWork + 0x44C) {
         k = 0;
     } else {
         k = 1;

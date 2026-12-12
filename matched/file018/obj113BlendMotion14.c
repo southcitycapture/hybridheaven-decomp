@@ -15,11 +15,11 @@ void obj113BlendMotion14(struct obj113BlendMotion14_Struct *arg0, s32 arg1) {
     struct obj113Motion3_StructSub *self;
 
     sp28 = arg0->unk5C;
-    if (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0) {
-        func_80010550(arg1, *pp);
+    if (objMotionStep(arg1, sp28, D_80258DA4, 10) == 0) {
+        motionPlay(arg1, *pp);
         other = D_801BBCD0->unk2C;
         self = arg0->unk24->unk2C;
-        diff = (u16)((arg0->unk24->unk2C->unk12 - func_8001EF38(other->unk4 - self->unk4, other->unkC - self->unkC)) & 0x1FFF);
+        diff = (u16)((arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(other->unk4 - self->unk4, other->unkC - self->unkC)) & 0x1FFF);
         if (diff < 0x200 || (diff >= 0x1E01 && diff < 0x1FFF)) {
             (*pp)->unk78 = 1;
             D_8025C704 = 1;
@@ -27,6 +27,6 @@ void obj113BlendMotion14(struct obj113BlendMotion14_Struct *arg0, s32 arg1) {
             D_8025C6FD = 0;
             gobjSetMidProc(arg0, obj113BlendMotion4);
         }
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
 }

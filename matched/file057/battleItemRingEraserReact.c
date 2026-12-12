@@ -37,19 +37,19 @@ void battleItemRingEraserReact(battleItemRingEraserReact_Struct *arg0, s32 arg1)
     battleItemRingEraserReact_Struct *temp_v1;
     s32 temp_a2;
 
-    if ((void *)arg0 == ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkDC) {
+    if ((void *)arg0 == ((battleItemRingEraserReact_Globals *)gGameWork)->unkDC) {
         var_a3 = D_801BC03C;
     } else {
         var_a3 = D_801BC3D8;
     }
-    if ((void *)arg0 != ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkDC) {
-        var_a0 = ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkDC;
+    if ((void *)arg0 != ((battleItemRingEraserReact_Globals *)gGameWork)->unkDC) {
+        var_a0 = ((battleItemRingEraserReact_Globals *)gGameWork)->unkDC;
     } else {
-        var_a0 = ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkEC;
+        var_a0 = ((battleItemRingEraserReact_Globals *)gGameWork)->unkEC;
     }
     temp_v1 = var_a0->unk5C;
     gobjCollectDobjs(var_a0);
-    if (D_801DB6B8(var_a0, D_8008DA88, 0) != 0) {
+    if (D_801DB6B8(var_a0, gProcDobjs, 0) != 0) {
         temp_a2 = ((battleItemRingEraserReact_D_8038CC10 *)D_8038CC10)->unk4C;
         if (temp_a2 >= 2) {
             if (var_a3[0x2DA] != 0) {

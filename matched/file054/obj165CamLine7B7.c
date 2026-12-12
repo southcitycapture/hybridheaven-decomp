@@ -11,7 +11,7 @@ extern u8 D_80247FDC[];
 extern void obj165CamLine7D2(void *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-#define FL(off) (*(f32 *)((u8 *)&D_801BBBF0 + (off)))
+#define FL(off) (*(f32 *)((u8 *)&gGameWork + (off)))
 
 void obj165CamLine7B7(obj165CamLine7B7_Struct *arg0, s32 arg1) {
     s32 cnt;
@@ -25,9 +25,9 @@ void obj165CamLine7B7(obj165CamLine7B7_Struct *arg0, s32 arg1) {
         d = -0.5;
     }
     FL(0x1EC) += d;
-    if (func_800178E8() != 0 && func_80151790(D_80248804) == 0) {
-        func_800179B0(D_8024737C);
-        func_8015115C(D_80248804, D_8024696C);
+    if (msgIsDone() != 0 && motionModelIsBusy(D_80248804) == 0) {
+        msgStart(D_8024737C);
+        motionModelPlay(D_80248804, D_8024696C);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj165CamLine7D2);
     }

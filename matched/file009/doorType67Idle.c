@@ -7,7 +7,7 @@ struct doorType67Idle_Struct {
 
 void doorType67Idle(struct doorType67Idle_Struct *arg0, s32 arg1) {
     if (arg0->unk91 & 0x40) {
-        if (func_80133A24(0x122) != 0) {
+        if (evtFlagTest(0x122) != 0) {
             arg0->unk91 = arg0->unk91 & 0xFFBF;
         }
     }

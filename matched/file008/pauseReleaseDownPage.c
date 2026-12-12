@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 func_80126E88(s32);
+extern s32 fileRelease(s32);
 
 s32 pauseReleaseDownPage(void) {
-    if (func_80126E88(0x124) != 0) {
+    if (fileRelease(0x124) != 0) {
         return 1;
     }
     return 0;

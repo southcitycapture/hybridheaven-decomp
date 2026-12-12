@@ -9,7 +9,7 @@ typedef struct fxDustPuffInit_Struct {
     f32 x;
     f32 w;
 } fxDustPuffInit_Struct;
-extern void *func_801CE330(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, u8);
+extern void *efSpawnColorFade(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, u8);
 
 typedef struct fxDustPuffInit_Arg0 {
     u8 pad0[0xC];
@@ -22,6 +22,6 @@ void fxDustPuffInit(fxDustPuffInit_Arg0 *arg0, s32 arg1) {
     p.x = *(f32 *)((u8 *)*(void **)(*(s32 *)(arg0->unkC + 0x24) + 0x2C) + 0x4);
     p.y = *(f32 *)((u8 *)*(void **)(*(s32 *)(arg0->unkC + 0x24) + 0x2C) + 0x8);
     p.z = *(f32 *)((u8 *)*(void **)(*(s32 *)(arg0->unkC + 0x24) + 0x2C) + 0xC);
-    func_801CE330(arg0, 0x16, p.x, p.y, p.z, 0xFF, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0, randInt(2) + 1, 0x18, 0.00999999978f, 1);
+    efSpawnColorFade(arg0, 0x16, p.x, p.y, p.z, 0xFF, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0, randInt(2) + 1, 0x18, 0.00999999978f, 1);
     gobjSetMidProc(arg0, fxGroupWait);
 }

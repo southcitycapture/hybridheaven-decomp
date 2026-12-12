@@ -12,8 +12,8 @@ typedef struct obj114Motion_StructB {
     u8 pad0[0x18];
     obj114CamIfPlayerLow_StructMid *unk18;
 } obj114Motion_StructB;
-extern u16 func_80010454(u32 **, void *, u32);
-extern s32 func_8012CF10(void *, void *, obj114BlendMotion16_StructGlobal, s32, s32);
+extern u16 motionPlayMasked(u32 **, void *, u32);
+extern s32 objMotionStepEx(void *, void *, obj114BlendMotion16_StructGlobal, s32, s32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern obj114BlendMotion16_StructGlobal D_80258F60;
 extern f32 D_8025C5BC;
@@ -39,18 +39,18 @@ void obj114Motion(obj114Motion_StructA *arg0, obj114Motion_StructB *arg1) {
     if (AD(q->unk4, l.v[0]) + AD(((f32 *)q)[2], l.v[1]) + AD(q->unkC, l.v[2]) < 40.0f) {
         playerDamageRequestAngle(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C7E6);
     }
-    func_80010454(arg1, l.p, 0xE3F001);
-    if (func_8012CF10(arg1, l.p, D_80258F60, 0xA, 0x1C0FFE) != 0) {
+    motionPlayMasked(arg1, l.p, 0xE3F001);
+    if (objMotionStepEx(arg1, l.p, D_80258F60, 0xA, 0x1C0FFE) != 0) {
         return;
     }
-    func_80010454(arg1, l.p, 0x1C0FFE);
-    func_80010550(arg1, l.p);
+    motionPlayMasked(arg1, l.p, 0x1C0FFE);
+    motionPlay(arg1, l.p);
     if (arg1->unk18->unk2C[0x6A] != 0) {
         *(s16 *)(l.p + 0x78) = 1;
         q = (void *)arg0;
         ((obj114Motion_StructA *)q)->unk94 = 0x40;
         p = ((obj114Motion_StructA *)q)->unk24->unk2C;
-        func_80127430(p->unk4, ((f32 *)p)[2], *(s32 *)&p->unkC, 0x668, 1.79999995f, 1.0f);
+        sndPlayPositional(p->unk4, ((f32 *)p)[2], *(s32 *)&p->unkC, 0x668, 1.79999995f, 1.0f);
         gobjSetMidProc(arg0, obj114BlendMotion18);
     }
 }

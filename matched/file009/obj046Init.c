@@ -1,14 +1,14 @@
 #include "common.h"
-struct func_801C3D90_StructB {
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
+extern struct playerIsReady_StructA gGameWork;
 extern void gobjSetMidProc(void *, void *);
 
 
@@ -34,7 +34,7 @@ extern s16 D_801E405C;
 extern u8 obj046Main[];
 extern f32 D_8002FC20(f32, void *);
 
-#define g ((struct obj046Init_Struct2 *)&D_801BBBF0)
+#define g ((struct obj046Init_Struct2 *)&gGameWork)
 void obj046Init(struct obj046Init_Struct7 *arg0, s32 arg1) {
     struct obj046Init_Struct4 *n;
     struct obj046Init_Struct6 *v;

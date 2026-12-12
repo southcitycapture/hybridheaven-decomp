@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_8008EF70[];
-typedef struct func_8001B204_Ent {
+typedef struct msgPrintf_Ent {
     u8 f0;
     u8 f1;
     s16 s2;
@@ -8,8 +8,8 @@ typedef struct func_8001B204_Ent {
     u16 s6;
     u8 b8;
     u8 pad[0x111];
-} func_8001B204_Ent;
-extern func_8001B204_Ent D_8008EF70__e[];
+} msgPrintf_Ent;
+extern msgPrintf_Ent D_8008EF70__e[];
 #define ENT D_8008EF70__e
 extern void gobjSetMidProc(s32, void (*)(void));
 extern void dobjCreate(s32, void *);

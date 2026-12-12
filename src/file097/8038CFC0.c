@@ -2,32 +2,32 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuMiGoaMoveInit();
 extern void cpuMiGoaAttackThinkInit();
-u32 D_8038D670[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuMiGoaMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMiGoaAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D670[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuMiGoaMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuMiGoaAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuMiGoaMove();
 
 void cpuMiGoaMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuMiGoaMove);
 }
 
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
+extern s32 battleCpuFacingOpponent();
 struct cpuMiGoaThinkCommit_Global;
-extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
+extern struct cpuMiGoaThinkCommit_Global gGameWork;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
@@ -80,7 +80,7 @@ struct cpuMiGoaMove_B {
 };
 
 
-#define D_801BBBF0 D_801BBBF0__cpuMiGoaMove
+#define gGameWork gGameWork__cpuMiGoaMove
 #define cpuMiGoaThinkCommit_Global cpuMiGoaThinkCommit_Global__cpuMiGoaMove
 #define cpuMiGoaThinkCommit_Obj cpuMiGoaThinkCommit_Obj__cpuMiGoaMove
 struct cpuMiGoaThinkCommit_Obj {
@@ -99,7 +99,7 @@ struct cpuMiGoaThinkCommit_Global {
     u8 unk1030;
     u8 unk1031;
 };
-extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
+extern struct cpuMiGoaThinkCommit_Global gGameWork;
 
 struct cpuMiGoaMove_StructObj {
     u8 pad0[0xC];
@@ -156,8 +156,8 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
     struct cpuMiGoaMove_StructB *a2;
     struct cpuMiGoaMove_StructObj *c;
 
-    t1 = (s16)(0x2800 - ((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unk232) & 0x1FFF;
-    c = ((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unkDC;
+    t1 = (s16)(0x2800 - ((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unk232) & 0x1FFF;
+    c = ((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unkDC;
     if (c == arg0->unkC->unkC) {
         a3 = (struct cpuMiGoaMove_StructA *)D_801BBC8C;
     } else {
@@ -169,24 +169,24 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
         a2 = (struct cpuMiGoaMove_StructB *)D_801BC3D8;
     }
     if (a2->u30.bf.f != 0) {
-        if (((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unk1031 >= 7 && ((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unk1031 != 0xF) {
+        if (((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unk1031 >= 7 && ((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unk1031 != 0xF) {
             arg0->unk98.h = 0;
             arg0->unk95 = arg0->unk98.b[1];
             arg0->unk92 = arg0->unk98.b[1];
         }
-        if (((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unk1031 == 5 && !(a2->u30.h & 7)) {
-            if (((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unkB90 < 30.0f || arg0->unk95 == 1) {
+        if (((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unk1031 == 5 && !(a2->u30.h & 7)) {
+            if (((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unkB90 < 30.0f || arg0->unk95 == 1) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
                     arg0->unk92 = 1;
                     return;
                 }
-                if (((struct cpuMiGoaMove_StructGlobal *)&D_801BBBF0)->unkB90 > 40.0f) {
+                if (((struct cpuMiGoaMove_StructGlobal *)&gGameWork)->unkB90 > 40.0f) {
                     arg0->unk95 = arg0->unk92 = 0;
                     return;
                 }
                 if (arg0->unk92 == 1 && a2->unk6 >= 0x64) {
-                    if (func_80228D90(arg0) != 0) {
+                    if (battleCpuFacingOpponent(arg0) != 0) {
                         a3->unk4 = 0x8000;
                     }
                 }
@@ -195,10 +195,10 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
                     a3->unk2 = 0x2000;
                 }
                 v = (s16)(battleAngleToOpponent(arg0) + t1) & 0x1FFF;
-                a3->unk6 = -func_8001EB64(v) * 40.0f;
-                a3->unk8 = func_8001EAD0(v) * 40.0f;
+                a3->unk6 = -mathCosTbl13(v) * 40.0f;
+                a3->unk8 = mathSinTbl13(v) * 40.0f;
                 if (a2->unk6 >= 0x1F4) {
-                    if (func_80228D90(arg0) != 0 && arg0->unk90 == 0) {
+                    if (battleCpuFacingOpponent(arg0) != 0 && arg0->unk90 == 0) {
                         a3->unk4 = 0x8000;
                         arg0->unk90 = 0x64;
                     }
@@ -210,7 +210,7 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
         }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef cpuMiGoaThinkCommit_Global
 #undef cpuMiGoaThinkCommit_Obj
 
@@ -218,17 +218,17 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
 extern void cpuMiGoaAttackThink();
 
 void cpuMiGoaAttackThinkInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuMiGoaAttackThink);
 }
 
 #define gTechTable gTechTable__cpuMiGoaAttackThink
 #define D_801BBCCC D_801BBCCC__cpuMiGoaAttackThink
 #define randInt randInt__cpuMiGoaAttackThink
-#define func_8022DA7C func_8022DA7C__cpuMiGoaAttackThink
+#define battleFighterFacingInArc battleFighterFacingInArc__cpuMiGoaAttackThink
 #define cpuMiGoaAttackWait cpuMiGoaAttackWait__cpuMiGoaAttackThink
 #define cpuMiGoaAttackWait_StructObj cpuMiGoaAttackWait_StructObj__cpuMiGoaAttackThink
-extern s32 func_8022DA7C();
+extern s32 battleFighterFacingInArc();
 struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
     s32 unkC;
@@ -264,7 +264,7 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
     var_v1 = (D_801BBCCC == arg0->unkC) ? D_801BC03C : D_801BC3D8;
     var_a3 = (D_801BBCCC == arg0->unkC) ? D_801BC3D8 : D_801BC03C;
     temp_a1 = arg0->unkC;
-    if (func_8022DA7C(temp_a1, arg0->unkC) != 0) {
+    if (battleFighterFacingInArc(temp_a1, arg0->unkC) != 0) {
         var_v1[0x2D8] = 0x13;
         switch (randInt(3)) {
         case 0:
@@ -295,7 +295,7 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
 #undef gTechTable
 #undef D_801BBCCC
 #undef randInt
-#undef func_8022DA7C
+#undef battleFighterFacingInArc
 #undef cpuMiGoaAttackWait
 #undef cpuMiGoaAttackWait_StructObj
 
@@ -307,7 +307,7 @@ struct cpuMiGoaAttackWait_StructObj {
     s16 unk9A;
 };
 
-extern s32 func_8022DA7C();
+extern s32 battleFighterFacingInArc();
 extern u8 D_801BCC21;
 struct cpuMiGoaThinkCommit_Obj;
 #define cpuMiGoaThinkCommit cpuMiGoaThinkCommit__decl299
@@ -319,7 +319,7 @@ void cpuMiGoaAttackWait(struct cpuMiGoaAttackWait_StructObj *arg0, s32 arg1) {
     s32 value;
 
     value = arg0->unkC;
-    result = func_8022DA7C(value, arg0->unkC);
+    result = battleFighterFacingInArc(value, arg0->unkC);
     if (D_801BCC21 == 6) {
         gobjSetMidProc((s32)arg0, cpuMiGoaThinkCommit);
         return;
@@ -358,7 +358,7 @@ struct cpuMiGoaThinkCommit_Global {
 };
 
 
-#define D_801BBBF0 D_801BBBF0__cpuMiGoaThinkCommit
+#define gGameWork gGameWork__cpuMiGoaThinkCommit
 #define cpuMiGoaAttackThink cpuMiGoaAttackThink__cpuMiGoaThinkCommit
 #define cpuMiGoaAttackWait cpuMiGoaAttackWait__cpuMiGoaThinkCommit
 #define cpuMiGoaAttackWait_StructObj cpuMiGoaAttackWait_StructObj__cpuMiGoaThinkCommit
@@ -380,7 +380,7 @@ struct cpuMiGoaThinkCommit_Global {
     u8 unk1030;
     u8 unk1031;
 };
-extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
+extern struct cpuMiGoaThinkCommit_Global gGameWork;
 extern void cpuMiGoaAttackThink();
 struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
@@ -401,19 +401,19 @@ void cpuMiGoaThinkCommit(struct cpuMiGoaThinkCommit_Obj *arg0, s32 arg1) {
     struct cpuMiGoaThinkCommit_StructTarget *target;
     s32 var_v0;
 
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         target = (struct cpuMiGoaThinkCommit_StructTarget *) D_801BC03C;
     } else {
         target = (struct cpuMiGoaThinkCommit_StructTarget *) D_801BC3D8;
     }
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         var_v0 = 0;
     } else {
         var_v0 = 1;
     }
     arg0->unk9A = 0;
-    if (D_801BBBF0.unk1031 == 5) {
-        if (var_v0 != D_801BBBF0.unk1030) {
+    if (gGameWork.unk1031 == 5) {
+        if (var_v0 != gGameWork.unk1030) {
             target->unk2D8 = arg0->unkA1;
             target->unk2D9 = arg0->unkA2;
             gobjSetMidProc((s32) arg0, (void *) cpuMiGoaAttackWait);
@@ -422,7 +422,7 @@ void cpuMiGoaThinkCommit(struct cpuMiGoaThinkCommit_Obj *arg0, s32 arg1) {
         }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef cpuMiGoaAttackThink
 #undef cpuMiGoaAttackWait
 #undef cpuMiGoaAttackWait_StructObj
@@ -463,12 +463,12 @@ void cpuMiGoaChooseDefense(struct cpuMiGoaChooseDefense_StructObj *arg0, struct 
     s32 angle;
     s32 nstate = 2;
 
-    if (arg1 == (struct cpuMiGoaChooseDefense_StructObj *)((u8 *)&D_801BBBF0 + 0x44C)) {
+    if (arg1 == (struct cpuMiGoaChooseDefense_StructObj *)((u8 *)&gGameWork + 0x44C)) {
         other = (struct cpuMiGoaChooseDefense_StructObj *)D_801BC3D8;
     } else {
         other = (struct cpuMiGoaChooseDefense_StructObj *)D_801BC03C;
     }
-    angle = (s16)((*(((struct cpuMiGoaChooseDefense_StructGlobal *)&D_801BBBF0)->link))->link->link->angle - ((struct cpuMiGoaChooseDefense_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
+    angle = (s16)((*(((struct cpuMiGoaChooseDefense_StructGlobal *)&gGameWork)->link))->link->link->angle - ((struct cpuMiGoaChooseDefense_StructGlobal *)&gGameWork)->angle) & 0x1FFF;
     if (angle < 0x400 || angle >= 0x1801) {
         arg1->flag = 1;
         arg0->state = 3;

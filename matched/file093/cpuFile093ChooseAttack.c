@@ -26,7 +26,7 @@ struct cpuFile093ChooseAttack_StrB {
     u8 pad2DA[0x2E0 - 0x2DA];
 };
 extern u32 randInt(s32);
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -44,7 +44,7 @@ s32 cpuFile093ChooseAttack(struct cpuFile093ChooseAttack_StrA *arg0, struct cpuF
         }
     }
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A |= 8;
         goto end;
     }

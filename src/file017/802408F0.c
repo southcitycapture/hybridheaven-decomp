@@ -1,20 +1,20 @@
 #include "common.h"
 
 #define D_80006214 D_80006214__func_802408F0
-#define D_80164F40 D_80164F40__func_802408F0
+#define gSdataModelDobjDesc gSdataModelDobjDesc__func_802408F0
 #define D_8017AF90 D_8017AF90__func_802408F0
-#define D_801BBBF0 D_801BBBF0__func_802408F0
+#define gGameWork gGameWork__func_802408F0
 #define gobjSetMidProc gobjSetMidProc__func_802408F0
 #define dobjCreate dobjCreate__func_802408F0
-#define func_8012C89C func_8012C89C__func_802408F0
-#define func_8012D918 func_8012D918__func_802408F0
-#define func_80133A24 func_80133A24__func_802408F0
+#define objSetDobjKindModel objSetDobjKindModel__func_802408F0
+#define dobjSetSegFromKind dobjSetSegFromKind__func_802408F0
+#define evtFlagTest evtFlagTest__func_802408F0
 #define a05DemoWaitBattle a05DemoWaitBattle__func_802408F0
 #define a05DemoWaitBattle_Struct a05DemoWaitBattle_Struct__func_802408F0
 #define a05DemoIdle a05DemoIdle__func_802408F0
 #define obj082LightsReset_Struct obj082LightsReset_Struct__func_802408F0
 extern s32 D_80006214(void *);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF90[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
@@ -42,12 +42,12 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_80133A24(u16);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 evtFlagTest(u16);
 struct a05DemoWaitBattle_Struct {
     u8 pad[0x3C];
     s16 unk3C;
@@ -96,7 +96,7 @@ typedef struct func_802408F0_Struct4 {
 void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     func_802408F0_Struct4 sp28;
 
-    sp28 = *(func_802408F0_Struct4 *)D_80164F40;
+    sp28 = *(func_802408F0_Struct4 *)gSdataModelDobjDesc;
     sp28.a[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
@@ -106,29 +106,29 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
     (*arg1)->unk30->unk12 = arg0->unk9C;
-    (*arg1)->unk30->unk4C = D_801BBBF0.unkF32;
-    (*arg1)->unk30->unk4D = D_801BBBF0.unkF33;
-    (*arg1)->unk30->unk4E = D_801BBBF0.unkF34;
-    (*arg1)->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 0, 0x305, 0);
-    if (func_80133A24(arg0->unk9E) == 0) {
-        func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
+    (*arg1)->unk30->unk4C = gGameWork.unkF32;
+    (*arg1)->unk30->unk4D = gGameWork.unkF33;
+    (*arg1)->unk30->unk4E = gGameWork.unkF34;
+    (*arg1)->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 0, 0x305, 0);
+    if (evtFlagTest(arg0->unk9E) == 0) {
+        dobjSetSegFromKind(arg0, 0x2F8, 0x10, 0, 0);
         gobjSetMidProc(arg0, (void *)a05DemoWaitBattle);
         return;
     }
-    func_8012D918(arg0, 0x2F8, 9, 0, 0);
+    dobjSetSegFromKind(arg0, 0x2F8, 9, 0, 0);
     (*arg1)->unk30->unk12 = (s16)((*arg1)->unk30->unk12 + 0x1000) & 0x1FFF;
     gobjSetMidProc(arg0, (void *)a05DemoIdle);
 }
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_8017AF90
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef dobjCreate
-#undef func_8012C89C
-#undef func_8012D918
-#undef func_80133A24
+#undef objSetDobjKindModel
+#undef dobjSetSegFromKind
+#undef evtFlagTest
 #undef a05DemoWaitBattle
 #undef a05DemoWaitBattle_Struct
 #undef a05DemoIdle
@@ -143,16 +143,16 @@ struct a05DemoWaitBattle_Struct {
     u16 unkA2;
 };
 
-extern s32 func_80133A24(u16);
-extern s32 func_80126944(void);
+extern s32 evtFlagTest(u16);
+extern s32 battleIsActive(void);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void gobjSetMidProc(void *, void *);
 extern void a05DemoCamReturn();
 
 void a05DemoWaitBattle(struct a05DemoWaitBattle_Struct *arg0, void *arg1) {
-    if (func_80133A24(arg0->unkA2) != 0) {
-        if (func_80126944() != 1) {
+    if (evtFlagTest(arg0->unkA2) != 0) {
+        if (battleIsActive() != 1) {
             arg0->unk3C = 0;
             func_801C3B2C(2);
             func_801C3B10(1);
@@ -177,8 +177,8 @@ struct a05DemoCamReturn_Struct {
 };
 
 extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void sndPlay(s32);
 
 extern void a05DemoDelay();
@@ -187,8 +187,8 @@ void a05DemoCamReturn(struct a05DemoCamReturn_Struct *arg0, void *arg1) {
     s32 angle;
 
     angle = (s16)(arg0->unk9C + 0x1000) & 0x1FFF;
-    if (func_801C3DC8(arg0, func_8001EAD0(angle) * 30.0f + arg0->unk90, arg0->unk94 + 17.0f,
-                       func_8001EB64(angle) * 30.0f + arg0->unk98, arg0->unk90, arg0->unk94 + 15.0f, arg0->unk98,
+    if (func_801C3DC8(arg0, mathSinTbl13(angle) * 30.0f + arg0->unk90, arg0->unk94 + 17.0f,
+                       mathCosTbl13(angle) * 30.0f + arg0->unk98, arg0->unk90, arg0->unk94 + 15.0f, arg0->unk98,
                        0.200000003f, 35.0f) == 0) {
         arg0->unk74 = 0;
         sndPlay(0x14C);
@@ -229,7 +229,7 @@ void a05DemoDelay(struct a05DemoDelay_StructC *arg0, struct a05DemoDelay_StructA
 #undef a05DemoPlayerAct1
 
 #define a05DemoCamLineEE a05DemoCamLineEE__a05DemoPlayerAct1
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct a05DemoCamLineEE_Struct {
     u8 pad0[0x90];
     f32 unk90;
@@ -309,12 +309,12 @@ void a05DemoPlayerAct1(s32 arg0, s32 arg1) {
     s32 collision;
     f32 sp50;
 
-    sp50 = func_8001EAD0(((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->s12);
+    sp50 = mathSinTbl13(((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->s12);
     collision = func_801C3DC8((void *)arg0, (f32)((f64)((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->f4 - (f64)sp50 * 40.0), ((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->f8 + 20.0f,
-                      (f32)((f64)((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->fC - (f64)func_8001EB64(((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->s12) * 40.0),
+                      (f32)((f64)((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->fC - (f64)mathCosTbl13(((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->s12) * 40.0),
                       ((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->f4, ((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->f8 + 17.0f, ((a05DemoPlayerAct1_StructA *)D_801BBCD0)->p->fC, 0.200000003f, 35.0f);
     if (collision == 0) {
-        func_8011AAF4(D_8025C1C0, 0xD8, (void *)arg0, 2, 1, 0.0f, D_801BBCD8->p->f30, D_801BBCD8->p->f34, D_801BBCD8->p->f38, 0.0f, D_801BBCD8->p->f3C, D_801BBCD8->p->f40, D_801BBCD8->p->f44, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025C1C0, 0xD8, (void *)arg0, 2, 1, 0.0f, D_801BBCD8->p->f30, D_801BBCD8->p->f34, D_801BBCD8->p->f38, 0.0f, D_801BBCD8->p->f3C, D_801BBCD8->p->f40, D_801BBCD8->p->f44, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, 0);
         gobjSetMidProc((void *)arg0, (void *)a05DemoCamLineEE);
     }
@@ -338,11 +338,11 @@ extern u8 a05DemoPlayerAct2[];
 void a05DemoCamLineEE(a05DemoCamLineEE_Struct *arg0, s32 arg1) {
     s32 t;
 
-    if (func_801C3D20(func_8001EAD0(arg0->unk9C) * 5.0f + arg0->unk90, func_8001EB64(arg0->unk9C) * 5.0f + arg0->unk98, 8.0f) != 0) {
+    if (func_801C3D20(mathSinTbl13(arg0->unk9C) * 5.0f + arg0->unk90, mathCosTbl13(arg0->unk9C) * 5.0f + arg0->unk98, 8.0f) != 0) {
         func_801C3B2C(2);
         func_801C3B10(1);
         t = (s16)(*(u16 *)&arg0->unk9C + 0x2AA) & 0x1FFF;
-        func_8011AAF4(D_8025C1F4, 0xEE, arg0, 0, 1, 0.0f, func_8001EAD0(t) * 20.0f + arg0->unk90, arg0->unk94 + 30.0f, func_8001EB64(t) * 20.0f + arg0->unk98, 0.0f, arg0->unk90, arg0->unk94 + 5.0f, arg0->unk98, 0.0f, 55.0f, -1, -1);
+        camera_changeEX(D_8025C1F4, 0xEE, arg0, 0, 1, 0.0f, mathSinTbl13(t) * 20.0f + arg0->unk90, arg0->unk94 + 30.0f, mathCosTbl13(t) * 20.0f + arg0->unk98, 0.0f, arg0->unk90, arg0->unk94 + 5.0f, arg0->unk98, 0.0f, 55.0f, -1, -1);
         gobjSetMidProc(arg0, a05DemoPlayerAct2);
     }
 }
@@ -376,8 +376,8 @@ void a05DemoPlayerAct2(struct a05DemoPlayerAct2_Struct *arg0, void *arg1) {
     struct a05DemoPlayerAct2_StructLocal data;
 
     if (func_801C2FF8() != 0) {
-        data.x = (f32)(((f64)func_8001EAD0(arg0->angle) * 8.2) + (f64)arg0->x);
-        data.z = (f32)(((f64)func_8001EB64(arg0->angle) * 8.2) + (f64)arg0->z);
+        data.x = (f32)(((f64)mathSinTbl13(arg0->angle) * 8.2) + (f64)arg0->x);
+        data.z = (f32)(((f64)mathCosTbl13(arg0->angle) * 8.2) + (f64)arg0->z);
         data.a = 0x1100;
         data.b = 0x0168003E;
         data.d = 0;
@@ -454,7 +454,7 @@ struct a05DemoPlayerAct4_StructD {
     f32 unk8;
 };
 
-extern s16 func_801FD284(s16, s16, f32);
+extern s16 mathAngleLerp(s16, s16, f32);
 #define a05DemoChangeRoom a05DemoChangeRoom__decl251
 extern void a05DemoChangeRoom(void *, s32);
 
@@ -505,7 +505,7 @@ extern struct a05DemoPlayerAct4_StructA *D_801BBCD0;
 void a05DemoPlayerAct4(struct a05DemoPlayerAct4_StructC *arg0, void *arg1) {
     struct a05DemoPlayerAct4_StructD sp18;
 
-    D_801BBCD0->unk2C->unk12 = func_801FD284(D_801BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0.1f);
+    D_801BBCD0->unk2C->unk12 = mathAngleLerp(D_801BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0.1f);
     if (func_801C3044() == 0) {
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x0168002D;
@@ -524,10 +524,10 @@ void a05DemoPlayerAct4(struct a05DemoPlayerAct4_StructC *arg0, void *arg1) {
 #define a05DemoChangeRoom a05DemoChangeRoom__decl251
 #undef a05DemoChangeRoom
 
-#define D_801BBBF0 D_801BBBF0__a05DemoChangeRoom
-#define func_8012D918 func_8012D918__a05DemoChangeRoom
-#define func_8012FE50 func_8012FE50__a05DemoChangeRoom
-#define func_80133980 func_80133980__a05DemoChangeRoom
+#define gGameWork gGameWork__a05DemoChangeRoom
+#define dobjSetSegFromKind dobjSetSegFromKind__a05DemoChangeRoom
+#define roomRequestChange roomRequestChange__a05DemoChangeRoom
+#define evtFlagSet evtFlagSet__a05DemoChangeRoom
 #define a05DemoIdle a05DemoIdle__a05DemoChangeRoom
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
@@ -557,10 +557,10 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_80133980(u16);
+extern struct obj082LightsReset_Struct gGameWork;
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern void evtFlagSet(u16);
 
 
 typedef struct {
@@ -575,23 +575,23 @@ void a05DemoIdle(s32 arg0, s32 arg1);
 
 void a05DemoChangeRoom(a05DemoChangeRoom_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
-        func_80133980(arg0->unk9E);
-        func_80133980(arg0->unkA0);
-        func_8012D918(arg0, 0x2F8, 9, 0, 0);
-        *(u16 *)((u8 *)&D_801BBBF0 + 6) = 0;
-        *((u8 *)&D_801BBBF0 + 0x3A6) = 0;
-        *(u16 *)((u8 *)&D_801BBBF0 + 4) = arg0->unkA4;
-        func_8012FE50(9, *(u16 *)((u8 *)&D_801BBBF0 + 4), 1, 1, 1);
+        evtFlagSet(arg0->unk9E);
+        evtFlagSet(arg0->unkA0);
+        dobjSetSegFromKind(arg0, 0x2F8, 9, 0, 0);
+        *(u16 *)((u8 *)&gGameWork + 6) = 0;
+        *((u8 *)&gGameWork + 0x3A6) = 0;
+        *(u16 *)((u8 *)&gGameWork + 4) = arg0->unkA4;
+        roomRequestChange(9, *(u16 *)((u8 *)&gGameWork + 4), 1, 1, 1);
         sndPlay(0x14E);
         gobjSetMidProc(arg0, a05DemoIdle);
     }
 }
 #undef CAT2
 #undef CAT
-#undef D_801BBBF0
-#undef func_8012D918
-#undef func_8012FE50
-#undef func_80133980
+#undef gGameWork
+#undef dobjSetSegFromKind
+#undef roomRequestChange
+#undef evtFlagSet
 #undef a05DemoIdle
 
 
@@ -603,19 +603,19 @@ void a05DemoIdle(s32 arg0, s32 arg1) {
 }
 
 #define D_80006214 D_80006214__a05DemoChild2Init
-#define D_80164F40 D_80164F40__a05DemoChild2Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__a05DemoChild2Init
 #define D_8017AF90 D_8017AF90__a05DemoChild2Init
-#define D_801BBBF0 D_801BBBF0__a05DemoChild2Init
+#define gGameWork gGameWork__a05DemoChild2Init
 #define dobjCreate dobjCreate__a05DemoChild2Init
-#define func_8012C89C func_8012C89C__a05DemoChild2Init
-#define func_8012D918 func_8012D918__a05DemoChild2Init
+#define objSetDobjKindModel objSetDobjKindModel__a05DemoChild2Init
+#define dobjSetSegFromKind dobjSetSegFromKind__a05DemoChild2Init
 #define a05DemoCamLine17E a05DemoCamLine17E__a05DemoChild2Init
 #define a05DemoCamLine17E_Struct a05DemoCamLine17E_Struct__a05DemoChild2Init
 #define a05DemoIdle2 a05DemoIdle2__a05DemoChild2Init
 #define obj082LightsReset_Struct obj082LightsReset_Struct__a05DemoChild2Init
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF90[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
@@ -643,10 +643,10 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 struct a05DemoCamLine17E_Struct {
     u8 pad[0x90];
     f32 unk90;
@@ -668,34 +668,34 @@ struct a05DemoChild2Init_StructP { u8 pad9E[0x9E]; u16 unk9E; u16 unkA0; u16 unk
 void a05DemoChild2Init(struct a05DemoChild2Init_StructP *arg0, struct a05DemoChild2Init_StructR **arg1) {
     struct a05DemoChild2Init_Struct sp28;
 
-    sp28 = *(struct a05DemoChild2Init_Struct *)D_80164F40;
+    sp28 = *(struct a05DemoChild2Init_Struct *)gSdataModelDobjDesc;
     sp28.a[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
-    (*arg1)->unk30->unk4C = D_801BBBF0.unkF32;
-    (*arg1)->unk30->unk4D = D_801BBBF0.unkF33;
-    (*arg1)->unk30->unk4E = D_801BBBF0.unkF34;
-    (*arg1)->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 0, arg0->unk9E, arg0->unkA0);
-    if (func_80133A24(arg0->unkA2) == 0) {
-        func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
+    (*arg1)->unk30->unk4C = gGameWork.unkF32;
+    (*arg1)->unk30->unk4D = gGameWork.unkF33;
+    (*arg1)->unk30->unk4E = gGameWork.unkF34;
+    (*arg1)->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 0, arg0->unk9E, arg0->unkA0);
+    if (evtFlagTest(arg0->unkA2) == 0) {
+        dobjSetSegFromKind(arg0, 0x2F8, 0x10, 0, 0);
         gobjSetMidProc(arg0, a05DemoCamLine17E);
         return;
     }
-    func_8012D918(arg0, 0x2F8, 9, 0, 0);
+    dobjSetSegFromKind(arg0, 0x2F8, 9, 0, 0);
     gobjSetMidProc(arg0, a05DemoIdle2);
 }
 #undef CAT2
 #undef CAT
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_8017AF90
-#undef D_801BBBF0
+#undef gGameWork
 #undef dobjCreate
-#undef func_8012C89C
-#undef func_8012D918
+#undef objSetDobjKindModel
+#undef dobjSetSegFromKind
 #undef a05DemoCamLine17E
 #undef a05DemoCamLine17E_Struct
 #undef a05DemoIdle2
@@ -712,11 +712,11 @@ extern u8 D_8025C228[];
 void a05DemoPlayerAct2B(void *arg0, void *arg1);
 void a05DemoCamLine17E(struct a05DemoCamLine17E_Struct *arg0, void *arg1) {
     s32 t;
-    if (func_801C3D20(func_8001EAD0(arg0->unk9C) * 5.0f + arg0->unk90, func_8001EB64(arg0->unk9C) * 5.0f + arg0->unk98, 6.0f) != 0) {
+    if (func_801C3D20(mathSinTbl13(arg0->unk9C) * 5.0f + arg0->unk90, mathCosTbl13(arg0->unk9C) * 5.0f + arg0->unk98, 6.0f) != 0) {
         func_801C3B2C(2);
         func_801C3B10(1);
         t = arg0->unk9C & 0x1FFF;
-        func_8011AAF4(D_8025C228, 0x17E, arg0, 0, 1, 0.0f, func_8001EAD0(t) * 25.0f + arg0->unk90, arg0->unk94 + 20.0f, func_8001EB64(t) * 25.0f + arg0->unk98, 0.0f, arg0->unk90, arg0->unk94 + 15.0f, arg0->unk98, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025C228, 0x17E, arg0, 0, 1, 0.0f, mathSinTbl13(t) * 25.0f + arg0->unk90, arg0->unk94 + 20.0f, mathCosTbl13(t) * 25.0f + arg0->unk98, 0.0f, arg0->unk90, arg0->unk94 + 15.0f, arg0->unk98, 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, a05DemoPlayerAct2B);
     }
 }

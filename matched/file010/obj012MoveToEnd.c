@@ -26,7 +26,7 @@ struct obj012MoveToEnd_Arg1 {
     struct obj012MoveToEnd_Struct24 *unk0;
     struct obj012MoveToEnd_Struct24 *unk4;
 };
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
 extern void obj012Main(obj012Main_Arg0 *arg0, s32 arg1);
 
 extern void gobjSetMidProc(s32, void *);
@@ -37,7 +37,7 @@ void obj012MoveToEnd(struct obj012MoveToEnd_Arg0 *arg0, struct obj012MoveToEnd_A
     p = arg0->unk24->unk30;
     v = arg0->unk38->unk10;
 
-    if (func_8012AAE8(arg0, p->unk4, (f32)((f64)(f32)(s16)(v >> 16) + 0.5), p->unkC, (f32)(v & 0xFFFF)) == 0) {
+    if (objSetVelToPoint(arg0, p->unk4, (f32)((f64)(f32)(s16)(v >> 16) + 0.5), p->unkC, (f32)(v & 0xFFFF)) == 0) {
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5);
         gobjSetMidProc((s32)arg0, obj012Main);
     }

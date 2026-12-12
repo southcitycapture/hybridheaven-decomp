@@ -1,8 +1,8 @@
 #include "common.h"
 
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 
 typedef struct {
     f32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34, f38, f3C;
@@ -19,12 +19,12 @@ void mathMtxRotXYZTransF(void *a0, f32 a1, f32 a2, f32 a3, s16 a4, s16 a5, s16 a
     f32 n1;
     f32 c;
 
-    s1 = func_8001EAD0(a4);
-    s0 = func_8001EB64(a4);
-    sp40 = func_8001EAD0(a5);
-    sp34 = func_8001EB64(a5);
-    sp3C = func_8001EAD0(a6);
-    c = func_8001EB64(a6);
+    s1 = mathSinTbl13(a4);
+    s0 = mathCosTbl13(a4);
+    sp40 = mathSinTbl13(a5);
+    sp34 = mathCosTbl13(a5);
+    sp3C = mathSinTbl13(a6);
+    c = mathCosTbl13(a6);
     n1 = -s1;
     neg_s0 = -s0;
     m->f0 = sp34 * c;

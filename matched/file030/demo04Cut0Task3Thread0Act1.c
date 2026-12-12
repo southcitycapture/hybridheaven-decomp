@@ -33,7 +33,7 @@ extern u8 D_8038D89C[];
 extern u8 D_8038D88C[];
 extern u8 D_801EB6D0[];
 extern u8 D_801D9110[];
-extern void func_8012CF8C(s32, void *, s32, s32);
+extern void kindGetSegAddr(s32, void *, s32, s32);
 extern struct demo04Cut0Task3Thread3Act13_StructC *D_8038D8D0;
 
 #define OBJ3BAC ((demo04Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
@@ -47,14 +47,14 @@ s32 demo04Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     }
     dobjCreate(D_8038D8CC, D_8038D88C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x48A, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x48A, 1);
-    func_8012C89C(D_8038D8CC, 2, 0x48A, 2);
-    func_8012CF8C(D_8038D8CC, (u8 *)OBJ3BAC[2]->unk30 + 0x40, 0x48A, 4);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x48A, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x48A, 1);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x48A, 2);
+    kindGetSegAddr(D_8038D8CC, (u8 *)OBJ3BAC[2]->unk30 + 0x40, 0x48A, 4);
     OBJ3BAC[2]->unk30->unk30 = (s32)D_801EB6D0 | 0x40000000;
-    func_8012C89C(D_8038D8CC, 3, 0x48A, 3);
-    func_8012C89C(D_8038D8CC, 4, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x2D2, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x48A, 3);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D2, 0);
     OBJ3BAC[0]->unk30->unk4 = 0.0f;
     OBJ3BAC[0]->unk30->unk8 = 0.0f;
     OBJ3BAC[0]->unk30->unkC = -42.0f;

@@ -20,38 +20,38 @@ struct obj104Init_Outer {
 };
 void obj104WaitPlayer(void *arg0, s32 arg1);
 void obj104Idle(s32 arg0, s32 arg1);
-extern s32 func_80126CC0(s32, void *);
+extern s32 objStructStart(s32, void *);
 struct obj104Init_Buf {
     s32 w0;
     s32 w4;
     s32 w8;
     s32 wC;
 };
-extern s32 func_80133A24(s32);
-extern u8 func_80126EAC[];
+extern s32 evtFlagTest(s32);
+extern u8 objCommonDestruct[];
 extern u8 D_8017AF90[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void obj104Init(s32 arg0, struct obj104Init_Outer **arg1) {
     struct obj104Init_Buf sp20;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        sp20 = *(struct obj104Init_Buf *)&D_80164F40;
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        sp20 = *(struct obj104Init_Buf *)&gSdataModelDobjDesc;
         sp20.w4 = 0x80000600;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C((void *)arg0, 0, 0x292, 2);
+        objSetDobjKindModel((void *)arg0, 0, 0x292, 2);
         (*arg1)->unk30->u24 |= 0x400;
         (*arg1)->unk30->u30 = (s32)D_8017AF90 | 0x40000000;
         (*arg1)->unk30->u4 = 0.0f;
         (*arg1)->unk30->u8 = 0.0f;
         (*arg1)->unk30->uC = 0.0f;
-        (*arg1)->unk30->u4C = D_801BBBF0[0xF32];
-        (*arg1)->unk30->u4D = D_801BBBF0[0xF33];
-        (*arg1)->unk30->u4E = D_801BBBF0[0xF34];
-        (*arg1)->unk30->u4F = D_801BBBF0[0xF35];
-        if (func_80133A24(0x171) != 0) {
-            func_8012C89C((void *)arg0, 0, 0x292, 3);
+        (*arg1)->unk30->u4C = gGameWork[0xF32];
+        (*arg1)->unk30->u4D = gGameWork[0xF33];
+        (*arg1)->unk30->u4E = gGameWork[0xF34];
+        (*arg1)->unk30->u4F = gGameWork[0xF35];
+        if (evtFlagTest(0x171) != 0) {
+            objSetDobjKindModel((void *)arg0, 0, 0x292, 3);
             gobjSetMidProc((void *)arg0, (void *)obj104Idle);
             return;
         }

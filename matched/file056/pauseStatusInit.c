@@ -3,7 +3,7 @@ extern u8 D_80006214(void *);
 extern s32 D_8038A9A0;
 extern void *D_8038A9A8;
 extern void gobjSetMidProc(void *a0, void (*a1)());
-extern s32 func_80126A0C(void *a0, s32 a1, s32 a2);
+extern s32 fileLoadThrottled(void *a0, s32 a1, s32 a2);
 extern void gobjSetLastDobjColors(s32, s32, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 void pauseStatusDrawCounters(s32 arg0, s32 arg1);
@@ -78,7 +78,7 @@ void pauseStatusInit(pauseStatusInit_A *arg0, pauseStatusInit_T **arg1) {
     sp6C = D_80388D4C;
     sp64 = D_80388D54;
     sp5C = D_80388D5C;
-    if (func_80126A0C(arg0, 0x122, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x122, 0) != 0) {
         for (i = 0; i < 6; i++) {
 
             dobjCreateSprite((s32)arg0, &spE6, 0x26, sp98.e[i].v[4], sp98.e[i].v[5] + 0x14, 0x30, 0x1A, 0, 0, 0xFF, 0x21D, 0);

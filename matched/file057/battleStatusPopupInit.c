@@ -16,9 +16,9 @@ void battleStatusPopupInit(struct battleStatusPopupInit_StructObj *arg0, s32 arg
     s32 var_v1;
 
     sp2B = 0;
-    if (D_801BBBF0[0x1030] == 0) {
-        if ((*(u16 *)(D_801BBBF0 + 0x2C) == 0xA) ||
-            (var_v1 = 0xB4, (*(u16 *)(D_801BBBF0 + 0x2C) == 0xB))) {
+    if (gGameWork[0x1030] == 0) {
+        if ((*(u16 *)(gGameWork + 0x2C) == 0xA) ||
+            (var_v1 = 0xB4, (*(u16 *)(gGameWork + 0x2C) == 0xB))) {
             var_v0 = 0x46;
             var_v1 = 0xA0;
         } else {

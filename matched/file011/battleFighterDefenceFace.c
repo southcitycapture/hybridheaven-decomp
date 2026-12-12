@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -53,17 +53,17 @@ struct battleFighterDefenceTurnWait_Obj {
     u8 pad0[0x36];
     u16 unk36;
 };
-extern void *func_802256E4(s32, s32, s32);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 
-extern s32 func_80224AC4(s32, s32);
+extern s32 battleFighterRotateToOpponent(s32, s32);
 extern void battleFighterStartEvade();
 extern void battleFighterStartGuard();
 extern void battleFighterEndAction();
 extern void battleCounterStart(void *, s32);
 struct battleFighterDefenceTurnWait_Obj;
 void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0, s32 arg1);
-extern s32 func_80224BEC(void *, void *);
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern s32 battleFighterStartTurnMotion(void *, void *);
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 
 void battleFighterDefenceFace(struct battleFighterDefenceFace_Actor *arg0, s32 arg1) {
     s32 sp44;
@@ -73,24 +73,24 @@ void battleFighterDefenceFace(struct battleFighterDefenceFace_Actor *arg0, s32 a
     struct battleFighterTurnToOpponent_Struct sp30;
 
     sp44 = arg0->unk5C;
-    if ((s32)arg0 == D_801BBBF0.unkDC) {
+    if ((s32)arg0 == gGameWork.unkDC) {
         v1 = (struct battleFighterDefenceFace_Struct *)&D_801BC03C;
     } else {
         v1 = (struct battleFighterDefenceFace_Struct *)&D_801BC3D8;
     }
     v1->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (v1->unk2D8 == 0xE) {
             t0 = 0;
         } else {
-            detectionResult = func_80224AC4((s32)arg0, 0);
+            detectionResult = battleFighterRotateToOpponent((s32)arg0, 0);
             t0 = detectionResult;
         }
         if (v1->u30.b.f == 0) {
             v1->u30.b.f = v1->unk2F9 + 2;
         }
-        func_802256E4(&sp30, (s32)arg0, 0);
-        if (func_80011140(arg1, sp44, sp30, 3) != 0) {
+        battleFighterMotionRequestIdx(&sp30, (s32)arg0, 0);
+        if (motionBlendToAll(arg1, sp44, sp30, 3) != 0) {
             if (t0 == 0) {
                 if (v1->unk2D8 == 0xE) {
                     gobjSetMidProc((s32)arg0, battleFighterStartEvade);
@@ -102,7 +102,7 @@ void battleFighterDefenceFace(struct battleFighterDefenceFace_Actor *arg0, s32 a
                     gobjSetMidProc((s32)arg0, battleFighterEndAction);
                 }
             } else {
-                func_80224BEC((s32)arg0, arg1);
+                battleFighterStartTurnMotion((s32)arg0, arg1);
                 gobjSetMidProc((s32)arg0, battleFighterDefenceTurnWait);
             }
         }

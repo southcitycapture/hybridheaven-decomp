@@ -35,9 +35,9 @@ typedef struct playerMoveWalk_Table {
 
 extern u16 D_80011140(s32, s32, playerMoveWalk_Table, s32);
 extern void D_8013A28C(s32, playerMoveWalk_Sub);
-extern void func_800111E0(s32, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern void motionSetLoop(s32, void *);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 /* globals reached from an earlier-declared symbol */
 #define GOUTER (*(playerMoveWalk_Outer **)&D_801BBCD0__playerMoveWalk)
@@ -60,15 +60,15 @@ a:
     D_8013A28C(arg1, *p);
     arg0->unk2C = (arg0->unk2C | 0x60);
     arg0->unk2C = arg0->unk2C & ~0x80;
-    func_800111E0(arg1, &p->unk6);
-    arg0->unk40 = (f32)(((f64)func_8001EAD0(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
-    arg0->unk48 = (f32)(((f64)func_8001EB64(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    motionSetLoop(arg1, &p->unk6);
+    arg0->unk40 = (f32)(((f64)mathSinTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    arg0->unk48 = (f32)(((f64)mathCosTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
     return;
 def:
     D_80011140(arg1, arg2, GTABLE, 5);
     arg0->unk2C = arg0->unk2C & ~0x80;
-    arg0->unk40 = (f32)(((f64)func_8001EAD0(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
-    arg0->unk48 = (f32)(((f64)func_8001EB64(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    arg0->unk40 = (f32)(((f64)mathSinTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
+    arg0->unk48 = (f32)(((f64)mathCosTbl13(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
 }
 #undef GOUTER
 #undef GTABLE

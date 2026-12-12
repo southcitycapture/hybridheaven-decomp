@@ -53,7 +53,7 @@ struct dobjModelSmallInit_C {
     f32 unk34;
     f32 unk38;
 };
-extern void *func_8000C3B0();
+extern void *dobjFlagsToDisplayList();
 
 void dobjModelSmallInit(struct dobjModelSmallInit_A *arg0, struct dobjModelSmallInit_C *arg1)
 {
@@ -72,7 +72,7 @@ void dobjModelSmallInit(struct dobjModelSmallInit_A *arg0, struct dobjModelSmall
   v->unk0 = arg1->unk18;
   v->unk2C = arg1->unk20;
   v->unk28 = arg1->unk1C;
-  v->unk30 = func_8000C3B0();
+  v->unk30 = dobjFlagsToDisplayList();
   v->unk34 = 0;
   v->unk3A = 0;
   if (arg1->unk34 != z)

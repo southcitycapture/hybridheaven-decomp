@@ -34,16 +34,16 @@ typedef struct obj109Main_Struct_Holder {
     obj109Main_Struct_Cam *unk2C;
 } obj109Main_Struct_Holder;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s16 randInt(s32);
-extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
-extern s32 func_80150584(void);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
-extern void func_801FCAE0(f32, f32, f32, s32);
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, s32);
+extern f32 mathDist3(f32, f32, f32, f32, f32, f32);
+extern s32 doorIsPassing(void);
+extern void sndSetVolByDist(f32, f32, f32, f32, s32);
+extern void sndSetPanByDir(f32, f32, f32, s32);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 extern u8 D_801BBC0D;
 extern obj109Main_Struct_Holder *D_801BBCD0;
@@ -63,32 +63,32 @@ void obj109Main(obj109Main_Struct *arg0, s32 arg1) {
     s32 r;
     f32 sc[2];
 
-    if ((arg0->unk38->unk10 >> 0x18) != 2 && arg0->unk94 == 0 && func_80150584() == 0) {
+    if ((arg0->unk38->unk10 >> 0x18) != 2 && arg0->unk94 == 0 && doorIsPassing() == 0) {
         sndPlay(0x1A0);
         arg0->unk94 = 1;
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
-        dist = func_8012FFDC(POS(unk6), POS(unk8), POS(unkA), D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
+        dist = mathDist3(POS(unk6), POS(unk8), POS(unkA), D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
         if (dist < D_80246C60) {
             D_80246C60 = dist;
-            func_801FCA4C(POS(unk6), POS(unk8), POS(unkA), 500.0f, 0x1A0);
-            func_801FCAE0(POS(unk6), POS(unk8), POS(unkA), 0x1A0);
+            sndSetVolByDist(POS(unk6), POS(unk8), POS(unkA), 500.0f, 0x1A0);
+            sndSetPanByDir(POS(unk6), POS(unk8), POS(unkA), 0x1A0);
         }
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
         if (!(arg0->unk3C++ & 1)) {
             sp76 = randInt(0x2000);
             sp7C = randInt(0x3E8) / 100.0;
-            sc[0] = func_8001EAD0((s32)sp76);
-            sc[1] = func_8001EB64((s32)sp76);
+            sc[0] = mathSinTbl13((s32)sp76);
+            sc[1] = mathCosTbl13((s32)sp76);
             r = randInt(0x46);
-            func_80129FB8(sc[0] * sp7C + POS(unk6), arg0->unk90 + POS(unk8) + 4.0, sc[1] * sp7C + POS(unkA), 0.0f, 0.800000012f, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4, r / 1000.0 + 0.15, 0xB, 0);
+            fxSpawnParticle(sc[0] * sp7C + POS(unk6), arg0->unk90 + POS(unk8) + 4.0, sc[1] * sp7C + POS(unkA), 0.0f, 0.800000012f, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4, r / 1000.0 + 0.15, 0xB, 0);
         }
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
         sp74 = D_802443D8[D_801BBC0D];
-        if (func_801FD644(POS(unk6), POS(unk8), POS(unkA), arg0->unk90,
-                          func_8001EF38(POS(unk6) - D_801BBCD0->unk2C->unk4, POS(unkA) - D_801BBCD0->unk2C->unkC), 1.0f, 1.0f, sp74) != 0) {
+        if (obj054HitPlayer(POS(unk6), POS(unk8), POS(unkA), arg0->unk90,
+                          mathAtan2Tbl13(POS(unk6) - D_801BBCD0->unk2C->unk4, POS(unkA) - D_801BBCD0->unk2C->unkC), 1.0f, 1.0f, sp74) != 0) {
             fxPoolSpawn(POS(unk6), POS(unk8), POS(unkA), 0.0f, 0.0f, 0.0f, 2);
         }
     }

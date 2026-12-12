@@ -1,6 +1,6 @@
 #include "context.h"
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 typedef struct cpuFile063AttackThink_StructA {
     u8 pad0[0xC];
     void *unkC;
@@ -44,27 +44,27 @@ void cpuFile063AttackThink(cpuFile063AttackThink_StructA *arg0, s32 arg1) {
     cpuFile063AttackThink_StructB *a1;
     cpuFile063AttackThink_StructB *a2;
 
-    a1 = D_801BBBF0.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC03C : (cpuFile063AttackThink_StructB *)D_801BC3D8;
-    a2 = D_801BBBF0.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC3D8 : (cpuFile063AttackThink_StructB *)D_801BC03C;
+    a1 = gGameWork.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC03C : (cpuFile063AttackThink_StructB *)D_801BC3D8;
+    a2 = gGameWork.unkDC == arg0->unkC ? (cpuFile063AttackThink_StructB *)D_801BC3D8 : (cpuFile063AttackThink_StructB *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL(arg0, a1, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->u30.c.h30 & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((a1->u30.c.h30 & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuFile063AttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if (a1->unk2 < a1->unk0 / 5 && arg0->unkA0 != 0 && !(arg0->unk9A & 0x20)) {
         CALL(arg0, a1, a2);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         CALL(arg0, a1, a2);
         return;

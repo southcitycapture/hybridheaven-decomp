@@ -27,13 +27,13 @@ typedef struct obj155ScriptRun_Glob {
 
 extern void gobjSetMidProc();
 void obj132ScriptRun(s32 arg0) {
-    ((obj155ScriptRun_Glob *)&D_801BBBF0)->unk104C = (s32) (((obj155ScriptRun_Glob *)&D_801BBBF0)->unkE8->unk2C->unk30 * 1000.0f);
-    ((obj155ScriptRun_Glob *)&D_801BBBF0)->unk1050 = (s32) (((obj155ScriptRun_Glob *)&D_801BBBF0)->unkE8->unk2C->unk34 * 1000.0f);
-    ((obj155ScriptRun_Glob *)&D_801BBBF0)->unk1054 = (s32) (((obj155ScriptRun_Glob *)&D_801BBBF0)->unkE8->unk2C->unk38 * 1000.0f);
-    ((obj155ScriptRun_Glob *)&D_801BBBF0)->unk1058 = (s32) (((obj155ScriptRun_Glob *)&D_801BBBF0)->unkE8->unk2C->unk3C * 1000.0f);
-    ((obj155ScriptRun_Glob *)&D_801BBBF0)->unk105C = (s32) (((obj155ScriptRun_Glob *)&D_801BBBF0)->unkE8->unk2C->unk40 * 1000.0f);
-    ((obj155ScriptRun_Glob *)&D_801BBBF0)->unk1060 = (s32) (((obj155ScriptRun_Glob *)&D_801BBBF0)->unkE8->unk2C->unk44 * 1000.0f);
-    if (func_802039B0() != 0) {
+    ((obj155ScriptRun_Glob *)&gGameWork)->unk104C = (s32) (((obj155ScriptRun_Glob *)&gGameWork)->unkE8->unk2C->unk30 * 1000.0f);
+    ((obj155ScriptRun_Glob *)&gGameWork)->unk1050 = (s32) (((obj155ScriptRun_Glob *)&gGameWork)->unkE8->unk2C->unk34 * 1000.0f);
+    ((obj155ScriptRun_Glob *)&gGameWork)->unk1054 = (s32) (((obj155ScriptRun_Glob *)&gGameWork)->unkE8->unk2C->unk38 * 1000.0f);
+    ((obj155ScriptRun_Glob *)&gGameWork)->unk1058 = (s32) (((obj155ScriptRun_Glob *)&gGameWork)->unkE8->unk2C->unk3C * 1000.0f);
+    ((obj155ScriptRun_Glob *)&gGameWork)->unk105C = (s32) (((obj155ScriptRun_Glob *)&gGameWork)->unkE8->unk2C->unk40 * 1000.0f);
+    ((obj155ScriptRun_Glob *)&gGameWork)->unk1060 = (s32) (((obj155ScriptRun_Glob *)&gGameWork)->unkE8->unk2C->unk44 * 1000.0f);
+    if (kugutuScriptRun() != 0) {
         gobjSetMidProc(arg0, &obj132ChangeRoom);
     }
 }

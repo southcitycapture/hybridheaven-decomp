@@ -6,16 +6,16 @@ struct modelsFree_Struct {
 };
 
 extern void func_800279F0(void *a0, s32 a1);
-extern u8 D_801BD980[];
-extern u8 D_801BEB00[];
+extern u8 gModels[];
+extern u8 gModelsUsed[];
 
 s32 modelsFree(struct modelsFree_Struct *arg0) {
     u8 temp_v0;
 
     temp_v0 = arg0->unk60;
     if ((s32) temp_v0 < 0x14) {
-        D_801BEB00[temp_v0] = 0;
-        func_800279F0(&D_801BD980[arg0->unk60 * 0xE0], 0xE0);
+        gModelsUsed[temp_v0] = 0;
+        func_800279F0(&gModels[arg0->unk60 * 0xE0], 0xE0);
         return 0;
     }
     return 1;

@@ -16,8 +16,8 @@ s32 arg1;
     struct obj113BlendMotion2_Inner *p;
 
     p = arg0->unk5C;
-    if (func_8012CE9C(arg1, p, *(struct obj113WaitFlag140_Cfg *)((u8 *)&D_80258D80 + 0x24), 0x14) == 0) {
-        func_80010550(arg1, p);
+    if (objMotionStep(arg1, p, *(struct obj113WaitFlag140_Cfg *)((u8 *)&D_80258D80 + 0x24), 0x14) == 0) {
+        motionPlay(arg1, p);
         if (arg0->unk94--) {
         } else {
             p->unk78 = 1;

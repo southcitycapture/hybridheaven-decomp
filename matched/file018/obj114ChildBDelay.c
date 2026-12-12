@@ -46,7 +46,7 @@ typedef struct obj114ChildBDelay_StructA1 {
     obj114ChildBDelay_StructObj *objs[11];
 } obj114ChildBDelay_StructA1;
 
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 void obj114ChildBDelay(obj114ChildBDelay_StructA0 *arg0, obj114ChildBDelay_StructA1 *arg1) {
     obj114ChildBDelay_StructIn *x;
     s32 i;
@@ -67,11 +67,11 @@ loop:
     if (0.0f < arg0->unk44) {
         if (!(arg0->unk94++ & 1)) {
             i = arg0->unk92;
-            func_8012C89C(arg0, i, 3, 4);
+            objSetDobjKindModel(arg0, i, 3, 4);
             arg1->objs[i]->unk30->unk24 = 0x60300;
             arg1->objs[i]->unk30->unk30 = (u32)D_80258FE0 | 0x40000000;
             dobjSetPriority(arg1->objs[i], 0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
+            objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, i);
             arg1->objs[i]->unk30->unk18 = 0.5f;
             arg1->objs[i]->unk30->unk1C = 0.5f;
             arg1->objs[i]->unk30->unk20 = 0.5f;
@@ -99,9 +99,9 @@ loop:
             arg1->objs[1]->unk30->unk12 = 0;
             arg1->objs[1]->unk30->unk14 = 0;
         } else {
-            arg1->objs[1]->unk30->unk4 = ((obj114ChildBDelay_StructG *)&D_801BBBF0)->unkE0->unk2C->unk4;
+            arg1->objs[1]->unk30->unk4 = ((obj114ChildBDelay_StructG *)&gGameWork)->unkE0->unk2C->unk4;
             arg1->objs[1]->unk30->unk8 = 200.0f;
-            arg1->objs[1]->unk30->unkC = ((obj114ChildBDelay_StructG *)&D_801BBBF0)->unkE0->unk2C->unkC;
+            arg1->objs[1]->unk30->unkC = ((obj114ChildBDelay_StructG *)&gGameWork)->unkE0->unk2C->unkC;
             arg1->objs[1]->unk30->unk10 = 0x1800;
             arg1->objs[1]->unk30->unk12 = 0;
             arg1->objs[1]->unk30->unk14 = 0;

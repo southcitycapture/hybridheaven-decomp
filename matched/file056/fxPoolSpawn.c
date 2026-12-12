@@ -24,14 +24,14 @@ struct fxPoolSpawn_Struct {
 s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
     struct fxPoolSpawn_Struct *p;
 extern s32 gobjCountFreeChecked();
-extern struct fxPoolSpawn_Struct *func_8012C4D0(s32, struct fxPoolSpawn_Vec, s32);
+extern struct fxPoolSpawn_Struct *objCreate(s32, struct fxPoolSpawn_Vec, s32);
     extern s32 D_801BBC2C;
     extern struct fxPoolSpawn_Vec gFxPoolDesc;
 
     if (gobjCountFreeChecked() < 0x21) {
         return 0;
     }
-    p = (struct fxPoolSpawn_Struct *)func_8012C4D0(D_801BBC2C, gFxPoolDesc, 4);
+    p = (struct fxPoolSpawn_Struct *)objCreate(D_801BBC2C, gFxPoolDesc, 4);
     if (p != NULL) {
         p->unk94 = arg0;
         p->unk98 = arg1;

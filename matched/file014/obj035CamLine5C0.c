@@ -7,13 +7,13 @@ struct obj035BlendMotion15_Triple {
 };
 extern struct obj035BlendMotion15_Triple D_802484B8;
 extern void gobjSetMidProc();
-extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
@@ -60,8 +60,8 @@ void obj035CamLine5C0(struct obj035Motion3_Obj *arg0, s32 arg1) {
 
     s0 = arg0->unk5C;
     D_8013A334(sp58, arg1, s0, 6);
-    func_8011AAF4(D_8024A9F4, 0x5C0, arg0, 0, 1, 4294967296.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk30, -544.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
-    if ((func_8012CE9C(arg1, s0, *(struct obj035Think_Table *)&D_802484B8, 0xA) == 0) && (D_80010550(arg1, s0) != 0)) {
+    camera_changeEX(D_8024A9F4, 0x5C0, arg0, 0, 1, 4294967296.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk30, -544.0f, ((struct obj035CamLine5C0_Struct3 *)D_801BBCD8->unk2C)->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
+    if ((objMotionStep(arg1, s0, *(struct obj035Think_Table *)&D_802484B8, 0xA) == 0) && (D_80010550(arg1, s0) != 0)) {
         s0->unk78 = 1;
         gobjSetMidProc(arg0, obj035CamLine5D1);
     }

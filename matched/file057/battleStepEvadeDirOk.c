@@ -7,12 +7,12 @@ s32 battleStepEvadeDirOk(void *arg0) {
     struct battleGroundTechApproachSide_Obj1 *var_a0;
     u8 *var_v1;
 
-    if (arg0 != D_801BBBF0.unkDC) {
-        var_a0 = D_801BBBF0.unkDC;
+    if (arg0 != gGameWork.unkDC) {
+        var_a0 = gGameWork.unkDC;
     } else {
-        var_a0 = D_801BBBF0.unkEC;
+        var_a0 = gGameWork.unkEC;
     }
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         var_v1 = D_801BC03C;
     } else {
         var_v1 = D_801BC3D8;

@@ -5,19 +5,19 @@
 #define D_80164E00 D_80164E00__camManagerPushEye
 #define D_801BBBD0 D_801BBBD0__camManagerPushEye
 #define D_801BBBD2 D_801BBBD2__camManagerPushEye
-#define D_801BBBF0 D_801BBBF0__camManagerPushEye
-#define func_8001EAD0 func_8001EAD0__camManagerPushEye
-#define func_8001EB64 func_8001EB64__camManagerPushEye
-#define func_8001EF38 func_8001EF38__camManagerPushEye
+#define gGameWork gGameWork__camManagerPushEye
+#define mathSinTbl13 mathSinTbl13__camManagerPushEye
+#define mathCosTbl13 mathCosTbl13__camManagerPushEye
+#define mathAtan2Tbl13 mathAtan2Tbl13__camManagerPushEye
 #define func_8002FC20 func_8002FC20__camManagerPushEye
-#define func_801084C4 func_801084C4__camManagerPushEye
+#define colLineTestCamera colLineTestCamera__camManagerPushEye
 #define camGetViewAngles camGetViewAngles__camManagerPushEye
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern f32 D_8002FC20(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, s32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, s32, f32, f32);
 extern void camGetViewAngles(s16 *, s16 *);
 extern s32 D_801636F8;
 extern f32 D_80164E00;
@@ -39,7 +39,7 @@ typedef struct camManagerPushEye_StructGlobal {
     u8 pad3[0x380 - 0x374];
     f32 unk380, unk384, unk388;
 } camManagerPushEye_StructGlobal;
-extern camManagerPushEye_StructGlobal D_801BBBF0;
+extern camManagerPushEye_StructGlobal gGameWork;
 
 void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     s16 spFE, spFC, spFA, spF8, spF6;
@@ -59,24 +59,24 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     u32 mask;
 
     camGetViewAngles(&spFC, &spFA);
-    temp_v1 = D_801BBBF0.unkE8->unk2C;
+    temp_v1 = gGameWork.unkE8->unk2C;
     D_8002FC20(((temp_v1->unk30 - arg0) * (temp_v1->unk30 - arg0)) + ((temp_v1->unk34 - arg1) * (temp_v1->unk34 - arg1)) + ((temp_v1->unk38 - arg2) * (temp_v1->unk38 - arg2)), temp_v1->unk34 - arg1);
-    temp_v1  = D_801BBBF0.unkE8->unk2C;
-    func_8001EF38(temp_v1 ->unk38 - arg2, (temp_fa1 = temp_v1 ->unk30 - arg0));
+    temp_v1  = gGameWork.unkE8->unk2C;
+    mathAtan2Tbl13(temp_v1 ->unk38 - arg2, (temp_fa1 = temp_v1 ->unk30 - arg0));
     sp60 = sp5C = sp58 = 0.0f;
-    temp_v1  = D_801BBBF0.unkE8->unk2C;
+    temp_v1  = gGameWork.unkE8->unk2C;
     temp_fv0  = temp_v1 ->unk30 - arg0;
     temp_fv1  = temp_v1 ->unk38 - arg2;
-    if (func_8001EF38(D_801BBBF0.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1000) {
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
+    if (mathAtan2Tbl13(gGameWork.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1000) {
+        temp_v1  = gGameWork.unkE8->unk2C;
         temp_fv0  = temp_v1 ->unk30 - arg0;
         temp_fv1  = temp_v1 ->unk38 - arg2;
-        spFE = (func_8001EF38(D_801BBBF0.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF) - 0x2000;
+        spFE = (mathAtan2Tbl13(gGameWork.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF) - 0x2000;
     } else {
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
+        temp_v1  = gGameWork.unkE8->unk2C;
         temp_fv0  = temp_v1 ->unk30 - arg0;
         temp_fv1  = temp_v1 ->unk38 - arg2;
-        spFE = func_8001EF38(D_801BBBF0.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF;
+        spFE = mathAtan2Tbl13(gGameWork.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF;
     }
     temp_v0 = (s16)(arg4 + 0x800);
     if (temp_v0 & 0x1000) {
@@ -84,17 +84,17 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     } else {
         spF8 = temp_v0 & 0x1FFF;
     }
-    sp4C = func_8001EB64(arg3);
-    sp50 = func_8001EB64(spF8);
-    func_8001EB64(spFE);
-    func_8001EB64(arg3);
+    sp4C = mathCosTbl13(arg3);
+    sp50 = mathCosTbl13(spF8);
+    mathCosTbl13(spFE);
+    mathCosTbl13(arg3);
     spA0 = (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * sp50 * sp4C));
-    temp_fv1 = func_8001EAD0(spF8);
-    sp9C = (func_8001EAD0(spFE), (f32) (f64) ((D_80164E00 * temp_fv1) + (temp_fv0 = arg1)));
-    sp4C = func_8001EAD0(arg3);
-    sp50 = func_8001EB64(spF8);
-    func_8001EB64(spFE);
-    func_8001EAD0(arg3);
+    temp_fv1 = mathSinTbl13(spF8);
+    sp9C = (mathSinTbl13(spFE), (f32) (f64) ((D_80164E00 * temp_fv1) + (temp_fv0 = arg1)));
+    sp4C = mathSinTbl13(arg3);
+    sp50 = mathCosTbl13(spF8);
+    mathCosTbl13(spFE);
+    mathSinTbl13(arg3);
     temp_v0 = (s16)(spFA + 0x800);
     sp98 = (f32) (f64) ((temp_fv0 = arg2) + (D_80164E00 * sp50 * sp4C));
     if (temp_v0  & 0x1000) {
@@ -102,70 +102,70 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     } else {
         spEE = temp_v0  & 0x1FFF;
     }
-    temp_fv1 = func_8001EB64(spEE);
-    spDC = (func_8001EB64(spFC) * (D_80164E00 * temp_fv1)) + D_801BBBF0.unkE8->unk2C->unk30;
-    spD8 = (func_8001EAD0(spEE) * D_80164E00) + D_801BBBF0.unkE8->unk2C->unk34;
-    temp_fv1 = func_8001EB64(spEE);
-    spD4 = (func_8001EAD0(spFC) * (D_80164E00 * temp_fv1)) + D_801BBBF0.unkE8->unk2C->unk38;
-    if (func_801084C4(spA0, sp9C, sp98, (pad34 = *(s32 *)&spDC), spD8 , spD4 ) != 0) {
+    temp_fv1 = mathCosTbl13(spEE);
+    spDC = (mathCosTbl13(spFC) * (D_80164E00 * temp_fv1)) + gGameWork.unkE8->unk2C->unk30;
+    spD8 = (mathSinTbl13(spEE) * D_80164E00) + gGameWork.unkE8->unk2C->unk34;
+    temp_fv1 = mathCosTbl13(spEE);
+    spD4 = (mathSinTbl13(spFC) * (D_80164E00 * temp_fv1)) + gGameWork.unkE8->unk2C->unk38;
+    if (colLineTestCamera(spA0, sp9C, sp98, (pad34 = *(s32 *)&spDC), spD8 , spD4 ) != 0) {
         pad34 = D_801636F8;
         if (pad34 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
             pad34 = D_801636F8;
         }
-        if (D_801BBBF0.unk36C < 0.0f) {
-            temp_fv1 = -D_801BBBF0.unk36C;
+        if (gGameWork.unk36C < 0.0f) {
+            temp_fv1 = -gGameWork.unk36C;
         } else {
-            temp_fv1 = D_801BBBF0.unk36C;
+            temp_fv1 = gGameWork.unk36C;
         }
         if ((0.0001) < (f64) temp_fv1 ) {
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-            sp60 = sp60 + D_801BBBF0.unk368;
-            sp5C = sp5C + D_801BBBF0.unk36C;
-            sp58 = sp58 + D_801BBBF0.unk370;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+            sp60 = sp60 + gGameWork.unk368;
+            sp5C = sp5C + gGameWork.unk36C;
+            sp58 = sp58 + gGameWork.unk370;
         } else if (pad34 != 0) {
             temp_v0 = pad34;
         }
-    } else if (func_801084C4(arg0, arg1, arg2, (pad34 = *(s32 *)&spDC), spD8, spD4 ) != 0) {
+    } else if (colLineTestCamera(arg0, arg1, arg2, (pad34 = *(s32 *)&spDC), spD8, spD4 ) != 0) {
         pad34 = D_801636F8;
         if (pad34 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
-        if (D_801BBBF0.unk36C < 0.0f) {
-            temp_fv1 = -D_801BBBF0.unk36C;
+        if (gGameWork.unk36C < 0.0f) {
+            temp_fv1 = -gGameWork.unk36C;
         } else {
-            temp_fv1 = D_801BBBF0.unk36C;
+            temp_fv1 = gGameWork.unk36C;
         }
         if ((0.0001) < (f64) temp_fv1 ) {
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-            sp60 = sp60 + D_801BBBF0.unk368;
-            sp5C = sp5C + D_801BBBF0.unk36C;
-            sp58 = sp58 + D_801BBBF0.unk370;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+            sp60 = sp60 + gGameWork.unk368;
+            sp5C = sp5C + gGameWork.unk36C;
+            sp58 = sp58 + gGameWork.unk370;
         }
     }
-    temp_v1  = D_801BBBF0.unkE8->unk2C;
+    temp_v1  = gGameWork.unkE8->unk2C;
     temp_fv0  = temp_v1 ->unk30 - arg0;
     temp_fv1  = temp_v1 ->unk38 - arg2;
-    if (func_8001EF38(D_801BBBF0.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1000) {
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
+    if (mathAtan2Tbl13(gGameWork.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1000) {
+        temp_v1  = gGameWork.unkE8->unk2C;
         temp_fv0  = temp_v1 ->unk30 - arg0;
         temp_fv1  = temp_v1 ->unk38 - arg2;
-        spFE = (func_8001EF38(D_801BBBF0.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF) - 0x2000;
+        spFE = (mathAtan2Tbl13(gGameWork.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF) - 0x2000;
     } else {
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
+        temp_v1  = gGameWork.unkE8->unk2C;
         temp_fv0  = temp_v1 ->unk30 - arg0;
         temp_fv1  = temp_v1 ->unk38 - arg2;
-        spFE = func_8001EF38(D_801BBBF0.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF;
+        spFE = mathAtan2Tbl13(gGameWork.unkE8->unk2C->unk34 - arg1, func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ))) & 0x1FFF;
     }
     temp_v0 = (s16)(arg4 - 0x800);
     if (temp_v0 & 0x1000) {
@@ -173,17 +173,17 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     } else {
         spF6 = temp_v0 & 0x1FFF;
     }
-    sp4C = func_8001EB64(arg3);
-    sp50 = func_8001EB64(spF6);
-    func_8001EB64(spFE);
-    func_8001EB64(arg3);
+    sp4C = mathCosTbl13(arg3);
+    sp50 = mathCosTbl13(spF6);
+    mathCosTbl13(spFE);
+    mathCosTbl13(arg3);
     sp94 = (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * sp50 * sp4C));
-    temp_fv1 = func_8001EAD0(spF6);
-    sp90 = (func_8001EAD0(spFE), (f32) (f64) ((temp_fv0 = arg1) + (D_80164E00 * temp_fv1)));
-    sp4C = func_8001EAD0(arg3);
-    sp50 = func_8001EB64(spF6);
-    func_8001EB64(spFE);
-    func_8001EAD0(arg3);
+    temp_fv1 = mathSinTbl13(spF6);
+    sp90 = (mathSinTbl13(spFE), (f32) (f64) ((temp_fv0 = arg1) + (D_80164E00 * temp_fv1)));
+    sp4C = mathSinTbl13(arg3);
+    sp50 = mathCosTbl13(spF6);
+    mathCosTbl13(spFE);
+    mathSinTbl13(arg3);
     temp_v0 = (s16)(spFA - 0x800);
     sp8C = (f32) (f64) ((temp_fv0 = arg2) + (D_80164E00 * sp50 * sp4C));
     if (temp_v0  & 0x1000) {
@@ -191,205 +191,205 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     } else {
         spEC = temp_v0  & 0x1FFF;
     }
-    temp_fv1 = func_8001EB64(spEC);
-    spD0 = (func_8001EB64(spFC) * (D_80164E00 * temp_fv1)) + D_801BBBF0.unkE8->unk2C->unk30;
-    spCC = (func_8001EAD0(spEC) * D_80164E00) + D_801BBBF0.unkE8->unk2C->unk34;
-    temp_fv1 = func_8001EB64(spEC);
-    spC8 = (func_8001EAD0(spFC) * (D_80164E00 * temp_fv1)) + D_801BBBF0.unkE8->unk2C->unk38;
-    if (func_801084C4(sp94, sp90, sp8C, (pad34 = *(s32 *)&spD0), spCC , spC8 ) != 0) {
+    temp_fv1 = mathCosTbl13(spEC);
+    spD0 = (mathCosTbl13(spFC) * (D_80164E00 * temp_fv1)) + gGameWork.unkE8->unk2C->unk30;
+    spCC = (mathSinTbl13(spEC) * D_80164E00) + gGameWork.unkE8->unk2C->unk34;
+    temp_fv1 = mathCosTbl13(spEC);
+    spC8 = (mathSinTbl13(spFC) * (D_80164E00 * temp_fv1)) + gGameWork.unkE8->unk2C->unk38;
+    if (colLineTestCamera(sp94, sp90, sp8C, (pad34 = *(s32 *)&spD0), spCC , spC8 ) != 0) {
         pad34 = D_801636F8;
         if (pad34 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
             pad34 = D_801636F8;
         }
-        if (D_801BBBF0.unk36C < 0.0f) {
-            temp_fv1 = -D_801BBBF0.unk36C;
+        if (gGameWork.unk36C < 0.0f) {
+            temp_fv1 = -gGameWork.unk36C;
         } else {
-            temp_fv1 = D_801BBBF0.unk36C;
+            temp_fv1 = gGameWork.unk36C;
         }
         if ((0.0001) < (f64) temp_fv1 ) {
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-            sp60 += D_801BBBF0.unk368;
-            sp5C += D_801BBBF0.unk36C;
-            sp58 += D_801BBBF0.unk370;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+            sp60 += gGameWork.unk368;
+            sp5C += gGameWork.unk36C;
+            sp58 += gGameWork.unk370;
         } else if (pad34 != 0) {
             temp_v0 = pad34;
         }
-    } else if (func_801084C4(arg0, arg1, arg2, (pad34 = *(s32 *)&spD0), spCC, spC8 ) != 0) {
+    } else if (colLineTestCamera(arg0, arg1, arg2, (pad34 = *(s32 *)&spD0), spCC, spC8 ) != 0) {
         pad34 = D_801636F8;
         if (pad34 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
-        if (D_801BBBF0.unk36C < 0.0f) {
-            temp_fv1 = -D_801BBBF0.unk36C;
+        if (gGameWork.unk36C < 0.0f) {
+            temp_fv1 = -gGameWork.unk36C;
         } else {
-            temp_fv1 = D_801BBBF0.unk36C;
+            temp_fv1 = gGameWork.unk36C;
         }
         if ((0.0001) < (f64) temp_fv1 ) {
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-            temp_v1  = D_801BBBF0.unkE8->unk2C;
-            temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-            sp60 += D_801BBBF0.unk368;
-            sp5C += D_801BBBF0.unk36C;
-            sp58 += D_801BBBF0.unk370;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+            temp_v1  = gGameWork.unkE8->unk2C;
+            temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+            sp60 += gGameWork.unk368;
+            sp5C += gGameWork.unk36C;
+            sp58 += gGameWork.unk370;
         }
     }
-    temp_v1  = D_801BBBF0.unkE8->unk2C;
-    spFE = func_8001EF38(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
+    temp_v1  = gGameWork.unkE8->unk2C;
+    spFE = mathAtan2Tbl13(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
     temp_a0  = (s16) (arg3 + 0x1000) & 0x1FFF;
     sp38 = (s32) temp_a0 ;
-    temp_fv1 = func_8001EB64(temp_a0 );
-    sp70 = (func_8001EB64(spFE), (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * temp_fv1)));
-    temp_fv1 = func_8001EAD0(*(s16 *)((u8 *)&sp38 + 2));
-    sp68 = (func_8001EAD0(spFE), temp_v0 = (s16) (spFC + 0x1000) & 0x1FFF,
+    temp_fv1 = mathCosTbl13(temp_a0 );
+    sp70 = (mathCosTbl13(spFE), (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * temp_fv1)));
+    temp_fv1 = mathSinTbl13(*(s16 *)((u8 *)&sp38 + 2));
+    sp68 = (mathSinTbl13(spFE), temp_v0 = (s16) (spFC + 0x1000) & 0x1FFF,
             spE6 = temp_v0, (f32) (f64) ((temp_fv0 = arg2) + (D_80164E00 * temp_fv1)));
-    temp_fv0 = func_8001EB64(temp_v0);
-    temp_v1 = D_801BBBF0.unkE8->unk2C;
+    temp_fv0 = mathCosTbl13(temp_v0);
+    temp_v1 = gGameWork.unkE8->unk2C;
     spAC = (temp_fv0 * D_80164E00) + temp_v1->unk30;
     spA8 = temp_v1->unk34;
-    spA4 = (func_8001EAD0(spE6) * D_80164E00) + D_801BBBF0.unkE8->unk2C->unk38;
-    if (func_801084C4(sp70, arg1, sp68, (pad34 = *(s32 *)&spAC), spA8, spA4) != 0) {
+    spA4 = (mathSinTbl13(spE6) * D_80164E00) + gGameWork.unkE8->unk2C->unk38;
+    if (colLineTestCamera(sp70, arg1, sp68, (pad34 = *(s32 *)&spAC), spA8, spA4) != 0) {
         pad34 = D_801636F8;
         if (pad34 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
             pad34 = D_801636F8;
         }
         if (pad34 != 0) {
             temp_fv0  = spAC - sp70;
             temp_fv1  = spA4 - sp68;
             func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ));
-            temp_fv1  = D_801BBBF0.unk380 - sp70;
-            temp_fa1  = D_801BBBF0.unk388 - sp68;
+            temp_fv1  = gGameWork.unk380 - sp70;
+            temp_fa1  = gGameWork.unk388 - sp68;
             func_8002FC20((temp_fv1  * temp_fv1 ) + (temp_fa1  * temp_fa1 ));
-            temp_fv1  = spAC - D_801BBBF0.unk380;
-            temp_fa1  = spA4 - D_801BBBF0.unk388;
+            temp_fv1  = spAC - gGameWork.unk380;
+            temp_fa1  = spA4 - gGameWork.unk388;
             func_8002FC20((temp_fv1  * temp_fv1 ) + (temp_fa1  * temp_fa1 ));
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-        sp60 += D_801BBBF0.unk368;
-        sp5C += D_801BBBF0.unk36C;
-        sp58 += D_801BBBF0.unk370;
-    } else if (func_801084C4(arg0, arg1, arg2, (pad34 = *(s32 *)&spAC), spA8, spA4) != 0) {
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+        sp60 += gGameWork.unk368;
+        sp5C += gGameWork.unk36C;
+        sp58 += gGameWork.unk370;
+    } else if (colLineTestCamera(arg0, arg1, arg2, (pad34 = *(s32 *)&spAC), spA8, spA4) != 0) {
         pad34 = D_801636F8;
         if (pad34 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
             pad34 = D_801636F8;
         }
         if (pad34 != 0) {
             temp_fv0  = spAC - arg0;
             temp_fv1  = spA4 - arg2;
             func_8002FC20((temp_fv0  * temp_fv0 ) + (temp_fv1  * temp_fv1 ));
-            temp_fv1  = D_801BBBF0.unk380 - arg0;
-            temp_fa1  = D_801BBBF0.unk388 - arg2;
+            temp_fv1  = gGameWork.unk380 - arg0;
+            temp_fa1  = gGameWork.unk388 - arg2;
             func_8002FC20((temp_fv1  * temp_fv1 ) + (temp_fa1  * temp_fa1 ));
-            temp_fv1  = spAC - D_801BBBF0.unk380;
-            temp_fa1  = spA4 - D_801BBBF0.unk388;
+            temp_fv1  = spAC - gGameWork.unk380;
+            temp_fa1  = spA4 - gGameWork.unk388;
             func_8002FC20((temp_fv1  * temp_fv1 ) + (temp_fa1  * temp_fa1 ));
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-        sp60 += D_801BBBF0.unk368;
-        sp5C += D_801BBBF0.unk36C;
-        sp58 += D_801BBBF0.unk370;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+        sp60 += gGameWork.unk368;
+        sp5C += gGameWork.unk36C;
+        sp58 += gGameWork.unk370;
     }
-    temp_v1  = D_801BBBF0.unkE8->unk2C;
-    spFE = func_8001EF38(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
+    temp_v1  = gGameWork.unkE8->unk2C;
+    spFE = mathAtan2Tbl13(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
     temp_a0  = (s16) (arg3 - 0x800) & 0x1FFF;
     sp38 = (s32) temp_a0 ;
-    temp_fv1 = func_8001EB64(temp_a0 );
-    sp88 = (func_8001EB64(spFE), (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * temp_fv1)));
-    temp_fv1 = func_8001EAD0(*(s16 *)((u8 *)&sp38 + 2));
-    sp80 = (func_8001EAD0(spFE), temp_v0 = (s16) (spFC - 0x800) & 0x1FFF,
+    temp_fv1 = mathCosTbl13(temp_a0 );
+    sp88 = (mathCosTbl13(spFE), (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * temp_fv1)));
+    temp_fv1 = mathSinTbl13(*(s16 *)((u8 *)&sp38 + 2));
+    sp80 = (mathSinTbl13(spFE), temp_v0 = (s16) (spFC - 0x800) & 0x1FFF,
             spEA = temp_v0, (f32) (f64) ((temp_fv0 = arg2) + (D_80164E00 * temp_fv1)));
-    temp_fv0 = func_8001EB64(temp_v0);
-    temp_v1 = D_801BBBF0.unkE8->unk2C;
+    temp_fv0 = mathCosTbl13(temp_v0);
+    temp_v1 = gGameWork.unkE8->unk2C;
     spC4 = (temp_fv0 * D_80164E00) + temp_v1->unk30;
     spC0 = temp_v1->unk34;
-    spBC = (func_8001EAD0(spEA) * D_80164E00) + D_801BBBF0.unkE8->unk2C->unk38;
-    if (func_801084C4(sp88, arg1, sp80, *(s32 *)&spC4, spC0, spBC) != 0) {
+    spBC = (mathSinTbl13(spEA) * D_80164E00) + gGameWork.unkE8->unk2C->unk38;
+    if (colLineTestCamera(sp88, arg1, sp80, *(s32 *)&spC4, spC0, spBC) != 0) {
         if (D_801636F8 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-        sp60 += D_801BBBF0.unk368;
-        sp5C += D_801BBBF0.unk36C;
-        sp58 += D_801BBBF0.unk370;
-    } else if (func_801084C4(arg0, arg1, arg2, *(s32 *)&spC4, spC0, spBC) != 0) {
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+        sp60 += gGameWork.unk368;
+        sp5C += gGameWork.unk36C;
+        sp58 += gGameWork.unk370;
+    } else if (colLineTestCamera(arg0, arg1, arg2, *(s32 *)&spC4, spC0, spBC) != 0) {
         if (D_801636F8 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-        sp60 += D_801BBBF0.unk368;
-        sp5C += D_801BBBF0.unk36C;
-        sp58 += D_801BBBF0.unk370;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+        sp60 += gGameWork.unk368;
+        sp5C += gGameWork.unk36C;
+        sp58 += gGameWork.unk370;
     }
-    temp_v1  = D_801BBBF0.unkE8->unk2C;
-    spFE = func_8001EF38(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
+    temp_v1  = gGameWork.unkE8->unk2C;
+    spFE = mathAtan2Tbl13(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
     temp_a0  = (s16) (arg3 + 0x800) & 0x1FFF;
     sp38 = (s32) temp_a0 ;
-    temp_fv1 = func_8001EB64(temp_a0 );
-    sp7C = (func_8001EB64(spFE), (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * temp_fv1)));
-    temp_fv1 = func_8001EAD0(*(s16 *)((u8 *)&sp38 + 2));
-    sp74 = (func_8001EAD0(spFE), temp_v0 = (s16) (spFC + 0x800) & 0x1FFF,
+    temp_fv1 = mathCosTbl13(temp_a0 );
+    sp7C = (mathCosTbl13(spFE), (f32) (f64) ((temp_fv0 = arg0) + (D_80164E00 * temp_fv1)));
+    temp_fv1 = mathSinTbl13(*(s16 *)((u8 *)&sp38 + 2));
+    sp74 = (mathSinTbl13(spFE), temp_v0 = (s16) (spFC + 0x800) & 0x1FFF,
             spE8 = temp_v0, (f32) (f64) ((temp_fv0 = arg2) + (D_80164E00 * temp_fv1)));
-    temp_fv0 = func_8001EB64(temp_v0);
-    temp_v1 = D_801BBBF0.unkE8->unk2C;
+    temp_fv0 = mathCosTbl13(temp_v0);
+    temp_v1 = gGameWork.unkE8->unk2C;
     spB8 = (temp_fv0 * D_80164E00) + temp_v1->unk30;
     spB4 = temp_v1->unk34;
-    spB0 = (func_8001EAD0(spE8) * D_80164E00) + D_801BBBF0.unkE8->unk2C->unk38;
-    if (func_801084C4(sp7C, arg1, sp74, *(s32 *)&spB8, spB4, spB0) != 0) {
+    spB0 = (mathSinTbl13(spE8) * D_80164E00) + gGameWork.unkE8->unk2C->unk38;
+    if (colLineTestCamera(sp7C, arg1, sp74, *(s32 *)&spB8, spB4, spB0) != 0) {
         if (D_801636F8 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-        sp60 += D_801BBBF0.unk368;
-        sp5C += D_801BBBF0.unk36C;
-        sp58 += D_801BBBF0.unk370;
-    } else if (func_801084C4(arg0, arg1, arg2, *(s32 *)&spB8, spB4, spB0) != 0) {
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+        sp60 += gGameWork.unk368;
+        sp5C += gGameWork.unk36C;
+        sp58 += gGameWork.unk370;
+    } else if (colLineTestCamera(arg0, arg1, arg2, *(s32 *)&spB8, spB4, spB0) != 0) {
         if (D_801636F8 != 0) {
-            func_8001EF38(D_801BBBF0.unk370, D_801BBBF0.unk368);
+            mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk30 = temp_v1 ->unk30 + D_801BBBF0.unk368;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk34 = temp_v1 ->unk34 + D_801BBBF0.unk36C;
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v1 ->unk38 = temp_v1 ->unk38 + D_801BBBF0.unk370;
-        sp60 += D_801BBBF0.unk368;
-        sp5C += D_801BBBF0.unk36C;
-        sp58 += D_801BBBF0.unk370;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk30 = temp_v1 ->unk30 + gGameWork.unk368;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk34 = temp_v1 ->unk34 + gGameWork.unk36C;
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v1 ->unk38 = temp_v1 ->unk38 + gGameWork.unk370;
+        sp60 += gGameWork.unk368;
+        sp5C += gGameWork.unk36C;
+        sp58 += gGameWork.unk370;
     }
     if ((sp60 == 0.0f) && (sp5C == 0.0f) && (sp58 == 0.0f)) {
         if (D_801636F8 != 0) {
@@ -397,10 +397,10 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
         }
     } else {
         if (D_801636F8 != 0) {
-            func_8001EF38(sp58, sp60);
+            mathAtan2Tbl13(sp58, sp60);
         }
-        temp_v1  = D_801BBBF0.unkE8->unk2C;
-        temp_v0  = func_8001EF38(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
+        temp_v1  = gGameWork.unkE8->unk2C;
+        temp_v0  = mathAtan2Tbl13(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
         D_801BBBD2 = temp_v0 ;
         pad34 = D_801636F8;
         if (pad34 != 0) {
@@ -421,12 +421,12 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
 #undef D_80164E00
 #undef D_801BBBD0
 #undef D_801BBBD2
-#undef D_801BBBF0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef gGameWork
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef camGetViewAngles
 
 

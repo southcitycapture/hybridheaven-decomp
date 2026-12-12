@@ -1,11 +1,11 @@
 #include "common.h"
-typedef struct func_8022B4A4_StructBase {
+typedef struct battleCpuThinkAft_StructBase {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8022B4A4_StructBase;
-extern struct func_8022B4A4_StructBase D_801BBBF0;
+} battleCpuThinkAft_StructBase;
+extern struct battleCpuThinkAft_StructBase gGameWork;
 
 
 typedef struct battleCallCpuOverlay_StructT {
@@ -22,7 +22,7 @@ extern void func_8038D6F4(s32);
 extern void func_8038D7A4(s32);
 extern void func_8038D7B4(s32);
 extern void func_8038D7B8(s32);
-extern void func_8038D7D4(s32);
+extern void demoSoundInitHook(s32);
 extern void func_8038D8BC(s32);
 extern void func_8038D8EC(s32);
 extern void func_8038D900(s32);
@@ -61,7 +61,7 @@ s32 arg1;
     battleCallCpuOverlay_StructT *var_v1;
     s32 temp_v0;
 
-    var_v0 = (s32)&D_801BBBF0;
+    var_v0 = (s32)&gGameWork;
     if (arg1 == var_v0 + 0x44C) {
         var_v1 = *(battleCallCpuOverlay_StructT **)(var_v0 + 0xDC);
     } else {
@@ -124,7 +124,7 @@ s32 arg1;
         func_8038DA6C(arg0);
         return;
     case 0xF5:
-        func_8038D7D4(arg0);
+        demoSoundInitHook(arg0);
         return;
     case 0xF6:
         func_8038D6F4(arg0);

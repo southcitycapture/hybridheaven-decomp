@@ -7,7 +7,7 @@ typedef struct cpuPoisonSacManAttackThink_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuPoisonSacManAttackThink_StructG;
-extern cpuPoisonSacManAttackThink_StructG D_801BBBF0;
+extern cpuPoisonSacManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -72,8 +72,8 @@ typedef struct cpuPoisonSacManAttackThink_StructP {
     u8 pad3C[0x62];
     u16 unk9E;
 } cpuPoisonSacManAttackThink_StructP;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 
 void cpuPoisonSacManAttackThink(arg0, arg1)
     cpuPoisonSacManAttackThink_Struct *arg0;
@@ -82,33 +82,33 @@ void cpuPoisonSacManAttackThink(arg0, arg1)
     cpuPoisonSacManAttackThink_StructP *a1;
     cpuPoisonSacManAttackThink_StructP *a2;
 
-    a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuPoisonSacManAttackThink_StructP *)D_801BC03C : (cpuPoisonSacManAttackThink_StructP *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuPoisonSacManAttackThink_StructP *)D_801BC3D8 : (cpuPoisonSacManAttackThink_StructP *)D_801BC03C;
+    a1 = (gGameWork.unkDC == arg0->unkC) ? (cpuPoisonSacManAttackThink_StructP *)D_801BC03C : (cpuPoisonSacManAttackThink_StructP *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuPoisonSacManAttackThink_StructP *)D_801BC3D8 : (cpuPoisonSacManAttackThink_StructP *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuPoisonSacManChooseAttack((cpuPoisonSacManChooseAttack_StructC *)arg0, (cpuPoisonSacManChooseAttack_StructB *)a1, (cpuPoisonSacManChooseAttack_StructA *)a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->u30.h & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((a1->u30.h & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuPoisonSacManAttackThink;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuPoisonSacManChooseAttack((cpuPoisonSacManChooseAttack_StructC *)arg0, (cpuPoisonSacManChooseAttack_StructB *)a1, (cpuPoisonSacManChooseAttack_StructA *)a2);
         return;
     }
-    if (D_801BBBF0.unkB90 > 20.0f && arg0->unk9A == 0 && a2->unk9E == 0 && arg0->unk98 != 0) {
+    if (gGameWork.unkB90 > 20.0f && arg0->unk9A == 0 && a2->unk9E == 0 && arg0->unk98 != 0) {
         arg0->unk9A |= 0x100;
         cpuPoisonSacManChooseAttack((cpuPoisonSacManChooseAttack_StructC *)arg0, (cpuPoisonSacManChooseAttack_StructB *)a1, (cpuPoisonSacManChooseAttack_StructA *)a2);
         return;
     }
-    if (D_801BBBF0.unkB90 <= 20.0f && (arg0->unk9A & 0x100)) {
+    if (gGameWork.unkB90 <= 20.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A ^= 0x100;
         cpuPoisonSacManChooseAttack((cpuPoisonSacManChooseAttack_StructC *)arg0, (cpuPoisonSacManChooseAttack_StructB *)a1, (cpuPoisonSacManChooseAttack_StructA *)a2);
         return;

@@ -1,9 +1,9 @@
 #include "common.h"
 extern void gobjSetMidProc();
-extern s32 func_80010550(s32, s32, void *);
+extern s32 motionPlay(s32, s32, void *);
 typedef struct battleShockwaveWindup_Vec { s32 x; s32 y; s32 z; } battleShockwaveWindup_Vec;
-extern void func_8013A28C(s32, battleShockwaveWindup_Vec);
-extern void *func_80225664(void *, s32, s32);
+extern void humanoidSetBodyMotion(s32, battleShockwaveWindup_Vec);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 typedef struct battleShotCommandBegin_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } battleShotCommandBegin_StructSub;
 typedef union battleShotCommandBegin_StructAnim {
     battleShockwaveWindup_Vec vec;
@@ -44,7 +44,7 @@ void battleMasterShotWindup(void *arg0, s32 arg1) {
     battleShotCommandFire_Arg *actor;
     s32 object;
     battleShotCommandBegin_StructAnim anim;
-extern s32 func_80010550();
+extern s32 motionPlay();
 
     if ((s32)arg0 == D_801BBCCC) {
         state = (battleShotCommandFire_State *)D_801BC03C;
@@ -54,13 +54,13 @@ extern s32 func_80010550();
     actor = arg0;
     object = (s32)actor->unk5C;
     state->unk392 = 0;
-    if (func_80010550(arg1, object) != 0) {
-        func_80225664((battleShockwaveWindup_Vec *)&anim, arg0, 0x03200064);
+    if (motionPlay(arg1, object) != 0) {
+        battleFighterMotionRequest((battleShockwaveWindup_Vec *)&anim, arg0, 0x03200064);
         anim.fields.w8 = 3.0f;
         if (state->unk374 != 0) {
             anim.fields.w6 |= 0x100;
         }
-        func_8013A28C(arg1, anim.vec);
+        humanoidSetBodyMotion(arg1, anim.vec);
         gobjSetMidProc(arg0, battleShotCommandFire);
     }
 }

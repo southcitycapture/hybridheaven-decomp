@@ -28,21 +28,21 @@ void obj053CamLine271(obj053CamLine218_StructA *arg0, s32 arg1) {
     s32 v = *(u16 *)&arg0->h3C;
     (*(u16 *)&arg0->h3C)++;
     if (v == 0) {
-        ((obj053CamLine271_StructA *)*(void **)((u8 *)&D_801BBBF0 + 0xE0))->p->f4 = (D_80258AC8__load_obj053CamLine271);
-        ((obj053CamLine271_StructA *)*(void **)((u8 *)&D_801BBBF0 + 0xE0))->p->fC = D_80258ACC__load_obj053CamLine271;
-        ((obj053CamLine271_StructA *)*(void **)((u8 *)&D_801BBBF0 + 0xE0))->p->s12 = 0x1000;
+        ((obj053CamLine271_StructA *)*(void **)((u8 *)&gGameWork + 0xE0))->p->f4 = (D_80258AC8__load_obj053CamLine271);
+        ((obj053CamLine271_StructA *)*(void **)((u8 *)&gGameWork + 0xE0))->p->fC = D_80258ACC__load_obj053CamLine271;
+        ((obj053CamLine271_StructA *)*(void **)((u8 *)&gGameWork + 0xE0))->p->s12 = 0x1000;
     }
     if (v == 0x32) {
-        D_801BBBF0.f1E8 = (D_80258AD0__load_obj053CamLine271);
-        D_801BBBF0.f1EC = (D_80258AD4__load_obj053CamLine271);
-        D_801BBBF0.f1F0 = D_80258AD8__load_obj053CamLine271;
-        D_801BBBF0.f1F4 = -278.0f;
-        D_801BBBF0.f1F8 = (D_80258ADC__load_obj053CamLine271);
-        D_801BBBF0.f1FC = D_80258AE0__load_obj053CamLine271;
-        func_8011AAF4(D_80258800, 0x271, arg0, 0, 1, 0.0f, D_801BBBF0.f1E8, D_801BBBF0.f1EC, D_801BBBF0.f1F0, 0.0f, D_801BBBF0.f1F4, D_801BBBF0.f1F8, D_801BBBF0.f1FC, 0.0f, 35.0f, -1, -1);
+        gGameWork.f1E8 = (D_80258AD0__load_obj053CamLine271);
+        gGameWork.f1EC = (D_80258AD4__load_obj053CamLine271);
+        gGameWork.f1F0 = D_80258AD8__load_obj053CamLine271;
+        gGameWork.f1F4 = -278.0f;
+        gGameWork.f1F8 = (D_80258ADC__load_obj053CamLine271);
+        gGameWork.f1FC = D_80258AE0__load_obj053CamLine271;
+        camera_changeEX(D_80258800, 0x271, arg0, 0, 1, 0.0f, gGameWork.f1E8, gGameWork.f1EC, gGameWork.f1F0, 0.0f, gGameWork.f1F4, gGameWork.f1F8, gGameWork.f1FC, 0.0f, 35.0f, -1, -1);
         sndPlay(0x1B5);
-        func_800208C4(0x7C);
-        func_80133980(0x77);
+        sndPlayMusic(0x7C);
+        evtFlagSet(0x77);
     }
     if (v >= 0x6E && D_8011AAF4(D_80258840, 0x27D, arg0, 0, 2, D_80258AE4__load_obj053CamLine271, (D_80258AE8__load_obj053CamLine271), (D_80258AEC__load_obj053CamLine271), D_80258AF0__load_obj053CamLine271, D_80258AF4__load_obj053CamLine271, (D_80258AF8__load_obj053CamLine271), (D_80258AFC__load_obj053CamLine271), D_80258B00__load_obj053CamLine271, 0.0f, 35.0f, -1, -1) == 0) {
         arg0->h3C = 0;

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 typedef struct battleItemFxRestorer_StructA {
@@ -35,13 +35,13 @@ void battleItemUseStart(void *arg0)
     battleShotElement_Struct *state;
     u8 type;
 
-    if (arg0 != ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC) {
-        other = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC;
+    if (arg0 != ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC) {
+        other = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC;
     } else {
-        other = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkEC;
+        other = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkEC;
     }
 
-    if (arg0 == ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC) {
         state = (battleShotElement_Struct *) D_801BC03C;
     } else {
         state = (battleShotElement_Struct *) D_801BC3D8;

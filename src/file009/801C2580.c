@@ -26,21 +26,21 @@ const u8 D_801E2710[0x21C] =
     "\264\335\266\266\245\307\245\342\274\302\271\324 : %d\n\000\000"
     "\245\327\245\354\245\244\245\344\241\274\244\254\245\307\245\342\274\302\271\324\276\365\302\326\244\313\244\312\244\303\244\306\244\244\244\336\244\273\244\363\n\000\000";
 
-#define D_801BBBF0 D_801BBBF0__playerActDispatch
+#define gGameWork gGameWork__playerActDispatch
 #define gobjSetMidProc gobjSetMidProc__playerActDispatch
-#define func_8013A1B4 func_8013A1B4__playerActDispatch
+#define humanoidSetNodesMotion humanoidSetNodesMotion__playerActDispatch
 #define playerAct2Walk playerAct2Walk__playerActDispatch
 #define playerAct3Motion playerAct3Motion__playerActDispatch
 #define playerAct4Motion playerAct4Motion__playerActDispatch
 #define playerAct5Motion playerAct5Motion__playerActDispatch
 #define playerAct6Walk playerAct6Walk__playerActDispatch
-#define func_801C3B10 func_801C3B10__playerActDispatch
-#define func_801C3B2C func_801C3B2C__playerActDispatch
-#define func_801C3B5C func_801C3B5C__playerActDispatch
+#define playerSetScriptState playerSetScriptState__playerActDispatch
+#define playerSetScriptMode playerSetScriptMode__playerActDispatch
+#define playerTakeReport playerTakeReport__playerActDispatch
 #define playerSetAct playerSetAct__playerActDispatch
 #define playerGetAct playerGetAct__playerActDispatch
 #define playerProbeMaskRestore playerProbeMaskRestore__playerActDispatch
-#define func_801E5010 func_801E5010__playerActDispatch
+#define playerMoveMain playerMoveMain__playerActDispatch
 /* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
 extern struct playerAct6Turn_Struct10 D_801E0B10;
 
@@ -67,16 +67,16 @@ struct playerActDispatch_Config {
     u8 pad1D0[0x10];
     f32 unk1E0;
 };
-extern struct playerActDispatch_Config D_801BBBF0;
+extern struct playerActDispatch_Config gGameWork;
 extern s32 playerGetAct(void);
-extern void func_801C3B10(s32);
+extern void playerSetScriptState(s32);
 extern void playerSetAct(u16);
-extern void func_801C3B2C(s32);
+extern void playerSetScriptMode(s32);
 extern void playerProbeMaskRestore(void);
-extern u16 func_801C3B5C(void);
+extern u16 playerTakeReport(void);
 extern void gobjSetMidProc(void *, void *);
-extern void func_801E5010(void *, s32);
-extern void func_8013A1B4();
+extern void playerMoveMain(void *, s32);
+extern void humanoidSetNodesMotion();
 extern void playerAct2Walk();
 extern void playerAct3Motion();
 extern void playerAct4Motion();
@@ -92,119 +92,119 @@ void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
     case 0:
         break;
     case 1:
-        func_801C3B10(0);
+        playerSetScriptState(0);
         playerSetAct(0);
-        func_801C3B2C(0);
-        param->unk8 = D_801BBBF0.unk1E0;
+        playerSetScriptMode(0);
+        param->unk8 = gGameWork.unk1E0;
         playerProbeMaskRestore();
         arg0->flags |= 0x40;
-        func_801C3B5C();
-        gobjSetMidProc(arg0, func_801E5010);
+        playerTakeReport();
+        gobjSetMidProc(arg0, playerMoveMain);
         break;
     case 2:
         arg0->flags &= ~0x4000;
-        param->unk0 = D_801BBBF0.data2;
+        param->unk0 = gGameWork.data2;
         param->unk4 = 0;
-        param->unk6 = D_801BBBF0.second;
-        param->unk8 = D_801BBBF0.value2;
+        param->unk6 = gGameWork.second;
+        param->unk8 = gGameWork.value2;
         state->active = 1;
         gobjSetMidProc(arg0, playerAct2Walk);
         break;
     case 3:
-        param->unk0 = D_801BBBF0.data;
+        param->unk0 = gGameWork.data;
         param->unk4 = 0;
-        param->unk6 = D_801BBBF0.first;
-        param->unk8 = D_801BBBF0.value;
+        param->unk6 = gGameWork.first;
+        param->unk8 = gGameWork.value;
         state->active = 1;
         gobjSetMidProc(arg0, playerAct3Motion);
         break;
     case 4:
         arg0->flags &= ~0x4000;
-        param->unk0 = D_801BBBF0.data;
+        param->unk0 = gGameWork.data;
         param->unk4 = 0;
-        param->unk6 = D_801BBBF0.first;
-        param->unk8 = D_801BBBF0.value;
+        param->unk6 = gGameWork.first;
+        param->unk8 = gGameWork.value;
         state->active = 1;
-        func_8013A1B4(arg1, *param, 0xFFFFFF);
+        humanoidSetNodesMotion(arg1, *param, 0xFFFFFF);
         gobjSetMidProc(arg0, playerAct4Motion);
         break;
     case 5:
-        param->unk0 = D_801BBBF0.data;
+        param->unk0 = gGameWork.data;
         param->unk4 = 0;
-        param->unk6 = D_801BBBF0.first;
-        param->unk8 = D_801BBBF0.value;
+        param->unk6 = gGameWork.first;
+        param->unk8 = gGameWork.value;
         state->active = 1;
         gobjSetMidProc(arg0, playerAct5Motion);
         break;
     case 6:
         arg0->flags &= ~0x4000;
-        param->unk0 = D_801BBBF0.data2;
+        param->unk0 = gGameWork.data2;
         param->unk4 = 0;
-        param->unk6 = D_801BBBF0.second;
-        param->unk8 = D_801BBBF0.value2;
+        param->unk6 = gGameWork.second;
+        param->unk8 = gGameWork.value2;
         state->active = 1;
         gobjSetMidProc(arg0, playerAct6Walk);
         break;
     default:
-        func_801C3B10(0);
+        playerSetScriptState(0);
         playerSetAct(0);
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
         break;
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_8013A1B4
+#undef humanoidSetNodesMotion
 #undef playerAct2Walk
 #undef playerAct3Motion
 #undef playerAct4Motion
 #undef playerAct5Motion
 #undef playerAct6Walk
-#undef func_801C3B10
-#undef func_801C3B2C
-#undef func_801C3B5C
+#undef playerSetScriptState
+#undef playerSetScriptMode
+#undef playerTakeReport
 #undef playerSetAct
 #undef playerGetAct
 #undef playerProbeMaskRestore
-#undef func_801E5010
+#undef playerMoveMain
 
 struct playerAct2Walk_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct playerAct2Walk_S24 { u8 pad0[0x2C]; struct playerAct2Walk_S2C *unk2C; };
 struct playerAct2Walk_S0 { u8 pad0[0x24]; struct playerAct2Walk_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
 struct playerAct2Walk_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; s32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
-extern void func_8012A7F4(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, s32, s32, f32);
-extern void func_8012AEE0(void *, f32);
+extern void objTurnToPoint(void *, s32, s32, s32);
+extern s32 objIsFartherXZ(void *, s32, s32, f32);
+extern void objSetVelFromYaw(void *, f32);
 struct playerAct2Walk_S10 { s32 unk0; s32 unk4; s32 unk8; };
-extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
-extern void func_801C3C3C(s32);
+extern s32 objMotionStep(s32, s32, struct playerAct2Walk_S10, s32);
+extern void playerProbeMaskSetIfSaved(s32);
 extern void gobjSetMidProc(void *, void *);
 extern void playerActDispatch();
 extern void playerSetAct(u16);
 extern s32 playerSetReport(s32);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 extern struct playerAct6Turn_Struct10 D_801E0B10;
-extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+extern struct playerActStart_StructBBBF0 gGameWork;
+#define B ((struct playerAct2Walk_SB *)&gGameWork)
 
 #undef B
-#define D_801BBBF0 D_801BBBF0__playerAct2Walk
+#define gGameWork gGameWork__playerAct2Walk
 #define D_801E0B10 D_801E0B10__playerAct2Walk
-#define func_8012CE9C func_8012CE9C__playerAct2Walk
+#define objMotionStep objMotionStep__playerAct2Walk
 #define playerAct2Walk_S0 playerAct2Walk_S0__playerAct2Walk
 #define playerAct2Walk_S10 playerAct2Walk_S10__playerAct2Walk
 #define playerAct2Walk_S24 playerAct2Walk_S24__playerAct2Walk
 #define playerAct2Walk_S2C playerAct2Walk_S2C__playerAct2Walk
 #define playerAct2Walk_SB playerAct2Walk_SB__playerAct2Walk
 #define playerAct6Turn_Struct10 playerAct6Turn_Struct10__playerAct2Walk
-#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__playerAct2Walk
-#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+#define playerActStart_StructBBBF0 playerActStart_StructBBBF0__playerAct2Walk
+#define B ((struct playerAct2Walk_SB *)&gGameWork)
 struct playerAct6Turn_Struct10 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-struct func_801C2F0C_StructBBBF0 {
+struct playerActStart_StructBBBF0 {
     u8 pad0[0x1B4];
     u16 unk1B4;
     u8 pad1[0x1E0 - 0x1B6];
@@ -217,10 +217,10 @@ struct playerAct2Walk_S0 { u8 pad0[0x24]; struct playerAct2Walk_S24 *unk24; u8 p
 struct playerAct2Walk_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
 struct playerAct2Walk_S10 { s32 unk0; s32 unk4; s32 unk8; };
 struct playerAct2Walk_State { s32 done; s32 proximity; s32 saved; };
-extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
+extern s32 objMotionStep(s32, s32, struct playerAct2Walk_S10, s32);
 extern struct playerAct6Turn_Struct10 D_801E0B10;
-extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+extern struct playerActStart_StructBBBF0 gGameWork;
+#define B ((struct playerAct2Walk_SB *)&gGameWork)
 
 void playerAct2Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
     struct playerAct2Walk_State state;
@@ -232,21 +232,21 @@ void playerAct2Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
         return;
     }
     arg0->unk24->unk2C->unk12 += B->unk1D0;
-    func_8012A7F4(arg0, B->unk1B8, B->unk1BC, 0x80);
-    func_8012AEE0(arg0, B->unk1C0);
+    objTurnToPoint(arg0, B->unk1B8, B->unk1BC, 0x80);
+    objSetVelFromYaw(arg0, B->unk1C0);
     arg0->unk24->unk2C->unk12 -= B->unk1D0;
-    if (func_8012CE9C(arg1, state.saved, *(struct playerAct2Walk_S10 *)&D_801E0B10, 0xA) == 0) {
-        func_80010550(arg1, state.saved);
+    if (objMotionStep(arg1, state.saved, *(struct playerAct2Walk_S10 *)&D_801E0B10, 0xA) == 0) {
+        motionPlay(arg1, state.saved);
         state.done = 0;
         if (B->unk1D2 != 0) {
             if (--B->unk1D2 == 0) {
                 state.done = 1;
-                func_801C3C3C(0);
+                playerProbeMaskSetIfSaved(0);
                 arg0->unk24->unk2C->unk4 = *(f32 *)&B->unk1B8;
                 arg0->unk24->unk2C->unkC = *(f32 *)&B->unk1BC;
             }
         }
-        state.proximity = func_8012AE54(arg0, B->unk1B8, B->unk1BC, 1.5f);
+        state.proximity = objIsFartherXZ(arg0, B->unk1B8, B->unk1BC, 1.5f);
         if (state.proximity == 0 || state.done != 0) {
             arg0->unk44 = 0.0f;
             arg0->unk40 = 0.0f;
@@ -258,24 +258,24 @@ void playerAct2Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
     }
 }
 #undef B
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E0B10
-#undef func_8012CE9C
+#undef objMotionStep
 #undef playerAct2Walk_S0
 #undef playerAct2Walk_S10
 #undef playerAct2Walk_S24
 #undef playerAct2Walk_S2C
 #undef playerAct2Walk_SB
 #undef playerAct6Turn_Struct10
-#undef func_801C2F0C_StructBBBF0
-#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+#undef playerActStart_StructBBBF0
+#define B ((struct playerAct2Walk_SB *)&gGameWork)
 
 struct playerAct6Turn_Struct0 {
     u8 pad0[0x5C];
     s32 unk5C;
 };
-extern s32 func_80011140(s32, s32, struct playerAct6Turn_Struct10, s32);
-struct func_801C2F0C_StructBBBF0 {
+extern s32 motionBlendToAll(s32, s32, struct playerAct6Turn_Struct10, s32);
+struct playerActStart_StructBBBF0 {
     u8 pad0[0x1B4];
     u16 unk1B4;
     u8 pad1[0x1E0 - 0x1B6];
@@ -291,13 +291,13 @@ void playerAct3Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unk5C;
-    if (D_801BBBF0.unk1B4 & 1) {
-        D_801BBBF0.unk1B4 &= 0xFFFE;
+    if (gGameWork.unk1B4 & 1) {
+        gGameWork.unk1B4 &= 0xFFFE;
         gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
-    if (func_80011140(arg1, sp24, D_801E0B10,
-            ((struct playerAct3Motion_StructBBBF0 *)&D_801BBBF0)->unk1C4) != 0) {
+    if (motionBlendToAll(arg1, sp24, D_801E0B10,
+            ((struct playerAct3Motion_StructBBBF0 *)&gGameWork)->unk1C4) != 0) {
         playerSetAct(0);
         playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
@@ -307,12 +307,12 @@ void playerAct3Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
 
 void playerAct4Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 temp = arg0->unk5C;
-    if (D_801BBBF0.unk1B4 & 1) {
-        D_801BBBF0.unk1B4 = D_801BBBF0.unk1B4 & 0xFFFE;
+    if (gGameWork.unk1B4 & 1) {
+        gGameWork.unk1B4 = gGameWork.unk1B4 & 0xFFFE;
         gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
-    if (func_80010550(arg1, temp) != 0) {
+    if (motionPlay(arg1, temp) != 0) {
         playerSetAct(0);
         playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
@@ -321,21 +321,21 @@ void playerAct4Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
 
 #define playerAct5End playerAct5End__playerAct5Motion
 
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 extern void playerAct5End();
 
 void playerAct5Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unk5C;
-    if (D_801BBBF0.unk1B4 & 1) {
-        D_801BBBF0.unk1B4 &= 0xFFFE;
+    if (gGameWork.unk1B4 & 1) {
+        gGameWork.unk1B4 &= 0xFFFE;
         gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
-    if (func_80011140(arg1, sp24, D_801E0B10,
-                     *(u16 *)((u8 *)&D_801BBBF0 + 0x1C4)) != 0) {
-        func_8013A1B4(arg1, D_801E0B10, 0xFFFFFF);
+    if (motionBlendToAll(arg1, sp24, D_801E0B10,
+                     *(u16 *)((u8 *)&gGameWork + 0x1C4)) != 0) {
+        humanoidSetNodesMotion(arg1, D_801E0B10, 0xFFFFFF);
         gobjSetMidProc(arg0, playerAct5End);
     }
 }
@@ -354,12 +354,12 @@ void playerAct5End(struct playerAct6Turn_Struct0 *arg0, s32 arg1)
     s32 temp_a2;
 
     temp_a2 = arg0->unk5C;
-    if (D_801BBBF0.unk1B4 & 1) {
-        D_801BBBF0.unk1B4 &= 0xFFFE;
+    if (gGameWork.unk1B4 & 1) {
+        gGameWork.unk1B4 &= 0xFFFE;
         gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
-    if (func_80010550(arg1, temp_a2) != 0) {
+    if (motionPlay(arg1, temp_a2) != 0) {
         playerSetAct(0);
         gobjSetMidProc(arg0, playerActDispatch);
         playerSetAct(0);
@@ -370,8 +370,8 @@ void playerAct5End(struct playerAct6Turn_Struct0 *arg0, s32 arg1)
 #undef playerAct6Turn_Struct0
 
 #undef B
-#define D_801BBBF0 D_801BBBF0__playerAct6Walk
-#define func_8012CE9C func_8012CE9C__playerAct6Walk
+#define gGameWork gGameWork__playerAct6Walk
+#define objMotionStep objMotionStep__playerAct6Walk
 #define playerActDispatch playerActDispatch__playerAct6Walk
 #define playerAct2Walk_S0 playerAct2Walk_S0__playerAct6Walk
 #define playerAct2Walk_S10 playerAct2Walk_S10__playerAct6Walk
@@ -379,15 +379,15 @@ void playerAct5End(struct playerAct6Turn_Struct0 *arg0, s32 arg1)
 #define playerAct2Walk_S2C playerAct2Walk_S2C__playerAct6Walk
 #define playerAct2Walk_SB playerAct2Walk_SB__playerAct6Walk
 #define playerAct6Turn playerAct6Turn__playerAct6Walk
-#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__playerAct6Walk
+#define playerActStart_StructBBBF0 playerActStart_StructBBBF0__playerAct6Walk
 /* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
 struct playerAct2Walk_S10 { s32 unk0; s32 unk4; s32 unk8; };
-extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
+extern s32 objMotionStep(s32, s32, struct playerAct2Walk_S10, s32);
 extern void playerActDispatch();
 struct playerAct2Walk_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct playerAct2Walk_S24 { u8 pad0[0x2C]; struct playerAct2Walk_S2C *unk2C; };
 struct playerAct2Walk_S0 { u8 pad0[0x24]; struct playerAct2Walk_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
-struct func_801C2F0C_StructBBBF0 {
+struct playerActStart_StructBBBF0 {
     u8 pad0[0x1B4];
     u16 unk1B4;
     u8 pad1[0x1E0 - 0x1B6];
@@ -395,8 +395,8 @@ struct func_801C2F0C_StructBBBF0 {
 };
 
 struct playerAct2Walk_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
-extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+extern struct playerActStart_StructBBBF0 gGameWork;
+#define B ((struct playerAct2Walk_SB *)&gGameWork)
 extern void playerAct6Turn();
 void playerAct6Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
     s32 sp34;
@@ -410,21 +410,21 @@ void playerAct6Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
         return;
     }
     arg0->unk24->unk2C->unk12 += B->unk1D0;
-    func_8012A7F4(arg0, B->unk1B8, B->unk1BC, 0x80);
-    func_8012AEE0(arg0, B->unk1C0);
+    objTurnToPoint(arg0, B->unk1B8, B->unk1BC, 0x80);
+    objSetVelFromYaw(arg0, B->unk1C0);
     arg0->unk24->unk2C->unk12 -= B->unk1D0;
-    if (func_8012CE9C(arg1, sp34, *(struct playerAct2Walk_S10 *)param, 10) == 0) {
-        func_80010550(arg1, sp34);
+    if (objMotionStep(arg1, sp34, *(struct playerAct2Walk_S10 *)param, 10) == 0) {
+        motionPlay(arg1, sp34);
         sp2C = 0;
         if (B->unk1D2 != 0) {
             if ((u16)--B->unk1D2 == 0) {
                 sp2C = 1;
-                func_801C3C3C(0);
+                playerProbeMaskSetIfSaved(0);
                 arg0->unk24->unk2C->unk4 = *(f32 *)&B->unk1B8;
                 arg0->unk24->unk2C->unkC = *(f32 *)&B->unk1BC;
             }
         }
-        if (func_8012AE54(arg0, B->unk1B8, B->unk1BC, 1.5f) == 0 || sp2C != 0) {
+        if (objIsFartherXZ(arg0, B->unk1B8, B->unk1BC, 1.5f) == 0 || sp2C != 0) {
             arg0->unk44 = 0.0f;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
@@ -435,8 +435,8 @@ void playerAct6Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
     }
 }
 #undef B
-#undef D_801BBBF0
-#undef func_8012CE9C
+#undef gGameWork
+#undef objMotionStep
 #undef playerActDispatch
 #undef playerAct2Walk_S0
 #undef playerAct2Walk_S10
@@ -444,8 +444,8 @@ void playerAct6Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
 #undef playerAct2Walk_S2C
 #undef playerAct2Walk_SB
 #undef playerAct6Turn
-#undef func_801C2F0C_StructBBBF0
-#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+#undef playerActStart_StructBBBF0
+#define B ((struct playerAct2Walk_SB *)&gGameWork)
 
 
 struct playerAct6Turn_Struct12 {
@@ -465,19 +465,19 @@ struct playerAct6Turn_StructBBBF0 {
     s16 unk1D4;
 };
 
-extern s16 func_801FD284(s16, s16, f32);
+extern s16 mathAngleLerp(s16, s16, f32);
 
 void playerAct6Turn(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unk5C;
-    if (((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 1) {
-        ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1B4 = ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 0xFFFE;
+    if (((struct playerAct6Turn_StructBBBF0 *) &gGameWork)->unk1B4 & 1) {
+        ((struct playerAct6Turn_StructBBBF0 *) &gGameWork)->unk1B4 = ((struct playerAct6Turn_StructBBBF0 *) &gGameWork)->unk1B4 & 0xFFFE;
         gobjSetMidProc(arg0, &playerActDispatch);
         return;
     }
-    ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0.1f);
-    if (func_80011140(arg1, sp24, D_801E0B10, 0x19) != 0) {
+    ((struct playerAct6Turn_StructBBBF0 *) &gGameWork)->unkE0->unk2C->unk12 = mathAngleLerp(((struct playerAct6Turn_StructBBBF0 *) &gGameWork)->unkE0->unk2C->unk12, ((struct playerAct6Turn_StructBBBF0 *) &gGameWork)->unk1D4, 0.1f);
+    if (motionBlendToAll(arg1, sp24, D_801E0B10, 0x19) != 0) {
         playerSetAct(0);
         playerSetReport(4);
         gobjSetMidProc(arg0, &playerActDispatch);
@@ -485,7 +485,7 @@ void playerAct6Turn(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
 }
 
 
-struct func_801C2F0C_Struct20 {
+struct playerActStart_Struct20 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -497,27 +497,27 @@ struct func_801C2F0C_Struct20 {
 };
 
 
-extern u16 func_801C3B5C(void);
+extern u16 playerTakeReport(void);
 extern s32 playerGetAct();
 extern u8 D_801BBDA0[];
 
-extern s32 func_801C3B20();
-extern s32 func_801C3B3C();
-s32 func_801C2F0C(u16 arg0, void *arg1) {
-    struct func_801C2F0C_Struct20 *src;
+extern s32 playerGetScriptState();
+extern s32 playerGetScriptMode();
+s32 playerActStart(u16 arg0, void *arg1) {
+    struct playerActStart_Struct20 *src;
 
-    if ((func_801C3B20() >= 2) && (func_801C3B3C() == 2)) {
+    if ((playerGetScriptState() >= 2) && (playerGetScriptMode() == 2)) {
         if (arg1 != NULL) {
             src = arg1;
-            *(struct func_801C2F0C_Struct20 *) (D_801BBDA0 + 8) = *src;
+            *(struct playerActStart_Struct20 *) (D_801BBDA0 + 8) = *src;
         }
-        D_801BBBF0.unk1B4 = 0;
+        gGameWork.unk1B4 = 0;
         if (playerGetAct() != 0) {
-            D_801BBBF0.unk1B4 = D_801BBBF0.unk1B4 | 1;
+            gGameWork.unk1B4 = gGameWork.unk1B4 | 1;
         }
-        D_801BBBF0.unk1E0 = D_801E0B10.unk8;
+        gGameWork.unk1E0 = D_801E0B10.unk8;
         playerSetAct(arg0);
-        func_801C3B5C();
+        playerTakeReport();
         playerGetAct();
         return 1;
     }
@@ -525,17 +525,17 @@ s32 func_801C2F0C(u16 arg0, void *arg1) {
 }
 
 
-extern s32 func_801C3B20();
-extern s32 func_801C3B3C();
+extern s32 playerGetScriptState();
+extern s32 playerGetScriptMode();
 
-s32 func_801C2FF8(void) {
-    if ((func_801C3B20() >= 2) && (func_801C3B3C() == 2)) {
+s32 playerActReady(void) {
+    if ((playerGetScriptState() >= 2) && (playerGetScriptMode() == 2)) {
         return 1;
     }
     return 0;
 }
 
 
-s32 func_801C3044(s32 arg0, struct playerGetAct_Struct *arg1) {
+s32 playerActRunning(s32 arg0, struct playerGetAct_Struct *arg1) {
     return playerGetAct(arg0, arg1);
 }

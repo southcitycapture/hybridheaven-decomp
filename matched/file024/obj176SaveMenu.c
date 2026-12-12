@@ -3,7 +3,7 @@ extern void gobjSetMidProc(void *, void *);
 extern void obj176Leave();
 
 extern s32 pakSaveMenuUpdate(void);
-extern void func_80142570(void);
+extern void pakScreenClear(void);
 
 struct obj176SaveMenu_Struct {
     u8 pad[0x22];
@@ -15,7 +15,7 @@ void obj176SaveMenu(s32 arg0, struct obj176SaveMenu_Struct **arg1)
   u8 i;
   if (pakSaveMenuUpdate() != 0)
   {
-    func_80142570();
+    pakScreenClear();
     i = 0;
     do
     {

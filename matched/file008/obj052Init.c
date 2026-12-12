@@ -23,7 +23,7 @@ typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fiel
 extern struct T_bootSoundInit_a0 *D_801BBCCC;
 extern s32 gMapMarkers;
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
-extern s32 func_801302CC();
+extern s32 gfxIsHiResVariant1();
 void obj052Main(s32 arg0, s32 arg1);
 
 
@@ -57,8 +57,8 @@ typedef struct obj052Init_StructA {
 } obj052Init_StructA;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern void func_8012C784(s32, s32, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjOwnKindModel(s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
 
 void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
@@ -81,7 +81,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         arg1[0]->unk30->unk49 = 0xFF;
         arg1[0]->unk30->unk4A = 0;
         arg1[0]->unk30->unk4B = 0x40;
-        if (func_801302CC() == 0) {
+        if (gfxIsHiResVariant1() == 0) {
             arg1[0]->unk30->unk18 = 0.1f;
             arg1[0]->unk30->unk1C = 1.0f;
             arg1[0]->unk30->unk20 = 0.1f;
@@ -90,7 +90,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
             arg1[0]->unk30->unk1C = 1.0f;
             arg1[0]->unk30->unk20 = 0.075f;
         }
-        func_8012C784(arg0, 0, 0);
+        objSetDobjOwnKindModel(arg0, 0, 0);
         arg1[1]->unk22 = 0;
         arg1[1]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg1[1]->unk30->unk24 |= 0x100;
@@ -107,7 +107,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         arg1[1]->unk30->unk18 = 0.3f;
         arg1[1]->unk30->unk1C = 0.3f;
         arg1[1]->unk30->unk20 = 0.3f;
-        func_8012C89C(arg0, 1, 0x3F2, 0);
+        objSetDobjKindModel(arg0, 1, 0x3F2, 0);
         for (i = 0; i < 3; i++) {
             arg1[i + 2]->unk22 = 0;
             arg1[i + 2]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
@@ -125,7 +125,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
             arg1[i + 2]->unk30->unk18 = 0.3f;
             arg1[i + 2]->unk30->unk1C = 0.3f;
             arg1[i + 2]->unk30->unk20 = 0.3f;
-            func_8012C89C(arg0, i + 2, 0x3F3, 0);
+            objSetDobjKindModel(arg0, i + 2, 0x3F3, 0);
         }
         gobjSetMidProc(arg0, (void (*)(void))obj052Main);
     }

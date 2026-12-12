@@ -19,17 +19,17 @@ typedef struct obj139WaitFlag1A2_Inner2 {
     u8 unk22;
 } obj139WaitFlag1A2_Inner2;
 
-extern s32 func_80133A24(s32 arg0);
+extern s32 evtFlagTest(s32 arg0);
 void gobjSetMidProc(s32, void *);
-extern obj139WaitFlag1A2_Struct D_801BBBF0;
+extern obj139WaitFlag1A2_Struct gGameWork;
 extern void obj139ShiftColour();
 
 void obj139WaitFlag1A2(s32 arg0, s32 arg1) {
-    if (func_80133A24(0x1A2) != 0) {
-        D_801BBBF0.unk1044->unk24->unk22 = 1;
-        D_801BBBF0.unkF23 = 0x64;
-        D_801BBBF0.unkF24 = 0xFF;
-        D_801BBBF0.unkF25 = 0xFF;
+    if (evtFlagTest(0x1A2) != 0) {
+        gGameWork.unk1044->unk24->unk22 = 1;
+        gGameWork.unkF23 = 0x64;
+        gGameWork.unkF24 = 0xFF;
+        gGameWork.unkF25 = 0xFF;
         gobjSetMidProc(arg0, obj139ShiftColour);
     }
 }

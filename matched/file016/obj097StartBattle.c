@@ -22,24 +22,24 @@ struct obj097StartBattle_Obj {
     u8 unk1034;
 };
 
-extern s32 func_801270C0(s32 arg0);
-extern s32 func_80126968(void);
-extern void func_80020744(s32 arg0);
-extern s32 func_801268CC(u16);
+extern s32 battleStartFromField(s32 arg0);
+extern s32 sndBgmSave(void);
+extern void sndPlay2(s32 arg0);
+extern s32 roomQueueStateMask(u16);
 extern void func_801C4A5C(void *, s32);
 extern void obj097PlayerScriptStart(u8 *arg0, s32 arg1);
 
 void obj097StartBattle(s32 arg0, s32 arg1) {
-    ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unk1034 = 0;
-    if (func_801270C0(arg0) != 0) {
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkF8 = (s32) obj097PlayerScriptStart;
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unk3A4 = 0;
-        func_80126968();
-        func_80020744(0xA);
-        func_801268CC(0);
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkDC->unk2C = 0x3E0;
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkEF0 = 0x80;
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkDC->unk54 = ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkEFC;
-        func_801C4A5C(((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkDC, 0);
+    ((struct obj097StartBattle_Obj *) &gGameWork)->unk1034 = 0;
+    if (battleStartFromField(arg0) != 0) {
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkF8 = (s32) obj097PlayerScriptStart;
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unk3A4 = 0;
+        sndBgmSave();
+        sndPlay2(0xA);
+        roomQueueStateMask(0);
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkDC->unk2C = 0x3E0;
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkEF0 = 0x80;
+        ((struct obj097StartBattle_Obj *) &gGameWork)->unkDC->unk54 = ((struct obj097StartBattle_Obj *) &gGameWork)->unkEFC;
+        func_801C4A5C(((struct obj097StartBattle_Obj *) &gGameWork)->unkDC, 0);
     }
 }

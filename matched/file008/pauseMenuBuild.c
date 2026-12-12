@@ -28,11 +28,11 @@ void pauseMenuBuild(itemMenuSlotHasItem_Struct *arg0, pauseMenuUpdateHighlight_S
     }
     gPauseMenuLabels = arg1[buf[2]];
     dobjCreateSprite(arg0, (s8 *)buf, 4, 0x95, 0xA1, 0x10, 0x10, 0, 0, 0xFF, 0x20E, 5);
-    func_8001B204(2, 0x7D0, 0xA0, D_8018FAD8);
-    func_8001B204(0, 0x7D0, 0xD0, D_8018FAE8);
+    msgPrintf(2, 0x7D0, 0xA0, D_8018FAD8);
+    msgPrintf(0, 0x7D0, 0xD0, D_8018FAE8);
     {
-        extern s32 func_8001B204();
-        func_8001B204(1, 0x7D0, 0xD0, D_8018FB00, 1);
+        extern s32 msgPrintf();
+        msgPrintf(1, 0x7D0, 0xD0, D_8018FB00, 1);
     }
     arg0->unk94 = 1;
     pauseMenuUpdateHighlight((u8 *)arg0);

@@ -8,7 +8,7 @@ typedef struct doorRequestRoomUnload_Struct {
     u16 unkA2;
 } doorRequestRoomUnload_Struct;
 
-s32 func_80126880(s32 arg0);
+s32 roomBroadcastSignal(s32 arg0);
 
 void doorRequestRoomUnload(doorRequestRoomUnload_Struct *arg0, s32 arg1) {
     u16 var_v0;
@@ -19,8 +19,8 @@ void doorRequestRoomUnload(doorRequestRoomUnload_Struct *arg0, s32 arg1) {
     } else {
         var_v0 = arg0->unkA2;
     }
-    if (func_80126880(var_v0 & 0xFFFF) != 0) {
-        base = (u8 *) &D_801BBBF0;
+    if (roomBroadcastSignal(var_v0 & 0xFFFF) != 0) {
+        base = (u8 *) &gGameWork;
         base[0x435] = (u8) (base[0x435] & 0xFFFE);
         gobjSetMidProc(arg0, doorIdle);
     }

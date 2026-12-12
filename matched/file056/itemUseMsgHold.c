@@ -3,7 +3,7 @@
 void itemUseMsgEnd();
 
 extern void dobjDestroy(s32);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern u8 D_801BCC25;
 
 typedef struct itemUseMsgHold_Arg0 {
@@ -18,8 +18,8 @@ void itemUseMsgHold(itemUseMsgHold_Arg0 *arg0, s32 *arg1) {
     temp_v0 = arg0->unkB0;
     arg0->unkB0 = temp_v0 - 1;
     if ((temp_v0 < 0) || (D_801BCC25 == 0)) {
-        func_8001B204(3, 0, 0, "");
-        func_8001B204(4, 0, 0, "");
+        msgPrintf(3, 0, 0, "");
+        msgPrintf(4, 0, 0, "");
         var_s0 = 0xD;
         do {
             dobjDestroy(arg1[var_s0]);

@@ -1,26 +1,26 @@
 #include "common.h"
 
-#define func_8038D7D4 func_8038D7D4__demoSoundInit
+#define demoSoundInitHook demoSoundInitHook__demoSoundInit
 
 extern s32 demoTaskInit(s32);
-extern s32 func_8038D7D4(s32 arg0, s32 arg1);
+extern s32 demoSoundInitHook(s32 arg0, s32 arg1);
 extern s32 D_8038E150;
 extern s32 D_8038DBFC;
 extern s32 D_8038DC00;
 
 void demoSoundInit(void) {
     D_8038E150 = 0;
-    func_8038D7D4(D_8038DBFC, D_8038DC00);
+    demoSoundInitHook(D_8038DBFC, D_8038DC00);
     demoTaskInit(8);
     D_8038E150 = 1;
 }
-#undef func_8038D7D4
+#undef demoSoundInitHook
 
-#define func_8038D7E4 func_8038D7E4__demoSoundRun
+#define demoSoundRunHook demoSoundRunHook__demoSoundRun
 
 extern s32 demoIsRunning(void);
 extern s32 demoTaskDispatch(void (**)(), s32, void *);
-extern s32 func_8038D7E4(void);
+extern s32 demoSoundRunHook(void);
 extern u8 D_8038DBF0[];
 extern u8 D_8038E190[];
 
@@ -29,10 +29,10 @@ void demoSoundRun(void) {
         D_8038DBFC = 0;
         D_8038DC00 = 0;
         demoTaskDispatch(D_8038DBF0, 8, D_8038E190);
-        func_8038D7E4();
+        demoSoundRunHook();
     }
 }
-#undef func_8038D7E4
+#undef demoSoundRunHook
 
 
 
@@ -54,22 +54,22 @@ void demoSoundPlay(s32 arg0) {
 }
 
 
-extern void func_80020BF8(s32);
+extern void sndPlayQueued(s32);
 
 void demoSoundQueue(s32 arg0) {
     s32 *p = &arg0;
-    func_80020BF8(arg0 & 0xFFFF);
+    sndPlayQueued(arg0 & 0xFFFF);
 }
 
 
-s32 func_80020DAC(s32);                             /* extern */
+s32 sndIsPlaying(s32);                             /* extern */
 
 
 s32 demoSoundIsPlaying(s32 arg0) {
     s32 var_v1;
     s32 *value = &arg0;
 
-    if (func_80020DAC(*value & 0xFFFF) != 0) {
+    if (sndIsPlaying(*value & 0xFFFF) != 0) {
         var_v1 = 1;
     } else {
         var_v1 = 0;
@@ -78,12 +78,12 @@ s32 demoSoundIsPlaying(s32 arg0) {
 }
 
 
-s32 func_80020D3C();
+s32 sndQueueCount();
 
 s32 demoSoundQueueBusy(s32 arg0) {
     s32 var_v1;
 
-    if (func_80020D3C(0) != 0) {
+    if (sndQueueCount(0) != 0) {
         var_v1 = 1;
     } else {
         var_v1 = 0;
@@ -115,9 +115,9 @@ struct demoSoundPlayAt_StructA {
 extern struct demoSoundPlayAt_StructA *D_801BBCD8;
 
 extern f32 func_8002FC20(f32);
-extern s16 func_8001EF38(f32, f32);
-extern f32 func_8001EAD0(s16, s32);
-extern void func_800207D0(u16, s32, u8);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern f32 mathSinTbl13(s16, s32);
+extern void sndRequest(u16, s32, u8);
 
 void demoSoundPlayAt(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
     s32 close_volume;
@@ -147,15 +147,15 @@ void demoSoundPlayAt(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5)
         volume = (u32)level;
     }
     p = D_801BBCD8->p;
-    bearing = func_8001EF38(arg2 - p->z, arg0 - p->x);
+    bearing = mathAtan2Tbl13(arg2 - p->z, arg0 - p->x);
     p = D_801BBCD8->p;
-    relative_angle = bearing - func_8001EF38(p->u44 - p->z, p->u3C - p->x);
+    relative_angle = bearing - mathAtan2Tbl13(p->u44 - p->z, p->u3C - p->x);
     if (relative_angle & 0x1000) {
         a = (relative_angle & 0x1FFF) - 0x2000;
     } else {
         a = relative_angle & 0x1FFF;
     }
-    func_800207D0(arg3, (u32)((f64)func_8001EAD0(a, a) * 63.0 + 64.0) & 0xFF, volume);
+    sndRequest(arg3, (u32)((f64)mathSinTbl13(a, a) * 63.0 + 64.0) & 0xFF, volume);
 }
 
 
@@ -248,12 +248,12 @@ s32 demoSoundMoveUpdate(void) {
 #undef demoSoundMoveStart_Struct
 
 
-s32 func_8038D7D4(s32 arg0, s32 arg1) {
+s32 demoSoundInitHook(s32 arg0, s32 arg1) {
     return 1;
 }
 
 
-s32 func_8038D7E4(void) {
+s32 demoSoundRunHook(void) {
     return 0x1;
 }
 

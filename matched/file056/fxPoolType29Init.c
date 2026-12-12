@@ -1,10 +1,10 @@
 #include "common.h"
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 struct fxPoolType29Init_StructV { s32 a, b, c, d; };
 struct fxPoolType29Init_StructLocal { s32 address; struct fxPoolType29Init_StructV config; };
 struct fxPoolType29Init_StructIn {
@@ -18,13 +18,13 @@ extern u8 D_80388E98[];
 void fxPoolType29Init(struct fxPoolType29Init_StructA *arg0, struct fxPoolType29Init_StructOut **arg1)
 {
   struct fxPoolType29Init_StructLocal local;
-  local.config = *(struct fxPoolType29Init_StructV *)D_80164F40;
+  local.config = *(struct fxPoolType29Init_StructV *)gSdataModelDobjDesc;
   local.config.b = 0x80000300;
   dobjCreate(arg0, &local.config);
   dobjCreate(arg0, &local.config);
   gobjCollectDobjs(arg0);
-  func_8012C89C(arg0, 0, 3, 2);
-  func_8012D918(arg0, 1, 0, 0, 0);
+  objSetDobjKindModel(arg0, 0, 3, 2);
+  dobjSetSegFromKind(arg0, 1, 0, 0, 0);
   arg1[0]->unk30->unk24 = 0x300;
   arg1[0]->unk30->unk30 = ((s32) D_80388E98) | 0x40000000;
   arg1[0]->unk30->unk4 = arg0->unk94;
@@ -42,8 +42,8 @@ void fxPoolType29Init(struct fxPoolType29Init_StructA *arg0, struct fxPoolType29
   arg1[0]->unk30->unk4D = 0x64;
   ((struct fxPoolType29Init_StructOut **)(void *)arg1)[0]->unk30->unk4E = 0xFF;
   local.address = ((s32) D_80388E98) | 0x40000000;
-  func_8012C89C(arg0, 1, 0x4B5, 0);
-  func_8012D918(arg0, 0x4B5, 1, 1, 0);
+  objSetDobjKindModel(arg0, 1, 0x4B5, 0);
+  dobjSetSegFromKind(arg0, 0x4B5, 1, 1, 0);
   arg1[1]->unk30->unk24 = 0x300;
   ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->unk30 = local.address;
   arg1[1]->unk30->unk4 = arg0->unk94;

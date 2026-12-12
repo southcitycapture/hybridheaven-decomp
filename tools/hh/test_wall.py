@@ -44,7 +44,7 @@ class WallTests(unittest.TestCase):
 
     def test_symbol_aliases_use_address_not_spelling(self):
         cls, _, _ = self.classify(self.target, mine_refs={8: ('jal', 'func_8001B200', 4)},
-                                  target_refs={8: ('jal', 'func_8001B204', 0)})
+                                  target_refs={8: ('jal', 'msgPrintf', 0)})
         self.assertEqual(cls, 'match')
 
     def test_delay_slot_cfg(self):

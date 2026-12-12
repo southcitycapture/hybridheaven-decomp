@@ -17,14 +17,14 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct T_D_800892B0 { /* size >= 0x4304; compacted: the 2 of 83 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xA4];
     /* 0x0A4 */ s16 unkA4; /* 15 uses */
     /* 0x0A6 */ s16 unkA6; /* 7 uses */
     /* 0x0A8 */ u8 padA8[0x425C];
 } T_D_800892B0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x17F];
     /* 0x17F */ u8 unk17F; /* 7 uses */
     /* 0x180 */ u8 pad180[0x226];
@@ -35,7 +35,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields 
     /* 0x3B0 */ f32 unk3B0; /* 4 uses */
     /* 0x3B4 */ f32 unk3B4; /* 2 uses */
     /* 0x3B8 */ u8 pad3B8[0xD9C];
-} T_D_801BBBF0;
+} T_gGameWork;
 extern s32 gobjCreate(void *);
 extern void gobjSetMidProc(s32, void *);
 void baseInitFromStart(s32 arg0, s32 arg1);
@@ -45,11 +45,11 @@ extern void itemObjSaveRoom(void);
 extern s32 contPakRumbleStop(u8);
 extern void gobjDestroy(s32);
 extern void gobjReplace(s32, void *);
-extern void func_80123934(s32, s32);
+extern void baseLoadStage(s32, s32);
 extern u8 gBaseInitStageDesc[];
 extern u8 gBootLogoDesc[];
 
-#define P ((T_D_801BBBF0 *)&D_801BBBF0)
+#define P ((T_gGameWork *)&gGameWork)
 #define Q ((T_D_800892B0 *)&D_800892B0)
 
 void baseStageChange(s32 arg0)
@@ -79,7 +79,7 @@ void baseStageChange(s32 arg0)
         gobjSetMidProc(arg0, baseInitFromStart);
         break;
     case 0:
-        gobjSetMidProc(arg0, func_80123934);
+        gobjSetMidProc(arg0, baseLoadStage);
         break;
     case 3:
         Q->unkA6 = 0;

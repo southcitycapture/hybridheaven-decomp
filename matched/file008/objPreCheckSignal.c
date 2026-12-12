@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 
 struct objPreCheckSignal_Glob {
@@ -29,8 +29,8 @@ struct objPreCheckSignal_Obj {
 void objPreCheckSignal(struct objPreCheckSignal_Obj *arg0) {
     s32 p;
 
-    ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unkFE = (u16) (((struct objPreCheckSignal_Glob *) D_801BBBF0)->unkFE + 1);
-    if ((arg0->unk2C & 0x8000) && (((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk184 != 0) && (arg0->unk72 & ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk184)) {
+    ((struct objPreCheckSignal_Glob *) gGameWork)->unkFE = (u16) (((struct objPreCheckSignal_Glob *) gGameWork)->unkFE + 1);
+    if ((arg0->unk2C & 0x8000) && (((struct objPreCheckSignal_Glob *) gGameWork)->unk184 != 0) && (arg0->unk72 & ((struct objPreCheckSignal_Glob *) gGameWork)->unk184)) {
         arg0->unk1C = arg0->unk8C;
         arg0->unk20 = arg0->unk20 | 0x800000;
         return;
@@ -39,8 +39,8 @@ void objPreCheckSignal(struct objPreCheckSignal_Obj *arg0) {
     if (p != 0) {
         arg0->unk1C = arg0->unk1C & 0xFF7FFFFF;
         arg0->unk20 = arg0->unk20 & 0xFF7FFFFF;
-        ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk440 = 0.0f;
-        ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk43C = ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk440;
-        ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk438 = ((struct objPreCheckSignal_Glob *) D_801BBBF0)->unk43C;
+        ((struct objPreCheckSignal_Glob *) gGameWork)->unk440 = 0.0f;
+        ((struct objPreCheckSignal_Glob *) gGameWork)->unk43C = ((struct objPreCheckSignal_Glob *) gGameWork)->unk440;
+        ((struct objPreCheckSignal_Glob *) gGameWork)->unk438 = ((struct objPreCheckSignal_Glob *) gGameWork)->unk43C;
     }
 }

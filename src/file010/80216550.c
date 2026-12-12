@@ -65,9 +65,9 @@ typedef struct {
     obj054Kind30Step_Inner *unk30;
 } obj054Kind30Step_Outer;
 extern s32 gobjCollectDobjs(void *);
-extern s16 func_8001EF38(f32, f32);
-extern u8 func_80146088(s32, void *, s32, s16);
-extern u8 D_801BBBF0[];
+extern s16 mathAtan2Tbl13(f32, f32);
+extern u8 dobjCreateCount(s32, void *, s32, s16);
+extern u8 gGameWork[];
 extern void *gKindTable[];
 
 #undef obj054Kind24Step_Struct
@@ -81,7 +81,7 @@ extern void *gKindTable[];
 #define D_801BBCD0 D_801BBCD0__playerCheckNearItem
 #define itemGetCount itemGetCount__playerCheckNearItem
 #define itemObjGetKind itemObjGetKind__playerCheckNearItem
-#define func_8014B4A0 func_8014B4A0__playerCheckNearItem
+#define itemObjGetPos itemObjGetPos__playerCheckNearItem
 #define itemObjFindNear itemObjFindNear__playerCheckNearItem
 #define itemObjIsBox itemObjIsBox__playerCheckNearItem
 #define itemObjBoxIsMoving itemObjBoxIsMoving__playerCheckNearItem
@@ -106,7 +106,7 @@ struct playerCheckNearItem_Struct2 {
     u16 unk244;
 };
 extern s32 itemObjGetKind(u16);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern s32 itemObjFindNear(f32, f32, f32, f32);
 extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxIsMoving(u16);
@@ -120,7 +120,7 @@ extern s32 itemObjBoxGetStyle(u16);
 #undef WRAP
 #undef itemGetCount
 #undef itemObjGetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef itemObjFindNear
 #undef itemObjIsBox
 #undef itemObjBoxIsMoving
@@ -130,7 +130,7 @@ extern s32 itemObjBoxGetStyle(u16);
 #define D_801BBCD0 D_801BBCD0__playerCheckNearItem_b7bfe0b5
 #define itemGetCount itemGetCount__playerCheckNearItem_b7bfe0b5
 #define itemObjGetKind itemObjGetKind__playerCheckNearItem_b7bfe0b5
-#define func_8014B4A0 func_8014B4A0__playerCheckNearItem_b7bfe0b5
+#define itemObjGetPos itemObjGetPos__playerCheckNearItem_b7bfe0b5
 #define itemObjFindNear itemObjFindNear__playerCheckNearItem_b7bfe0b5
 #define itemObjIsBox itemObjIsBox__playerCheckNearItem_b7bfe0b5
 #define itemObjBoxIsMoving itemObjBoxIsMoving__playerCheckNearItem_b7bfe0b5
@@ -157,7 +157,7 @@ struct playerCheckNearItem_Struct2 {
 };
 extern s32 itemGetCount(u8);
 extern s32 itemObjGetKind(u16);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern s32 itemObjFindNear(f32, f32, f32, f32);
 extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxIsMoving(u16);
@@ -183,14 +183,14 @@ s32 playerCheckNearItem(void) {
     v = itemObjFindNear(o->x, o->y, o->z, 5.0f);
     h = v;
     if (v != 0) {
-        ((struct playerCheckNearItem_Struct2 *)D_801BBBF0)->unk244 = h;
-        k = itemObjGetKind(((struct playerCheckNearItem_Struct2 *)D_801BBBF0)->unk244);
+        ((struct playerCheckNearItem_Struct2 *)gGameWork)->unk244 = h;
+        k = itemObjGetKind(((struct playerCheckNearItem_Struct2 *)gGameWork)->unk244);
         if (k != 0) {
-        func_8014B4A0(h, pos);
+        itemObjGetPos(h, pos);
         o = D_801BBCD0->inner;
         r = ABS(o->y - pos[1]);
         if (r < 3.0) {
-            ang = (s16)(0x1800 - func_8001EF38(o->z - pos[2], o->x - pos[0])) & 0x1FFF;
+            ang = (s16)(0x1800 - mathAtan2Tbl13(o->z - pos[2], o->x - pos[0])) & 0x1FFF;
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;
             if (itemObjIsBox(h) != 0) {
@@ -219,18 +219,18 @@ s32 playerCheckNearItem(void) {
     v = itemObjFindNear(o->x, o->y, o->z, 8.0f);
     h = v;
     if (v != 0) {
-        *(u16 *)(D_801BBBF0 + 0x244) = h;
-        farKind = itemObjGetKind(*(u16 *)(D_801BBBF0 + 0x244));
+        *(u16 *)(gGameWork + 0x244) = h;
+        farKind = itemObjGetKind(*(u16 *)(gGameWork + 0x244));
         if ((farKind & 0xFF) != 0) {
             if (itemObjIsBox(h) != 0) {
                 farType = itemObjBoxGetStyle(h);
                 if (farType == 2) {
                     if (itemObjBoxIsMoving(h) == 0) {
-        func_8014B4A0(h, pos);
+        itemObjGetPos(h, pos);
         o = D_801BBCD0->inner;
         farDistance = ABS(o->y - pos[1]);
         if (farDistance < 3.0) {
-            ang = (s16)(0x1800 - func_8001EF38(o->z - pos[2], o->x - pos[0]));
+            ang = (s16)(0x1800 - mathAtan2Tbl13(o->z - pos[2], o->x - pos[0]));
             ang = ang & 0x1FFF;
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;
@@ -254,7 +254,7 @@ s32 playerCheckNearItem(void) {
 #undef D_801BBCD0
 #undef itemGetCount
 #undef itemObjGetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef itemObjFindNear
 #undef itemObjIsBox
 #undef itemObjBoxIsMoving
@@ -267,7 +267,7 @@ s32 playerCheckNearItem(void) {
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define itemGetCount itemGetCount__playerCheckNearItem
 #define itemObjGetKind itemObjGetKind__playerCheckNearItem
-#define func_8014B4A0 func_8014B4A0__playerCheckNearItem
+#define itemObjGetPos itemObjGetPos__playerCheckNearItem
 #define itemObjFindNear itemObjFindNear__playerCheckNearItem
 #define itemObjIsBox itemObjIsBox__playerCheckNearItem
 #define itemObjBoxIsMoving itemObjBoxIsMoving__playerCheckNearItem
@@ -279,7 +279,7 @@ s32 playerCheckNearItem(void) {
 #undef D_801BBCD0
 #undef itemGetCount
 #undef itemObjGetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef itemObjFindNear
 #undef itemObjIsBox
 #undef itemObjBoxIsMoving
@@ -290,7 +290,7 @@ s32 playerCheckNearItem(void) {
 
 extern struct { u8 pad[0xC]; void *p; } gSpriteDobjDesc;
 
-typedef struct func_802169AC_Struct {
+typedef struct dobjCreateSpriteLocal_Struct {
     s16 f0, f2, f4, f6;
     u8 r, g, b, a;
     u8 padC[4];
@@ -303,11 +303,11 @@ typedef struct func_802169AC_Struct {
     s16 f28, f2A;
     u16 f2C, f2E;
     s16 f30, f32;
-} func_802169AC_Struct;
+} dobjCreateSpriteLocal_Struct;
 
-#define func_802169AC_Struct func_802169AC_Struct__func_802169AC
+#define dobjCreateSpriteLocal_Struct dobjCreateSpriteLocal_Struct__dobjCreateSpriteLocal
 
-typedef struct func_802169AC_Struct {
+typedef struct dobjCreateSpriteLocal_Struct {
     s16 f0, f2, f4, f6;
     u8 r, g, b, a;
     u8 padC[4];
@@ -321,10 +321,10 @@ typedef struct func_802169AC_Struct {
     u16 f2C, f2E;
     s16 f30, f32;
     u8 unk34[8];
-} func_802169AC_Struct;
+} dobjCreateSpriteLocal_Struct;
 
-u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
-    func_802169AC_Struct s;
+u8 dobjCreateSpriteLocal(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
+    dobjCreateSpriteLocal_Struct s;
     u8 sp2B;
     u8 *t;
     s32 id;
@@ -372,7 +372,7 @@ u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     }
     s.f2E = arg7;
     s.f2C = arg8;
-    sp2B = func_80146088(arg0, (gSpriteDobjDesc.p = &s, &gSpriteDobjDesc), arg1, arg3);
+    sp2B = dobjCreateCount(arg0, (gSpriteDobjDesc.p = &s, &gSpriteDobjDesc), arg1, arg3);
     gobjCollectDobjs((void *)arg0);
     return sp2B;
 }

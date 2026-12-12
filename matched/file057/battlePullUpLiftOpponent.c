@@ -20,19 +20,19 @@ typedef struct battlePullUpLiftOpponent_Glob {
     s16 unkB98;
 } battlePullUpLiftOpponent_Glob;
 
-extern battlePullUpLiftOpponent_Glob D_801BBBF0;
+extern battlePullUpLiftOpponent_Glob gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern battlePullUpLiftOpponent_Struct D_80387B2C;
 extern void gobjSetMidProc(s32, void *);
 extern void gobjCollectDobjs(void *);
-extern void func_80011198(s32, s32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern void motionResetBlend(s32, s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void sndPlay(s32);
-extern void func_802237B0(void *, s32);
-extern void func_8013A28C(void *, battlePullUpLiftOpponent_Struct);
+extern void battleFighterSetCamFollow(void *, s32);
+extern void humanoidSetBodyMotion(void *, battlePullUpLiftOpponent_Struct);
 extern void battlePullUpRise();
 
 void battlePullUpLiftOpponent(void *arg0) {
@@ -45,23 +45,23 @@ void battlePullUpLiftOpponent(void *arg0) {
     battlePullUpLiftOpponent_Struct sp24;
     s16 sp22;
 
-    if (arg0 != D_801BBBF0.unkDC) {
-        sp44 = D_801BBBF0.unkDC;
+    if (arg0 != gGameWork.unkDC) {
+        sp44 = gGameWork.unkDC;
     } else {
-        sp44 = D_801BBBF0.unkEC;
+        sp44 = gGameWork.unkEC;
     }
     sp40 = sp44->unk5C;
-    if (arg0 != D_801BBBF0.unkDC) {
+    if (arg0 != gGameWork.unkDC) {
         sp3C = (battlePullUpLiftOpponent_Bits *)D_801BC03C;
     } else {
         sp3C = (battlePullUpLiftOpponent_Bits *)D_801BC3D8;
     }
     sp3A = sp44->unk24->unk2C->unk12;
-    func_8001EAD0(sp3A);
-    func_8001EB64(sp3A);
+    mathSinTbl13(sp3A);
+    mathCosTbl13(sp3A);
     sp24 = D_80387B2C;
-    sp22 = (s16)(((arg0 != D_801BBBF0.unkDC) ? 0 : 0x1000) + D_801BBBF0.unkB98) & 0x1FFF;
-    func_802237B0(arg0, 1);
+    sp22 = (s16)(((arg0 != gGameWork.unkDC) ? 0 : 0x1000) + gGameWork.unkB98) & 0x1FFF;
+    battleFighterSetCamFollow(arg0, 1);
     if (sp3C->d == 1) {
         diff1 = (s16)(sp22 - sp3A) & 0x1FFF;
         if (diff1 < 0x1000) {
@@ -80,8 +80,8 @@ void battlePullUpLiftOpponent(void *arg0) {
         }
     }
     gobjCollectDobjs(sp44);
-    func_80011198((s32)D_8008DA88, sp40);
-    func_8013A28C(D_8008DA88, sp24);
+    motionResetBlend((s32)gProcDobjs, sp40);
+    humanoidSetBodyMotion(gProcDobjs, sp24);
     gobjCollectDobjs(arg0);
     sndPlay(0x3BD);
     gobjSetMidProc((s32)sp44, battlePullUpRise);

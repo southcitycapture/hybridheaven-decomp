@@ -71,7 +71,7 @@ s32 pakSlotUnpack(s32 arg0) {
                 sp2C[i++] = *p++;
             } while (i < count);
         }
-#define STATE ((pakSlotUnpack_Struct *)&D_801BBBF0)
+#define STATE ((pakSlotUnpack_Struct *)&gGameWork)
         STATE->unk2 = (p[0] << 8) + p[1];
         STATE->unk4 = (p[2] << 8) + p[3];
         p += 0x1C;

@@ -16,7 +16,7 @@ typedef struct playerDamageKnockback_StructE {
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
     playerDamageKnockback_StructE e;
@@ -113,6 +113,6 @@ void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1) {
         ((playerDamageHit_StructW *) p)->w8 = 1.0f;
         gPlayerParams[1] = 0;
     }
-    func_8013A28C(arg1, *p);
+    humanoidSetBodyMotion(arg1, *p);
     gobjSetMidProc(arg0, &playerDamageKnockback);
 }

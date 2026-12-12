@@ -5,7 +5,7 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleFighterStartKnockOut();
@@ -33,8 +33,8 @@ typedef struct battleShockwaveWindup_StructS {
     u8 pad2[0x392 - 0x34];
     u8 unk392;
 } battleShockwaveWindup_StructS;
-extern void *func_80225664(void *, s32, s32);
-extern s32 func_80011140(s32, void *, battleShockwaveWindup_Vec, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
+extern s32 motionBlendToAll(s32, void *, battleShockwaveWindup_Vec, s32);
 extern void battleFighterOpenDefenceCommand();
 extern void battleShockwaveMain();
 
@@ -44,7 +44,7 @@ void battleShockwaveWindup(void *arg0, s32 arg1) {
     battleShockwaveWindup_Vec sp2C;
 
     sp3C = ((battleShockwaveWindup_Actor *)arg0)->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s = (battleShockwaveWindup_StructS *)D_801BC03C;
     } else {
         s = (battleShockwaveWindup_StructS *)D_801BC3D8;
@@ -54,15 +54,15 @@ void battleShockwaveWindup(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (s->b13 == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
         s->b27 = 1;
         s->b16 = 1;
-        func_80225664(&sp2C, arg0, 0x190013C);
-        if (func_80011140(arg1, sp3C, sp2C, 6) != 0) {
+        battleFighterMotionRequest(&sp2C, arg0, 0x190013C);
+        if (motionBlendToAll(arg1, sp3C, sp2C, 6) != 0) {
             gobjSetMidProc((s32)arg0, battleShockwaveMain);
         }
     }

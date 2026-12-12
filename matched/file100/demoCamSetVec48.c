@@ -8,7 +8,7 @@ struct demoCamSetVec48_Inner {
 };
 
 void demoCamSetVec48(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk48 = arg0;
-    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk4C = arg1;
-    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk50 = arg2;
+    ((struct demoCamSetVec48_Inner *) gGameWork.unkE8->unk2C)->unk48 = arg0;
+    ((struct demoCamSetVec48_Inner *) gGameWork.unkE8->unk2C)->unk4C = arg1;
+    ((struct demoCamSetVec48_Inner *) gGameWork.unkE8->unk2C)->unk50 = arg2;
 }

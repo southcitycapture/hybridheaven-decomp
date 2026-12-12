@@ -148,7 +148,7 @@ extern f32 D_801BBB14;
 extern f32 D_801BBB18;
 extern f32 D_801BBB1C;
 extern f32 D_801BBB20;
-extern cam_battle_init1_Struct D_801BBBF0;
+extern cam_battle_init1_Struct gGameWork;
 #define cam_battle_main cam_battle_main__decl39
 extern u8 cam_battle_main[];
 extern void cam_battle_init2(s32 arg0, s32 arg1);
@@ -157,14 +157,14 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
     s16 sp56;
 
     dobjCreate(arg0, D_801639DC);
-    D_801BBBF0.unkE8 = (D_801BBBF0.unkE4 = D_801BBBF0.unk54 = arg0)->unk24;
-    if (D_801BBBF0.unkE0 != NULL && D_801BBBF0.unkF0 != 0 && D_801BBBF0.unkF5 != 0) {
-        D_801BBB0C = D_801BBBF0.unkE0->unk2C[1];
-        D_801BBB10 = D_801BBBF0.unkE0->unk2C[2];
-        D_801BBB14 = D_801BBBF0.unkE0->unk2C[3];
-        D_801BBB18 = (*D_801BBBF0.unk448)->unk24->unk2C[1];
-        D_801BBB1C = (*D_801BBBF0.unk448)->unk24->unk2C[2];
-        D_801BBB20 = (*D_801BBBF0.unk448)->unk24->unk2C[3];
+    gGameWork.unkE8 = (gGameWork.unkE4 = gGameWork.unk54 = arg0)->unk24;
+    if (gGameWork.unkE0 != NULL && gGameWork.unkF0 != 0 && gGameWork.unkF5 != 0) {
+        D_801BBB0C = gGameWork.unkE0->unk2C[1];
+        D_801BBB10 = gGameWork.unkE0->unk2C[2];
+        D_801BBB14 = gGameWork.unkE0->unk2C[3];
+        D_801BBB18 = (*gGameWork.unk448)->unk24->unk2C[1];
+        D_801BBB1C = (*gGameWork.unk448)->unk24->unk2C[2];
+        D_801BBB20 = (*gGameWork.unk448)->unk24->unk2C[3];
     } else {
         camBattleGetPlayerStart(&D_801BBB0C, &D_801BBB10, &D_801BBB14, &sp56);
         camBattleGetEnemyStart(&D_801BBB18, &D_801BBB1C, &D_801BBB20, &sp56);
@@ -175,19 +175,19 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
     if (D_801636F4 != 0) {
         camBattleActionSwitchStub();
     }
-    if (D_801BBBF0.unk1031 == 0) {
-        camBattleFrameFighters(D_801BBB0C, D_801BBB10, *(s32 *)&D_801BBB14, *(s32 *)&D_801BBB18, D_801BBB1C, D_801BBB20, D_801BBBF0.unkE8->unk2C + 12, D_801BBBF0.unkE8->unk2C + 13, D_801BBBF0.unkE8->unk2C + 14, D_801BBBF0.unkE8->unk2C + 15, D_801BBBF0.unkE8->unk2C + 16, D_801BBBF0.unkE8->unk2C + 17, D_801BBAF0);
+    if (gGameWork.unk1031 == 0) {
+        camBattleFrameFighters(D_801BBB0C, D_801BBB10, *(s32 *)&D_801BBB14, *(s32 *)&D_801BBB18, D_801BBB1C, D_801BBB20, gGameWork.unkE8->unk2C + 12, gGameWork.unkE8->unk2C + 13, gGameWork.unkE8->unk2C + 14, gGameWork.unkE8->unk2C + 15, gGameWork.unkE8->unk2C + 16, gGameWork.unkE8->unk2C + 17, D_801BBAF0);
     } else {
         camera_set_position(0);
     }
-    D_80163980 = D_801BBBF0.unkE8->unk2C[15];
-    D_80163984 = D_801BBBF0.unkE8->unk2C[16];
-    D_80163988 = D_801BBBF0.unkE8->unk2C[17];
+    D_80163980 = gGameWork.unkE8->unk2C[15];
+    D_80163984 = gGameWork.unkE8->unk2C[16];
+    D_80163988 = gGameWork.unkE8->unk2C[17];
     camChangeFinishInstant();
-    D_801BBBF0.unk299 = 0;
-    D_801BBBF0.unkE8->unk2C[9] = D_801BBBF0.unk29C;
-    D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
-    if (D_801BBBF0.unk1031 == 0) {
+    gGameWork.unk299 = 0;
+    gGameWork.unkE8->unk2C[9] = gGameWork.unk29C;
+    gGameWork.unkE8->unk2C[10] = gGameWork.unk2A0;
+    if (gGameWork.unk1031 == 0) {
         gobjSetMidProc(arg0, cam_battle_main);
         return;
     }
@@ -202,12 +202,12 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
 #define D_801BBB00 D_801BBB00__cam_battle_main
 #define D_801BBB04 D_801BBB04__cam_battle_main
 #define D_801BBB08 D_801BBB08__cam_battle_main
-#define D_801BBBF0 D_801BBBF0__cam_battle_main
-#define func_8001EAD0 func_8001EAD0__cam_battle_main
-#define func_8001EB64 func_8001EB64__cam_battle_main
-#define func_8001EF38 func_8001EF38__cam_battle_main
+#define gGameWork gGameWork__cam_battle_main
+#define mathSinTbl13 mathSinTbl13__cam_battle_main
+#define mathCosTbl13 mathCosTbl13__cam_battle_main
+#define mathAtan2Tbl13 mathAtan2Tbl13__cam_battle_main
 #define func_8002FC20 func_8002FC20__cam_battle_main
-#define func_801084C4 func_801084C4__cam_battle_main
+#define colLineTestCamera colLineTestCamera__cam_battle_main
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main
 #define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main
@@ -221,8 +221,8 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
-extern s32 func_8001EF38(f32, f32);
+extern cam_battle_init1_Struct gGameWork;
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 typedef struct {
     u8 pad0[0x30];
@@ -280,10 +280,10 @@ typedef struct {
     u8 unk1031;
 } cam_battle_main_Struct;
 
-#define G (*(cam_battle_main_Struct *)&D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+#define G (*(cam_battle_main_Struct *)&gGameWork)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern s16 D_8016398C;
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
@@ -304,14 +304,14 @@ extern f32 D_801BBB08;
 #undef D_801BBB00
 #undef D_801BBB04
 #undef D_801BBB08
-#undef D_801BBBF0
+#undef gGameWork
 #undef G
 #undef WRAP
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef camFree2AnglesFromView_Struct0
@@ -323,12 +323,12 @@ extern f32 D_801BBB08;
 #define D_801BBB00 D_801BBB00__cam_battle_main_75cbddc7
 #define D_801BBB04 D_801BBB04__cam_battle_main_75cbddc7
 #define D_801BBB08 D_801BBB08__cam_battle_main_75cbddc7
-#define D_801BBBF0 D_801BBBF0__cam_battle_main_75cbddc7
-#define func_8001EAD0 func_8001EAD0__cam_battle_main_75cbddc7
-#define func_8001EB64 func_8001EB64__cam_battle_main_75cbddc7
-#define func_8001EF38 func_8001EF38__cam_battle_main_75cbddc7
+#define gGameWork gGameWork__cam_battle_main_75cbddc7
+#define mathSinTbl13 mathSinTbl13__cam_battle_main_75cbddc7
+#define mathCosTbl13 mathCosTbl13__cam_battle_main_75cbddc7
+#define mathAtan2Tbl13 mathAtan2Tbl13__cam_battle_main_75cbddc7
 #define func_8002FC20 func_8002FC20__cam_battle_main_75cbddc7
-#define func_801084C4 func_801084C4__cam_battle_main_75cbddc7
+#define colLineTestCamera colLineTestCamera__cam_battle_main_75cbddc7
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main_75cbddc7
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main_75cbddc7
 #define cam_battle_main_Struct cam_battle_main_Struct__cam_battle_main_75cbddc7
@@ -347,8 +347,8 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
-extern s32 func_8001EF38(f32, f32);
+extern cam_battle_init1_Struct gGameWork;
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern void camBattleStepSwitchStub();
 typedef struct {
@@ -407,10 +407,10 @@ typedef struct {
     u8 unk1031;
 } cam_battle_main_Struct;
 
-#define G (*(cam_battle_main_Struct *)&D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+#define G (*(cam_battle_main_Struct *)&gGameWork)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern s16 D_8016398C;
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
@@ -430,14 +430,14 @@ extern f32 D_801BBB08;
 #undef D_801BBB00
 #undef D_801BBB04
 #undef D_801BBB08
-#undef D_801BBBF0
+#undef gGameWork
 #undef G
 #undef WRAP
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef cam_battle_main_Struct
@@ -454,12 +454,12 @@ extern f32 D_801BBB08;
 #define D_801BBB00 D_801BBB00__cam_battle_main_5c4e1e9d
 #define D_801BBB04 D_801BBB04__cam_battle_main_5c4e1e9d
 #define D_801BBB08 D_801BBB08__cam_battle_main_5c4e1e9d
-#define D_801BBBF0 D_801BBBF0__cam_battle_main_5c4e1e9d
-#define func_8001EAD0 func_8001EAD0__cam_battle_main_5c4e1e9d
-#define func_8001EB64 func_8001EB64__cam_battle_main_5c4e1e9d
-#define func_8001EF38 func_8001EF38__cam_battle_main_5c4e1e9d
+#define gGameWork gGameWork__cam_battle_main_5c4e1e9d
+#define mathSinTbl13 mathSinTbl13__cam_battle_main_5c4e1e9d
+#define mathCosTbl13 mathCosTbl13__cam_battle_main_5c4e1e9d
+#define mathAtan2Tbl13 mathAtan2Tbl13__cam_battle_main_5c4e1e9d
 #define func_8002FC20 func_8002FC20__cam_battle_main_5c4e1e9d
-#define func_801084C4 func_801084C4__cam_battle_main_5c4e1e9d
+#define colLineTestCamera colLineTestCamera__cam_battle_main_5c4e1e9d
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main_5c4e1e9d
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main_5c4e1e9d
 #define cam_battle_main_Struct cam_battle_main_Struct__cam_battle_main_5c4e1e9d
@@ -492,13 +492,13 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
+extern cam_battle_init1_Struct gGameWork;
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_init2[];
 extern void camBattleStepSwitchStub();
 extern void camBattleActionSwitchStub();
@@ -558,7 +558,7 @@ typedef struct {
     u8 unk1031;
 } cam_battle_main_Struct;
 
-#define G (*(cam_battle_main_Struct *)&D_801BBBF0)
+#define G (*(cam_battle_main_Struct *)&gGameWork)
 
 void cam_battle_main(arg0, arg1)
 s32 arg0;
@@ -605,7 +605,7 @@ s32 arg1;
         sp50 = D_801BBB00 - D_801BBAF4;
         sp48 = D_801BBB08 - D_801BBAFC;
         sp44 = func_8002FC20(sp50 * sp50 + sp48 * sp48, sp50);
-        sp54 = func_8001EF38(sp48, sp50);
+        sp54 = mathAtan2Tbl13(sp48, sp50);
         G.unkE8->unk2C->unk3C = (D_801BBAF4 + D_801BBB00) * 0.5;
         G.unkE8->unk2C->unk40 = (D_801BBAF8 + D_801BBB04) * 0.5 + 8.0;
         G.unkE8->unk2C->unk44 = (D_801BBAFC + D_801BBB08) * 0.5;
@@ -643,18 +643,18 @@ s32 arg1;
                 G.unk299 = 1;
                 e = G.unkE8;
                 p = e->unk2C;
-                sp2E = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+                sp2E = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                 p = G.unkE8->unk2C;
-                if ((s16)(sp2E - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
+                if ((s16)(sp2E - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
                     p = G.unkE8->unk2C;
-                    sp2C = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+                    sp2C = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                     p = G.unkE8->unk2C;
-                    D_8016398C = ((s16)(sp2C - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
+                    D_8016398C = ((s16)(sp2C - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
                 } else {
                     p = G.unkE8->unk2C;
-                    sp2A = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+                    sp2A = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                     p = G.unkE8->unk2C;
-                    D_8016398C = (s16)(sp2A - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
+                    D_8016398C = (s16)(sp2A - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
                 }
                 gobjSetMidProc((void *)arg0, (void *)cam_battle_init2);
             }
@@ -667,15 +667,15 @@ s32 arg1;
         } else {
             sp40 = 55.0f;
         }
-        sp44 = func_8001EB64(sp56) * sp40;
+        sp44 = mathCosTbl13(sp56) * sp40;
         p = G.unkE8->unk2C;
         p->unk30 = p->unk3C - sp44;
         G.unkE8->unk2C->unk34 = (D_801BBAF8 + D_801BBB04) * 0.5 + (35.0);
-        sp44 = func_8001EAD0(sp56) * sp40;
+        sp44 = mathSinTbl13(sp56) * sp40;
         p = G.unkE8->unk2C;
         p->unk38 = p->unk44 - sp44;
         p = G.unkE8->unk2C;
-        if (func_801084C4(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
+        if (colLineTestCamera(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
             G.unkE8->unk2C->unk30 = G.unk380;
             G.unkE8->unk2C->unk38 = G.unk388;
         }
@@ -693,12 +693,12 @@ s32 arg1;
 #undef D_801BBB00
 #undef D_801BBB04
 #undef D_801BBB08
-#undef D_801BBBF0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef gGameWork
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef cam_battle_main_Struct
@@ -718,14 +718,14 @@ s32 arg1;
 #define D_801BBB00 D_801BBB00__cam_battle_main_75cbddc7
 #define D_801BBB04 D_801BBB04__cam_battle_main_75cbddc7
 #define D_801BBB08 D_801BBB08__cam_battle_main_75cbddc7
-#define D_801BBBF0 D_801BBBF0__cam_battle_main_75cbddc7
-#define G (*(cam_battle_main_Struct *)&D_801BBBF0)
+#define gGameWork gGameWork__cam_battle_main_75cbddc7
+#define G (*(cam_battle_main_Struct *)&gGameWork)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define func_8001EAD0 func_8001EAD0__cam_battle_main_75cbddc7
-#define func_8001EB64 func_8001EB64__cam_battle_main_75cbddc7
-#define func_8001EF38 func_8001EF38__cam_battle_main_75cbddc7
+#define mathSinTbl13 mathSinTbl13__cam_battle_main_75cbddc7
+#define mathCosTbl13 mathCosTbl13__cam_battle_main_75cbddc7
+#define mathAtan2Tbl13 mathAtan2Tbl13__cam_battle_main_75cbddc7
 #define func_8002FC20 func_8002FC20__cam_battle_main_75cbddc7
-#define func_801084C4 func_801084C4__cam_battle_main_75cbddc7
+#define colLineTestCamera colLineTestCamera__cam_battle_main_75cbddc7
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main_75cbddc7
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main_75cbddc7
 #define cam_battle_main_Struct cam_battle_main_Struct__cam_battle_main_75cbddc7
@@ -746,12 +746,12 @@ s32 arg1;
 #undef D_801BBB00
 #undef D_801BBB04
 #undef D_801BBB08
-#undef D_801BBBF0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef gGameWork
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef cam_battle_main_Struct
@@ -770,14 +770,14 @@ s32 arg1;
 #define D_801BBB00 D_801BBB00__cam_battle_main
 #define D_801BBB04 D_801BBB04__cam_battle_main
 #define D_801BBB08 D_801BBB08__cam_battle_main
-#define D_801BBBF0 D_801BBBF0__cam_battle_main
-#define G (*(cam_battle_main_Struct *)&D_801BBBF0)
+#define gGameWork gGameWork__cam_battle_main
+#define G (*(cam_battle_main_Struct *)&gGameWork)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define func_8001EAD0 func_8001EAD0__cam_battle_main
-#define func_8001EB64 func_8001EB64__cam_battle_main
-#define func_8001EF38 func_8001EF38__cam_battle_main
+#define mathSinTbl13 mathSinTbl13__cam_battle_main
+#define mathCosTbl13 mathCosTbl13__cam_battle_main
+#define mathAtan2Tbl13 mathAtan2Tbl13__cam_battle_main
 #define func_8002FC20 func_8002FC20__cam_battle_main
-#define func_801084C4 func_801084C4__cam_battle_main
+#define colLineTestCamera colLineTestCamera__cam_battle_main
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main
 #define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main
@@ -793,12 +793,12 @@ s32 arg1;
 #undef D_801BBB00
 #undef D_801BBB04
 #undef D_801BBB08
-#undef D_801BBBF0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef gGameWork
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef camFree2AnglesFromView_Struct0
@@ -822,12 +822,12 @@ s32 arg1;
 #define D_801BBB28 D_801BBB28__cam_battle_init2
 #define D_801BBB2C D_801BBB2C__cam_battle_init2
 #define D_801BBB30 D_801BBB30__cam_battle_init2
-#define D_801BBBF0 D_801BBBF0__cam_battle_init2
-#define func_8001EAD0 func_8001EAD0__cam_battle_init2
-#define func_8001EB64 func_8001EB64__cam_battle_init2
-#define func_8001EF38 func_8001EF38__cam_battle_init2
+#define gGameWork gGameWork__cam_battle_init2
+#define mathSinTbl13 mathSinTbl13__cam_battle_init2
+#define mathCosTbl13 mathCosTbl13__cam_battle_init2
+#define mathAtan2Tbl13 mathAtan2Tbl13__cam_battle_init2
 #define func_8002FC20 func_8002FC20__cam_battle_init2
-#define func_801084C4 func_801084C4__cam_battle_init2
+#define colLineTestCamera colLineTestCamera__cam_battle_init2
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_init2
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_init2
 #define cam_battle_main cam_battle_main__cam_battle_init2
@@ -835,7 +835,7 @@ s32 arg1;
 #define camBattleActionSwitchStub camBattleActionSwitchStub__cam_battle_init2
 #define camGetViewAngles camGetViewAngles__cam_battle_init2
 #define camSetSlotInstant camSetSlotInstant__cam_battle_init2
-#define func_8022560C func_8022560C__cam_battle_init2
+#define battleFighterMotionIndex battleFighterMotionIndex__cam_battle_init2
 #define camBattlePickFreeDirection camBattlePickFreeDirection__cam_battle_init2
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANGLE (*(s16 *)D_801BBAF0)
@@ -859,13 +859,13 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern cam_battle_init1_Struct D_801BBBF0;
+extern cam_battle_init1_Struct gGameWork;
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_main[];
 extern void camBattleStepSwitchStub();
 extern void camBattleActionSwitchStub();
@@ -919,10 +919,10 @@ typedef struct cam_battle_init2_StructState {
     u8 pad44C[0x1031 - 0x44C];
     u8 unk1031;
 } cam_battle_init2_StructState;
-#define GW (*(cam_battle_init2_StructState *)&D_801BBBF0)
+#define GW (*(cam_battle_init2_StructState *)&gGameWork)
 
 extern f32 D_8002FC20(f32);
-extern s32 func_8022560C(s32);
+extern s32 battleFighterMotionIndex(s32);
 extern void camBattlePickFreeDirection(s16, f32, f32, s32, s16 *);
 extern s32 D_80163A04;
 extern f32 D_801639F4;
@@ -1027,7 +1027,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         sp6C = D_801BBB00 - D_801BBAF4;
         sp64 = D_801BBB08 - D_801BBAFC;
         sp60 = func_8002FC20(sp6C * sp6C + sp64 * sp64, sp6C);
-        sp78 = func_8001EF38(sp64, sp6C);
+        sp78 = mathAtan2Tbl13(sp64, sp6C);
         p = GW.unkE0->unk2C;
         DPRINT((D_8002FC20(SQ(p->unk4 - D_801639F4) + SQ(p->unkC - D_801639FC))));
         if (D_801636F4 != 0) {
@@ -1092,7 +1092,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
                 DPRINT((w));
             }
         }
-        if (D_80163A00 != 0 && func_8022560C(sp54) == 1) {
+        if (D_80163A00 != 0 && battleFighterMotionIndex(sp54) == 1) {
             if (D_801636F4 != 0) {
                 dh = hn[0] - ANGLE;
                 v = WRAP(dh);
@@ -1127,15 +1127,15 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
                 DPRINT((hn[0]));
             }
         }
-        sp60 = func_8001EB64(hn[0]) * sp5C;
+        sp60 = mathCosTbl13(hn[0]) * sp5C;
         p = GW.unkE8->unk2C;
         p->unk30 = p->unk3C - sp60;
         GW.unkE8->unk2C->unk34 = (D_801BBAF8 + D_801BBB04) * 0.5 + 35.0;
-        sp60 = func_8001EAD0(hn[0]) * sp5C;
+        sp60 = mathSinTbl13(hn[0]) * sp5C;
         p = GW.unkE8->unk2C;
         p->unk38 = p->unk44 - sp60;
         p = GW.unkE8->unk2C;
-        if (func_801084C4(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
+        if (colLineTestCamera(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
             GW.unkE8->unk2C->unk30 = GW.unk380;
             GW.unkE8->unk2C->unk38 = GW.unk388;
         }
@@ -1144,7 +1144,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         D_80163984 = GW.unkE8->unk2C->unk40;
         D_80163988 = GW.unkE8->unk2C->unk44;
         p = GW.unkE8->unk2C;
-        hd = (d = func_8001EF38(D_801BBAFC - p->unk38, D_801BBAF4 - p->unk30));
+        hd = (d = mathAtan2Tbl13(D_801BBAFC - p->unk38, D_801BBAF4 - p->unk30));
         v = d - hn[0];
         v = (s16)v;
         if (v & 0x1000) {
@@ -1157,34 +1157,34 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         }
         if (a > 0x180) {
             a = (s16)(hd - 0x180);
-            sp60 = func_8001EB64(a);
+            sp60 = mathCosTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk3C = sp60 * sp5C + p->unk30;
-            sp60 = func_8001EAD0(a);
+            sp60 = mathSinTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk44 = sp60 * sp5C + p->unk38;
         } else if (a < -0x180) {
             a = (s16)(hd + 0x180);
-            sp60 = func_8001EB64(a);
+            sp60 = mathCosTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk3C = sp60 * sp5C + p->unk30;
-            sp60 = func_8001EAD0(a);
+            sp60 = mathSinTbl13(a);
             p = GW.unkE8->unk2C;
             p->unk44 = sp60 * sp5C + p->unk38;
         }
         p = GW.unkE8->unk2C;
-        sp42 = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+        sp42 = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
         p = GW.unkE8->unk2C;
-        if ((s16)(sp42 - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
+        if ((s16)(sp42 - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
             p = GW.unkE8->unk2C;
-            sp40 = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+            sp40 = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
             p = GW.unkE8->unk2C;
-            D_8016398C = ((s16)(sp40 - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
+            D_8016398C = ((s16)(sp40 - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF) - 0x2000;
         } else {
             p = GW.unkE8->unk2C;
-            sp3E = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
+            sp3E = mathAtan2Tbl13(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
             p = GW.unkE8->unk2C;
-            D_8016398C = (s16)(sp3E - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
+            D_8016398C = (s16)(sp3E - mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
         }
         GW.unk232 = hn[0];
         p = GW.unkE8->unk2C;
@@ -1223,12 +1223,12 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
 #undef D_801BBB28
 #undef D_801BBB2C
 #undef D_801BBB30
-#undef D_801BBBF0
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef gGameWork
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef func_8002FC20
-#undef func_801084C4
+#undef colLineTestCamera
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef cam_battle_main
@@ -1236,7 +1236,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
 #undef camBattleActionSwitchStub
 #undef camGetViewAngles
 #undef camSetSlotInstant
-#undef func_8022560C
+#undef battleFighterMotionIndex
 #undef camBattlePickFreeDirection
 
 #define D_801BCC21 D_801BCC21__camBattleStepSwitchStub
@@ -1270,7 +1270,7 @@ void camBattleStepSwitchStub(void)
 #undef D_801BCC21
 
 #define D_801BBCCC D_801BBCCC__camBattleActionSwitchStub
-#define func_8022560C func_8022560C__camBattleActionSwitchStub
+#define battleFighterMotionIndex battleFighterMotionIndex__camBattleActionSwitchStub
 
 
 typedef struct camBattleActionSwitchStub_Struct {
@@ -1279,13 +1279,13 @@ typedef struct camBattleActionSwitchStub_Struct {
 } camBattleActionSwitchStub_Struct;
 
 extern camBattleActionSwitchStub_Struct *D_801BBCCC;
-extern u16 func_8022560C(s32);
+extern u16 battleFighterMotionIndex(s32);
 
 void camBattleActionSwitchStub(void)
 {
     s32 value;
 
-    value = func_8022560C(D_801BBCCC->unk5C);
+    value = battleFighterMotionIndex(D_801BBCCC->unk5C);
     if (value >= 0x27) {
         if (value != 0xFF) {
             return;

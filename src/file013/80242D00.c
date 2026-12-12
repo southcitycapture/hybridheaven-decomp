@@ -3,19 +3,19 @@
 extern f32 D_80249B30;
 extern s32 D_8008D5D4;
 extern s32 D_801BCC78;
-extern s32 func_80126CC0(void *arg0, void *arg1);
-extern s32 func_80133A24(s32 arg0);
+extern s32 objStructStart(void *arg0, void *arg1);
+extern s32 evtFlagTest(s32 arg0);
 extern u8 D_80245E78[];
 extern void gobjDestroy(void *arg0);
 extern void gobjSetMidProc(s32 arg0, void (*arg1)());
 extern void sndPlay(s32 arg0);
-extern void func_800208C4(s32);
-extern s32 func_80126968(void);
-extern void func_80127014();
-extern void func_801293C8(s32 arg0, f32 arg1);
-extern s32 func_80203830(void *, s32);
-extern s32 func_8020394C(void);
-extern s32 func_802039B0(void *, void *);
+extern void sndPlayMusic(s32);
+extern s32 sndBgmSave(void);
+extern void objCommonHumanDestruct();
+extern void fxSpawnJointSpark(s32 arg0, f32 arg1);
+extern s32 kugutuScriptInit(void *, s32);
+extern s32 kugutuActorsReady(void);
+extern s32 kugutuScriptRun(void *, void *);
 extern void obj034StartScript(s32 arg0, s32 arg1);
 extern void obj034ScriptRun();
 
@@ -29,7 +29,7 @@ typedef struct func_80242D00_Struct {
 void func_80242D00(void) {
     void *temp_a0;
 
-    func_801293C8((s32)D_8008D5D4, 0.0f);
+    fxSpawnJointSpark((s32)D_8008D5D4, 0.0f);
     temp_a0 = ((func_80242D00_Struct *)D_8008D5D4)->unk64;
     if (temp_a0 != NULL) {
         gobjDestroy(temp_a0);
@@ -38,10 +38,10 @@ void func_80242D00(void) {
 }
 
 
-extern s32 func_80129554(void *, s32, s32);
+extern s32 fxCreatureDissolve(void *, s32, s32);
 
 void func_80242D50(void) {
-    func_80129554(D_8008D5D4, 0xFF, 0x40);
+    fxCreatureDissolve(D_8008D5D4, 0xFF, 0x40);
 }
 
 
@@ -64,9 +64,9 @@ typedef struct obj034ScriptPlacePlayer_StructC {
     u16 unkB9A;
 } obj034ScriptPlacePlayer_StructC;
 
-extern obj034ScriptPlacePlayer_StructC D_801BBBF0;
+extern obj034ScriptPlacePlayer_StructC gGameWork;
 
-#define D_801BBBF0 D_801BBBF0__obj034ScriptPlacePlayer
+#define gGameWork gGameWork__obj034ScriptPlacePlayer
 #define obj034ScriptPlacePlayer_StructA obj034ScriptPlacePlayer_StructA__obj034ScriptPlacePlayer
 #define obj034ScriptPlacePlayer_StructB obj034ScriptPlacePlayer_StructB__obj034ScriptPlacePlayer
 #define obj034ScriptPlacePlayer_StructC obj034ScriptPlacePlayer_StructC__obj034ScriptPlacePlayer
@@ -90,13 +90,13 @@ typedef struct obj034ScriptPlacePlayer_StructC {
     u16 unkB9A;
 } obj034ScriptPlacePlayer_StructC;
 
-extern obj034ScriptPlacePlayer_StructC D_801BBBF0;
+extern obj034ScriptPlacePlayer_StructC gGameWork;
 void obj034ScriptPlacePlayer(void) {
-    D_801BBBF0.unkE0->unk2C->unk4 = (537.0f);
-    D_801BBBF0.unkE0->unk2C->unkC = -328.0f;
-    D_801BBBF0.unkB9A = 0;
+    gGameWork.unkE0->unk2C->unk4 = (537.0f);
+    gGameWork.unkE0->unk2C->unkC = -328.0f;
+    gGameWork.unkB9A = 0;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef obj034ScriptPlacePlayer_StructA
 #undef obj034ScriptPlacePlayer_StructB
 #undef obj034ScriptPlacePlayer_StructC
@@ -107,27 +107,27 @@ typedef struct obj034Main_Struct {
     s16 unkA8;
 } obj034Main_Struct;
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 
 void obj034Main(void *arg0, s32 arg1) {
-    if (func_80133A24(8) != 0) {
+    if (evtFlagTest(8) != 0) {
         gobjDestroy(arg0);
         return;
     }
-    if (func_80126CC0(arg0, func_80127014) != 0) {
-        func_80126968();
+    if (objStructStart(arg0, objCommonHumanDestruct) != 0) {
+        sndBgmSave();
         sndPlay(7);
         ((obj034Main_Struct *) arg0)->unkA8 = 0x1E;
-        func_8013B570(arg0, 0x58, 2, 4, obj034StartScript);
+        modelCreate(arg0, 0x58, 2, 4, obj034StartScript);
     }
 }
 
 
 
 void obj034StartScript(s32 arg0, s32 arg1) {
-    func_80203830(arg0, D_80245E78);
+    kugutuScriptInit(arg0, D_80245E78);
     D_801BCC78 = arg0;
-    func_8020394C();
+    kugutuActorsReady();
     gobjSetMidProc(arg0, obj034ScriptRun);
 }
 
@@ -168,7 +168,7 @@ typedef struct obj034ScriptRun_StructC {
 } obj034ScriptRun_StructC;
 
 void obj034ScriptRun(obj034ScriptRun_StructC *arg0, s32 arg1) {
-    u8 *temp_v0 = (u8 *)&D_801BBBF0;
+    u8 *temp_v0 = (u8 *)&gGameWork;
     u16 temp_t8;
     s32 temp_v1;
 
@@ -180,10 +180,10 @@ void obj034ScriptRun(obj034ScriptRun_StructC *arg0, s32 arg1) {
         temp_t8 = temp_v1 - 1;
         arg0->timer = temp_t8;
         if (!(temp_t8 & 0xFFFF)) {
-            func_800208C4(0x63);
+            sndPlayMusic(0x63);
         }
     }
-    func_802039B0(arg0, arg1);
+    kugutuScriptRun(arg0, arg1);
 }
 #undef obj034ScriptRun_StructA
 #undef obj034ScriptRun_StructB

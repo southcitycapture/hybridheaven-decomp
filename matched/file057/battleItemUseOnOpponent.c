@@ -4,12 +4,12 @@ void battleItemUseWaitFx(void *arg0, s32 arg1);
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 gobjCollectDobjs(void *);
-extern u8 D_8008DA88[];
-extern void func_80011198(void *, void *);
-extern u8 D_801BBBF0[];
+extern u8 gProcDobjs[];
+extern void motionResetBlend(void *, void *);
+extern u8 gGameWork[];
 
 extern void func_801CBE04(void *arg0, void *arg1);
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 extern void battleItemRingEraserReact();
 extern u8 D_803855A0[];
 extern u8 D_803855C0[];
@@ -79,15 +79,15 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
   battleItemUseOnOpponent_Out4070 *out;
   u32 temp_v0;
   long temp_v0_2;
-  extern void func_80011198();
-  dc = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC;
+  extern void motionResetBlend();
+  dc = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC;
   if (arg0 != dc)
   {
     sp2C = dc;
   }
   else
   {
-    sp2C = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkEC;
+    sp2C = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkEC;
   }
   new_var = 3;
   temp_s0 = sp2C->unk5C;
@@ -100,7 +100,7 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
     sp24 = (battleItemUseOnOpponent_Sp24 *) D_801BC3D8;
   }
   gobjCollectDobjs(sp2C);
-  func_801CBE04(sp2C, D_8008DA88);
+  func_801CBE04(sp2C, gProcDobjs);
   gobjCollectDobjs(arg0);
   hdr = (battleItemUseOnOpponent_Hdr *) D_8038CC10;
   if (hdr->unk4C != 0)
@@ -117,11 +117,11 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
     out->unk6 = temp_s0->unk1C;
     out->unk8 = 0;
     gobjCollectDobjs(sp2C);
-    battleItemSaveMotion((battleItemSaveMotion_StructOuter *) sp2C, (s32) D_8008DA88);
-    func_80011198(D_8008DA88, temp_s0);
+    battleItemSaveMotion((battleItemSaveMotion_StructOuter *) sp2C, (s32) gProcDobjs);
+    motionResetBlend(gProcDobjs, temp_s0);
     if (temp_s0->unk22 & 1)
     {
-      func_800113D0(D_8008DA88, &temp_s0->unk22);
+      motionClearHold(gProcDobjs, &temp_s0->unk22);
     }
     if (((sp2C->unk36 == 0x11D) && (sp24->unk390 != 2)) && (((sp24->unk30 << 0x1B) >> 0x1E) == 0))
     {

@@ -12,7 +12,7 @@ struct obj123Init_StructOuter {
     struct obj123Init_StructInner *unk30;
 };
 
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 
 struct obj123Main_StructArg0 {
     u8 pad[0x3C];
@@ -20,6 +20,6 @@ struct obj123Main_StructArg0 {
 };
 
 void obj123Main(struct obj123Main_StructArg0 *arg0, struct obj123Init_StructOuter **arg1) {
-    (*arg1)->unk30->unk4B = (u32) ((func_8001EAD0((s16) ((s16) (arg0->unk3C * 0x50) & 0x1FFF)) * 127.0f) + 128.0f);
+    (*arg1)->unk30->unk4B = (u32) ((mathSinTbl13((s16) ((s16) (arg0->unk3C * 0x50) & 0x1FFF)) * 127.0f) + 128.0f);
     arg0->unk3C = arg0->unk3C + 1;
 }

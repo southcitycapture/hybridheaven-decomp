@@ -14,13 +14,13 @@ extern camBattlePickFreeDirection_StructA *D_801BBCD8;
 extern s32 D_801636F8;
 extern u8 D_8023E390;
 #define direction D_8023E390
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void *colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
 extern void dbgPrintf(s32, s32, s32, char *, ...);
 
 #define POS D_801BBCD8->unk2C
-#define PROJECT(n,a) x##n = POS->x - func_8001EB64(a)*arg1; z##n = POS->z - func_8001EAD0(a)*arg1
+#define PROJECT(n,a) x##n = POS->x - mathCosTbl13(a)*arg1; z##n = POS->z - mathSinTbl13(a)*arg1
 #define PROBE(n) p##n = colLineAnyHit(1,POS->x,POS->y,POS->z,x##n,arg2,z##n)
 #define SELECT(p,a) if (p == NULL) { *arg4 = a; }
 #define MARK(n) (direction == n ? "*" : " ")

@@ -44,28 +44,28 @@ typedef struct obj114ChildCInit_StructArg0 {
 } obj114ChildCInit_StructArg0;
 
 
-extern obj114ChildCInit_StructGlobal D_801BBBF0;
+extern obj114ChildCInit_StructGlobal gGameWork;
 extern void obj114ChildCRun();
 extern f32 D_8025C694;
 
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_StructObj **arg1) {
     s32 i;
     f32 f;
 
-    func_8001F74C();
-    arg0->unk35 = D_801BBBF0.unk104;
-    D_801BBBF0.unkBA2 = 0;
-    D_801BBBF0.unk104++;
+    gobjSetPausable();
+    arg0->unk35 = gGameWork.unk104;
+    gGameWork.unkBA2 = 0;
+    gGameWork.unk104++;
     for (i = 0; i != 11; i++) {
-        if (func_80005F6C(arg0, D_80164F40) == 0) {
+        if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
             return;
         }
     }
     gobjCollectDobjs(arg0);
 
-    func_8012C89C(arg0, 0, 0x3D0, 1);
-    func_8012CF8C(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
+    objSetDobjKindModel(arg0, 0, 0x3D0, 1);
+    kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
     arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
@@ -94,8 +94,8 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     arg1[1]->unk30->unk14 = 0;
     arg1[2]->unk22 = 1;
 
-    func_8012C89C(arg0, 2, 0x3D0, 1);
-    func_8012CF8C(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
+    objSetDobjKindModel(arg0, 2, 0x3D0, 1);
+    kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk24 = 0x300;
     arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
@@ -117,8 +117,8 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     arg1[2]->unk30->unk12 = 0;
     arg1[2]->unk30->unk14 = 0;
 
-    func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
+    objSetDobjKindModel(arg0, 4, 3, 2);
+    objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
@@ -138,6 +138,6 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     arg1[4]->unk30->unkC = 442.0f;
     arg0->unk92 = 0x40;
     arg0->unk96 = 6;
-    func_80020744(0x238);
+    sndPlay2(0x238);
     gobjSetMidProc(arg0, obj114ChildCRun);
 }

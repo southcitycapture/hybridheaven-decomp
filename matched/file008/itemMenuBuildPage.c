@@ -48,7 +48,7 @@ void itemMenuBuildPage(void *arg0, s32 arg1) {
         for (j = 0; j < 4; j++) {
             p->unk90 = D_80148124(j, i);
             r = itemGetCount(((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].pad0[1],
-                              (u8)((sp64 == (itemMenuBuildPage_Blk *)D_801BBBF0) ? 0 : 1));
+                              (u8)((sp64 == (itemMenuBuildPage_Blk *)gGameWork) ? 0 : 1));
             t4 = gobjCollectDobjs(p);
             itemMenuCreateIcon(p, ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk2,
                           ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk4,

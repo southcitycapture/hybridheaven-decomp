@@ -24,7 +24,7 @@ typedef struct {
     u8 padB9A[0x1031 - 0xB9A];
     u8 unk1031;
 } cpuMachineMan2Move_Glob;
-extern cpuMachineMan2Move_Glob D_801BBBF0;
+extern cpuMachineMan2Move_Glob gGameWork;
 extern u8 D_801BC03C[];
 extern f32 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -60,31 +60,31 @@ typedef struct {
     u32 b31 : 1;
     u32 rest38 : 31;
 } cpuMachineMan2AttackThink_P;
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038D5BC[];
 
 void cpuMachineMan2AttackThink(cpuMachineMan2AttackThink_Obj *arg0, s32 arg1) {
     cpuMachineMan2AttackThink_P *a1;
     cpuMachineMan2AttackThink_P *a2;
 
-    a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuMachineMan2AttackThink_P *)D_801BC03C : (cpuMachineMan2AttackThink_P *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuMachineMan2AttackThink_P *)D_801BC3D8 : (cpuMachineMan2AttackThink_P *)D_801BC03C;
+    a1 = (gGameWork.unkDC == arg0->unkC) ? (cpuMachineMan2AttackThink_P *)D_801BC03C : (cpuMachineMan2AttackThink_P *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuMachineMan2AttackThink_P *)D_801BC3D8 : (cpuMachineMan2AttackThink_P *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuMachineMan2ChooseAttack(arg0, a1, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->u30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a1->u30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D5BC;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuMachineMan2ChooseAttack(arg0, a1, a2);
         return;
@@ -97,12 +97,12 @@ void cpuMachineMan2AttackThink(cpuMachineMan2AttackThink_Obj *arg0, s32 arg1) {
         cpuMachineMan2ChooseAttack(arg0, a1, a2);
         return;
     }
-    if ((D_801BBBF0.unkB90 > 20.0f) && (arg0->unk9A == 0)) {
+    if ((gGameWork.unkB90 > 20.0f) && (arg0->unk9A == 0)) {
         arg0->unk9A |= 0x100;
         cpuMachineMan2ChooseAttack(arg0, a1, a2);
         return;
     }
-    if ((D_801BBBF0.unkB90 <= 18.0f) && (arg0->unk9A & 0x100)) {
+    if ((gGameWork.unkB90 <= 18.0f) && (arg0->unk9A & 0x100)) {
         arg0->unk9A ^= 0x100;
         cpuMachineMan2ChooseAttack(arg0, a1, a2);
         return;

@@ -506,13 +506,13 @@ const u8 D_8038C858[0x24] =
     "\301\252\302\362\303\346\244\316\245\330\245\353\245\327\n";
 
 
-extern f32 func_8001EAD0(s16);
-extern s32 func_80126A0C(s32, s32, s32);
-extern s32 func_80236788(void);
+extern f32 mathSinTbl13(s16);
+extern s32 fileLoadThrottled(s32, s32, s32);
+extern s32 battleCmdGetHelpPage(void);
 extern s32 battleGetStatValue();
 extern s8 battleAwardWinStatExp(void);
 extern u16 D_80089474[];
-extern u32 D_8008DA88[];
+extern u32 gProcDobjs[];
 extern u8 D_800892B0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC338;
@@ -572,13 +572,13 @@ extern void gobjCreateChild(void *, void *, void *);
 extern void gobjDestroy(void *);
 extern void dobjDestroy(s32);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001B204();
-extern void func_8001F6E4(void);
-extern void func_8001F6FC(void);
+extern void msgPrintf();
+extern void gobjPauseOn(void);
+extern void gobjPauseOff(void);
 extern void sndPlay(s32);
 extern s32 camera_create(u16);
-extern void func_80126E88(s32, void *);
-extern void func_80146088(void *, void *, s8 *);
+extern void fileRelease(s32, void *);
+extern void dobjCreateCount(void *, void *, s8 *);
 extern void dobjCreateFillRect2(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void battlePauseHelpAddRect(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void battlePauseHelpMove();
@@ -627,7 +627,7 @@ void *a0; s8 *a1; s16 a2; s16 a3; s16 a4; s16 a5; u8 a6; u8 a7; u8 a8; u8 a9; u1
     s.s2C = 0xB;
     s.s2E = a10;
     *(void **)(D_80389AD8 + 0xC) = &s;
-    func_80146088(a0, D_80389AD8, a1);
+    dobjCreateCount(a0, D_80389AD8, a1);
 }
 
 #define battlePauseHelpAddRect battlePauseHelpAddRect__battlePauseHelpInit
@@ -651,7 +651,7 @@ void battlePauseHelpInit(struct battlePauseHelpInit_Struct *arg0, s32 arg1) {
 
     sp54[3] = 0;
     i = (s32)((arg0->unk90 == 0) ? D_801BC03C : D_801BC3D8);
-    func_8001F6E4();
+    gobjPauseOn();
     camera_create(0x80);
     battlePauseHelpAddRect(arg0, &sp54[3], 0, 0, 0x140, 0x100, 0x20, 0x20, 0x20, 0x80, 0, 0, 0, 0, 0);
     gobjCollectDobjs(arg0);
@@ -676,7 +676,7 @@ void battlePauseHelpInit(struct battlePauseHelpInit_Struct *arg0, s32 arg1) {
 #undef battlePauseHelpAddRect
 #undef battlePauseHelpSelect
 
-#define D_801BBBF0 D_801BBBF0__battlePauseHelpMove
+#define gGameWork gGameWork__battlePauseHelpMove
 #define D_8038C87C D_8038C87C__battlePauseHelpMove
 #define D_8038C884 D_8038C884__battlePauseHelpMove
 #define D_8038C88C D_8038C88C__battlePauseHelpMove
@@ -729,7 +729,7 @@ typedef struct battleVsRetryMenuSelect_Globals {
     u8 pad3[6];
     u16 unkC8;
 } battleVsRetryMenuSelect_Globals;
-extern struct battleVsRetryMenuSelect_Globals D_801BBBF0;
+extern struct battleVsRetryMenuSelect_Globals gGameWork;
 struct battlePartResultFlashDefense_Struct2 {
     u8 pad0[8];
     u8 unk8;
@@ -740,7 +740,7 @@ struct battlePartResultFlashDefense_Struct1 {
     u8 pad0[0x30];
     struct battlePartResultFlashDefense_Struct2 *unk30;
 };
-#define TBL ((struct battlePartResultFlashDefense_Struct1 **)D_8008DA88)
+#define TBL ((struct battlePartResultFlashDefense_Struct1 **)gProcDobjs)
 struct battlePauseHelpInit_Struct {
     u8 pad0[0x90];
     u8 unk90;
@@ -829,14 +829,14 @@ void battlePauseHelpClose();
 
 #define TBL(off) (*(s32 *)(D_803898E0 + (off)))
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef TBL
 #undef battlePauseHelpInit_Struct
 #undef battlePauseHelpClose
 #undef battlePartResultFlashDefense_Struct1
 #undef battlePartResultFlashDefense_Struct2
 #undef battleVsRetryMenuSelect_Globals
-#define D_801BBBF0 D_801BBBF0__battlePauseHelpMove_d8efa82f
+#define gGameWork gGameWork__battlePauseHelpMove_d8efa82f
 #define battlePauseHelpInit_Struct battlePauseHelpInit_Struct__battlePauseHelpMove_d8efa82f
 #define battlePauseHelpMove_Globals battlePauseHelpMove_Globals__battlePauseHelpMove_d8efa82f
 #define battlePauseHelpMove_Struct battlePauseHelpMove_Struct__battlePauseHelpMove_d8efa82f
@@ -854,7 +854,7 @@ typedef struct battleVsRetryMenuSelect_Globals {
     u8 pad3[6];
     u16 unkC8;
 } battleVsRetryMenuSelect_Globals;
-extern struct battleVsRetryMenuSelect_Globals D_801BBBF0;
+extern struct battleVsRetryMenuSelect_Globals gGameWork;
 struct battlePartResultFlashDefense_Struct2 {
     u8 pad0[8];
     u8 unk8;
@@ -865,7 +865,7 @@ struct battlePartResultFlashDefense_Struct1 {
     u8 pad0[0x30];
     struct battlePartResultFlashDefense_Struct2 *unk30;
 };
-#define TBL ((struct battlePartResultFlashDefense_Struct1 **)D_8008DA88)
+#define TBL ((struct battlePartResultFlashDefense_Struct1 **)gProcDobjs)
 struct battlePauseHelpInit_Struct {
     u8 pad0[0x90];
     u8 unk90;
@@ -921,62 +921,62 @@ void battlePauseHelpMove(struct battlePauseHelpInit_Struct *arg0, s32 arg1) {
 
     self = (battlePauseHelpMove_Struct *)(arg0->unk90 == 0 ? D_801BC03C : D_801BC3D8);
     other = (battlePauseHelpMove_Struct *)(arg0->unk90 == 0 ? D_801BC3D8 : D_801BC03C);
-    if (other->unk30.flag.f && other == &((battlePauseHelpMove_Globals *)&D_801BBBF0)->players[1] && other->unk30.bits.b11 == 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x90));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0x94));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0x98));
-    } else if (self->unk30.flag.f && self == &((battlePauseHelpMove_Globals *)&D_801BBBF0)->players[0] && self->unk30.bits.b11 == 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x84));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0x88));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0x8C));
+    if (other->unk30.flag.f && other == &((battlePauseHelpMove_Globals *)&gGameWork)->players[1] && other->unk30.bits.b11 == 0) {
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x90));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0x94));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0x98));
+    } else if (self->unk30.flag.f && self == &((battlePauseHelpMove_Globals *)&gGameWork)->players[0] && self->unk30.bits.b11 == 0) {
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x84));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0x88));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0x8C));
     } else if (self->unk9E != 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xA8));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xAC));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xB0));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xA8));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xAC));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xB0));
     } else if (self->unk2BA < 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xB4));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xB8));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xBC));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xB4));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xB8));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xBC));
     } else if (self->unk2BC < 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xC0));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xC4));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xC8));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xC0));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xC4));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xC8));
     } else if (self->unk2BE < 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xCC));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xD0));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xD4));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xCC));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xD0));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xD4));
     } else if (self->unk2C0 < 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xD8));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xDC));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xE0));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xD8));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xDC));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xE0));
     } else if (self->unk2C2 < 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xE4));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xE8));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xEC));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0xE4));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xE8));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xEC));
     } else if (self->unkA0 != 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x9C));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xA0));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xA4));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x9C));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0xA0));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0xA4));
     } else if (self->unk38.b0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(arg0->unk93 * 0xC + 0x54));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(arg0->unk93 * 0xC + 0x58));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(arg0->unk93 * 0xC + 0x5C));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(arg0->unk93 * 0xC + 0x54));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(arg0->unk93 * 0xC + 0x58));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(arg0->unk93 * 0xC + 0x5C));
     } else if (self->unk30.bits.b3 != 0) {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x78));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0x7C));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0x80));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(0x78));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(0x7C));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(0x80));
     } else {
-        func_8001B204(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(arg0->unk92 * 0xC));
-        func_8001B204(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(arg0->unk92 * 0xC + 4));
-        func_8001B204(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(arg0->unk92 * 0xC + 8));
+        msgPrintf(0x10, 0x1C, 0x9E, "%m%s", 4, TBL(arg0->unk92 * 0xC));
+        msgPrintf(0x11, 0x1C, 0xAC, "%m%s", 4, TBL(arg0->unk92 * 0xC + 4));
+        msgPrintf(0x12, 0x1C, 0xBA, "%m%s", 4, TBL(arg0->unk92 * 0xC + 8));
     }
-    func_8001B204(0x13, 0xAA, 0xC8, "PRESS %pB %pTO EXIT", 2, 0);
-    if (*(u16 *)((u8 *)&D_801BBBF0 + 0xA0) & 0x4000) {
+    msgPrintf(0x13, 0xAA, 0xC8, "PRESS %pB %pTO EXIT", 2, 0);
+    if (*(u16 *)((u8 *)&gGameWork + 0xA0) & 0x4000) {
         gobjSetMidProc(arg0, battlePauseHelpClose);
     }
 }
 #undef TBL
-#undef D_801BBBF0
+#undef gGameWork
 #undef battlePauseHelpInit_Struct
 #undef battlePauseHelpMove_Globals
 #undef battlePauseHelpMove_Struct
@@ -988,7 +988,7 @@ void battlePauseHelpMove(struct battlePauseHelpInit_Struct *arg0, s32 arg1) {
 const u8 D_8038C9B0[0x8] =
     "%m%s\000\000\000";
 
-#define D_801BBBF0 D_801BBBF0__battlePauseHelpMove
+#define gGameWork gGameWork__battlePauseHelpMove
 #define TBL(off) (*(s32 *)(D_803898E0 + (off)))
 #define battlePauseHelpInit_Struct battlePauseHelpInit_Struct__battlePauseHelpMove
 #define battlePauseHelpClose battlePauseHelpClose__battlePauseHelpMove
@@ -996,7 +996,7 @@ const u8 D_8038C9B0[0x8] =
 #define battlePartResultFlashDefense_Struct2 battlePartResultFlashDefense_Struct2__battlePauseHelpMove
 #define battleVsRetryMenuSelect_Globals battleVsRetryMenuSelect_Globals__battlePauseHelpMove
 #undef TBL
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8038C87C
 #undef D_8038C884
 #undef D_8038C88C
@@ -1060,15 +1060,15 @@ void battlePauseHelpSelect(s32 arg0, s32 arg1) {
     u8 *sp24;
     u8 var_v1;
 
-    var_v1 = func_80236788();
+    var_v1 = battleCmdGetHelpPage();
     if ((*(u32 *)(D_801BC03C + 0x38) >> 0x1F) != 0 && var_v1 == 1) {
         var_v1 = 0x16;
     }
     sp24 = D_803898E0 + var_v1 * 0xC;
-    func_8001B204(0x10, 0x1C, 0x9E, D_8038C9B0, 4, *(s32 *)(sp24 + 0xE4));
-    func_8001B204(0x11, 0x1C, 0xAC, D_8038C9B8, 4, *(s32 *)(sp24 + 0xE8));
-    func_8001B204(0x12, 0x1C, 0xBA, D_8038C9C0, 4, *(s32 *)(sp24 + 0xEC));
-    func_8001B204(0x13, 0xAA, 0xC8, D_8038C9C8, 2, 0);
+    msgPrintf(0x10, 0x1C, 0x9E, D_8038C9B0, 4, *(s32 *)(sp24 + 0xE4));
+    msgPrintf(0x11, 0x1C, 0xAC, D_8038C9B8, 4, *(s32 *)(sp24 + 0xE8));
+    msgPrintf(0x12, 0x1C, 0xBA, D_8038C9C0, 4, *(s32 *)(sp24 + 0xEC));
+    msgPrintf(0x13, 0xAA, 0xC8, D_8038C9C8, 2, 0);
     if (*(u16 *)((u8 *)&D_801BBC8E + 2) & 0x4000) {
         gobjSetMidProc((void *)arg0, (void *)battlePauseHelpClose);
     }
@@ -1112,16 +1112,16 @@ const u8 D_8038C9E8[0x48] =
     "\000\000\000";
 
 void battlePauseHelpClose(struct battlePauseHelpClose_Struct *arg0, s32 arg1) {
-    func_8001B204(0x10, 0x1C, 0x9E, D_8038C9DC);
-    func_8001B204(0x11, 0x1C, 0xAC, D_8038C9E0);
-    func_8001B204(0x12, 0x1C, 0xAC, D_8038C9E4);
-    func_8001B204(0x13, 0x1C, 0xAC, D_8038C9E8);
+    msgPrintf(0x10, 0x1C, 0x9E, D_8038C9DC);
+    msgPrintf(0x11, 0x1C, 0xAC, D_8038C9E0);
+    msgPrintf(0x12, 0x1C, 0xAC, D_8038C9E4);
+    msgPrintf(0x13, 0x1C, 0xAC, D_8038C9E8);
     if (arg0->unk94 == 0) {
         gobjSetMidProc(arg0->unkA4, battleMgrStepMain);
     } else {
         gobjSetMidProc(arg0->unkA4, battleMgrStepSelect);
     }
-    func_8001F6FC();
+    gobjPauseOff();
     gobjDestroy(arg0);
 }
 
@@ -1200,7 +1200,7 @@ void battleResultAddSprite(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 
     l.s52 = 0;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg7);
+    dobjCreateCount(arg0, D_80389BB4, arg7);
 }
 #undef D_8017257C
 #undef D_80389BB4
@@ -1210,7 +1210,7 @@ void battleResultAddSprite(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 
 
 
 void battleResultPrintTwoDigits(u8 arg0, u8 arg1, u8 arg2) {
-    func_8001B204((arg1 + 1) & 0xFF, 0x75, (s16) ((arg1 * 0xE) + 0x64), "%m%p%02d", 1, (s32) arg2, (s32) arg0);
+    msgPrintf((arg1 + 1) & 0xFF, 0x75, (s16) ((arg1 * 0xE) + 0x64), "%m%p%02d", 1, (s32) arg2, (s32) arg0);
 }
 
 #undef battleResultAddLabel
@@ -1311,7 +1311,7 @@ void battleResultAddLabel(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 a
     l.y2 = 0;
     l.x2 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg7);
+    dobjCreateCount(arg0, D_80389BB4, arg7);
 }
 #undef D_80172578
 #undef D_8017257C
@@ -1424,7 +1424,7 @@ void battleResultAddRankLetter(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4,
     l.s52 = arg6 * 0x10;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg7);
+    dobjCreateCount(arg0, D_80389BB4, arg7);
 }
 #undef D_8017257C
 #undef D_80389BB4
@@ -1445,8 +1445,8 @@ const u8 D_8038CA3C[0x18] =
 #define D_8038CA54 D_8038CA54__battleWinSummaryInit
 #define D_8038CA5C D_8038CA5C__battleWinSummaryInit
 #define itemGetName itemGetName__battleWinSummaryInit
-#define func_80232A80 func_80232A80__battleWinSummaryInit
-#define func_80233288 func_80233288__battleWinSummaryInit
+#define battleCalcRank battleCalcRank__battleWinSummaryInit
+#define battleCountTechUse battleCountTechUse__battleWinSummaryInit
 #define battleWinSummaryShowCounts battleWinSummaryShowCounts__battleWinSummaryInit
 
 typedef struct battleWinSummaryInit_Inner {
@@ -1461,8 +1461,8 @@ typedef struct battleWinSummaryInit_Struct {
     u8 padB2;
     u8 unkB3;
 } battleWinSummaryInit_Struct;
-extern s8 func_80232A80();
-extern void func_80233288(u8);
+extern s8 battleCalcRank();
+extern void battleCountTechUse(u8);
 extern s32 itemGetName(u8);
 extern void battleWinSummaryShowCounts();
 extern const u8 D_8038CA3C[];
@@ -1473,16 +1473,16 @@ extern const u8 D_8038CA5C[];
 #undef D_8038CA54
 #undef D_8038CA5C
 #undef itemGetName
-#undef func_80232A80
-#undef func_80233288
+#undef battleCalcRank
+#undef battleCountTechUse
 #undef battleResultAddLabel
 #undef battleWinSummaryShowCounts
 #define D_8038CA3C D_8038CA3C__battleWinSummaryInit_8f281745
 #define D_8038CA54 D_8038CA54__battleWinSummaryInit_8f281745
 #define D_8038CA5C D_8038CA5C__battleWinSummaryInit_8f281745
 #define itemGetName itemGetName__battleWinSummaryInit_8f281745
-#define func_80232A80 func_80232A80__battleWinSummaryInit_8f281745
-#define func_80233288 func_80233288__battleWinSummaryInit_8f281745
+#define battleCalcRank battleCalcRank__battleWinSummaryInit_8f281745
+#define battleCountTechUse battleCountTechUse__battleWinSummaryInit_8f281745
 #define battleResultAddLabel battleResultAddLabel__battleWinSummaryInit_8f281745
 #define battleWinSummaryInit_Struct battleWinSummaryInit_Struct__battleWinSummaryInit_8f281745
 #define battleWinSummaryShowCounts battleWinSummaryShowCounts__battleWinSummaryInit_8f281745
@@ -1501,8 +1501,8 @@ typedef struct battleWinSummaryInit_Struct {
     u8 padB2;
     u8 unkB3;
 } battleWinSummaryInit_Struct;
-extern s8 func_80232A80();
-extern void func_80233288(u8);
+extern s8 battleCalcRank();
+extern void battleCountTechUse(u8);
 extern s32 itemGetName(u8);
 extern void battleWinSummaryShowCounts();
 extern const u8 D_8038CA3C[];
@@ -1516,7 +1516,7 @@ void battleWinSummaryInit(battleWinSummaryInit_Struct *arg0, s32 arg1) {
 
     sp67 = 0;
     if (arg0->unkC->unkAE != 0) {
-        result = func_80232A80();
+        result = battleCalcRank();
         D_801BC03C[0x2FF] = result;
         arg0->unkB3 = 0;
         dobjCreateFillRect2(arg0, &sp67, 0x24, 0x56, 0xF0, 0x64, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
@@ -1524,13 +1524,13 @@ void battleWinSummaryInit(battleWinSummaryInit_Struct *arg0, s32 arg1) {
         gobjCollectDobjs(arg0);
         p = D_801BC03C + 0x2D8;
         if (*(u16 *)(D_801BC3D8 + 0x9E) == 0xFFFF) {
-            func_8001B204(2, 0x6A, 0x64, D_8038CA3C, 4);
+            msgPrintf(2, 0x6A, 0x64, D_8038CA3C, 4);
         } else {
             if (*p < 0xB || *p == 0xF) {
-                func_8001B204(2, 0x6A, 0x64, D_8038CA54, 4, ***(s32 ****)(p - 4));
-                func_80233288(p[1]);
+                msgPrintf(2, 0x6A, 0x64, D_8038CA54, 4, ***(s32 ****)(p - 4));
+                battleCountTechUse(p[1]);
             } else if (*p == 0xB || *p == 0xC) {
-                func_8001B204(2, 0x6A, 0x64, D_8038CA5C, 4, itemGetName(p[1]));
+                msgPrintf(2, 0x6A, 0x64, D_8038CA5C, 4, itemGetName(p[1]));
             }
         }
         arg0->unkB0 = 0x14;
@@ -1541,8 +1541,8 @@ void battleWinSummaryInit(battleWinSummaryInit_Struct *arg0, s32 arg1) {
 #undef D_8038CA54
 #undef D_8038CA5C
 #undef itemGetName
-#undef func_80232A80
-#undef func_80233288
+#undef battleCalcRank
+#undef battleCountTechUse
 #undef battleResultAddLabel
 #undef battleWinSummaryInit_Struct
 #undef battleWinSummaryShowCounts
@@ -1562,21 +1562,21 @@ const u8 D_8038CA64[0x8] =
 #define D_8038CA54 D_8038CA54__battleWinSummaryInit
 #define D_8038CA5C D_8038CA5C__battleWinSummaryInit
 #define itemGetName itemGetName__battleWinSummaryInit
-#define func_80232A80 func_80232A80__battleWinSummaryInit
-#define func_80233288 func_80233288__battleWinSummaryInit
+#define battleCalcRank battleCalcRank__battleWinSummaryInit
+#define battleCountTechUse battleCountTechUse__battleWinSummaryInit
 #define battleResultAddLabel battleResultAddLabel__decl
 #define battleWinSummaryShowCounts battleWinSummaryShowCounts__battleWinSummaryInit
 #undef D_8038CA3C
 #undef D_8038CA54
 #undef D_8038CA5C
 #undef itemGetName
-#undef func_80232A80
-#undef func_80233288
+#undef battleCalcRank
+#undef battleCountTechUse
 #undef battleWinSummaryShowCounts
 
 #define battleWinSummaryShowRate battleWinSummaryShowRate__battleWinSummaryShowCounts
 
-extern struct battleVsRetryMenuSelect_Globals D_801BBBF0;
+extern struct battleVsRetryMenuSelect_Globals gGameWork;
 extern void battleWinSummaryShowRate();
 
 typedef struct battleWinSummaryShowCounts_Struct {
@@ -1597,16 +1597,16 @@ void battleWinSummaryShowCounts(battleWinSummaryShowCounts_Struct *arg0, s32 arg
         battleResultAddLabel(arg0, 0x2E, 0x74, 0x50, 0x50, 0xFF, 1, &sp3F);
         battleResultAddLabel(arg0, 0x6E, 0x74, 0xC0, 0xC0, 0, 4, &sp3F);
         battleResultAddLabel(arg0, 0xAA, 0x74, 0xC0, 0, 0, 5, &sp3F);
-        var_v0 = ((u8 *) &D_801BBBF0)[0x748];
-        var_v1 = ((u8 *) &D_801BBBF0)[0xAE4];
+        var_v0 = ((u8 *) &gGameWork)[0x748];
+        var_v1 = ((u8 *) &gGameWork)[0xAE4];
         if (var_v0 >= 0x100) {
             var_v0 = 0xFF;
         }
         if (var_v1 >= 0x100) {
             var_v1 = 0xFF;
         }
-        func_8001B204(3, 0x8C, 0x76, D_8038CA64, 4, var_v0);
-        func_8001B204(4, 0xD0, 0x76, D_8038CA6C, 4, var_v1);
+        msgPrintf(3, 0x8C, 0x76, D_8038CA64, 4, var_v0);
+        msgPrintf(4, 0xD0, 0x76, D_8038CA6C, 4, var_v1);
         arg0->unkB0 = 0x14;
         gobjSetMidProc(arg0, battleWinSummaryShowRate);
     }
@@ -1635,7 +1635,7 @@ void battleWinSummaryShowRate(battleWinSummaryShowCounts_Struct *arg0, s32 arg1)
         battleResultAddLabel(arg0, 0x2E, 0x88, 0x50, 0x50, 0xFF, 2, &sp3F);
         r = (u32)(((f32)D_801BC339 / (f32)D_801BC338) * 100.0f);
         D_801BC33A = r;
-        func_8001B204(5, 0x74, 0x8B, D_8038CA74, 4, r);
+        msgPrintf(5, 0x74, 0x8B, D_8038CA74, 4, r);
         arg0->unkB0 = 0x14;
         gobjSetMidProc(arg0, battleWinSummaryShowRank);
     }
@@ -1734,11 +1734,11 @@ struct battleWinSummaryClose_Struct {
 void battleWinSummaryClose(struct battleWinSummaryClose_Struct *arg0, s32 arg1) {
     extern void gobjCreateChild();
 
-    func_8001B204(2, 0, 0, D_8038CA7C);
-    func_8001B204(3, 0, 0, D_8038CA80);
-    func_8001B204(4, 0, 0, D_8038CA84);
-    func_8001B204(5, 0, 0, D_8038CA88);
-    func_8001B204(6, 0, 0, D_8038CA8C);
+    msgPrintf(2, 0, 0, D_8038CA7C);
+    msgPrintf(3, 0, 0, D_8038CA80);
+    msgPrintf(4, 0, 0, D_8038CA84);
+    msgPrintf(5, 0, 0, D_8038CA88);
+    msgPrintf(6, 0, 0, D_8038CA8C);
     gobjCreateChild(arg0->unkC, D_80389B14);
     gobjDestroy(arg0);
 }
@@ -1870,7 +1870,7 @@ void battlePartResultAddFigurePiece(void *arg0, s16 arg1, s16 arg2, u8 arg3, s8 
     l.s52 = 0;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg4);
+    dobjCreateCount(arg0, D_80389BB4, arg4);
 }
 #undef D_8017257C
 #undef D_80389BB4
@@ -1887,7 +1887,7 @@ void battlePartResultAddFigurePiece(void *arg0, s16 arg1, s16 arg2, u8 arg3, s8 
 #undef battleResultAddRankLetter_StructInner
 
 #define D_80006214 D_80006214__battlePartResultInit
-#define D_8008DA88 D_8008DA88__battlePartResultInit
+#define gProcDobjs gProcDobjs__battlePartResultInit
 #define D_801BCC20 D_801BCC20__battlePartResultInit
 #define D_80240730 D_80240730__battlePartResultInit
 #define battlePartLevelUpAddSprite battlePartLevelUpAddSprite__battlePartResultInit
@@ -1899,7 +1899,7 @@ void battlePartResultAddFigurePiece(void *arg0, s16 arg1, s16 arg2, u8 arg3, s8 
 #define battlePartResultShowDefenseUps battlePartResultShowDefenseUps__battlePartResultInit
 #define battlePartResultWait battlePartResultWait__battlePartResultInit
 extern s32 D_80006214(void *);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct battlePartResultShowAttackUps_StructGlobal {
     u8 pad0[0x21];
     u8 unk21;
@@ -1982,9 +1982,9 @@ void battlePartResultInit(struct battlePartResultInit_Struct *arg0, s32 arg1) {
     battlePartResultAddFigurePiece(arg0, 0xF2, 0x9C, 7, &sp77);
     arg0->unkAB = D_80006214(arg0);
     for (i = 7; i < 0x1F; i = (i + 1) & 0xFF) {
-        ((struct battlePartResultInit_StructEntry **)D_8008DA88)[i]->unk30->unk8 /= 4;
-        ((struct battlePartResultInit_StructEntry **)D_8008DA88)[i]->unk30->unk9 /= 4;
-        ((struct battlePartResultInit_StructEntry **)D_8008DA88)[i]->unk30->unkA /= 4;
+        ((struct battlePartResultInit_StructEntry **)gProcDobjs)[i]->unk30->unk8 /= 4;
+        ((struct battlePartResultInit_StructEntry **)gProcDobjs)[i]->unk30->unk9 /= 4;
+        ((struct battlePartResultInit_StructEntry **)gProcDobjs)[i]->unk30->unkA /= 4;
     }
     arg0->unkA9 = 0;
     arg0->unk9C = 0;
@@ -1996,7 +1996,7 @@ void battlePartResultInit(struct battlePartResultInit_Struct *arg0, s32 arg1) {
     gobjSetMidProc(arg0, battlePartResultShowAttackUps);
 }
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_801BCC20
 #undef D_80240730
 #undef battlePartLevelUpAddSprite
@@ -2237,29 +2237,29 @@ void battlePartResultFlashAttack(battlePartResultFlashAttack_Struct *arg0, s32 a
     f32 v;
     u32 t;
     void gobjDestroy();
-    f32 func_8001EAD0(s16);
+    f32 mathSinTbl13(s16);
 
     if (arg0->unkA9 == 6) {
         gobjDestroy();
     }
     gobjCollectDobjs(arg0->unkC);
     if (arg0->unkB0 < 0x21) {
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[1 + arg0->unkA9])->unk30[8] = 0xFF;
-        if (func_8001EAD0((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -func_8001EAD0((s16)(arg0->unkB0 << 7)); } else { v = func_8001EAD0((s16)(arg0->unkB0 << 7)); }
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[1 + arg0->unkA9])->unk30[9] = (u32)(255.0f - v * 128.0f);
-        if (func_8001EAD0((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -func_8001EAD0((s16)(arg0->unkB0 << 7)); } else { v = func_8001EAD0((s16)(arg0->unkB0 << 7)); }
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[1 + arg0->unkA9])->unk30[10] = (u32)(255.0f - v * 255.0f);
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[1 + arg0->unkA9])->unk30[8] = 0xFF;
+        if (mathSinTbl13((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -mathSinTbl13((s16)(arg0->unkB0 << 7)); } else { v = mathSinTbl13((s16)(arg0->unkB0 << 7)); }
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[1 + arg0->unkA9])->unk30[9] = (u32)(255.0f - v * 128.0f);
+        if (mathSinTbl13((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -mathSinTbl13((s16)(arg0->unkB0 << 7)); } else { v = mathSinTbl13((s16)(arg0->unkB0 << 7)); }
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[1 + arg0->unkA9])->unk30[10] = (u32)(255.0f - v * 255.0f);
     }
     if (arg0->unkB0 < 0x11) {
-        if (func_8001EAD0((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -func_8001EAD0((s16)(arg0->unkB0 << 7)); } else { v = func_8001EAD0((s16)(arg0->unkB0 << 7)); }
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[7 + arg0->unkA9 * 2])->unk30[8] = (u32)(v * 191.0f + 63.0f);
-        if (func_8001EAD0((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -func_8001EAD0((s16)(arg0->unkB0 << 7)); } else { v = func_8001EAD0((s16)(arg0->unkB0 << 7)); }
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[7 + arg0->unkA9 * 2])->unk30[9] = (u32)(v * 96.0f + 32.0f);
-        if (func_8001EAD0((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -func_8001EAD0((s16)(arg0->unkB0 << 7)); } else { v = func_8001EAD0((s16)(arg0->unkB0 << 7)); }
+        if (mathSinTbl13((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -mathSinTbl13((s16)(arg0->unkB0 << 7)); } else { v = mathSinTbl13((s16)(arg0->unkB0 << 7)); }
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[7 + arg0->unkA9 * 2])->unk30[8] = (u32)(v * 191.0f + 63.0f);
+        if (mathSinTbl13((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -mathSinTbl13((s16)(arg0->unkB0 << 7)); } else { v = mathSinTbl13((s16)(arg0->unkB0 << 7)); }
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[7 + arg0->unkA9 * 2])->unk30[9] = (u32)(v * 96.0f + 32.0f);
+        if (mathSinTbl13((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -mathSinTbl13((s16)(arg0->unkB0 << 7)); } else { v = mathSinTbl13((s16)(arg0->unkB0 << 7)); }
         t = (u32)(v * 191.0f + 63.0f);
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[8 + arg0->unkA9 * 2])->unk30[10] = t;
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[8 + arg0->unkA9 * 2])->unk30[9] = t;
-        ((battlePartResultFlashAttack_StructB *)D_8008DA88[8 + arg0->unkA9 * 2])->unk30[8] = t;
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[8 + arg0->unkA9 * 2])->unk30[10] = t;
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[8 + arg0->unkA9 * 2])->unk30[9] = t;
+        ((battlePartResultFlashAttack_StructB *)gProcDobjs[8 + arg0->unkA9 * 2])->unk30[8] = t;
     }
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB0 >= 0x21) {
@@ -2289,12 +2289,12 @@ struct battlePartResultFlashDefense_Struct {
 };
 
 #define ABSSIN(v, o) \
-    if (func_8001EAD0((s16)(o->unkB0 << 7)) < 0.0f) { \
-        v = -func_8001EAD0((s16)(o->unkB0 << 7)); \
+    if (mathSinTbl13((s16)(o->unkB0 << 7)) < 0.0f) { \
+        v = -mathSinTbl13((s16)(o->unkB0 << 7)); \
     } else { \
-        v = func_8001EAD0((s16)(o->unkB0 << 7)); \
+        v = mathSinTbl13((s16)(o->unkB0 << 7)); \
     }
-#define TBL ((struct battlePartResultFlashDefense_Struct1 **)D_8008DA88)
+#define TBL ((struct battlePartResultFlashDefense_Struct1 **)gProcDobjs)
 #define E1(o) TBL[1 + o->unkA9]->unk30
 #define E2(o) TBL[19 + o->unkA9 * 2]->unk30
 #define E3(o) TBL[20 + o->unkA9 * 2]->unk30
@@ -2475,7 +2475,7 @@ void battleStatResultShowRow(battleStatResultShowRow_Struct *arg0, s32 arg1) {
         sp52 = battleGetStatLevelShown(arg0->unkA9);
         arg1 = battleGetStatValue(arg0->unkA9);
         w = arg0->unkA9;
-        func_8001B204(w, 0x75, (s16)(w * 14 + 0x64), D_8038CAE0, 1, 2, sp52, 0, 0, sp58[w], 1, 2, arg1);
+        msgPrintf(w, 0x75, (s16)(w * 14 + 0x64), D_8038CAE0, 1, 2, sp52, 0, 0, sp58[w], 1, 2, arg1);
         p = D_80005670(arg0, D_80389B64);
         p->unkA9 = arg0->unkA9 + 3;
         p->unkB0 = 2;
@@ -2484,7 +2484,7 @@ void battleStatResultShowRow(battleStatResultShowRow_Struct *arg0, s32 arg1) {
         sp52 = battleGetStatLevelShown(arg0->unkA9);
         arg1 = battleGetStatValue(arg0->unkA9);
         w = arg0->unkA9;
-        func_8001B204(w, 0x75, (s16)(w * 14 + 0x64), D_8038CB00, 1, 0, sp52, 0, arg1);
+        msgPrintf(w, 0x75, (s16)(w * 14 + 0x64), D_8038CB00, 1, 0, sp52, 0, arg1);
     }
     arg0->unkB0 = 0xA;
     gobjSetMidProc(arg0, battleStatResultNext);
@@ -2550,20 +2550,20 @@ void battleStatResultClose(struct battleStatResultClose_Struct *arg0, s32 arg1) 
     }
 block_5:
     do {
-        func_8001B204(var_s0 & 0xFF, 0, 0, D_8038CB10);
+        msgPrintf(var_s0 & 0xFF, 0, 0, D_8038CB10);
         var_s0 = (var_s0 + 1) & 0xFF;
     } while (var_s0 < 6);
     gobjCreateChild(arg0->unkC, D_80389B78);
     gobjDestroy(arg0);
 }
 
-#define D_8008DA88 D_8008DA88__battleStatResultRowPulse
-#define D_801BBBF0 D_801BBBF0__battleStatResultRowPulse
+#define gProcDobjs gProcDobjs__battleStatResultRowPulse
+#define gGameWork gGameWork__battleStatResultRowPulse
 #define D_801BBC20 D_801BBC20__battleStatResultRowPulse
 #define battlePartResultFlashAttack_Struct battlePartResultFlashAttack_Struct__battleStatResultRowPulse
 #define battlePartResultFlashAttack_StructB battlePartResultFlashAttack_StructB__battleStatResultRowPulse
 #define battleVsRetryMenuSelect_Globals battleVsRetryMenuSelect_Globals__battleStatResultRowPulse
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct battleVsRetryMenuSelect_Globals {
     u8 pad0[0xA0];
     u16 unkA0;
@@ -2574,23 +2574,23 @@ typedef struct battleVsRetryMenuSelect_Globals {
     u8 pad3[6];
     u16 unkC8;
 } battleVsRetryMenuSelect_Globals;
-extern struct battleVsRetryMenuSelect_Globals D_801BBBF0;
+extern struct battleVsRetryMenuSelect_Globals gGameWork;
 typedef struct battlePartResultFlashAttack_Struct { u8 pad0[0xC]; void *unkC; u8 pad10[0x99]; u8 unkA9; u8 pad1[0xB0 - 0xAA]; s16 unkB0; } battlePartResultFlashAttack_Struct;
 typedef struct battlePartResultFlashAttack_StructB { u8 pad0[0x30]; u8 *unk30; } battlePartResultFlashAttack_StructB;
 extern u16 D_801BBC20;
 typedef struct battleStatResultRowPulse_StructB { u8 pad[0x30]; u16 unk30; } battleStatResultRowPulse_StructB;
 
 void battleStatResultRowPulse(battlePartResultFlashAttack_Struct *arg0, s32 arg1) {
-    battlePartResultFlashAttack_StructB **table = (battlePartResultFlashAttack_StructB **)D_8008DA88;
+    battlePartResultFlashAttack_StructB **table = (battlePartResultFlashAttack_StructB **)gProcDobjs;
 
     gobjCollectDobjs(arg0->unkC);
     table[arg0->unkA9]->unk30[9] = table[arg0->unkA9]->unk30[0xA] =
-        (func_8001EAD0(((battleStatResultRowPulse_StructB *)&D_801BBBF0)->unk30 << 7) < 0.0f ?
-        -func_8001EAD0(((battleStatResultRowPulse_StructB *)&D_801BBBF0)->unk30 << 7) :
-        func_8001EAD0(((battleStatResultRowPulse_StructB *)&D_801BBBF0)->unk30 << 7)) * 192.0f;
+        (mathSinTbl13(((battleStatResultRowPulse_StructB *)&gGameWork)->unk30 << 7) < 0.0f ?
+        -mathSinTbl13(((battleStatResultRowPulse_StructB *)&gGameWork)->unk30 << 7) :
+        mathSinTbl13(((battleStatResultRowPulse_StructB *)&gGameWork)->unk30 << 7)) * 192.0f;
 }
-#undef D_8008DA88
-#undef D_801BBBF0
+#undef gProcDobjs
+#undef gGameWork
 #undef D_801BBC20
 #undef battlePartResultFlashAttack_Struct
 #undef battlePartResultFlashAttack_StructB
@@ -2641,7 +2641,7 @@ void battleLearnedTechResultDelay(void *arg0, s32 arg1) {
 const u8 D_8038CB14[0x8] =
     "%m%s\000\000\000";
 
-#define func_8001B204 func_8001B204__battleLearnedTechResultShow
+#define msgPrintf msgPrintf__battleLearnedTechResultShow
 #define battleLearnedTechResultWait battleLearnedTechResultWait__battleLearnedTechResultShow
 
 typedef struct battleLearnedTechResultShow_Struct {
@@ -2656,7 +2656,7 @@ typedef struct battleLearnedTechResultShow_Struct2 {
     u8 pad[24];
 } battleLearnedTechResultShow_Struct2;
 
-extern s32 func_8001B204(s32, s32, s32, void *, ...);
+extern s32 msgPrintf(s32, s32, s32, void *, ...);
 extern void battleLearnedTechResultWait();
 extern battleLearnedTechResultShow_Struct2 gTechTable[];
 
@@ -2664,7 +2664,7 @@ void battleLearnedTechResultShow(battleLearnedTechResultShow_Struct *arg0, s32 a
     u8 sp37;
 
     battleResultAddSprite(arg0, 0x28, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5A), 0xA0, 0xA0, 0xA0, 0x17, &sp37);
-    func_8001B204((arg0->unkA9 % 5) & 0xFF, 0x5C, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5D), D_8038CB14, 4, *gTechTable[D_80240730[arg0->unkA9]].ptr);
+    msgPrintf((arg0->unkA9 % 5) & 0xFF, 0x5C, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5D), D_8038CB14, 4, *gTechTable[D_80240730[arg0->unkA9]].ptr);
     if ((arg0->unkA9 % 5) == 4) {
         arg0->unkB0 = 0x32;
     } else {
@@ -2672,7 +2672,7 @@ void battleLearnedTechResultShow(battleLearnedTechResultShow_Struct *arg0, s32 a
     }
     gobjSetMidProc(arg0, battleLearnedTechResultWait);
 }
-#undef func_8001B204
+#undef msgPrintf
 #undef battleLearnedTechResultWait
 
 
@@ -2700,7 +2700,7 @@ void battleLearnedTechResultWait(battleLearnedTechResultWait_Struct *arg0, s32 a
             i = 4;
             if ((t % 5) == 0) {
                 do {
-                    func_8001B204((u8)i, 0, 0, D_8038CB1C);
+                    msgPrintf((u8)i, 0, 0, D_8038CB1C);
                     dobjDestroy(((s32 *)arg1)[i + 2]);
                     i--;
                 } while (i >= 0);
@@ -2718,11 +2718,11 @@ void battleLearnedTechResultWait(battleLearnedTechResultWait_Struct *arg0, s32 a
 #define D_8038CB20 D_8038CB20__battleResultFinish
 #define gobjCreateChild gobjCreateChild__battleResultFinish
 #define gobjDestroy gobjDestroy__battleResultFinish
-#define func_80231D84 func_80231D84__battleResultFinish
+#define battleDropItem battleDropItem__battleResultFinish
 extern u16 D_801BBC1C;
 extern u8 D_80389B8C[];
 extern u8 D_8038CB20[];
-extern u8 func_80231D84(f32, f32, s32, s16, u8);
+extern u8 battleDropItem(f32, f32, s32, s16, u8);
 struct battleResultFinish_Struct {
     u8 pad0[0x0C];
     u8 *unkC;
@@ -2731,14 +2731,14 @@ struct battleResultFinish_Struct {
 };
 #undef D_801BBC1C
 #undef D_80389B8C
-#undef func_80231D84
+#undef battleDropItem
 #define D_801BBC1C D_801BBC1C__battleResultFinish_8e7aff2d
 #define D_80389B8C D_80389B8C__battleResultFinish_8e7aff2d
-#define func_80231D84 func_80231D84__battleResultFinish_8e7aff2d
+#define battleDropItem battleDropItem__battleResultFinish_8e7aff2d
 #define battleResultFinish_Struct battleResultFinish_Struct__battleResultFinish_8e7aff2d
 extern u16 D_801BBC1C;
 extern u8 D_80389B8C[];
-extern s32 func_80231D84(f32, f32, f32, s32, s32);
+extern s32 battleDropItem(f32, f32, f32, s32, s32);
 struct battleResultFinish_Struct {
     u8 pad0[0x0C];
     u8 *unkC;
@@ -2753,11 +2753,11 @@ void battleResultFinish(struct battleResultFinish_Struct *arg0, s32 arg1) {
     u8 v;
     if (arg0->unkB0-- == 0 || (D_80089474[2] & 0x8000) || (D_80089474[2] & 0x2000)) {
         do {
-            func_8001B204(i & 0xFF, 0, 0, "");
+            msgPrintf(i & 0xFF, 0, 0, "");
             i = (i + 1) & 0xFF;
         } while (i < 5);
         if (D_801BBC1C == 5) {
-            r = func_80231D84(0.0f, 0.0f, 0.0f, 0, 0);
+            r = battleDropItem(0.0f, 0.0f, 0.0f, 0, 0);
             v = r;
             if (r != 0) {
                 ((u8 *)gobjCreateChild(arg0->unkC, D_80389B8C))[0xA1] = v;
@@ -2772,22 +2772,22 @@ void battleResultFinish(struct battleResultFinish_Struct *arg0, s32 arg1) {
 }
 #undef D_801BBC1C
 #undef D_80389B8C
-#undef func_80231D84
+#undef battleDropItem
 #undef battleResultFinish_Struct
 #define D_801BBC1C D_801BBC1C__battleResultFinish
 #define D_80389B8C D_80389B8C__battleResultFinish
-#define func_80231D84 func_80231D84__battleResultFinish
+#define battleDropItem battleDropItem__battleResultFinish
 #undef D_801BBC1C
 #undef D_80389B8C
 #undef D_8038CB20
 #undef gobjCreateChild
 #undef gobjDestroy
-#undef func_80231D84
+#undef battleDropItem
 
 
 
 void battleItemGetLoad(s32 arg0, void *arg1) {
-    if (func_80126A0C(arg0, 0xC1, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0xC1, 0) != 0) {
         gobjSetMidProc(arg0, &battleItemGetShow);
     }
 }
@@ -2795,7 +2795,7 @@ void battleItemGetLoad(s32 arg0, void *arg1) {
 #define D_80006214 D_80006214__battleItemGetShow
 #define D_8038CB24 D_8038CB24__battleItemGetShow
 #define itemGetName itemGetName__battleItemGetShow
-#define func_802169AC func_802169AC__battleItemGetShow
+#define dobjCreateSpriteLocal dobjCreateSpriteLocal__battleItemGetShow
 #define battlePauseHelpMove_Struct battlePauseHelpMove_Struct__battleItemGetShow
 #define battleItemGetWait battleItemGetWait__battleItemGetShow
 #define battleItemGetWait_Struct battleItemGetWait_Struct__battleItemGetShow
@@ -2836,7 +2836,7 @@ typedef struct battlePauseHelpMove_Struct {
     s16 unk2C2;
     u8 pad2C4[0x39C - 0x2C4];
 } battlePauseHelpMove_Struct;
-extern u8 func_802169AC(s32, s32, s32, s16, s16, s16, s16, u16, u16, u8, u16, u16);
+extern u8 dobjCreateSpriteLocal(s32, s32, s32, s16, s16, s16, s16, u16, u16, u8, u16, u16);
 extern s32 D_80006214(void *);
 extern u8 D_8038CB24[];
 typedef struct battleItemGetShow_Struct {
@@ -2860,16 +2860,16 @@ typedef struct battleItemGetShow_Arg {
     s16 unkB0;
 } battleItemGetShow_Arg;
 
-#define G(i) (((battleItemGetShow_Obj **)D_8008DA88)[i])
+#define G(i) (((battleItemGetShow_Obj **)gProcDobjs)[i])
 #undef D_80006214
 #undef G
 #undef itemGetName
-#undef func_802169AC
+#undef dobjCreateSpriteLocal
 #undef battleItemGetWait
 #undef battleItemGetWait_Struct
 #define D_80006214 D_80006214__battleItemGetShow_2f2e1728
 #define itemGetName itemGetName__battleItemGetShow_2f2e1728
-#define func_802169AC func_802169AC__battleItemGetShow_2f2e1728
+#define dobjCreateSpriteLocal dobjCreateSpriteLocal__battleItemGetShow_2f2e1728
 #define battleItemGetShow_Arg battleItemGetShow_Arg__battleItemGetShow_2f2e1728
 #define battleItemGetShow_Obj battleItemGetShow_Obj__battleItemGetShow_2f2e1728
 #define battleItemGetShow_Struct battleItemGetShow_Struct__battleItemGetShow_2f2e1728
@@ -2881,7 +2881,7 @@ typedef struct battleItemGetWait_Struct {
     s16 unkB0;
 } battleItemGetWait_Struct;
 extern void battleItemGetWait(battleItemGetWait_Struct *arg0, s32 arg1);
-extern void func_802169AC();
+extern void dobjCreateSpriteLocal();
 extern s32 D_80006214(void *);
 typedef struct battleItemGetShow_Struct {
     u8 pad0[8];
@@ -2904,15 +2904,15 @@ typedef struct battleItemGetShow_Arg {
     s16 unkB0;
 } battleItemGetShow_Arg;
 
-#define G(i) (((battleItemGetShow_Obj **)D_8008DA88)[i])
+#define G(i) (((battleItemGetShow_Obj **)gProcDobjs)[i])
 void battleItemGetShow(s32 a0, s32 a1) {
     u8 sp4F;
     s32 c;
 
-    func_8001B204(0, 0x486, 0xB0, "%m%p%s", 4, 0, itemGetName(((battleItemGetShow_Arg *)a0)->unkA1));
-    func_802169AC(a0, &sp4F, 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
-    func_802169AC(a0, &sp4F, 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
-    func_802169AC(a0, &sp4F, 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
+    msgPrintf(0, 0x486, 0xB0, "%m%p%s", 4, 0, itemGetName(((battleItemGetShow_Arg *)a0)->unkA1));
+    dobjCreateSpriteLocal(a0, &sp4F, 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
+    dobjCreateSpriteLocal(a0, &sp4F, 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
+    dobjCreateSpriteLocal(a0, &sp4F, 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
     D_80006214(a0);
     c = 0xC0;
     G(0)->unk30->unk8 = c;
@@ -2933,7 +2933,7 @@ void battleItemGetShow(s32 a0, s32 a1) {
 #undef G
 #undef D_80006214
 #undef itemGetName
-#undef func_802169AC
+#undef dobjCreateSpriteLocal
 #undef battleItemGetShow_Arg
 #undef battleItemGetShow_Obj
 #undef battleItemGetShow_Struct
@@ -2944,16 +2944,16 @@ const u8 D_8038CB2C[0x4] =
     "\000\000\000";
 
 #define D_80006214 D_80006214__battleItemGetShow
-#define G(i) (((battleItemGetShow_Obj **)D_8008DA88)[i])
+#define G(i) (((battleItemGetShow_Obj **)gProcDobjs)[i])
 #define itemGetName itemGetName__battleItemGetShow
-#define func_802169AC func_802169AC__battleItemGetShow
+#define dobjCreateSpriteLocal dobjCreateSpriteLocal__battleItemGetShow
 #define battleItemGetWait battleItemGetWait__battleItemGetShow
 #define battleItemGetWait_Struct battleItemGetWait_Struct__battleItemGetShow
 #undef G
 #undef D_80006214
 #undef D_8038CB24
 #undef itemGetName
-#undef func_802169AC
+#undef dobjCreateSpriteLocal
 #undef battlePauseHelpMove_Struct
 #undef battleItemGetWait
 #undef battleItemGetWait_Struct
@@ -2973,10 +2973,10 @@ void battleItemGetWait(battleItemGetWait_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unkB0;
     arg0->unkB0 = temp_v0 - 1;
     if (temp_v0 < 0) {
-        func_8001B204(0, 0, 0, D_8038CB2C);
-        dobjDestroy(D_8008DA88[2]);
-        dobjDestroy(D_8008DA88[1]);
-        dobjDestroy(D_8008DA88[0]);
+        msgPrintf(0, 0, 0, D_8038CB2C);
+        dobjDestroy(gProcDobjs[2]);
+        dobjDestroy(gProcDobjs[1]);
+        dobjDestroy(gProcDobjs[0]);
         arg0->unkB0 = 5;
         gobjSetMidProc(arg0, (void *) battleItemGetClose);
     }
@@ -2992,7 +2992,7 @@ void battleItemGetClose(struct battlePartResultWait_Struct *arg0, s32 arg1) {
     arg0->unkB0 = temp_v0 - 1;
     if (temp_v0 < 0) {
         ((u8 *) arg0->unkC)[0xB3] = 1;
-        func_80126E88(0xC1, arg0);
+        fileRelease(0xC1, arg0);
         gobjDestroy(arg0);
     }
 }
@@ -3061,7 +3061,7 @@ void battleVsRetryMenuAddFrame(arg0, arg1, arg2, arg3, arg4)
     l.s52 = 0;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg4);
+    dobjCreateCount(arg0, D_80389BB4, arg4);
 }
 #undef D_80172594
 #undef battleVsRetryMenuAddFrame_Local
@@ -3100,7 +3100,7 @@ void battleVsRetryMenuInit(s32 arg0, s32 arg1) {
     s8 sp37;
 
     sp37 = 0;
-    if (func_80126A0C(arg0, 0x12F, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x12F, 0) != 0) {
         battleVsRetryMenuAddFrame(arg0, 0x64, 0x7C, 0, &sp37);
         battleVsRetryMenuAddFrame(arg0, 0x74, 0x7C, 1, &sp37);
         battleVsRetryMenuAddFrame(arg0, 0x84, 0x7C, 1, &sp37);
@@ -3108,10 +3108,10 @@ void battleVsRetryMenuInit(s32 arg0, s32 arg1) {
         battleVsRetryMenuAddFrame(arg0, 0xA4, 0x7C, 1, &sp37);
         battleVsRetryMenuAddFrame(arg0, 0xB4, 0x7C, 2, &sp37);
         gobjCollectDobjs(arg0);
-        func_8001B204(0xA, 0x76, 0x80, D_8038CB30, 1);
-        func_8001B204(0xB, 0x76, 0x8C, D_8038CB40, 1);
-        func_8001B204(0xC, 0x76, 0x98, D_8038CB50, 1);
-        func_8001B204(0xD, 0x6A, 0x80, D_8038CB5C, 1, 1, 8);
+        msgPrintf(0xA, 0x76, 0x80, D_8038CB30, 1);
+        msgPrintf(0xB, 0x76, 0x8C, D_8038CB40, 1);
+        msgPrintf(0xC, 0x76, 0x98, D_8038CB50, 1);
+        msgPrintf(0xD, 0x6A, 0x80, D_8038CB5C, 1, 1, 8);
         joySetRepeat(0x0C000000, 0xA, 3, 0);
         joySetRepeat(0x0C000000, 0xA, 3, 1);
         gobjSetMidProc(arg0, (void *)battleVsRetryMenuSelect);
@@ -3131,8 +3131,8 @@ const u8 D_8038CB68[0xC] =
 const u8 D_8038CB74[0xC] =
     "%m%p%f\241\374\000\000\000";
 
-#define D_801BBBF0 D_801BBBF0__battleVsRetryMenuSelect
-#define func_8001B204 func_8001B204__battleVsRetryMenuSelect
+#define gGameWork gGameWork__battleVsRetryMenuSelect
+#define msgPrintf msgPrintf__battleVsRetryMenuSelect
 #define battleVsRetryMenuClose battleVsRetryMenuClose__battleVsRetryMenuSelect
 
 typedef struct battleVsRetryMenuSelect_Obj {
@@ -3159,16 +3159,16 @@ typedef struct battleVsRetryMenuSelect_Globals {
 } battleVsRetryMenuSelect_Globals;
 
 
-extern battleVsRetryMenuSelect_Globals D_801BBBF0;
+extern battleVsRetryMenuSelect_Globals gGameWork;
 extern void battleVsRetryMenuClose();
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
 void battleVsRetryMenuSelect(battleVsRetryMenuSelect_Arg *arg0, void *arg1) {
     s16 var_v1;
     u32 var_v0;
 
-    var_v0 = D_801BBBF0.unkA8;
-    if ((var_v0 & 0x800) || (D_801BBBF0.unkC8 & 0x800)) {
+    var_v0 = gGameWork.unkA8;
+    if ((var_v0 & 0x800) || (gGameWork.unkC8 & 0x800)) {
         sndPlay(0x300);
         arg0->unkC->unkA4 -= 1;
         var_v1 = arg0->unkC->unkA4;
@@ -3176,10 +3176,10 @@ void battleVsRetryMenuSelect(battleVsRetryMenuSelect_Arg *arg0, void *arg1) {
             arg0->unkC->unkA4 = 2;
             var_v1 = arg0->unkC->unkA4;
         }
-        func_8001B204(0xD, 0x6A, (s16) ((var_v1 * 0xC) + 0x80), D_8038CB68, 1, 1, 8);
+        msgPrintf(0xD, 0x6A, (s16) ((var_v1 * 0xC) + 0x80), D_8038CB68, 1, 1, 8);
         var_v0 = D_801BBC8E.unkA;
     }
-    if ((var_v0 & 0x400) || (D_801BBBF0.unkC8 & 0x400)) {
+    if ((var_v0 & 0x400) || (gGameWork.unkC8 & 0x400)) {
         sndPlay(0x300);
         arg0->unkC->unkA4 += 1;
         var_v1 = arg0->unkC->unkA4;
@@ -3187,17 +3187,17 @@ void battleVsRetryMenuSelect(battleVsRetryMenuSelect_Arg *arg0, void *arg1) {
             arg0->unkC->unkA4 = 0;
             var_v1 = arg0->unkC->unkA4;
         }
-        func_8001B204(0xD, 0x6A, (s16) ((var_v1 * 0xC) + 0x80), D_8038CB74, 1, 1, 8);
+        msgPrintf(0xD, 0x6A, (s16) ((var_v1 * 0xC) + 0x80), D_8038CB74, 1, 1, 8);
     }
-    if ((D_801BBBF0.unkA0 & 0x8000) || (D_801BBBF0.unkC0 & 0x8000)) {
-        func_8001B204(0xD, 0x6A, (s16) ((arg0->unkC->unkA4 * 0xC) + 0x80), D_8038CB80, 1, 1, 4);
+    if ((gGameWork.unkA0 & 0x8000) || (gGameWork.unkC0 & 0x8000)) {
+        msgPrintf(0xD, 0x6A, (s16) ((arg0->unkC->unkA4 * 0xC) + 0x80), D_8038CB80, 1, 1, 4);
         sndPlay(0x104);
         arg0->unkB0 = 0x14;
         gobjSetMidProc(arg0, (void *) battleVsRetryMenuClose);
     }
 }
-#undef D_801BBBF0
-#undef func_8001B204
+#undef gGameWork
+#undef msgPrintf
 #undef battleVsRetryMenuClose
 
 
@@ -3242,18 +3242,18 @@ struct battleVsRetryMenuClose_Parent {
 void battleVsRetryMenuClose(struct battleVsRetryMenuClose_Struct *arg0, s32 arg1) {
     s16 temp_v0;
     struct battleVsRetryMenuClose_Child *temp_v0_2;
-extern void func_80126E88();
+extern void fileRelease();
 
     temp_v0 = arg0->unkB0;
     arg0->unkB0 = temp_v0 - 1;
     if (temp_v0 < 0) {
         temp_v0_2 = ((struct battleVsRetryMenuClose_Parent *) arg0)->unkC;
         temp_v0_2->unkA4 = temp_v0_2->unkA4 | 0x80;
-        func_8001B204(0xA, 0, 0, "");
-        func_8001B204(0xB, 0, 0, "");
-        func_8001B204(0xC, 0, 0, "");
-        func_8001B204(0xD, 0, 0, "");
-        func_80126E88(0x12F);
+        msgPrintf(0xA, 0, 0, "");
+        msgPrintf(0xB, 0, 0, "");
+        msgPrintf(0xC, 0, 0, "");
+        msgPrintf(0xD, 0, 0, "");
+        fileRelease(0x12F);
         joyResetRepeatAll();
         gobjDestroy(arg0);
     }

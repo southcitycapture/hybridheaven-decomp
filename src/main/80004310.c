@@ -34,11 +34,11 @@ typedef struct fileLoadQueuedLists_Struct {
 } fileLoadQueuedLists_Struct;
 
 s32 fileLoadAtHeapTop(s32, s32);
-s32 func_800045E8(s32, s32);
+s32 fileLoadAlloc(s32, s32);
 #define fileFillTextures fileFillTextures__decl37
 extern s32 fileFillTextures(u16, s32);
 s32 resCount();
-s32 func_80017014(s32);
+s32 resGetFile(s32);
 
 extern s8 D_8008946D;
 
@@ -60,7 +60,7 @@ void fileLoadQueuedLists(void) {
         if (temp_v0 != NULL) {
             var_s1 = temp_v0;
 loop_2:
-            if (func_80017014(resCount()) == 0) {
+            if (resGetFile(resCount()) == 0) {
                 temp_s0 = var_s1->unk0 & 0x0FFFFFFF;
                 temp_s2 = temp_s0 & 0xFFFF;
                 if (resFindFile((u16) temp_s2) != -1) {
@@ -79,7 +79,7 @@ loop_2:
                     var_v0 = fileLoadAtHeapTop(temp_s0, temp_a1);
                     goto join;
 zero_case:
-                    var_v0 = func_800045E8(temp_s0, temp_a1);
+                    var_v0 = fileLoadAlloc(temp_s0, temp_a1);
                     goto join;
 other_case:
                     var_v0 = fileLoadAt(temp_s0, temp_a1);
@@ -212,9 +212,9 @@ s32 fileLoadAllocStep(s32 arg0) {
 extern s32 gFileRamRangeTable[];
 extern s32 heapMalloc();
 extern s32 fileLoad(s32, s32);
-extern void func_80016EAC();
+extern void resPush();
 
-s32 func_800045E8(s32 arg0, s32 arg1) {
+s32 fileLoadAlloc(s32 arg0, s32 arg1) {
     s32 r;
     s32 *p;
     if (arg0 == 0 || (u32)arg0 >= 0x271) {
@@ -223,14 +223,14 @@ s32 func_800045E8(s32 arg0, s32 arg1) {
     p = (s32 *)((s32)&gFileRamRangeTable[arg0 * 2] - 8);
     r = heapMalloc(p[1] - p[0], arg1);
     fileLoad(arg0, r);
-    func_80016EAC(arg0 & 0xFFFF, r, arg0);
+    resPush(arg0 & 0xFFFF, r, arg0);
     return r;
 }
 
 
 
 s32 fileLoadAt(s32 arg0, s32 arg1) {
-    func_80016EAC((u16) arg0);
+    resPush((u16) arg0);
     fileLoad(arg0, arg1);
     return arg1;
 }
@@ -745,9 +745,9 @@ u8 *fileLoadOrSubFile(s32 arg0, u8 *arg1)
 
 #define gSubFileArchives gSubFileArchives__fileRomSize
 #define gSubFileOffsets gSubFileOffsets__fileRomSize
-#define func_8000511C func_8000511C__fileRomSize
+#define fileRomStart fileRomStart__fileRomSize
 #define fileRomEnd fileRomEnd__fileRomSize
-extern s32 func_8000511C(u16 arg0);
+extern s32 fileRomStart(u16 arg0);
 extern s32 fileRomEnd(u16 arg0);
 
 extern u16 gSubFileArchives[];
@@ -771,7 +771,7 @@ u32 fileRomSize(s32 arg0, s32 arg1) {
         }
         i -= 2;
 #define entry (&gSubFileArchives[i])
-        sp34 = func_8000511C(entry[1]);
+        sp34 = fileRomStart(entry[1]);
         end = fileRomEnd(entry[1]);
 #define data ((s32 *)((u32)arg0 * 4 + 0xFFFE0000 + (u32)gSubFileOffsets))
         address = (data[0] & 0xFFFFFF) + sp34;
@@ -786,26 +786,26 @@ u32 fileRomSize(s32 arg0, s32 arg1) {
         return end;
     }
     if (arg1 != 0) {
-        *(s32 *)arg1 = func_8000511C(arg0);
+        *(s32 *)arg1 = fileRomStart(arg0);
     }
     {
         u16 id;
 
         id = arg0;
-        return fileRomEnd(id) - func_8000511C(id);
+        return fileRomEnd(id) - fileRomStart(id);
     }
 }
 #undef entry
 #undef data
 #undef gSubFileArchives
 #undef gSubFileOffsets
-#undef func_8000511C
+#undef fileRomStart
 #undef fileRomEnd
 
 
 extern u32 D_80038FEC[];
 
-s32 func_8000511C(u16 arg0) {
+s32 fileRomStart(u16 arg0) {
     return D_80038FEC[arg0] & 0x7FFFFFFF;
 }
 

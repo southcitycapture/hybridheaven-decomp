@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -55,7 +55,7 @@ typedef struct cpuVsP1AttackThink_Game {
     u8 unk1031;
 } cpuVsP1AttackThink_Game;
 
-#define GAME ((cpuVsP1AttackThink_Game *)D_801BBBF0)
+#define GAME ((cpuVsP1AttackThink_Game *)gGameWork)
 
 typedef struct cpuVsP1AttackThink_T9 {
     u8 b[9];

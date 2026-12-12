@@ -14,7 +14,7 @@ void obj063Actor30MoveEnd(obj063Actor30MoveEnd_Struct *arg0, s32 arg1) {
     s32 val;
 
     val = arg0->unk5C;
-    if (func_80010550(arg1, val, arg0) != 0) {
+    if (motionPlay(arg1, val, arg0) != 0) {
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj063Actor30Blend);
     }

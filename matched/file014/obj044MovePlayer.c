@@ -14,15 +14,15 @@ struct obj044MovePlayer_StructArg0 {
 
 
 
-extern struct obj044MovePlayer_StructBBBF0 D_801BBBF0;
+extern struct obj044MovePlayer_StructBBBF0 gGameWork;
 
 void obj044MovePlayer(struct obj044MovePlayer_StructArg0 *arg0, s32 arg1) {
     u16 temp;
 
     temp = arg0->unk3C;
     if (temp == 0) {
-        D_801BBBF0.unkE0->unk2C->unkC = D_801BBBF0.unkE0->unk2C->unkC + 10.0f;
-        D_801BBBF0.unkE0->unk2C->unk12 = 0;
+        gGameWork.unkE0->unk2C->unkC = gGameWork.unkE0->unk2C->unkC + 10.0f;
+        gGameWork.unkE0->unk2C->unk12 = 0;
     }
     if (arg0->unk3C++ >= 0x28) {
         arg0->unk3C = 0;

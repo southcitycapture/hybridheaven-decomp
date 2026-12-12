@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_8022C0A0(s32 arg0);
+extern void battleCommitCommandCost(s32 arg0);
 
 extern void battleComboNext();
 extern s32 battleCmdOpenFreeComboNext();
@@ -38,8 +38,8 @@ void battleComboContinue(s32 arg0, s32 arg1) {
         }
         battleComboNext(a1);
         {
-            extern void func_8022C0A0();
-            func_8022C0A0();
+            extern void battleCommitCommandCost();
+            battleCommitCommandCost();
         }
         battleStrikeStart(arg0, arg1);
     }

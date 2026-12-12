@@ -71,8 +71,6 @@ extern void demoCrossFadeBoardInit();
 extern void demoFadeBoardInit();
 extern void demoScriptSpriteInit();
 extern void demoSprite733Init();
-extern void func_8012E584();
-extern void func_8012E654();
 extern void obj037Cmd5Nop();
 extern void obj037Cmd6Restart();
 extern void obj037Cmd7Nop();
@@ -85,6 +83,8 @@ extern void obj041Cmd5Nop();
 extern void obj041Cmd6Restart();
 extern void obj041Cmd7Nop();
 extern void obj041Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern u32 D_801D9818[];
 extern u32 D_801D9A70[];
 extern u32 D_801D9CC0[];
@@ -1439,8 +1439,8 @@ u32 D_801DAF48[0x1E] = {
 };
 
 u32 D_801DAFC0[0x6] = {
-    0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)demoActor57BInit, (u32)func_8012E654,
+    0x00000000, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)demoActor57BInit, (u32)objCommonAft,
 };
 
 u32 D_801DAFD8[0x1] = {
@@ -1537,8 +1537,8 @@ u32 D_801DB148[0x1] = {
 };
 
 u32 D_801DB14C[0x6] = {
-    0x00000001, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)demo00Actor2BInit, (u32)func_8012E654,
+    0x00000001, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)demo00Actor2BInit, (u32)objCommonAft,
 };
 
 u32 D_801DB164[0x1] = {
@@ -2011,8 +2011,8 @@ u32 D_801DB924[0xB] = {
 };
 
 u32 D_801DB950[0x6] = {
-    0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)demo10Actor2CInit, (u32)func_8012E654,
+    0x00000000, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)demo10Actor2CInit, (u32)objCommonAft,
 };
 
 u32 D_801DB968[0x1] = {

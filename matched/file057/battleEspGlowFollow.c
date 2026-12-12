@@ -25,7 +25,7 @@ struct battleEspGlowFollow_StructC {
 extern void gobjSetMidProc(void *a0, void *a1);
 extern s32 gobjCollectDobjs(void *);
 extern void battlePartsMidpoint9C(f32 *arg0, void *arg1, void *arg2);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -45,7 +45,7 @@ void battleEspGlowFollow(struct battleEspGlowFollow_Struct *arg0, s32 arg1)
   }
   ;
   gobjCollectDobjs(arg0->unkC);
-  battlePartsMidpoint9C(sp20.unk8, arg0->unkC, D_8008DA88);
+  battlePartsMidpoint9C(sp20.unk8, arg0->unkC, gProcDobjs);
   gobjCollectDobjs(arg0);
   arg0->unk6C = sp20.unk8[0];
   arg0->unk70 = sp20.unk8[1];

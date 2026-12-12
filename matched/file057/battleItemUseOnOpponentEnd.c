@@ -36,13 +36,13 @@ void battleItemUseOnOpponentEnd(void *arg0, s32 arg1) {
     u8 *inner;
     battleItemUseOnOpponentEnd_StructState *state;
 
-    if (arg0 != ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkDC) {
-        other = ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleItemUseOnOpponent_Globals *)gGameWork)->unkDC) {
+        other = ((battleItemUseOnOpponent_Globals *)gGameWork)->unkDC;
     } else {
-        other = ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkEC;
+        other = ((battleItemUseOnOpponent_Globals *)gGameWork)->unkEC;
     }
     inner = other->unk5C;
-    if (arg0 == ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleItemUseOnOpponent_Globals *)gGameWork)->unkDC) {
         state = (battleItemUseOnOpponentEnd_StructState *)D_801BC03C;
     } else {
         state = (battleItemUseOnOpponentEnd_StructState *)D_801BC3D8;
@@ -55,8 +55,8 @@ void battleItemUseOnOpponentEnd(void *arg0, s32 arg1) {
     state->f30.b.bit15 = 0;
     sp2C = other;
     gobjCollectDobjs(other);
-    func_801CBE90(sp2C, D_8008DA88);
-    func_800113D0(D_8008DA88, inner + 0x22);
+    func_801CBE90(sp2C, gProcDobjs);
+    motionClearHold(gProcDobjs, inner + 0x22);
     gobjCollectDobjs(arg0);
     gobjSetMidProc(arg0, state->ptr324);
 }

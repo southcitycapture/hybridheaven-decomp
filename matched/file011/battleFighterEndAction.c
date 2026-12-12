@@ -22,7 +22,7 @@ void battleFighterEndAction(s32 arg0, s32 arg1) {
     } else {
         p = (struct battleFighterEndAction_Struct *)&D_801BC3D8;
     }
-    func_802237B0(arg0, 0);
+    battleFighterSetCamFollow(arg0, 0);
     p->b30_7 = 0;
     p->b30_0 = 0;
     p->b31_7 = 0;

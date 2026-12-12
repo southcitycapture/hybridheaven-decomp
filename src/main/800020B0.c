@@ -46,7 +46,7 @@ extern void demoJoyRecordFrame();
 extern OSContPad gJoyContPads[];
 extern u8 D_8005CE68[];
 extern Joy D_80089474[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 #define gJoyContPads gJoyContPads__joyReadControllers
 #define D_80089474 D_80089474__joyReadControllers
@@ -78,7 +78,7 @@ void joyReadControllers(void) {
         o->held = v;
         o->stickX = i->stick_x;
         o->stickY = i->stick_y;
-        if (i == gJoyContPads && demoGetMode() == 2) if (*(u16 *)(D_801BBBF0 + 0x2C) == 5) {
+        if (i == gJoyContPads && demoGetMode() == 2) if (*(u16 *)(gGameWork + 0x2C) == 5) {
             if (demoGetRecordFlag() == 0) {
                 demoJoyReadPad(o);
                 s = o->pressed;

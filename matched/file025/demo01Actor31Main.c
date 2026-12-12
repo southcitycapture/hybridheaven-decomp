@@ -9,17 +9,17 @@ struct demo01Actor31IsAtMotionFrame_Struct {
 extern struct demo01Actor31IsAtMotionFrame_Struct D_801E13D8;
 struct demo01Actor32Main_StructA { s32 a, b, c; };
 struct demo01Actor32Main_StructB { s32 a, b; f32 c; };
-extern s32 func_80011140(void *, void *, struct demo01Actor32Main_StructB, u32);
-extern void func_8013A28C(void *, struct demo01Actor32Main_StructA);
+extern s32 motionBlendToAll(void *, void *, struct demo01Actor32Main_StructB, u32);
+extern void humanoidSetBodyMotion(void *, struct demo01Actor32Main_StructA);
 
 struct demo01Actor31Main_StructA { s32 a, b, c; };
 struct demo01Actor31Main_StructB { s32 a, b; f32 c; };
 extern s32 gobjCollectDobjs(void *);
 extern s32 demoActorsWaiting();
-extern s32 func_80010550(void *, void *);
+extern s32 motionPlay(void *, void *);
 extern void demo01Actor31FaceAnimStep(void *);
 extern u8 *D_801DB1B4;
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801D1E08[];
 extern u8 D_801BC025[];
 
@@ -32,18 +32,18 @@ void demo01Actor31Main(struct demo01Actor31Main_StructT *arg0, struct demo01Acto
     }
     if (D_801DB198 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct demo01Actor32Main_StructA *)D_801DB198);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo01Actor32Main_StructA *)D_801DB198);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DB198 = 0;
     }
     p = (struct demo01Actor32Main_StructB *)D_801DB19C;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
+        if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DB19C = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->u5C) != 0) {
+        if (motionPlay(arg1, arg0->u5C) != 0) {
             D_801DB1C0 = 1;
         } else {
             D_801DB1C0 = 0;

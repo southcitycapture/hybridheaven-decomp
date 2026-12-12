@@ -25,7 +25,7 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern void gobjSetMidProc(void *, void *);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
@@ -54,8 +54,8 @@ struct obj012RideToStart_StructGlobalMid {
 };
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
-#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
+#define POS ((struct obj012RideToStart_StructPos *)gGameWork.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
 void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012RideToStart_StructPair *arg1) {
@@ -91,7 +91,7 @@ void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012Ri
             }
         }
     }
-    if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
+    if (objSetVelToPoint(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)arg0->unk38->unk8 / 10.0 + 0.5;
         (*(struct obj012RideToStart_StructGlobalMid **)&D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
         gobjSetMidProc(arg0, obj012Arrive);

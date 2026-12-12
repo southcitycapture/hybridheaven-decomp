@@ -31,7 +31,7 @@ typedef struct {
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 } battleFighterControl_Dev;
-#define DEV ((battleFighterControl_Dev *)&D_801BBBF0)
+#define DEV ((battleFighterControl_Dev *)&gGameWork)
 typedef struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -91,7 +91,7 @@ struct battleFighterStartCommand11_Struct {
 };
 
 
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
@@ -100,10 +100,10 @@ extern void battleFighterOpenDefenceCommand();
 void battleFighterStartBattleEnd(s32 arg0, s32 arg1);
 extern u16 D_801BBC1C;
 extern void battleFighterLookAround();
-extern void func_8022518C();
-extern s32 func_8022560C();
+extern void battleFighterDetectQuickStep();
+extern s32 battleFighterMotionIndex();
 extern void battleFighterOpenAttackCommand();
-extern s32 func_802242D0();
+extern s32 battleFighterFacingOpponent();
 extern s32 randInt(s32);
 extern void battlePullUpCheck(s32, s32);
 extern void battleGrabStart(s32, s32);
@@ -151,7 +151,7 @@ void battleFighterControl(s32 arg0, s32 arg1) {
     }
     x = -t0->unk6 / 20.0;
     z = t0->unk8 / 20.0;
-    func_8022518C(arg0, a1, a2);
+    battleFighterDetectQuickStep(arg0, a1, a2);
     if (sp3C->unkE == 0x11D) {
         if (t0->unk2 & 0x2000) {
             a2->unk390 = 2;
@@ -191,7 +191,7 @@ void battleFighterControl(s32 arg0, s32 arg1) {
         }
     }
 done:
-    ret = func_8022560C(sp3C, a1, a2);
+    ret = battleFighterMotionIndex(sp3C, a1, a2);
     if (a2->unk30.g.e == 5) {
         battleFighterOpenDefenceCommand(arg0, a1, a2);
         return;
@@ -208,7 +208,7 @@ done:
         return;
     }
     if ((flags & 0x10) && !(a1->unk30.b[0] & 1)) {
-        if (func_802242D0(arg0, a1, a2) != 0) {
+        if (battleFighterFacingOpponent(arg0, a1, a2) != 0) {
             a2->unk328 = 0;
             if (a1->unk30.f.d != 0) {
                 if (((battleFighterControl_Player *)&D_801BC3D8)->unk3A8 <= 20.0) {

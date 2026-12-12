@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+extern void kindGetSegAddr(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 struct demo00Sprite170Main_Struct2 {
     u8 pad0[0x9C];
     u16 unk9C;
@@ -44,7 +44,7 @@ typedef struct demo00Sprite170Init_Struct2 {
     demo00Sprite170Init_Struct3 *unk30;
 } demo00Sprite170Init_Struct2;
 
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
 
 void demo00Sprite170Init(demo00Sprite170Init_Struct *arg0, demo00Sprite170Init_Struct2 **arg1) {
@@ -52,8 +52,8 @@ void demo00Sprite170Init(demo00Sprite170Init_Struct *arg0, demo00Sprite170Init_S
 
     dobjCreate(arg0, D_8038D89C);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xA9, 0);
-    func_8012CF8C(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0xAA, 0);
+    objSetDobjKindModel(arg0, 0, 0xA9, 0);
+    kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0xAA, 0);
     (*arg1)->unk30->unk4 = D_801DEF80;
     (*arg1)->unk30->unk8 = D_801DEF84;
     (*arg1)->unk30->unkC = D_801DEF88;

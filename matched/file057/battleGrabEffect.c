@@ -1,6 +1,6 @@
 #include "common.h"
 extern void *D_80005670(void *, void *);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
@@ -9,13 +9,13 @@ typedef struct battleHitPatternEffect_StructGlobal {
     f32 unk103C;
     f32 unk1040;
 } battleHitPatternEffect_StructGlobal;
-extern battleHitPatternEffect_StructGlobal D_801BBBF0;
+extern battleHitPatternEffect_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 typedef struct battleHitPatternEffect_StructObj {
     u8 pad[0x68];
     void *unk68;
@@ -71,12 +71,12 @@ void battleGrabEffect(void *arg0, void *arg1, u8 arg2) {
     Vec3f direction;
     battleHitPatternEffect_StructObj *result;
 
-    if (arg0 != (battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC)
-        other = (battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC;
+    if (arg0 != (battleGrabEffect_StructPlayer *)gGameWork.unkDC)
+        other = (battleGrabEffect_StructPlayer *)gGameWork.unkDC;
     else
-        other = ((battleGrabEffect_StructGlobal *)&D_801BBBF0)->unkEC;
-    state = ((battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
-    defaultState = ((battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC != arg0) ? (battleGrabEffect_StructState *)D_801BC03C : (battleGrabEffect_StructState *)D_801BC3D8;
+        other = ((battleGrabEffect_StructGlobal *)&gGameWork)->unkEC;
+    state = ((battleGrabEffect_StructPlayer *)gGameWork.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
+    defaultState = ((battleGrabEffect_StructPlayer *)gGameWork.unkDC != arg0) ? (battleGrabEffect_StructState *)D_801BC03C : (battleGrabEffect_StructState *)D_801BC3D8;
     DPRINT((defaultState));
     player5C = ((battleGrabEffect_StructPlayer *)arg0)->unk5C;
     other5C = other->unk5C;
@@ -84,33 +84,33 @@ void battleGrabEffect(void *arg0, void *arg1, u8 arg2) {
     case 0:
         gobjCollectDobjs(other);
         if (((battleGrabEffect_StructState *)state)->flag == 0) {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1A);
         } else {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1B);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1B);
         }
         break;
     case 1:
     case 2:
-        func_8013A334(&pos.x, (s32)arg1, (s32)player5C, 0xC);
-        func_8013A334(&direction.x, (s32)arg1, (s32)player5C, 9);
+        humanoidGetNodePos(&pos.x, (s32)arg1, (s32)player5C, 0xC);
+        humanoidGetNodePos(&direction.x, (s32)arg1, (s32)player5C, 9);
         break;
     case 3:
         gobjCollectDobjs(other);
         if (((battleGrabEffect_StructState *)state)->flag == 1) {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
-            direction.x = func_8001EB64((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
-            direction.z = func_8001EAD0((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1A);
+            direction.x = mathCosTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
+            direction.z = mathSinTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
         } else {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1B);
-            direction.x = -func_8001EB64((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
-            direction.z = -func_8001EAD0((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1B);
+            direction.x = -mathCosTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
+            direction.z = -mathSinTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
         }
         direction.y = 0.0f;
         break;
     case 4:
-        func_8013A334(&pos.x, (s32)arg1, (s32)player5C, 0x20);
+        humanoidGetNodePos(&pos.x, (s32)arg1, (s32)player5C, 0x20);
         gobjCollectDobjs(other);
-        func_8013A334(&direction.x, (s32)D_8008DA88, (s32)other5C, 0x20);
+        humanoidGetNodePos(&direction.x, (s32)gProcDobjs, (s32)other5C, 0x20);
         pos.x = (pos.x + direction.x) * 0.5;
         pos.y = (pos.y + direction.y) * 0.5;
         pos.z = (pos.z + direction.z) * 0.5;

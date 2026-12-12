@@ -30,8 +30,8 @@ struct obj123Init_StructCopy {
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern struct obj123Init_StructCopy D_80164F40;
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern struct obj123Init_StructCopy gSdataModelDobjDesc;
 extern s32 D_801BBCCC;
 extern u8 D_80249B28[];
 extern void obj123Main();
@@ -40,11 +40,11 @@ void obj123Init(struct obj123Init_StructArg0 *arg0, struct obj123Init_StructOute
     struct obj123Init_StructCopy sp20;
 
     if (D_801BBCCC != 0) {
-        sp20 = D_80164F40;
+        sp20 = gSdataModelDobjDesc;
         sp20.unk4 = 0x80000C00;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x39F, 4);
+        objSetDobjKindModel(arg0, 0, 0x39F, 4);
         (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
         (*arg1)->unk30->unk30 = (s32) D_80249B28 | 0x40000000;
         (*arg1)->unk30->unk4B = 0xFF;
@@ -53,7 +53,7 @@ void obj123Init(struct obj123Init_StructArg0 *arg0, struct obj123Init_StructOute
     }
 }
 
-#define func_8001EAD0 func_8001EAD0__obj123Main
+#define mathSinTbl13 mathSinTbl13__obj123Main
 #define obj123Init_StructInner obj123Init_StructInner__obj123Main
 #define obj123Init_StructOuter obj123Init_StructOuter__obj123Main
 struct obj123Init_StructInner {
@@ -68,7 +68,7 @@ struct obj123Init_StructOuter {
     u8 pad0[0x30];
     struct obj123Init_StructInner *unk30;
 };
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 
 struct obj123Main_StructArg0 {
     u8 pad[0x3C];
@@ -76,10 +76,10 @@ struct obj123Main_StructArg0 {
 };
 
 void obj123Main(struct obj123Main_StructArg0 *arg0, struct obj123Init_StructOuter **arg1) {
-    (*arg1)->unk30->unk4B = (u32) ((func_8001EAD0((s16) ((s16) (arg0->unk3C * 0x50) & 0x1FFF)) * 127.0f) + 128.0f);
+    (*arg1)->unk30->unk4B = (u32) ((mathSinTbl13((s16) ((s16) (arg0->unk3C * 0x50) & 0x1FFF)) * 127.0f) + 128.0f);
     arg0->unk3C = arg0->unk3C + 1;
 }
-#undef func_8001EAD0
+#undef mathSinTbl13
 #undef obj123Init_StructInner
 #undef obj123Init_StructOuter
 

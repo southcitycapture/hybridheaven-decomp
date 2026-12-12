@@ -33,15 +33,15 @@ void battleFighterEvade(s32 arg0, s32 arg1) {
     struct battleFighterEvade_Struct *p;
 
     temp = ((struct battleFighterQuickStep_Actor *)arg0)->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         p = (struct battleFighterEvade_Struct *)&D_801BC03C;
     } else {
         p = (struct battleFighterEvade_Struct *)&D_801BC3D8;
     }
     p->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 0xF) {
-        func_802237B0(arg0, 1);
-        if (func_80010550(arg1, temp)) {
+    if (gGameWork.unk1031 != 0xF) {
+        battleFighterSetCamFollow(arg0, 1);
+        if (motionPlay(arg1, temp)) {
             if (p->unk2 <= 0 || p->flags.f.b != 0) {
                 gobjSetMidProc(arg0, battleFighterStartDown);
                 return;

@@ -16,17 +16,17 @@ s32 demo00Cut1Task0Thread0Act2Wait(s32 arg0, s32 arg1) {
     demoLightSetDir(0, 0, 0, 0x7F);
     if (demoTimeElapsed(0x01769A70) != 0) {
         struct demo00Cut0Task0Thread0Act1CameraWait_Struct *p;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk30 += (-0.038444445f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk34 += 0.0125222225f;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk38 += (-0.0202f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk3C += (-0.001988889f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk40 += 0.008955556f;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk44 += 0.00083333335f;
         if (demoTimeElapsed(0x01D9C910) != 0) {
             return 3;

@@ -3,7 +3,7 @@
 /* Forward declaration only: the struct is defined later in the file by demo00Cut2Task0Thread0Act11CameraWait.
    Members are reached through byte-offset casts so no struct definition is needed here. */
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct1;
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 extern f32 D_801FC14C;
 extern f32 D_801FC150;
 extern f32 D_801FC154;
@@ -25,11 +25,11 @@ s32 demo00Cut2Task0Thread0Act5CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-196.4f), 14.4f, -5.6f);
         return 6;
     }
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x30) = *(f32 *)(temp_v1 + 0x30) + (-0.22083333f);
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x34) = *(f32 *)(temp_v1 + 0x34) + (-0.034166668f);
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x38) = *(f32 *)(temp_v1 + 0x38) + (-0.0075f);
     return 5;
 }

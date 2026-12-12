@@ -23,9 +23,9 @@ struct obj113Main_Elem {
     u8 pad4[0x13];
 };
 
-extern s32 func_80126CC0(void *, void *);
-extern void func_8001F74C(void *);
-extern s32 func_8013B570(void *, s32, s32, s32, void *);
+extern s32 objStructStart(void *, void *);
+extern void gobjSetPausable(void *);
+extern s32 modelCreate(void *, s32, s32, s32, void *);
 extern void obj113WaitFlag13E(void *, s32);
 extern void obj113Destroy();
 extern u8 D_801BBC0D;
@@ -48,9 +48,9 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
     struct obj113Main_Inner *p;
     s32 i;
 
-    ret = func_80126CC0(arg0, obj113Destroy);
+    ret = objStructStart(arg0, obj113Destroy);
     if (ret != 0) {
-        func_8001F74C(arg0);
+        gobjSetPausable(arg0);
         if (D_801BBC0D == 0) {
             D_8025C6E0 = 0x28;
             D_8025C6E4 = 3;
@@ -78,7 +78,7 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
         }
         D_8025C6EC = arg0;
         arg0->unk2C |= 0x80;
-        ret = func_8013B570(arg0, 0xF8, 2, 4, obj113WaitFlag13E);
+        ret = modelCreate(arg0, 0xF8, 2, 4, obj113WaitFlag13E);
         p = arg0->unk5C;
         p->unk78 = 1;
     }

@@ -13,7 +13,7 @@ extern u8 *D_8025C6F0;
 extern s8 D_8025C704;
 extern void gobjCreateChild();
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct obj114CamLine505_StructObj {
     u8 pad0[0x78];
     s16 unk78;
@@ -42,7 +42,7 @@ void obj114CamLine521(obj114CamLine505_StructArg0 *arg0, s32 arg1) {
     arg0->unk90 = v - 1;
     if (v == 0) {
         arg0->unk90 = arg0->unk90 + 1;
-        func_8011AAF4(D_8025C39C, 0x521, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->f[0], D_801BBCD8->unk2C->f[1], D_801BBCD8->unk2C->f[2], 4294967296.0f, D_801BBCD8->unk2C->f[3], D_801BBCD8->unk2C->f[4], D_801BBCD8->unk2C->f[5], 0.0f, 35.0f, 0, 0);
+        camera_changeEX(D_8025C39C, 0x521, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->f[0], D_801BBCD8->unk2C->f[1], D_801BBCD8->unk2C->f[2], 4294967296.0f, D_801BBCD8->unk2C->f[3], D_801BBCD8->unk2C->f[4], D_801BBCD8->unk2C->f[5], 0.0f, 35.0f, 0, 0);
         D_8025C704 = 0;
         gobjSetMidProc(arg0, obj114Destroy);
         D_8025C6F0 = NULL;

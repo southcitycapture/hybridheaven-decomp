@@ -6,8 +6,8 @@ typedef struct battleItemFxRestorer_StructA {
     s16 unk4C;
 } battleItemFxRestorer_StructA;
 
-extern u8 D_8008DA88[];
-extern u8 D_801BBBF0[];
+extern u8 gProcDobjs[];
+extern u8 gGameWork[];
 extern u8 D_801E4070[];
 extern battleItemFxRestorer_StructA *D_8038CC10;
 void gobjSetMidProc(void *arg0, void *arg1);
@@ -38,7 +38,7 @@ typedef struct battleItemRingEraserFail_Hw {
 } battleItemRingEraserFail_Hw;
 
 extern u8 D_80385590[];
-extern u16 func_80011590(s32);
+extern u16 motionScaleFrames(s32);
 extern void modelPlayVoiceResetExtra(void *, void *, s32);
 extern void battleItemRestoreMotion(void *, void *);
 
@@ -46,29 +46,29 @@ void battleItemRingEraserFail(void *arg0, s32 arg1) {
     void *var_s0;
     void *temp_v1;
 
-    if (arg0 != ((battleItemRingEraserFail_Base *)D_801BBBF0)->unkDC) {
-        var_s0 = ((battleItemRingEraserFail_Base *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleItemRingEraserFail_Base *)gGameWork)->unkDC) {
+        var_s0 = ((battleItemRingEraserFail_Base *)gGameWork)->unkDC;
     } else {
-        var_s0 = ((battleItemRingEraserFail_Base *)D_801BBBF0)->unkEC;
+        var_s0 = ((battleItemRingEraserFail_Base *)gGameWork)->unkEC;
     }
     temp_v1 = ((battleItemRingEraserFail_Obj *)var_s0)->unk5C;
     gobjCollectDobjs(var_s0);
     if (((battleItemRingEraserFail_Obj *)temp_v1)->unk80 == 0) {
         if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == 0) {
-            modelPlayVoiceResetExtra(var_s0, D_8008DA88, 0);
+            modelPlayVoiceResetExtra(var_s0, gProcDobjs, 0);
         } else if (((battleItemRingEraserFail_Obj *)temp_v1)->unk7C == (s32)D_80385590) {
-            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == func_80011590(3)) {
+            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == motionScaleFrames(3)) {
                 ((battleItemRingEraserFail_Hw *)D_8038CC10)->unk4C++;
             }
         } else {
-            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == func_80011590(0x27)) {
+            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == motionScaleFrames(0x27)) {
                 ((battleItemRingEraserFail_Hw *)D_8038CC10)->unk4C++;
             }
         }
     }
-    func_801DB6B8(var_s0, (s32)D_8008DA88, 0);
+    func_801DB6B8(var_s0, (s32)gProcDobjs, 0);
     if (((battleItemRingEraserFail_Obj *)temp_v1)->unk7C == (s32)D_801E4070 && ((battleItemRingEraserFail_Obj *)temp_v1)->unk80 == 0) {
-        battleItemRestoreMotion(var_s0, D_8008DA88);
+        battleItemRestoreMotion(var_s0, gProcDobjs);
         gobjSetMidProc(arg0, battleItemUseWaitFx);
     }
     gobjCollectDobjs(arg0);

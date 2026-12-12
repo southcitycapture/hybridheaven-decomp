@@ -64,11 +64,11 @@ typedef struct doorStartFrontCamera_Struct_G {
     f32 unk388;
 } doorStartFrontCamera_Struct_G;
 
-#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
-#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
+#define GG ((doorStartFrontCamera_Struct_G *)gGameWork)
+#define TBL ((doorStartFrontCamera_Struct_Table *)gDoorKindTable)
 
 extern void *gobjCreateChild(void *, s32 *);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern u8 gDoorFrontCamDesc[];
 void doorStartFrontCamera(arg0)
     doorStartFrontCamera_Struct *arg0;
@@ -77,13 +77,13 @@ void doorStartFrontCamera(arg0)
 
     if (arg0->unk92 == 2) {
         GG->unk334 = (f32)arg0->unk38->unk6 / 10.0 -
-                     func_8001EAD0(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0);
+                     mathSinTbl13(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0);
         GG->unk33C = (f32)arg0->unk38->unkA / 10.0 -
-                     func_8001EB64(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0);
+                     mathCosTbl13(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0);
     } else {
-        GG->unk334 = func_8001EAD0(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0) +
+        GG->unk334 = mathSinTbl13(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0) +
                      (f32)arg0->unk38->unk6 / 10.0;
-        GG->unk33C = func_8001EB64(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0) +
+        GG->unk33C = mathCosTbl13(arg0->unk24->unk30->unk12) * ((f32)TBL[arg0->unk90].unk6 * (0.8) + 50.0) +
                      (f32)arg0->unk38->unkA / 10.0;
     }
     GG->unk338 = arg0->unk24->unk30->unk8 + 20.0f;
@@ -92,12 +92,12 @@ void doorStartFrontCamera(arg0)
     } else {
         angle = arg0->unk24->unk30->unk12;
     }
-    GG->unk340 = func_8001EAD0(angle) * ((f32)TBL[arg0->unk90].unkC * 0.5 + (0.01)) +
+    GG->unk340 = mathSinTbl13(angle) * ((f32)TBL[arg0->unk90].unkC * 0.5 + (0.01)) +
                  (f32)arg0->unk38->unk6 / 10.0;
     GG->unk344 = (f32)TBL[arg0->unk90].unk6 * (0.2) + 10.0f + (f32)arg0->unk38->unk8 / 10.0;
-    GG->unk348 = func_8001EB64(angle) * ((f32)TBL[arg0->unk90].unkC * 0.5 + (0.01)) +
+    GG->unk348 = mathCosTbl13(angle) * ((f32)TBL[arg0->unk90].unkC * 0.5 + (0.01)) +
                  (f32)arg0->unk38->unkA / 10.0;
-    if (func_8010843C(GG->unk340, GG->unk344, GG->unk348, GG->unk334, GG->unk338, GG->unk33C) != 0) {
+    if (colLineTest(GG->unk340, GG->unk344, GG->unk348, GG->unk334, GG->unk338, GG->unk33C) != 0) {
         GG->unk334 = GG->unk380;
         GG->unk338 = GG->unk384;
         GG->unk33C = GG->unk388;

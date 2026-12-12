@@ -19,8 +19,8 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
-extern void func_802237B0(void *, s32);
+extern struct battleGroundTechApproachSide_Struct gGameWork;
+extern void battleFighterSetCamFollow(void *, s32);
 s32 battleGroundTechMirrorSide(struct battleGroundTechApproachSide_Obj1 *arg0, s16 arg1);
 struct battleApproachDistSq_Struct {
     u8 pad0[0x4];
@@ -39,8 +39,8 @@ typedef struct battleDownAttackTakeHit_Anim {
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038CC61;
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 
 struct battleDownAttackApproachPos_S {
     u8 pad0[0x30];
@@ -58,7 +58,7 @@ struct battleDownAttackApproachPos_T { u8 pad[0x12]; s16 unk12; };
 struct battleDownAttackApproachPos_H { u8 pad[0x2C]; void *unk2C; };
 struct battleDownAttackApproachPos_U { u8 pad[0x24]; struct battleDownAttackApproachPos_H *unk24; };
 struct battleDownAttackApproachPos_G { u8 pad0[0xDC]; struct battleDownAttackApproachPos_U *unkDC; u8 pad1[0xEC - 0xE0]; struct battleDownAttackApproachPos_U *unkEC; };
-#define battleDownAttackApproachPos_G (*(struct battleDownAttackApproachPos_G *)&D_801BBBF0)
+#define battleDownAttackApproachPos_G (*(struct battleDownAttackApproachPos_G *)&gGameWork)
 
 Vec3f battleDownAttackApproachPos(s32 a1, s32 a2) {
     struct battleDownAttackApproachPos_U *other;
@@ -84,9 +84,9 @@ Vec3f battleDownAttackApproachPos(s32 a1, s32 a2) {
     sp60 = ((void *)a1 == (void *)battleDownAttackApproachPos_G.unkDC) ? (struct battleDownAttackApproachPos_S *)D_801BC03C : (struct battleDownAttackApproachPos_S *)D_801BC3D8;
     sp5C = ((void *)a1 != (void *)battleDownAttackApproachPos_G.unkDC) ? (struct battleDownAttackApproachPos_S *)D_801BC03C : (struct battleDownAttackApproachPos_S *)D_801BC3D8;
     angle = ((struct battleDownAttackApproachPos_T *)sp64)->unk12;
-    sine = func_8001EAD0(angle);
-    cosine = func_8001EB64(angle);
-    func_802237B0((void *)a1, 1);
+    sine = mathSinTbl13(angle);
+    cosine = mathCosTbl13(angle);
+    battleFighterSetCamFollow((void *)a1, 1);
     if (sp5C->mode == 1) {
         zoff = 16.0f;
         xoff = 0.0f;

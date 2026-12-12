@@ -1,6 +1,6 @@
 #include "common.h"
 void gobjSetMidProc(void *, void *);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 typedef struct obj110Init_Struct2 {
     u8 pad0[0x24];
     s32 unk24;
@@ -24,7 +24,7 @@ void obj164CheckFlagBD(void *arg0, void *arg1)
 {
   obj164FadeByFlagBE_StructObj *obj = arg0;
 
-  if (func_80133A24(0xBD) != 0)
+  if (evtFlagTest(0xBD) != 0)
   {
     obj->unk2C = obj->unk2C | 0x800;
     gobjSetMidProc(obj, obj164FadeByFlagBE);

@@ -10,10 +10,10 @@ struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
     struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(s32, s32);
-extern s32 func_800178E8(void);
+extern s32 motionPlay(s32, s32);
+extern s32 msgIsDone(void);
 
 
 struct obj060Actor30WaitMessage_Struct {
@@ -39,7 +39,7 @@ struct obj060Actor30WaitMessage_Glob {
     f32 unk1F8;
     f32 unk1FC;
 };
-#define GX ((struct obj060Actor30WaitMessage_Glob *)&D_801BBBF0)
+#define GX ((struct obj060Actor30WaitMessage_Glob *)&gGameWork)
 extern const u8 D_802592A4[];
 extern u8 D_8024AF34[];
 extern f32 D_80259310__load_obj060Actor30WaitMessage;
@@ -50,8 +50,8 @@ extern f32 D_80259320__load_obj060Actor30WaitMessage;
 
 void obj060Actor30WaitMessage(struct obj060Actor30WaitMessage_Struct *arg0, s32 arg1) {
     s32 t = arg0->unk5C;
-    if (func_80010550(arg1, t) != 0) {
-        if (func_800178E8() != 0) {
+    if (motionPlay(arg1, t) != 0) {
+        if (msgIsDone() != 0) {
             GX->unk1E8 = D_80259310__load_obj060Actor30WaitMessage;
             GX->unk1EC = D_80259314__load_obj060Actor30WaitMessage;
             GX->unk1F0 = D_80259318__load_obj060Actor30WaitMessage;

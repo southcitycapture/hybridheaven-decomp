@@ -7,7 +7,7 @@ typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
 } playerDamageRequest_StructBBBF0;
-extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+extern playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
@@ -39,7 +39,7 @@ extern playerDamageRequest_StructA930 D_8038A930;
 extern u8 D_8038A93D;
 extern u8 D_8038A93E;
 void gobjSetMidProc(void *, void *);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
 extern void func_801DFE50(void *, s32);
 typedef struct playerDamageKnockback_StructE {
@@ -79,9 +79,9 @@ typedef struct playerDamageKnockback_StructA {
 void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1);
 
 extern void func_801BF1A0(s32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern void func_80011198(s32, void *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern void motionResetBlend(s32, void *);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern u8 D_801E4010;
 
 typedef struct playerDamageStart_StructV { u8 pad[0x12]; s16 unk12; } playerDamageStart_StructV;
@@ -104,8 +104,8 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 
     s0 = (playerDamageStart_StructP *) arg0->unk5C;
     p = &s0->e;
-    D_8038A93E = ((playerDamageRecover_B *) &D_801BBBF0)->unk230;
-    ((playerDamageRecover_B *) &D_801BBBF0)->unk230 = 1;
+    D_8038A93E = ((playerDamageRecover_B *) &gGameWork)->unk230;
+    ((playerDamageRecover_B *) &gGameWork)->unk230 = 1;
     if (D_80388A68 >= (s32) gPlayerParams[1]) {
         var_a1 = 5;
     } else {
@@ -134,13 +134,13 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
         } else {
             D_8038A93D = 1;
         }
-        func_800113D0(arg1, &p->h6);
-        func_80011198(arg1, s0);
+        motionClearHold(arg1, &p->h6);
+        motionResetBlend(arg1, s0);
         gobjSetMidProc(arg0, &playerDamageAltHit);
         return;
     }
-    func_800113D0(arg1, &p->h6);
-    D_801BCAE0 = D_801BBBF0.unkEF0 & 0xFEFF;
+    motionClearHold(arg1, &p->h6);
+    D_801BCAE0 = gGameWork.unkEF0 & 0xFEFF;
     if (D_801E4010 != 0) {
         func_801BF1A0(0xD);
     }
@@ -148,7 +148,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
     arg0->unk2C |= 0x20;
     arg0->unk2C &= ~0x80;
     temp_v1_2 = (s16) (((playerDamageStart_StructV *) D_801BBCD0->unk2C)->unk12 -
-        (s16) ((func_8001EF38(D_8038A930.unk0, D_8038A930.unk8) + 0x1000) & 0xFFFF)) & 0x1FFF;
+        (s16) ((mathAtan2Tbl13(D_8038A930.unk0, D_8038A930.unk8) + 0x1000) & 0xFFFF)) & 0x1FFF;
     if (temp_v1_2 < 0x400) {
         D_80388A6C = 0;
     } else if (temp_v1_2 < 0xC00) {
@@ -166,11 +166,11 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
     arg0->unk54 = 0x1F;
     func_801C4A5C(arg0, 0);
     if ((s32) D_80388A6C < 4) {
-        func_801518D4(0, 7, 8);
+        rumblePlay(0, 7, 8);
     } else {
-        func_801518D4(0, 3, 5);
+        rumblePlay(0, 3, 5);
     }
-    func_80011198(arg1, s0);
+    motionResetBlend(arg1, s0);
     switch (D_80388A6C) {
     case 0:
         D_80011140(arg1, (s32) s0, D_803889C0, 2);

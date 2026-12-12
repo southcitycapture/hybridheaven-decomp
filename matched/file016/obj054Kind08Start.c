@@ -31,17 +31,17 @@ typedef struct obj054Kind08Start_Struct {
     s32 unkA8;
 } obj054Kind08Start_Struct;
 
-s32 func_8015105C(s32);
-extern s32 func_8015180C(void *, void *);
+s32 motionModelCreate(s32);
+extern s32 motionModelInheritDestruct(void *, void *);
 
 void obj054Kind08Start(obj054Kind08Start_Struct *arg0, void *arg1) {
     s32 temp_v0;
 
-    dobjCreate(arg0, &D_80164F40);
+    dobjCreate(arg0, &gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    temp_v0 = func_8015105C(0xF7);
+    temp_v0 = motionModelCreate(0xF7);
     arg0->unkA8 = temp_v0;
-    func_8015180C(temp_v0, arg0);
+    motionModelInheritDestruct(temp_v0, arg0);
     arg0->unk90 = 1;
     arg0->unk3C = 0;
     arg0->unk92 = 0;
@@ -52,7 +52,7 @@ void obj054Kind08Start(obj054Kind08Start_Struct *arg0, void *arg1) {
     arg0->unk40 = 0.0f;
     arg0->unk44 = 0.0f;
     arg0->unk48 = 0.0f;
-    arg0->unk74 = func_8012C97C(0xF7, 2);
+    arg0->unk74 = kindGetAddr(0xF7, 2);
     arg0->unk84 = 0;
     arg0->unk88 = 0;
     arg0->unk78 = arg0->unk94;

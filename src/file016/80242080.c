@@ -18,11 +18,11 @@ extern f32 D_8024F0F8;
 extern f32 D_8024F0FC;
 extern f32 D_8024F100;
 extern f32 D_8024F4F0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
-extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
-extern f32 func_801FD780(u8);
+extern f32 mathDist3(f32, f32, f32, f32, f32, f32);
+extern f32 obj054DamageForLevel(u8);
 extern f64 D_8024F058;
 extern f64 D_8024F060;
 extern f64 D_8024F068;
@@ -39,24 +39,24 @@ extern f64 D_8024F0E0;
 extern f64 D_8024F0E8;
 extern f64 D_8024F0F0;
 extern s32 D_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80126CC0(void *, void *);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 objStructStart(void *, void *);
 extern s32 randInt(s32);
-extern s32 func_8012C97C(s32, s32);
-extern s32 func_80133A24(s32);
-extern s32 func_80150584();
-extern s32 func_8015105C(s32);
+extern s32 kindGetAddr(s32, s32);
+extern s32 evtFlagTest(s32);
+extern s32 doorIsPassing();
+extern s32 motionModelCreate(s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern s32 func_801C3D90();
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
-extern s32 func_801FD68C(void *);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
+extern s32 obj054CheckShotHit(void *);
 extern u8 D_8017AF90[];
 extern u8 D_8017B608[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_80249A58[];
 extern u8 D_80249AB8[];
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 #define obj110Main obj110Main__decl
 extern u8 obj110Main[];
 #define obj112Main obj112Main__decl
@@ -64,16 +64,16 @@ extern u8 obj112Main[];
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F74C(s32);
+extern void gobjSetPausable(s32);
 extern void sndPlay(s32);
 extern void sndPlayVol(u16, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_8015180C(void *, void *);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 motionModelInheritDestruct(void *, void *);
 extern void func_801BF1B0(s32);
-extern void *func_801FD168(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
-extern s32 func_801FDB3C(s32);
+extern void *obj054Spawn(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
+extern s32 playerShotRemove(s32);
 extern void obj164CheckFlagBD(void *arg0, void *arg1);
 extern void obj164FadeByFlagBE();
 extern void obj164Idle(s32 arg0, s32 arg1);
@@ -114,7 +114,7 @@ typedef struct obj110Init_Struct3 {
     s32 unkC;
 } obj110Init_Struct3;
 
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 
 typedef struct obj110Init_Arg0 {
     u8 pad0[0x3C];
@@ -123,12 +123,12 @@ typedef struct obj110Init_Arg0 {
 void obj110Init(obj110Init_Arg0 *arg0, obj110Init_Struct1 **arg1) {
     obj110Init_Struct3 sp20;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        sp20 = D_80164F40;
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        sp20 = gSdataModelDobjDesc;
         sp20.unk4 = 0x80000C00;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x39E, 4);
+        objSetDobjKindModel(arg0, 0, 0x39E, 4);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) D_80249AB8 | 0x40000000;
         (*arg1)->unk30->unk4B = 0xFF;
@@ -145,7 +145,7 @@ typedef struct obj110Main_Struct {
 } obj110Main_Struct;
 
 void obj110Main(obj110Main_Struct *arg0, obj110Init_Struct1 **arg1) {
-    (*arg1)->unk30->unk4B = (s8) (u32) (func_8001EAD0((s16) ((s16) (arg0->unk3C * 0x50) & 0x1FFF)) * 127.0f + 128.0f);
+    (*arg1)->unk30->unk4B = (s8) (u32) (mathSinTbl13((s16) ((s16) (arg0->unk3C * 0x50) & 0x1FFF)) * 127.0f + 128.0f);
     arg0->unk3C = (u16) (arg0->unk3C + 1);
 }
 #define obj110Main obj110Main__decl
@@ -188,24 +188,24 @@ void obj164Idle(s32 arg0, s32 arg1);
 
 void obj164Init(obj164Init_Obj *arg0, obj164Init_Struct1 **arg1) {
     obj110Init_Struct3 sp20;
-    extern s32 func_80133A24();
+    extern s32 evtFlagTest();
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0 && func_801C3D90() != 0) {
-        if (func_80133A24(0xBE) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0 && func_801C3D90() != 0) {
+        if (evtFlagTest(0xBE) != 0) {
             gobjSetMidProc(arg0, obj164Idle);
         }
-        sp20 = D_80164F40;
+        sp20 = gSdataModelDobjDesc;
         sp20.unk4 = 0x80000400;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x39E, 5);
+        objSetDobjKindModel(arg0, 0, 0x39E, 5);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
         (*arg1)->unk30->unk48 = 0;
         (*arg1)->unk30->unk49 = 0xFE;
         (*arg1)->unk30->unk4A = 0xFF;
         (*arg1)->unk30->unk4B = 0;
-        arg0->unk74 = func_8012C97C(0x39E, 6);
+        arg0->unk74 = kindGetAddr(0x39E, 6);
         arg0->unk84 = 0;
         arg0->unk86 = 0;
         arg0->unk88 = 0;
@@ -229,12 +229,12 @@ struct obj164CheckFlagBD_Struct {
 extern void obj164FadeByFlagBE();
 
 #undef obj164FadeByFlagBE
-#define func_80133A24 func_80133A24__obj164CheckFlagBD_973d3396
+#define evtFlagTest evtFlagTest__obj164CheckFlagBD_973d3396
 #define obj110Init_Struct1 obj110Init_Struct1__obj164CheckFlagBD_973d3396
 #define obj110Init_Struct2 obj110Init_Struct2__obj164CheckFlagBD_973d3396
 #define obj164FadeByFlagBE obj164FadeByFlagBE__obj164CheckFlagBD_973d3396
 #define obj164FadeByFlagBE_StructObj obj164FadeByFlagBE_StructObj__obj164CheckFlagBD_973d3396
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 typedef struct obj110Init_Struct2 {
     u8 pad0[0x24];
     s32 unk24;
@@ -258,13 +258,13 @@ void obj164CheckFlagBD(void *arg0, void *arg1)
 {
   obj164FadeByFlagBE_StructObj *obj = arg0;
 
-  if (func_80133A24(0xBD) != 0)
+  if (evtFlagTest(0xBD) != 0)
   {
     obj->unk2C = obj->unk2C | 0x800;
     gobjSetMidProc(obj, obj164FadeByFlagBE);
   }
 }
-#undef func_80133A24
+#undef evtFlagTest
 #undef obj110Init_Struct1
 #undef obj110Init_Struct2
 #undef obj164FadeByFlagBE
@@ -279,9 +279,9 @@ typedef struct obj164FadeByFlagBE_StructObj {
 } obj164FadeByFlagBE_StructObj;
 
 void obj164FadeByFlagBE(obj164FadeByFlagBE_StructObj *arg0, obj110Init_Struct1 **arg1) {
-    extern s32 func_80133A24();
+    extern s32 evtFlagTest();
 
-    if (func_80133A24(0xBE) == 0) {
+    if (evtFlagTest(0xBE) == 0) {
         if ((*arg1)->unk30->unk4B < 0x80) {
             (*arg1)->unk30->unk4B += 4;
         }
@@ -308,9 +308,9 @@ void obj164Idle(s32 arg0, s32 arg1) {
 extern void obj111Main();
 
 void obj111Init(s32 arg0, s32 arg1) {
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         if (func_801C3D90() != 0) {
-            func_8001F74C(arg0);
+            gobjSetPausable(arg0);
             func_801BF1B0(0);
             gobjSetMidProc(arg0, obj111Main);
         }
@@ -325,31 +325,31 @@ void obj111CamToFixedB(s32 arg0, s32 arg1);
 
 
 void obj111Main(s32 arg0, s32 arg1) {
-    if ((func_801C3D20(230.0f, -235.0f, 30.0f) != 0) && (func_80150584() == 0)) {
+    if ((func_801C3D20(230.0f, -235.0f, 30.0f) != 0) && (doorIsPassing() == 0)) {
         D_8024F4F0 = -300.0f;
         gobjSetMidProc((void *)arg0, (void *)obj111EnterWait);
     }
-    if ((func_801C3D20((-465.0f), -235.0f, 30.0f) != 0) && (func_80150584() == 0)) {
+    if ((func_801C3D20((-465.0f), -235.0f, 30.0f) != 0) && (doorIsPassing() == 0)) {
         gobjSetMidProc((void *)arg0, (void *)obj111CamToFixedB);
     }
 }
 #undef obj111EnterWait
 #undef obj111CamToFixedB
 
-#define func_80133A24 func_80133A24__obj111EnterWait
+#define evtFlagTest evtFlagTest__obj111EnterWait
 
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 
 void obj111EnterWait(s32 arg0, s32 arg1) {
     if (func_801C3D20(196.0f, 68.0f, 17.0f) != 0) {
-        if (func_80133A24(0xBE) != 0) {
+        if (evtFlagTest(0xBE) != 0) {
             gobjSetMidProc((void *) arg0, obj111CamFollowFlagBE);
             return;
         }
         gobjSetMidProc((void *) arg0, obj111CamFollow);
     }
 }
-#undef func_80133A24
+#undef evtFlagTest
 
 #define obj111CamFixedA obj111CamFixedA__obj111CamToFixedA
 extern s32 func_801C3DC8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4);
@@ -365,17 +365,17 @@ void obj111CamToFixedA(s32 arg0, s32 arg1) {
 
 
 void obj111CamFixedA(void *arg0, s32 arg1) {
-    extern s32 func_80133A24();
+    extern s32 evtFlagTest();
 
     func_801C3DC8((s32)arg0, 435.0f, 154.0f, 138.0f, 395.0f, 120.0f, 105.0f, 0.2f, 35.0f);
     if (func_801C3D20(196.0f, 68.0f, 17.0f) != 0) {
-        if (func_80133A24(0xBE) != 0) {
+        if (evtFlagTest(0xBE) != 0) {
             gobjSetMidProc(arg0, &obj111CamFollowFlagBE);
         } else {
             gobjSetMidProc(arg0, &obj111CamFollow);
         }
     }
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         func_801BF1B0(1);
         gobjSetMidProc(arg0, &obj111Idle);
     }
@@ -436,7 +436,7 @@ void obj111CamFixedB(s32 arg0, s32 arg1) {
     if (func_801C3D20((-395.0f), 75.0f, 20.0f) != 0) {
         gobjSetMidProc((void *) arg0, obj111CamFollowFlagBE);
     }
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         func_801BF1B0(1);
         gobjSetMidProc((void *) arg0, (void *) obj111Idle);
     }
@@ -650,9 +650,9 @@ void obj111Idle(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define func_8001F74C func_8001F74C__obj112Init
+#define gobjSetPausable gobjSetPausable__obj112Init
 
-extern void func_8001F74C(void *);
+extern void gobjSetPausable(void *);
 
 typedef struct obj112Init_Struct {
     u8 pad0[0x3C];
@@ -660,14 +660,14 @@ typedef struct obj112Init_Struct {
 } obj112Init_Struct;
 
 void obj112Init(void *arg0, s32 arg1) {
-    if ((func_80126CC0(arg0, func_80126EAC) != 0) && (func_801C3D90() != 0)) {
+    if ((objStructStart(arg0, objCommonDestruct) != 0) && (func_801C3D90() != 0)) {
         ((obj112Init_Struct *)arg0)->unk3C = 0;
-        func_8001F74C(arg0);
+        gobjSetPausable(arg0);
         func_801BF1B0(0);
         gobjSetMidProc(arg0, obj112Main);
     }
 }
-#undef func_8001F74C
+#undef gobjSetPausable
 
 #undef obj112Main
 
@@ -696,7 +696,7 @@ const u8 D_8024EC98[0xE4] =
 #define D_8024EDD0 D_8024EDD0__obj112Main
 #define D_8024EDD4 D_8024EDD4__obj112Main
 #define D_8024EDD8 D_8024EDD8__obj112Main
-#define func_8011AAF4 func_8011AAF4__obj112Main
+#define camera_changeEX camera_changeEX__obj112Main
 #define obj112Choose obj112Choose__obj112Main
 #define obj112Choose_Inner obj112Choose_Inner__obj112Main
 #define obj112Choose_Outer obj112Choose_Outer__obj112Main
@@ -723,7 +723,7 @@ typedef struct obj112Main_Inner {
     u8 pad8[4];
     f32 unkC;
 } obj112Main_Inner;
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const u8 D_8024EC60[];
 extern const u8 D_8024EC98[];
 extern f32 D_8024EDCC;
@@ -737,9 +737,9 @@ void obj112Main(obj112Main_Struct *arg0, s32 arg1) {
     if (arg0->unk3C++ >= 15) {
         p = (obj112Main_Inner *)D_801BBCD0->unk2C;
         if (p->unk4 < 0.0f) {
-            func_8011AAF4(D_8024EC60, 0x375, arg0, 0, 1, 0.0f, -635.0f, 320.0f, p->unkC + 130.0f, 0.0f, -635.0f, 270.0f, p->unkC + 50.0f, 0.2f, 35.0f, -1, -1);
+            camera_changeEX(D_8024EC60, 0x375, arg0, 0, 1, 0.0f, -635.0f, 320.0f, p->unkC + 130.0f, 0.0f, -635.0f, 270.0f, p->unkC + 50.0f, 0.2f, 35.0f, -1, -1);
         } else {
-            func_8011AAF4(D_8024EC98, 0x37A, arg0, 0, 1, 0.0f, 395.0f, 320.0f, p->unkC + 130.0f, 0.0f, 395.0f, 270.0f, p->unkC + 50.0f, 0.2f, 35.0f, -1, -1);
+            camera_changeEX(D_8024EC98, 0x37A, arg0, 0, 1, 0.0f, 395.0f, 320.0f, p->unkC + 130.0f, 0.0f, 395.0f, 270.0f, p->unkC + 50.0f, 0.2f, 35.0f, -1, -1);
         }
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj112Choose);
@@ -752,7 +752,7 @@ void obj112Main(obj112Main_Struct *arg0, s32 arg1) {
 #undef D_8024EDD0
 #undef D_8024EDD4
 #undef D_8024EDD8
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef obj112Choose
 #undef obj112Choose_Inner
 #undef obj112Choose_Outer
@@ -772,7 +772,7 @@ struct obj112Choose_Outer {
 extern struct obj112Choose_Outer *D_801BBCD0;
 
 void obj112Choose(void *arg0, void *arg1) {
-    if (func_80150584() == 0) {
+    if (doorIsPassing() == 0) {
         if (D_801BBCD0->unk2C->unk4 < 0.0f) {
             gobjSetMidProc(arg0, obj112CamWest);
             return;
@@ -814,7 +814,7 @@ void obj112CamWest(void *arg0, s32 arg1) {
     if (func_801C3D20(-588.0f, 125.0f, 19.0f) != 0) {
         gobjSetMidProc(arg0, obj112CamMiddle);
     }
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         func_801BF1B0(1);
         gobjSetMidProc(arg0, obj112Idle);
     }
@@ -873,7 +873,7 @@ void obj112CamEast(s32 arg0, s32 arg1) {
     if (func_801C3D20(342.0f, 125.0f, 19.0f) != 0) {
         gobjSetMidProc((void *)arg0, obj112CamMiddle);
     }
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         func_801BF1B0(1);
         gobjSetMidProc((void *)arg0, obj112Idle);
     }
@@ -928,11 +928,11 @@ typedef struct obj054Kind08Start_Struct {
 void obj054Kind08Start(obj054Kind08Start_Struct *arg0, void *arg1) {
     s32 temp_v0;
 
-    dobjCreate(arg0, &D_80164F40);
+    dobjCreate(arg0, &gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    temp_v0 = func_8015105C(0xF7);
+    temp_v0 = motionModelCreate(0xF7);
     arg0->unkA8 = temp_v0;
-    func_8015180C(temp_v0, arg0);
+    motionModelInheritDestruct(temp_v0, arg0);
     arg0->unk90 = 1;
     arg0->unk3C = 0;
     arg0->unk92 = 0;
@@ -943,7 +943,7 @@ void obj054Kind08Start(obj054Kind08Start_Struct *arg0, void *arg1) {
     arg0->unk40 = 0.0f;
     arg0->unk44 = 0.0f;
     arg0->unk48 = 0.0f;
-    arg0->unk74 = func_8012C97C(0xF7, 2);
+    arg0->unk74 = kindGetAddr(0xF7, 2);
     arg0->unk84 = 0;
     arg0->unk88 = 0;
     arg0->unk78 = arg0->unk94;
@@ -953,7 +953,7 @@ void obj054Kind08Start(obj054Kind08Start_Struct *arg0, void *arg1) {
 }
 
 #define D_80006214 D_80006214__obj054Kind08Step
-#define D_8008DA88 D_8008DA88__obj054Kind08Step
+#define gProcDobjs gProcDobjs__obj054Kind08Step
 #define D_80129FB8 D_80129FB8__obj054Kind08Step
 #define D_80133A24 D_80133A24__obj054Kind08Step
 #define D_801BBCD0 D_801BBCD0__obj054Kind08Step
@@ -967,23 +967,23 @@ void obj054Kind08Start(obj054Kind08Start_Struct *arg0, void *arg1) {
 #define D_80249A34 D_80249A34__obj054Kind08Step
 #define D_80249A40 D_80249A40__obj054Kind08Step
 #define D_80249A4C D_80249A4C__obj054Kind08Step
-#define func_800208C4 func_800208C4__obj054Kind08Step
-#define func_80133980 func_80133980__obj054Kind08Step
-#define func_8013A334 func_8013A334__obj054Kind08Step
-#define func_8013E570 func_8013E570__obj054Kind08Step
-#define func_8013E5C4 func_8013E5C4__obj054Kind08Step
-#define func_8014ADB4 func_8014ADB4__obj054Kind08Step
-#define func_8014B4A0 func_8014B4A0__obj054Kind08Step
-#define func_8015115C func_8015115C__obj054Kind08Step
-#define func_8015122C func_8015122C__obj054Kind08Step
-#define func_801512CC func_801512CC__obj054Kind08Step
-#define func_8015133C func_8015133C__obj054Kind08Step
-#define func_80151430 func_80151430__obj054Kind08Step
-#define func_801517CC func_801517CC__obj054Kind08Step
+#define sndPlayMusic sndPlayMusic__obj054Kind08Step
+#define evtFlagSet evtFlagSet__obj054Kind08Step
+#define humanoidGetNodePos humanoidGetNodePos__obj054Kind08Step
+#define mapViewAddMarker mapViewAddMarker__obj054Kind08Step
+#define mapViewRemoveMarker mapViewRemoveMarker__obj054Kind08Step
+#define itemObjSpawn itemObjSpawn__obj054Kind08Step
+#define itemObjGetPos itemObjGetPos__obj054Kind08Step
+#define motionModelPlay motionModelPlay__obj054Kind08Step
+#define motionModelBlendThenPlay motionModelBlendThenPlay__obj054Kind08Step
+#define motionModelSetPos motionModelSetPos__obj054Kind08Step
+#define motionModelGetPos motionModelGetPos__obj054Kind08Step
+#define motionModelSetRotY motionModelSetRotY__obj054Kind08Step
+#define motionModelIsValid motionModelIsValid__obj054Kind08Step
 #define func_801C2F0C func_801C2F0C__obj054Kind08Step
 #define func_801C3B10 func_801C3B10__obj054Kind08Step
 #define func_801C3B2C func_801C3B2C__obj054Kind08Step
-#define func_801FD260 func_801FD260__obj054Kind08Step
+#define obj054AdoptChild obj054AdoptChild__obj054Kind08Step
 #define obj112Choose_Inner obj112Choose_Inner__obj054Kind08Step
 #define obj112Choose_Outer obj112Choose_Outer__obj054Kind08Step
 #define a04SoundPlayByCameraDist a04SoundPlayByCameraDist__obj054Kind08Step
@@ -1028,26 +1028,26 @@ typedef struct obj054Kind08Step_StructObj {
     u8 health;
 } obj054Kind08Step_StructObj;
 extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-#define func_80129FB8 D_80129FB8
+#define fxSpawnParticle D_80129FB8
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
-extern s32 func_801517CC(s32);
-extern s32 func_80151430(void *, u16);
-extern s32 func_801512CC(void *, f32, f32, f32);
-extern s32 func_8015115C(void *, void *);
-extern s32 func_8015122C(void *, void *, u16);
-extern s32 func_8015133C(void *, f32 *);
-extern s32 func_8014B4A0(s32, void *);
-extern s32 func_8013E570(s32, s32, s32, s32, s32);
-extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 motionModelIsValid(s32);
+extern s32 motionModelSetRotY(void *, u16);
+extern s32 motionModelSetPos(void *, f32, f32, f32);
+extern s32 motionModelPlay(void *, void *);
+extern s32 motionModelBlendThenPlay(void *, void *, u16);
+extern s32 motionModelGetPos(void *, f32 *);
+extern s32 itemObjGetPos(s32, void *);
+extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
+extern s32 mapViewRemoveMarker(s32, s32, s32, s32, s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern s32 func_801C2F0C(u16, void *);
-extern void *func_8013A334(void *, void *, void *, u16);
-extern u16 func_8014ADB4(f32, f32, s32, s16, u16, u8, volatile u16);
-extern void func_801FD260(s32, void *);
-extern void func_800208C4(s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern u16 itemObjSpawn(f32, f32, s32, s16, u16, u8, volatile u16);
+extern void obj054AdoptChild(s32, void *);
+extern void sndPlayMusic(s32);
 extern s32 D_80133A24(s32);
 extern s32 D_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern u8 D_802499E0[];
@@ -1059,15 +1059,15 @@ extern u8 D_80249A1C[];
 extern u8 D_80249A34[];
 extern u8 D_80249A40[];
 extern u8 D_80249A4C[];
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 
 #define ZBITS(v) (*(s32 *)&(v))
 #define PLAYER ((obj054Kind08Step_StructInner *)D_801BBCD0->unk2C)
-#define POINT(n) gobjCollectDobjs((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
+#define POINT(n) gobjCollectDobjs((void *)actor); humanoidGetNodePos(&pos, gProcDobjs, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
 #define SOUND(n) a04SoundPlayByCameraDist(arg0->x, arg0->y, ZBITS(arg0->z), n)
 
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80129FB8
 #undef D_80133A24
 #undef D_801BBCD0
@@ -1086,29 +1086,29 @@ extern u8 D_8008DA88[];
 #undef SOUND
 #undef ZBITS
 #undef gobjCollectDobjs
-#undef func_800208C4
-#undef func_80129FB8
-#undef func_80133980
-#undef func_8013A334
-#undef func_8013E570
-#undef func_8013E5C4
-#undef func_8014ADB4
-#undef func_8014B4A0
-#undef func_8015115C
-#undef func_8015122C
-#undef func_801512CC
-#undef func_8015133C
-#undef func_80151430
-#undef func_801517CC
+#undef sndPlayMusic
+#undef fxSpawnParticle
+#undef evtFlagSet
+#undef humanoidGetNodePos
+#undef mapViewAddMarker
+#undef mapViewRemoveMarker
+#undef itemObjSpawn
+#undef itemObjGetPos
+#undef motionModelPlay
+#undef motionModelBlendThenPlay
+#undef motionModelSetPos
+#undef motionModelGetPos
+#undef motionModelSetRotY
+#undef motionModelIsValid
 #undef func_801C2F0C
 #undef func_801C3B10
 #undef func_801C3B2C
-#undef func_801FD260
+#undef obj054AdoptChild
 #undef obj112Choose_Inner
 #undef obj112Choose_Outer
 #undef a04SoundPlayByCameraDist
 #define D_80006214 D_80006214__obj054Kind08Step_fd93c59d
-#define D_8008DA88 D_8008DA88__obj054Kind08Step_fd93c59d
+#define gProcDobjs gProcDobjs__obj054Kind08Step_fd93c59d
 #define D_80129FB8 D_80129FB8__obj054Kind08Step_fd93c59d
 #define D_80133A24 D_80133A24__obj054Kind08Step_fd93c59d
 #define D_801BBCD0 D_801BBCD0__obj054Kind08Step_fd93c59d
@@ -1122,23 +1122,23 @@ extern u8 D_8008DA88[];
 #define D_80249A34 D_80249A34__obj054Kind08Step_fd93c59d
 #define D_80249A40 D_80249A40__obj054Kind08Step_fd93c59d
 #define D_80249A4C D_80249A4C__obj054Kind08Step_fd93c59d
-#define func_800208C4 func_800208C4__obj054Kind08Step_fd93c59d
-#define func_80133980 func_80133980__obj054Kind08Step_fd93c59d
-#define func_8013A334 func_8013A334__obj054Kind08Step_fd93c59d
-#define func_8013E570 func_8013E570__obj054Kind08Step_fd93c59d
-#define func_8013E5C4 func_8013E5C4__obj054Kind08Step_fd93c59d
-#define func_8014ADB4 func_8014ADB4__obj054Kind08Step_fd93c59d
-#define func_8014B4A0 func_8014B4A0__obj054Kind08Step_fd93c59d
-#define func_8015115C func_8015115C__obj054Kind08Step_fd93c59d
-#define func_8015122C func_8015122C__obj054Kind08Step_fd93c59d
-#define func_801512CC func_801512CC__obj054Kind08Step_fd93c59d
-#define func_8015133C func_8015133C__obj054Kind08Step_fd93c59d
-#define func_80151430 func_80151430__obj054Kind08Step_fd93c59d
-#define func_801517CC func_801517CC__obj054Kind08Step_fd93c59d
+#define sndPlayMusic sndPlayMusic__obj054Kind08Step_fd93c59d
+#define evtFlagSet evtFlagSet__obj054Kind08Step_fd93c59d
+#define humanoidGetNodePos humanoidGetNodePos__obj054Kind08Step_fd93c59d
+#define mapViewAddMarker mapViewAddMarker__obj054Kind08Step_fd93c59d
+#define mapViewRemoveMarker mapViewRemoveMarker__obj054Kind08Step_fd93c59d
+#define itemObjSpawn itemObjSpawn__obj054Kind08Step_fd93c59d
+#define itemObjGetPos itemObjGetPos__obj054Kind08Step_fd93c59d
+#define motionModelPlay motionModelPlay__obj054Kind08Step_fd93c59d
+#define motionModelBlendThenPlay motionModelBlendThenPlay__obj054Kind08Step_fd93c59d
+#define motionModelSetPos motionModelSetPos__obj054Kind08Step_fd93c59d
+#define motionModelGetPos motionModelGetPos__obj054Kind08Step_fd93c59d
+#define motionModelSetRotY motionModelSetRotY__obj054Kind08Step_fd93c59d
+#define motionModelIsValid motionModelIsValid__obj054Kind08Step_fd93c59d
 #define func_801C2F0C func_801C2F0C__obj054Kind08Step_fd93c59d
 #define func_801C3B10 func_801C3B10__obj054Kind08Step_fd93c59d
 #define func_801C3B2C func_801C3B2C__obj054Kind08Step_fd93c59d
-#define func_801FD260 func_801FD260__obj054Kind08Step_fd93c59d
+#define obj054AdoptChild obj054AdoptChild__obj054Kind08Step_fd93c59d
 #define obj112Choose_Inner obj112Choose_Inner__obj054Kind08Step_fd93c59d
 #define obj112Choose_Outer obj112Choose_Outer__obj054Kind08Step_fd93c59d
 #define obj054Kind08Step_StructInner obj054Kind08Step_StructInner__obj054Kind08Step_fd93c59d
@@ -1157,7 +1157,7 @@ extern struct obj112Choose_Outer *D_801BBCD0;
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
 extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-#define func_80129FB8 D_80129FB8
+#define fxSpawnParticle D_80129FB8
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 
 typedef struct obj054Kind08Step_StructInner {
@@ -1188,23 +1188,23 @@ typedef struct obj054Kind08Step_StructObj {
     u8 padAC[4];
     u8 health;
 } obj054Kind08Step_StructObj;
-extern s32 func_801517CC(s32);
-extern s32 func_80151430(void *, u16);
-extern s32 func_801512CC(void *, f32, f32, f32);
-extern s32 func_8015115C(void *, void *);
-extern s32 func_8015122C(void *, void *, u16);
-extern s32 func_8015133C(void *, f32 *);
-extern s32 func_8014B4A0(s32, void *);
-extern s32 func_8013E570(s32, s32, s32, s32, s32);
-extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 motionModelIsValid(s32);
+extern s32 motionModelSetRotY(void *, u16);
+extern s32 motionModelSetPos(void *, f32, f32, f32);
+extern s32 motionModelPlay(void *, void *);
+extern s32 motionModelBlendThenPlay(void *, void *, u16);
+extern s32 motionModelGetPos(void *, f32 *);
+extern s32 itemObjGetPos(s32, void *);
+extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
+extern s32 mapViewRemoveMarker(s32, s32, s32, s32, s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern s32 func_801C2F0C(u16, void *);
-extern void *func_8013A334(void *, void *, void *, u16);
-extern void func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
-extern void func_800208C4(s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern void itemObjSpawn(f32, f32, f32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
+extern void sndPlayMusic(s32);
 extern s32 D_80133A24(s32);
 extern s32 D_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern u8 D_802499E0[];
@@ -1216,11 +1216,11 @@ extern u8 D_80249A1C[];
 extern u8 D_80249A34[];
 extern u8 D_80249A40[];
 extern u8 D_80249A4C[];
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 
 #define ZBITS(v) (*(s32 *)&(v))
 #define PLAYER ((obj054Kind08Step_StructInner *)D_801BBCD0->unk2C)
-#define POINT(n) gobjCollectDobjs((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
+#define POINT(n) gobjCollectDobjs((void *)actor); humanoidGetNodePos(&pos, gProcDobjs, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
 #define SOUND(n) a04SoundPlayByCameraDist(arg0->x, arg0->y, ZBITS(arg0->z), n)
 
 s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
@@ -1245,27 +1245,27 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         return 1;
     case 1:
         if (arg0->timer++ >= 30) {
-            ready = func_801517CC(actor);
+            ready = motionModelIsValid(actor);
             if (ready) {
-                func_80151430(actor, arg0->ry);
+                motionModelSetRotY(actor, arg0->ry);
                 eventDone = D_80133A24(0xBE);
                 if (!eventDone) {
                     arg0->state = 11;
-                    func_801512CC(actor, arg0->x, arg0->y, arg0->z);
-                    func_8015115C(actor, D_802499E0);
-                    func_8013E570(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
+                    motionModelSetPos(actor, arg0->x, arg0->y, arg0->z);
+                    motionModelPlay(actor, D_802499E0);
+                    mapViewAddMarker(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
                     return 1;
                 }
                 arg0->state = 8;
-                voice = func_8012C97C(0xF7, 3);
+                voice = kindGetAddr(0xF7, 3);
                 arg0->handle = voice;
-                found = func_8014B4A0(0x8075, &spawn);
+                found = itemObjGetPos(0x8075, &spawn);
                 if (found) {
                     arg0->x = spawn.x;
                     arg0->z = spawn.z;
                 }
-                func_801512CC(actor, arg0->x, arg0->y, arg0->z);
-                func_8015115C(actor, D_80249A4C);
+                motionModelSetPos(actor, arg0->x, arg0->y, arg0->z);
+                motionModelPlay(actor, D_80249A4C);
             }
         }
         return 1;
@@ -1273,7 +1273,7 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         if (PLAYER->x <= 30.0f && PLAYER->y >= -40.0f && PLAYER->y <= -10.0f) {
             arg0->state = 12;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A04, 20);
+            motionModelBlendThenPlay(actor, D_80249A04, 20);
             sndPlay(7);
             if (!D_80133A24(0xBE)) {
                 func_801C3B2C(2);
@@ -1292,12 +1292,12 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
                     SOUND(0x3BF);
                 }
                 random = randInt(40);
-                func_80129FB8(arg0->x - 5.0f, arg0->y + 14.0, arg0->z + 4.0f,
+                fxSpawnParticle(arg0->x - 5.0f, arg0->y + 14.0, arg0->z + 4.0f,
                     -1.0f, -(random / 100.0 + 0.8), 1.0f, 0.0f,
                     255, 255, 255, 64, 64, 128, 160, -8,
                     randInt(50) / 1000.0 + 0.1, 11, 0);
                 random = randInt(40);
-                func_80129FB8(arg0->x - 5.0f, arg0->y + 14.0, arg0->z - 4.0f,
+                fxSpawnParticle(arg0->x - 5.0f, arg0->y + 14.0, arg0->z - 4.0f,
                     -1.0f, -(random / 100.0 + 0.8), -1.0f, 0.0f,
                     255, 255, 255, 64, 64, 128, 160, -8,
                     randInt(50) / 1000.0 + 0.1, 11, 0);
@@ -1306,10 +1306,10 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         if (timer >= 60) {
             arg0->state = 13;
             arg0->timer = 0;
-            func_8015122C(actor, D_802499EC, 20);
+            motionModelBlendThenPlay(actor, D_802499EC, 20);
             sndPlay(62);
             if (!D_80133A24(0xBE)) {
-                func_80133980(0xBD);
+                evtFlagSet(0xBD);
                 func_801C2F0C(1, 0);
             }
         }
@@ -1322,7 +1322,7 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         if (arg0->timer++ >= 60) {
             arg0->state = 9;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A04, 20);
+            motionModelBlendThenPlay(actor, D_80249A04, 20);
         }
         break;
     case 9:
@@ -1341,22 +1341,22 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         case 60:
         case 75:
         case 90:
-            func_80129FB8(arg0->x - 10.0f, arg0->y + 35.0f, arg0->z,
+            fxSpawnParticle(arg0->x - 10.0f, arg0->y + 35.0f, arg0->z,
                 0.0f, 0.0f, 0.0f, 0.0f, 255, 243, 34, 255, 102, 0, 100, -6, 0.25f, 11, 0);
-            func_801FD168(arg0->x - 10.0f, arg0->y + 30.0f, arg0->z,
+            obj054Spawn(arg0->x - 10.0f, arg0->y + 30.0f, arg0->z,
                 0.0f, 0.0f, 0.0f, 0, 0, 0, 9, 0, 0);
             break;
         case 84:
-            func_801FD168(pos.x + 6.0f, pos.y - 1.0f, pos.z,
+            obj054Spawn(pos.x + 6.0f, pos.y - 1.0f, pos.z,
                 0.5f, -0.1f, 0.0f, 0, 0, 0, 14, 0, 0);
             break;
         case 105:
-            func_8015122C(actor, D_802499F8, 10);
+            motionModelBlendThenPlay(actor, D_802499F8, 10);
             break;
         case 135:
             arg0->state = 15;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A04, 10);
+            motionModelBlendThenPlay(actor, D_80249A04, 10);
             fxPoolSpawn(arg0->x + 20.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 25);
             SOUND(0x17F);
             break;
@@ -1368,27 +1368,27 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         pos.z = arg0->z;
         switch (arg0->timer++) {
         case 60:
-            func_801FD168(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x8B6, 0, 10, 0, 0);
+            obj054Spawn(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x8B6, 0, 10, 0, 0);
             break;
         case 62:
-            func_801FD168(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x844, 0, 10, 0, 0);
+            obj054Spawn(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x844, 0, 10, 0, 0);
             break;
         case 64:
-            func_801FD168(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x7BB, 0, 10, 0, 0);
+            obj054Spawn(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x7BB, 0, 10, 0, 0);
             break;
         case 66:
-            func_801FD168(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x749, 0, 10, 0, 0);
+            obj054Spawn(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x749, 0, 10, 0, 0);
             break;
         case 68:
-            func_801FD168(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x6D8, 0, 10, 0, 0);
+            obj054Spawn(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x6D8, 0, 10, 0, 0);
             break;
         case 70:
-            func_801FD168(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x666, 0, 10, 0, 0);
+            obj054Spawn(arg0->x + 15.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 0, 0x666, 0, 10, 0, 0);
             break;
         case 75:
             arg0->state = 17;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A34, 10);
+            motionModelBlendThenPlay(actor, D_80249A34, 10);
             break;
         }
         break;
@@ -1396,40 +1396,40 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         timer = arg0->timer++;
         POINT(6);
         if (!(timer % 2)) {
-            func_80129FB8(pos.x + 6.0f, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
+            fxSpawnParticle(pos.x + 6.0f, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
                 255, 255, 255, 255, 0, 0, 160, -2, 0.15f, 9, 0);
             random = randInt(160);
-            func_801FD168(pos.x, pos.y, pos.z, random / 100.0 + 1.4,
+            obj054Spawn(pos.x, pos.y, pos.z, random / 100.0 + 1.4,
                 -1.2f, (randInt(180) - 90) / 100.0, 0, 0, 0, 13, 0, 0);
         }
         if (!(timer % 4)) {
-            func_801FD168(pos.x, pos.y, pos.z, 6.0f, -0.4f, 0.0f, 0, 0, 0, 13, 0, 0);
+            obj054Spawn(pos.x, pos.y, pos.z, 6.0f, -0.4f, 0.0f, 0, 0, 0, 13, 0, 0);
         }
         if (timer >= 70) {
             arg0->state = 16;
             arg0->timer = 0;
-            func_8015122C(actor, D_802499E0, 10);
+            motionModelBlendThenPlay(actor, D_802499E0, 10);
         }
         break;
     case 16:
         switch (arg0->timer++) {
         case 12:
-            func_8015122C(actor, D_80249A1C, 5);
+            motionModelBlendThenPlay(actor, D_80249A1C, 5);
             break;
         case 37:
             POINT(12);
-            func_801FD168(pos.x + 5.0f, pos.y, pos.z + 3.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 12, 0, 0);
+            obj054Spawn(pos.x + 5.0f, pos.y, pos.z + 3.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 12, 0, 0);
             fxPoolSpawn(pos.x + 5.0f, pos.y, pos.z + 3.0f, 0.0f, 0.0f, 0.0f, 29);
             break;
         case 57:
             POINT(9);
-            func_801FD168(pos.x + 5.0f, pos.y, pos.z - 3.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 12, 0, 0);
+            obj054Spawn(pos.x + 5.0f, pos.y, pos.z - 3.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 12, 0, 0);
             fxPoolSpawn(pos.x + 5.0f, pos.y, pos.z - 3.0f, 0.0f, 0.0f, 0.0f, 29);
             break;
         case 75:
             arg0->state = 14;
             arg0->timer = 0;
-            func_8015122C(actor, D_802499F8, 10);
+            motionModelBlendThenPlay(actor, D_802499F8, 10);
             break;
         }
         break;
@@ -1441,21 +1441,21 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         if (arg0->x <= -250.0f) {
             arg0->state = 13;
             arg0->timer = 0;
-            func_8015122C(actor, D_802499EC, 20);
+            motionModelBlendThenPlay(actor, D_802499EC, 20);
         }
         break;
     case 18:
         POINT(12);
         if (arg0->timer >= 3) {
             if (!(arg0->timer % 2)) {
-                func_80129FB8(pos.x + 6.0f, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
+                fxSpawnParticle(pos.x + 6.0f, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
                     255, 255, 255, 0, 255, 0, 180, -6, 0.2f, 11, 0);
             }
-            if (func_801FD644(pos.x + 6.0f, pos.y, pos.z, 3.5f, 0x800, 2.5f, 1.0f,
-                    (u32)(func_801FD780(arg0->id) * 150.0f)) ||
-                func_801FD644(pos.x + 1.0f, pos.y, pos.z, 3.5f, 0x800, 2.5f, 1.0f,
-                    (u32)(func_801FD780(arg0->id) * 150.0f))) {
-                func_80129FB8((pos.x + 6.0f + PLAYER->x) * 0.5,
+            if (obj054HitPlayer(pos.x + 6.0f, pos.y, pos.z, 3.5f, 0x800, 2.5f, 1.0f,
+                    (u32)(obj054DamageForLevel(arg0->id) * 150.0f)) ||
+                obj054HitPlayer(pos.x + 1.0f, pos.y, pos.z, 3.5f, 0x800, 2.5f, 1.0f,
+                    (u32)(obj054DamageForLevel(arg0->id) * 150.0f))) {
+                fxSpawnParticle((pos.x + 6.0f + PLAYER->x) * 0.5,
                     (PLAYER->y + 9.0f + pos.y) * 0.5, (PLAYER->z + pos.z) * 0.5,
                     0.0f, 0.0f, 0.0f, 0.0f, 255, 255, 255, 255, 0, 0, 210, -6, 0.1f, 22, 0);
                 a04SoundPlayByCameraDist(PLAYER->x, PLAYER->y + 10.0f, ZBITS(PLAYER->z), 0x22D);
@@ -1464,18 +1464,18 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         if (arg0->timer++ >= 45) {
             arg0->state = 9;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A04, 20);
+            motionModelBlendThenPlay(actor, D_80249A04, 20);
         }
         break;
     case 7:
         timer = arg0->timer++;
         if (timer < 15) {
             random = randInt(40);
-            func_80129FB8(arg0->x - 7.0f, arg0->y + 25.0, arg0->z + 12.0f,
+            fxSpawnParticle(arg0->x - 7.0f, arg0->y + 25.0, arg0->z + 12.0f,
                 (random - 20) / 100.0, 0.0f, 1.5f, 0.0f, 255, 255, 255, 64, 64, 128, 160, -8,
                 randInt(100) / 1000.0 + 0.13, 11, 0);
             random = randInt(40);
-            func_80129FB8(arg0->x - 7.0f, arg0->y + 25.0, arg0->z - 12.0f,
+            fxSpawnParticle(arg0->x - 7.0f, arg0->y + 25.0, arg0->z - 12.0f,
                 (random - 20) / 100.0, 0.0f, -1.5f, 0.0f, 255, 255, 255, 64, 64, 128, 160, -8,
                 randInt(100) / 1000.0 + 0.13, 11, 0);
         }
@@ -1485,50 +1485,50 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
         if (timer >= 90) {
             arg0->state = 8;
             arg0->timer = 0;
-            func_8014ADB4(arg0->x, arg0->y - 20.0f, arg0->z, 0, 0x8075, 0, 2);
-            func_8014ADB4(arg0->x - 18.0f, arg0->y, arg0->z, 0, 0x8074, 12, 0);
+            itemObjSpawn(arg0->x, arg0->y - 20.0f, arg0->z, 0, 0x8075, 0, 2);
+            itemObjSpawn(arg0->x - 18.0f, arg0->y, arg0->z, 0, 0x8074, 12, 0);
             for (angle = 0x400; angle != 0xC80; angle += 0x88) {
                 rem = D_801FD168(arg0->x + 5.0f, arg0->y, arg0->z, 0.0f, 0.0f, 0.0f, 0, angle, 0, 32, 2, 0);
                 if (rem) {
-                    func_801FD260(rem, arg0);
+                    obj054AdoptChild(rem, arg0);
                 }
             }
-            func_800208C4(54);
-            func_800208C4(61);
+            sndPlayMusic(54);
+            sndPlayMusic(61);
         }
         break;
     }
     if (!(arg0->ticks % 4) && arg0->state != 11 && arg0->state != 7 && arg0->state != 8) {
         POINT(6);
-        func_80129FB8(pos.x + 4.5, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
+        fxSpawnParticle(pos.x + 4.5, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
             255, 0, 0, 255, 0, 0, 240, -10, 0.02f, 21, 0);
     }
     if (arg0->state == 9 || arg0->state == 13 || arg0->state == 14) {
         if (PLAYER->x <= arg0->x + 35.0f) {
             arg0->state = 18;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A10, 10);
+            motionModelBlendThenPlay(actor, D_80249A10, 10);
             SOUND(0x180);
         }
     }
-    hit = func_801FD68C(arg0);
+    hit = obj054CheckShotHit(arg0);
     if (hit && arg0->state != 7 && arg0->state != 8) {
         sndPlay(0x3A9);
         fxPoolSpawn(*(f32 *)(hit + 0x90), *(f32 *)(hit + 0x94), *(f32 *)(hit + 0x98), 0.0f, 0.0f, 0.0f, 17);
         if (--arg0->health == 0) {
             arg0->state = 7;
             arg0->timer = 0;
-            func_8015122C(actor, D_80249A40, 30);
+            motionModelBlendThenPlay(actor, D_80249A40, 30);
             SOUND(0x17D);
-            func_80133980(0xBE);
-            voice = func_8012C97C(0xF7, 3);
+            evtFlagSet(0xBE);
+            voice = kindGetAddr(0xF7, 3);
             arg0->handle = voice;
-            func_8013E5C4(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
+            mapViewRemoveMarker(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
         }
-        func_801FDB3C(hit);
+        playerShotRemove(hit);
     }
     if (arg0->state != 0 && arg0->state != 1) {
-        func_8015133C(actor, out);
+        motionModelGetPos(actor, out);
         arg0->x = out[0];
         arg0->y = out[1];
         arg0->z = out[2];
@@ -1550,13 +1550,13 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
     return 1;
 }
 #undef gobjCollectDobjs
-#undef func_80129FB8
+#undef fxSpawnParticle
 #undef ZBITS
 #undef PLAYER
 #undef POINT
 #undef SOUND
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80129FB8
 #undef D_80133A24
 #undef D_801BBCD0
@@ -1570,23 +1570,23 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
 #undef D_80249A34
 #undef D_80249A40
 #undef D_80249A4C
-#undef func_800208C4
-#undef func_80133980
-#undef func_8013A334
-#undef func_8013E570
-#undef func_8013E5C4
-#undef func_8014ADB4
-#undef func_8014B4A0
-#undef func_8015115C
-#undef func_8015122C
-#undef func_801512CC
-#undef func_8015133C
-#undef func_80151430
-#undef func_801517CC
+#undef sndPlayMusic
+#undef evtFlagSet
+#undef humanoidGetNodePos
+#undef mapViewAddMarker
+#undef mapViewRemoveMarker
+#undef itemObjSpawn
+#undef itemObjGetPos
+#undef motionModelPlay
+#undef motionModelBlendThenPlay
+#undef motionModelSetPos
+#undef motionModelGetPos
+#undef motionModelSetRotY
+#undef motionModelIsValid
 #undef func_801C2F0C
 #undef func_801C3B10
 #undef func_801C3B2C
-#undef func_801FD260
+#undef obj054AdoptChild
 #undef obj112Choose_Inner
 #undef obj112Choose_Outer
 #undef obj054Kind08Step_StructInner
@@ -1594,7 +1594,7 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
 #undef obj054Kind08Step_StructOuter
 #undef a04SoundPlayByCameraDist
 #define D_80006214 D_80006214__obj054Kind08Step
-#define D_8008DA88 D_8008DA88__obj054Kind08Step
+#define gProcDobjs gProcDobjs__obj054Kind08Step
 #define D_80129FB8 D_80129FB8__obj054Kind08Step
 #define D_80133A24 D_80133A24__obj054Kind08Step
 #define D_801BBCD0 D_801BBCD0__obj054Kind08Step
@@ -1609,26 +1609,26 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
 #define D_80249A40 D_80249A40__obj054Kind08Step
 #define D_80249A4C D_80249A4C__obj054Kind08Step
 #define PLAYER ((obj054Kind08Step_StructInner *)D_801BBCD0->unk2C)
-#define POINT(n) gobjCollectDobjs((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
+#define POINT(n) gobjCollectDobjs((void *)actor); humanoidGetNodePos(&pos, gProcDobjs, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
 #define SOUND(n) a04SoundPlayByCameraDist(arg0->x, arg0->y, ZBITS(arg0->z), n)
 #define ZBITS(v) (*(s32 *)&(v))
-#define func_800208C4 func_800208C4__obj054Kind08Step
-#define func_80133980 func_80133980__obj054Kind08Step
-#define func_8013A334 func_8013A334__obj054Kind08Step
-#define func_8013E570 func_8013E570__obj054Kind08Step
-#define func_8013E5C4 func_8013E5C4__obj054Kind08Step
-#define func_8014ADB4 func_8014ADB4__obj054Kind08Step
-#define func_8014B4A0 func_8014B4A0__obj054Kind08Step
-#define func_8015115C func_8015115C__obj054Kind08Step
-#define func_8015122C func_8015122C__obj054Kind08Step
-#define func_801512CC func_801512CC__obj054Kind08Step
-#define func_8015133C func_8015133C__obj054Kind08Step
-#define func_80151430 func_80151430__obj054Kind08Step
-#define func_801517CC func_801517CC__obj054Kind08Step
+#define sndPlayMusic sndPlayMusic__obj054Kind08Step
+#define evtFlagSet evtFlagSet__obj054Kind08Step
+#define humanoidGetNodePos humanoidGetNodePos__obj054Kind08Step
+#define mapViewAddMarker mapViewAddMarker__obj054Kind08Step
+#define mapViewRemoveMarker mapViewRemoveMarker__obj054Kind08Step
+#define itemObjSpawn itemObjSpawn__obj054Kind08Step
+#define itemObjGetPos itemObjGetPos__obj054Kind08Step
+#define motionModelPlay motionModelPlay__obj054Kind08Step
+#define motionModelBlendThenPlay motionModelBlendThenPlay__obj054Kind08Step
+#define motionModelSetPos motionModelSetPos__obj054Kind08Step
+#define motionModelGetPos motionModelGetPos__obj054Kind08Step
+#define motionModelSetRotY motionModelSetRotY__obj054Kind08Step
+#define motionModelIsValid motionModelIsValid__obj054Kind08Step
 #define func_801C2F0C func_801C2F0C__obj054Kind08Step
 #define func_801C3B10 func_801C3B10__obj054Kind08Step
 #define func_801C3B2C func_801C3B2C__obj054Kind08Step
-#define func_801FD260 func_801FD260__obj054Kind08Step
+#define obj054AdoptChild obj054AdoptChild__obj054Kind08Step
 #define obj112Choose_Inner obj112Choose_Inner__obj054Kind08Step
 #define obj112Choose_Outer obj112Choose_Outer__obj054Kind08Step
 #define a04SoundPlayByCameraDist a04SoundPlayByCameraDist__obj054Kind08Step
@@ -1637,7 +1637,7 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
 #undef POINT
 #undef SOUND
 #undef D_80006214
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80129FB8
 #undef D_80133A24
 #undef D_801BBCD0
@@ -1651,23 +1651,23 @@ s32 obj054Kind08Step(obj054Kind08Step_StructObj *arg0, void **arg1)
 #undef D_80249A34
 #undef D_80249A40
 #undef D_80249A4C
-#undef func_800208C4
-#undef func_80133980
-#undef func_8013A334
-#undef func_8013E570
-#undef func_8013E5C4
-#undef func_8014ADB4
-#undef func_8014B4A0
-#undef func_8015115C
-#undef func_8015122C
-#undef func_801512CC
-#undef func_8015133C
-#undef func_80151430
-#undef func_801517CC
+#undef sndPlayMusic
+#undef evtFlagSet
+#undef humanoidGetNodePos
+#undef mapViewAddMarker
+#undef mapViewRemoveMarker
+#undef itemObjSpawn
+#undef itemObjGetPos
+#undef motionModelPlay
+#undef motionModelBlendThenPlay
+#undef motionModelSetPos
+#undef motionModelGetPos
+#undef motionModelSetRotY
+#undef motionModelIsValid
 #undef func_801C2F0C
 #undef func_801C3B10
 #undef func_801C3B2C
-#undef func_801FD260
+#undef obj054AdoptChild
 #undef obj112Choose_Inner
 #undef obj112Choose_Outer
 #undef a04SoundPlayByCameraDist
@@ -1714,20 +1714,20 @@ typedef struct obj054Kind09Start_G {
 } obj054Kind09Start_G;
 
 
-#define T ((obj054Kind09Start_B *)((obj054Kind09Start_G *)D_801BBBF0)->unkE0[0xB])
+#define T ((obj054Kind09Start_B *)((obj054Kind09Start_G *)gGameWork)->unkE0[0xB])
 #undef T
 #define D_80006214 D_80006214__obj054Kind09Start
-#define D_80164F40 D_80164F40__obj054Kind09Start
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj054Kind09Start
 #define obj110Init_Struct3 obj110Init_Struct3__obj054Kind09Start
 #define a04SoundPlayByCameraDist a04SoundPlayByCameraDist__obj054Kind09Start
-#define T ((obj054Kind09Start_B *)((obj054Kind09Start_G *)D_801BBBF0)->unkE0[0xB])
+#define T ((obj054Kind09Start_B *)((obj054Kind09Start_G *)gGameWork)->unkE0[0xB])
 typedef struct obj110Init_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
@@ -1773,37 +1773,37 @@ typedef struct obj054Kind09Start_StructG {
     u8 **unkE0;
 } obj054Kind09Start_StructG;
 
-#define T ((obj054Kind09Start_StructB *)((obj054Kind09Start_StructG *)D_801BBBF0)->unkE0[0xB])
+#define T ((obj054Kind09Start_StructB *)((obj054Kind09Start_StructG *)gGameWork)->unkE0[0xB])
 void obj054Kind09Start(obj054Kind09Start_StructObj *arg0, obj054Kind09Start_StructModel **arg1) {
     obj110Init_Struct3 sp30;
     f32 dx;
     f32 dz;
     f32 sp24;
     f32 k;
-    sp30 = D_80164F40;
+    sp30 = gSdataModelDobjDesc;
     sp30.unk4 = 0x80000900;
     dobjCreate(arg0, &sp30);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xD1, 0);
+    objSetDobjKindModel(arg0, 0, 0xD1, 0);
     (*arg1)->unk30->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     (*arg1)->unk30->unk20 = 0.00999999978f;
     k = (*arg1)->unk30->unk20;
     (*arg1)->unk30->unk1C = k;
     (*arg1)->unk30->unk18 = k;
-    (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*arg1)->unk30->unk4C = gGameWork[0xF32];
+    (*arg1)->unk30->unk4D = gGameWork[0xF33];
+    (*arg1)->unk30->unk4E = gGameWork[0xF34];
+    (*arg1)->unk30->unk4F = gGameWork[0xF35];
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    arg0->unkA2 = func_8001EF38(T->unk4 - arg0->unk94, T->unkC - arg0->unk9C);
+    arg0->unkA2 = mathAtan2Tbl13(T->unk4 - arg0->unk94, T->unkC - arg0->unk9C);
     dx = T->unk4 - arg0->unk94;
     dz = T->unkC - arg0->unk9C;
     sp24 = func_8002FC20(dx * dx + dz * dz) * 0.01875 * 0.9;
-    arg0->unk40 = func_8001EAD0(arg0->unkA2) * sp24;
-    arg0->unk48 = func_8001EB64(arg0->unkA2) * sp24;
+    arg0->unk40 = mathSinTbl13(arg0->unkA2) * sp24;
+    arg0->unk48 = mathCosTbl13(arg0->unkA2) * sp24;
     arg0->unk92 = 0;
     arg0->unk44 = 4.0f;
     a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x316);
@@ -1811,10 +1811,10 @@ void obj054Kind09Start(obj054Kind09Start_StructObj *arg0, obj054Kind09Start_Stru
 #undef T
 #undef gobjCollectDobjs
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef obj110Init_Struct3
 #undef a04SoundPlayByCameraDist
-#define T ((obj054Kind09Start_B *)((obj054Kind09Start_G *)D_801BBBF0)->unkE0[0xB])
+#define T ((obj054Kind09Start_B *)((obj054Kind09Start_G *)gGameWork)->unkE0[0xB])
 
 
 typedef struct obj054Kind09Step_Struct2 {
@@ -1846,19 +1846,19 @@ s32 obj054Kind09Step(obj054Kind08Start_Struct *arg0, obj054Kind09Step_Struct1 **
     }
     if (arg0->unk98 < -20.0f) {
         fxPoolSpawn(arg0->unk94, -20.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x17);
-        func_801FD644(arg0->unk94, -20.0f, arg0->unk9C, 12.0f, 0x800, 1.0f, 1.0f, func_801FD780(arg0->pad5) * 80.0f);
+        obj054HitPlayer(arg0->unk94, -20.0f, arg0->unk9C, 12.0f, 0x800, 1.0f, 1.0f, obj054DamageForLevel(arg0->pad5) * 80.0f);
         a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x317);
         return 0;
     }
     fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x16);
-    sp34 = func_801FD68C(arg0);
+    sp34 = obj054CheckShotHit(arg0);
     if (sp34 != 0) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x1E);
         a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x3C8);
-        func_801FDB3C(sp34);
+        playerShotRemove(sp34);
         return 0;
     }
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 2.0f, 0x800, 1.0f, 1.0f, func_801FD780(arg0->pad5) * 80.0f) != 0) {
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 2.0f, 0x800, 1.0f, 1.0f, obj054DamageForLevel(arg0->pad5) * 80.0f) != 0) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x17);
         a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x317);
         return 0;
@@ -1866,7 +1866,7 @@ s32 obj054Kind09Step(obj054Kind08Start_Struct *arg0, obj054Kind09Step_Struct1 **
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk10 = (s16)-func_8001EF38(arg0->unk44, arg0->unk40) & 0x1FFF;
+    (*arg1)->unk30->unk10 = (s16)-mathAtan2Tbl13(arg0->unk44, arg0->unk40) & 0x1FFF;
     (*arg1)->unk30->unk12 = 0x800;
     (*arg1)->unk30->unk14 = 0;
     return 1;
@@ -1921,7 +1921,7 @@ typedef struct obj054Kind10Start_StructD {
 } obj054Kind10Start_StructD;
 
 #define D_80006214 D_80006214__obj054Kind10Start
-#define D_80164F40 D_80164F40__obj054Kind10Start
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj054Kind10Start
 #define obj110Init_Struct3 obj110Init_Struct3__obj054Kind10Start
 #define obj054Kind10Start_StructA obj054Kind10Start_StructA__obj054Kind10Start
 #define obj054Kind10Start_StructB obj054Kind10Start_StructB__obj054Kind10Start
@@ -1934,7 +1934,7 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
@@ -1988,11 +1988,11 @@ typedef struct obj054Kind10Start_StructD {
 void obj054Kind10Start(obj054Kind10Start_StructD *arg0, obj054Kind10Start_StructC **arg1) {
     obj110Init_Struct3 sp20[2];
 
-    sp20[1] = D_80164F40;
+    sp20[1] = gSdataModelDobjDesc;
     sp20[1].unk4 = 0x80000300;
     dobjCreate(arg0, &sp20[1]);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCF, 7);
+    objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;
     (*arg1)->unk30->unk1C = 0.0199999996f;
@@ -2009,14 +2009,14 @@ void obj054Kind10Start(obj054Kind10Start_StructD *arg0, obj054Kind10Start_Struct
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
     (*arg1)->unk30->unk12 = arg0->unkA2;
-    arg0->unk40 = func_8001EAD0((s16)arg0->unkA2) * 14.0f;
-    arg0->unk48 = func_8001EB64((s16)arg0->unkA2) * 14.0f;
+    arg0->unk40 = mathSinTbl13((s16)arg0->unkA2) * 14.0f;
+    arg0->unk48 = mathCosTbl13((s16)arg0->unkA2) * 14.0f;
     arg0->unk44 = 0.0f;
     a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x314);
 }
 #undef gobjCollectDobjs
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef obj110Init_Struct3
 #undef obj054Kind10Start_StructA
 #undef obj054Kind10Start_StructB
@@ -2052,8 +2052,8 @@ s32 obj054Kind10Step(obj054Kind10Step_Obj *arg0, obj054Kind10Step_StructA **arg1
     if (D_801BBCD0->unk2C->unk4 + 60.0f <= arg0->unk94) {
         return 0;
     }
-    func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, arg0->unkA2, 0, 0xB, 0, 0);
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.1f, 0x800, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 70.0f))) {
+    obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, arg0->unkA2, 0, 0xB, 0, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 0.1f, 0x800, 1.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * 70.0f))) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 1);
         return 0;
     }
@@ -2074,7 +2074,7 @@ typedef struct { u8 pad[0x30]; obj054Kind11Start_Inner *p; } obj054Kind11Start_O
 typedef struct { u8 pad[0x94]; f32 f94; f32 f98; f32 f9C; u8 padA0[2]; u16 uA2; } obj054Kind11Start_Arg;
 
 #define D_80006214 D_80006214__obj054Kind11Start
-#define D_80164F40 D_80164F40__obj054Kind11Start
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj054Kind11Start
 #define obj110Init_Struct3 obj110Init_Struct3__obj054Kind11Start
 #define obj054Kind11Start_Arg obj054Kind11Start_Arg__obj054Kind11Start
 #define obj054Kind11Start_Inner obj054Kind11Start_Inner__obj054Kind11Start
@@ -2085,7 +2085,7 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
 
@@ -2102,11 +2102,11 @@ typedef struct { u8 pad0[0x10]; obj110Init_Struct3 s; } obj054Kind11Start_Frame;
 
 void obj054Kind11Start(obj054Kind11Start_Arg *arg0, obj054Kind11Start_Outer **arg1) {
     obj054Kind11Start_Frame sp;
-    sp.s = D_80164F40;
+    sp.s = gSdataModelDobjDesc;
     sp.s.unk4 = 0x80000600;
     dobjCreate(arg0, &sp.s);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCF, 7);
+    objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->p->u24 |= 0x300;
     (*arg1)->p->u30 = (s32)D_80249A58 | 0x40000000;
     (*arg1)->p->f1C = 0.0199999996f;
@@ -2126,7 +2126,7 @@ void obj054Kind11Start(obj054Kind11Start_Arg *arg0, obj054Kind11Start_Outer **ar
 }
 #undef gobjCollectDobjs
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef obj110Init_Struct3
 #undef obj054Kind11Start_Arg
 #undef obj054Kind11Start_Inner
@@ -2182,7 +2182,7 @@ struct obj112Choose_Outer {
 };
 extern struct obj112Choose_Outer *D_801BBCD0;
 extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-#define func_80129FB8 D_80129FB8
+#define fxSpawnParticle D_80129FB8
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 
 typedef struct obj054Kind12Step_Struct {
@@ -2197,13 +2197,13 @@ typedef struct obj054Kind12Step_Struct {
 } obj054Kind12Step_Struct;
 
 #undef D_801BBCD0
-#undef func_80129FB8
+#undef fxSpawnParticle
 #undef obj112Choose_Inner
 #undef obj112Choose_Outer
 #undef obj054Kind12Step_Struct
 #undef a04SoundPlayByCameraDist
 #define D_801BBCD0 D_801BBCD0__obj054Kind12Step_37ac32da
-#define func_80129FB8 func_80129FB8__obj054Kind12Step_37ac32da
+#define fxSpawnParticle fxSpawnParticle__obj054Kind12Step_37ac32da
 #define obj112Choose_Inner obj112Choose_Inner__obj054Kind12Step_37ac32da
 #define obj112Choose_Outer obj112Choose_Outer__obj054Kind12Step_37ac32da
 #define obj054Kind12Step_Struct obj054Kind12Step_Struct__obj054Kind12Step_37ac32da
@@ -2217,7 +2217,7 @@ struct obj112Choose_Outer {
     struct obj112Choose_Inner *unk2C;
 };
 extern struct obj112Choose_Outer *D_801BBCD0;
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 
 
@@ -2249,8 +2249,8 @@ s32 obj054Kind12Step(obj054Kind12Step_Struct *arg0, s32 arg1) {
         return 0;
     }
     rnd = randInt(0x32);
-    func_80129FB8(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) randInt(0x1E) / 1000.0) + 0.26), 8, 0);
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 9.0f, 0x800, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * 120.0f)) != 0) {
+    fxSpawnParticle(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) randInt(0x1E) / 1000.0) + 0.26), 8, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 9.0f, 0x800, 1.0f, 1.0f, (u32) (obj054DamageForLevel(arg0->unk91) * 120.0f)) != 0) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 7);
         a04SoundPlayByCameraDist(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x3E2);
         DPRINT((hit));
@@ -2261,18 +2261,18 @@ s32 obj054Kind12Step(obj054Kind12Step_Struct *arg0, s32 arg1) {
 }
 #undef DPRINT
 #undef D_801BBCD0
-#undef func_80129FB8
+#undef fxSpawnParticle
 #undef obj112Choose_Inner
 #undef obj112Choose_Outer
 #undef obj054Kind12Step_Struct
 #undef a04SoundPlayByCameraDist
 #define D_801BBCD0 D_801BBCD0__obj054Kind12Step
-#define func_80129FB8 D_80129FB8
+#define fxSpawnParticle D_80129FB8
 #define obj112Choose_Inner obj112Choose_Inner__obj054Kind12Step
 #define obj112Choose_Outer obj112Choose_Outer__obj054Kind12Step
 #define obj054Kind12Step_Struct obj054Kind12Step_Struct__obj054Kind12Step
 #define a04SoundPlayByCameraDist a04SoundPlayByCameraDist__obj054Kind12Step
-#undef func_80129FB8
+#undef fxSpawnParticle
 #undef D_80129FB8
 #undef D_801BBCD0
 #undef obj112Choose_Inner
@@ -2314,7 +2314,7 @@ typedef struct obj054Kind13Start_StructP {
 } obj054Kind13Start_StructP;
 
 #define D_80006214 D_80006214__obj054Kind13Start
-#define D_80164F40 D_80164F40__obj054Kind13Start
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj054Kind13Start
 #define obj110Init_Struct3 obj110Init_Struct3__obj054Kind13Start
 #define obj054Kind13Start_StructA obj054Kind13Start_StructA__obj054Kind13Start
 #define obj054Kind13Start_StructB obj054Kind13Start_StructB__obj054Kind13Start
@@ -2326,7 +2326,7 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
@@ -2371,12 +2371,12 @@ void obj054Kind13Start(obj054Kind13Start_StructP *arg0, obj054Kind13Start_Struct
     obj110Init_Struct3 sp;
     f32 k;
     obj054Kind13Start_StructColor color;
-    sp = D_80164F40;
+    sp = gSdataModelDobjDesc;
     sp.unk4 = 0x80000600;
     dobjCreate(arg0, &sp);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 0);
-    func_8012D918(arg0, 0x4B7, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 0);
+    dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     k = 0.0299999993f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;
@@ -2399,7 +2399,7 @@ void obj054Kind13Start(obj054Kind13Start_StructP *arg0, obj054Kind13Start_Struct
 }
 #undef gobjCollectDobjs
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef obj110Init_Struct3
 #undef obj054Kind13Start_StructA
 #undef obj054Kind13Start_StructB
@@ -2437,15 +2437,15 @@ s32 obj054Kind13Step(obj054Kind13Step_Obj *arg0, obj054Kind13Step_Struct1 **arg1
     if (D_801BBCD0->unk2C->unk4 + 50.0f <= arg0->unk94) {
         return 0;
     }
-    if (func_8010843C(arg0->unk94 - arg0->unk40, arg0->unk98 - arg0->unk44, arg0->unk9C - arg0->unk48, arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.200000003f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0xA0, -2, 0.0500000007f, 9, 0);
+    if (colLineTest(arg0->unk94 - arg0->unk40, arg0->unk98 - arg0->unk44, arg0->unk9C - arg0->unk48, arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
+        fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.200000003f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0xA0, -2, 0.0500000007f, 9, 0);
         return 0;
     }
     if (arg0->unk3C++ >= 0x258) {
         return 0;
     }
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.45f, 0x800, 2.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 60.0f)) != 0) {
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 0.45f, 0x800, 2.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * 60.0f)) != 0) {
+        fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
         return 0;
     }
     (*arg1)->unk30->unk4 = arg0->unk94;
@@ -2478,7 +2478,7 @@ typedef struct obj054Kind14Start_StructOuter {
 
 
 #define D_80006214 D_80006214__obj054Kind14Start
-#define D_80164F40 D_80164F40__obj054Kind14Start
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj054Kind14Start
 #define obj110Init_Struct3 obj110Init_Struct3__obj054Kind14Start
 #define obj054Kind08Start_Struct obj054Kind08Start_Struct__obj054Kind14Start
 #define obj054Kind14Start_StructInner obj054Kind14Start_StructInner__obj054Kind14Start
@@ -2490,7 +2490,7 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern s32 D_80006214(void *);
 #define gobjCollectDobjs D_80006214
 typedef struct obj054Kind08Start_Struct {
@@ -2558,12 +2558,12 @@ void obj054Kind14Start(obj054Kind08Start_Struct *arg0, obj054Kind14Start_StructO
     obj054Kind14Start_StructInner *temp_v0;
     f32 scale;
 
-    sp30.args = D_80164F40;
+    sp30.args = gSdataModelDobjDesc;
     sp30.args.unk4 = 0x80000600;
     dobjCreate(arg0, &sp30.args);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 0);
-    func_8012D918(arg0, 0x4B7, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 0);
+    dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     scale = 0.180000007f;
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk24 |= 0x60300;
@@ -2580,7 +2580,7 @@ void obj054Kind14Start(obj054Kind08Start_Struct *arg0, obj054Kind14Start_StructO
 }
 #undef gobjCollectDobjs
 #undef D_80006214
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef obj110Init_Struct3
 #undef obj054Kind08Start_Struct
 #undef obj054Kind14Start_StructInner
@@ -2644,7 +2644,7 @@ s32 obj054Kind14Step(obj054Kind14Step_StructA *arg0, obj054Kind14Step_StructB **
 
     fv1 = arg0->unk9C;
     arg0->unk40 = arg0->unk40 + 0.35;
-    fa0 = ((obj054Kind14Step_StructG *)D_801BBBF0)->unkE0->unk2C->unkC;
+    fa0 = ((obj054Kind14Step_StructG *)gGameWork)->unkE0->unk2C->unkC;
     if (fv1 < fa0 && arg0->unk48 < 0.8) {
         arg0->unk48 = arg0->unk48 + 0.08;
     } else if (fa0 < fv1) {
@@ -2658,24 +2658,24 @@ s32 obj054Kind14Step(obj054Kind14Step_StructA *arg0, obj054Kind14Step_StructB **
             (*arg1)->unk30->unk4B = 0xFF;
         }
     }
-    if (((obj054Kind14Step_StructG *)D_801BBBF0)->unkE0->unk2C->unk4 + 50.0f <= arg0->unk94) {
+    if (((obj054Kind14Step_StructG *)gGameWork)->unkE0->unk2C->unk4 + 50.0f <= arg0->unk94) {
         return 0;
     }
     y = arg0->unk98;
     z = arg0->unk9C;
-    if (func_8010843C(arg0->unk94 - arg0->unk40, y + 5.0f - arg0->unk44, z - arg0->unk48, arg0->unk94, y, z) != 0) {
-        func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.6f, 0x800, 5.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 60.0f));
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
+    if (colLineTest(arg0->unk94 - arg0->unk40, y + 5.0f - arg0->unk44, z - arg0->unk48, arg0->unk94, y, z) != 0) {
+        obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 0.6f, 0x800, 5.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * 60.0f));
+        fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
         return 0;
     }
     if (arg0->unk3C++ >= 0x258) {
         return 0;
     }
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 5.5f, 0x800, 2.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 100.0f)) != 0) {
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 5.5f, 0x800, 2.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * 100.0f)) != 0) {
+        fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
         return 0;
     }
-    t = func_8001EB64(arg0->unk92) * 0.25 + 0.75;
+    t = mathCosTbl13(arg0->unk92) * 0.25 + 0.75;
     arg0->unk92 = (s16)((s16)(arg0->unk92 + 0x400) & 0x1FFF);
     (*arg1)->unk30->unk48 = 0xFF;
     (*arg1)->unk30->unk49 = 0xFF;
@@ -2710,7 +2710,7 @@ void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3) {
     s32 value;
 
     p = D_801BBCD8->inner;
-    value = (s32)(255.0f - func_8012FFDC(arg0, arg1, *(f32 *)&arg2, p->x, p->y, p->z) * 0.318749994f);
+    value = (s32)(255.0f - mathDist3(arg0, arg1, *(f32 *)&arg2, p->x, p->y, p->z) * 0.318749994f);
     if (value > 0) {
         sndPlayVol((u16)arg3, value & 0xFF);
     }

@@ -10,8 +10,8 @@ typedef struct battleMgrWaitStepD_Struct {
 } battleMgrWaitStepD_Struct;
 
 extern void gobjSetMidProc(void *obj, void *fn);
-extern void func_80020744(s32);
-extern s32 func_80126E88(s32);
+extern void sndPlay2(s32);
+extern s32 fileRelease(s32);
 extern s8 D_801BCC21;
 extern void battleMgrStepEnd();
 
@@ -22,8 +22,8 @@ void battleMgrWaitStepD(battleMgrWaitStepD_Struct *arg0, s32 arg1) {
         arg0->unkB0 = arg0->unkB0 - 1;
         if (arg0->unkB0 < 0) {
             arg0->unkB0 = 0x1E;
-            func_80020744(7);
-            func_80126E88(0x125);
+            sndPlay2(7);
+            fileRelease(0x125);
             D_801BCC21 = 0xE;
             gobjSetMidProc(temp, battleMgrStepEnd);
         }

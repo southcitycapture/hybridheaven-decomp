@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 gItemTable[];
 extern u8 D_80181ABD[];
-extern u8 D_801BBBF0[];
-extern s32 func_8001B204(s32, s32, s32, void *);
+extern u8 gGameWork[];
+extern s32 msgPrintf(s32, s32, s32, void *);
 extern u8 itemGetCount(u8, s32);
 void msgClearLinesFrom(u8 arg0);
 typedef struct itemMenuSlotHasItem_Struct {
@@ -46,24 +46,24 @@ typedef struct itemMenuShowInfo_Struct {
 void itemMenuShowInfo(itemMenuShowInfo_Struct *arg0) {
     s32 v;
     u8 sp2B;
-extern s32 func_8001B204();
+extern s32 msgPrintf();
 
     v = (s32)arg0->unk98;
-    if (v == (s32)D_801BBBF0 + 0x44C) {
+    if (v == (s32)gGameWork + 0x44C) {
         v = 0;
     } else {
         v = 1;
     }
     sp2B = itemGetCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], v & 0xFF);
     if (sp2B != 0 && itemMenuSlotHasItem((itemMenuSlotHasItem_Struct *)arg0) != 0) {
-        func_8001B204(3, 0xA2, 0x94, D_8018F9C0, 0, itemGetName(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
-        func_8001B204(4, 0xFA, 0xA3, D_8018F9C8, 0);
-        func_8001B204(5, 0x104, 0xA3, D_8018F9CC, 1, sp2B);
+        msgPrintf(3, 0xA2, 0x94, D_8018F9C0, 0, itemGetName(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
+        msgPrintf(4, 0xFA, 0xA3, D_8018F9C8, 0);
+        msgPrintf(5, 0x104, 0xA3, D_8018F9CC, 1, sp2B);
         if ((gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6] & (v = 0, arg0->unk92)) && itemMenuCanUse((itemMenuCanUse_Struct *)arg0) != 0) {
-            func_8001B204(6, 0xEB, 0xB9, D_8018F9D4, 0, 0);
+            msgPrintf(6, 0xEB, 0xB9, D_8018F9D4, 0, 0);
             return;
         }
-        func_8001B204(6, 0xCF, 0xB9, D_8018F9E0, 0, 1);
+        msgPrintf(6, 0xCF, 0xB9, D_8018F9E0, 0, 1);
         return;
     }
     msgClearLinesFrom(3);

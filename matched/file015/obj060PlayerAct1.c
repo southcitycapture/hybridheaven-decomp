@@ -26,14 +26,14 @@ struct obj060PlayerAct1_StructCameraObj {
     u8 pad[0x2C];
     struct obj060PlayerAct1_StructCamera *p;
 };
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_801FBB20(void);
-extern void func_800208C4(s32);
+extern void hudHpShow(void);
+extern void sndPlayMusic(s32);
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_801C2F0C(u16, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern struct obj060PlayerAct1_StructA *D_801BBCD0;
 extern struct obj060PlayerAct1_StructA *D_801BBCD8;
 #define SUBJECT (((struct obj060PlayerAct1_StructCameraObj *)D_801BBCD0)->p)
@@ -45,18 +45,18 @@ void obj060PlayerAct1(void *arg0, s32 arg1) {
     s32 status;
     f32 sine;
 
-    sine = func_8001EAD0(SUBJECT->s12);
+    sine = mathSinTbl13(SUBJECT->s12);
     status = func_801C3DC8(arg0, (f32)((f64)SUBJECT->f4 - (f64)sine * 30.0), SUBJECT->f8 + 20.0f,
-                      (f32)((f64)SUBJECT->fC - (f64)func_8001EB64(SUBJECT->s12) * 30.0),
+                      (f32)((f64)SUBJECT->fC - (f64)mathCosTbl13(SUBJECT->s12) * 30.0),
                       SUBJECT->f4, SUBJECT->f8 + 17.0f, SUBJECT->fC, D_802592F8, 35.0f);
     if (status == 0) {
-        func_8011AAF4(D_8025922C__load_obj060PlayerAct1, 0x15E, arg0, 2, 1, 0.0f, CAMERA->f30, CAMERA->f34, CAMERA->f38, 0.0f, CAMERA->f3C, CAMERA->f40, CAMERA->f44, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025922C__load_obj060PlayerAct1, 0x15E, arg0, 2, 1, 0.0f, CAMERA->f30, CAMERA->f34, CAMERA->f38, 0.0f, CAMERA->f3C, CAMERA->f40, CAMERA->f44, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, 0);
-        func_801FBB20();
-        func_800208C4(0x26);
-        func_800208C4(0x27);
-        func_800208C4(0x28);
-        func_800208C4(0x29);
+        hudHpShow();
+        sndPlayMusic(0x26);
+        sndPlayMusic(0x27);
+        sndPlayMusic(0x28);
+        sndPlayMusic(0x29);
         gobjSetMidProc(arg0, obj060Idle);
     }
 }

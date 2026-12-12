@@ -2,7 +2,7 @@
 
 Progress as of 2026-12-12: **100.00% of the code** (15938 of 15938 functions, including duplicates).
 
-**27809 model runs, $10070.41 API-equivalent in total** (local and cloud). Of the **15765 functions now in C**, **292 were matched by AI workers** (≈ $34.488 per function, failures included), **41 were placed by propagation** (a match copied onto identical-shape code), 10 came from decomp-permuter and 15422 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27809 model runs, $10070.41 API-equivalent in total** (local and cloud). Of the **15765 functions now in C**, **33 were matched by AI workers** (≈ $305.164 per function, failures included), **20 were placed by propagation** (a match copied onto identical-shape code), 0 came from decomp-permuter and 15712 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|

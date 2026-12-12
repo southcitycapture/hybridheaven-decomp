@@ -7,7 +7,7 @@ struct cpuWhaleManAttackThink_G {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuWhaleManAttackThink_G D_801BBBF0;
+extern struct cpuWhaleManAttackThink_G gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -78,14 +78,14 @@ struct cpuWhaleManMove_StructPlayer {
 
 extern struct cpuWhaleManMove_StructInput D_801BBC8C[];
 extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern s32 battleAngleToOpponent(struct cpuWhaleManMove_StructObj *);
-extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
-extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
-extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
-extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleManMove_StructPlayer *);
+extern s32 battleCpuFacingOpponent(struct cpuWhaleManMove_StructObj *);
+extern void battleCpuStickSideways(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
+extern s32 battleCpuMashRWhenGrabbed(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
+extern void battleCpuPadHoldTechButtons(struct cpuWhaleManMove_StructInput *, struct cpuWhaleManMove_StructPlayer *);
 
 void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 {
@@ -100,8 +100,8 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
     s16 angleValue;
     s32 angleValue2;
 
-    index = D_801BBBF0.unkDC;
-    camera = (s16)(0x2800 - ((struct cpuWhaleManMove_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
+    index = gGameWork.unkDC;
+    camera = (s16)(0x2800 - ((struct cpuWhaleManMove_StructGlobal *)&gGameWork)->angle) & 0x1FFF;
     do {
         input = index == arg0->link->index ? D_801BBC8C : D_801BBCAC;
     } while (0);
@@ -111,17 +111,17 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
         player = (struct cpuWhaleManMove_StructPlayer *)D_801BC3D8;
     }
     opponent = index == arg0->link->index ? D_801BC3D8 : D_801BC03C;
-    if (arg0->phase == 1 && D_801BBBF0.unk1031 == 7) {
+    if (arg0->phase == 1 && gGameWork.unk1031 == 7) {
         arg0->phase = 2;
     }
     if (player->enabled != 0 && player->kind != 1) {
-        if ((s32)D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 15) {
+        if ((s32)gGameWork.unk1031 >= 7 && gGameWork.unk1031 != 15) {
             arg0->active = 0;
             arg0->state = 0;
         }
-        if (D_801BBBF0.unk1031 == 5 && (u16)player->mode == 0 &&
-            func_80229260(arg0, player, input, 10) == 0) {
-            distance = D_801BBBF0.unkB90;
+        if (gGameWork.unk1031 == 5 && (u16)player->mode == 0 &&
+            battleCpuMashRWhenGrabbed(arg0, player, input, 10) == 0) {
+            distance = gGameWork.unkB90;
             if ((distance < 15.0 || arg0->active == 1) && player->distance >= 100) {
                 if (arg0->active == 0) {
                     arg0->active = 1;
@@ -154,12 +154,12 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                             return;
                         }
                         if (player->distance >= 71) {
-                            func_802292D0(input, player);
+                            battleCpuPadHoldTechButtons(input, player);
                             arg0->phase = 1;
                             arg0->state = 2;
                             return;
                         }
-                        func_80228FD0(arg0, input, 4);
+                        battleCpuStickSideways(arg0, input, 4);
                         return;
                     }
                     if (arg0->state == 2) {
@@ -186,12 +186,12 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                         if (player->flag31 != 0 && player->flag28 == 0 && player->flag27 == 1) {
                             player->action = 3;
                             player->action2 = 0;
-                            x = (func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
-                            player->actionAngle = (s16)(func_8001EF38(x, (func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - camera) & 0x1FFF;
+                            x = (mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
+                            player->actionAngle = (s16)(mathAtan2Tbl13(x, (mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - camera) & 0x1FFF;
                         }
                     } else if (arg0->state == 4) {
                         if (player->distance >= 100) {
-                            if (func_80228D90(arg0) != 0) {
+                            if (battleCpuFacingOpponent(arg0) != 0) {
                                 player->submode = 0;
                                 input->buttons = 0x8000;
                                 arg0->phase = 0;
@@ -204,7 +204,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                             arg0->count++;
                             return;
                         }
-                        func_80228FD0(arg0, input, 4);
+                        battleCpuStickSideways(arg0, input, 4);
                     }
                 }
             } else {
@@ -215,7 +215,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                     player->submode = 0;
                 }
                 if (arg0->link->count != 0 && player->distance >= 100 &&
-                    func_80228D90(arg0) != 0 && D_801BBBF0.unkB90 < 35.0f && D_801BBBF0.unkB90 > 25.0f) {
+                    battleCpuFacingOpponent(arg0) != 0 && gGameWork.unkB90 < 35.0f && gGameWork.unkB90 > 25.0f) {
                     player->submode = 0;
                     input->buttons = 0x8000;
                     arg0->link->count--;
@@ -224,19 +224,19 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                 if (player->distance >= 100) {
                     angleValue = (s16)(battleAngleToOpponent(arg0) + camera) & 0x1FFF;
                     direction = angleValue;
-                    input->x = -func_8001EB64(angleValue) * 80.0f;
-                    input->y = func_8001EAD0(direction) * 80.0f;
-                } else if (D_801BBBF0.unkB90 < 25.0f && D_801BBBF0.unkB90 > 20.0f) {
+                    input->x = -mathCosTbl13(angleValue) * 80.0f;
+                    input->y = mathSinTbl13(direction) * 80.0f;
+                } else if (gGameWork.unkB90 < 25.0f && gGameWork.unkB90 > 20.0f) {
                     angleValue2 = (s16)(battleAngleToOpponent(arg0) + camera + 0x1000) & 0x1FFF;
                     direction = angleValue2;
-                    input->x = -func_8001EB64(angleValue2) * 80.0f;
-                    input->y = func_8001EAD0(direction) * 80.0f;
-                } else if (D_801BBBF0.unkB90 < 20.0f) {
+                    input->x = -mathCosTbl13(angleValue2) * 80.0f;
+                    input->y = mathSinTbl13(direction) * 80.0f;
+                } else if (gGameWork.unkB90 < 20.0f) {
                     direction = (s16)(battleAngleToOpponent(arg0) + camera) & 0x1FFF;
-                    input->x = -func_8001EB64(direction) * 80.0f;
-                    input->y = func_8001EAD0(direction) * 80.0f;
+                    input->x = -mathCosTbl13(direction) * 80.0f;
+                    input->y = mathSinTbl13(direction) * 80.0f;
                 } else {
-                    func_80228FD0(arg0, input, 8);
+                    battleCpuStickSideways(arg0, input, 8);
                 }
             }
         }

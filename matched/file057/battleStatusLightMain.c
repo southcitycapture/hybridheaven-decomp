@@ -62,13 +62,13 @@ typedef struct battleStatusLightMain_StructGlobal {
     s8 unkF26, unkF27, unkF28; u8 padF29[0x108]; u8 unk1031;
 } battleStatusLightMain_StructGlobal;
 typedef struct battleStatusLightMain_StructRun { u8 color; u8 start; } battleStatusLightMain_StructRun;
-extern battleStatusLightMain_StructGlobal D_801BBBF0;
-extern battleStatusLightMain_StructGlobal D_801BBBF0__a;
-extern battleStatusLightMain_StructGlobal D_801BBBF0__b;
-extern battleStatusLightMain_StructGlobal D_801BBBF0__c;
+extern battleStatusLightMain_StructGlobal gGameWork;
+extern battleStatusLightMain_StructGlobal gGameWork__a;
+extern battleStatusLightMain_StructGlobal gGameWork__b;
+extern battleStatusLightMain_StructGlobal gGameWork__c;
 extern battleStatusLightMain_StructState D_801BC03C;
 extern battleStatusLightMain_StructState D_801BC3D8;
-extern battleStatusLightMain_StructNode *D_8008DA88[];
+extern battleStatusLightMain_StructNode *gProcDobjs[];
 extern u8 D_8017B768[];
 extern u8 D_801E0CB8[];
 extern u8 D_803854D0[];
@@ -80,7 +80,7 @@ extern s8 D_801BCAE0__c[];
 extern u8 D_8038CCC1[];
 extern u8 D_801BCC21;
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern s32 gobjSetDobjLights(void *, u8, u8, u8);
 extern void lightSetAmbient(u8, u8, u8, s32);
 extern void lightSetColor(u8, u8, u8, u8);
@@ -100,20 +100,20 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
     u8 flags;
     u8 count;
 
-    if (arg0->unk2C == D_801BBBF0.unkDC) v = &D_801BC03C;
+    if (arg0->unk2C == gGameWork.unkDC) v = &D_801BC03C;
     else v = &D_801BC3D8;
     data = arg0->unk2C->unk5C;
     sp78 = arg0->unk2C->unk36;
-    if (D_801BBBF0.unk1031 == 0xF) return;
+    if (gGameWork.unk1031 == 0xF) return;
     arg0->unk31 = data->count;
     gobjCollectDobjs(arg0->unk2C);
-    battleModelBuildDrawOrder((battleModelBuildDrawOrder_Struct *)arg0->unk2C, (battleModelBuildDrawOrder_StructNode **)D_8008DA88);
+    battleModelBuildDrawOrder((battleModelBuildDrawOrder_Struct *)arg0->unk2C, (battleModelBuildDrawOrder_StructNode **)gProcDobjs);
     if (arg0->unk2C->unk24->unk2C->unk34 == (s32)D_801E0CB8 || arg0->unk2C->unk24->unk2C->unk34 == (s32)D_803854D0 || arg0->unk2C->unk24->unk2C->unk34 == (s32)D_80385508) {
         flags = D_8038CCE0[arg0->unk31 - 1];
         for (i = 1; i < arg0->unk31; i++) {
-            D_8008DA88[i]->unk2C->unk34 = 0;
+            gProcDobjs[i]->unk2C->unk34 = 0;
         }
-        D_8008DA88[flags]->unk2C->unk34 = (s32)D_8017B768 | 0x40000000;
+        gProcDobjs[flags]->unk2C->unk34 = (s32)D_8017B768 | 0x40000000;
         gobjCollectDobjs(arg0);
         return;
     }
@@ -126,7 +126,7 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
     arg0->unk3C = 0;
     if (v->unk396 != 0 || (v->unk30 << 3 >> 28) == 4) arg0->unk38 |= 1;
     if (v->unk9E != 0) arg0->unk38 |= 2;
-    if (D_801BBBF0.unk1C != 0) {
+    if (gGameWork.unk1C != 0) {
         if (v->unkA6 & 0x40) arg0->unk38 |= 4;
         if (v->unkA6 & 0x80) arg0->unk38 |= 8;
         if (v->unk2B8 < 0) arg0->unk3C |= 1;
@@ -140,13 +140,13 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
         for (i = 0; i < arg0->unk31; i++) {
             D_8038CCC0[i] = arg0->unk30;
         }
-        angle = (s16)(s32)(((f64)(u32)D_801BBBF0.unk30 / 47.0) * 8192.0) & 0x1FFF;
-        if (D_801BBBF0.unkDC == arg0->unk2C) angle += 0xAAA;
-        f = func_8001EAD0(angle);
+        angle = (s16)(s32)(((f64)(u32)gGameWork.unk30 / 47.0) * 8192.0) & 0x1FFF;
+        if (gGameWork.unkDC == arg0->unk2C) angle += 0xAAA;
+        f = mathSinTbl13(angle);
         flags = arg0->unk38;
-        r = r2 = D_801BBBF0.unkF20;
-        g = g2 = D_801BBBF0.unkF21;
-        b = b2 = D_801BBBF0.unkF22;
+        r = r2 = gGameWork.unkF20;
+        g = g2 = gGameWork.unkF21;
+        b = b2 = gGameWork.unkF22;
         if (flags & 1) {
             arg0->unk33 = 1;
             r2 = 0; r = 0; g2 = 0xC0; g = 0xC0; b2 = 0xC0; b = 0xC0;
@@ -165,25 +165,25 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
         arg0->unk3A = battleStatusLightBlend(g, g2, f);
         arg0->unk3B = battleStatusLightBlend(b, b2, f);
         lightSetAmbient(arg0->unk30, arg0->unk39, arg0->unk3A, arg0->unk3B);
-        lightSetColor(arg0->unk30, D_801BBBF0.unkF23, D_801BBBF0.unkF24, D_801BBBF0.unkF25);
-        if (D_801BBBF0.unkDC) { DPRINT((D_801BBBF0.unkDC)); }
-        lightSetDir(arg0->unk30, D_801BBBF0.unkF26, D_801BBBF0.unkF27, D_801BBBF0.unkF28);
+        lightSetColor(arg0->unk30, gGameWork.unkF23, gGameWork.unkF24, gGameWork.unkF25);
+        if (gGameWork.unkDC) { DPRINT((gGameWork.unkDC)); }
+        lightSetDir(arg0->unk30, gGameWork.unkF26, gGameWork.unkF27, gGameWork.unkF28);
     }
     if (arg0->unk3C != 0) {
         if (arg0->unk38 & 0x1F) {
             r2 = arg0->unk39; g2 = arg0->unk3A; b2 = arg0->unk3B;
         } else {
-            r2 = D_801BBBF0.unkF20; g2 = D_801BBBF0.unkF21; b2 = D_801BBBF0.unkF22;
+            r2 = gGameWork.unkF20; g2 = gGameWork.unkF21; b2 = gGameWork.unkF22;
         }
-        angle = (s16)(s32)(((f64)(u32)D_801BBBF0.unk30 / 47.0) * 8192.0) & 0x1FFF;
-        if (D_801BBBF0.unkDC == arg0->unk2C) angle += 0xAAA;
-        f = func_8001EAD0(angle);
+        angle = (s16)(s32)(((f64)(u32)gGameWork.unk30 / 47.0) * 8192.0) & 0x1FFF;
+        if (gGameWork.unkDC == arg0->unk2C) angle += 0xAAA;
+        f = mathSinTbl13(angle);
         arg0->unk3D = battleStatusLightBlend(0xFF, r2, f);
         arg0->unk3E = battleStatusLightBlend(0x40, g2, f);
         arg0->unk3F = battleStatusLightBlend(0x40, b2, f);
         lightSetAmbient(arg0->unk30 + 2, arg0->unk3D, arg0->unk3E, arg0->unk3F);
-        if (D_801BBBF0.unkF23) { DPRINT((D_801BBBF0.unkF23)); }
-        lightSetColor(arg0->unk30 + 2, D_801BBBF0__b.unkF23, D_801BBBF0__b.unkF24, D_801BBBF0__b.unkF25);
+        if (gGameWork.unkF23) { DPRINT((gGameWork.unkF23)); }
+        lightSetColor(arg0->unk30 + 2, gGameWork__b.unkF23, gGameWork__b.unkF24, gGameWork__b.unkF25);
         lightSetDir(arg0->unk30 + 2, D_801BCAE0__a[0x36], D_801BCAE0__b[0x37], D_801BCAE0__c[0x38]);
         if (arg0->unk3C & 1) {
             if (sp78 == 0x56 || sp78 == 0xF6 || sp78 == 0x5A || sp78 == 0x5B) sp74 = 3;
@@ -220,7 +220,7 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
     for (i = 0; i <= index; i++) {
         count = D_8038CCE0[runs[i].start];
         if (runs[i].color == 0xFF) {
-            D_8008DA88[count]->unk2C->unk34 = (s32)D_8017B768 | 0x40000000;
+            gProcDobjs[count]->unk2C->unk34 = (s32)D_8017B768 | 0x40000000;
         } else {
             gobjSetDobjLights(arg0->unk2C, runs[i].color, count, D_8038CCE0[arg0->unk31 - 1]);
         }
@@ -228,7 +228,7 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
     gobjCollectDobjs(arg0);
     arg0->unk34 = arg0->unk38;
     arg0->unk35 = arg0->unk39;
-    if (D_801BBBF0.unkDC) { DPRINT((D_801BBBF0.unkDC)); }
+    if (gGameWork.unkDC) { DPRINT((gGameWork.unkDC)); }
     arg0->unk36 = arg0->unk3A;
     arg0->unk37 = arg0->unk3B;
     flags = D_801BCC21;

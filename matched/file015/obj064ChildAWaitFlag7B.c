@@ -45,7 +45,7 @@ void obj064ChildAWaitFlag7B(obj064ChildAWaitFlag7B_Arg *arg0, obj064ChildAWaitFl
     (*arg1)->unk30->unk1C = (f32) (((f64) g->unk94) * k);
     (*arg1)->unk30->unk20 = (f32) (((f64) g->unk98) * k);
   }
-  if (func_80133A24(0x7B) != 0)
+  if (evtFlagTest(0x7B) != 0)
   {
     gobjDestroy(g);
   }

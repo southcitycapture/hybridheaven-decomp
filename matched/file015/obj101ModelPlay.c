@@ -2,31 +2,31 @@
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-struct func_8024EACC_Sub2 {
+struct obj064PlayerAct5B_Sub2 {
     u8 pad[0xC];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
 };
-struct func_8024EACC_Sub {
+struct obj064PlayerAct5B_Sub {
     u8 pad[0x2C];
-    struct func_8024EACC_Sub2 *unk2C;
+    struct obj064PlayerAct5B_Sub2 *unk2C;
 };
-struct func_8024EACC_Glob {
+struct obj064PlayerAct5B_Glob {
     u8 pad[0xE0];
-    struct func_8024EACC_Sub *unkE0;
+    struct obj064PlayerAct5B_Sub *unkE0;
 };
-extern struct func_8024EACC_Glob D_801BBBF0;
+extern struct obj064PlayerAct5B_Glob gGameWork;
 extern s32 D_8025A2FC;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8015115C(void *, void *);
+extern s32 motionModelPlay(void *, void *);
 typedef struct obj101StartBattle_StructObj {
     u8 pad[0x90];
     u16 unk90;
 } obj101StartBattle_StructObj;
 void obj101StartBattle(obj101StartBattle_StructObj *arg0, s32 arg1);
 
-extern s32 func_80126E88(s32);
+extern s32 fileRelease(s32);
 extern u8 D_80254B60[];
 extern const u8 D_80259FDC[];
 extern f64 D_8025A1E0;
@@ -50,10 +50,10 @@ struct obj101ModelPlay_Struct {
 extern u8 D_8025A1D8[];
 void obj101ModelPlay(struct obj101ModelPlay_Struct *arg0, s32 arg1) {
     s32 v = arg0->unk90++;
-#define g ((u8 *)&D_801BBBF0)
+#define g ((u8 *)&gGameWork)
 
     if (v == 0x48) {
-        func_8015115C(D_8025A2FC, D_80254B60);
+        motionModelPlay(D_8025A2FC, D_80254B60);
     }
     if (v < 0x4B) {
         g[0xF20] = (u32)((f64)(v * 0x65) / LIT_D + 16.0);
@@ -76,7 +76,7 @@ void obj101ModelPlay(struct obj101ModelPlay_Struct *arg0, s32 arg1) {
     }
     if (D_8011AAF4(D_80259FDC, 0x661, arg0, 0, 2, arg0->unk94, (-125.5999984741211f), (-120.9000015258789f), 450.0f, 4294967296.0f, (-151.5f), -116.0f, 450.0f, 0.0f, 35.0f, -1, -1) == 0) {
         arg0->unk90 = 0;
-        func_80126E88(0x85);
+        fileRelease(0x85);
         gobjSetMidProc(arg0, obj101StartBattle);
     }
 }

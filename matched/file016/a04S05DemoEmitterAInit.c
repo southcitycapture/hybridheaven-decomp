@@ -9,7 +9,7 @@ typedef struct a04S05DemoEmitterAInit_Arg0 {
 
 void a04S05DemoEmitterAInit(a04S05DemoEmitterAInit_Arg0 *arg0, s16 arg1)
 {
-  func_8001F74C(arg0);
+  gobjSetPausable(arg0);
   arg0->unk3C = 0;
   
   gobjSetMidProc(arg0, (void *) a04S05DemoEmitterARun);

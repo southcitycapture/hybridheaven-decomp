@@ -23,7 +23,7 @@ extern s32 demoGetMode(void);
 s32 contPakRumbleStart(u8);
 extern u8 gRumblePattern[];
 
-s32 func_801518D4(u8 arg0, u8 arg1, s32 arg2) {
+s32 rumblePlay(u8 arg0, u8 arg1, s32 arg2) {
     if (demoGetMode() == 2) {
         return 0;
     }

@@ -13,9 +13,9 @@ struct battleDownEvadeRoll_Obj {
 extern battleDownEvadeRoll_Struct3 D_80387AFC;
 extern battleDownEvadeRoll_Struct6 D_80387B08;
 extern void battleDownEvadeGetUp(struct battleDownEvadeRoll_Arg *arg0, s32 arg1);
-extern void func_802237B0(void *, s32);
-extern void func_80226710(void *, u16, f32);
-extern s32 func_80011140(s32, s32, battleDownEvadeRoll_Struct3, s32);
+extern void battleFighterSetCamFollow(void *, s32);
+extern void battlePlaySoundAtObj(void *, u16, f32);
+extern s32 motionBlendToAll(s32, s32, battleDownEvadeRoll_Struct3, s32);
 
 void battleDownEvadeRoll(struct battleDownEvadeRoll_Arg *arg0, s32 arg1) {
     s32 sp5C;
@@ -36,7 +36,7 @@ void battleDownEvadeRoll(struct battleDownEvadeRoll_Arg *arg0, s32 arg1) {
         struct { u8 g; u8 h; u8 f; } s2;
 #define sp2E s2.f
         sp2E = 0;
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         if (sp58->unk2D9 == 0) {
             sp2E = 1;
         }
@@ -46,9 +46,9 @@ void battleDownEvadeRoll(struct battleDownEvadeRoll_Arg *arg0, s32 arg1) {
         }
         sp4C.w[0] = sp34.w[sp2E][v];
     }
-    if (func_80011140(arg1, sp5C, sp4C, 3) != 0) {
+    if (motionBlendToAll(arg1, sp5C, sp4C, 3) != 0) {
         if ((arg0->unk36 == 0xF6) || (arg0->unk36 == 0xF4) || (arg0->unk36 == 0xF5)) {
-            func_80226710(arg0, 0x230, 1.0f);
+            battlePlaySoundAtObj(arg0, 0x230, 1.0f);
         }
         gobjSetMidProc((s32) arg0, (void *) battleDownEvadeGetUp);
     }

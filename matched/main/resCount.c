@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern u16 func_80017014(s32 arg0);
+extern u16 resGetFile(s32 arg0);
 
 /* GGA: resCount */
 s32 resCount(void)
@@ -10,7 +10,7 @@ s32 resCount(void)
   u32 bad;
   i = 0;
   bad = 0xFFFF;
-  ret = func_80017014(0);
+  ret = resGetFile(0);
   if (ret != 0)
   {
     while (1)
@@ -24,7 +24,7 @@ s32 resCount(void)
       {
         return 0xFF;
       }
-      ret = func_80017014(i);
+      ret = resGetFile(i);
       if ((ret == 0) || (i == 0x100))
       {
         break;

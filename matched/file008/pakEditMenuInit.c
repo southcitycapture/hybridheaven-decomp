@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void joySetRepeat(u32, s32, s32, s32);
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern void pakEditMenuDrawFrame(void);
 extern void pakDrawDirectory(s32, s32, void *);
 extern u8 D_80180B38[];
@@ -19,7 +19,7 @@ void pakEditMenuInit(void) {
     D_801BEBFF = 0;
     D_801BEBD8[4] = 3;
     D_801BEBD8[12] = 4;
-    func_800179B0(D_80180B38);
+    msgStart(D_80180B38);
     pakDrawDirectory(0, 0xFF, D_801BEBDC);
     pakDrawDirectory(1, 0xFF, D_801BEBDC);
     pakEditMenuDrawFrame();

@@ -25,7 +25,7 @@ typedef struct demo20LightFlash_StructG {
     /* 0x20 */ demo20LightFlash_StructA *p20;
 } demo20LightFlash_StructG;
 
-extern demo20LightFlash_StructG D_8008DA88;
+extern demo20LightFlash_StructG gProcDobjs;
 extern u8 func_8038D8B8[];
 extern s32 D_80006214(s32);
 
@@ -99,16 +99,16 @@ s32 demo20LightFlash() {
         switch (sw) {
         case 0:
         D_801EA630 = 0;
-        D_8008DA88.p20->b22 = 0;
+        gProcDobjs.p20->b22 = 0;
         break;
         case 1:
         case 2:
         f3 = (f32)D_801EA630 / 50.0f;
-        if (D_8008DA88.p20->p30 != NULL) {
-            D_8008DA88.p20->p30->f8 = LERP(30.0f, 0.0f, f3);
+        if (gProcDobjs.p20->p30 != NULL) {
+            gProcDobjs.p20->p30->f8 = LERP(30.0f, 0.0f, f3);
         }
         D_801EA630++;
-        D_8008DA88.p20->b22 = 1;
+        gProcDobjs.p20->b22 = 1;
         break;
         }
     }

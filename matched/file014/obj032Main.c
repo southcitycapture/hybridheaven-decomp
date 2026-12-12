@@ -1,12 +1,12 @@
 #include "context.h"
 
-extern s32 func_8012A564(void *, f32);
-extern s32 func_801268F4(s32);
+extern s32 objPlayerWithinXZ(void *, f32);
+extern s32 camRequestOperation1(s32);
 extern void obj032CamMove();
 
 void obj032Main(s32 arg0, s32 arg1) {
-    if (func_8012A564(arg0, 1.4e+02f) != 0) {
-        func_801268F4(0);
+    if (objPlayerWithinXZ(arg0, 1.4e+02f) != 0) {
+        camRequestOperation1(0);
         gobjSetMidProc((void *) arg0, (void *) obj032CamMove);
     }
 }

@@ -20,10 +20,10 @@ struct obj097PlayerScriptWait_StructBBBF0 {
     s32 unkEFC;
 };
 
-extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
-extern s32 func_80010550();
+extern u16 motionBlendToAll(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
+extern s32 motionPlay();
 extern void func_801C4A5C(void *, s32);
-extern void func_801E5010(void *, s32);
+extern void playerMoveMain(void *, s32);
 extern obj097PlayerScriptWait_StructCBC D_80249CBC;
 extern s32 D_8024F518;
 
@@ -37,18 +37,18 @@ void obj097PlayerScriptWait(void *arg0, s32 arg1) {
 
     sp24 = ((obj097PlayerScriptWait_Arg0 *)arg0)->unk5C;
     if (D_8024F518 == 0xD) {
-        func_80011140(arg1, sp24, D_80249CBC, 0xA);
+        motionBlendToAll(arg1, sp24, D_80249CBC, 0xA);
         if (*(s32 *)(sp24 + 0x1C) == 0x1680041) {
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unk39C = D_80249CB8;
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unk18E = 4;
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unk190 = 0;
-            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkDC + 0x2C) = 0x3E0;
-            ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkEF0 = 0x80;
-            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkDC + 0x54) = ((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkEFC;
-            func_801C4A5C(((struct obj097PlayerScriptWait_StructBBBF0 *)&D_801BBBF0)->unkDC, 0);
-            gobjSetMidProc(arg0, func_801E5010);
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unk39C = D_80249CB8;
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unk18E = 4;
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unk190 = 0;
+            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkDC + 0x2C) = 0x3E0;
+            ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkEF0 = 0x80;
+            *(s32 *)(((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkDC + 0x54) = ((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkEFC;
+            func_801C4A5C(((struct obj097PlayerScriptWait_StructBBBF0 *)&gGameWork)->unkDC, 0);
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     } else {
-        func_80010550(arg1, sp24);
+        motionPlay(arg1, sp24);
     }
 }

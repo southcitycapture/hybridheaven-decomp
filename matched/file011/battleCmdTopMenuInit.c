@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 D_8024086C;
 extern s32 D_80240870;
 extern void (*D_80216D10[])(void *, s32);
@@ -48,7 +48,7 @@ typedef struct battleCmdGreyUnavailableLabels_Struct1 {
 void battleCmdGreyUnavailableLabels(battleCmdGreyUnavailableLabels_Struct *arg0, battleCmdGreyUnavailableLabels_Struct1 *arg1);
 
 extern void battleCmdTopMenu();
-extern s8 func_802242D0(s32);
+extern s8 battleFighterFacingOpponent(s32);
 
 void battleCmdTopMenuInit(battleCmdTopMenuInit_Struct__battleCmdWaitRequest *arg0, s32 *arg1) {
     s8 sp5F;
@@ -59,12 +59,12 @@ void battleCmdTopMenuInit(battleCmdTopMenuInit_Struct__battleCmdWaitRequest *arg
 
     sp5F = 0;
     battleCmdEnableAllEntries();
-    if (D_801BBBF0[0x1030] == 0) {
-        id = *(s32 *)&D_801BBBF0[0xDC];
+    if (gGameWork[0x1030] == 0) {
+        id = *(s32 *)&gGameWork[0xDC];
     } else {
-        id = *(s32 *)&D_801BBBF0[0xEC];
+        id = *(s32 *)&gGameWork[0xEC];
     }
-    arg0->unkA8 = func_802242D0(id);
+    arg0->unkA8 = battleFighterFacingOpponent(id);
     arg0->unkA9 = battleCmdAvailability((struct battleCmdTopMenuInit_Struct *)arg0);
     dobjCreateSprite((s32)arg0, &sp5F, 0xE6, 0x85, 0x72, 0x20, 0x20, 0x20, 0, 0xFF, 0x220, 0x15);
     dobjCreateSprite((s32)arg0, &sp5F, 0x66, 0x9C, 0x72, 0x20, 0x20, 0, 0, 0xFF, 0x220, 0x15);

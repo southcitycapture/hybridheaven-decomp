@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_80006214(void *);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF90[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
@@ -28,12 +28,12 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D918(void *, s32, s32, s32, s32);
-extern s32 func_80133A24(u16);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
+extern s32 evtFlagTest(u16);
 struct a05DemoWaitBattle_Struct {
     u8 pad[0x3C];
     s16 unk3C;
@@ -82,7 +82,7 @@ typedef struct func_802408F0_Struct4 {
 void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     func_802408F0_Struct4 sp28;
 
-    sp28 = *(func_802408F0_Struct4 *)D_80164F40;
+    sp28 = *(func_802408F0_Struct4 *)gSdataModelDobjDesc;
     sp28.a[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
@@ -92,17 +92,17 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
     (*arg1)->unk30->unk12 = arg0->unk9C;
-    (*arg1)->unk30->unk4C = D_801BBBF0.unkF32;
-    (*arg1)->unk30->unk4D = D_801BBBF0.unkF33;
-    (*arg1)->unk30->unk4E = D_801BBBF0.unkF34;
-    (*arg1)->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 0, 0x305, 0);
-    if (func_80133A24(arg0->unk9E) == 0) {
-        func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
+    (*arg1)->unk30->unk4C = gGameWork.unkF32;
+    (*arg1)->unk30->unk4D = gGameWork.unkF33;
+    (*arg1)->unk30->unk4E = gGameWork.unkF34;
+    (*arg1)->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 0, 0x305, 0);
+    if (evtFlagTest(arg0->unk9E) == 0) {
+        dobjSetSegFromKind(arg0, 0x2F8, 0x10, 0, 0);
         gobjSetMidProc(arg0, (void *)a05DemoWaitBattle);
         return;
     }
-    func_8012D918(arg0, 0x2F8, 9, 0, 0);
+    dobjSetSegFromKind(arg0, 0x2F8, 9, 0, 0);
     (*arg1)->unk30->unk12 = (s16)((*arg1)->unk30->unk12 + 0x1000) & 0x1FFF;
     gobjSetMidProc(arg0, (void *)a05DemoIdle);
 }

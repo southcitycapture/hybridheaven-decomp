@@ -3,7 +3,7 @@
 struct obj082PassingLightUpdate_StructP { u8 pad[4]; f32 unk4; f32 unk8; };
 struct obj082PassingLightUpdate_StructM { u8 pad[0x30]; struct obj082PassingLightUpdate_StructP *unk30; };
 struct obj082PassingLightUpdate_StructA { u8 pad[0x14]; struct obj082PassingLightUpdate_StructM *unk14; };
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f64 D_8025C788;
 extern f64 D_8025C790;
 extern f32 D_8025C798;
@@ -27,9 +27,9 @@ void obj082PassingLightUpdate(void *arg0, void *argp) {
         p = arg1->unk14->unk30;
         fv = p->unk8;
     }
-    r = func_8001EF38(fv - CAM->unk8, p->unk4 - CAM->unk4) << 16;
+    r = mathAtan2Tbl13(fv - CAM->unk8, p->unk4 - CAM->unk4) << 16;
     GB(0xF2C) = 0x6E;
-    GB(0xF2D) = (s32)(func_8001EAD0(r >> 16) * 80.0f);
+    GB(0xF2D) = (s32)(mathSinTbl13(r >> 16) * 80.0f);
     *(s8 *)&GB(0xF2E) = -0x46;
     a = CAM->unk8;
     fv = arg1->unk14->unk30->unk8;

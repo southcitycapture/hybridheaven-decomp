@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_8001B204(s32, s32, s16, void *, ...);
+extern s32 msgPrintf(s32, s32, s16, void *, ...);
 extern const u8 D_802406DC[];
 extern const u8 D_802406E4[];
 
@@ -19,11 +19,11 @@ void battleCmdCButtonPrintTechRows(u8 arg0)
     temp_p = temp_s3 + var_v0;
     if (temp_p[0x38] != 0)
     {
-      func_8001B204(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406DC, arg0, 0, *((s32 *) ((base + 0x24) + (var_s0 * 4))));
+      msgPrintf(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406DC, arg0, 0, *((s32 *) ((base + 0x24) + (var_s0 * 4))));
     }
     else
     {
-      func_8001B204(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406E4, 3, 0, *((s32 *) ((base + 0x24) + ((var_s0 * 2) * 2))));
+      msgPrintf(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406E4, 3, 0, *((s32 *) ((base + 0x24) + ((var_s0 * 2) * 2))));
     }
     var_s0 = (var_s0 + 1) & 0xFF;
     var_v0 = var_s0;

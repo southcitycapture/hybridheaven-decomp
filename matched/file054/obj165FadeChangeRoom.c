@@ -23,7 +23,7 @@ void obj165FadeChangeRoom(u8 *arg0, u8 *arg1) {
         P(arg1, 4)[1] = P(arg1, 4)[1] + 0.7666666666666667;
         P(arg1, 8)[1] = P(arg1, 8)[1] + (-0.7666666666666667);
     }
-    func_8011AAF4(D_802480CC, 0x872, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_802480CC, 0x872, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     F(0x1E8) = F(0x1E8) + (-0.17833333333333334);
     F(0x1EC) = F(0x1EC) + 0.09666666666666668;
     F(0x1F0) = F(0x1F0) + (-0.08666666666666671);
@@ -31,7 +31,7 @@ void obj165FadeChangeRoom(u8 *arg0, u8 *arg1) {
     F(0x1F8) = F(0x1F8) + (-0.008333333333333333);
     F(0x1FC) = F(0x1FC) + (-0.009999999999999905);
     if (t == 0x24) {
-        func_8001E978(arg0, 0, 0, 0, 0x18, 0, 1, 0);
+        fadeStart(arg0, 0, 0, 0, 0x18, 0, 1, 0);
     }
     if (t >= 0x5A) {
         obj165RequestNextRoom();

@@ -52,8 +52,8 @@ const u8 D_8023FCF0[0x778] =
 #define D_801BBCD8 D_801BBCD8__camBattlePickFreeDirection
 #define D_8023E390 D_8023E390__camBattlePickFreeDirection
 #define dbgPrintf dbgPrintf__camBattlePickFreeDirection
-#define func_8001EAD0 func_8001EAD0__camBattlePickFreeDirection
-#define func_8001EB64 func_8001EB64__camBattlePickFreeDirection
+#define mathSinTbl13 mathSinTbl13__camBattlePickFreeDirection
+#define mathCosTbl13 mathCosTbl13__camBattlePickFreeDirection
 #define colLineAnyHit colLineAnyHit__camBattlePickFreeDirection
 
 
@@ -69,13 +69,13 @@ extern camBattlePickFreeDirection_StructA *D_801BBCD8;
 extern s32 D_801636F8;
 extern u8 D_8023E390;
 #define direction D_8023E390
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void *colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
 extern void dbgPrintf(s32, s32, s32, char *, ...);
 
 #define POS D_801BBCD8->unk2C
-#define PROJECT(n,a) x##n = POS->x - func_8001EB64(a)*arg1; z##n = POS->z - func_8001EAD0(a)*arg1
+#define PROJECT(n,a) x##n = POS->x - mathCosTbl13(a)*arg1; z##n = POS->z - mathSinTbl13(a)*arg1
 #define PROBE(n) p##n = colLineAnyHit(1,POS->x,POS->y,POS->z,x##n,arg2,z##n)
 #define SELECT(p,a) if (p == NULL) { *arg4 = a; }
 #define MARK(n) (direction == n ? "*" : " ")
@@ -295,7 +295,7 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
 #undef D_801BBCD8
 #undef D_8023E390
 #undef dbgPrintf
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef colLineAnyHit
 

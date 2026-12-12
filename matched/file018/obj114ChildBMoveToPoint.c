@@ -10,8 +10,8 @@ typedef struct obj114ChildAHit_StructTbl {
 extern struct obj114ChildAHit_StructTbl D_8025C728[];
 extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern s32 objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 typedef struct obj114ChildAAppear_S30 {
     u8 pad0[0x4];
     f32 unk4;
@@ -90,7 +90,7 @@ typedef struct obj114ChildBMoveToPoint_StructA {
 
 extern f32 D_8025C640;
 extern void obj114ChildFlySound();
-extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
+extern s32 objSetVelToPoint(void *, s32, s32, s32, f32);
 
 void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildAAppear_Obj **arg1) {
     s32 s;
@@ -106,15 +106,15 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
         arg1[s]->unk30->unk4C -= 0x1E;
         arg1[s]->unk30->unk4E += 0x1E;
     }
-    result = func_8012AAE8(arg0, *(s32 *)&arg1[1]->unk30->unk4, *(s32 *)&arg1[1]->unk30->unk8, *(s32 *)&arg1[1]->unk30->unkC, 6.4000001f);
+    result = objSetVelToPoint(arg0, *(s32 *)&arg1[1]->unk30->unk4, *(s32 *)&arg1[1]->unk30->unk8, *(s32 *)&arg1[1]->unk30->unkC, 6.4000001f);
     if (result != 0) {
         if (!(arg0->unk94++ & 1)) {
             s = arg0->unk92;
-            func_8012C89C(arg0, s, 3, 4);
+            objSetDobjKindModel(arg0, s, 3, 4);
             arg1[s]->unk30->unk24 = 0x60300;
             arg1[s]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
             dobjSetPriority(arg1[s],0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, s);
+            objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, s);
             arg1[s]->unk30->unk18 = 0.5f;
             arg1[s]->unk30->unk1C = 0.5f;
             arg1[s]->unk30->unk20 = 0.5f;

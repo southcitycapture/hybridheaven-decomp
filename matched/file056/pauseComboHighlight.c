@@ -15,7 +15,7 @@ struct pauseComboHighlight_Obj {
 };
 
 extern void dobjSetPaletteColors(void *, s32, s32);
-extern s32 func_8001B204(s32, s32, s16, void *, ...);
+extern s32 msgPrintf(s32, s32, s16, void *, ...);
 extern s32 gPauseComboNames[];
 extern u8 D_803899D0[];
 extern u8 D_803899D8[];
@@ -34,10 +34,10 @@ void pauseComboHighlight(struct pauseComboHighlight_Obj *arg0) {
         temp_s1 = var_s3->unk30;
         if (var_s0 == arg0->unk97) {
             dobjSetPaletteColors(var_s2, 0x10, 0x11);
-            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, gPauseComboNames[var_s0]);
+            msgPrintf((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, gPauseComboNames[var_s0]);
         } else {
             dobjSetPaletteColors(var_s2, 2, 0);
-            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, gPauseComboNames[var_s0]);
+            msgPrintf((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, gPauseComboNames[var_s0]);
         }
         var_s2 = var_s2->unk10;
         var_s3 = var_s3->unk10;

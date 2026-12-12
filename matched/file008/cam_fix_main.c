@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern f32 D_801637AC;
 extern f32 D_801637B0;
 extern f32 D_801637B4;
@@ -20,25 +20,25 @@ typedef struct cam_fix_main_Temp_v0 {
 void cam_fix_main(s32 arg0, s32 arg1) {
     cam_fix_main_Temp_v0 *temp_v0;
 
-    *(f32 *)(*(s32 *)(*(s32 *)(D_801BBBF0 + 0xE8) + 0x2C) + 0x24) = *(f32 *)(D_801BBBF0 + 0x29C);
-    *(f32 *)(*(s32 *)(*(s32 *)(D_801BBBF0 + 0xE8) + 0x2C) + 0x28) = *(f32 *)(D_801BBBF0 + 0x2A0);
-    if (D_801BBBF0[0x2AD] != 0) {
-        if (D_801BBBF0[0x2B5] == 1) {
+    *(f32 *)(*(s32 *)(*(s32 *)(gGameWork + 0xE8) + 0x2C) + 0x24) = *(f32 *)(gGameWork + 0x29C);
+    *(f32 *)(*(s32 *)(*(s32 *)(gGameWork + 0xE8) + 0x2C) + 0x28) = *(f32 *)(gGameWork + 0x2A0);
+    if (gGameWork[0x2AD] != 0) {
+        if (gGameWork[0x2B5] == 1) {
             camSetSlotInstant(1);
             camChangeFinishInstant();
             goto block_6;
         }
-        if (D_801BBBF0[0x2B5] == 2) {
+        if (gGameWork[0x2B5] == 2) {
             camMoveSmoothOrFinish(arg0, &camFixSmoothSwitch, D_8010E794);
             return;
         }
-        D_801BBBF0[0x2AD] = 0;
-        D_801BBBF0[0x2B5] = 0;
+        gGameWork[0x2AD] = 0;
+        gGameWork[0x2B5] = 0;
     }
 block_6:
     camUpdateControlYaw(D_801637AC, D_801637B4);
-    if (*(u16 *)(D_801BBBF0 + 0x2C) != 0x10) {
-        temp_v0 = *(void **)(*(s32 *)(D_801BBBF0 + 0xE0) + 0x2C);
+    if (*(u16 *)(gGameWork + 0x2C) != 0x10) {
+        temp_v0 = *(void **)(*(s32 *)(gGameWork + 0xE0) + 0x2C);
         D_801637AC = temp_v0->unk4;
         D_801637B0 = temp_v0->unk8;
         D_801637B4 = temp_v0->unkC;

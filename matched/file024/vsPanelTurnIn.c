@@ -1,14 +1,14 @@
 #include "context.h"
 
 extern u8 battleModeGetLevel();
-extern func_801C659C_Obj *D_801CFD80[];
+extern obj170Init_Obj *D_801CFD80[];
 extern f32 D_801CCF68[][3];
 extern const u8 D_801CF300[];
 
 extern void vsPanelSetAlphaFromTurn(s32);
-void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1) {
+void vsPanelTurnIn(obj170Init_Ret *arg0, s32 arg1) {
     s32 var_s0;
-    func_801C659C_Obj30 *temp_v0;
+    obj170Init_Obj30 *temp_v0;
     s16 val;
 
     temp_v0 = D_801CFD80[arg0->unk90]->unk30;

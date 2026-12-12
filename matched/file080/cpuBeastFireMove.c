@@ -3,7 +3,7 @@ struct cpuBeastFireChooseAttack_StructGlobal {
     u8 pad0[0xB90];
     f32 unkB90;
 };
-extern struct cpuBeastFireChooseAttack_StructGlobal D_801BBBF0;
+extern struct cpuBeastFireChooseAttack_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -50,15 +50,15 @@ struct cpuBeastFireMove_StructO {
 };
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *);
-extern s32 func_80228D90();
-extern void func_80228FD0(void *, void *, u8);
-extern s32 func_802291FC(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *, struct cpuBeastFireMove_StructA *, s32);
-extern void func_802292D0(struct cpuBeastFireMove_StructA *, struct cpuBeastFireMove_StructB *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways(void *, void *, u8);
+extern s32 battleCpuMashRInGrab(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *, struct cpuBeastFireMove_StructA *, s32);
+extern void battleCpuPadHoldTechButtons(struct cpuBeastFireMove_StructA *, struct cpuBeastFireMove_StructB *);
 
-#define G8 ((u8 *)&D_801BBBF0)
+#define G8 ((u8 *)&gGameWork)
 
 void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
     s16 h;
@@ -86,8 +86,8 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
             arg0->unk95 = 0;
             arg0->unk92 = 0;
         }
-        if (G8[0x1031] == 5 && !(u16)(a1->flags.half[0] & 7) && func_802291FC(arg0, a1, sp30, 0xA) == 0) {
-            distance = D_801BBBF0.unkB90;
+        if (G8[0x1031] == 5 && !(u16)(a1->flags.half[0] & 7) && battleCpuMashRInGrab(arg0, a1, sp30, 0xA) == 0) {
+            distance = gGameWork.unkB90;
             if (distance < 25.0 || arg0->unk95 == 1) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -109,12 +109,12 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
                     }
                     if (arg0->unk92 == 1) {
                         if (a1->unk6 >= 0x47) {
-                            func_802292D0(sp30, a1);
+                            battleCpuPadHoldTechButtons(sp30, a1);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_80228FD0(arg0, sp30, 4);
+                        battleCpuStickSideways(arg0, sp30, 4);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -126,14 +126,14 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 3) {
                         if (a1->unk6 >= 0x64) {
-                            if (func_80228D90(arg0, a1) != 0) {
+                            if (battleCpuFacingOpponent(arg0, a1) != 0) {
                                 a1->flags.byte[2] &= 0xFFFC;
                                 sp30->unk4 = 0x8000;
                                 arg0->unk91 = 0;
                                 return;
                             }
                         }
-                        func_80228FD0(arg0, sp30, 4);
+                        battleCpuStickSideways(arg0, sp30, 4);
                     }
                 }
             } else {
@@ -145,12 +145,12 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
                 }
                 if ((arg0->unk9C & 0xFF) >= 0xC0) {
                     h = (s16)(battleAngleToOpponent(arg0, a1) + sp34) & 0x1FFF;
-                    sp30->unk6 = -func_8001EB64(h) * 40.0f;
-                    sp30->unk8 = func_8001EAD0(h) * 40.0f;
+                    sp30->unk6 = -mathCosTbl13(h) * 40.0f;
+                    sp30->unk8 = mathSinTbl13(h) * 40.0f;
                     return;
                 }
                 if (a1->unk6 >= 0x64) {
-                    if (func_80228D90(arg0, a1) != 0 && D_801BBBF0.unkB90 > 40.0f) {
+                    if (battleCpuFacingOpponent(arg0, a1) != 0 && gGameWork.unkB90 > 40.0f) {
                         a1->flags.byte[2] &= 0xFFFC;
                         sp30->unk4 = 0x8000;
                     }

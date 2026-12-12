@@ -45,13 +45,13 @@ void obj045TurnBack(obj045TurnBack_Struct *arg0, s32 arg1) {
         temp_v0->unk4 += temp_fv0;
         temp_v0 = arg0->unk24->unk2C;
         temp_v0->unkC = temp_v0->unkC + temp_fa0;
-        if (func_80010550(arg1, sp2C) != 0) {
+        if (motionPlay(arg1, sp2C) != 0) {
             sp2C->unk78 = 1;
             arg0->unk95 ^= 1;
             arg0->unk90 = 1;
             ((u16 *)D_80246C64)[2] = 0;
             obj045ClearBit10(D_80246C64);
-            func_8013A1B4(arg1, *(obj045TurnBack_V *)D_80246C64, 0x1FFFFF);
+            humanoidSetNodesMotion(arg1, *(obj045TurnBack_V *)D_80246C64, 0x1FFFFF);
             gobjSetMidProc(arg0, obj045Walk);
         }
     }

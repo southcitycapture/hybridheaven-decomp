@@ -33,9 +33,9 @@ struct cpuFile062AttackThink_StructB {
     u32 b28 : 1;
     u32 b0 : 28;
 };
-extern u8 D_801BBBF0[];
-extern void func_8022B3E0();
-extern s32 func_8022AB58();
+extern u8 gGameWork[];
+extern void battleCpuThinkCommitAtMain();
+extern s32 battleCpuLimbBreakChanged();
 
 void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1) {
     struct cpuFile062AttackThink_StructB *var_a3;
@@ -45,7 +45,7 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
     s16 flags;
 
     temp_v1 = arg0->unkC;
-    temp_v0 = *(s32 *)(D_801BBBF0 + 0xDC);
+    temp_v0 = *(s32 *)(gGameWork + 0xDC);
     if (temp_v0 == temp_v1) var_a3 = (void *)D_801BC03C;
     else var_a3 = (void *)D_801BC3D8;
     if (temp_v0 == temp_v1) var_a2 = (void *)D_801BC3D8;
@@ -55,17 +55,17 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
         arg0->unkA8 = 0;
         return;
     }
-    if (var_a3->c16 || D_801BBBF0[0x1031] == 6) {
+    if (var_a3->c16 || gGameWork[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0[0x1031] == 7) {
+    if (gGameWork[0x1031] == 7) {
         arg0->unkAC = D_8038D784;
         arg0->unkB0 = D_8038D784;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a3, var_a2)) {
+    if (battleCpuLimbBreakChanged(arg0, var_a3, var_a2)) {
         arg0->unk91 = 0;
         cpuFile062ChooseAttack((void *)arg0, (void *)var_a3, (void *)var_a2);
         return;
@@ -82,7 +82,7 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
             return;
         }
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) > 25.0f) {
+    if (*(f32 *)(gGameWork + 0xB90) > 25.0f) {
         flags = arg0->unk9A;
         if (flags == 0 && (f64)var_a2->unk0 * (0.8) < (f64)var_a2->unk2) {
             arg0->unk9A = flags | 0x100;
@@ -90,7 +90,7 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
             return;
         }
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) <= 25.0f) {
+    if (*(f32 *)(gGameWork + 0xB90) <= 25.0f) {
         flags = arg0->unk9A;
         if (flags & 0x100) {
             arg0->unk9A = flags ^ 0x100;

@@ -53,7 +53,7 @@ extern s8 camApproachVec3(void *, void *, void *, s32, f32, f32, f32);
 extern s8 camApproachF32(void *, f32, f32);
 extern s8 camApproachRoll(void *, void *, void *, s16, s32);
 extern f32 D_80163EE0;
-#define g ((camMoveSmooth_Struct *)&D_801BBBF0)
+#define g ((camMoveSmooth_Struct *)&gGameWork)
 
 s32 camMoveSmooth(void) {
     s8 sp47;

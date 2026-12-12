@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_801514B0(void *, s16);
-extern s32 func_801FA2E0(void);
+extern s32 motionModelAddRotY(void *, s16);
+extern s32 encounterBannerShow(void);
 extern u8 D_80244454[];
 extern u8 D_80244460[];
 void obj103StartBattle(s32 arg0, s32 arg1);
@@ -22,14 +22,14 @@ void obj103Timeline(struct obj103Timeline_Struct *arg0, s32 arg1) {
     if (temp != 0x10E) goto end;
     if (1) goto c10E;
 c3C:
-    func_8015115C(D_80246C70, D_80244454);
-    func_801514B0(D_80246C70, -0x9C7);
+    motionModelPlay(D_80246C70, D_80244454);
+    motionModelAddRotY(D_80246C70, -0x9C7);
     if (1) goto end;
 c87:
-    func_8015122C(D_80246C70, D_80244460, 0x14);
+    motionModelBlendThenPlay(D_80246C70, D_80244460, 0x14);
     if (1) goto end;
 cF0:
-    func_801FA2E0();
+    encounterBannerShow();
     if (1) goto end;
 c10E:
     gobjSetMidProc(arg0, (void *)obj103StartBattle);

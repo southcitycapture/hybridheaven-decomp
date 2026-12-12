@@ -7,20 +7,20 @@ typedef struct battleStrikeGuardedHit_StructGlobal {
     u8 padE0[0xC];
     s32 unkEC;
 } battleStrikeGuardedHit_StructGlobal;
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 typedef struct battleDamageMotionPlay_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 } battleDamageMotionPlay_G;
-#define GG ((battleDamageMotionPlay_G *)&D_801BBBF0)
+#define GG ((battleDamageMotionPlay_G *)&gGameWork)
 extern void gobjSetMidProc(s32, void *);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
 extern u8 battleFighterDownWaitEnd[];
 extern s32 battleFighterStartKnockOut();
-extern void func_80224E00(s32, s16);
-extern void func_80225540(s32 arg0);
+extern void battleFighterRotateHitBox(s32, s16);
+extern void battleFighterRumbleStop(s32 arg0);
 extern void battleStrikeClearHitNodes();
 extern void battleStrikeReturn();
 typedef struct battleDamageMotionCue_Struct2 {
@@ -130,13 +130,13 @@ void battleDamageMotionPlay(battleDamageMotionPlay_Arg0 *arg0, s32 arg1) {
             }
             (*(battleDamageMotionPlay_Obj **)arg1)->unk2C->unk12 += var_a1;
             (*(battleDamageMotionPlay_Obj **)arg1)->unk2C->unk12 &= 0x1FFF;
-            func_80224E00((s32)arg0, var_a1);
+            battleFighterRotateHitBox((s32)arg0, var_a1);
         }
     }
     if (func_801DB6B8((s32)arg0, arg1, 0) != 0) {
         v = other->unk2D8;
         if (v != 0xC && v != 0x13) {
-            func_80225540((s32)arg0);
+            battleFighterRumbleStop((s32)arg0);
         }
         if (self->unk2 <= 0 && self->b == 0) {
             self->b = 1;

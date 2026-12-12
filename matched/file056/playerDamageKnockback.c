@@ -12,15 +12,15 @@ typedef struct playerDamageKnockback_StructG {
 extern playerDamageKnockback_StructG *D_801BBCD0;
 extern u8 D_80388A6C;
 void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(u32 **, void *);
+extern s32 motionPlay(u32 **, void *);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
+extern s32 rumblePlay(u8, u8, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern void func_801CD228(void *, s32);
 extern s32 func_801DFAA4(void *, u8);
@@ -71,10 +71,10 @@ void playerDamageKnockback(playerDamageKnockback_StructA *arg0, s32 arg1) {
     u16 sp26;
     playerDamageKnockback_StructV *v;
     playerDamageKnockback_StructE *e;
-extern s32 func_80010550();
+extern s32 motionPlay();
 
     sp2C = arg0->unk5C;
-    sp26 = func_80010550(arg1, sp2C);
+    sp26 = motionPlay(arg1, sp2C);
     sp28 = playerDamageCheckDead((struct playerDamageCheckDead_StructB *)arg0);
     if (sp28 == 0) {
         if (arg0->unk30 & 8) {
@@ -82,9 +82,9 @@ extern s32 func_80010550();
             if (func_801C5A1C(v->unk4, v->unk8 + 0.5, v->unkC, v->unk4, v->unk8 - 6.0, v->unkC) == 0) {
                 func_801DFAA4(arg0, 2);
                 if (D_80388A6C < 4) {
-                    func_801518D4(0, 7, 6);
+                    rumblePlay(0, 7, 6);
                 } else {
-                    func_801518D4(0, 3, 5);
+                    rumblePlay(0, 3, 5);
                 }
                 e = &sp2C->e;
                 if ((D_80388A6C == 1) || (D_80388A6C == 2) || (D_80388A6C == 5) || (D_80388A6C == 6)) {
@@ -94,7 +94,7 @@ extern s32 func_80010550();
                 }
                 e->h4 = 0;
                 e->h6 = 0;
-                func_8013A28C(arg1, *e);
+                humanoidSetBodyMotion(arg1, *e);
                 D_80388A6C = D_80388A6C % 4;
                 gobjSetMidProc(arg0, playerDamageFall);
                 return;
@@ -104,9 +104,9 @@ extern s32 func_80010550();
         }
         if ((sp26 != 0) && (arg0->unk30 & 4)) {
             if (D_80388A6C < 4) {
-                func_801518D4(0, 7, 6);
+                rumblePlay(0, 7, 6);
             } else {
-                func_801518D4(0, 3, 5);
+                rumblePlay(0, 3, 5);
             }
             e = &sp2C->e;
             if ((D_80388A6C == 1) || (D_80388A6C == 2)) {
@@ -120,7 +120,7 @@ extern s32 func_80010550();
             }
             e->h4 = 0;
             e->h6 = 0;
-            func_8013A28C(arg1, *e);
+            humanoidSetBodyMotion(arg1, *e);
             v = D_801BBCD0->unk2C;
             if ((func_801C5A1C(v->unk4, v->unk8 + 0.5, v->unkC, v->unk4, v->unk8 - 1.0, v->unkC) == 0) || ((((D_801BBBF4 != 0x4D) && (D_801BBBF4 != 0x50)) || (D_801BBF44[7] < 2)) && ((D_801BBBF4 != 0x51) || (D_801BBF44[7] != 2)))) {
                 func_801CD228(arg0, arg1);

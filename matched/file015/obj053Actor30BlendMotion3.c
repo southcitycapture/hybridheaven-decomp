@@ -19,9 +19,9 @@ struct obj053Actor30BlendMotion3_Struct {
 void obj053Actor30BlendMotion3(struct obj053Actor30BlendMotion3_Struct *arg0, s32 arg1) {
     s32 t = arg0->unk5C;
 
-    func_80011140(arg1, t, D_80252970, 0xF);
+    motionBlendToAll(arg1, t, D_80252970, 0xF);
     if (arg0->unk90++ >= 0x1E) {
-        func_8013A1B4(arg1, D_8025297C, 0xFFFFFF);
+        humanoidSetNodesMotion(arg1, D_8025297C, 0xFFFFFF);
         gobjSetMidProc(arg0, obj053Actor30Motion2);
     }
 }

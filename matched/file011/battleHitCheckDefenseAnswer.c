@@ -17,7 +17,7 @@ struct battleHitCheckDefenseAnswer_Struct {
 };
 
 s32 battleOpponentYawNearLine(void *arg0);
-void func_8022C0A0(void);
+void battleCommitCommandCost(void);
 
 s32 battleHitCheckDefenseAnswer(s32 arg0) {
     struct battleHitCheckDefenseAnswer_Struct *var_v1;
@@ -50,7 +50,7 @@ extern void battleApplyHit();
             }
         }
         var_v1->unk2D4 = gTechTable + var_v1->unk2D9 * 0x1C;
-        func_8022C0A0();
+        battleCommitCommandCost();
         var_a1->unk2F0 = var_v1->unk2D4[0xC];
         var_a1->unk2DF = var_v1->unk2DF = 1;
         var_a1->unk2FA = var_v1->unk2DA = 0;

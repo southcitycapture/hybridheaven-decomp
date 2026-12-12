@@ -11,7 +11,7 @@ struct pauseTechScrollArrows_Struct {
 extern struct pauseTechScrollArrows_Struct *D_8038A9C0;
 extern void gobjSetMidProc(void *a0, void (*a1)());
 extern u8 gobjCollectDobjs(void);
-extern s32 func_80126A0C(void *a0, s32 a1, s32 a2);
+extern s32 fileLoadThrottled(void *a0, s32 a1, s32 a2);
 extern void gobjSetLastDobjColors(s32, s32, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 void pauseOptionsRead(void);
@@ -42,7 +42,7 @@ void pauseOptionsInit(u8 *arg0, s32 *arg1)
     s32 j;
 extern u8 gobjCollectDobjs();
 
-    if (func_80126A0C(arg0, 0x124, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x124, 0) != 0) {
         sp5D = gobjCollectDobjs(arg0);
         dobjCreateSprite((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
         dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x80, 0x28, 0x40, 0x10, 0, 0, 0xFF, 0x21F, 0);

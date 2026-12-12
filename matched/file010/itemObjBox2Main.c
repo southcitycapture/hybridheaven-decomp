@@ -58,9 +58,9 @@ void itemObjBox2Main(itemObjBox2Main_Struct *arg0, itemObjBox2Main_StructC *arg1
             sndPlay(0x1C2);
         }
         if (v < 2) {
-            d = func_8001EAD0(arg0->unk9C);
+            d = mathSinTbl13(arg0->unk9C);
             arg1->unk8->unk30->unk4 = (f64)arg1->unk8->unk30->unk4 + d;
-            d = func_8001EB64(arg0->unk9C);
+            d = mathCosTbl13(arg0->unk9C);
             arg1->unk8->unk30->unkC = (f64)arg1->unk8->unk30->unkC + d;
         } else if (v >= 4) {
             if (v < 8) {
@@ -87,7 +87,7 @@ c3:
         v = arg0->unkA2++;
         if (v == 0) {
             sndPlay(0x1C1);
-            arg0->unk74 = func_8012C97C(0xCE, 8);
+            arg0->unk74 = kindGetAddr(0xCE, 8);
         }
         if (v < 0x14) {
             arg1->unk4->unk30->unk12 += 0xCC;
@@ -100,8 +100,8 @@ c3:
                 arg1->unkC->unk30->unk8 -= 0.5;
             } else if (v >= 0x1C) {
                 if (v < 0x1E) {
-                    arg1->unk8->unk30->unk4 = (f64)arg1->unk8->unk30->unk4 - (f64)func_8001EAD0(arg0->unk9C);
-                    arg1->unk8->unk30->unkC = (f64)arg1->unk8->unk30->unkC - (f64)func_8001EB64(arg0->unk9C);
+                    arg1->unk8->unk30->unk4 = (f64)arg1->unk8->unk30->unk4 - (f64)mathSinTbl13(arg0->unk9C);
+                    arg1->unk8->unk30->unkC = (f64)arg1->unk8->unk30->unkC - (f64)mathCosTbl13(arg0->unk9C);
                 } else if (v == 0x1E) {
                     arg1->unk4->unk30->unk12 = arg0->unk9C;
                     arg1->unk8->unk30->unk12 = arg0->unk9C;
@@ -109,8 +109,8 @@ c3:
                     arg1->unk4->unk30->unk8 = arg0->unk94;
                     arg1->unk8->unk30->unk8 = arg0->unk94;
                     arg1->unkC->unk30->unk8 = arg0->unk94;
-                    arg1->unk8->unk30->unk4 = arg0->unk90 - 2.0 * func_8001EAD0(arg0->unk9C);
-                    arg1->unk8->unk30->unkC = arg0->unk98 - 2.0 * func_8001EB64(arg0->unk9C);
+                    arg1->unk8->unk30->unk4 = arg0->unk90 - 2.0 * mathSinTbl13(arg0->unk9C);
+                    arg1->unk8->unk30->unkC = arg0->unk98 - 2.0 * mathCosTbl13(arg0->unk9C);
                     arg0->unk9E = 0;
                     *arg0->unkA4 &= 0xFFF3;
                 }

@@ -550,7 +550,7 @@ struct demo02Cut0Task2Thread0Act1_StructP {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern s32 func_8038D850;
 extern struct demo02Cut0Task2Thread0Act1_StructP *func_8038D854;
@@ -559,7 +559,7 @@ extern u8 D_8017AE98[];
 s32 demo02Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x2D5, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x2D5, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -639,12 +639,12 @@ s32 demo02Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_8038D89C);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x2D6, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x2D6, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x2D6, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 4, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x2D6, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x2D6, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x2D6, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D7, 0);
     OBJ[0]->unk30->unk4 = -100.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = -28.0f;
@@ -5317,7 +5317,7 @@ struct demo02Cut1Task2Thread0Act1_StructP {
 s32 demo02Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x2D8, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x2D8, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -5372,13 +5372,13 @@ s32 demo02Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, D_8038D89C);
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x2D9, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x2D9, 1);
-    func_8012C89C(D_8038D8CC, 2, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x2D9, 2);
-    func_8012C89C(D_8038D8CC, 4, 0x2D9, 3);
-    func_8012C89C(D_8038D8CC, 5, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 6, 0x2D9, 4);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x2D9, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x2D9, 1);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x2D9, 2);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D9, 3);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x2D9, 4);
     O[0]->unk30->unk4 = 22.0f;
     O[0]->unk30->unk8 = 0.0f;
     O[0]->unk30->unkC = -28.0f;
@@ -9955,7 +9955,7 @@ struct demo02Cut2Task2Thread0Act1_StructP {
 s32 demo02Cut2Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x2D8, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x2D8, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -10024,13 +10024,13 @@ s32 demo02Cut2Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, D_8038D89C);
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x2D9, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x2D9, 1);
-    func_8012C89C(D_8038D8CC, 2, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x2D9, 2);
-    func_8012C89C(D_8038D8CC, 4, 0x2D9, 3);
-    func_8012C89C(D_8038D8CC, 5, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 6, 0x2D9, 4);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x2D9, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x2D9, 1);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x2D9, 2);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D9, 3);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x2D9, 4);
     P(0)->f4 = 22.0f;
     P(0)->f8 = 0.0f;
     P(0)->fC = -28.0f;
@@ -10973,7 +10973,7 @@ struct demo02Cut3Task2Thread0Act1_StructP {
 s32 demo02Cut3Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x2DA, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x2DA, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -11866,7 +11866,7 @@ struct demo02Cut4Task2Thread0Act1_StructP {
 s32 demo02Cut4Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x2D8, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x2D8, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -11959,13 +11959,13 @@ s32 demo02Cut4Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x2D9, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x2D9, 1);
-    func_8012C89C(D_8038D8CC, 2, 0x2D9, 2);
-    func_8012C89C(D_8038D8CC, 3, 0x2D9, 3);
-    func_8012C89C(D_8038D8CC, 4, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x2D9, 4);
-    func_8012C89C(D_8038D8CC, 6, 0x2D9, 5);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x2D9, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x2D9, 1);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x2D9, 2);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x2D9, 3);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D9, 4);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x2D9, 5);
     OBJ[0]->unk30->unk4 = 22.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = -28.0f;
@@ -15334,7 +15334,7 @@ struct demo02Cut5Task2Thread0Act1_StructP {
 s32 demo02Cut5Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x2D8, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x2D8, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -15610,14 +15610,14 @@ s32 demo02Cut5Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x2D9, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x2D9, 1);
-    func_8012C89C(D_8038D8CC, 2, 0x2D9, 2);
-    func_8012C89C(D_8038D8CC, 3, 0x2D9, 3);
-    func_8012C89C(D_8038D8CC, 4, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x2D9, 5);
-    func_8012C89C(D_8038D8CC, 6, 0x2D9, 6);
-    func_8012C89C(D_8038D8CC, 7, 0x2D9, 7);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x2D9, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x2D9, 1);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x2D9, 2);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x2D9, 3);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D9, 5);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x2D9, 6);
+    objSetDobjKindModel(D_8038D8CC, 7, 0x2D9, 7);
     k = (0.05f);
 
     goto L;
@@ -17527,7 +17527,7 @@ s32 demo02Cut5Task4Thread4Act1(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_80200AA0(s32 arg0, s32 arg1) {
+s32 demo02Cut5Task4Thread4Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
@@ -17860,7 +17860,7 @@ s32 demo02Cut5Task8Thread0Act6Goto7(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_80201130(s32 arg0, s32 arg1) {
+s32 demo02Cut5Task8Thread0Act7Hold(s32 arg0, s32 arg1) {
     return 7;
 }
 

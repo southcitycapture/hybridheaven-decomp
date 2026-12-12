@@ -5,7 +5,7 @@ typedef struct {
     f32 unk8;
     u8 pad1[0x14 - 0xC];
 } doorType32Open_Struct14;
-extern doorType32Open_Struct14 D_8018294C[];
+extern doorType32Open_Struct14 gDoorKindTable[];
 extern f32 D_80182954[];
 typedef struct {
     u8 pad0[4];
@@ -31,10 +31,10 @@ typedef struct {
     f32 unk32C;
     f32 unk330;
 } doorType32Open_StructBBF0;
-extern doorType32Open_StructBBF0 D_801BBBF0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801C2F0C(u16, void *);
+extern doorType32Open_StructBBF0 gGameWork;
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 playerActStart(u16, void *);
 typedef struct {
     u8 pad0[0x30];
     doorType32Open_Struct30 *unk30;
@@ -63,7 +63,7 @@ typedef struct {
     u8 unk90, pad3, unk92, unk93;
     f32 unk94;
 } doorType53Open_Struct;
-extern s32 func_801C3044();
+extern s32 playerActRunning();
 extern s32 doorWalkPlayerThrough(f32, f32);
 extern void doorStartPassCamera(void *);
 
@@ -86,12 +86,12 @@ u32 doorType53Open(doorType53Open_Struct *arg0, s32 arg1) {
     if (st == 3) goto c3;
     return 1;
 c1:
-    arg0->unk24->unk30->unk4 += (f64)func_8001EB64(arg0->unk24->unk30->unk12) * D_8018294C[arg0->unk90].unk8;
-    arg0->unk24->unk30->unkC -= (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * D_8018294C[arg0->unk90].unk8;
-    entry = &D_8018294C[arg0->unk90];
+    arg0->unk24->unk30->unk4 += (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * gDoorKindTable[arg0->unk90].unk8;
+    arg0->unk24->unk30->unkC -= (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * gDoorKindTable[arg0->unk90].unk8;
+    entry = &gDoorKindTable[arg0->unk90];
     v = arg0->unk94 = (f64)arg0->unk94 + (f64)entry->unk8;
     if ((f32)entry->unk6 <= v) {
-        if (doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+        if (doorWalkPlayerThrough(gGameWork.unk198, gGameWork.unk1A0) != 0) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -101,15 +101,15 @@ c2:
     if (arg0->unk92 == 2) {
         if (arg0->unk94++ == 5.0f) doorStartPassCamera(arg0);
     }
-    if (func_801C3044() == 0) {
-        func_801C2F0C(1, 0);
+    if (playerActRunning() == 0) {
+        playerActStart(1, 0);
         if (arg0->unk92 == 1) {
             arg0->unk93 = 3;
             arg0->unk94 = 0.0f;
-            id = ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12;
+            id = ((doorType84Open_StructTable *)gDoorKindTable)[arg0->unk90].unk12;
             sw = id;
-            if (((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12 == 0) goto end;
-            if ((effect = ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12) != 0x127) goto effect_other;
+            if (((doorType84Open_StructTable *)gDoorKindTable)[arg0->unk90].unk12 == 0) goto end;
+            if ((effect = ((doorType84Open_StructTable *)gDoorKindTable)[arg0->unk90].unk12) != 0x127) goto effect_other;
             sw = 0x21D;
             sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, sw);
             return 1;
@@ -118,7 +118,7 @@ effect_other:
             sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x21E);
             return 1;
 effect_default:
-            sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12);
+            sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, ((doorType84Open_StructTable *)gDoorKindTable)[arg0->unk90].unk12);
             return 1;
         }
         arg0->unk24->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;
@@ -127,18 +127,18 @@ effect_default:
     }
     goto end;
 c3:
-    sinValue = func_8001EB64(arg0->unk24->unk30->unk12);
+    sinValue = mathCosTbl13(arg0->unk24->unk30->unk12);
     pos = arg0->unk24->unk30;
     product = (f64)sinValue;
     product *= (f64)*(f32 *)((u8 *)D_80182954 + arg0->unk90 * 0x14);
     pos->unk4 -= product + product;
-    sinValue = func_8001EAD0(arg0->unk24->unk30->unk12);
+    sinValue = mathSinTbl13(arg0->unk24->unk30->unk12);
     st = (s32)arg0->unk24->unk30;
     product = (f64)sinValue;
-    product *= (f64)D_8018294C[arg0->unk90].unk8;
+    product *= (f64)gDoorKindTable[arg0->unk90].unk8;
     ((doorType32Open_Struct30 *)st)->unkC += product + product;
-    speed = &D_8018294C[arg0->unk90];
-    entry3 = &D_8018294C[arg0->unk90];
+    speed = &gDoorKindTable[arg0->unk90];
+    entry3 = &gDoorKindTable[arg0->unk90];
     if ((arg0->unk94 = (f64)arg0->unk94 + speed->unk8 * 2.0) >= (f32)(u32)entry3->unk6) {
         arg0->unk24->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;
         arg0->unk24->unk30->unkC = (f32)arg0->unk38->unkA / 10.0;

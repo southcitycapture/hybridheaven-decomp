@@ -20,7 +20,7 @@ s32 battleOpponentYawNearLine(s32 arg0) {
     u32 p;
     u32 base;
     s16 b, a, d;
-    b = (p = arg0 - 0x7E8, base = (u32)D_801BBBF0, base == p) ? G->unkDC->unk24->unk2C->unk12 : G->unkEC->unk24->unk2C->unk12;
+    b = (p = arg0 - 0x7E8, base = (u32)gGameWork, base == p) ? G->unkDC->unk24->unk2C->unk12 : G->unkEC->unk24->unk2C->unk12;
     a = (p == base) ? G->unkB98 : G->unkB98 + 0x1000;
     d = a - b;
     if (ABS(WRAP(d)) < 0x800) {

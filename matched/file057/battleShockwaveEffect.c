@@ -2,7 +2,7 @@
 #define DPRINT(args) ((void)(args))
 extern void *gobjCreateChild();
 typedef s32 (*battleGrabEffectEmit_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 
 
 struct battleShockwaveEffect_StructA { u8 pad[0x5C]; s32 unk5C; };
@@ -33,7 +33,7 @@ extern void *gobjCreateChild();
     sp38 = arg0->unk5C;
     sp30 = ((struct battleShockwaveEffect_StructC *)*arg1)->unk2C;
     sndPlay(0x13A);
-    func_8013A334(sp24, (s32)arg1, sp38, (u16)(((v1->unk30 << 9) >> 30) == 3 ? 0x1D : 0x1C));
+    humanoidGetNodePos(sp24, (s32)arg1, sp38, (u16)(((v1->unk30 << 9) >> 30) == 3 ? 0x1D : 0x1C));
     DPRINT((type, count));
     r =gobjCreateChild(arg0, D_80387C14);
     if (r != NULL) {

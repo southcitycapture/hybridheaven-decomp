@@ -1,8 +1,8 @@
 #include "common.h"
 
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 void battleProjectOnWallNormal(f32 *, f32 *);
 typedef struct battleWallCheckWidthZ_Struct {
@@ -23,8 +23,8 @@ s32 battleWallCheckWidthZ(battleWallCheckWidthZ_Struct *arg0, s16 arg1, s16 arg2
     f32 d;
 
     sp4C = (f32) ((f64) arg0->unk8 + 10.0);
-    sp48 = func_8001EAD0(arg0->unk12);
-    sp44 = func_8001EB64(arg0->unk12);
+    sp48 = mathSinTbl13(arg0->unk12);
+    sp44 = mathCosTbl13(arg0->unk12);
     if (colLineTestBattle(arg0->unk4 + sp48 * (f32) arg1, sp4C, arg0->unkC + sp44 * (f32) arg1, arg0->unk4 + sp48 * (f32) arg2, sp4C, arg0->unkC + sp44 * (f32) arg2) != 0) {
         d = (s16) (arg1 - arg2);
         sp40 = d * sp48;

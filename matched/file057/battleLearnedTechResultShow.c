@@ -12,7 +12,7 @@ typedef struct battleLearnedTechResultShow_Struct2 {
     u8 pad[24];
 } battleLearnedTechResultShow_Struct2;
 
-extern s32 func_8001B204(s32, s32, s32, void *, ...);
+extern s32 msgPrintf(s32, s32, s32, void *, ...);
 extern void battleLearnedTechResultWait();
 extern battleLearnedTechResultShow_Struct2 gTechTable[];
 extern const u8 D_8038CB14[];
@@ -21,7 +21,7 @@ void battleLearnedTechResultShow(battleLearnedTechResultShow_Struct *arg0, s32 a
     u8 sp37;
 
     battleResultAddSprite(arg0, 0x28, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5A), 0xA0, 0xA0, 0xA0, 0x17, &sp37);
-    func_8001B204((arg0->unkA9 % 5) & 0xFF, 0x5C, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5D), D_8038CB14, 4, *gTechTable[D_80240730[arg0->unkA9]].ptr);
+    msgPrintf((arg0->unkA9 % 5) & 0xFF, 0x5C, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5D), D_8038CB14, 4, *gTechTable[D_80240730[arg0->unkA9]].ptr);
     if ((arg0->unkA9 % 5) == 4) {
         arg0->unkB0 = 0x32;
     } else {

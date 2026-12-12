@@ -20,11 +20,11 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 typedef struct battleGroundTechToGrappleMove_Struct {
     u32 unk0;
     u8 pad[0xC - 4];
@@ -73,21 +73,21 @@ Vec3f battleGroundTechApproachPos(s32 arg1, s32 arg2) {
     f32 adjust;
     s32 type;
 
-    if ((struct battleGroundTechApproachSide_Obj1 *)arg1 != D_801BBBF0.unkDC) {
-        other = D_801BBBF0.unkDC;
+    if ((struct battleGroundTechApproachSide_Obj1 *)arg1 != gGameWork.unkDC) {
+        other = gGameWork.unkDC;
     } else {
-        other = D_801BBBF0.unkEC;
+        other = gGameWork.unkEC;
     }
     info = ((battleGroundTechApproachPos_StructObj *)other)->unk5C;
-    if ((struct battleGroundTechApproachSide_Obj1 *)arg1 == D_801BBBF0.unkDC) {
+    if ((struct battleGroundTechApproachSide_Obj1 *)arg1 == gGameWork.unkDC) {
         state = (battleGroundTechApproachPos_StructState *)D_801BC03C;
     } else {
         state = (battleGroundTechApproachPos_StructState *)D_801BC3D8;
     }
     z = info->unk60;
     angle = other->unk24->unk2C->unk12;
-    sine = func_8001EAD0(angle);
-    cosine = func_8001EB64(angle);
+    sine = mathSinTbl13(angle);
+    cosine = mathCosTbl13(angle);
     offsets = (battleGroundTechApproachPos_StructOffsets *)battleGroundTechFindRecord((u8 *)state);
     xoff = offsets->unk10;
     zoff = offsets->unk14;

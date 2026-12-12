@@ -4,13 +4,13 @@ typedef struct { u8 pad[0x5C]; s32 f5C; u8 pad2[0x32]; s16 h92; } obj053Actor2DW
 
 void obj053Actor2DWaitCue5(obj053Actor2DWaitCue5_Struct *arg0, s32 arg1) {
     s32 t = arg0->f5C;
-    if (func_80011140(arg1, t, D_802529B8, 0xA) != 0) {
-        func_8013A1B4(arg1, D_802529B8, 0xFFFFFF);
+    if (motionBlendToAll(arg1, t, D_802529B8, 0xA) != 0) {
+        humanoidSetNodesMotion(arg1, D_802529B8, 0xFFFFFF);
         arg0->h92 = 0;
         gobjSetMidProc(arg0, (void *)obj053Actor2DWaitCue2);
     }
-    if (func_80133A24(0x77) != 0) {
-        func_801339D0(0x77);
+    if (evtFlagTest(0x77) != 0) {
+        evtFlagClear(0x77);
         gobjSetMidProc(arg0, (void *)obj053BlendMotion);
     }
 }

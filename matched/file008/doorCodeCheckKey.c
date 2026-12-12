@@ -1,6 +1,6 @@
 #ifndef GG
-float func_8001EAD0(short);
-float func_8001EB64(short);
+float mathSinTbl13(short);
+float mathCosTbl13(short);
 #endif
 #include "context.h"
 

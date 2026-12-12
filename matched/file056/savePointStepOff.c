@@ -14,8 +14,8 @@ struct savePointStepOff_Struct {
 };
 
 extern savePointStepOff_Glob D_80388778;
-extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
-extern void func_8013A28C(s32, savePointStepOff_Obj);
+extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
+extern void humanoidSetBodyMotion(s32, savePointStepOff_Obj);
 extern void savePointEnd();
 
 void savePointStepOff(struct savePointStepOff_Struct *arg0, s32 arg1)
@@ -26,7 +26,7 @@ void savePointStepOff(struct savePointStepOff_Struct *arg0, s32 arg1)
   savePointStepOff_Obj *temp_v0;
   temp_a1 = arg0->unk5C;
   new_var2 = temp_a1 + 0x1C;
-  func_80011140(arg1, temp_a1, D_80388778, 0xA);
+  motionBlendToAll(arg1, temp_a1, D_80388778, 0xA);
   temp_v0 = (savePointStepOff_Obj *) new_var2;
   if (temp_v0->unk0 == 0x0168003E)
   {
@@ -35,7 +35,7 @@ void savePointStepOff(struct savePointStepOff_Struct *arg0, s32 arg1)
     new_var = savePointEnd;
     temp_v0->unk6 = 0;
     temp_v0->unk8 = 1.0f;
-    func_8013A28C(arg1, *temp_v0);
+    humanoidSetBodyMotion(arg1, *temp_v0);
     gobjSetMidProc(arg0, (void *) new_var);
   }
 }

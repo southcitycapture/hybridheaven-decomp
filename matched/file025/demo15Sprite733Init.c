@@ -46,7 +46,7 @@ typedef struct demo15Sprite733Init_Arg {
     f32 unkAC;
 } demo15Sprite733Init_Arg;
 
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern u8 D_801DA7B8[];
 extern u8 D_801D9908[];
 extern f32 D_801DD2DC;
@@ -59,7 +59,7 @@ void demo15Sprite733Init(demo15Sprite733Init_Arg *arg0, demo15Sprite733Init_Oute
     (*arg1)->unk30->unk28 = (s32)D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

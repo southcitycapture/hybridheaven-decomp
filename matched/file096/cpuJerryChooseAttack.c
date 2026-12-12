@@ -27,7 +27,7 @@ typedef struct cpuJerryChooseAttack_StructC {
     u32 unk30;
 } cpuJerryChooseAttack_StructC;
 
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -45,7 +45,7 @@ s32 cpuJerryChooseAttack(cpuJerryChooseAttack_StructA *x0, cpuJerryChooseAttack_
         arg0->unkA0 = arg0->unkA0 - 1;
         arg0->unk9A = arg0->unk9A | 0x20;
     } else if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;

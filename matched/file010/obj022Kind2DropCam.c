@@ -10,7 +10,7 @@ struct obj022CheckContact_Node {
 extern struct obj022CheckContact_Node *D_801BBCD0;
 extern void (*D_80216D10[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_80010550();
+extern s32 motionPlay();
 typedef struct obj022CheckOutsideBelow_Inner {
     u8 pad0[8];
     f32 unk8;
@@ -37,17 +37,17 @@ struct obj022Kind2Fall_Obj {
 };
 void obj022Kind2Fall(struct obj022Kind2Fall_Obj *arg0, s32 arg1);
 
-extern s32 func_8013A334(f32 *, s32, void *, s32);
+extern s32 humanoidGetNodePos(f32 *, s32, void *, s32);
 struct obj022Kind2DropCam_Arg { u8 pad0[0x24]; obj022CheckOutsideBelow_Mid *u24; u8 pad1[0x1C]; f32 u44; u8 pad2[0x14]; s32 u5C; };
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void obj022Kind2DropCam(struct obj022Kind2DropCam_Arg *arg0, s32 arg1) {
     s32 a2;
     f32 v[3];
     struct obj022CheckContact_Node *t;
     a2 = arg0->u5C;
-    func_80010550(arg1, a2);
-    func_8013A334(v, arg1, (void *)a2, 1);
-    if (func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x952, arg0, 0, 2, 3.0f, ((f32 *)(t = D_801BBCD0->unk2C))[1], t->unk8 + 20.0f, ((f32 *)t)[3], 4294967296.0f, v[0], arg0->u24->unk2C->unk8 + 5.0f, v[2], 3.0f, 35.0f, -1, -1) == 0) {
+    motionPlay(arg1, a2);
+    humanoidGetNodePos(v, arg1, (void *)a2, 1);
+    if (camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x952, arg0, 0, 2, 3.0f, ((f32 *)(t = D_801BBCD0->unk2C))[1], t->unk8 + 20.0f, ((f32 *)t)[3], 4294967296.0f, v[0], arg0->u24->unk2C->unk8 + 5.0f, v[2], 3.0f, 35.0f, -1, -1) == 0) {
         if (obj022IsHigh((void *)arg0) == 0) {
             obj022Kind2PlayMotion();
         }

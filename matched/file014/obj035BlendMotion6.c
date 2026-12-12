@@ -5,9 +5,9 @@ struct obj035Think_Table {
     s32 unk8;
 };
 extern struct obj035Think_Table D_802484DC;
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 objTurnToPlayer(s32, s16);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035WaitEventsClear_StructChild {
     u8 pad[0x78];
     s16 unk78;
@@ -68,16 +68,16 @@ void obj035BlendMotion6(struct obj035BlendMotion6_Struct *arg0, s32 arg1) {
     sp28 = arg0->unk5C;
     if (obj035CheckEvents() == 0) {
         arg0->unk2C |= 0x80;
-        if (func_8012CE9C(arg1, sp28, D_802484DC, 10) == 0) {
+        if (objMotionStep(arg1, sp28, D_802484DC, 10) == 0) {
             D_80010550(arg1, sp28);
             a = D_801BBCD0->unk2C;
             b = arg0->unk24->unk2C;
-            v = (arg0->unk24->unk2C->unk12 - func_8001EF38(a->unk4 - b->unk4, a->unkC - b->unkC)) & 0x1FFF & 0xFFFF;
+            v = (arg0->unk24->unk2C->unk12 - mathAtan2Tbl13(a->unk4 - b->unk4, a->unkC - b->unkC)) & 0x1FFF & 0xFFFF;
             if (v < 0x200 || (v > 0x1E00 && v < 0x1FFF)) {
                 sp28->unk78 = 1;
                 gobjSetMidProc(arg0, obj035WaitEventsClear);
             }
-            func_8012A94C(arg0, 0x80);
+            objTurnToPlayer(arg0, 0x80);
         }
     }
 }

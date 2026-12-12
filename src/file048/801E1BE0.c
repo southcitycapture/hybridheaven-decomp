@@ -543,11 +543,11 @@ typedef struct demo22Cut0Task3Thread0Act1_Top {
 
 extern struct demo22Cut0Task3Thread5Act4_P *D_8038D8D0;
 extern s32 D_8038D8CC;
-extern s32 func_8012CF8C(s32, s32, s32, s32);
+extern s32 kindGetSegAddr(s32, s32, s32, s32);
 extern u8 D_801D96C8[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 D_8038D89C[];
 extern u8 D_801E9D68[];
 extern u8 D_801E9D78[];
@@ -586,36 +586,36 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     }
     dobjCreate(D_8038D8CC, D_8038D89C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x46A, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x46A, 1);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x46A, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x46A, 1);
     S(1)->unk30 = (s32)D_801D9768 | 0x40000000;
     S(1)->unk24 = 0x100;
     S(1)->unk48 = 0xFF;
     S(1)->unk49 = 0xFF;
     S(1)->unk4A = 0xFF;
     S(1)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 2, 0x46A, 2);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x46A, 2);
     S(2)->unk30 = (s32)D_801D97C0 | 0x40000000;
     S(2)->unk24 = 0x100;
     S(2)->unk48 = 0;
     S(2)->unk49 = 0;
     S(2)->unk4A = 0;
     S(2)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 3, 0x46A, 3);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x46A, 3);
     S(3)->unk30 = (s32)D_801D97C0 | 0x40000000;
     S(3)->unk24 = 0x100;
     S(3)->unk48 = 0xFF;
     S(3)->unk49 = 0xFF;
     S(3)->unk4A = 0xFF;
     S(3)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 4, 0x46A, 4);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x46A, 4);
     S(4)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(4)->unk24 = 0x100;
     S(4)->unk48 = 0;
     S(4)->unk49 = 0;
     S(4)->unk4A = 0;
     S(4)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 5, 0x46A, 4);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x46A, 4);
     S(5)->unk30 = (s32)D_801D9FE8 | 0x40000000;
     S(5)->unk24 = 0x300;
     S(5)->unk48 = 0x7F;
@@ -627,9 +627,9 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(5)->unk4E = 0xFF;
     S(5)->unk4F = 0;
     T->e[5]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 6, 0x46A, 6);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x46A, 6);
     S(6)->unk30 = (s32)D_801D9FE8 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, (s32)S(6)->unk40, 0x46D, 0);
+    kindGetSegAddr(D_8038D8CC, (s32)S(6)->unk40, 0x46D, 0);
     S(6)->unk24 = 0x300;
     S(6)->unk48 = 0;
     S(6)->unk49 = 0xFF;
@@ -639,9 +639,9 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(6)->unk4D = 0xFF;
     S(6)->unk4E = 0xFF;
     S(6)->unk4F = 0;
-    func_8012C89C(D_8038D8CC, 7, 0x46A, 7);
+    objSetDobjKindModel(D_8038D8CC, 7, 0x46A, 7);
     S(7)->unk30 = (s32)D_801D9FE8 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, (s32)S(7)->unk40, 0x46D, 0);
+    kindGetSegAddr(D_8038D8CC, (s32)S(7)->unk40, 0x46D, 0);
     S(7)->unk24 = 0x300;
     S(7)->unk48 = 0;
     S(7)->unk49 = 0xFF;
@@ -651,14 +651,14 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(7)->unk4D = 0xFF;
     S(7)->unk4E = 0xFF;
     S(7)->unk4F = 0;
-    func_8012C89C(D_8038D8CC, 8, 0x46A, 8);
+    objSetDobjKindModel(D_8038D8CC, 8, 0x46A, 8);
     S(8)->unk30 = (s32)D_801D96C8 | 0x40000000;
     S(8)->unk24 = 0x100;
     S(8)->unk48 = 0xFF;
     S(8)->unk49 = 0xFF;
     S(8)->unk4A = 0xFF;
     S(8)->unk4B = 0;
-    func_8012C89C(D_8038D8CC, 9, 0x447, 1);
+    objSetDobjKindModel(D_8038D8CC, 9, 0x447, 1);
     S(9)->unk30 = (s32)func_801D9F00 | 0x40000000;
     T->e[9]->unk22 = 0;
     S(9)->unk24 = 0x300;
@@ -670,7 +670,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(9)->unk4D = 0x1E;
     S(9)->unk4E = 0xFF;
     S(9)->unk4F = 0;
-    func_8012C89C(D_8038D8CC, 0xA, 0x4D9, 0);
+    objSetDobjKindModel(D_8038D8CC, 0xA, 0x4D9, 0);
     S(10)->unk30 = (s32)D_801D9718 | 0x40000000;
     S(10)->unk24 = 0x100;
     S(10)->unk48 = 0xFF;
@@ -682,7 +682,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(11)->unk28 = D_801D9908;
     S(11)->unk0 = 0;
     S(11)->unk2C = 0;
-    func_8012CF8C(D_8038D8CC, (s32)S(11)->unk40, 0x46C, 0);
+    kindGetSegAddr(D_8038D8CC, (s32)S(11)->unk40, 0x46C, 0);
     S(11)->unk24 = 0x300;
     S(11)->unk48 = 0xFF;
     S(11)->unk49 = 0xFF;
@@ -693,7 +693,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(11)->unk4E = 0xFF;
     S(11)->unk4F = 0;
     T->e[11]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 0xC, 0x46A, 9);
+    objSetDobjKindModel(D_8038D8CC, 0xC, 0x46A, 9);
     S(12)->unk30 = (s32)D_801D9FE8 | 0x40000000;
     S(12)->unk24 = 0x300;
     S(12)->unk48 = 0xFF;
@@ -705,42 +705,42 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(12)->unk4E = 0xFF;
     S(12)->unk4F = 0;
     T->e[12]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 0xD, 0x46A, 0xE);
+    objSetDobjKindModel(D_8038D8CC, 0xD, 0x46A, 0xE);
     S(13)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(13)->unk24 = 0x100;
     S(13)->unk48 = 0;
     S(13)->unk49 = 0;
     S(13)->unk4A = 0;
     S(13)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 0xE, 0x46A, 0xF);
+    objSetDobjKindModel(D_8038D8CC, 0xE, 0x46A, 0xF);
     S(14)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(14)->unk24 = 0x100;
     S(14)->unk48 = 0;
     S(14)->unk49 = 0;
     S(14)->unk4A = 0;
     S(14)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 0xF, 0x46A, 0x10);
+    objSetDobjKindModel(D_8038D8CC, 0xF, 0x46A, 0x10);
     S(15)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(15)->unk24 = 0x100;
     S(15)->unk48 = 0;
     S(15)->unk49 = 0;
     S(15)->unk4A = 0;
     S(15)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 0x10, 0x46A, 0x11);
+    objSetDobjKindModel(D_8038D8CC, 0x10, 0x46A, 0x11);
     S(16)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(16)->unk24 = 0x100;
     S(16)->unk48 = 0;
     S(16)->unk49 = 0;
     S(16)->unk4A = 0;
     S(16)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 0x11, 0x46A, 0x12);
+    objSetDobjKindModel(D_8038D8CC, 0x11, 0x46A, 0x12);
     S(17)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(17)->unk24 = 0x100;
     S(17)->unk48 = 0;
     S(17)->unk49 = 0;
     S(17)->unk4A = 0;
     S(17)->unk4B = 0xFF;
-    func_8012C89C(D_8038D8CC, 0x12, 0x46A, 0xA);
+    objSetDobjKindModel(D_8038D8CC, 0x12, 0x46A, 0xA);
     S(18)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(18)->unk24 = 0x100;
     S(18)->unk48 = 0xFF;
@@ -748,7 +748,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(18)->unk4A = 0xFF;
     S(18)->unk4B = 0xFF;
     T->e[18]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 0x13, 0x46A, 0xB);
+    objSetDobjKindModel(D_8038D8CC, 0x13, 0x46A, 0xB);
     S(19)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(19)->unk24 = 0x100;
     S(19)->unk48 = 0xFF;
@@ -756,7 +756,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(19)->unk4A = 0xFF;
     S(19)->unk4B = 0xFF;
     T->e[19]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 0x14, 0x46A, 0xC);
+    objSetDobjKindModel(D_8038D8CC, 0x14, 0x46A, 0xC);
     S(20)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(20)->unk24 = 0x100;
     S(20)->unk48 = 0xFF;
@@ -764,7 +764,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(20)->unk4A = 0xFF;
     S(20)->unk4B = 0xFF;
     T->e[20]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 0x15, 0x46A, 0xD);
+    objSetDobjKindModel(D_8038D8CC, 0x15, 0x46A, 0xD);
     S(21)->unk30 = (s32)D_801D9628 | 0x40000000;
     S(21)->unk24 = 0x100;
     S(21)->unk48 = 0xFF;
@@ -772,7 +772,7 @@ s32 demo22Cut0Task3Thread0Act1(s32 arg0, f32 arg1) {
     S(21)->unk4A = 0xFF;
     S(21)->unk4B = 0xFF;
     T->e[21]->unk22 = 0;
-    func_8012C89C(D_8038D8CC, 0x16, 0x46A, 5);
+    objSetDobjKindModel(D_8038D8CC, 0x16, 0x46A, 5);
     S(22)->unk30 = (s32)D_801D9FE8 | 0x40000000;
     S(22)->unk24 = 0x300;
     S(22)->unk48 = 0x7F;
@@ -1568,7 +1568,7 @@ extern s32 D_801E9E6C;
 extern s32 D_801EA420[];
 
 void demo22Dobj6Kind46DFrameNext() {
-    func_8012CF8C(D_8038D8CC, ((s32 *)((s32 **)D_8038D8D0)[6])[12] + 0x40, 0x46D, D_801EA420[D_801E9E6C]);
+    kindGetSegAddr(D_8038D8CC, ((s32 *)((s32 **)D_8038D8D0)[6])[12] + 0x40, 0x46D, D_801EA420[D_801E9E6C]);
     D_801E9E6C++;
     D_801E9E6C %= 8;
 }
@@ -1587,7 +1587,7 @@ typedef struct demo22Dobj11Kind46DFrameNext_Struct1 {
 } demo22Dobj11Kind46DFrameNext_Struct1;
 
 s32 demo22Dobj11Kind46DFrameNext(void) {
-    func_8012CF8C(D_8038D8CC,
+    kindGetSegAddr(D_8038D8CC,
         ((demo22Dobj11Kind46DFrameNext_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40,
         0x46D, D_801EA420[D_801E9E70]);
     D_801E9E70++;
@@ -2239,7 +2239,7 @@ typedef struct demo22Dobj11Kind46CFrameNext_Struct1 {
 } demo22Dobj11Kind46CFrameNext_Struct1;
 
 void demo22Dobj11Kind46CFrameNext(void) {
-    func_8012CF8C(D_8038D8CC,
+    kindGetSegAddr(D_8038D8CC,
         ((demo22Dobj11Kind46CFrameNext_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40,
         0x46C, D_801EA440[D_801E9F18]);
     D_801E9F18++;
@@ -2265,7 +2265,7 @@ struct demo22Dobj11Kind46CFramePrev_Struct1 {
 
 
 void demo22Dobj11Kind46CFramePrev(void) {
-    func_8012CF8C(D_8038D8CC, ((struct demo22Dobj11Kind46CFramePrev_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40, 0x46C, D_801EA440[D_801E9F18]);
+    kindGetSegAddr(D_8038D8CC, ((struct demo22Dobj11Kind46CFramePrev_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40, 0x46C, D_801EA440[D_801E9F18]);
     D_801E9F18 = D_801E9F18 - 1;
     if (D_801E9F18 < 0) {
         D_801E9F18 = 7;
@@ -4216,10 +4216,10 @@ s32 demo22Cut0Task7Thread0Act16(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_8001791C(void);
+s32 msgChoiceMatches(void);
 
 s32 demo22Cut0Task7Thread0Act17(s32 arg0, s32 arg1) {
-    if (func_8001791C() != 0) {
+    if (msgChoiceMatches() != 0) {
         return 0x10;
     }
     return 0x11;

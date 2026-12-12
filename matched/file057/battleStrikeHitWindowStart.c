@@ -1,5 +1,5 @@
 #include "common.h"
-extern u16 func_80011590();
+extern u16 motionScaleFrames();
 
 
 typedef struct battleStrikeHitWindowStart_Copy {
@@ -76,7 +76,7 @@ void battleStrikeHitWindowStart(void *arg0, s32 arg1, void *arg2, void *arg3, vo
     var_s0 = 0;
     if ((((battleStrikeHitWindowStart_Arg0 *) arg0)->unk5C->unk80 == 0) && (((battleStrikeHitWindowStart_Arg0 *) arg0)->unk5C->unk7C == a2->unk10)) {
         copy = &((battleStrikeHitWindowStart_Arg0 *) arg0)->unk5C->unk1C;
-        if (copy->unk4 == func_80011590((u16) ((f32) (u32) a2->unk4 * copy->unk8))) {
+        if (copy->unk4 == motionScaleFrames((u16) ((f32) (u32) a2->unk4 * copy->unk8))) {
             a3->unk2DE = 1;
             a3->unk2E8 = 0;
             a3->unk32C = 0;

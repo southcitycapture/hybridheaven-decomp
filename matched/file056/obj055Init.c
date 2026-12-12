@@ -12,22 +12,22 @@ struct obj055Init_Struct {
 };
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *, void *);
-extern void func_8001F74C(void *);
-extern s32 func_80126CC0(void *, void *);
-extern s32 func_80133A24(s32);
-extern void func_80127014();
+extern void gobjSetPausable(void *);
+extern s32 objStructStart(void *, void *);
+extern s32 evtFlagTest(s32);
+extern void objCommonHumanDestruct();
 extern void obj055Main();
 
 void obj055Init(struct obj055Init_Struct *arg0, s32 arg1)
 {
     u16 id = arg0->unk38->unk18 & 0xFFFF;
 
-    if (id != 0 && func_80133A24(id) != 0) {
+    if (id != 0 && evtFlagTest(id) != 0) {
         gobjDestroy((s32)arg0);
         return;
     }
-    func_8001F74C(arg0);
-    if (func_80126CC0(arg0, func_80127014) != 0) {
+    gobjSetPausable(arg0);
+    if (objStructStart(arg0, objCommonHumanDestruct) != 0) {
         gobjSetMidProc(arg0, obj055Main);
     }
 }

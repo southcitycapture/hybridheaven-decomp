@@ -32,11 +32,11 @@ struct cpuWhaleManAttackThink_P {
     u8 pad1[0x396 - 0x3C];
     u8 unk396;
 };
-extern struct cpuWhaleManAttackThink_G D_801BBBF0;
+extern struct cpuWhaleManAttackThink_G gGameWork;
 extern u8 D_801BC03C[];
-extern u8 func_8022B3E0[];
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038D98C[];
-extern s32 func_8022AB58();
+extern s32 battleCpuLimbBreakChanged();
 
 void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuWhaleManAttackThink_P *arg1) {
     struct cpuWhaleManAttackThink_P *a1;
@@ -44,12 +44,12 @@ void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuW
     u32 t;
     u32 w;
 
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         a1 = (struct cpuWhaleManAttackThink_P *)D_801BC03C;
     } else {
         a1 = (struct cpuWhaleManAttackThink_P *)D_801BC3D8;
     }
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         a2 = (struct cpuWhaleManAttackThink_P *)D_801BC3D8;
     } else {
         a2 = (struct cpuWhaleManAttackThink_P *)D_801BC03C;
@@ -59,28 +59,28 @@ void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuW
         arg0->unkA8 = 0;
         return;
     }
-    if ((*(u16 *)&a1->unk30 & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((*(u16 *)&a1->unk30 & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = (void *)D_8038D98C;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuWhaleManChooseAttack(arg0, a1, a2);
         return;
     }
-    if (D_801BBBF0.unkB90 > 25.0f) {
+    if (gGameWork.unkB90 > 25.0f) {
         if (arg0->unk9A == 0 && a2->unk396 == 0 && arg0->unk98 != 0) {
             arg0->unk9A = arg0->unk9A | 0x100;
             cpuWhaleManChooseAttack(arg0, a1, a2);
             return;
         }
     }
-    if (D_801BBBF0.unkB90 <= 20.0f) {
+    if (gGameWork.unkB90 <= 20.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A = arg0->unk9A ^ 0x100;
             cpuWhaleManChooseAttack(arg0, a1, a2);

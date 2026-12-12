@@ -1,4 +1,4 @@
-/* The file's .data: nine handler records (the third names two handlers), then func_8037D320's `tab` image. */
+/* The file's .data: nine handler records (the third names two handlers), then battleActionBannerText's `tab` image. */
 extern u8 D_80000000[];
 extern void battleHitTimingMarkInit();
 extern void battleDownMarkInit();

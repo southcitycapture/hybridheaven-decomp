@@ -3,7 +3,7 @@ extern u8 gItemTable[];
 extern u8 D_80181ABD[];
 extern s32 gItemPreviewDobj;
 extern s32 gItemPreviewHiDobj;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
@@ -55,7 +55,7 @@ void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0) {
     s16 h;
 
     cur = arg0->unk98;
-    if (cur == (void *)((itemMenuCreatePreview_Blk *)D_801BBBF0 + 1)) {
+    if (cur == (void *)((itemMenuCreatePreview_Blk *)gGameWork + 1)) {
         var_v0 = 0;
     } else {
         var_v0 = 1;

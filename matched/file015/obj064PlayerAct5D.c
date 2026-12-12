@@ -15,8 +15,8 @@ typedef struct obj064PlayerAct5D_Struct {
 void obj064PlayerAct5D(s32 arg0, s32 arg1) {
     obj064PlayerAct5D_Struct sp18;
 
-    if (func_80133A24(0x77) != 0) {
-        func_801339D0(0x77);
+    if (evtFlagTest(0x77) != 0) {
+        evtFlagClear(0x77);
         sndPlay(0x172);
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x01900016;

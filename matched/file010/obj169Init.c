@@ -12,14 +12,14 @@ struct obj169Init_Struct {
 };
 
 extern void gobjDestroy(void *);
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 extern u8 obj169Main[];
 
 void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
     void **pa1;
 
     pa1 = &arg1;
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10, *pa1) != 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10, *pa1) != 0) {
         gobjDestroy(arg0);
         return;
     }

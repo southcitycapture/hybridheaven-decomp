@@ -6,7 +6,7 @@ struct cpuFile062AttackThinkInit_Struct {
 };
 
 extern void gobjSetMidProc(void *, void *);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern s32 cpuFile062ChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -27,7 +27,7 @@ void cpuFile062AttackThinkInit(struct cpuFile062AttackThinkInit_Struct *arg0, vo
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuFile062ChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuFile062AttackThink);
 }

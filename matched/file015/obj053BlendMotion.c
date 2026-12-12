@@ -17,9 +17,9 @@ void obj053BlendMotion(obj053BlendMotion_Struct *arg0, s32 arg1)
   struct obj053Actor30Place_Vec *g = &D_802529D0;
   s32 new_var;
   new_var = arg0->unk5C;
-  if (func_80011140(arg1, new_var, *g, 0xA) != 0)
+  if (motionBlendToAll(arg1, new_var, *g, 0xA) != 0)
   {
-    func_8013A1B4(arg1, *g, 0xFFFFFF);
+    humanoidSetNodesMotion(arg1, *g, 0xFFFFFF);
     gobjSetMidProc(arg0, obj053Motion);
   }
 }

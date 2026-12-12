@@ -22,7 +22,7 @@ struct obj044PlayerAct2_StructO {
     u8 pad0[0x2C];
     struct obj044PlayerAct2_StructC *unk2C;
 };
-extern s32 func_800178E8();
+extern s32 msgIsDone();
 void obj044PlayerAct3(s32 arg0, s32 arg1);
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_801C2F0C(u16, void *);
@@ -31,8 +31,8 @@ extern const u8 D_8024A4A4[];
 void obj044PlayerAct2(s32 arg0, s32 arg1) {
     struct obj044PlayerAct2_StructBuf b;
 
-    if (func_800178E8() != 0) {
-        func_8011AAF4(D_8024A4A4, 0x1FC, arg0, 0, 1, 0.0f, 14.0f, 52.0f, 278.0f, 0.0f, 35.0f, 26.0f, 206.0f, 0.0f, 35.0f, -1, -1);
+    if (msgIsDone() != 0) {
+        camera_changeEX(D_8024A4A4, 0x1FC, arg0, 0, 1, 0.0f, 14.0f, 52.0f, 278.0f, 0.0f, 35.0f, 26.0f, 206.0f, 0.0f, 35.0f, -1, -1);
         b.f0 = ((struct obj044PlayerAct2_StructO *)D_801BBCD0)->unk2C->unk4;
         b.f4 = ((struct obj044PlayerAct2_StructO *)D_801BBCD0)->unk2C->unkC + 30.0f;
         b.s0 = 0x1100;

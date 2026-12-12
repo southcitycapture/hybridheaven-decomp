@@ -3,8 +3,8 @@ struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E;
 struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
 
 extern s32 randInt(s32);
-extern void func_8012D844(void *, u16, u16);
-extern void func_8012D894(void *, u16, u16);
+extern void objSetSeg9FromKind(void *, u16, u16);
+extern void objSetSeg10FromKind(void *, u16, u16);
 extern u16 D_8017D1D4[];
 extern u16 D_8017D1D6;
 extern u16 D_8017D1DC[];
@@ -23,20 +23,20 @@ void modelFaceIdle(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
     if (s0->unk9E != 0) {
         s0->unk9E--;
         if (s0->unk9E == 0) {
-            func_8012D844(arg0, arg1[0], arg1[2]);
+            objSetSeg9FromKind(arg0, arg1[0], arg1[2]);
         }
     } else {
         if (D_801BBC20 & 1) return;
         sp24 = randInt(0x2BC);
         if ((arg1[1] & 0x100) && sp24 >= 0x119 && sp24 < 0x12D) {
-            func_8012D844(arg0, arg1[0], arg1[3]);
+            objSetSeg9FromKind(arg0, arg1[0], arg1[3]);
             s0->unk9E = randInt(0xA) + 5;
         }
         v0 = arg1[1] & 0xFF;
         if (v0 != 0) {
             v1 = (sp24 / 20) & 0xFF;
             if (v1 < v0) {
-                func_8012D844(arg0, arg1[0], arg1[4 + v1]);
+                objSetSeg9FromKind(arg0, arg1[0], arg1[4 + v1]);
                 s0->unk9E = randInt(0xA) + 5;
             }
         }
@@ -45,12 +45,12 @@ void modelFaceIdle(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
         if (s0->unkA0 != 0) {
             s0->unkA0--;
             if (s0->unkA0 == 0) {
-                func_8012D894(arg0, D_8017D1D4[0], D_8017D1D4[2]);
+                objSetSeg10FromKind(arg0, D_8017D1D4[0], D_8017D1D4[2]);
             }
         } else if (D_801BBC20 & 1) {
             secondaryRoll = randInt(0x2BC);
             if (secondaryRoll < 0x28) {
-                func_8012D894(arg0, arg1[0], D_8017D1DC[randInt(D_8017D1D6 & 0xFF) & 0xFF]);
+                objSetSeg10FromKind(arg0, arg1[0], D_8017D1DC[randInt(D_8017D1D6 & 0xFF) & 0xFF]);
                 s0->unkA0 = randInt(0xA) + 5;
             }
         }

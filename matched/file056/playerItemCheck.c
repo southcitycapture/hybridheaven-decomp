@@ -14,8 +14,8 @@ typedef struct playerItemCheck_StructG {
 extern playerItemCheck_StructG *D_801BBCD0;
 extern u8 D_801BBE22[];
 extern void gobjSetMidProc(s32, void *);
-extern s32 func_8014B4A0(u16, void *);
-extern u8 func_801E5010[];
+extern s32 itemObjGetPos(u16, void *);
+extern u8 playerMoveMain[];
 typedef struct playerItemStart_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
@@ -34,8 +34,8 @@ typedef struct playerItemCheck_StructA {
     s32 unk5C;
 } playerItemCheck_StructA;
 extern u16 itemObjFindNear(f32, f32, f32, f32);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_801ED72C(void *, s32, void *, u16);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 playerMoveClimbStep(void *, s32, void *, u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
@@ -58,12 +58,12 @@ void playerItemCheck(playerItemCheck_StructA *arg0, s32 arg1) {
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBE22 + 0x12) = h;
-        func_8014B4A0(h, sp44);
+        itemObjGetPos(h, sp44);
         p = D_801BBCD0->unk2C;
         r = ABS(p->unk8 - sp44[1]);
         limit = 3.0;
         if (r < limit) {
-            t1 = (s16)(0x1800 - func_8001EF38(p->unkC - sp44[2], p->unk4 - sp44[0])) & 0x1FFF;
+            t1 = (s16)(0x1800 - mathAtan2Tbl13(p->unkC - sp44[2], p->unk4 - sp44[0])) & 0x1FFF;
             p = D_801BBCD0->unk2C;
             p->unk12 = p->unk12 & 0x1FFF;
             p = D_801BBCD0->unk2C;
@@ -74,14 +74,14 @@ void playerItemCheck(playerItemCheck_StructA *arg0, s32 arg1) {
                 gobjSetMidProc((s32)arg0, playerItemStart);
                 return;
             }
-            func_801ED72C(arg0, arg1, sp40, 0);
-            gobjSetMidProc((s32)arg0, func_801E5010);
+            playerMoveClimbStep(arg0, arg1, sp40, 0);
+            gobjSetMidProc((s32)arg0, playerMoveMain);
             return;
         }
-        func_801ED72C(arg0, arg1, sp40, 0);
-        gobjSetMidProc((s32)arg0, func_801E5010);
+        playerMoveClimbStep(arg0, arg1, sp40, 0);
+        gobjSetMidProc((s32)arg0, playerMoveMain);
         return;
     }
-    func_801ED72C(arg0, arg1, sp40, 0);
-    gobjSetMidProc((s32)arg0, func_801E5010);
+    playerMoveClimbStep(arg0, arg1, sp40, 0);
+    gobjSetMidProc((s32)arg0, playerMoveMain);
 }

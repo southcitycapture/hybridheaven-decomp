@@ -74,9 +74,9 @@ class DebugStringTests(unittest.TestCase):
 /* 1008 80000008 24050235 */ addiu $a1, $zero, 565
 /* 100C 8000000C 10000001 */ b .L80000014
 /* 1010 80000010 00000000 */ nop
-/* 1014 80000014 0C046ABD */ jal func_8011AAF4
+/* 1014 80000014 0C046ABD */ jal camera_changeEX
 /* 1018 80000018 00000000 */ nop
-/* 101C 8000001C 0C046ABD */ jal func_8011AAF4
+/* 101C 8000001C 0C046ABD */ jal camera_changeEX
 /* 1020 80000020 00000000 */ nop
 '''
         calls = list(D.debug_call_arguments(D.instructions(asm)))
@@ -93,7 +93,7 @@ class DebugStringTests(unittest.TestCase):
 /* 1014 80000014 03E00008 */ jr $ra
 /* 1018 80000018 00000000 */ nop
 /* 101C 8000001C 240504AC */ addiu $a1, $zero, 1196
-/* 1020 80000020 0C046ABD */ jal func_8011AAF4
+/* 1020 80000020 0C046ABD */ jal camera_changeEX
 /* 1024 80000024 00000000 */ nop
 '''
         calls = list(D.debug_call_arguments(D.instructions(asm)))
@@ -107,7 +107,7 @@ class DebugStringTests(unittest.TestCase):
 /* 100C 8000000C 8C440000 */ lw $a0, 0($v0)
 /* 1010 80000010 2484F000 */ addiu $a0, $a0, -0x1000
 /* 1014 80000014 24050123 */ addiu $a1, $zero, 0x123
-/* 1018 80000018 0C046ABD */ jal func_8011AAF4
+/* 1018 80000018 0C046ABD */ jal camera_changeEX
 /* 101C 8000001C 00000000 */ nop
 '''
         insns = D.instructions(asm)

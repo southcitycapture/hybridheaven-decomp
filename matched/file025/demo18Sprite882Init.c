@@ -57,7 +57,7 @@ void demo18Sprite882Init(demo18Sprite882Init_StructP *arg0, demo18Sprite882Init_
     (*arg1)->unk30->unk28 = D_801D9B60;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x372, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x372, 0);
     k = 0.0500000007f;
     (*arg1)->unk30->unk4 =arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;

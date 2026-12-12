@@ -5,14 +5,14 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern u8 D_80191520[];
-extern void func_8012E584();
-extern void func_8012E654();
 extern void func_802408F0();
 extern void obj102Init();
 extern void obj104Init();
 extern void obj105Init();
 extern void obj109Init();
 extern void obj122Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern u32 D_80246830[];
 extern u32 gRoom70Placements[];
 extern u32 gRoom70Script[];
@@ -30,14 +30,14 @@ extern u32 gRoom77Placements[];
 extern u32 gRoom77Script[];
 
 u32 D_80244260[0x1E] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj102Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)obj104Init, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)obj105Init, (u32)func_8012E654,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj109Init,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj122Init, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)func_802408F0,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj102Init, (u32)objCommonAft, 0x00000000, (u32)D_80000000,
+    (u32)objCommonPre, (u32)obj104Init, (u32)objCommonAft, 0x00000000,
+    (u32)D_80000000, (u32)objCommonPre, (u32)obj105Init, (u32)objCommonAft,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj109Init,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj122Init, (u32)objCommonAft,
 };
 
 u32 D_802442D8[0x18] = {

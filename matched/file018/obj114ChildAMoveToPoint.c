@@ -20,8 +20,8 @@ typedef struct obj114ChildAHit_StructTbl {
 extern obj114ChildAHit_StructTbl D_8025C728[];
 extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
-extern s32 func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern s32 objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 typedef struct obj114ChildAHit_StructArg0 {
     u8 pad0[0x90];
     s16 unk90;
@@ -105,7 +105,7 @@ typedef struct obj114ChildAMoveToPoint_StructGlob {
     obj114ChildAMoveToPoint_StructObj *unk24;
 } obj114ChildAMoveToPoint_StructGlob;
 extern void obj114ChildFlySound();
-extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
+extern s32 objSetVelToPoint(void *, s32, s32, s32, f32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern obj114ChildAMoveToPoint_StructGlob *D_8025C6EC;
 extern s8 D_8025C6FD;
@@ -126,15 +126,15 @@ void obj114ChildAMoveToPoint(obj114ChildAMoveToPoint_StructArg0 *arg0, obj114Chi
     if (D_8025C6EC != NULL && (D_8025C6EC->unk24->unk2C->unk4 - arg1[0]->unk30->unk4) * (D_8025C6EC->unk24->unk2C->unk4 - arg1[0]->unk30->unk4) + (D_8025C6EC->unk24->unk2C->unkC - arg1[0]->unk30->unkC) * (D_8025C6EC->unk24->unk2C->unkC - arg1[0]->unk30->unkC) < 400.0f) {
         D_8025C6FD = 1;
     }
-    if (func_8012AAE8(arg0, ((s32 *)arg1[1]->unk30)[1], ((s32 *)arg1[1]->unk30)[2], ((s32 *)arg1[1]->unk30)[3], 8.0f) != 0) {
+    if (objSetVelToPoint(arg0, ((s32 *)arg1[1]->unk30)[1], ((s32 *)arg1[1]->unk30)[2], ((s32 *)arg1[1]->unk30)[3], 8.0f) != 0) {
         if (!(arg0->unk94++ & 1)) {
             i = arg0->unk92;
-            func_8012C89C(arg0, i, 3, 4);
+            objSetDobjKindModel(arg0, i, 3, 4);
             p = (obj114ChildAMoveToPoint_StructObj **)((u8 *)arg1 + i * 4);
             (*p)->unk30->unk24 = 0x60300;
             (*p)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
             dobjSetPriority(*p, 0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
+            objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, i);
             (*p)->unk30->unk18 = 0.5f;
             (*p)->unk30->unk1C = 0.5f;
             (*p)->unk30->unk20 = 0.5f;

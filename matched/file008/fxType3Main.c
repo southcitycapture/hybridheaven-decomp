@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjDestroy(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 
 typedef struct fxType3Main_Struct30 {
@@ -42,9 +42,9 @@ void fxType3Main(fxType3Main_StructArg *arg0, fxType3Main_Struct24 **arg1) {
     if (arg0->unk92 < 361) {
         arg0->unk92 -= 360;
     }
-    wave = func_8001EAD0((s16) (s32) (arg0->unk92 / (0.0439453125)));
+    wave = mathSinTbl13((s16) (s32) (arg0->unk92 / (0.0439453125)));
     (*arg1)->unk30->unk18 = arg0->unk94 * ((0.01) + (0.002) * wave);
-    wave = func_8001EB64((s16) (s32) (arg0->unk92 / (0.0439453125)));
+    wave = mathCosTbl13((s16) (s32) (arg0->unk92 / (0.0439453125)));
     (*arg1)->unk30->unk1C = arg0->unk94 * ((0.01) + (0.002) * wave);
     if ((f64) (u32) arg0->unk90 < (3.4444444444444446)) {
         gobjDestroy(arg0);

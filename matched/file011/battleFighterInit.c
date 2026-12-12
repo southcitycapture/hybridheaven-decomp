@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -23,7 +23,7 @@ extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void D_80226710(s32, u16, f32);
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern void func_80011198(s32 arg0, void *arg1);
+extern void motionResetBlend(s32 arg0, void *arg1);
 void battleFighterEnterReady(s32 arg0, s32 arg1);
 typedef struct {
     u8 pad0[0xE];
@@ -91,7 +91,7 @@ extern void battleCreatureSoundCreate(void *);
 extern void battleEspSoundCreate(void *);
 extern void battleStatusLightCreate(void *, void *);
 extern void battleFighterStartLookAround(s32, s32);
-#define G ((battleFighterInit_StructDev *)&D_801BBBF0)
+#define G ((battleFighterInit_StructDev *)&gGameWork)
 #define B(o) (*(u8 *)(p+(o)))
 #define H(o) (*(u16 *)(p+(o)))
 void battleFighterInit(battleFighterInit_StructActor *arg0, battleFighterInit_StructArg *arg1)
@@ -176,7 +176,7 @@ void battleFighterInit(battleFighterInit_StructActor *arg0, battleFighterInit_St
         }
         battleStatusLightCreate(arg0, arg1);
         if (G->id == 0x8D) G->selected = 2;
-        func_80011198((s32)arg1, data);
+        motionResetBlend((s32)arg1, data);
         if ((G->selected == 1 && arg0 == G->actor) ||
             (G->selected == 2 && arg0 == G->other)) {
             B(0x30) = (B(0x30) & ~0x1E) | 6;

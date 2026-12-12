@@ -34,11 +34,11 @@ typedef struct obj106Main_Global {
     u8 unkF47;
     u8 unkF48;
 } obj106Main_Global;
-extern obj106Main_Global D_801BBBF0;
+extern obj106Main_Global gGameWork;
 extern void gobjDestroy(void *);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-extern s32 func_80150584(void);
+extern s32 doorIsPassing(void);
 
 
 typedef struct a04S05DemoEmitterBRun_Struct {
@@ -65,12 +65,12 @@ void a04S05DemoEmitterBRun(a04S05DemoEmitterBRun_Struct *arg0, s32 arg1) {
     s32 b;
 
     t = arg0->unk3C++;
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         gobjDestroy(arg0);
         return;
     }
     if (t % 2 == 0) {
-        func_80129FB8(arg0->unk90, arg0->unk94 - 5.0f, arg0->unk98, (randInt(200) - 100) / 100.0, (randInt(100) - 50) / 100.0, arg0->unk9C == 0 ? 1 : -1, 0.2f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x80, 0x8C, -4, randInt(20) / 1000.0 + 0.3, 0xB, 0);
+        fxSpawnParticle(arg0->unk90, arg0->unk94 - 5.0f, arg0->unk98, (randInt(200) - 100) / 100.0, (randInt(100) - 50) / 100.0, arg0->unk9C == 0 ? 1 : -1, 0.2f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x80, 0x8C, -4, randInt(20) / 1000.0 + 0.3, 0xB, 0);
     }
     if (t >= 0x1E) {
         if (t == 0x1E) {
@@ -80,16 +80,16 @@ void a04S05DemoEmitterBRun(a04S05DemoEmitterBRun_Struct *arg0, s32 arg1) {
                 sndPlay(0x301);
             }
             for (i = 0; i != 6; i++) {
-                func_80129FB8(arg0->unk90, arg0->unk94 - 5.0f, arg0->unk98, (randInt(400) - 200) / 100.0, (randInt(400) - 200) / 100.0, arg0->unk9C == 0 ? 1.2 : -1.2, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x80, 0xB4, -8, randInt(40) / 1000.0 + 0.16, 0xC, 0);
+                fxSpawnParticle(arg0->unk90, arg0->unk94 - 5.0f, arg0->unk98, (randInt(400) - 200) / 100.0, (randInt(400) - 200) / 100.0, arg0->unk9C == 0 ? 1.2 : -1.2, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x80, 0xB4, -8, randInt(40) / 1000.0 + 0.16, 0xC, 0);
             }
         }
         if (t % 2 == 0) {
-            func_80129FB8(arg0->unk90, arg0->unk94, arg0->unk98, (randInt(300) - 150) / 100.0, (randInt(200) - 100) / 100.0, arg0->unk9C == 0 ? 7 : -7, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x80, 0xC8, -8, randInt(20) / 100.0 + 0.32, 0xB, 0);
+            fxSpawnParticle(arg0->unk90, arg0->unk94, arg0->unk98, (randInt(300) - 150) / 100.0, (randInt(200) - 100) / 100.0, arg0->unk9C == 0 ? 7 : -7, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x80, 0xC8, -8, randInt(20) / 100.0 + 0.32, 0xB, 0);
         }
     }
     if (t >= 0x24 && t < 0x3D) {
-        if (arg0->unk90 - 9.0 <= D_801BBBF0.unkE0->unk2C->unk4 && D_801BBBF0.unkE0->unk2C->unk4 <= arg0->unk90 + 9.0) {
-            b = D_80249988[((a04S05DemoEmitterBRun_G *)&D_801BBBF0)->unk1D];
+        if (arg0->unk90 - 9.0 <= gGameWork.unkE0->unk2C->unk4 && gGameWork.unkE0->unk2C->unk4 <= arg0->unk90 + 9.0) {
+            b = D_80249988[((a04S05DemoEmitterBRun_G *)&gGameWork)->unk1D];
             playerDamageRequestAngle(arg0->unk9C == 0 ? 0 : 0x1000, 0.3f, 0.8f, b);
         }
     }

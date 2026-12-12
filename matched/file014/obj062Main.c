@@ -15,22 +15,22 @@ typedef struct obj062Main_Struct {
 } obj062Main_Struct;
 
 extern void gobjDestroy(void *);
-extern s32 func_80126CC0(void *, void *);
-extern s32 func_80133A24(s32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern void func_80127014();
-extern void func_8012E5B0(void *, s32);
-extern void func_8012E6BC(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern s32 evtFlagTest(s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern void objCommonHumanDestruct();
+extern void humanoidPre(void *, s32);
+extern void humanoidAft(void *, s32);
 extern void obj062Setup(s32 arg0, s32 arg1);
 
 void obj062Main(obj062Main_Struct *arg0, s32 arg1) {
-    if (func_80133A24(0x47) != 0) {
+    if (evtFlagTest(0x47) != 0) {
         gobjDestroy(arg0);
         return;
     }
-    if (func_80126CC0(arg0, func_80127014) != 0) {
-        arg0->unk18 = func_8012E5B0;
-        arg0->unk20 = func_8012E6BC;
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj062Setup);
+    if (objStructStart(arg0, objCommonHumanDestruct) != 0) {
+        arg0->unk18 = humanoidPre;
+        arg0->unk20 = humanoidAft;
+        modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj062Setup);
     }
 }

@@ -1,8 +1,8 @@
 #include "common.h"
 extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern void fxLightReset(void);
-void func_801CD878(void *arg0, void **arg1);
-void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+void efFadeColorsByAge(void *arg0, void **arg1);
+void efSetAmbientBlend256(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -25,7 +25,7 @@ void efKind07Main(efKind07Main_Struct *arg0, efKind07Main_StructE **arg1) {
     f32 f;
     u8 i;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     for (i = 0; i < arg0->unk94; i++) {
         v = arg1[i]->unk30;
         f = (((f32)arg0->unk92 + 1.0) / (arg0->unk90 + 1.0)) * arg0->unk60;
@@ -33,7 +33,7 @@ void efKind07Main(efKind07Main_Struct *arg0, efKind07Main_StructE **arg1) {
         v->unk1C = f;
         v->unk18 = f;
     }
-    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * 0.8));
+    efSetAmbientBlend256(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * 0.8));
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         fxLightReset();
         efDestroyDobjs((void *)arg0, (s32 *)arg1);

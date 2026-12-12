@@ -2,36 +2,36 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuBoneSkinManMoveInit();
 extern void cpuBoneSkinManAttackThinkInit();
-u32 D_8038DA20[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBoneSkinManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBoneSkinManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DA20[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBoneSkinManMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuBoneSkinManAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern void cpuBoneSkinManMove();
 
 void cpuBoneSkinManMoveInit(s32 arg0, s32 arg1) {
-    func_80229500();
+    battleCpuMoveReset();
     gobjSetMidProc(arg0, &cpuBoneSkinManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove
+#define gGameWork gGameWork__cpuBoneSkinManMove
 #define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove
 #define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove
 #define D_801BC03C D_801BC03C__cpuBoneSkinManMove
 #define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove
-#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove
-#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove
-#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove
+#define mathSinTbl13 mathSinTbl13__cpuBoneSkinManMove
+#define mathCosTbl13 mathCosTbl13__cpuBoneSkinManMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuBoneSkinManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuBoneSkinManMove
-#define func_80228D90 func_80228D90__cpuBoneSkinManMove
-#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove
-#define func_80229260 func_80229260__cpuBoneSkinManMove
-#define func_802292D0 func_802292D0__cpuBoneSkinManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuBoneSkinManMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuBoneSkinManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuBoneSkinManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuBoneSkinManMove
 #define battleRand battleRand__cpuBoneSkinManMove
 #define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove
 typedef struct cpuBoneSkinManAttackThink_StructG {
@@ -40,7 +40,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuBoneSkinManAttackThink_StructG;
-extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
+extern cpuBoneSkinManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleRand(s32);
@@ -101,22 +101,22 @@ typedef struct cpuBoneSkinManMove_StructB {
     u8 unk329;
     s16 unk32A;
 } cpuBoneSkinManMove_StructB;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_80229260();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons();
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-#define G D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
+#define G gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
@@ -124,29 +124,29 @@ extern u8 D_801BBCAC[];
 #undef G
 #undef G232
 #undef GB90
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 #undef cpuBoneSkinManAttackThink_StructG
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove_839df435
+#define gGameWork gGameWork__cpuBoneSkinManMove_839df435
 #define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove_839df435
 #define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove_839df435
 #define D_801BC03C D_801BC03C__cpuBoneSkinManMove_839df435
 #define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove_839df435
-#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove_839df435
-#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove_839df435
-#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove_839df435
+#define mathSinTbl13 mathSinTbl13__cpuBoneSkinManMove_839df435
+#define mathCosTbl13 mathCosTbl13__cpuBoneSkinManMove_839df435
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuBoneSkinManMove_839df435
 #define battleAngleToOpponent battleAngleToOpponent__cpuBoneSkinManMove_839df435
-#define func_80228D90 func_80228D90__cpuBoneSkinManMove_839df435
-#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove_839df435
-#define func_80229260 func_80229260__cpuBoneSkinManMove_839df435
-#define func_802292D0 func_802292D0__cpuBoneSkinManMove_839df435
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuBoneSkinManMove_839df435
+#define battleCpuStickSideways battleCpuStickSideways__cpuBoneSkinManMove_839df435
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuBoneSkinManMove_839df435
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuBoneSkinManMove_839df435
 #define battleRand battleRand__cpuBoneSkinManMove_839df435
 #define cpuBoneSkinManMove_StructA cpuBoneSkinManMove_StructA__cpuBoneSkinManMove_839df435
 #define cpuBoneSkinManMove_StructB cpuBoneSkinManMove_StructB__cpuBoneSkinManMove_839df435
@@ -158,7 +158,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuBoneSkinManAttackThink_StructG;
-extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
+extern cpuBoneSkinManAttackThink_StructG gGameWork;
 
 
 extern u8 D_801BC03C[];
@@ -220,22 +220,22 @@ typedef struct cpuBoneSkinManMove_StructB {
     u8 unk329;
     s16 unk32A;
 } cpuBoneSkinManMove_StructB;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_80229260();
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons(void *, void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-#define G D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
+#define G gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
@@ -243,32 +243,32 @@ extern u8 D_801BBCAC[];
 #undef G
 #undef G232
 #undef GB90
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 #undef cpuBoneSkinManMove_StructA
 #undef cpuBoneSkinManMove_StructB
 #undef cpuBoneSkinManMove_StructC
 #undef cpuBoneSkinManAttackThink_StructG
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove_5e5228d9
+#define gGameWork gGameWork__cpuBoneSkinManMove_5e5228d9
 #define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove_5e5228d9
 #define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove_5e5228d9
 #define D_801BC03C D_801BC03C__cpuBoneSkinManMove_5e5228d9
 #define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove_5e5228d9
-#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove_5e5228d9
-#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove_5e5228d9
-#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove_5e5228d9
+#define mathSinTbl13 mathSinTbl13__cpuBoneSkinManMove_5e5228d9
+#define mathCosTbl13 mathCosTbl13__cpuBoneSkinManMove_5e5228d9
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuBoneSkinManMove_5e5228d9
 #define battleAngleToOpponent battleAngleToOpponent__cpuBoneSkinManMove_5e5228d9
-#define func_80228D90 func_80228D90__cpuBoneSkinManMove_5e5228d9
-#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove_5e5228d9
-#define func_80229260 func_80229260__cpuBoneSkinManMove_5e5228d9
-#define func_802292D0 func_802292D0__cpuBoneSkinManMove_5e5228d9
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuBoneSkinManMove_5e5228d9
+#define battleCpuStickSideways battleCpuStickSideways__cpuBoneSkinManMove_5e5228d9
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuBoneSkinManMove_5e5228d9
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuBoneSkinManMove_5e5228d9
 #define battleRand battleRand__cpuBoneSkinManMove_5e5228d9
 #define cpuBoneSkinManMove_StructA cpuBoneSkinManMove_StructA__cpuBoneSkinManMove_5e5228d9
 #define cpuBoneSkinManMove_StructB cpuBoneSkinManMove_StructB__cpuBoneSkinManMove_5e5228d9
@@ -280,7 +280,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuBoneSkinManAttackThink_StructG;
-extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
+extern cpuBoneSkinManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleRand(s32);
@@ -346,20 +346,20 @@ typedef struct cpuBoneSkinManMove_StructB {
     u8 unk329;
     s16 unk32A;
 } cpuBoneSkinManMove_StructB;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern s32 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_80229260();
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons(void *, void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-#define G D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
+#define G gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
 
 void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
     s16 t;
@@ -381,7 +381,7 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
         if (G.unk1031 >= 7 && G.unk1031 != 0xF) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if (G.unk1031 == 5 && !(a1->unk30.h & 7) && func_80229260(arg0, a1, sp30, 10) == 0) {
+        if (G.unk1031 == 5 && !(a1->unk30.h & 7) && battleCpuMashRWhenGrabbed(arg0, a1, sp30, 10) == 0) {
             if (GB90 < 15.0 || arg0->unk95 == 1) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -418,12 +418,12 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
                             return;
                         }
                         if (a1->unk6 >= 0x46) {
-                            func_802292D0(sp30, a1);
+                            battleCpuPadHoldTechButtons(sp30, a1);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_80228FD0(arg0, sp30, 4);
+                        battleCpuStickSideways(arg0, sp30, 4);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -451,22 +451,22 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
                     } else {
                         if (arg0->unk92 == 4) {
                             if (a1->unk6 >= 0x64) {
-                                if (func_80228D90(arg0, a1) != 0) {
+                                if (battleCpuFacingOpponent(arg0, a1) != 0) {
                                     a1->unk30.by.b2 = a1->unk30.by.b2 & 0xFFFC;
                                     sp30->unk4 = 0x8000;
                                     arg0->unk91 = 0;
                                     return;
                                 }
                             }
-                            func_80228FD0(arg0, sp30, 4);
+                            battleCpuStickSideways(arg0, sp30, 4);
                             return;
                         }
                         if (arg0->unk92 == 5) {
                             arg0->unk90 = arg0->unk90 + 1;
                             a1->unk328 = 3;
                             a1->unk329 = 0;
-                            sp24 = (f32)((f64)(func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0);
-                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
+                            sp24 = (f32)((f64)(mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0);
+                            a1->unk32A = (s16)(mathAtan2Tbl13(sp24, (f32)((f64)(mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
                             if (a1->unk38.f != 0 && a1->unk38.g != 0) {
                                 arg0->unk92 = 4;
                             }
@@ -485,20 +485,20 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
                 }
                 if (a1->unk6 >= 0x64 && (arg0->unk9C & 0x3F) < 0xA) {
                     t = battleAngleToOpponent(arg0) + sp34;
-                    sp30->unk6 = -func_8001EB64(t) * 80.0f;
-                    sp30->unk8 = func_8001EAD0(t) * 80.0f;
+                    sp30->unk6 = -mathCosTbl13(t) * 80.0f;
+                    sp30->unk8 = mathSinTbl13(t) * 80.0f;
                     return;
                 }
                 if (a1->unk6 >= 0x64 && (arg0->unk9C & 0x3F) == 0x20 && !(a1->unk30.by.b2 & 3)) {
-                    func_802292D0(sp30, a1);
+                    battleCpuPadHoldTechButtons(sp30, a1);
                     return;
                 }
                 if (a1->unk6 < 0x32) {
                     a1->unk328 = 3;
                     a1->unk329 = 0;
                     arg0->unk96 = (battleRand(2) << 12) + 0x800;
-                    sp24 = -func_8001EB64(arg0->unk96) * 2;
-                    a1->unk32A = func_8001EF38(sp24, func_8001EAD0(arg0->unk96) * 2);
+                    sp24 = -mathCosTbl13(arg0->unk96) * 2;
+                    a1->unk32A = mathAtan2Tbl13(sp24, mathSinTbl13(arg0->unk96) * 2);
                 }
             }
         }
@@ -507,40 +507,40 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
 #undef G
 #undef G232
 #undef GB90
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 #undef cpuBoneSkinManMove_StructA
 #undef cpuBoneSkinManMove_StructB
 #undef cpuBoneSkinManMove_StructC
 #undef cpuBoneSkinManAttackThink_StructG
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove_839df435
+#define gGameWork gGameWork__cpuBoneSkinManMove_839df435
 #define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove_839df435
 #define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove_839df435
 #define D_801BC03C D_801BC03C__cpuBoneSkinManMove_839df435
 #define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove_839df435
-#define G D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove_839df435
-#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove_839df435
-#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove_839df435
+#define G gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
+#define mathSinTbl13 mathSinTbl13__cpuBoneSkinManMove_839df435
+#define mathCosTbl13 mathCosTbl13__cpuBoneSkinManMove_839df435
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuBoneSkinManMove_839df435
 #define battleAngleToOpponent battleAngleToOpponent__cpuBoneSkinManMove_839df435
-#define func_80228D90 func_80228D90__cpuBoneSkinManMove_839df435
-#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove_839df435
-#define func_80229260 func_80229260__cpuBoneSkinManMove_839df435
-#define func_802292D0 func_802292D0__cpuBoneSkinManMove_839df435
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuBoneSkinManMove_839df435
+#define battleCpuStickSideways battleCpuStickSideways__cpuBoneSkinManMove_839df435
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuBoneSkinManMove_839df435
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuBoneSkinManMove_839df435
 #define battleRand battleRand__cpuBoneSkinManMove_839df435
 #define cpuBoneSkinManMove_StructA cpuBoneSkinManMove_StructA__cpuBoneSkinManMove_839df435
 #define cpuBoneSkinManMove_StructB cpuBoneSkinManMove_StructB__cpuBoneSkinManMove_839df435
@@ -549,63 +549,63 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
 #undef G
 #undef G232
 #undef GB90
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 #undef cpuBoneSkinManMove_StructA
 #undef cpuBoneSkinManMove_StructB
 #undef cpuBoneSkinManMove_StructC
 #undef cpuBoneSkinManAttackThink_StructG
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove
+#define gGameWork gGameWork__cpuBoneSkinManMove
 #define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove
 #define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove
 #define D_801BC03C D_801BC03C__cpuBoneSkinManMove
 #define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove
-#define G D_801BBBF0
-#define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove
-#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove
-#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove
+#define G gGameWork
+#define G232 (*(s16 *)((u8 *)&gGameWork + 0x232))
+#define GB90 (*(f32 *)((u8 *)&gGameWork + 0xB90))
+#define mathSinTbl13 mathSinTbl13__cpuBoneSkinManMove
+#define mathCosTbl13 mathCosTbl13__cpuBoneSkinManMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuBoneSkinManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuBoneSkinManMove
-#define func_80228D90 func_80228D90__cpuBoneSkinManMove
-#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove
-#define func_80229260 func_80229260__cpuBoneSkinManMove
-#define func_802292D0 func_802292D0__cpuBoneSkinManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuBoneSkinManMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuBoneSkinManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuBoneSkinManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuBoneSkinManMove
 #define battleRand battleRand__cpuBoneSkinManMove
 #define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove
 #undef G
 #undef G232
 #undef GB90
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 #undef cpuBoneSkinManAttackThink_StructG
 
 
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -615,7 +615,7 @@ void cpuBoneSkinManChooseAttack(void *arg0, void *arg1, void *arg2) {
     u8 *p2 = (u8 *) arg2;
 
     if (((*(u32 *) (p2 + 0x30) << 11) >> 30) != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         *(s16 *) (p0 + 0x9A) = (s16) (*(s16 *) (p0 + 0x9A) | 8);
     } else if ((*(u32 *) (p1 + 0x38) >> 31) != 0) {
         p1[0x2D8] = 2;
@@ -658,16 +658,16 @@ void cpuBoneSkinManAttackThinkInit(struct cpuBoneSkinManAttackThinkInit_Struct *
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuBoneSkinManChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuBoneSkinManAttackThink);
 }
 #undef cpuBoneSkinManAttackThink
 
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManAttackThink
+#define gGameWork gGameWork__cpuBoneSkinManAttackThink
 #define D_8038D7D4 D_8038D7D4__cpuBoneSkinManAttackThink
-#define func_8022AB58 func_8022AB58__cpuBoneSkinManAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuBoneSkinManAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuBoneSkinManAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuBoneSkinManAttackThink
 extern u8 D_8038D7D4[];
 
 typedef struct cpuBoneSkinManAttackThink_StructG {
@@ -709,19 +709,19 @@ typedef struct cpuBoneSkinManAttackThink_StructP {
     } unk38;
 } cpuBoneSkinManAttackThink_StructP;
 
-extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern cpuBoneSkinManAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 
 #define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
 
 #undef CALL
-#undef D_801BBBF0
-#undef func_8022AB58
-#undef func_8022B3E0
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManAttackThink_f918df01
-#define func_8022AB58 func_8022AB58__cpuBoneSkinManAttackThink_f918df01
-#define func_8022B3E0 func_8022B3E0__cpuBoneSkinManAttackThink_f918df01
+#undef gGameWork
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
+#define gGameWork gGameWork__cpuBoneSkinManAttackThink_f918df01
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuBoneSkinManAttackThink_f918df01
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuBoneSkinManAttackThink_f918df01
 #define cpuBoneSkinManChooseAttack cpuBoneSkinManChooseAttack__cpuBoneSkinManAttackThink_f918df01
 #define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManAttackThink_f918df01
 #define cpuBoneSkinManAttackThink_StructO cpuBoneSkinManAttackThink_StructO__cpuBoneSkinManAttackThink_f918df01
@@ -732,7 +732,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuBoneSkinManAttackThink_StructG;
-extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
+extern cpuBoneSkinManAttackThink_StructG gGameWork;
 void cpuBoneSkinManChooseAttack(void *arg0, void *arg1, void *arg2);
 
 
@@ -768,8 +768,8 @@ typedef struct cpuBoneSkinManAttackThink_StructP {
         u32 g : 1;
     } unk38;
 } cpuBoneSkinManAttackThink_StructP;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 
 #define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
 
@@ -777,23 +777,23 @@ void cpuBoneSkinManAttackThink(cpuBoneSkinManAttackThink_StructO *arg0, s32 arg1
     cpuBoneSkinManAttackThink_StructP *a3;
     cpuBoneSkinManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C : (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8 : (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C : (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8 : (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if ((a3->unk30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a3->unk30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuBoneSkinManAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
@@ -824,22 +824,22 @@ void cpuBoneSkinManAttackThink(cpuBoneSkinManAttackThink_StructO *arg0, s32 arg1
     }
 }
 #undef CALL
-#undef D_801BBBF0
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef gGameWork
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 #undef cpuBoneSkinManChooseAttack
 #undef cpuBoneSkinManAttackThink_StructG
 #undef cpuBoneSkinManAttackThink_StructO
 #undef cpuBoneSkinManAttackThink_StructP
 #define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
-#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManAttackThink
-#define func_8022AB58 func_8022AB58__cpuBoneSkinManAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuBoneSkinManAttackThink
+#define gGameWork gGameWork__cpuBoneSkinManAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuBoneSkinManAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuBoneSkinManAttackThink
 #undef CALL
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8038D7D4
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 
 
 struct cpuBoneSkinManChooseDefense_Arg0 {
@@ -852,14 +852,14 @@ struct cpuBoneSkinManChooseDefense_Arg1 {
     s16 unk6;
 };
 
-void func_8022A834();
+void battleCpuPickEvadeDir();
 
 void cpuBoneSkinManChooseDefense(struct cpuBoneSkinManChooseDefense_Arg0 *arg0, struct cpuBoneSkinManChooseDefense_Arg1 *arg1) {
     if (arg1->unk6 >= 0x64) {
         arg0->unkA5 = 1;
         return;
     }
-    func_8022A834();
+    battleCpuPickEvadeDir();
 }
 
 

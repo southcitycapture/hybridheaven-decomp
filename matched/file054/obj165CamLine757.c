@@ -15,26 +15,26 @@ void obj165CamLine757(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     f64 k;
 
     sp5C = arg0->unk3C++;
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015122C(D_80248804, D_802468C4, 0x14);
+        motionModelBlendThenPlay(D_80248804, D_802468C4, 0x14);
     }
-    func_8011AAF4(D_80247F28, 0x757, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 25.5f, -1, -1);
+    camera_changeEX(D_80247F28, 0x757, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 25.5f, -1, -1);
     if (!(sp5C % 2)) {
         k = 0.5;
     } else {
         k = -0.5;
     }
     F(0x1EC) = F(0x1EC) + k;
-    if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
+    if ((msgIsDone() != 0) && (arg0->unk90 != 0)) {
         F(0x1E8) = (-3.79999995f);
         F(0x1EC) = 14.1000004f;
         F(0x1F0) = 41.2000008f;
         F(0x1F4) = (-3.9000001f);
         F(0x1F8) = 16.2000008f;
         F(0x1FC) = 50.0999985f;
-        func_800179B0(D_80247208);
-        func_8015115C(D_80248804, D_802468DC);
+        msgStart(D_80247208);
+        motionModelPlay(D_80248804, D_802468DC);
         arg0->unk90 = 0;
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj165CamLine77C);

@@ -82,7 +82,7 @@ struct demo00Cut3Task0Thread0Act2CameraWait_S1 {
     u8 pad[0xE8];
     struct demo00Cut3Task0Thread0Act2CameraWait_S2 *unkE8;
 };
-#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&D_801BBBF0)
+#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&gGameWork)
 
 s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
     f64 a;

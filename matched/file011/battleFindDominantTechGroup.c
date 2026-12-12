@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 #include "ctx_probe.h"
@@ -24,7 +24,7 @@ typedef struct battleFindDominantTechGroup_G {
     battleFindDominantTechGroup_E *unk444;
     battleFindDominantTechGroup_E *unk448;
 } battleFindDominantTechGroup_G;
-#define G_80232FEC ((battleFindDominantTechGroup_G *)D_801BBBF0)
+#define G_80232FEC ((battleFindDominantTechGroup_G *)gGameWork)
 
 void battleFindDominantTechGroup(battleFindDominantTechGroup_E *self) {
     battleFindDominantTechGroup_E *obj;

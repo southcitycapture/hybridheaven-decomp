@@ -88,11 +88,11 @@ const u8 D_8018BBF0[0xB44] =
 
 
 #define gBattleModeRecord gBattleModeRecord__roomPreloadStageFiles
-#define D_801BBBF0 D_801BBBF0__roomPreloadStageFiles
+#define gGameWork gGameWork__roomPreloadStageFiles
 #define D_801BBC1C D_801BBC1C__roomPreloadStageFiles
 #define fileEnsureLoaded fileEnsureLoaded__roomPreloadStageFiles
 #define kindPreloadFiles kindPreloadFiles__roomPreloadStageFiles
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 u16 fileEnsureLoaded(u16 arg0);
 void kindPreloadFiles(s32 arg0);
 
@@ -176,7 +176,7 @@ void roomPreloadStageFiles(s32 arg0)
         fileEnsureLoaded(0xCC);
         fileEnsureLoaded(0x126);
         fileEnsureLoaded(0x1AE);
-        if (*(u16 *)(D_801BBBF0 + 0x2C) == 10) {
+        if (*(u16 *)(gGameWork + 0x2C) == 10) {
             if (*(u16 *)(gBattleModeRecord + 0x10) == 0) {
                 *(u16 *)(gBattleModeRecord + 0x10) = 0x29;
             }
@@ -186,30 +186,30 @@ void roomPreloadStageFiles(s32 arg0)
             }
             kindPreloadFiles(*(u16 *)(gBattleModeRecord + 0x12));
         } else {
-            switch (D_801BBBF0[0xF7]) {
+            switch (gGameWork[0xF7]) {
             case 0:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x11C);
                 } else {
                     kindPreloadFiles(0x29);
                 }
                 break;
             case 1:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x11B);
                 } else {
                     kindPreloadFiles(0x2C);
                 }
                 break;
             case 2:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x2D);
                 } else {
                     kindPreloadFiles(0x2D);
                 }
                 break;
             case 3:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x50);
                 } else {
                     kindPreloadFiles(0x50);
@@ -221,7 +221,7 @@ void roomPreloadStageFiles(s32 arg0)
     }
 }
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC1C
 #undef fileEnsureLoaded
 #undef kindPreloadFiles
@@ -229,17 +229,17 @@ void roomPreloadStageFiles(s32 arg0)
 
 
 #define gRoomStageKind gRoomStageKind__roomLoadStageOverlays
-#define D_801BBBF0 D_801BBBF0__roomLoadStageOverlays
+#define gGameWork gGameWork__roomLoadStageOverlays
 #define D_801BBBF4 D_801BBBF4__roomLoadStageOverlays
 #define fileLoadOverlay fileLoadOverlay__roomLoadStageOverlays
 #define battleSetActive battleSetActive__roomLoadStageOverlays
 #define func_801BF1A0 func_801BF1A0__roomLoadStageOverlays
-extern u8 D_801BBBF0[];
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 1 of 458 fields this function uses (full type: include/types/main.h) */
+extern u8 gGameWork[];
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 1 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x1126];
-} T_D_801BBBF0;
+} T_gGameWork;
 s32 battleSetActive(s32 arg0);
 extern s32 fileLoadOverlay(s32);
 extern void func_801BF1A0(void);
@@ -251,8 +251,8 @@ void roomLoadStageOverlays(u16 arg0)
 {
 
     gOverlayLoadPtr = func_801BF1A0;
-    ((T_D_801BBBF0 *)D_801BBBF0)->unk2C = gRoomStageKind[arg0];
-    switch (((T_D_801BBBF0 *)D_801BBBF0)->unk2C) {
+    ((T_gGameWork *)gGameWork)->unk2C = gRoomStageKind[arg0];
+    switch (((T_gGameWork *)gGameWork)->unk2C) {
     case 1: case 2: case 3: case 7: case 8:
         fileLoadOverlay(9);
         fileLoadOverlay(10);
@@ -326,7 +326,7 @@ void roomLoadStageOverlays(u16 arg0)
     }
 }
 #undef gRoomStageKind
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF4
 #undef fileLoadOverlay
 #undef battleSetActive
@@ -426,7 +426,7 @@ void fileStreamEnd(void) {
 
 extern s32 fileLoadAtHeapTopStep(u16);
 extern s32 fileLoadAllocStep(u16);
-extern s32 func_800045E8(u16);
+extern s32 fileLoadAlloc(u16);
 extern s32 fileFillTextures(u16, s32);
 extern s32 fileFillTexturesStep(u16, s32);
 extern s32 resFindFile(u16);
@@ -471,7 +471,7 @@ u16 fileEnsureLoaded(u16 arg0)
             case 0:
                 break;
             default:
-                D_800892B0.unk42C4 = func_800045E8(*id);
+                D_800892B0.unk42C4 = fileLoadAlloc(*id);
                 fileFillTextures(*id, D_800892B0.unk42C4);
                 return 1;
         }
@@ -485,14 +485,14 @@ u16 fileEnsureLoaded(u16 arg0)
 #define gRoomTable gRoomTable__roomRunScript
 #define gPlayerParams gPlayerParams__roomRunScript
 #define D_8017DC42 D_8017DC42__roomRunScript
-#define D_801BBBF0 D_801BBBF0__roomRunScript
+#define gGameWork gGameWork__roomRunScript
 #define resCount resCount__roomRunScript
-#define func_80017014 func_80017014__roomRunScript
+#define resGetFile resGetFile__roomRunScript
 #define sndPlay sndPlay__roomRunScript
 #define fileStreamEnd fileStreamEnd__roomRunScript
 #define fileEnsureLoaded fileEnsureLoaded__roomRunScript
 #define roomSpawnPlacements_Struct roomSpawnPlacements_Struct__roomRunScript
-#define func_8012FF4C func_8012FF4C__roomRunScript
+#define roomGetEntryKind roomGetEntryKind__roomRunScript
 #define demoSetNextMode demoSetNextMode__roomRunScript
 #define demoGetRecordFlag demoGetRecordFlag__roomRunScript
 #define demoSetRecordFlag demoSetRecordFlag__roomRunScript
@@ -510,12 +510,12 @@ typedef struct roomSpawnPlacements_Struct {
     u16 unk8;
 } roomSpawnPlacements_Struct;
 extern roomSpawnPlacements_Struct *gRoomTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void fileStreamEnd(void);
 u16 fileEnsureLoaded(u16 arg0);
 extern s32 resCount(void);
-extern s32 func_80017014(s32);
-extern u16 func_8012FF4C(void);
+extern s32 resGetFile(s32);
+extern u16 roomGetEntryKind(void);
 extern void sndPlay(u16);
 extern s32 demoSetNextMode(s32);
 extern s32 demoSetRecordFlag(s32);
@@ -528,9 +528,9 @@ extern void demoSetNumber(s32);
 extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
-#define B(o) (*(s8 *)(D_801BBBF0 + (o)))
-#define H(o) (*(u16 *)(D_801BBBF0 + (o)))
-#define F(o) (*(f32 *)(D_801BBBF0 + (o)))
+#define B(o) (*(s8 *)(gGameWork + (o)))
+#define H(o) (*(u16 *)(gGameWork + (o)))
+#define F(o) (*(f32 *)(gGameWork + (o)))
 typedef struct roomRunScript_StructState {
     u8 pad0[4];
     u8 flag;
@@ -550,17 +550,17 @@ typedef struct roomRunScript_StructState {
 #undef gRoomTable
 #undef gPlayerParams
 #undef D_8017DC42
-#undef D_801BBBF0
+#undef gGameWork
 #undef F
 #undef H
 #undef ST
 #undef resCount
-#undef func_80017014
+#undef resGetFile
 #undef sndPlay
 #undef fileStreamEnd
 #undef fileEnsureLoaded
 #undef roomSpawnPlacements_Struct
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef demoSetNextMode
 #undef demoGetRecordFlag
 #undef demoSetRecordFlag
@@ -575,15 +575,15 @@ typedef struct roomRunScript_StructState {
 #define gRoomTable gRoomTable__roomRunScript_999dc27e
 #define gPlayerParams gPlayerParams__roomRunScript_999dc27e
 #define D_8017DC42 D_8017DC42__roomRunScript_999dc27e
-#define D_801BBBF0 D_801BBBF0__roomRunScript_999dc27e
+#define gGameWork gGameWork__roomRunScript_999dc27e
 #define resCount resCount__roomRunScript_999dc27e
-#define func_80017014 func_80017014__roomRunScript_999dc27e
+#define resGetFile resGetFile__roomRunScript_999dc27e
 #define sndPlay sndPlay__roomRunScript_999dc27e
 #define fileStreamEnd fileStreamEnd__roomRunScript_999dc27e
 #define fileEnsureLoaded fileEnsureLoaded__roomRunScript_999dc27e
 #define roomRunScript_StructState roomRunScript_StructState__roomRunScript_999dc27e
 #define roomSpawnPlacements_Struct roomSpawnPlacements_Struct__roomRunScript_999dc27e
-#define func_8012FF4C func_8012FF4C__roomRunScript_999dc27e
+#define roomGetEntryKind roomGetEntryKind__roomRunScript_999dc27e
 #define demoSetNextMode demoSetNextMode__roomRunScript_999dc27e
 #define demoGetRecordFlag demoGetRecordFlag__roomRunScript_999dc27e
 #define demoSetRecordFlag demoSetRecordFlag__roomRunScript_999dc27e
@@ -604,12 +604,12 @@ extern u8 D_80037744[];
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
 extern roomSpawnPlacements_Struct *gRoomTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void fileStreamEnd(void);
 u16 fileEnsureLoaded(u16 arg0);
 extern s32 resCount(void);
-extern s32 func_80017014(s32);
-extern u16 func_8012FF4C(void);
+extern s32 resGetFile(s32);
+extern u16 roomGetEntryKind(void);
 extern void sndPlay(u16);
 extern s32 demoSetNextMode(s32);
 extern s32 demoSetRecordFlag(u8);
@@ -623,9 +623,9 @@ extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
 #define DPRINT(args) ((void)(args))
-#define B(o) (*(s8 *)(D_801BBBF0 + (o)))
-#define H(o) (*(u16 *)(D_801BBBF0 + (o)))
-#define F(o) (*(f32 *)(D_801BBBF0 + (o)))
+#define B(o) (*(s8 *)(gGameWork + (o)))
+#define H(o) (*(u16 *)(gGameWork + (o)))
+#define F(o) (*(f32 *)(gGameWork + (o)))
 typedef struct roomRunScript_StructState {
     u8 pad0[4];
     u8 flag;
@@ -661,7 +661,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
         switch (op) {
         case 15:
             p++;
-            if (!func_80017014(resCount()) && !fileEnsureLoaded(*p)) {
+            if (!resGetFile(resCount()) && !fileEnsureLoaded(*p)) {
                 CUR = saved;
                 return 0;
             }
@@ -674,7 +674,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
         case 1:
             p++;
-            if (!func_80017014(resCount())) {
+            if (!resGetFile(resCount())) {
                 if (ST->flag == 0) {
                     if (!fileEnsureLoaded((*gKindTable[*p])[0] & 0x0FFFFFFF)) {
                         CUR = saved;
@@ -692,7 +692,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 17:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x198) = *++p;
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
@@ -708,7 +708,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 3:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x198) = *++p;
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
@@ -718,7 +718,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 21:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x111C) = *++p;
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
@@ -734,7 +734,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 20:
-            if (24 != func_8012FF4C()) {
+            if (24 != roomGetEntryKind()) {
                 F(0x111C) = *++p;
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
@@ -744,20 +744,20 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             }
             break;
         case 4:
-            D_801BBBF0[0xF20] = *++p;
-            D_801BBBF0[0xF21] = *++p;
-            D_801BBBF0[0xF22] = *++p;
-            D_801BBBF0[0xF36] = D_801BBBF0[0xF20];
-            D_801BBBF0[0xF37] = D_801BBBF0[0xF21];
-            D_801BBBF0[0xF38] = D_801BBBF0[0xF22];
+            gGameWork[0xF20] = *++p;
+            gGameWork[0xF21] = *++p;
+            gGameWork[0xF22] = *++p;
+            gGameWork[0xF36] = gGameWork[0xF20];
+            gGameWork[0xF37] = gGameWork[0xF21];
+            gGameWork[0xF38] = gGameWork[0xF22];
             break;
         case 5:
-            D_801BBBF0[0xF23] = *++p;
-            D_801BBBF0[0xF24] = *++p;
-            D_801BBBF0[0xF25] = *++p;
-            D_801BBBF0[0xF39] = D_801BBBF0[0xF23];
-            D_801BBBF0[0xF3A] = D_801BBBF0[0xF24];
-            D_801BBBF0[0xF3B] = D_801BBBF0[0xF25];
+            gGameWork[0xF23] = *++p;
+            gGameWork[0xF24] = *++p;
+            gGameWork[0xF25] = *++p;
+            gGameWork[0xF39] = gGameWork[0xF23];
+            gGameWork[0xF3A] = gGameWork[0xF24];
+            gGameWork[0xF3B] = gGameWork[0xF25];
             break;
         case 6:
             B(0xF26) = *++p;
@@ -768,12 +768,12 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             B(0xF3E) = B(0xF28);
             break;
         case 7:
-            D_801BBBF0[0xF29] = *++p;
-            D_801BBBF0[0xF2A] = *++p;
-            D_801BBBF0[0xF2B] = *++p;
-            D_801BBBF0[0xF3F] = D_801BBBF0[0xF29];
-            D_801BBBF0[0xF40] = D_801BBBF0[0xF2A];
-            D_801BBBF0[0xF41] = D_801BBBF0[0xF2B];
+            gGameWork[0xF29] = *++p;
+            gGameWork[0xF2A] = *++p;
+            gGameWork[0xF2B] = *++p;
+            gGameWork[0xF3F] = gGameWork[0xF29];
+            gGameWork[0xF40] = gGameWork[0xF2A];
+            gGameWork[0xF41] = gGameWork[0xF2B];
             break;
         case 8:
             B(0xF2C) = *++p;
@@ -784,26 +784,26 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             B(0xF44) = B(0xF2E);
             break;
         case 9:
-            D_801BBBF0[0xF32] = *++p;
-            D_801BBBF0[0xF33] = *++p;
-            D_801BBBF0[0xF34] = *++p;
-            D_801BBBF0[0xF35] = *++p;
-            D_801BBBF0[0xF45] = D_801BBBF0[0xF32];
-            D_801BBBF0[0xF46] = D_801BBBF0[0xF33];
-            D_801BBBF0[0xF47] = D_801BBBF0[0xF34];
-            D_801BBBF0[0xF48] = D_801BBBF0[0xF35];
+            gGameWork[0xF32] = *++p;
+            gGameWork[0xF33] = *++p;
+            gGameWork[0xF34] = *++p;
+            gGameWork[0xF35] = *++p;
+            gGameWork[0xF45] = gGameWork[0xF32];
+            gGameWork[0xF46] = gGameWork[0xF33];
+            gGameWork[0xF47] = gGameWork[0xF34];
+            gGameWork[0xF48] = gGameWork[0xF35];
             break;
         case 14:
             p++;
-            if (9 != func_8012FF4C() && 24 != func_8012FF4C() &&
-                30 != func_8012FF4C() && 31 != func_8012FF4C() && 29 != func_8012FF4C()) {
+            if (9 != roomGetEntryKind() && 24 != roomGetEntryKind() &&
+                30 != roomGetEntryKind() && 31 != roomGetEntryKind() && 29 != roomGetEntryKind()) {
                 H(6) = *p;
             }
             break;
         case 13:
             while (*++p != 0) {
-                if (9 != func_8012FF4C() && 24 != func_8012FF4C() &&
-                    30 != func_8012FF4C() && 31 != func_8012FF4C() && 29 != func_8012FF4C()) {
+                if (9 != roomGetEntryKind() && 24 != roomGetEntryKind() &&
+                    30 != roomGetEntryKind() && 31 != roomGetEntryKind() && 29 != roomGetEntryKind()) {
                     sndPlay(*p);
                 }
             }
@@ -889,15 +889,15 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef gRoomTable
 #undef gPlayerParams
 #undef D_8017DC42
-#undef D_801BBBF0
+#undef gGameWork
 #undef resCount
-#undef func_80017014
+#undef resGetFile
 #undef sndPlay
 #undef fileStreamEnd
 #undef fileEnsureLoaded
 #undef roomRunScript_StructState
 #undef roomSpawnPlacements_Struct
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef demoSetNextMode
 #undef demoGetRecordFlag
 #undef demoSetRecordFlag
@@ -906,7 +906,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef paramInitKiosk
 #undef demoSetTimelineMode
 #undef demoSetNumber
-#define B(o) (*(s8 *)(D_801BBBF0 + (o)))
+#define B(o) (*(s8 *)(gGameWork + (o)))
 #define CUR (*(s16 **)(D_8008D54C + 8))
 #define D_80037744 D_80037744__roomRunScript
 #define D_8008D558 D_8008D558__roomRunScript
@@ -914,17 +914,17 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #define gRoomTable gRoomTable__roomRunScript
 #define gPlayerParams gPlayerParams__roomRunScript
 #define D_8017DC42 D_8017DC42__roomRunScript
-#define D_801BBBF0 D_801BBBF0__roomRunScript
-#define F(o) (*(f32 *)(D_801BBBF0 + (o)))
-#define H(o) (*(u16 *)(D_801BBBF0 + (o)))
+#define gGameWork gGameWork__roomRunScript
+#define F(o) (*(f32 *)(gGameWork + (o)))
+#define H(o) (*(u16 *)(gGameWork + (o)))
 #define ST ((roomRunScript_StructState *)D_8008D558)
 #define resCount resCount__roomRunScript
-#define func_80017014 func_80017014__roomRunScript
+#define resGetFile resGetFile__roomRunScript
 #define sndPlay sndPlay__roomRunScript
 #define fileStreamEnd fileStreamEnd__roomRunScript
 #define fileEnsureLoaded fileEnsureLoaded__roomRunScript
 #define roomSpawnPlacements_Struct roomSpawnPlacements_Struct__roomRunScript
-#define func_8012FF4C func_8012FF4C__roomRunScript
+#define roomGetEntryKind roomGetEntryKind__roomRunScript
 #define demoSetNextMode demoSetNextMode__roomRunScript
 #define demoGetRecordFlag demoGetRecordFlag__roomRunScript
 #define demoSetRecordFlag demoSetRecordFlag__roomRunScript
@@ -944,14 +944,14 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef gRoomTable
 #undef gPlayerParams
 #undef D_8017DC42
-#undef D_801BBBF0
+#undef gGameWork
 #undef resCount
-#undef func_80017014
+#undef resGetFile
 #undef sndPlay
 #undef fileStreamEnd
 #undef fileEnsureLoaded
 #undef roomSpawnPlacements_Struct
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef demoSetNextMode
 #undef demoGetRecordFlag
 #undef demoSetRecordFlag
@@ -963,7 +963,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 
 #define D_80037744 D_80037744__roomSpawnPlacementList
 #define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList
-#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementList
+#define gGameWork gGameWork__roomSpawnPlacementList
 #define roomResetFrameFlags_Struct roomResetFrameFlags_Struct__roomSpawnPlacementList
 #define debugHalt debugHalt__roomSpawnPlacementList
 #define roomSpawnPlacementList roomSpawnPlacementList_ctxdecl
@@ -976,7 +976,7 @@ typedef struct roomResetFrameFlags_Struct {
     u8 unk187;
     u32 unk188;
 } roomResetFrameFlags_Struct;
-extern struct roomResetFrameFlags_Struct D_801BBBF0;
+extern struct roomResetFrameFlags_Struct gGameWork;
 #undef roomSpawnPlacementList
 
 typedef struct roomSpawnPlacementList_Entry {
@@ -1019,18 +1019,18 @@ extern void debugHalt(s32);
 
 #undef D_80037744
 #undef D_8012C4D0
-#undef D_801BBBF0
+#undef gGameWork
 #undef debugHalt
 #define B_801760C0 B_801760C0__roomSpawnPlacementList_e1be8ed0
 #define D_80037744 D_80037744__roomSpawnPlacementList_e1be8ed0
 #define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList_e1be8ed0
-#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementList_e1be8ed0
+#define gGameWork gGameWork__roomSpawnPlacementList_e1be8ed0
 #define roomSpawnPlacementList_Args roomSpawnPlacementList_Args__roomSpawnPlacementList_e1be8ed0
 #define roomSpawnPlacementList_Entry roomSpawnPlacementList_Entry__roomSpawnPlacementList_e1be8ed0
 #define roomSpawnPlacementList_G roomSpawnPlacementList_G__roomSpawnPlacementList_e1be8ed0
 #define roomSpawnPlacementList_Obj roomSpawnPlacementList_Obj__roomSpawnPlacementList_e1be8ed0
 #define debugHalt debugHalt__roomSpawnPlacementList_e1be8ed0
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 
 #define DPRINT(args) ((void)(args))
@@ -1095,13 +1095,13 @@ u16 arg1;
         }
         else
         {
-          temp_v0 = D_8012C4D0(((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk3C, *B_801760C0[var_v0 - 1], arg0->unk4);
+          temp_v0 = D_8012C4D0(((roomSpawnPlacementList_G *) (&gGameWork))->unk3C, *B_801760C0[var_v0 - 1], arg0->unk4);
           if (temp_v0 != 0)
           {
             temp_v0->unk36 = arg0->unk2;
             temp_v0->unk38 = arg0;
-            temp_v0->unk35 = (s8) ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104;
-            ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104 = ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104 + 1;
+            temp_v0->unk35 = (s8) ((roomSpawnPlacementList_G *) (&gGameWork))->unk104;
+            ((roomSpawnPlacementList_G *) (&gGameWork))->unk104 = ((roomSpawnPlacementList_G *) (&gGameWork))->unk104 + 1;
           }
           else
           {
@@ -1123,7 +1123,7 @@ u16 arg1;
 #undef B_801760C0
 #undef D_80037744
 #undef D_8012C4D0
-#undef D_801BBBF0
+#undef gGameWork
 #undef roomSpawnPlacementList_Args
 #undef roomSpawnPlacementList_Entry
 #undef roomSpawnPlacementList_G
@@ -1131,11 +1131,11 @@ u16 arg1;
 #undef debugHalt
 #define D_80037744 D_80037744__roomSpawnPlacementList
 #define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList
-#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementList
+#define gGameWork gGameWork__roomSpawnPlacementList
 #define debugHalt debugHalt__roomSpawnPlacementList
 #undef D_80037744
 #undef D_8012C4D0
-#undef D_801BBBF0
+#undef gGameWork
 #undef roomResetFrameFlags_Struct
 #undef debugHalt
 
@@ -1198,47 +1198,47 @@ void objClearFlags(objClearFlags_Struct *arg0) {
     arg0->unk30 = 0;
 }
 
-typedef struct func_801264D4_Sub {
+typedef struct objSetDobjPosYaw_Sub {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad2[2];
     u16 unk12;
-} func_801264D4_Sub;
-typedef struct func_801264D4_Obj {
+} objSetDobjPosYaw_Sub;
+typedef struct objSetDobjPosYaw_Obj {
     u8 pad[0x2C];
-    func_801264D4_Sub *unk2C;
-    func_801264D4_Sub *unk30;
-} func_801264D4_Obj;
-extern func_801264D4_Obj *D_8008DA88[];
-typedef struct func_8012636C_Src {
+    objSetDobjPosYaw_Sub *unk2C;
+    objSetDobjPosYaw_Sub *unk30;
+} objSetDobjPosYaw_Obj;
+extern objSetDobjPosYaw_Obj *gProcDobjs[];
+typedef struct objSetDobjFromPlacement_Src {
     u8 pad[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
-} func_8012636C_Src;
-typedef struct func_8012636C_Arg {
+} objSetDobjFromPlacement_Src;
+typedef struct objSetDobjFromPlacement_Arg {
     u8 pad[0x38];
-    func_8012636C_Src *unk38;
-} func_8012636C_Arg;
-typedef struct func_8012636C_Sub {
+    objSetDobjFromPlacement_Src *unk38;
+} objSetDobjFromPlacement_Arg;
+typedef struct objSetDobjFromPlacement_Sub {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad2[2];
     u16 unk12;
-} func_8012636C_Sub;
-typedef struct func_8012636C_Obj {
+} objSetDobjFromPlacement_Sub;
+typedef struct objSetDobjFromPlacement_Obj {
     u8 pad[0x2C];
-    func_8012636C_Sub *unk2C;
-    func_8012636C_Sub *unk30;
-} func_8012636C_Obj;
+    objSetDobjFromPlacement_Sub *unk2C;
+    objSetDobjFromPlacement_Sub *unk30;
+} objSetDobjFromPlacement_Obj;
 
-void func_8012636C(func_8012636C_Arg *arg0, s32 arg1) {
-    func_8012636C_Obj **p = (func_8012636C_Obj **)D_8008DA88 + arg1;
+void objSetDobjFromPlacement(objSetDobjFromPlacement_Arg *arg0, s32 arg1) {
+    objSetDobjFromPlacement_Obj **p = (objSetDobjFromPlacement_Obj **)gProcDobjs + arg1;
     if ((*p)->unk2C != NULL) {
         (*p)->unk2C->unk4 = (f32)arg0->unk38->unk6 / 10.0;
         (*p)->unk2C->unk8 = (f32)arg0->unk38->unk8 / 10.0;
@@ -1256,12 +1256,12 @@ void func_8012636C(func_8012636C_Arg *arg0, s32 arg1) {
 
 
 
-void func_801264D4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u16 arg5) {
-    func_801264D4_Obj **temp_v0;
-    func_801264D4_Sub *temp_a0;
-    func_801264D4_Obj *temp_v1;
+void objSetDobjPosYaw(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u16 arg5) {
+    objSetDobjPosYaw_Obj **temp_v0;
+    objSetDobjPosYaw_Sub *temp_a0;
+    objSetDobjPosYaw_Obj *temp_v1;
 
-    temp_v0 = &D_8008DA88[arg1];
+    temp_v0 = &gProcDobjs[arg1];
     temp_v1 = *temp_v0;
     temp_a0 = temp_v1->unk2C;
     if (temp_a0 != NULL) {
@@ -1277,9 +1277,9 @@ void func_801264D4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u16 arg5) {
     (*temp_v0)->unk30->unk12 = arg5;
 }
 
-#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementGroupList
-#define func_8012C4D0 func_8012C4D0__roomSpawnPlacementGroupList
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__roomSpawnPlacementGroupList
+#define objCreate objCreate__roomSpawnPlacementGroupList
+extern u8 gGameWork[];
 
 typedef struct roomSpawnPlacementGroupList_Entry {
     u16 unk0;
@@ -1316,19 +1316,19 @@ typedef struct roomSpawnPlacementGroupList_G {
 
 extern u8 D_80037744[];
 extern roomSpawnPlacementGroupList_Args *gPlacementTypeDescs[];
-extern roomSpawnPlacementGroupList_Obj *func_8012C4D0(s32, roomSpawnPlacementGroupList_Args, s32);
+extern roomSpawnPlacementGroupList_Obj *objCreate(s32, roomSpawnPlacementGroupList_Args, s32);
 extern void debugHalt(s32);
 
-#undef D_801BBBF0
-#undef func_8012C4D0
+#undef gGameWork
+#undef objCreate
 #define gPlacementTypeDescs gPlacementTypeDescs__roomSpawnPlacementGroupList_7c0bc5c4
-#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementGroupList_7c0bc5c4
+#define gGameWork gGameWork__roomSpawnPlacementGroupList_7c0bc5c4
 #define roomSpawnPlacementGroupList_Args roomSpawnPlacementGroupList_Args__roomSpawnPlacementGroupList_7c0bc5c4
 #define roomSpawnPlacementGroupList_Entry roomSpawnPlacementGroupList_Entry__roomSpawnPlacementGroupList_7c0bc5c4
 #define roomSpawnPlacementGroupList_G roomSpawnPlacementGroupList_G__roomSpawnPlacementGroupList_7c0bc5c4
 #define roomSpawnPlacementGroupList_Obj roomSpawnPlacementGroupList_Obj__roomSpawnPlacementGroupList_7c0bc5c4
-#define func_8012C4D0 func_8012C4D0__roomSpawnPlacementGroupList_7c0bc5c4
-extern u8 D_801BBBF0[];
+#define objCreate objCreate__roomSpawnPlacementGroupList_7c0bc5c4
+extern u8 gGameWork[];
 typedef struct roomSpawnPlacementGroupList_Args {
     s32 unk0;
     s32 unk4;
@@ -1350,7 +1350,7 @@ typedef struct roomSpawnPlacementGroupList_Obj {
     u16 unk36;
     roomSpawnPlacementGroupList_Entry *unk38;
 } roomSpawnPlacementGroupList_Obj;
-extern roomSpawnPlacementGroupList_Obj *func_8012C4D0(void *arg0, roomSpawnPlacementGroupList_Args arg1, s32 arg2);
+extern roomSpawnPlacementGroupList_Obj *objCreate(void *arg0, roomSpawnPlacementGroupList_Args arg1, s32 arg2);
 
 
 #define DPRINT(args) ((void)(args))
@@ -1378,7 +1378,7 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
   {
     do
     {
-      if ((var_s0->unk1E & arg1) && (var_s0->unk1C & ((roomSpawnPlacementGroupList_G *) (&D_801BBBF0))->unk2))
+      if ((var_s0->unk1E & arg1) && (var_s0->unk1C & ((roomSpawnPlacementGroupList_G *) (&gGameWork))->unk2))
       {
         if (var_v0 == 0xFFFF)
         {
@@ -1389,13 +1389,13 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
         }
         else
         {
-          temp_v0 = func_8012C4D0(((roomSpawnPlacementGroupList_G *) (&D_801BBBF0))->unk3C, *gPlacementTypeDescs[var_v0 - 1], var_s0->unk4);
+          temp_v0 = objCreate(((roomSpawnPlacementGroupList_G *) (&gGameWork))->unk3C, *gPlacementTypeDescs[var_v0 - 1], var_s0->unk4);
           if (temp_v0 != 0)
           {
             temp_v0->unk36 = var_s0->unk2;
             temp_v0->unk38 = var_s0;
-            temp_v0->unk35 = (s8) ((roomSpawnPlacementGroupList_G *) (&D_801BBBF0))->unk104;
-            ((roomSpawnPlacementGroupList_G *) (&D_801BBBF0))->unk104 = ((roomSpawnPlacementGroupList_G *) (&D_801BBBF0))->unk104 + 1;
+            temp_v0->unk35 = (s8) ((roomSpawnPlacementGroupList_G *) (&gGameWork))->unk104;
+            ((roomSpawnPlacementGroupList_G *) (&gGameWork))->unk104 = ((roomSpawnPlacementGroupList_G *) (&gGameWork))->unk104 + 1;
           }
           else
           {
@@ -1415,16 +1415,16 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
 }
 #undef DPRINT
 #undef gPlacementTypeDescs
-#undef D_801BBBF0
+#undef gGameWork
 #undef roomSpawnPlacementGroupList_Args
 #undef roomSpawnPlacementGroupList_Entry
 #undef roomSpawnPlacementGroupList_G
 #undef roomSpawnPlacementGroupList_Obj
-#undef func_8012C4D0
-#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementGroupList
-#define func_8012C4D0 func_8012C4D0__roomSpawnPlacementGroupList
-#undef D_801BBBF0
-#undef func_8012C4D0
+#undef objCreate
+#define gGameWork gGameWork__roomSpawnPlacementGroupList
+#define objCreate objCreate__roomSpawnPlacementGroupList
+#undef gGameWork
+#undef objCreate
 
 
 typedef struct roomSpawnPlacementGroup_Struct {
@@ -1480,12 +1480,12 @@ void roomSpawnPlacementGroup(u16 arg0, u16 arg1) {
 #undef roomSpawnPlacementGroupList
 
 struct roomResetFrameFlags_Struct;
-extern struct roomResetFrameFlags_Struct D_801BBBF0;
+extern struct roomResetFrameFlags_Struct gGameWork;
 
 void roomLatchFrameFlags(void) {
     s32 base;
 
-    base = (s32)&D_801BBBF0;
+    base = (s32)&gGameWork;
     if (*(u8 *)(base + 0x181) != 0) {
         *(u8 *)(base + 0x182) = 1;
     } else {
@@ -1514,18 +1514,18 @@ typedef struct roomResetFrameFlags_Struct {
 
 
 void roomResetFrameFlags(void) {
-    D_801BBBF0.unk181 = 0;
-    D_801BBBF0.unk182 = 0;
-    D_801BBBF0.unk184 = 0;
-    D_801BBBF0.unk186 = 0;
-    D_801BBBF0.unk187 = 0;
-    D_801BBBF0.unk188 = 0;
+    gGameWork.unk181 = 0;
+    gGameWork.unk182 = 0;
+    gGameWork.unk184 = 0;
+    gGameWork.unk186 = 0;
+    gGameWork.unk187 = 0;
+    gGameWork.unk188 = 0;
 }
 
 
 extern s32 resRefRetain(u16);
 
-s32 func_801267B8(u16 arg0, s32 arg1) {
+s32 fileLoadAndRef(u16 arg0, s32 arg1) {
     u16 temp_v0;
     u16 temp_v1;
 
@@ -1545,7 +1545,7 @@ s32 func_801267B8(u16 arg0, s32 arg1) {
 }
 
 
-typedef struct func_80126820_Struct {
+typedef struct roomRequestGroupSpawn_Struct {
     u8 pad0[4];
     u16 unk4;
     u8 pad1[0x181 - 6];
@@ -1555,81 +1555,81 @@ typedef struct func_80126820_Struct {
     u8 unk187;
     u8 pad3[0x1114 - 0x188];
     u16 unk1114;
-} func_80126820_Struct;
+} roomRequestGroupSpawn_Struct;
 
 
-s32 func_80126820(u16 arg0) {
+s32 roomRequestGroupSpawn(u16 arg0) {
     u16 temp_a1;
 
     temp_a1 = arg0;
-    ((func_80126820_Struct *) &D_801BBBF0)->unk1114 = temp_a1;
-    if ((((func_80126820_Struct *) &D_801BBBF0)->unk182 != 0) || (((func_80126820_Struct *) &D_801BBBF0)->unk187 != 0)) {
+    ((roomRequestGroupSpawn_Struct *) &gGameWork)->unk1114 = temp_a1;
+    if ((((roomRequestGroupSpawn_Struct *) &gGameWork)->unk182 != 0) || (((roomRequestGroupSpawn_Struct *) &gGameWork)->unk187 != 0)) {
         return 0;
     }
-    ((func_80126820_Struct *) &D_801BBBF0)->unk182 = 1;
-    ((func_80126820_Struct *) &D_801BBBF0)->unk181 = 1;
-    roomSpawnPlacementGroup(((func_80126820_Struct *) &D_801BBBF0)->unk4, temp_a1);
+    ((roomRequestGroupSpawn_Struct *) &gGameWork)->unk182 = 1;
+    ((roomRequestGroupSpawn_Struct *) &gGameWork)->unk181 = 1;
+    roomSpawnPlacementGroup(((roomRequestGroupSpawn_Struct *) &gGameWork)->unk4, temp_a1);
     return 1;
 }
 
 
-s32 func_80126880(u16 arg0) {
-    if ((D_801BBBF0.unk182 != 0) || (D_801BBBF0.unk187 != 0)) {
+s32 roomBroadcastSignal(u16 arg0) {
+    if ((gGameWork.unk182 != 0) || (gGameWork.unk187 != 0)) {
         return 0;
     }
-    D_801BBBF0.unk187 = 1;
-    D_801BBBF0.unk186 = 1;
-    D_801BBBF0.unk184 = arg0;
+    gGameWork.unk187 = 1;
+    gGameWork.unk186 = 1;
+    gGameWork.unk184 = arg0;
     return 1;
 }
 
 
-typedef struct func_801268CC_Struct {
+typedef struct roomQueueStateMask_Struct {
     u8 pad0[2];
     u16 unk2;
     u8 pad1[0x3A2 - 4];
     u16 unk3A2;
-} func_801268CC_Struct;
+} roomQueueStateMask_Struct;
 
-#define D_801BBBF0 D_801BBBF0__func_801268CC
-#define func_801268CC_Struct func_801268CC_Struct__func_801268CC
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__roomQueueStateMask
+#define roomQueueStateMask_Struct roomQueueStateMask_Struct__roomQueueStateMask
+extern u8 gGameWork[];
 
 
-typedef struct func_801268CC_Struct {
+typedef struct roomQueueStateMask_Struct {
     u8 pad0[2];
     u16 unk2;
     u8 pad1[0x3A2 - 4];
     u16 unk3A2;
-} func_801268CC_Struct;
+} roomQueueStateMask_Struct;
 
-s32 func_801268CC(u16 arg0)
+s32 roomQueueStateMask(u16 arg0)
 {
-    ((func_801268CC_Struct *) D_801BBBF0)->unk3A2 = ((func_801268CC_Struct *) D_801BBBF0)->unk2;
+    ((roomQueueStateMask_Struct *) gGameWork)->unk3A2 = ((roomQueueStateMask_Struct *) gGameWork)->unk2;
     if (arg0 != 0) {
-        ((func_801268CC_Struct *) D_801BBBF0)->unk3A2 = arg0;
+        ((roomQueueStateMask_Struct *) gGameWork)->unk3A2 = arg0;
     }
     return 1;
 }
-#undef D_801BBBF0
-#undef func_801268CC_Struct
+#undef gGameWork
+#undef roomQueueStateMask_Struct
 
 
-typedef struct func_801268F4_Struct {
+typedef struct camRequestOperation1_Struct {
     u8 pad[0x18E];
     u16 unk18E;
     u16 unk190;
     u16 unk192;
     u16 unk194;
     u16 unk196;
-} func_801268F4_Struct;
+} camRequestOperation1_Struct;
 
-s32 func_801268F4(s32 arg0) {
-    if (((func_801268F4_Struct *)&D_801BBBF0)->unk18E == 0) {
-        ((func_801268F4_Struct *)&D_801BBBF0)->unk18E = 1;
-        ((func_801268F4_Struct *)&D_801BBBF0)->unk190 = 1;
-        ((func_801268F4_Struct *)&D_801BBBF0)->unk192 = 1;
-        ((func_801268F4_Struct *)&D_801BBBF0)->unk196 = 0;
+s32 camRequestOperation1(s32 arg0) {
+    if (((camRequestOperation1_Struct *)&gGameWork)->unk18E == 0) {
+        ((camRequestOperation1_Struct *)&gGameWork)->unk18E = 1;
+        ((camRequestOperation1_Struct *)&gGameWork)->unk190 = 1;
+        ((camRequestOperation1_Struct *)&gGameWork)->unk192 = 1;
+        ((camRequestOperation1_Struct *)&gGameWork)->unk196 = 0;
         return 1;
     }
     return 0;
@@ -1646,7 +1646,7 @@ s32 battleSetActive(s32 arg0) {
 
 
 
-u8 func_80126944(void) {
+u8 battleIsActive(void) {
     return D_801BBF90;
 }
 
@@ -1671,7 +1671,7 @@ extern s16 D_801BBC00;
 extern s16 D_801BBC02;
 extern s16 D_801BBC04;
 
-s32 func_80126968(void) {
+s32 sndBgmSave(void) {
     D_801BBBFE = sndGetSlotMusic(0);
     D_801BBC00 = sndGetSlotMusic(1);
     D_801BBC02 = sndGetSlotMusic(2);
@@ -1680,39 +1680,39 @@ s32 func_80126968(void) {
 }
 
 
-extern void func_800208C4(u16);
+extern void sndPlayMusic(u16);
 
-s32 func_801269C0(void) {
-    func_800208C4(D_801BBBFE);
-    func_800208C4(D_801BBC00);
-    func_800208C4(D_801BBC02);
-    func_800208C4(D_801BBC04);
+s32 sndBgmRestore(void) {
+    sndPlayMusic(D_801BBBFE);
+    sndPlayMusic(D_801BBC00);
+    sndPlayMusic(D_801BBC02);
+    sndPlayMusic(D_801BBC04);
     return 1;
 }
 
 
 extern s32 D_801267B8();
 
-s32 func_80126A0C(s32 arg0, u16 arg1, u8 arg2) {
+s32 fileLoadThrottled(s32 arg0, u16 arg1, u8 arg2) {
     u32 f = arg2;
 
-    if (D_801BBBF0.unk188 != 0) {
-        if (arg0 != D_801BBBF0.unk188) {
+    if (gGameWork.unk188 != 0) {
+        if (arg0 != gGameWork.unk188) {
             return 0;
         }
-        D_801BBBF0.unk188 = 0;
+        gGameWork.unk188 = 0;
     }
-    if (D_801BBBF0.unk181 != 0) {
+    if (gGameWork.unk181 != 0) {
         return 0;
     }
     if (f != 0) {
         if (*(u32 *)((u8 *)&D_800892B0 + 0x42D0) >= 0x3001U) {
-            D_801BBBF0.unk181 = 1;
+            gGameWork.unk181 = 1;
             return 0;
         }
     } else {
         if (*(u32 *)((u8 *)&D_800892B0 + 0x42D0) >= 0x3001U) {
-            D_801BBBF0.unk181 = 1;
+            gGameWork.unk181 = 1;
             return 0;
         }
     }
@@ -1720,9 +1720,9 @@ s32 func_80126A0C(s32 arg0, u16 arg1, u8 arg2) {
         *((u8 *)&D_800892B0 + 0x42FF) = 1;
     }
     if (D_801267B8(arg1, 0x3000, &D_800892B0, f) != 1) {
-        D_801BBBF0.unk181 = 1;
+        gGameWork.unk181 = 1;
         *((u8 *)&D_800892B0 + 0x42FF) = 0;
-        D_801BBBF0.unk188 = arg0;
+        gGameWork.unk188 = arg0;
         return 0;
     }
     *((u8 *)&D_800892B0 + 0x42FF) = 0;
@@ -1730,7 +1730,7 @@ s32 func_80126A0C(s32 arg0, u16 arg1, u8 arg2) {
 }
 
 
-typedef struct func_80126B14_Struct {
+typedef struct objStructStartSelfSet_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[6];
@@ -1739,20 +1739,20 @@ typedef struct func_80126B14_Struct {
     u16 unk72;
     u8 pad3[0x8C - 0x74];
     s32 unk8C;
-} func_80126B14_Struct;
+} objStructStartSelfSet_Struct;
 
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
 
-s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
+s32 objStructStartSelfSet(objStructStartSelfSet_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
     u16 a;
 
     arg0->unk36 = arg3;
-    if (D_801BBBF0.unk188 != 0) {
-        if ((u32)arg0 != D_801BBBF0.unk188) {
+    if (gGameWork.unk188 != 0) {
+        if ((u32)arg0 != gGameWork.unk188) {
             return 0;
         }
-        D_801BBBF0.unk188 = 0;
+        gGameWork.unk188 = 0;
     }
     if (arg0->unk36 == 0) {
         arg0->unk8C = arg1;
@@ -1760,20 +1760,20 @@ s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
         arg0->unk2C |= 0x8000;
         return 1;
     }
-    if (D_801BBBF0.unk181 != 0) {
+    if (gGameWork.unk181 != 0) {
         return 0;
     }
     if ((u32)D_8008D558[10] >= 0x3001U) {
-        D_801BBBF0.unk181 = 1;
+        gGameWork.unk181 = 1;
         return 0;
     }
     arg0->unk72 = arg2;
     if (arg0->unk8C == 0) {
         a = gKindTable[arg3][0][0] & 0xFFFFFFF;
         if (a != 0) {
-            if (func_801267B8(a, 0x3000) != 1) {
-                D_801BBBF0.unk181 = 1;
-                D_801BBBF0.unk188 = (u32)arg0;
+            if (fileLoadAndRef(a, 0x3000) != 1) {
+                gGameWork.unk181 = 1;
+                gGameWork.unk188 = (u32)arg0;
                 return 0;
             }
         }
@@ -1781,9 +1781,9 @@ s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
     arg0->unk8C = arg1;
     a = gKindTable[arg3][0][1] & 0xFFFFFFF;
     if (a != 0) {
-        if (func_801267B8(a, 0x3000) != 1) {
-            D_801BBBF0.unk181 = 1;
-            D_801BBBF0.unk188 = (u32)arg0;
+        if (fileLoadAndRef(a, 0x3000) != 1) {
+            gGameWork.unk181 = 1;
+            gGameWork.unk188 = (u32)arg0;
             return 0;
         }
     }
@@ -1792,25 +1792,25 @@ s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
 }
 
 
-typedef struct func_80126CC0_Inner {
+typedef struct objStructStart_Inner {
     u8 pad[0x1E];
     u16 unk1E;
-} func_80126CC0_Inner;
+} objStructStart_Inner;
 
-typedef struct func_80126CC0_Struct {
+typedef struct objStructStart_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[6];
     u16 unk36;
-    func_80126CC0_Inner *unk38;
+    objStructStart_Inner *unk38;
     u8 pad2[0x72 - 0x3C];
     u16 unk72;
     u8 pad3[0x8C - 0x74];
     s32 unk8C;
-} func_80126CC0_Struct;
+} objStructStart_Struct;
 
 
-s32 func_80126CC0(func_80126CC0_Struct *arg0, s32 arg1) {
+s32 objStructStart(objStructStart_Struct *arg0, s32 arg1) {
     extern u16 **gKindTable[];
     u16 temp_a0;
     u16 temp_a0_2;
@@ -1818,11 +1818,11 @@ s32 func_80126CC0(func_80126CC0_Struct *arg0, s32 arg1) {
     if (arg0->unk38->unk1E == 0) {
         return 1;
     }
-    if (D_801BBBF0.unk188 != 0) {
-        if ((u32) arg0 != D_801BBBF0.unk188) {
+    if (gGameWork.unk188 != 0) {
+        if ((u32) arg0 != gGameWork.unk188) {
             return 0;
         }
-        D_801BBBF0.unk188 = 0;
+        gGameWork.unk188 = 0;
     }
     if (arg0->unk36 == 0) {
         arg0->unk8C = arg1;
@@ -1830,27 +1830,27 @@ s32 func_80126CC0(func_80126CC0_Struct *arg0, s32 arg1) {
         arg0->unk72 = arg0->unk38->unk1E;
         return 1;
     }
-    if (D_801BBBF0.unk181 != 0) {
+    if (gGameWork.unk181 != 0) {
         return 0;
     }
     if ((u32) D_8008D558[10] >= 0x3001) {
-        D_801BBBF0.unk181 = 1;
+        gGameWork.unk181 = 1;
         return 0;
     }
     arg0->unk72 = arg0->unk38->unk1E;
     if (arg0->unk8C == 0) {
         temp_a0 = **gKindTable[arg0->unk36] & 0x0FFFFFFF & 0xFFFF;
-        if (temp_a0 != 0 && func_801267B8(temp_a0, 0x3000) != 1) {
-            D_801BBBF0.unk181 = 1;
-            D_801BBBF0.unk188 = (u32) arg0;
+        if (temp_a0 != 0 && fileLoadAndRef(temp_a0, 0x3000) != 1) {
+            gGameWork.unk181 = 1;
+            gGameWork.unk188 = (u32) arg0;
             return 0;
         }
     }
     arg0->unk8C = arg1;
     temp_a0_2 = (*gKindTable[arg0->unk36])[1] & 0x0FFFFFFF & 0xFFFF;
-    if (temp_a0_2 != 0 && func_801267B8(temp_a0_2, 0x3000) != 1) {
-        D_801BBBF0.unk181 = 1;
-        D_801BBBF0.unk188 = (u32) arg0;
+    if (temp_a0_2 != 0 && fileLoadAndRef(temp_a0_2, 0x3000) != 1) {
+        gGameWork.unk181 = 1;
+        gGameWork.unk188 = (u32) arg0;
         return 0;
     }
     arg0->unk2C = arg0->unk2C | 0x8000;
@@ -1860,7 +1860,7 @@ s32 func_80126CC0(func_80126CC0_Struct *arg0, s32 arg1) {
 
 extern s32 resRefRelease(s32);
 
-s32 func_80126E88(s32 arg0) {
+s32 fileRelease(s32 arg0) {
     s32 *p = &arg0;
     return resRefRelease(arg0 & 0xFFFF);
 }
@@ -1874,34 +1874,34 @@ struct objDestructReleaseKindFiles_Struct {
     s16 unk90;
 };
 
-/* The 20-byte gDestructReleaseDesc is passed BY VALUE to func_8012C4D0 (copied into a1..a3 and the
+/* The 20-byte gDestructReleaseDesc is passed BY VALUE to objCreate (copied into a1..a3 and the
    two stack arg slots), then the literal 3 goes in the next stack slot. */
-typedef struct func_80126EAC_Struct {
+typedef struct objCommonDestruct_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80126EAC_Struct;
+} objCommonDestruct_Struct;
 
-extern void *func_8012C4D0(s32, func_80126EAC_Struct, s32);
-extern func_80126EAC_Struct gDestructReleaseDesc;
+extern void *objCreate(s32, objCommonDestruct_Struct, s32);
+extern objCommonDestruct_Struct gDestructReleaseDesc;
 
-#define gDestructReleaseDesc gDestructReleaseDesc__func_80126EAC
-#define roomSpawnPlacementGroupList_Args roomSpawnPlacementGroupList_Args__func_80126EAC
-#define roomSpawnPlacementGroupList_Entry roomSpawnPlacementGroupList_Entry__func_80126EAC
-#define roomSpawnPlacementGroupList_Obj roomSpawnPlacementGroupList_Obj__func_80126EAC
-#define objDestructReleaseKindFiles_Struct objDestructReleaseKindFiles_Struct__func_80126EAC
-#define func_80127014_GlobalStruct func_80127014_GlobalStruct__func_80126EAC
-#define func_8012C4D0 func_8012C4D0__func_80126EAC
-typedef struct func_80127014_GlobalStruct {
+#define gDestructReleaseDesc gDestructReleaseDesc__objCommonDestruct
+#define roomSpawnPlacementGroupList_Args roomSpawnPlacementGroupList_Args__objCommonDestruct
+#define roomSpawnPlacementGroupList_Entry roomSpawnPlacementGroupList_Entry__objCommonDestruct
+#define roomSpawnPlacementGroupList_Obj roomSpawnPlacementGroupList_Obj__objCommonDestruct
+#define objDestructReleaseKindFiles_Struct objDestructReleaseKindFiles_Struct__objCommonDestruct
+#define objCommonHumanDestruct_GlobalStruct objCommonHumanDestruct_GlobalStruct__objCommonDestruct
+#define objCreate objCreate__objCommonDestruct
+typedef struct objCommonHumanDestruct_GlobalStruct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80127014_GlobalStruct;
-extern func_80127014_GlobalStruct gDestructReleaseDesc;
+} objCommonHumanDestruct_GlobalStruct;
+extern objCommonHumanDestruct_GlobalStruct gDestructReleaseDesc;
 typedef struct roomSpawnPlacementGroupList_Args {
     s32 unk0;
     s32 unk4;
@@ -1923,7 +1923,7 @@ typedef struct roomSpawnPlacementGroupList_Obj {
     u16 unk36;
     roomSpawnPlacementGroupList_Entry *unk38;
 } roomSpawnPlacementGroupList_Obj;
-extern roomSpawnPlacementGroupList_Obj *func_8012C4D0(void *arg0, roomSpawnPlacementGroupList_Args arg1, s32 arg2);
+extern roomSpawnPlacementGroupList_Obj *objCreate(void *arg0, roomSpawnPlacementGroupList_Args arg1, s32 arg2);
 
 
 struct objDestructReleaseKindFiles_Struct {
@@ -1933,7 +1933,7 @@ struct objDestructReleaseKindFiles_Struct {
     s16 unk90;
 };
 
-void func_80126EAC(struct objDestructReleaseKindFiles_Struct *arg0, s32 arg1) {
+void objCommonDestruct(struct objDestructReleaseKindFiles_Struct *arg0, s32 arg1) {
     s32 flag;
     u16 sp2A;
     struct objDestructReleaseKindFiles_Struct *temp_v0;
@@ -1943,7 +1943,7 @@ void func_80126EAC(struct objDestructReleaseKindFiles_Struct *arg0, s32 arg1) {
     sp2A = arg0->unk36;
     gobjDestroy(arg0);
     if (sp2A != 0) {
-        temp_v0 = (struct objDestructReleaseKindFiles_Struct *)func_8012C4D0(arg0, *(roomSpawnPlacementGroupList_Args *)&gDestructReleaseDesc, 3);
+        temp_v0 = (struct objDestructReleaseKindFiles_Struct *)objCreate(arg0, *(roomSpawnPlacementGroupList_Args *)&gDestructReleaseDesc, 3);
         if (temp_v0 != NULL) {
             temp_v0->unk36 = sp2A;
             temp_v0->unk90 = 5;
@@ -1955,8 +1955,8 @@ void func_80126EAC(struct objDestructReleaseKindFiles_Struct *arg0, s32 arg1) {
 #undef roomSpawnPlacementGroupList_Entry
 #undef roomSpawnPlacementGroupList_Obj
 #undef objDestructReleaseKindFiles_Struct
-#undef func_80127014_GlobalStruct
-#undef func_8012C4D0
+#undef objCommonHumanDestruct_GlobalStruct
+#undef objCreate
 
 
 
@@ -1974,44 +1974,44 @@ void objDestructReleaseKindFiles(struct objDestructReleaseKindFiles_Struct *arg0
         var_v0 = gKindTable[arg1->unk36][0];
         temp_a0 = *var_v0 & 0x0FFFFFFF & 0xFFFF;
         if (temp_a0 != 0) {
-            func_80126E88(temp_a0);
+            fileRelease(temp_a0);
             var_v0 = gKindTable[arg1->unk36][0];
         }
         temp_a0 = var_v0[1] & 0x0FFFFFFF & 0xFFFF;
         if (temp_a0 != 0) {
-            func_80126E88(temp_a0);
+            fileRelease(temp_a0);
         }
         gobjDestroy(arg1);
     }
 }
 
 
-typedef struct func_80127014_GlobalStruct {
+typedef struct objCommonHumanDestruct_GlobalStruct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80127014_GlobalStruct;
+} objCommonHumanDestruct_GlobalStruct;
 
 extern s32 modelsFree(void *);
 
-#define gDestructReleaseDesc gDestructReleaseDesc__func_80127014
-#define roomSpawnPlacementGroupList_Args roomSpawnPlacementGroupList_Args__func_80127014
-#define roomSpawnPlacementGroupList_Entry roomSpawnPlacementGroupList_Entry__func_80127014
-#define roomSpawnPlacementGroupList_Obj roomSpawnPlacementGroupList_Obj__func_80127014
-#define objDestructReleaseKindFiles_Struct objDestructReleaseKindFiles_Struct__func_80127014
-#define func_80127014_GlobalStruct func_80127014_GlobalStruct__func_80127014
-#define func_8012C4D0 func_8012C4D0__func_80127014
-#define modelsFree modelsFree__func_80127014
-typedef struct func_80127014_GlobalStruct {
+#define gDestructReleaseDesc gDestructReleaseDesc__objCommonHumanDestruct
+#define roomSpawnPlacementGroupList_Args roomSpawnPlacementGroupList_Args__objCommonHumanDestruct
+#define roomSpawnPlacementGroupList_Entry roomSpawnPlacementGroupList_Entry__objCommonHumanDestruct
+#define roomSpawnPlacementGroupList_Obj roomSpawnPlacementGroupList_Obj__objCommonHumanDestruct
+#define objDestructReleaseKindFiles_Struct objDestructReleaseKindFiles_Struct__objCommonHumanDestruct
+#define objCommonHumanDestruct_GlobalStruct objCommonHumanDestruct_GlobalStruct__objCommonHumanDestruct
+#define objCreate objCreate__objCommonHumanDestruct
+#define modelsFree modelsFree__objCommonHumanDestruct
+typedef struct objCommonHumanDestruct_GlobalStruct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80127014_GlobalStruct;
-extern func_80127014_GlobalStruct gDestructReleaseDesc;
+} objCommonHumanDestruct_GlobalStruct;
+extern objCommonHumanDestruct_GlobalStruct gDestructReleaseDesc;
 typedef struct roomSpawnPlacementGroupList_Args {
     s32 unk0;
     s32 unk4;
@@ -2039,10 +2039,10 @@ typedef struct roomSpawnPlacementGroupList_Obj {
     u16 unk36;
     roomSpawnPlacementGroupList_Entry *unk38;
 } roomSpawnPlacementGroupList_Obj;
-extern roomSpawnPlacementGroupList_Obj *func_8012C4D0(void *arg0, roomSpawnPlacementGroupList_Args arg1, s32 arg2);
+extern roomSpawnPlacementGroupList_Obj *objCreate(void *arg0, roomSpawnPlacementGroupList_Args arg1, s32 arg2);
 extern s32 modelsFree(void *);
 
-void func_80127014(void *arg0, s32 arg1)
+void objCommonHumanDestruct(void *arg0, s32 arg1)
 {
     struct objDestructReleaseKindFiles_Struct *object = arg0;
     u16 sp2A;
@@ -2054,7 +2054,7 @@ void func_80127014(void *arg0, s32 arg1)
     if (sp2A == 0) {
         goto done;
     }
-    object = (struct objDestructReleaseKindFiles_Struct *) func_8012C4D0(object, *(roomSpawnPlacementGroupList_Args *) &gDestructReleaseDesc, 3);
+    object = (struct objDestructReleaseKindFiles_Struct *) objCreate(object, *(roomSpawnPlacementGroupList_Args *) &gDestructReleaseDesc, 3);
     if (object == 0) {
         goto done;
     }
@@ -2068,8 +2068,8 @@ done:
 #undef roomSpawnPlacementGroupList_Entry
 #undef roomSpawnPlacementGroupList_Obj
 #undef objDestructReleaseKindFiles_Struct
-#undef func_80127014_GlobalStruct
-#undef func_8012C4D0
+#undef objCommonHumanDestruct_GlobalStruct
+#undef objCreate
 #undef modelsFree
 
 
@@ -2080,45 +2080,45 @@ const u8 D_8018C734[0x68] =
     "pl4 %f %f %f \n\000\000"
     "pl5 %f %f %f \n\000";
 
-typedef struct func_801270C0_StructObj {
+typedef struct battleStartFromField_StructObj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[0x4C - 0x30];
     u8 unk4C, unk4D, unk4E, unk4F;
     u8 pad2[4];
     s32 unk54;
-} func_801270C0_StructObj;
-typedef struct func_801270C0_StructPos {
+} battleStartFromField_StructObj;
+typedef struct battleStartFromField_StructPos {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_801270C0_StructPos;
-typedef struct func_801270C0_StructMid {
+} battleStartFromField_StructPos;
+typedef struct battleStartFromField_StructMid {
     u8 pad[0x2C];
-    func_801270C0_StructPos *unk2C;
-} func_801270C0_StructMid;
-typedef struct func_801270C0_StructGlobal {
+    battleStartFromField_StructPos *unk2C;
+} battleStartFromField_StructMid;
+typedef struct battleStartFromField_StructGlobal {
     u8 pad0[0x58];
     s32 unk58;
     u8 pad1[0x1031 - 0x5C];
     u8 unk1031;
-} func_801270C0_StructGlobal;
-extern void func_801FBB20(void);
+} battleStartFromField_StructGlobal;
+extern void hudHpShow(void);
 extern void *gobjCreateChild(void *, s32 *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
 extern void battleFighterInit();
 extern const u8 D_8018C734[];
 extern u8 D_8023C250[];
 extern s32 D_801BBCCC;
-extern func_801270C0_StructMid *D_801BBCD8;
+extern battleStartFromField_StructMid *D_801BBCD8;
 
 extern void gobjSetMidProc(void *, s32);
-s32 func_801270C0(func_801270C0_StructObj *arg0) {
+s32 battleStartFromField(battleStartFromField_StructObj *arg0) {
 
-    func_801FBB20();
-    ((func_801270C0_StructGlobal *)&D_801BBBF0)->unk1031 = 0;
-    gobjCreateChild(((func_801270C0_StructGlobal *)&D_801BBBF0)->unk58, D_8023C250);
-    func_8011AAF4(D_8018C734, 0x674, arg0, 3, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
+    hudHpShow();
+    ((battleStartFromField_StructGlobal *)&gGameWork)->unk1031 = 0;
+    gobjCreateChild(((battleStartFromField_StructGlobal *)&gGameWork)->unk58, D_8023C250);
+    camera_changeEX(D_8018C734, 0x674, arg0, 3, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
     arg0->unk2C = 0x83E0;
     arg0->unk4C = 0xA;
     arg0->unk4D = 0x14;
@@ -2165,7 +2165,7 @@ typedef struct battleEndToField_StructA {
     u8 pad4[6];
     s32 unkEFC;
 } battleEndToField_StructA;
-#define G ((battleEndToField_StructA *)&D_801BBBF0)
+#define G ((battleEndToField_StructA *)&gGameWork)
 extern const u8 D_8018C79C[];
 extern const u8 D_8018C7D4[];
 extern void func_801C4A5C(void *, s32);
@@ -2174,9 +2174,9 @@ extern u8 plReturnFromBattle[];
 
 s32 battleEndToField(void *arg0) {
     if (G->unk4 == 0x21) {
-        func_8011AAF4(D_8018C79C, 0x69A, arg0, 0, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8018C79C, 0x69A, arg0, 0, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
     } else {
-        func_8011AAF4(D_8018C7D4, 0x69C, arg0, 2, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8018C7D4, 0x69C, arg0, 2, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
     }
     G->unkEF5 = 0;
     G->unkDC->unk54 = G->unkEFC;
@@ -2192,44 +2192,44 @@ s32 battleEndToField(void *arg0) {
 
 
 #define D_800058DC D_800058DC__plReturnFromBattle
-#define D_801BBBF0 D_801BBBF0__plReturnFromBattle
+#define gGameWork gGameWork__plReturnFromBattle
 #define gobjSetMidProc gobjSetMidProc__plReturnFromBattle
-#define func_80126944 func_80126944__plReturnFromBattle
-#define func_80133980 func_80133980__plReturnFromBattle
-#define func_801E5010 func_801E5010__plReturnFromBattle
-#define H(o) (*(u16 *)(D_801BBBF0 + (o)))
-extern u8 D_801BBBF0[];
-#define H(o) (*(u16 *)(D_801BBBF0 + (o)))
+#define battleIsActive battleIsActive__plReturnFromBattle
+#define evtFlagSet evtFlagSet__plReturnFromBattle
+#define playerMoveMain playerMoveMain__plReturnFromBattle
+#define H(o) (*(u16 *)(gGameWork + (o)))
+extern u8 gGameWork[];
+#define H(o) (*(u16 *)(gGameWork + (o)))
 extern void gobjSetMidProc(void *, s32);
-u8 func_80126944(void);
+u8 battleIsActive(void);
 
 
 typedef struct plReturnFromBattle_StructObj {
     u8 pad[0x2C];
     s32 unk2C;
 } plReturnFromBattle_StructObj;
-extern void func_80133980(s32);
-extern void func_801E5010(void);
+extern void evtFlagSet(s32);
+extern void playerMoveMain(void);
 extern void D_800058DC(void *, void *);
 
 #undef D_800058DC
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_80126944
-#undef func_80133980
-#undef func_801E5010
+#undef battleIsActive
+#undef evtFlagSet
+#undef playerMoveMain
 #define D_800058DC D_800058DC__plReturnFromBattle_8a1c760e
-#define D_801BBBF0 D_801BBBF0__plReturnFromBattle_8a1c760e
+#define gGameWork gGameWork__plReturnFromBattle_8a1c760e
 #define gobjSetMidProc gobjSetMidProc__plReturnFromBattle_8a1c760e
-#define func_80126944 func_80126944__plReturnFromBattle_8a1c760e
+#define battleIsActive battleIsActive__plReturnFromBattle_8a1c760e
 #define plReturnFromBattle_StructObj plReturnFromBattle_StructObj__plReturnFromBattle_8a1c760e
-#define func_80133980 func_80133980__plReturnFromBattle_8a1c760e
-#define func_801E5010 func_801E5010__plReturnFromBattle_8a1c760e
-extern u8 D_801BBBF0[];
+#define evtFlagSet evtFlagSet__plReturnFromBattle_8a1c760e
+#define playerMoveMain playerMoveMain__plReturnFromBattle_8a1c760e
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, s32);
-extern u8 func_80126944(void);
-extern void func_80133980(s32);
-extern void func_801E5010(void);
+extern u8 battleIsActive(void);
+extern void evtFlagSet(s32);
+extern void playerMoveMain(void);
 extern void D_800058DC(void *, void *);
 typedef struct plReturnFromBattle_StructObj {
     u8 pad[0x2C];
@@ -2248,18 +2248,18 @@ typedef struct plReturnFromBattle_StructState {
     u8 pad3A8[0xEF0 - 0x3A8];
     u16 flags;
 } plReturnFromBattle_StructState;
-#define STATE (*(plReturnFromBattle_StructState *)&D_801BBBF0)
+#define STATE (*(plReturnFromBattle_StructState *)&gGameWork)
 
 void plReturnFromBattle(s32 object, u16 arg1) {
     u16 pending;
     void (*callback)(void);
-    s32 busy = func_80126944();
+    s32 busy = battleIsActive();
 
     if (busy != 0) {
         return;
     }
         if (STATE.request != 0) {
-            func_80133980(STATE.request);
+            evtFlagSet(STATE.request);
         }
         pending = STATE.pending;
         STATE.request = 0;
@@ -2273,7 +2273,7 @@ void plReturnFromBattle(s32 object, u16 arg1) {
             plReturnFromBattle_StructObj *obj = (plReturnFromBattle_StructObj *)object;
             obj->unk2C |= 0xE0;
             func_801C3B10(0);
-            gobjSetMidProc((s32)obj, func_801E5010);
+            gobjSetMidProc((s32)obj, playerMoveMain);
         } else {
             D_800058DC((void *)object, callback);
             STATE.callback = NULL;
@@ -2281,85 +2281,85 @@ void plReturnFromBattle(s32 object, u16 arg1) {
 }
 #undef STATE
 #undef D_800058DC
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_80126944
+#undef battleIsActive
 #undef plReturnFromBattle_StructObj
-#undef func_80133980
-#undef func_801E5010
+#undef evtFlagSet
+#undef playerMoveMain
 #define D_800058DC D_800058DC__plReturnFromBattle
-#define D_801BBBF0 D_801BBBF0__plReturnFromBattle
+#define gGameWork gGameWork__plReturnFromBattle
 #define gobjSetMidProc gobjSetMidProc__plReturnFromBattle
-#define func_80126944 func_80126944__plReturnFromBattle
-#define func_80133980 func_80133980__plReturnFromBattle
-#define func_801E5010 func_801E5010__plReturnFromBattle
+#define battleIsActive battleIsActive__plReturnFromBattle
+#define evtFlagSet evtFlagSet__plReturnFromBattle
+#define playerMoveMain playerMoveMain__plReturnFromBattle
 #undef H
 #undef D_800058DC
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
-#undef func_80126944
-#undef func_80133980
-#undef func_801E5010
+#undef battleIsActive
+#undef evtFlagSet
+#undef playerMoveMain
 
 
 
-#define D_801BBCD8 D_801BBCD8__func_80127430
-#define func_8001EAD0 func_8001EAD0__func_80127430
-#define func_8001EF38 func_8001EF38__func_80127430
-#define func_800207D0 func_800207D0__func_80127430
-#define func_8002FC20 func_8002FC20__func_80127430
-#define func_801270C0_StructMid func_801270C0_StructMid__func_80127430
-#define func_801270C0_StructPos func_801270C0_StructPos__func_80127430
-typedef struct func_801270C0_StructPos {
+#define D_801BBCD8 D_801BBCD8__sndPlayPositional
+#define mathSinTbl13 mathSinTbl13__sndPlayPositional
+#define mathAtan2Tbl13 mathAtan2Tbl13__sndPlayPositional
+#define sndRequest sndRequest__sndPlayPositional
+#define func_8002FC20 func_8002FC20__sndPlayPositional
+#define battleStartFromField_StructMid battleStartFromField_StructMid__sndPlayPositional
+#define battleStartFromField_StructPos battleStartFromField_StructPos__sndPlayPositional
+typedef struct battleStartFromField_StructPos {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_801270C0_StructPos;
-typedef struct func_801270C0_StructMid {
+} battleStartFromField_StructPos;
+typedef struct battleStartFromField_StructMid {
     u8 pad[0x2C];
-    func_801270C0_StructPos *unk2C;
-} func_801270C0_StructMid;
-extern func_801270C0_StructMid *D_801BBCD8;
-extern f32 func_8001EAD0(s32);
-extern s32 func_8001EF38(f32, f32);
-extern void func_800207D0(u16, s32, s32);
+    battleStartFromField_StructPos *unk2C;
+} battleStartFromField_StructMid;
+extern battleStartFromField_StructMid *D_801BBCD8;
+extern f32 mathSinTbl13(s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void sndRequest(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 
 #undef D_801BBCD8
-#undef func_8001EAD0
-#undef func_8001EF38
-#undef func_800207D0
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
+#undef sndRequest
 #undef func_8002FC20
-#undef func_801270C0_StructMid
-#undef func_801270C0_StructPos
-#define D_801BBCD8 D_801BBCD8__func_80127430_e14fb047
-#define func_8001EAD0 func_8001EAD0__func_80127430_e14fb047
-#define func_8001EF38 func_8001EF38__func_80127430_e14fb047
-#define func_800207D0 func_800207D0__func_80127430_e14fb047
-#define func_8002FC20 func_8002FC20__func_80127430_e14fb047
-#define func_801270C0_StructMid func_801270C0_StructMid__func_80127430_e14fb047
-#define func_801270C0_StructPos func_801270C0_StructPos__func_80127430_e14fb047
-typedef struct func_801270C0_StructPos {
+#undef battleStartFromField_StructMid
+#undef battleStartFromField_StructPos
+#define D_801BBCD8 D_801BBCD8__sndPlayPositional_e14fb047
+#define mathSinTbl13 mathSinTbl13__sndPlayPositional_e14fb047
+#define mathAtan2Tbl13 mathAtan2Tbl13__sndPlayPositional_e14fb047
+#define sndRequest sndRequest__sndPlayPositional_e14fb047
+#define func_8002FC20 func_8002FC20__sndPlayPositional_e14fb047
+#define battleStartFromField_StructMid battleStartFromField_StructMid__sndPlayPositional_e14fb047
+#define battleStartFromField_StructPos battleStartFromField_StructPos__sndPlayPositional_e14fb047
+typedef struct battleStartFromField_StructPos {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_801270C0_StructPos;
-typedef struct func_801270C0_StructMid {
+} battleStartFromField_StructPos;
+typedef struct battleStartFromField_StructMid {
     u8 pad[0x2C];
-    func_801270C0_StructPos *unk2C;
-} func_801270C0_StructMid;
-extern func_801270C0_StructMid *D_801BBCD8;
-extern f32 func_8001EAD0(s32);
-extern s16 func_8001EF38(f32, f32);
-extern void func_800207D0(u16, s32, s32);
+    battleStartFromField_StructPos *unk2C;
+} battleStartFromField_StructMid;
+extern battleStartFromField_StructMid *D_801BBCD8;
+extern f32 mathSinTbl13(s32);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern void sndRequest(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 
-s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
+s32 sndPlayPositional(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
     s16 other;
     s16 angle;
     f32 d;
     f32 m;
     f32 dx, dy, dz;
     u32 v;
-    func_801270C0_StructPos *p;
+    battleStartFromField_StructPos *p;
 
     if (arg3 != 0) {
         p = D_801BBCD8->unk2C;
@@ -2381,39 +2381,39 @@ s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
             m = 255.0f;
         }
         p = D_801BBCD8->unk2C;
-        angle = func_8001EF38(arg2 - p->unk38, arg0 - p->unk30);
+        angle = mathAtan2Tbl13(arg2 - p->unk38, arg0 - p->unk30);
         p = D_801BBCD8->unk2C;
-        other = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
+        other = mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30);
         if ((s16)(angle - other) & 0x1000) {
             angle = ((s16)(angle - other) & 0x1FFF) - 0x2000;
         } else {
             angle = (s16)(angle - other) & 0x1FFF;
         }
-        func_800207D0(arg3, (u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0) & 0xFF, (s32)m & 0xFF);
+        sndRequest(arg3, (u32)((f64)mathSinTbl13(angle) * 63.0 + 64.0) & 0xFF, (s32)m & 0xFF);
     }
     return 1;
 }
 #undef D_801BBCD8
-#undef func_8001EAD0
-#undef func_8001EF38
-#undef func_800207D0
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
+#undef sndRequest
 #undef func_8002FC20
-#undef func_801270C0_StructMid
-#undef func_801270C0_StructPos
-#define D_801BBCD8 D_801BBCD8__func_80127430
-#define func_8001EAD0 func_8001EAD0__func_80127430
-#define func_8001EF38 func_8001EF38__func_80127430
-#define func_800207D0 func_800207D0__func_80127430
-#define func_8002FC20 func_8002FC20__func_80127430
-#define func_801270C0_StructMid func_801270C0_StructMid__func_80127430
-#define func_801270C0_StructPos func_801270C0_StructPos__func_80127430
+#undef battleStartFromField_StructMid
+#undef battleStartFromField_StructPos
+#define D_801BBCD8 D_801BBCD8__sndPlayPositional
+#define mathSinTbl13 mathSinTbl13__sndPlayPositional
+#define mathAtan2Tbl13 mathAtan2Tbl13__sndPlayPositional
+#define sndRequest sndRequest__sndPlayPositional
+#define func_8002FC20 func_8002FC20__sndPlayPositional
+#define battleStartFromField_StructMid battleStartFromField_StructMid__sndPlayPositional
+#define battleStartFromField_StructPos battleStartFromField_StructPos__sndPlayPositional
 #undef D_801BBCD8
-#undef func_8001EAD0
-#undef func_8001EF38
-#undef func_800207D0
+#undef mathSinTbl13
+#undef mathAtan2Tbl13
+#undef sndRequest
 #undef func_8002FC20
-#undef func_801270C0_StructMid
-#undef func_801270C0_StructPos
+#undef battleStartFromField_StructMid
+#undef battleStartFromField_StructPos
 
 #define D_80125808 D_80125808__kindPreloadFiles
 
@@ -2444,7 +2444,7 @@ void kindPreloadFiles(s32 arg0) {
 #undef S
 #undef OBJ
 #undef D_8008934C
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BCD48
 #undef D_801BCD4C
 #undef D_801BCD50
@@ -2453,23 +2453,23 @@ void kindPreloadFiles(s32 arg0) {
 #undef roomLightMain_StructObj
 #undef roomLightMain_StructPos
 #define D_8008934C D_8008934C__roomLightMain
-#define D_801BBBF0 D_801BBBF0__roomLightMain
+#define gGameWork gGameWork__roomLightMain
 #define D_801BCD48 D_801BCD48__roomLightMain
 #define D_801BCD4C D_801BCD4C__roomLightMain
 #define D_801BCD50 D_801BCD50__roomLightMain
 #define D_801BCD58 D_801BCD58__roomLightMain
 #define OBJ ((roomLightMain_StructObj *)S.unkE8)
-#define S (*(T_D_801BBBF0 *)D_801BBBF0)
+#define S (*(T_gGameWork *)gGameWork)
 #define guLookAtHilite guLookAtHilite__roomLightMain
 #undef S
 #undef OBJ
 #undef D_8008934C
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BCD48
 #undef D_801BCD4C
 #undef D_801BCD50
 #undef D_801BCD58
-#undef T_D_801BBBF0
+#undef T_gGameWork
 #undef guLookAtHilite
 
 

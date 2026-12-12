@@ -10,7 +10,7 @@ typedef struct camOperationClaim_Struct {
     u8 pad2[2];
     u16 unk1DC;
 } camOperationClaim_Struct;
-extern camOperationClaim_Struct D_801BBBF0;
+extern camOperationClaim_Struct gGameWork;
 extern void dbgPrintf(s32, s32, s32, void *, s32, s32, s32, s32);
 
 
@@ -23,7 +23,7 @@ typedef struct cam_operation1_selfview_init_Struct {
 } cam_operation1_selfview_init_Struct;
 extern const u8 D_801895E0[];
 extern f64 D_80189B40;
-#define H ((cam_operation1_selfview_init_Struct *)&D_801BBBF0)
+#define H ((cam_operation1_selfview_init_Struct *)&gGameWork)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 #define DPRINT (void)

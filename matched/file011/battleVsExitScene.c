@@ -8,7 +8,7 @@ struct battleVsExitScene_Struct {
 };
 
 extern void gobjDestroy(void *);
-extern s32 func_8012FE50(s32, u16, s32, s32, s32);
+extern s32 roomRequestChange(s32, u16, s32, s32, s32);
 extern u16 D_801BBBF4;
 
 void battleVsExitScene(struct battleVsExitScene_Struct *arg0, s32 arg1) {
@@ -18,11 +18,11 @@ void battleVsExitScene(struct battleVsExitScene_Struct *arg0, s32 arg1) {
     if (arg0->unkB0 >= 0x1F) {
         temp_v0 = arg0->unkA4 & 0x7F;
         if (temp_v0 == 0) {
-            func_8012FE50(0xB, D_801BBBF4, 5, 5, 0);
+            roomRequestChange(0xB, D_801BBBF4, 5, 5, 0);
         } else if (temp_v0 == 1) {
-            func_8012FE50(0xE, 0xC0, 1, 1, 0);
+            roomRequestChange(0xE, 0xC0, 1, 1, 0);
         } else {
-            func_8012FE50(0xE, 0x73, 1, 1, 0);
+            roomRequestChange(0xE, 0x73, 1, 1, 0);
         }
         gobjDestroy(arg0);
     }

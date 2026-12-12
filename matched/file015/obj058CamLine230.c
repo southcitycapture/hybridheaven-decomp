@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct obj058Timeline_Node { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } obj058Timeline_Node;
 typedef struct obj058Timeline_Mid { u8 pad0[0x2C]; obj058Timeline_Node *unk2C; } obj058Timeline_Mid;
 typedef struct obj058Timeline_Struct {
@@ -10,9 +10,9 @@ typedef struct obj058Timeline_Struct {
     u8 pad2[0x434 - 0x200];
     u8 unk434;
 } obj058Timeline_Struct;
-#define G ((obj058Timeline_Struct *)&D_801BBBF0)
+#define G ((obj058Timeline_Struct *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
 typedef struct obj058Timeline_Arg { u8 pad0[0x3C]; u16 unk3C; } obj058Timeline_Arg;
@@ -36,7 +36,7 @@ void obj058CamLine230(obj058Timeline_Arg *arg0, s32 arg1) {
         G->f1F4 = (-62.9000015f);
         G->f1F8 = 14.6000004f;
         G->f1FC = 299.200012f;
-        func_8011AAF4(D_802582D0, 0x230, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802582D0, 0x230, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
         sp50.a = 0x1000;
         sp50.b = 0x04100025;
         sp50.c = 3.0f;

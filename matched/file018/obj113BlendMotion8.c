@@ -1,13 +1,13 @@
 #include "common.h"
 extern s32 D_80242714(void *);
 void gobjSetMidProc(void *, void (*)());
-extern s32 func_80010550();
+extern s32 motionPlay();
 struct obj113WaitFlag140_Cfg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
+s32 objMotionStep(s32, void *, struct obj113WaitFlag140_Cfg, s32);
 extern s32 obj113HitPlayerNear();
 
 
@@ -25,7 +25,7 @@ struct obj113BlendMotion8_Struct {
 };
 extern struct obj113WaitFlag140_Cfg D_80258DB0;
 extern void obj113BlendMotion4();
-extern s32 func_8012A564(void *, f32);
+extern s32 objPlayerWithinXZ(void *, f32);
 extern u8 D_802438BC[];
 
 void obj113BlendMotion8(struct obj113BlendMotion8_Struct *arg0, s32 arg1) {
@@ -39,14 +39,14 @@ void obj113BlendMotion8(struct obj113BlendMotion8_Struct *arg0, s32 arg1) {
             gobjSetMidProc(arg0, (void (*)())D_802438BC);
             return;
         }
-        if (func_8012CE9C(arg1, p, D_80258DB0, 10) == 0) {
-            func_80010550(arg1, *pp);
+        if (objMotionStep(arg1, p, D_80258DB0, 10) == 0) {
+            motionPlay(arg1, *pp);
             if (arg0->unk94-- == 0) {
                 (*pp)->unk78 = 1;
                 gobjSetMidProc(arg0, obj113BlendMotion4);
                 return;
             }
-            if (func_8012A564(arg0, 1.8e+02f) == 0) {
+            if (objPlayerWithinXZ(arg0, 1.8e+02f) == 0) {
                 (*pp)->unk78 = 1;
                 gobjSetMidProc(arg0, obj113BlendMotion4);
             }

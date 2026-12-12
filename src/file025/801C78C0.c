@@ -984,7 +984,7 @@ typedef struct demo10FallSpriteInit_K {
     f32 unkC;
 } demo10FallSpriteInit_K;
 
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
 extern u8 D_801D8E60[];
 extern void demo10FallSpriteMain();
@@ -992,7 +992,7 @@ extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern void gobjDestroy(s32 arg0);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 
 #define P (*arg1)->unk30
 void demo10FallSpriteInit(demo10FallSpriteInit_Obj *arg0, demo10FallSpriteInit_Struct **arg1) {
@@ -1003,8 +1003,8 @@ void demo10FallSpriteInit(demo10FallSpriteInit_Obj *arg0, demo10FallSpriteInit_S
         return;
     }
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
-    func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0xA8, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, 0xA8, 0);
     *(f32 *)(P + 4) = arg0->unk90 * ((demo10FallSpriteInit_K *)kb)->unkC + ((demo10FallSpriteInit_K *)kb)->unk0;
     *(f32 *)(P + 8) = arg0->unk94;
     *(f32 *)(P + 0xC) = arg0->unk98 * ((demo10FallSpriteInit_K *)kb)->unkC + ((demo10FallSpriteInit_K *)kb)->unk8;
@@ -1075,7 +1075,7 @@ typedef struct demo10FallSpriteMain_E {
 } demo10FallSpriteMain_E;
 
 extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 void demo10FallSpriteRespawn(void *arg0, void **arg1);
 #define G ((demo10FallSpriteMain_E *)D_801BBCD8)
@@ -1093,8 +1093,8 @@ void demo10FallSpriteMain(demo10FallSpriteMain_Arg *arg0, demo10FallSpriteMain_O
     (*arg1)->unk30->unk20 = K->f14;
     sp2C = G->unk2C->unk3C - G->unk2C->unk30;
     sp28 = G->unk2C->unk44 - G->unk2C->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(sp2C, sp28) + 0x1000) & 0x1FFF;
-    (*arg1)->unk30->unk10 = func_8001EF38(G->unk2C->unk40 - G->unk2C->unk34, func_8002FC20(sp2C * sp2C + sp28 * sp28)) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(sp2C, sp28) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(G->unk2C->unk40 - G->unk2C->unk34, func_8002FC20(sp2C * sp2C + sp28 * sp28)) & 0x1FFF;
     if ((*arg1)->unk30->unk8 < 0.200000003f) {
         gobjSetMidProc((s32)arg0, (void (*)(void))demo10FallSpriteRespawn);
         return;
@@ -1189,14 +1189,14 @@ extern s32 D_801D94A8;
 extern s32 D_801D9528;
 extern s32 D_801D95A8;
 s32 mainIsHiRes(void);
-s32 func_801302CC(void);
+s32 gfxIsHiResVariant1(void);
 extern void demo09ScreenTintMain(s32 arg0, void **arg1);
 
 void demo09ScreenTintInit(s32 arg0, struct demo09ScreenTintInit_Outer **arg1) {
     dobjCreate(arg0, &D_801DA788);
     gobjCollectDobjs(arg0);
     if (mainIsHiRes() != 0) {
-        if (func_801302CC() != 0) {
+        if (gfxIsHiResVariant1() != 0) {
             (*arg1)->unk30->unk30 = (s32) &D_801D95A8 | 0x40000000;
         } else {
             (*arg1)->unk30->unk30 = (s32) &D_801D9528 | 0x40000000;
@@ -1309,9 +1309,9 @@ void demo15Model1095Init(s32 arg0, demoScriptSpriteInit_Struct1 **arg1) {
     dobjCreate(arg0, D_801DA798);
     dobjCreate(arg0, D_801DA7A8);
     gobjCollectDobjs(arg0);
-    func_8012C89C((void *)arg0, 0, 0x447, 0);
-    func_8012C89C((void *)arg0, 1, 0x447, 0);
-    func_8012C89C((void *)arg0, 2, 0x447, 1);
+    objSetDobjKindModel((void *)arg0, 0, 0x447, 0);
+    objSetDobjKindModel((void *)arg0, 1, 0x447, 0);
+    objSetDobjKindModel((void *)arg0, 2, 0x447, 1);
 #define INIT(i, a, b) \
     arg1[i]->unk30->unk4 = 0.0f; \
     arg1[i]->unk30->unk8 = 0.0f; \
@@ -1498,7 +1498,7 @@ void demo15Sprite733Init(demo15Sprite733Init_Arg *arg0, demo15Sprite733Init_Oute
     (*arg1)->unk30->unk28 = (s32)D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -1530,7 +1530,7 @@ void demo15Sprite733Main(u8 *arg0, demo10FallSpriteInit_Struct **arg1) {
     u32 idx;
     demo10FallSpriteInit_Struct **p = arg1;
     idx = (u32)(((f32)*(u16 *)(arg0 + 0xB0) / (f32)*(u16 *)(arg0 + 0xB2)) * 20.0f) % 20U;
-    func_8012CF8C(arg0, (*p)->unk30 + 0x40, 0x2DD, D_801DA7C8[idx]);
+    kindGetSegAddr(arg0, (*p)->unk30 + 0x40, 0x2DD, D_801DA7C8[idx]);
     *(f32 *)((*p)->unk30 + 8) += *(f32 *)(arg0 + 0x90);
     *(f32 *)(arg0 + 0x90) += *(f32 *)(arg0 + 0x94);
     *(u16 *)(arg0 + 0xB0) += 1;
@@ -1564,13 +1564,13 @@ extern u8 demoScriptSpriteMain[];
 void demoScriptSpriteInit(demoScriptSpriteInit_Struct0 *arg0, demoScriptSpriteInit_Struct1 **arg1) {
     dobjCreate((s32)arg0, D_801DA818);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
     switch (arg0->unkB2) {
     case 0:
-        func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 0);
+        kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 0);
         break;
     case 1:
-        func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 3);
+        kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 3);
         break;
     }
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -1644,15 +1644,15 @@ void demoScriptSpriteMain(demoScriptSpriteMain_Struct *object, demoScriptSpriteM
     switch (temp_t0) {
     case 0:
         (*arg1)->unk22 = 1;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[0]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[0]);
         break;
     case 1:
         (*arg1)->unk22 = 1;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[1]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[1]);
         break;
     case 2:
         (*arg1)->unk22 = 1;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[2]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[2]);
         break;
     case 3:
         (*arg1)->unk22 = 0;
@@ -1724,8 +1724,8 @@ struct demo14Sprite733LoopInit_Arg {
 void demo14Sprite733LoopInit(struct demo14Sprite733LoopInit_Arg *arg0, struct demo14Sprite733LoopInit_Outer **arg1) {
     dobjCreate((s32)arg0, D_801DA840);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -1766,7 +1766,7 @@ void demo14Sprite733LoopMain(u8 *arg0, struct demo14Sprite733LoopMain_Inner **ar
   arg0[0xB3] = temp_v0 + 1;
   slot = temp_v0 % 40U;
   temp_v0 = 0x2DD;
-  func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, temp_v0, D_801DA850[slot]);
+  kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, temp_v0, D_801DA850[slot]);
   idx = arg0[0xB0];
   if (D_801E05D0[idx] == 0)
   {
@@ -1905,7 +1905,7 @@ void demo18Sprite733AInit(demo18Sprite733AInit_StructA *arg0, demo18Sprite733AIn
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -1923,9 +1923,9 @@ void demo18Sprite733AInit(demo18Sprite733AInit_StructA *arg0, demo18Sprite733AIn
     (*arg1)->unk30->unk4F = 0xFF;
     deltaX = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     deltaZ = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    new_var = func_8001EF38(deltaX, deltaZ) + 0x1000;
+    new_var = mathAtan2Tbl13(deltaX, deltaZ) + 0x1000;
     (*arg1)->unk30->unk12 = new_var & 0x1FFF;
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34,
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34,
                                         func_8002FC20((deltaX * deltaX) + (deltaZ * deltaZ))) & 0x1FFF;
     gobjSetMidProc((s32) arg0, (void (*)(void)) demo18Sprite733AMain);
 }
@@ -2061,11 +2061,11 @@ void demo18Sprite733AMain(struct demo18Sprite733AMain_Outer *arg0, struct demo18
     u32 idx;
 
     idx = arg0->unkB0++ % 20U;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DA900[idx]);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DA900[idx]);
     d.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     d.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(d.x, d.z) + 0x1000) & 0x1FFF;
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(d.x * d.x + d.z * d.z)) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(d.x, d.z) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(d.x * d.x + d.z * d.z)) & 0x1FFF;
     if ((s32)arg0->unkB2 < (s32)arg0->unkB0) {
         gobjDestroy((s32)arg0);
     }
@@ -2151,7 +2151,7 @@ void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -2170,8 +2170,8 @@ void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     c = D_801BBCD8->unk2C;
     sp28 = c->unk3C - c->unk30;
     sp24 = c->unk44 - c->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(sp28, sp24) + 0x1000) & 0x1FFF;
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(sp28 * sp28 + sp24 * sp24)) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(sp28, sp24) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(sp28 * sp28 + sp24 * sp24)) & 0x1FFF;
     gobjSetMidProc((s32)arg0, (void (*)(void))demo18Sprite733BMain);
 }
 #undef demo18Sprite733BMain
@@ -2299,14 +2299,14 @@ void demo18Sprite733BMain(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     demo18Sprite733AInit_StructD *cam;
 
     count = arg0->unkB0++ % 20U;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DA960[count]);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DA960[count]);
     cam = D_801BBCD8->unk2C;
     dx = cam->unk3C - cam->unk30;
     dz = cam->unk44 - cam->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(dx, dz) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(dx, dz) + 0x1000) & 0x1FFF;
     length = func_8002FC20(dx * dx + dz * dz);
     dy = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34;
-    (*arg1)->unk30->unk10 = func_8001EF38(dy, length) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(dy, length) & 0x1FFF;
     if ((s32)arg0->unkB2 < (s32)arg0->unkB0) {
         gobjDestroy((s32)arg0);
     }
@@ -2447,7 +2447,7 @@ void demo26Sprite1137Init(demo26Sprite1137Init_StructP *arg0, demo26Sprite1137In
   arg1->unk0->unk30->unk28 = (s32) D_801D9B60;
   *((s16 *) arg1->unk0->unk30) = 0;
   arg1->unk0->unk30->unk2C = 0;
-  func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
+  kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
   arg1->unk0->unk30->unk4 = arg0->unk90;
   arg1->unk0->unk30->unk8 = arg0->unk94;
   arg1->unk0->unk30->unkC = arg0->unk98;
@@ -2456,9 +2456,9 @@ void demo26Sprite1137Init(demo26Sprite1137Init_StructP *arg0, demo26Sprite1137In
   arg1->unk0->unk30->unk20 = arg0->unkA4;
   displacement.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
   displacement.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-  yaw = func_8001EF38(displacement.x, displacement.z);
+  yaw = mathAtan2Tbl13(displacement.x, displacement.z);
   arg1->unk0->unk30->unk12 = (yaw + 0x1000) & 0x1FFF;
-  arg1->unk0->unk30->unk10 = func_8001EF38((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
+  arg1->unk0->unk30->unk10 = mathAtan2Tbl13((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
   arg1->unk0->unk30->unk24 |= 0x300;
   arg1->unk0->unk30->unk48 = 0xFF;
   arg1->unk0->unk30->unk49 = 0xFF;
@@ -2545,14 +2545,14 @@ void demo26Sprite1137Main(demo26Sprite1137Main_StructObj *arg0, demo26Sprite1137
 
     r = ((f32) ((u32) arg0->unkB0)) / ((f32) ((u32) arg0->unkB2));
     phase = (u32) (8.0f * r);
-    func_8012CF8C(arg0, ((u8 *) (*arg1)->unk30) + 0x40, 0x471, D_801DA9C0[phase & 7]);
+    kindGetSegAddr(arg0, ((u8 *) (*arg1)->unk30) + 0x40, 0x471, D_801DA9C0[phase & 7]);
     delta.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     delta.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    yaw = func_8001EF38(delta.x, delta.z);
+    yaw = mathAtan2Tbl13(delta.x, delta.z);
     (*arg1)->unk30->unk12 = (yaw + 0x1000) & 0x1FFF;
     delta.horizontal = func_8002FC20((delta.x * delta.x) + (delta.z * delta.z));
     delta.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34;
-    (*arg1)->unk30->unk10 = func_8001EF38(delta.y, delta.horizontal) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(delta.y, delta.horizontal) & 0x1FFF;
     arg0->unkB0++;
     if (arg0->unkB0 >= arg0->unkB2) {
         gobjDestroy((s32) arg0);
@@ -2644,7 +2644,7 @@ void demo18Model883Init(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit
   f32 dz;
   dobjCreate((s32) arg0, D_801DA9E0);
   gobjCollectDobjs((s32) arg0);
-  func_8012C89C(arg0, 0, 0x373, 1);
+  objSetDobjKindModel(arg0, 0, 0x373, 1);
   k = (0.009999999776482582f);
   (*arg1)->unk30->unk30 = ((s32) D_801D9F00) | 0x40000000;
   (*arg1)->unk30->unk4 = arg0->unk90;
@@ -2664,8 +2664,8 @@ void demo18Model883Init(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit
   (*arg1)->unk30->unk4F = 0xFF;
   dx = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
   dz = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-  (*arg1)->unk30->unk12 = (((((((((((((func_8001EF38(dx, dz) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) + 0x1000) & 0x1FFF;
-  (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20((dx * dx) + (dz * dz))) & 0x1FFF;
+  (*arg1)->unk30->unk12 = (((((((((((((mathAtan2Tbl13(dx, dz) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) + 0x1000) & 0x1FFF;
+  (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20((dx * dx) + (dz * dz))) & 0x1FFF;
   gobjSetMidProc((s32) arg0, (void (*)(void)) demo18Model883Arc);
 }
 #undef D_801BBCD8
@@ -2770,10 +2770,10 @@ void demo18Model883Arc(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit_
     (*arg1)->unk30->unk8 = (f32)count * velocity + y - 0.5f * (gravity * (f32)(count * count));
     dx = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     dz = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    ang = func_8001EF38(dx, dz);
+    ang = mathAtan2Tbl13(dx, dz);
     (*arg1)->unk30->unk12 = (ang + 0x1000) & 0x1FFF;
     dist = func_8002FC20(dx * dx + dz * dz);
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, dist) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, dist) & 0x1FFF;
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB2 < arg0->unkB0) {
         gobjDestroy((s32)arg0);
@@ -2845,7 +2845,7 @@ void demo18Sprite882Init(demo18Sprite882Init_StructP *arg0, demo18Sprite882Init_
     (*arg1)->unk30->unk28 = D_801D9B60;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x372, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x372, 0);
     k = 0.0500000007f;
     (*arg1)->unk30->unk4 =arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
@@ -3058,7 +3058,7 @@ void demo27Sprite882Init(demo27Sprite882Init_StructP *arg0, demo27Sprite882Init_
     (*arg1)->unk30->unk28 = D_801D9C10;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x372, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x372, 0);
     k = 0.0500000007f;
     (*arg1)->unk30->unk4 =arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
@@ -3122,7 +3122,7 @@ void demo27Sprite882Main(demo27Sprite882Main_Struct *arg0, demo27Sprite882Main_O
     t /= arg0->unkA8;
     (*arg1)->unk30->unk4B = (u32)(-255.0f * t + 255.0f);
     c = D_801BBCD8->unk2C;
-    (*arg1)->unk30->unk12 = ((s16)func_8001EF38(c->unk3C - c->unk30, c->unk44 - c->unk38) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk12 = ((s16)mathAtan2Tbl13(c->unk3C - c->unk30, c->unk44 - c->unk38) + 0x1000) & 0x1FFF;
     (*arg1)->unk30->unk1C = arg0->unkA0 * 0.0500000007f * 300.0f * t;
     cond = (s32)(arg0->unkA8 * (f32)arg0->unkB2) < arg0->unkB0++;
     if (cond) {
@@ -3188,7 +3188,7 @@ void demo10Sprite1138Init(demo10Sprite1138Init_Arg *arg0, demo10Sprite1138Init_O
     (*arg1)->unk30->unk28 = (s32)D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x472, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x472, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -3278,14 +3278,14 @@ void demo10Sprite1138Main(demo15Sprite733Create_Struct *arg0, demo10Sprite1138Ma
     f32 r;
 
     r = ((f32) ((u32) arg0->unkB0)) / ((f32) ((u32) arg0->unkB2));
-    func_8012CF8C(arg0, ((u8 *) (*arg1)->unk30) + 0x40, 0x472, D_801DAA20[((u32) (12.0f * r)) % 12U]);
+    kindGetSegAddr(arg0, ((u8 *) (*arg1)->unk30) + 0x40, 0x472, D_801DAA20[((u32) (12.0f * r)) % 12U]);
     camera = D_801BBCD8->unk2C;
     delta.x = camera->unk3C - camera->unk30;
     delta.z = camera->unk44 - camera->unk38;
-    (*arg1)->unk30->unk12 = ((s16) func_8001EF38(delta.x, delta.z) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk12 = ((s16) mathAtan2Tbl13(delta.x, delta.z) + 0x1000) & 0x1FFF;
     delta.horizontalDistance = func_8002FC20((delta.x * delta.x) + (delta.z * delta.z));
     delta.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34;
-    (*arg1)->unk30->unk10 = func_8001EF38(delta.y, delta.horizontalDistance) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(delta.y, delta.horizontalDistance) & 0x1FFF;
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB0 >= arg0->unkB2) {
         gobjDestroy((s32) arg0);
@@ -3350,7 +3350,7 @@ void demo15Sprite733LoopInit(struct demo15Sprite733LoopInit_Arg *arg0, struct de
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -3453,14 +3453,14 @@ void demo15Sprite733LoopMain(demo15Sprite733LoopMain_StructArg *arg0, demo10Spri
     demo18Sprite733AInit_StructD *temp;
 
     index = (u32)(((f32)(u32)arg0->unkA8 / (f32)(u32)arg0->unkAA) * 20.0f) % 20U;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DAA60[index]);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DAA60[index]);
     dx = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     dz = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    yaw = func_8001EF38(dx, dz) + 0x1000;
+    yaw = mathAtan2Tbl13(dx, dz) + 0x1000;
     (*arg1)->unk30->unk12 = yaw & 0x1FFF;
     dist = func_8002FC20(dx * dx + dz * dz);
     temp = D_801BBCD8->unk2C;
-    (*arg1)->unk30->unk10 = func_8001EF38(temp->unk40 - temp->unk34, dist) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(temp->unk40 - temp->unk34, dist) & 0x1FFF;
     arg0->unkA8++;
     if (arg0->unkA8 >= (s32)arg0->unkAA) {
         if (arg0->unk90 != 0) {

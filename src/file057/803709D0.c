@@ -29,7 +29,7 @@ typedef struct battleHitPatternEffect_StructObj {
     f32 unk88;
 } battleHitPatternEffect_StructObj;
 
-extern battleHitPatternEffect_StructGlobal D_801BBBF0;
+extern battleHitPatternEffect_StructGlobal gGameWork;
 extern u8 D_80387BB0[];
 extern void *gobjCreateChild();
 
@@ -39,12 +39,12 @@ void battleHitPatternEffect(s32 arg0, Vec3f arg1, u8 arg4) {
     u8 *var_a2;
     battleHitPatternEffect_StructObj *temp_v0;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         var_v1 = D_801BC03C;
     } else {
         var_v1 = D_801BC3D8;
     }
-    if (arg0 != D_801BBBF0.unkDC) {
+    if (arg0 != gGameWork.unkDC) {
         var_a2 = D_801BC03C;
     } else {
         var_a2 = D_801BC3D8;
@@ -60,9 +60,9 @@ void battleHitPatternEffect(s32 arg0, Vec3f arg1, u8 arg4) {
             temp_v0->unk79 = 0;
             temp_v0->unk7A = 0;
             temp_v0->unk7B = 0;
-            temp_v0->unk7C = D_801BBBF0.unk1038;
-            temp_v0->unk80 = D_801BBBF0.unk103C;
-            temp_v0->unk84 = D_801BBBF0.unk1040;
+            temp_v0->unk7C = gGameWork.unk1038;
+            temp_v0->unk80 = gGameWork.unk103C;
+            temp_v0->unk84 = gGameWork.unk1040;
             temp_v0->unk88 = *(f32 *)(var_a2 + 0x2F4);
         }
     }
@@ -249,7 +249,7 @@ void battleEffectDestroy(s32 arg0, s32 arg1) {
 #define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleGrabEffect
 #define battleHitPatternEffect_StructObj battleHitPatternEffect_StructObj__battleGrabEffect
 extern void *D_80005670(void *, void *);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
@@ -259,7 +259,7 @@ typedef struct battleHitPatternEffect_StructGlobal {
     f32 unk1040;
 } battleHitPatternEffect_StructGlobal;
 extern s32 gobjCollectDobjs(void *);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 typedef struct battleHitPatternEffect_StructObj {
     u8 pad[0x68];
     void *unk68;
@@ -300,15 +300,15 @@ typedef struct battleGrabEffect_StructSource {
     u8 pad[0x2C];
     battleGrabEffect_StructAngle *unk2C;
 } battleGrabEffect_StructSource;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern u8 D_80387BC4[];
 
 #undef battleHitPatternEffect_StructGlobal
 #undef battleHitPatternEffect_StructObj
-#define D_801BBBF0 D_801BBBF0__battleGrabEffect_1a0ed2d8
-#define func_8001EAD0 func_8001EAD0__battleGrabEffect_1a0ed2d8
-#define func_8001EB64 func_8001EB64__battleGrabEffect_1a0ed2d8
+#define gGameWork gGameWork__battleGrabEffect_1a0ed2d8
+#define mathSinTbl13 mathSinTbl13__battleGrabEffect_1a0ed2d8
+#define mathCosTbl13 mathCosTbl13__battleGrabEffect_1a0ed2d8
 #define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleGrabEffect_1a0ed2d8
 #define battleHitPatternEffect_StructObj battleHitPatternEffect_StructObj__battleGrabEffect_1a0ed2d8
 #define battleGrabEffect_StructAngle battleGrabEffect_StructAngle__battleGrabEffect_1a0ed2d8
@@ -324,9 +324,9 @@ typedef struct battleHitPatternEffect_StructGlobal {
     f32 unk103C;
     f32 unk1040;
 } battleHitPatternEffect_StructGlobal;
-extern battleHitPatternEffect_StructGlobal D_801BBBF0;
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
+extern battleHitPatternEffect_StructGlobal gGameWork;
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
 typedef struct battleHitPatternEffect_StructObj {
     u8 pad[0x68];
     void *unk68;
@@ -381,12 +381,12 @@ void battleGrabEffect(void *arg0, void *arg1, u8 arg2) {
     Vec3f direction;
     battleHitPatternEffect_StructObj *result;
 
-    if (arg0 != (battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC)
-        other = (battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC;
+    if (arg0 != (battleGrabEffect_StructPlayer *)gGameWork.unkDC)
+        other = (battleGrabEffect_StructPlayer *)gGameWork.unkDC;
     else
-        other = ((battleGrabEffect_StructGlobal *)&D_801BBBF0)->unkEC;
-    state = ((battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
-    defaultState = ((battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC != arg0) ? (battleGrabEffect_StructState *)D_801BC03C : (battleGrabEffect_StructState *)D_801BC3D8;
+        other = ((battleGrabEffect_StructGlobal *)&gGameWork)->unkEC;
+    state = ((battleGrabEffect_StructPlayer *)gGameWork.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
+    defaultState = ((battleGrabEffect_StructPlayer *)gGameWork.unkDC != arg0) ? (battleGrabEffect_StructState *)D_801BC03C : (battleGrabEffect_StructState *)D_801BC3D8;
     DPRINT((defaultState));
     player5C = ((battleGrabEffect_StructPlayer *)arg0)->unk5C;
     other5C = other->unk5C;
@@ -394,33 +394,33 @@ void battleGrabEffect(void *arg0, void *arg1, u8 arg2) {
     case 0:
         gobjCollectDobjs(other);
         if (((battleGrabEffect_StructState *)state)->flag == 0) {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1A);
         } else {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1B);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1B);
         }
         break;
     case 1:
     case 2:
-        func_8013A334(&pos.x, (s32)arg1, (s32)player5C, 0xC);
-        func_8013A334(&direction.x, (s32)arg1, (s32)player5C, 9);
+        humanoidGetNodePos(&pos.x, (s32)arg1, (s32)player5C, 0xC);
+        humanoidGetNodePos(&direction.x, (s32)arg1, (s32)player5C, 9);
         break;
     case 3:
         gobjCollectDobjs(other);
         if (((battleGrabEffect_StructState *)state)->flag == 1) {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
-            direction.x = func_8001EB64((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
-            direction.z = func_8001EAD0((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1A);
+            direction.x = mathCosTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
+            direction.z = mathSinTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
         } else {
-            func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1B);
-            direction.x = -func_8001EB64((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
-            direction.z = -func_8001EAD0((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
+            humanoidGetNodePos(&pos.x, (s32)gProcDobjs, (s32)other5C, 0x1B);
+            direction.x = -mathCosTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
+            direction.z = -mathSinTbl13((*(battleGrabEffect_StructSource **)gProcDobjs)->unk2C->unk12);
         }
         direction.y = 0.0f;
         break;
     case 4:
-        func_8013A334(&pos.x, (s32)arg1, (s32)player5C, 0x20);
+        humanoidGetNodePos(&pos.x, (s32)arg1, (s32)player5C, 0x20);
         gobjCollectDobjs(other);
-        func_8013A334(&direction.x, (s32)D_8008DA88, (s32)other5C, 0x20);
+        humanoidGetNodePos(&direction.x, (s32)gProcDobjs, (s32)other5C, 0x20);
         pos.x = (pos.x + direction.x) * 0.5;
         pos.y = (pos.y + direction.y) * 0.5;
         pos.z = (pos.z + direction.z) * 0.5;
@@ -441,9 +441,9 @@ void battleGrabEffect(void *arg0, void *arg1, u8 arg2) {
     }
 }
 #undef DPRINT
-#undef D_801BBBF0
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef gGameWork
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef battleHitPatternEffect_StructGlobal
 #undef battleHitPatternEffect_StructObj
 #undef battleGrabEffect_StructAngle
@@ -559,7 +559,7 @@ void battleNoticeFlash(battleNoticeFlash_Struct *arg0, s32 arg1, u8 arg2) {
 
     source = arg0->unk5C;
     part = 0x20;
-    func_8013A334(sp2C, arg1, source, part);
+    humanoidGetNodePos(sp2C, arg1, source, part);
     objDef = D_80387BD8;
     temp_v0 = gobjCreateChild(arg0, objDef);
     if (temp_v0 != NULL) {
@@ -1000,7 +1000,7 @@ extern void *gobjCreateChild();
     sp38 = arg0->unk5C;
     sp30 = ((struct battleShockwaveEffect_StructC *)*arg1)->unk2C;
     sndPlay(0x13A);
-    func_8013A334(sp24, (s32)arg1, sp38, (u16)(((v1->unk30 << 9) >> 30) == 3 ? 0x1D : 0x1C));
+    humanoidGetNodePos(sp24, (s32)arg1, sp38, (u16)(((v1->unk30 << 9) >> 30) == 3 ? 0x1D : 0x1C));
     DPRINT((type, count));
     r =gobjCreateChild(arg0, D_80387C14);
     if (r != NULL) {
@@ -1062,8 +1062,8 @@ Vec3f battlePartsMidpoint9C(battlePartsMidpoint9C_Arg1 *arg1, void *arg2) {
     Vec3f sp18;
 
     temp = arg1->unk5C;
-    func_8013A334((f32 *) &sp24, (s32) arg2, temp, 9);
-    func_8013A334((f32 *) &sp18, (s32) arg2, temp, 0xC);
+    humanoidGetNodePos((f32 *) &sp24, (s32) arg2, temp, 9);
+    humanoidGetNodePos((f32 *) &sp18, (s32) arg2, temp, 0xC);
     sp30.x = (sp24.x + sp18.x) / (f32) 2;
     sp30.y = (sp24.y + sp18.y) / (f32) 2;
     sp30.z = (sp24.z + sp18.z) / (f32) 2;
@@ -1188,7 +1188,7 @@ void battleEspGlowInit(battleEspGlowInit_Struct *arg0, s32 arg1) {
 
     model = arg0->unkC;
     gobjCollectDobjs(model);
-    v = battlePartsMidpoint9C(arg0->unkC, D_8008DA88);
+    v = battlePartsMidpoint9C(arg0->unkC, gProcDobjs);
     gobjCollectDobjs(arg0);
     arg0->unk6C = v.x;
     arg0->unk70 = v.y;
@@ -1249,7 +1249,7 @@ void battleEspGlowFollow(struct battleEspGlowFollow_Struct *arg0, s32 arg1)
   }
   ;
   gobjCollectDobjs(arg0->unkC);
-  battlePartsMidpoint9C(sp20.unk8, arg0->unkC, D_8008DA88);
+  battlePartsMidpoint9C(sp20.unk8, arg0->unkC, gProcDobjs);
   gobjCollectDobjs(arg0);
   arg0->unk6C = sp20.unk8[0];
   arg0->unk70 = sp20.unk8[1];
@@ -1266,8 +1266,8 @@ void battleEspGlowFollow(struct battleEspGlowFollow_Struct *arg0, s32 arg1)
 #undef battleEffectDestroy
 #undef battlePartsMidpoint9C
 #define battlePartsMidpoint9C battlePartsMidpoint9C__merge_frozen
-#define func_8001EAD0 func_8001EAD0__battleBreathCreate
-#define func_8001EB64 func_8001EB64__battleBreathCreate
+#define mathSinTbl13 mathSinTbl13__battleBreathCreate
+#define mathCosTbl13 mathCosTbl13__battleBreathCreate
 #define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleBreathCreate
 typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
@@ -1328,9 +1328,9 @@ typedef struct battleBreathCreate_StructResult {
     battleBreathCreate_StructArg *unk8C;
     s32 unk90;
 } battleBreathCreate_StructResult;
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
-extern s32 func_8035A3D8();
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
+extern s32 battleSpecialShotElement();
 extern s32 D_8013A334(f32 *, s32, s32, s32);
 extern u8 D_80387C3C[];
 
@@ -1352,9 +1352,9 @@ void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     u8 idx;
     u8 sp26;
 
-    sp6C = ((s32)arg0 != D_801BBBF0.unkDC) ? D_801BBBF0.unkDC : ((battleBreathCreate_StructGlobal *)&D_801BBBF0)->unkEC;
+    sp6C = ((s32)arg0 != gGameWork.unkDC) ? gGameWork.unkDC : ((battleBreathCreate_StructGlobal *)&gGameWork)->unkEC;
     sp68 = arg0->unk5C;
-    sp60 = (battleBreathCreate_StructData *)(((s32)arg0 == D_801BBBF0.unkDC) ? D_801BC03C : D_801BC3D8);
+    sp60 = (battleBreathCreate_StructData *)(((s32)arg0 == gGameWork.unkDC) ? D_801BC03C : D_801BC3D8);
     sp5C = ((battleBreathCreate_StructSource *)*arg1)->unk2C;
     D_8013A334(&sp44.x, (s32)arg1, sp68, 6);
     D_8013A334(&sp38.x, (s32)arg1, sp68, 0x20);
@@ -1369,10 +1369,10 @@ void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     if (sp28 < 20.0) {
         sp28 = 20.0f;
     }
-    sp50 = func_8001EAD0((s16)sp5C->unk12) * sp28 + sp2C;
-    sp58 = func_8001EB64((s16)sp5C->unk12) * sp28 + sp34;
+    sp50 = mathSinTbl13((s16)sp5C->unk12) * sp28 + sp2C;
+    sp58 = mathCosTbl13((s16)sp5C->unk12) * sp28 + sp34;
     idx = sp60->unk2D9;
-    sp26 = (u8)func_8035A3D8(idx);
+    sp26 = (u8)battleSpecialShotElement(idx);
     D_8038CC10 = (s32)D_80005670(arg0, D_80387C3C);
     if (D_8038CC10 != 0) {
         ((battleBreathCreate_StructResult *)D_8038CC10)->unk40 = sp26;
@@ -1391,8 +1391,8 @@ void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     ret = (void *)D_8038CC10;
     return ret;
 }
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 #undef battleHitPatternEffect_StructGlobal
 
 #define battleBreathTravel battleBreathTravel__battleBreathInit
@@ -1749,7 +1749,7 @@ typedef struct battleBreathSpread_Struct {
     u8 pad8C[4];
     battleBreathSpread_StructA *unk90;
 } battleBreathSpread_Struct;
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 battleShotHitFxCreate(s32, u8);
 extern void battleShotHitTarget(void *);
@@ -1873,8 +1873,8 @@ void battleBreathSpread(battleBreathSpread_Struct *arg0, s32 arg1) {
             sp94 = sp9C->unk4 - arg0->unk6C;
             sp90 = sp9C->unkC - arg0->unk74;
             if ((((sp94 * sp94) + (sp90 * sp90)) < ((sp8C * sp8C) + (sp88 * sp88) + fa)))
-            if ((ABS(ANGD(func_8001EF38(sp94, sp90), func_8001EF38(sp8C, sp88))) <
-                    ABS(ANG1(func_8001EF38(arg0->unk44, func_8002FC20((sp8C * sp8C) + (sp88 * sp88))))))) {
+            if ((ABS(ANGD(mathAtan2Tbl13(sp94, sp90), mathAtan2Tbl13(sp8C, sp88))) <
+                    ABS(ANG1(mathAtan2Tbl13(arg0->unk44, func_8002FC20((sp8C * sp8C) + (sp88 * sp88))))))) {
                 battleShotHitFxCreate(arg0->unkC, arg0->unk40);
                 hit = 1;
                 spA4[0x2FA] = hit;

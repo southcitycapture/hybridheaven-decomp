@@ -22,7 +22,7 @@ typedef struct demo25Actor11DAssembleStart_StructRoot {
     u8 pad[0x5C];
     demo25Actor11DAssembleStart_StructList *list;
 } demo25Actor11DAssembleStart_StructRoot;
-extern demo25Actor11DAssembleStart_StructObject *D_8008DA88[];
+extern demo25Actor11DAssembleStart_StructObject *gProcDobjs[];
 extern u8 D_801D9360[];
 extern u8 D_801D93B8[];
 extern s32 D_801DBAF0;
@@ -38,7 +38,7 @@ void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
   D_801E17D8[0] = arg0;
   D_801E17D8[1] = arg1;
   D_801E17D8[2] = arg2;
- gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
+ gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) gProcDobjs) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
           state->address = ((s32) D_801D9360) | 0x40000000;
         }
         else

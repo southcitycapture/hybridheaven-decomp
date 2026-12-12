@@ -1,10 +1,10 @@
 #include "common.h"
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void gobjSetMidProc();
 extern s8 D_8023E3A4;
 extern u8 D_80240828[];
 extern void (*D_80216D10[])(void *, s32);
-extern s32 func_8001B204(s32, s16, s16, void *, ...);
+extern s32 msgPrintf(s32, s16, s16, void *, ...);
 extern void battleCmdBuildWindow(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
 typedef struct battleCmdComboSlotSelect_Part {
     u8 pad0[4];
@@ -137,7 +137,7 @@ typedef struct battleCmdFreeComboHitChosen_A {
 void battleCmdFreeComboHitChosen(battleCmdFreeComboHitChosen_A *arg0, s32 arg1);
 
 extern void battleCmdUpdatePageArrows();
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void gobjSetMidProc();
 
 typedef struct battleCmdTechList_Struct {
@@ -175,14 +175,14 @@ void battleCmdTechList(battleCmdTechList_Obj *arg0, s32 arg1) {
     battleCmdTechList_Part *p;
     battleCmdTechList_Struct *e;
     s32 v;
-    extern void func_80020744(s32);
+    extern void sndPlay2(s32);
     extern void gobjSetMidProc();
 
     p = arg0->unk94;
     if (arg0->unkA2 == 0) {
         if (battleCmdMoveCursorEnabled((void *)arg0) == 0) {
             if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
-                func_80020744(0x300);
+                sndPlay2(0x300);
                 arg0->unkA2 = 1;
                 arg0->unkA1 = arg0->unkA1 - 1;
                 if (arg0->unkA1 == 0) {
@@ -197,18 +197,18 @@ void battleCmdTechList(battleCmdTechList_Obj *arg0, s32 arg1) {
                 }
             } else if (p->unkC & 0x100) {
                 if (arg0->unkA0 != arg0->unkA1) {
-                    func_80020744(0x300);
+                    sndPlay2(0x300);
                     arg0->unkA2 = -1;
                     arg0->unkA1 = arg0->unkA1 + 1;
                     arg0->unkA3 = battleCmdPageEntryCount(arg0);
                     battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
                 }
             } else if ((p->unk4 & 0x8000) && (arg0->unkA5 < arg0->unkA4)) {
-                func_80020744(0x104);
+                sndPlay2(0x104);
                 v = arg0->unkA5;
                 arg0->unkAC = 0;
                 e = (battleCmdTechList_Struct *)(D_80240828 + v * 12);
-                func_8001B204(v & 0xFF, e->unk0 + 0x3E8, e->unk2, "%f%m%s", 8, 4, e->unk4);
+                msgPrintf(v & 0xFF, e->unk0 + 0x3E8, e->unk2, "%f%m%s", 8, 4, e->unk4);
                 if (*(u8 *)(&D_8023E3A4) == 0) {
                     gobjSetMidProc(arg0, battleCmdTechChosen);
                     return;

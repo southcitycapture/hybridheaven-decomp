@@ -20,9 +20,9 @@ typedef struct battleItemManDropItems_Obj {
 typedef struct battleItemManDropItems_P {
     u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; u8 pad1[2]; s16 unk12;
 } battleItemManDropItems_P;
-extern s32 func_8014ADB4(f32, f32, s32, s16, s32, s32, s32);
+extern s32 itemObjSpawn(f32, f32, s32, s16, s32, s32, s32);
 extern s32 itemObjMarkRemove(s32);
-#define GS ((battleItemManDropItems_Struct *)&D_801BBBF0)
+#define GS ((battleItemManDropItems_Struct *)&gGameWork)
 
 void battleItemManDropItems(battleItemManDropItems_Obj *arg0, s32 arg1)
 {
@@ -32,7 +32,7 @@ void battleItemManDropItems(battleItemManDropItems_Obj *arg0, s32 arg1)
     if (GS->unk1030 == 0 && GS->unkAE0 >= 3 && GS->unk1031 == 9 && arg0->unk90 < 3) {
         v = ((GS->unk44C >= 0x259) + 1) ? 1 : 0;
         p = (battleItemManDropItems_P *)GS->unk448[0]->unk24->unk2C;
-        itemObjMarkRemove(func_8014ADB4(p->unk4, p->unk8, p->unkC, p->unk12, 0, v, 0) & 0xFF);
+        itemObjMarkRemove(itemObjSpawn(p->unk4, p->unk8, p->unkC, p->unk12, 0, v, 0) & 0xFF);
         arg0->unk90 = arg0->unk90 + 1;
     }
     if (GS->unk818_1 != 0) {

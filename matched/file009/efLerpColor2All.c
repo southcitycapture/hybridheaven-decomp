@@ -1,5 +1,5 @@
 #include "common.h"
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2);
 typedef struct efLerpColorAll_StructOut {
     u8 pad0[0x48];
     u8 unk48, unk49, unk4A, unk4B;
@@ -52,10 +52,10 @@ void efLerpColor2All(void *input, void **entries, f32 arg2) {
     efLerpColor2All_StructEntry **var_a0;
     efLerpColor2All_StructOut *temp_v0_2;
 
-    sp2A = func_801CD500(IN->unk80, IN->unk84, arg2);
-    sp28 = func_801CD500(IN->unk81, IN->unk85, arg2);
-    sp26 = func_801CD500(IN->unk82, IN->unk86, arg2);
-    temp_v0 = func_801CD500(IN->unk83, IN->unk87, arg2);
+    sp2A = efLerpU8(IN->unk80, IN->unk84, arg2);
+    sp28 = efLerpU8(IN->unk81, IN->unk85, arg2);
+    sp26 = efLerpU8(IN->unk82, IN->unk86, arg2);
+    temp_v0 = efLerpU8(IN->unk83, IN->unk87, arg2);
     it.index = 0;
     var_a0 = (efLerpColor2All_StructEntry **) entries;
     if ((s32) IN->unk94 > 0) {

@@ -1,11 +1,11 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 typedef struct playerFireShot_In { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; } playerFireShot_In;
 typedef struct playerFireShot_Obj { u8 pad[0x22]; u8 unk22; u8 pad1[9]; playerFireShot_In *unk2C; } playerFireShot_Obj;
 typedef struct playerFireShot_Struct { u8 pad[0xE0]; playerFireShot_Obj *unkE0; u8 pad1[0xF4 - 0xE4]; u8 unkF4; u8 pad2[2]; u8 unkF7; } playerFireShot_Struct;
-#define G ((playerFireShot_Struct *)&D_801BBBF0)
+#define G ((playerFireShot_Struct *)&gGameWork)
 typedef struct playerMoveJumpUp_In {
     u8 pad0[4];
     f32 unk4;
@@ -42,13 +42,13 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern void func_80011380(s32, u16 *);
-extern s32 func_800113D0(s32 *, u16 *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
+extern void motionSetHold(s32, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -56,10 +56,10 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
+extern s32 rumblePlay(u8, u8, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg2 {
     u8 pad[0x1C];
     playerMoveJog_Sub unk1C;
@@ -112,7 +112,7 @@ typedef struct playerMoveSlide_StructAngles {
     s16 yaw;
 } playerMoveSlide_StructAngles;
 
-#define G (*(playerMoveSlide_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveSlide_StructGlobal *)&gGameWork)
 #define P G.obj->pos
 extern s32 mathVecNormalize(f32 *);
 extern void mathEulerOnNormal(u16 *, f32 *, s32, u16, s32);
@@ -144,7 +144,7 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
         anim->unk0 = 0x168002E;
         ((s16 *)&anim->unk4)[0] = 0;
         ((s16 *)&anim->unk4)[1] = 0x100;
-        func_8013A28C(arg1, *anim);
+        humanoidSetBodyMotion(arg1, *anim);
         return;
     case 0x168002E:
         hit = func_801C5A1C(P->x, P->y + 2.0, P->z, P->x, P->y - 5.0, P->z);
@@ -156,7 +156,7 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
             rot[0] = 0;
             rot[2] = 0;
             if (V0 != 0.0 || V2 != 0.0) {
-                angles.yaw = func_8001EF38(-V2, V0);
+                angles.yaw = mathAtan2Tbl13(-V2, V0);
                 P->ry = (angles.yaw + 0x800) & 0x1FFF;
             } else {
                 P->ry = *(u16 *)&D_80216C00;
@@ -168,26 +168,26 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
             }
             D_80216C00 = P->ry;
             d = func_8002FC20(V2*V2 + V0*V0);
-            hit = 0x800 - (func_8001EF38(V1, d) & 0x1FFF);
+            hit = 0x800 - (mathAtan2Tbl13(V1, d) & 0x1FFF);
             angles.pitch = hit;
             hit = (s16)hit;
-            s = func_8001EB64(hit);
+            s = mathCosTbl13(hit);
             hit = angles.pitch;
-            c = func_8001EAD0(hit);
-            k = func_8001EAD0(P->ry);
+            c = mathSinTbl13(hit);
+            k = mathSinTbl13(P->ry);
             arg0->x = arg0->x + 0.15 * k * c * s;
-            s = func_8001EB64(hit);
-            c = func_8001EAD0(hit);
-            k = func_8001EB64(P->ry);
+            s = mathCosTbl13(hit);
+            c = mathSinTbl13(hit);
+            k = mathCosTbl13(P->ry);
             arg0->z = arg0->z + 0.15 * k * c * s;
             arg0->y = 0.0f;
             playerDeflectOffWall((playerDeflectOffWall_StructA *)arg0);
             if (V0 == 0.0 && V2 == 0.0) {
                 arg0->x = arg0->x * 0.95;
                 arg0->z = arg0->z * 0.95;
-                func_80011380(arg1, &anim->unk6);
+                motionSetHold(arg1, &anim->unk6);
             } else {
-                func_800113D0(arg1, &anim->unk6);
+                motionClearHold(arg1, &anim->unk6);
             }
             if (V0 == 0.0 && V2 == 0.0) {
                 if (arg0->z*arg0->z + arg0->x*arg0->x < 0.01) {
@@ -195,11 +195,11 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
                     ((s16 *)&anim->unk4)[0] = 0;
                     ((s16 *)&anim->unk4)[1] = 0;
                     anim->unk8 = 1.0f;
-                    func_8013A28C(arg1, *anim);
+                    humanoidSetBodyMotion(arg1, *anim);
                     arg0->state = 5;
                     arg0->x = 0.0f;
                     arg0->z = 0.0f;
-                    func_801E4F60(G.state);
+                    playerSetFlags(G.state);
                     return;
                 }
             }
@@ -217,15 +217,15 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
         }
         return;
     default:
-        func_801E4F60(1);
+        playerSetFlags(1);
         arg0->state = 0xAF;
         D_80216C00 = P->ry;
-        func_801518D4(0, 3, 5);
+        rumblePlay(0, 3, 5);
         anim->unk8 = 1.0f;
         anim->unk0 = 0x168002B;
         ((s16 *)&anim->unk4)[0] = 0;
         ((s16 *)&anim->unk4)[1] = 0;
-        func_8013A28C(arg1, *anim);
+        humanoidSetBodyMotion(arg1, *anim);
         arg0->x = 0.0f;
         arg0->z = 0.0f;
         return;
@@ -235,11 +235,11 @@ void playerMoveSlide(playerMoveSlide_StructArg *arg0, s32 arg1, playerMoveJog_Ar
     anim->unk0 = 0x1680053;
     ((s16 *)&anim->unk4)[0] = 0;
     ((s16 *)&anim->unk4)[1] = 0;
-    func_8013A28C(arg1, *anim);
+    humanoidSetBodyMotion(arg1, *anim);
     arg0->state = 5;
     arg0->x = arg0->x / 2.5;
     arg0->z = arg0->z / 2.5;
-    func_801E4F60(G.state);
+    playerSetFlags(G.state);
     G.flags |= 0x200;
     G.flags &= 0xFEFF;
     P->rx = 0;

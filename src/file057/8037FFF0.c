@@ -29,7 +29,7 @@ typedef struct battleRobotExplodeSetColor_Struct {
 
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetRGBA(void *, s32, s32, s32, s32);
-extern s32 D_8008DA88[];
+extern s32 gProcDobjs[];
 extern void *D_8038CFB0;
 
 typedef struct battleRobotExplodeSetColor_D_8038CFB0 {
@@ -44,7 +44,7 @@ void battleRobotExplodeSetColor(battleRobotExplodeSetColor_Struct *arg0, u8 arg1
   s32 var_s0;
   temp_v0 = ((battleRobotExplodeSetColor_D_8038CFB0 *)D_8038CFB0)->unk5C;
   temp_s3 = (s32 *) temp_v0[1];
- gobjCollectDobjs(D_8038CFB0); temp_s2 = (s32 *) D_8008DA88; var_s0 = 1; if (arg0->unk94 >= 2) { do {
+ gobjCollectDobjs(D_8038CFB0); temp_s2 = (s32 *) gProcDobjs; var_s0 = 1; if (arg0->unk94 >= 2) { do {
       if (temp_s3[var_s0] >= 0)
       {
         dobjSetRGBA(temp_s2[var_s0], arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, arg4);
@@ -56,16 +56,16 @@ void battleRobotExplodeSetColor(battleRobotExplodeSetColor_Struct *arg0, u8 arg1
 }
 #undef D_8038CFB0
 
-#define D_80164F40 D_80164F40__battleRobotExplodeSpawnParticle
+#define gSdataModelDobjDesc gSdataModelDobjDesc__battleRobotExplodeSpawnParticle
 #define gParticleTypes gParticleTypes__battleRobotExplodeSpawnParticle
 #define D_801BBC2C D_801BBC2C__battleRobotExplodeSpawnParticle
 #define D_803897F4 D_803897F4__battleRobotExplodeSpawnParticle
 #define dobjCreate dobjCreate__battleRobotExplodeSpawnParticle
-#define func_8001F74C func_8001F74C__battleRobotExplodeSpawnParticle
-#define func_8012C4D0 func_8012C4D0__battleRobotExplodeSpawnParticle
-#define func_8012C89C func_8012C89C__battleRobotExplodeSpawnParticle
-#define func_8012CF8C func_8012CF8C__battleRobotExplodeSpawnParticle
-#define func_8012D814 func_8012D814__battleRobotExplodeSpawnParticle
+#define gobjSetPausable gobjSetPausable__battleRobotExplodeSpawnParticle
+#define objCreate objCreate__battleRobotExplodeSpawnParticle
+#define objSetDobjKindModel objSetDobjKindModel__battleRobotExplodeSpawnParticle
+#define kindGetSegAddr kindGetSegAddr__battleRobotExplodeSpawnParticle
+#define objTexAnimStartRoot objTexAnimStartRoot__battleRobotExplodeSpawnParticle
 extern void (*D_803897C0)(void *);
 
 
@@ -88,36 +88,36 @@ typedef struct battleRobotExplodeSpawnParticle_StructA {
 typedef struct battleRobotExplodeSpawnParticle_StructE {
     u8 pad[2]; u16 unk2, unk4, unk6, unk8, unkA, unkC; u8 padE[2]; s32 unk10, unk14, unk18;
 } battleRobotExplodeSpawnParticle_StructE;
-extern battleRobotExplodeSpawnParticle_StructA *func_8012C4D0(s32, battleRobotExplodeSpawnParticle_StructV, s32);
+extern battleRobotExplodeSpawnParticle_StructA *objCreate(s32, battleRobotExplodeSpawnParticle_StructV, s32);
 extern void *dobjCreate(s32, void *);
-extern void func_8001F74C(void *);
-extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012D814(void *, u32, u16, f32, s32);
+extern void gobjSetPausable(void *);
+extern void objSetDobjKindModel(void *, s32, u16, u16);
+extern void objTexAnimStartRoot(void *, u32, u16, f32, s32);
 extern battleRobotExplodeSpawnParticle_StructV D_803897F4;
-extern battleRobotExplodeSpawnParticle_StructQ D_80164F40;
+extern battleRobotExplodeSpawnParticle_StructQ gSdataModelDobjDesc;
 extern u8 gParticleTypes[];
 extern s32 D_801BBC2C;
 
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef gParticleTypes
 #undef D_801BBC2C
 #undef D_803897F4
 #undef dobjCreate
-#undef func_8001F74C
-#undef func_8012C4D0
-#undef func_8012C89C
-#undef func_8012CF8C
-#undef func_8012D814
-#define D_80164F40 D_80164F40__battleRobotExplodeSpawnParticle_e9e920c0
+#undef gobjSetPausable
+#undef objCreate
+#undef objSetDobjKindModel
+#undef kindGetSegAddr
+#undef objTexAnimStartRoot
+#define gSdataModelDobjDesc gSdataModelDobjDesc__battleRobotExplodeSpawnParticle_e9e920c0
 #define gParticleTypes gParticleTypes__battleRobotExplodeSpawnParticle_e9e920c0
 #define D_801BBC2C D_801BBC2C__battleRobotExplodeSpawnParticle_e9e920c0
 #define D_803897F4 D_803897F4__battleRobotExplodeSpawnParticle_e9e920c0
 #define dobjCreate dobjCreate__battleRobotExplodeSpawnParticle_e9e920c0
-#define func_8001F74C func_8001F74C__battleRobotExplodeSpawnParticle_e9e920c0
-#define func_8012C4D0 func_8012C4D0__battleRobotExplodeSpawnParticle_e9e920c0
-#define func_8012C89C func_8012C89C__battleRobotExplodeSpawnParticle_e9e920c0
-#define func_8012CF8C func_8012CF8C__battleRobotExplodeSpawnParticle_e9e920c0
-#define func_8012D814 func_8012D814__battleRobotExplodeSpawnParticle_e9e920c0
+#define gobjSetPausable gobjSetPausable__battleRobotExplodeSpawnParticle_e9e920c0
+#define objCreate objCreate__battleRobotExplodeSpawnParticle_e9e920c0
+#define objSetDobjKindModel objSetDobjKindModel__battleRobotExplodeSpawnParticle_e9e920c0
+#define kindGetSegAddr kindGetSegAddr__battleRobotExplodeSpawnParticle_e9e920c0
+#define objTexAnimStartRoot objTexAnimStartRoot__battleRobotExplodeSpawnParticle_e9e920c0
 #define battleRobotExplodeSpawnParticle_StructA battleRobotExplodeSpawnParticle_StructA__battleRobotExplodeSpawnParticle_e9e920c0
 #define battleRobotExplodeSpawnParticle_StructB battleRobotExplodeSpawnParticle_StructB__battleRobotExplodeSpawnParticle_e9e920c0
 #define battleRobotExplodeSpawnParticle_StructC battleRobotExplodeSpawnParticle_StructC__battleRobotExplodeSpawnParticle_e9e920c0
@@ -167,14 +167,14 @@ typedef struct battleRobotExplodeSpawnParticle_StructA {
 typedef struct battleRobotExplodeSpawnParticle_StructE {
     u8 pad[2]; u16 unk2; unsigned unk4 : 16; unsigned unk6 : 16; u16 unk8, unkA, unkC; u8 padE[2]; s32 unk10, unk14, unk18;
 } battleRobotExplodeSpawnParticle_StructE;
-extern battleRobotExplodeSpawnParticle_StructA *func_8012C4D0(s32, battleRobotExplodeSpawnParticle_StructV, s32);
-extern void func_8001F74C(void *);
-extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012CF8C(void *, s32 *, u16, u16);
+extern battleRobotExplodeSpawnParticle_StructA *objCreate(s32, battleRobotExplodeSpawnParticle_StructV, s32);
+extern void gobjSetPausable(void *);
+extern void objSetDobjKindModel(void *, s32, u16, u16);
+extern void kindGetSegAddr(void *, s32 *, u16, u16);
 typedef enum { RESOURCE_NONE = 0 } ResourceID;
-extern void func_8012D814(void *, ResourceID, u16, f32, s32);
+extern void objTexAnimStartRoot(void *, ResourceID, u16, f32, s32);
 extern battleRobotExplodeSpawnParticle_StructV D_803897F4;
-extern battleRobotExplodeSpawnParticle_StructQ D_80164F40;
+extern battleRobotExplodeSpawnParticle_StructQ gSdataModelDobjDesc;
 extern battleRobotExplodeSpawnParticle_StructE gParticleTypes[];
 extern s32 D_801BBC2C;
 
@@ -183,7 +183,7 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     battleRobotExplodeSpawnParticle_StructQ sp3C;
     battleRobotExplodeSpawnParticle_StructE *s1;
 
-    s0 = func_8012C4D0(D_801BBC2C, D_803897F4, 4);
+    s0 = objCreate(D_801BBC2C, D_803897F4, 4);
     if (s0 != NULL) {
         s0->unk40 = arg3;
         s0->unk44 = arg4;
@@ -194,7 +194,7 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
         s0->unk90 = arg16;
         s0->unk3C = 0;
         s0->unk2C |= 0x60;
-        sp3C = D_80164F40;
+        sp3C = gSdataModelDobjDesc;
         s1 = &gParticleTypes[arg16];
         sp3C.w[1] = s1->unk10;
         dobjCreate(s0, &sp3C);
@@ -212,34 +212,34 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
         s0->unk24->unk30->unk4C = arg10;
         s0->unk24->unk30->unk4D = arg11;
         s0->unk24->unk30->unk4E = arg12;
-        func_8012C89C(s0, 0, s1->unk2, s1->unk4);
+        objSetDobjKindModel(s0, 0, s1->unk2, s1->unk4);
         if (s1->unk6 != RESOURCE_NONE) {
             if (arg17 & 1) {
-                func_8012D814(s0, s1->unk6, s1->unk8, 1.0f, 1);
+                objTexAnimStartRoot(s0, s1->unk6, s1->unk8, 1.0f, 1);
             } else {
-                func_8012D814(s0, s1->unk6, s1->unk8, 1.0f, 0);
+                objTexAnimStartRoot(s0, s1->unk6, s1->unk8, 1.0f, 0);
             }
         }
         if (s1->unkA != 0) {
-            func_8012CF8C(s0, &s0->unk24->unk30->unk40, s1->unkA, s1->unkC);
+            kindGetSegAddr(s0, &s0->unk24->unk30->unk40, s1->unkA, s1->unkC);
         }
         s0->unk24->unk30->unk24 = s1->unk14;
         s0->unk24->unk30->unk30 = s1->unk18 | 0x40000000;
-        func_8001F74C(s0);
+        gobjSetPausable(s0);
         return 1;
     }
     return 0;
 }
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef gParticleTypes
 #undef D_801BBC2C
 #undef D_803897F4
 #undef dobjCreate
-#undef func_8001F74C
-#undef func_8012C4D0
-#undef func_8012C89C
-#undef func_8012CF8C
-#undef func_8012D814
+#undef gobjSetPausable
+#undef objCreate
+#undef objSetDobjKindModel
+#undef kindGetSegAddr
+#undef objTexAnimStartRoot
 #undef battleRobotExplodeSpawnParticle_StructA
 #undef battleRobotExplodeSpawnParticle_StructB
 #undef battleRobotExplodeSpawnParticle_StructC
@@ -248,36 +248,36 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
 #undef battleRobotExplodeSpawnParticle_StructV
 #undef battleRobotExplodeFlash_StructF
 #undef battleRobotExplodeFlash_StructO
-#define D_80164F40 D_80164F40__battleRobotExplodeSpawnParticle
+#define gSdataModelDobjDesc gSdataModelDobjDesc__battleRobotExplodeSpawnParticle
 #define gParticleTypes gParticleTypes__battleRobotExplodeSpawnParticle
 #define D_801BBC2C D_801BBC2C__battleRobotExplodeSpawnParticle
 #define D_803897F4 D_803897F4__battleRobotExplodeSpawnParticle
 #define dobjCreate dobjCreate__battleRobotExplodeSpawnParticle
-#define func_8001F74C func_8001F74C__battleRobotExplodeSpawnParticle
-#define func_8012C4D0 func_8012C4D0__battleRobotExplodeSpawnParticle
-#define func_8012C89C func_8012C89C__battleRobotExplodeSpawnParticle
-#define func_8012CF8C func_8012CF8C__battleRobotExplodeSpawnParticle
-#define func_8012D814 func_8012D814__battleRobotExplodeSpawnParticle
-#undef D_80164F40
+#define gobjSetPausable gobjSetPausable__battleRobotExplodeSpawnParticle
+#define objCreate objCreate__battleRobotExplodeSpawnParticle
+#define objSetDobjKindModel objSetDobjKindModel__battleRobotExplodeSpawnParticle
+#define kindGetSegAddr kindGetSegAddr__battleRobotExplodeSpawnParticle
+#define objTexAnimStartRoot objTexAnimStartRoot__battleRobotExplodeSpawnParticle
+#undef gSdataModelDobjDesc
 #undef gParticleTypes
 #undef D_801BBC2C
 #undef D_803897F4
 #undef dobjCreate
-#undef func_8001F74C
-#undef func_8012C4D0
-#undef func_8012C89C
-#undef func_8012CF8C
-#undef func_8012D814
+#undef gobjSetPausable
+#undef objCreate
+#undef objSetDobjKindModel
+#undef kindGetSegAddr
+#undef objTexAnimStartRoot
 
 #define D_80389820 D_80389820__battleRobotExplodeInit
 #define D_8038CFB4 D_8038CFB4__battleRobotExplodeInit
 #define gobjSetMidProc gobjSetMidProc__battleRobotExplodeInit
-#define func_80020744 func_80020744__battleRobotExplodeInit
+#define sndPlay2 sndPlay2__battleRobotExplodeInit
 #define battleRobotExplodeFlash battleRobotExplodeFlash__battleRobotExplodeInit
 #define battleRobotFragmentInit_SA battleRobotFragmentInit_SA__battleRobotExplodeInit
 #define battleRobotFragmentInit_SB battleRobotFragmentInit_SB__battleRobotExplodeInit
 extern struct battleRobotFragmentInit_SA *D_8038CFB4;
-extern void func_80020744();
+extern void sndPlay2();
 void battleRobotExplodeFlash();
 extern void gobjSetMidProc(void *, s32);
 typedef struct battleRobotFragmentInit_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } battleRobotFragmentInit_SB;
@@ -324,14 +324,14 @@ extern u8 D_80389820[];
 #undef D_80389820
 #undef D_8038CFB4
 #undef gobjSetMidProc
-#undef func_80020744
+#undef sndPlay2
 #undef battleRobotExplodeFlash
 #undef battleRobotFragmentInit_SA
 #undef battleRobotFragmentInit_SB
 #define D_80389820 D_80389820__battleRobotExplodeInit_09fc1351
 #define D_8038CFB4 D_8038CFB4__battleRobotExplodeInit_09fc1351
 #define gobjSetMidProc gobjSetMidProc__battleRobotExplodeInit_09fc1351
-#define func_80020744 func_80020744__battleRobotExplodeInit_09fc1351
+#define sndPlay2 sndPlay2__battleRobotExplodeInit_09fc1351
 #define battleRobotExplodeInit_StructArg battleRobotExplodeInit_StructArg__battleRobotExplodeInit_09fc1351
 #define battleRobotExplodeInit_StructData battleRobotExplodeInit_StructData__battleRobotExplodeInit_09fc1351
 #define battleRobotExplodeInit_StructObject battleRobotExplodeInit_StructObject__battleRobotExplodeInit_09fc1351
@@ -345,7 +345,7 @@ typedef struct battleRobotFragmentInit_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f3
 typedef struct battleRobotFragmentInit_SA { u8 pad[0x2C]; battleRobotFragmentInit_SB *unk2C; } battleRobotFragmentInit_SA;
 extern struct battleRobotFragmentInit_SA *D_8038CFB4;
 extern void gobjSetMidProc(void *, s32);
-extern void func_80020744();
+extern void sndPlay2();
 typedef struct battleRobotExplodeFlash_StructP {
     u8 pad0[0x90];
     s16 unk90;
@@ -408,7 +408,7 @@ void battleRobotExplodeInit(battleRobotExplodeInit_StructArg *arg0, s32 arg1) {
     for (arg1 = 1; arg1 < arg0->unk94; arg1 = (u8)(arg1 + 1)) {
         if (entries[arg1] >= 0) {
             battleRobotExplodeInit_StructState *state;
-            object = &((battleRobotExplodeInit_StructObject **)D_8008DA88)[arg1];
+            object = &((battleRobotExplodeInit_StructObject **)gProcDobjs)[arg1];
             state = (*object)->state;
             state->flags |= 0x100;
             (*object)->state->callback = (s32)D_80389820 | 0x40000000;
@@ -418,13 +418,13 @@ void battleRobotExplodeInit(battleRobotExplodeInit_StructArg *arg0, s32 arg1) {
             (*object)->state->a = 0xFF;
         }
     }
-    func_80020744(0x138, arg1);
+    sndPlay2(0x138, arg1);
     gobjSetMidProc(arg0, battleRobotExplodeFlash);
 }
 #undef D_80389820
 #undef D_8038CFB4
 #undef gobjSetMidProc
-#undef func_80020744
+#undef sndPlay2
 #undef battleRobotExplodeInit_StructArg
 #undef battleRobotExplodeInit_StructData
 #undef battleRobotExplodeInit_StructObject
@@ -437,14 +437,14 @@ void battleRobotExplodeInit(battleRobotExplodeInit_StructArg *arg0, s32 arg1) {
 #define D_80389820 D_80389820__battleRobotExplodeInit
 #define D_8038CFB4 D_8038CFB4__battleRobotExplodeInit
 #define gobjSetMidProc gobjSetMidProc__battleRobotExplodeInit
-#define func_80020744 func_80020744__battleRobotExplodeInit
+#define sndPlay2 sndPlay2__battleRobotExplodeInit
 #define battleRobotExplodeFlash battleRobotExplodeFlash__battleRobotExplodeInit
 #define battleRobotFragmentInit_SA battleRobotFragmentInit_SA__battleRobotExplodeInit
 #define battleRobotFragmentInit_SB battleRobotFragmentInit_SB__battleRobotExplodeInit
 #undef D_80389820
 #undef D_8038CFB4
 #undef gobjSetMidProc
-#undef func_80020744
+#undef sndPlay2
 #undef battleRobotExplodeFlash
 #undef battleRobotFragmentInit_SA
 #undef battleRobotFragmentInit_SB
@@ -495,7 +495,7 @@ typedef struct battleRobotExplodeFlash_StructE {
 
 extern s32 randInt();
 extern battleRobotExplodeFlash_StructO *dobjCreate();
-extern void func_80020744();
+extern void sndPlay2();
 extern void gobjGetJointPos(f32 *, s32, u16);
 extern battleRobotExplodeFlash_StructD D_8038CF70;
 extern u8 D_803897E0[];
@@ -524,7 +524,7 @@ void battleRobotExplodeFlash(battleRobotExplodeFlash_StructP *arg0, s32 arg1) {
     c = randInt(0x100) & 0xFF;
     battleRobotExplodeSetColor((void *)arg0, a, b, c, randInt(0x100));
     if (arg0->unk90++ >= 0xB) {
-        (*(battleRobotExplodeFlash_StructO **)D_8008DA88)->unk22 = 0;
+        (*(battleRobotExplodeFlash_StructO **)gProcDobjs)->unk22 = 0;
         gobjCollectDobjs((void *)D_8038CFB0);
         i = 1;
         while (i < arg0->unk94) {
@@ -532,13 +532,13 @@ void battleRobotExplodeFlash(battleRobotExplodeFlash_StructP *arg0, s32 arg1) {
             } else {
                 v = gobjCreateChild(arg0, D_803897E0);
                 D_8038CF70.unk14 = 0x301;
-                D_8038CF70.unk18 = *(u16 *)((battleRobotExplodeFlash_StructO *)D_8008DA88[i])->unk2C;
-                D_8038CF70.unk1C = ((battleRobotExplodeFlash_StructE *)((battleRobotExplodeFlash_StructO *)D_8008DA88[i])->unk2C)->unk28;
+                D_8038CF70.unk18 = *(u16 *)((battleRobotExplodeFlash_StructO *)gProcDobjs[i])->unk2C;
+                D_8038CF70.unk1C = ((battleRobotExplodeFlash_StructE *)((battleRobotExplodeFlash_StructO *)gProcDobjs[i])->unk2C)->unk28;
                 o = dobjCreate(v, D_80389808);
                 o->unk24 = 0x80000900;
-                o->unk2C->unk18 = ((battleRobotExplodeFlash_StructO *)D_8008DA88[0])->unk2C->unk18;
-                o->unk2C->unk1C = ((battleRobotExplodeFlash_StructO *)D_8008DA88[0])->unk2C->unk1C;
-                o->unk2C->unk20 = ((battleRobotExplodeFlash_StructO *)D_8008DA88[0])->unk2C->unk20;
+                o->unk2C->unk18 = ((battleRobotExplodeFlash_StructO *)gProcDobjs[0])->unk2C->unk18;
+                o->unk2C->unk1C = ((battleRobotExplodeFlash_StructO *)gProcDobjs[0])->unk2C->unk1C;
+                o->unk2C->unk20 = ((battleRobotExplodeFlash_StructO *)gProcDobjs[0])->unk2C->unk20;
                 o->unk2C->unk30 = (u32)D_80389880 | 0x40000000;
                 gobjGetJointPos(sp5C, D_8038CFB0, i);
                 o->unk2C->unk4 = sp5C[0];
@@ -547,19 +547,19 @@ void battleRobotExplodeFlash(battleRobotExplodeFlash_StructP *arg0, s32 arg1) {
             }
             i = (u8)(i + 1);
         }
-        func_80020744(0x139);
+        sndPlay2(0x139);
         gobjSetMidProc(arg0, battleRobotExplodeSparks);
     }
 }
 #undef battleRobotExplodeSparks
 
 #define gobjSetMidProc gobjSetMidProc__battleRobotExplodeSparks
-#define func_80129FB8 func_80129FB8__battleRobotExplodeSparks
+#define fxSpawnParticle fxSpawnParticle__battleRobotExplodeSparks
 #define battleRobotExplodeSetColor_Struct battleRobotExplodeSetColor_Struct__battleRobotExplodeSparks
 #define battleRobotExplodeSmoke battleRobotExplodeSmoke__battleRobotExplodeSparks
 #define battleRobotExplodeSmoke_Struct0 battleRobotExplodeSmoke_Struct0__battleRobotExplodeSparks
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 typedef struct battleRobotExplodeSetColor_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -577,17 +577,17 @@ void battleRobotExplodeSparks(battleRobotExplodeSetColor_Struct *arg0, s32 arg1)
         c = randInt(arg0->unk94);
         gobjGetJointPos(sp, D_8038CFB0, c);
         v = randInt(10);
-        func_80129FB8(sp[0], sp[1], sp[2], 0.0f, 0.10000000149011612f, 0.0f, 0.0f, 255, 255, 0, 255, 0, 0, v * 4 + 0x80, -v, (f32)((u32)v * 0.03), 1, 0);
+        fxSpawnParticle(sp[0], sp[1], sp[2], 0.0f, 0.10000000149011612f, 0.0f, 0.0f, 255, 255, 0, 255, 0, 0, v * 4 + 0x80, -v, (f32)((u32)v * 0.03), 1, 0);
     }
     gobjSetMidProc(arg0, battleRobotExplodeSmoke);
 }
 #undef gobjSetMidProc
-#undef func_80129FB8
+#undef fxSpawnParticle
 #undef battleRobotExplodeSetColor_Struct
 #undef battleRobotExplodeSmoke
 #undef battleRobotExplodeSmoke_Struct0
 
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern void gobjSetMidProc(void *, s32);
 extern void battleRobotExplodeFinish();
 extern f64 D_8038BDF8;
@@ -611,7 +611,7 @@ void battleRobotExplodeSmoke(battleRobotExplodeSmoke_Struct0 *arg0, s32 arg1) {
         c = randInt(100);
         d = randInt(100);
         v = ((battleRobotExplodeSmoke_D_8038CFB4 *)D_8038CFB4)->unk2C;
-        func_80129FB8((f32)(((f64)(f32)(b - 0x32) * k0) + (f64)v->unk4),
+        fxSpawnParticle((f32)(((f64)(f32)(b - 0x32) * k0) + (f64)v->unk4),
                       (f32)(((f64)(f32)c * k0) + (f64)v->unk8),
                       (f32)(((f64)(f32)(d - 0x32) * k0) + (f64)v->unkC),
                       0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0, 0xFF, 0, 0, a * 4 + 0x50, -2, (f32)((f64)a * 0.02), 0, 0);
@@ -907,7 +907,7 @@ void battleRobotFragmentMain(battleRobotFragmentMain_Struct0 *arg0, s32 arg1)
     }
     else
     {
-      func_80129FB8(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0xB0, -4, (0.10000000149011612f), 0, 0);
+      fxSpawnParticle(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0xB0, -4, (0.10000000149011612f), 0, 0);
     }
   }
   if (arg0->unk3C == 0)

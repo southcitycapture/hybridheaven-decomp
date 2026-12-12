@@ -9,7 +9,7 @@ typedef struct cpuMasterAttackThinkInit_Struct {
 
 extern s32 D_801BBCCC;
 extern void cpuMasterAttackThink();
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern void gobjSetMidProc();
 
 void cpuMasterAttackThinkInit(cpuMasterAttackThinkInit_Struct *arg0, void *arg1) {
@@ -26,7 +26,7 @@ void cpuMasterAttackThinkInit(cpuMasterAttackThinkInit_Struct *arg0, void *arg1)
     } else {
         var_a2 = &D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unkA0 = 3;
     cpuMasterChooseAttack((struct cpuMasterChooseAttack_Struct0 *)arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuMasterAttackThink);

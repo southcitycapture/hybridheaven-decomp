@@ -2,7 +2,7 @@
 
 extern void gobjSetMidProc(void *, s32);
 extern s16 battleAngleToOpponent(void *);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern void cpuPoisonSacManMove();
 
 typedef struct cpuPoisonSacManMoveInit_Arg0 {
@@ -11,7 +11,7 @@ typedef struct cpuPoisonSacManMoveInit_Arg0 {
 } cpuPoisonSacManMoveInit_Arg0;
 
 void cpuPoisonSacManMoveInit(cpuPoisonSacManMoveInit_Arg0 *arg0, void *arg1) {
-    func_80229500();
+    battleCpuMoveReset();
     arg0->unk96 = battleAngleToOpponent(arg0);
     gobjSetMidProc(arg0, cpuPoisonSacManMove);
 }

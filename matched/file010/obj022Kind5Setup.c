@@ -7,7 +7,7 @@ typedef struct obj022Kind5Setup_Struct {
 extern obj022Kind5Setup_Struct D_80217000;
 extern void obj022Kind5WaitContact();
 
-void *func_8012C4D0(void *a0, obj022Kind5Setup_Struct a1, s32 a2);
+void *objCreate(void *a0, obj022Kind5Setup_Struct a1, s32 a2);
 
 typedef struct obj022Kind5Setup_Arg0 {
     u8 pad0[0x5C];
@@ -29,7 +29,7 @@ void obj022Kind5Setup(obj022Kind5Setup_Arg0 *arg0, s32 arg1) {
 
     p = arg0->unk5C;
     *(s16 *) (p + 0x78) = 1;
-    v = func_8012C4D0(arg0, D_80217000, 1);
+    v = objCreate(arg0, D_80217000, 1);
     v->unk72 = arg0->unk72;
     arg0->unkB0 = obj022Kind5WaitContact;
 }

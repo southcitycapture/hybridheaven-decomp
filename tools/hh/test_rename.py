@@ -204,3 +204,17 @@ class ForeignTestRefs(unittest.TestCase):
 
     def test_tree_fixtures_are_immune(self):
         self.assertEqual(rename.foreign_test_refs(rename.load()), [])
+
+
+class HandEntriesAndOverlap(unittest.TestCase):
+    def test_hand_written_name_not_in_block(self):
+        rows = [row("func_80001234", "fooBar", 0x80001234), row("func_80001240", "bazQux", 0x80001240)]
+        text = "fooBar = 0x80001234; // type:func size:0x5C\n"
+        out = rename.with_block(text, rows)
+        self.assertEqual(out.count("fooBar = "), 1)
+        self.assertIn("bazQux = 0x80001240; // type:func\n", out)
+        self.assertIn(("fooBar", 0x80001234), rename.block_names(out))
+
+    def test_overlap_rows_are_scoped(self):
+        a = row("func_80001234", "fooA", 0x80001234, seg="file056"); a["overlap"] = True
+        self.assertTrue(rename.scoped(a))

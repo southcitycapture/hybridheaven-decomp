@@ -3,7 +3,7 @@ typedef struct demoModelFadeUpdate_StructObject {
     u8 pad0[0x2C];
     u8 *unk2C;
 } demoModelFadeUpdate_StructObject;
-extern demoModelFadeUpdate_StructObject *D_8008DA88[];
+extern demoModelFadeUpdate_StructObject *gProcDobjs[];
 extern void demoTimerStart(s32, s32);
 typedef struct demoModelFadeUpdate_StructData {
     u8 pad0[4];
@@ -74,7 +74,7 @@ void demoModelFadeStart(demoModelFadeUpdate_StructArg *arg0, s32 arg1, f32 arg2,
         DPRINT((data));
     }
     for (i = 1; i < data->unkC; i++) {
-        slot = (demoModelFadeStart_StructObj **)((u8 *)&D_8008DA88 + i * 4);
+        slot = (demoModelFadeStart_StructObj **)((u8 *)&gProcDobjs + i * 4);
         if (p[i] < 0) {
             continue;
         }

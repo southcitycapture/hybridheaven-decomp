@@ -5,7 +5,7 @@ extern void obj077PartsAnimate();
 
 extern void gobjSetMidProc();
 extern void sndPlay(s32);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 typedef struct obj077PlayerActs_StructInner {
     u8 pad0[4];
     f32 unk4;
@@ -83,10 +83,10 @@ void obj077PlayerActs(obj077PlayerActs_Struct *a0, obj077PlayerActs_StructArgs *
         arg1->unkC->unk22 = 0;
         arg1->unk0->unk30->unk30 = (u32)D_80259520 | 0x40000000;
         sndPlay(0x18A);
-        sp24 = func_80133A24(0x135) == 0;
-        sp28 = func_80133A24(0x134) == 0;
-        sp2C = func_80133A24(0x133) == 0;
-        arg0->unk99 = (((4 - (func_80133A24(0x136) == 0)) - sp2C) - sp28) - sp24;
+        sp24 = evtFlagTest(0x135) == 0;
+        sp28 = evtFlagTest(0x134) == 0;
+        sp2C = evtFlagTest(0x133) == 0;
+        arg0->unk99 = (((4 - (evtFlagTest(0x136) == 0)) - sp2C) - sp28) - sp24;
         if (arg0->unk99 == 1) goto L1;
         if (arg0->unk99 == 2) goto L2;
         if (arg0->unk99 == 3) goto L3;

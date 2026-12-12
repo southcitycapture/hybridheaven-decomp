@@ -61,19 +61,19 @@ struct cpuBeastIceMove_StructG {
     u8 unk1031;
 };
 struct cpuBeastIceAttackThink_StructGlobal;
-extern struct cpuBeastIceAttackThink_StructGlobal D_801BBBF0;
+extern struct cpuBeastIceAttackThink_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-#define D_801BBBF0 (((struct cpuBeastIceMove_StructG *)&D_801BBBF0)[0])
+#define gGameWork (((struct cpuBeastIceMove_StructG *)&gGameWork)[0])
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent(void *, void *);
-extern s32 func_80228D90();
-extern void func_80228FD0(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 #define ISP1 (dc == ((struct cpuBeastIceMove_StructObj0 *)arg0->unkC2)->unkC)
 
@@ -85,12 +85,12 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
     struct cpuBeastIceMove_StructPl *a1;
     struct cpuBeastIceMove_StructPl *v1;
 
-    sp34 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    dc = D_801BBBF0.unkDC;
+    sp34 = (s16)(0x2800 - gGameWork.unk232) & 0x1FFF;
+    dc = gGameWork.unkDC;
     sp30 = ISP1 ? (void *)D_801BBC8C : (void *)D_801BBCAC;
     a1 = ISP1 ? (void *)D_801BC03C : (void *)D_801BC3D8;
     v1 = (dc != ((struct cpuBeastIceMove_StructObj0 *)arg0->unkC2)->unkC) ? (void *)D_801BC03C : (void *)D_801BC3D8;
-    if ((arg0->unk91 == 1) && (D_801BBBF0.unk1031 == 7)) {
+    if ((arg0->unk91 == 1) && (gGameWork.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
     if (a1->f21 == 0) {
@@ -99,25 +99,25 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
     if (a1->f25 == 1) {
         return;
     }
-    if ((D_801BBBF0.unk1031 >= 7) && (D_801BBBF0.unk1031 != 0xF)) {
+    if ((gGameWork.unk1031 >= 7) && (gGameWork.unk1031 != 0xF)) {
         arg0->unk92 = arg0->unk95 = 0;
     }
-    if (D_801BBBF0.unk1031 != 5) {
+    if (gGameWork.unk1031 != 5) {
         return;
     }
     if (a1->f16 != 0) {
         return;
     }
-    if (func_80229260(arg0, a1, sp30, 0xA) != 0) {
+    if (battleCpuMashRWhenGrabbed(arg0, a1, sp30, 0xA) != 0) {
         return;
     }
-    if ((D_801BBBF0.unkB90 < 20.0) || (arg0->unk95 == 1)) {
+    if ((gGameWork.unkB90 < 20.0) || (arg0->unk95 == 1)) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
             arg0->unk92 = 1;
             return;
         }
-        if (D_801BBBF0.unkB90 > 25.0) {
+        if (gGameWork.unkB90 > 25.0) {
             arg0->unk95 = 0;
             arg0->unk92 = 0;
             return;
@@ -132,7 +132,7 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
             }
             if (arg0->unk92 == 1) {
                 if (a1->unk6 >= 0x46) {
-                    func_802292D0(sp30, a1);
+                    battleCpuPadHoldTechButtons(sp30, a1);
                     arg0->unk91 = 1;
                     arg0->unk92 = 2;
                 }
@@ -145,14 +145,14 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
                 }
             } else if (arg0->unk92 == 3) {
                 if (a1->unk6 >= 0x64) {
-                    if (func_80228D90(arg0, a1) != 0) {
+                    if (battleCpuFacingOpponent(arg0, a1) != 0) {
                         a1->f8 = 0;
                         sp30->unk4 = 0x8000;
                         arg0->unk91 = 0;
                         return;
                     }
                 }
-                func_80228FD0(arg0, sp30, 4);
+                battleCpuStickSideways(arg0, sp30, 4);
             }
         }
     } else {
@@ -163,7 +163,7 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
             a1->f8 = 0;
         }
         if ((arg0->unk98 == 0) && (a1->unk6 >= 0x64)) {
-            if ((func_80228D90(arg0, a1) != 0) && (D_801BBBF0.unkB90 < 40.0f) && (D_801BBBF0.unkB90 > 25.0f) && (v1->unk396 == 0)) {
+            if ((battleCpuFacingOpponent(arg0, a1) != 0) && (gGameWork.unkB90 < 40.0f) && (gGameWork.unkB90 > 25.0f) && (v1->unk396 == 0)) {
                 a1->f8 = 0;
                 sp30->unk4 = 0x8000;
                 arg0->unk98 = 0x32;
@@ -175,10 +175,10 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
         }
         if ((arg0->unk9C & 0x7F) < 0x3F) {
             ang = battleAngleToOpponent(arg0, a1) + sp34;
-            sp30->unk6 = -func_8001EB64(ang) * 80.0f;
-            sp30->unk8 = func_8001EAD0(ang) * 80.0f;
+            sp30->unk6 = -mathCosTbl13(ang) * 80.0f;
+            sp30->unk8 = mathSinTbl13(ang) * 80.0f;
         }
     }
 }
 #undef ISP1
-#undef D_801BBBF0
+#undef gGameWork

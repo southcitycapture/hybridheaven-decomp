@@ -11,9 +11,9 @@ extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct demo15Sprite733Create_Struct {
     u8 pad[0x90];
     f32 unk90;
@@ -72,7 +72,7 @@ void demo18Model883Init(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit
   f32 dz;
   dobjCreate((s32) arg0, D_801DA9E0);
   gobjCollectDobjs((s32) arg0);
-  func_8012C89C(arg0, 0, 0x373, 1);
+  objSetDobjKindModel(arg0, 0, 0x373, 1);
   k = (0.009999999776482582f);
   (*arg1)->unk30->unk30 = ((s32) D_801D9F00) | 0x40000000;
   (*arg1)->unk30->unk4 = arg0->unk90;
@@ -92,7 +92,7 @@ void demo18Model883Init(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit
   (*arg1)->unk30->unk4F = 0xFF;
   dx = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
   dz = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-  (*arg1)->unk30->unk12 = (((((((((((((func_8001EF38(dx, dz) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) + 0x1000) & 0x1FFF;
-  (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20((dx * dx) + (dz * dz))) & 0x1FFF;
+  (*arg1)->unk30->unk12 = (((((((((((((mathAtan2Tbl13(dx, dz) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) + 0x1000) & 0x1FFF;
+  (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20((dx * dx) + (dz * dz))) & 0x1FFF;
   gobjSetMidProc((s32) arg0, (void (*)(void)) demo18Model883Arc);
 }

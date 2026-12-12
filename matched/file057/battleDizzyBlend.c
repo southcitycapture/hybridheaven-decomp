@@ -17,9 +17,9 @@ typedef struct battleDizzyBlend_Struct {
     u8 unk392;
 } battleDizzyBlend_Struct;
 
-extern void *func_80225664();
+extern void *battleFighterMotionRequest();
 
-#define G ((battleDizzyLoop_G *)&D_801BBBF0)
+#define G ((battleDizzyLoop_G *)&gGameWork)
 
 void battleDizzyBlend(battleDizzyStart_StructArg *arg0, s32 arg1) {
     void *sp44;
@@ -54,9 +54,9 @@ void battleDizzyBlend(battleDizzyStart_StructArg *arg0, s32 arg1) {
         battleFighterReturnToReady(arg0, arg1, 5);
         return;
     }
-    func_80225664(&sp30, arg0, 0x01900073, arg1);
+    battleFighterMotionRequest(&sp30, arg0, 0x01900073, arg1);
     ((u16 *)&sp30)[3] |= 0x100;
-    if (func_80011140(arg1, (s32)sp44, sp30, 5) != 0) {
+    if (motionBlendToAll(arg1, (s32)sp44, sp30, 5) != 0) {
         gobjSetMidProc((s32)arg0, battleDizzyLoop);
     }
 }

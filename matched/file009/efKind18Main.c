@@ -35,7 +35,7 @@ void efKind18Main(struct efKind18Main_Struct *arg0, s32 *arg1)
   f32 temp_fv0;
   s32 var_v1;
   s32 temp_v0_2;
-  func_801CD878(arg0, (void **) arg1);
+  efFadeColorsByAge(arg0, (void **) arg1);
   var_v1 = 0;
   if (arg0->unk94 > 0)
   {

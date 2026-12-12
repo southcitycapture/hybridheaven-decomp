@@ -17,9 +17,9 @@ void obj024SignReady(obj024PanelReady_Struct *arg0, s32 arg1) {
         gobjSetMidProc(arg0, obj024SignRelease);
         return;
     }
-    if (((obj024SignReady_StructState *)&D_801BBBF0)->unk196 == 1) {
-        ((obj024SignReady_StructState *)&D_801BBBF0)->unk192 = 1;
-        func_800179B0(gSignMessages[(arg0->unk38->unk10 >> 8) & 0xFF]);
+    if (((obj024SignReady_StructState *)&gGameWork)->unk196 == 1) {
+        ((obj024SignReady_StructState *)&gGameWork)->unk192 = 1;
+        msgStart(gSignMessages[(arg0->unk38->unk10 >> 8) & 0xFF]);
         gobjSetMidProc(arg0, obj024SignWaitLeave);
     }
 }

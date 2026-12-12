@@ -25,7 +25,7 @@ struct liftMoveAttached_Base {
     struct liftMoveAttached_Obj *unkDC;
     struct liftMoveAttached_Mid *unkE0;
 };
-extern struct liftMoveAttached_Base D_801BBBF0;
+extern struct liftMoveAttached_Base gGameWork;
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 typedef struct {
@@ -43,7 +43,7 @@ typedef struct {
     u8 pad29[0xB7];
     obj012Main_StructE0 *unkE0;
 } obj012Main_StructG;
-#define GG ((obj012Main_StructG *)&D_801BBBF0)
+#define GG ((obj012Main_StructG *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
 void obj012Arrive(s32 arg0, s32 arg1);
 void liftMoveAttached(f32 arg0);
@@ -57,8 +57,8 @@ typedef struct { u8 pad0[0x24]; obj012RideToEnd_StructHi *unk24; u8 pad28[0x10];
 typedef struct { obj012RideToEnd_StructHi *unk0; obj012RideToEnd_StructHi *unk4; } obj012RideToEnd_StructArg1;
 typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
 #undef GG
-#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
+#define GG ((obj012RideToEnd_StructG *)&gGameWork)
+extern s32 objSetVelToPoint(void *, s32, f32, s32, f32);
 
 void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1 *arg1) {
     obj012RideToEnd_StructS38 *s;
@@ -105,7 +105,7 @@ void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1
             }
         }
     }
-    if (func_8012AAE8(arg0, n->unk4, y, n->unkC, arg0->unkA0) == 0) {
+    if (objSetVelToPoint(arg0, n->unk4, y, n->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5f;
         ((obj012RideToEnd_StructMid *)D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
         gobjSetMidProc((void *)arg0, obj012Arrive);

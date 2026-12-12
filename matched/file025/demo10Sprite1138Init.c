@@ -57,7 +57,7 @@ void demo10Sprite1138Init(demo10Sprite1138Init_Arg *arg0, demo10Sprite1138Init_O
     (*arg1)->unk30->unk28 = (s32)D_801D9908;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x472, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x472, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

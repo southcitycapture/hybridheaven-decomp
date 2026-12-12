@@ -18,7 +18,7 @@ typedef struct {
     camCreateFieldCopy_StructC *e8;
 } camCreateFieldCopy_StructG;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern struct camCreateFieldCopy_StructC *dobjCreate();
 extern void gobjSetMidProc(s32 a, void (*f)(s32, s32));
 void camFieldCopyUpdate(s32 arg0, s32 arg1);
@@ -26,7 +26,7 @@ void camFieldCopyUpdate(s32 arg0, s32 arg1);
 s32 camCreateFieldCopy(s32 arg0) {
     camCreateFieldCopy_StructC *v = dobjCreate();
     gobjSetMidProc(arg0, camFieldCopyUpdate);
-    arg0 = (s32)D_801BBBF0;
+    arg0 = (s32)gGameWork;
     v->p->h0 = ((camCreateFieldCopy_StructG *)arg0)->e8->p->h0;
     v->p->h2 = ((camCreateFieldCopy_StructG *)arg0)->e8->p->h2;
     v->p->h4 = ((camCreateFieldCopy_StructG *)arg0)->e8->p->h4;

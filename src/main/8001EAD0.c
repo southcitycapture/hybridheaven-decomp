@@ -6,7 +6,7 @@ extern f32 D_80044930[];
 extern f32 D_80048930[];
 extern f32 D_8004C930[];
 
-f32 func_8001EAD0(s16 arg0) {
+f32 mathSinTbl13(s16 arg0) {
     arg0 = arg0 & 0x1FFF;
     if (arg0 < 0x800) {
         return D_80044930[arg0];
@@ -26,7 +26,7 @@ extern f32 D_80042930[];
 extern f32 D_80046930[];
 extern f32 D_8004A930[];
 
-f32 func_8001EB64(s16 arg0) {
+f32 mathCosTbl13(s16 arg0) {
     s32 idx;
 
     arg0 = arg0 & 0x1FFF;
@@ -75,7 +75,7 @@ const u8 D_8004CF34[0xEC] =
     "\000\000\000";
 
 extern f32 func_8002FC20(f32);
-s16 func_8001EF38(f32 arg0, f32 arg1);
+s16 mathAtan2Tbl13(f32 arg0, f32 arg1);
 
 s32 mathAsinTbl13(f32 arg0) {
     f32 r;
@@ -95,10 +95,10 @@ s32 mathAsinTbl13(f32 arg0) {
     }
     a = (r < 0.0f) ? -r : r;
     if (!((f64)a < 1e-06)) {
-        if (func_8001EF38(arg0, r) & 0x1000) {
-            v = (s16)((func_8001EF38(arg0, r) & 0x1FFF) - 0x2000);
+        if (mathAtan2Tbl13(arg0, r) & 0x1000) {
+            v = (s16)((mathAtan2Tbl13(arg0, r) & 0x1FFF) - 0x2000);
         } else {
-            v = (s16)(func_8001EF38(arg0, r) & 0x1FFF);
+            v = (s16)(mathAtan2Tbl13(arg0, r) & 0x1FFF);
         }
         if ((v >= -0x800 && v < -0x3FF) || (v > 0 && v < 0x400)) {
             v = (s16)(v + 1);
@@ -128,7 +128,7 @@ s16 mathAcosTbl13(f32 arg0) {
         b = 0.0f;
     }
     if (!(ABS(arg0) < 1e-06) && !(ABS(b) < 1e-06)) {
-        v = func_8001EF38(b, arg0) & 0x1FFF;
+        v = mathAtan2Tbl13(b, arg0) & 0x1FFF;
         r = v;
         if (((v > 0) && (v < 0x400)) || ((v >= 0x801) && (v < 0xC00))) {
             r = v + 1;
@@ -154,16 +154,16 @@ extern s16 D_80046934[];
 
 
 
-struct func_8001EF38_StructTerms
+struct mathAtan2Tbl13_StructTerms
 {
   f32 abs_y;
   f32 abs_x;
   f32 product;
 };
 
-s16 func_8001EF38(f32 arg0, f32 arg1)
+s16 mathAtan2Tbl13(f32 arg0, f32 arg1)
 {
-  struct func_8001EF38_StructTerms terms;
+  struct mathAtan2Tbl13_StructTerms terms;
   s16 sp2;
   s16 v;
   s16 *new_var;

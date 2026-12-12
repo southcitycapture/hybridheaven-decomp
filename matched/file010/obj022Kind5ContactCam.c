@@ -26,7 +26,7 @@ struct obj022Kind5ContactCam_Struct0 {
 };
 extern s32 obj022AuraStop(void);
 extern void obj022Kind5CamOrbit();
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void obj022Kind5ContactCam(struct obj022Kind5ContactCam_Struct0 *arg0, s32 arg1) {
@@ -35,8 +35,8 @@ void obj022Kind5ContactCam(struct obj022Kind5ContactCam_Struct0 *arg0, s32 arg1)
     obj022AngleVec_Struct sp5C;
 
     sp74 = arg0->unk5C;
-    func_8012A94C(arg0, 0x100);
-    func_8013A334(sp68, arg1, sp74, 6);
+    objTurnToPlayer(arg0, 0x100);
+    humanoidGetNodePos(sp68, arg1, sp74, 6);
     obj022AngleVec(arg0->unk24->unk2C->unk12, &sp5C);
     plVecSetLength(&sp5C.unk0, 25.0f);
     if (D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x807, arg0, 0, 2, 3.0f, arg0->unk24->unk2C->unk4 + sp5C.unk0 + VEC->unk0, arg0->unk24->unk2C->unk8 + 8.0f + sp5C.unk4, arg0->unk24->unk2C->unkC + sp5C.unk8 + VEC->unk8, 3.0f, sp68[0], sp68[1], sp68[2], 0.0f, 35.0f, -1, -1) == 0) {

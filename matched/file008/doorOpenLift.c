@@ -11,15 +11,15 @@ typedef struct obj013Init_Struct_Table {
     u16 unk10;
     u8 pad12[2];
 } obj013Init_Struct_Table;
-extern obj013Init_Struct_Table D_8018294C[];
-extern u8 D_801BBBF0[];
+extern obj013Init_Struct_Table gDoorKindTable[];
+extern u8 gGameWork[];
 typedef struct doorOpenSlide_Struct_G {
     u8 pad0[0x198];
     f32 unk198;
     u8 pad19C[4];
     f32 unk1A0;
 } doorOpenSlide_Struct_G;
-#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
+#define GD ((doorOpenSlide_Struct_G *)gGameWork)
 typedef struct obj013Init_Struct_Info {
     u8 pad0[0x10];
     u32 unk10;
@@ -143,8 +143,8 @@ s32 doorOpenLift(obj013Init_Struct *arg0, s32 arg1) {
     state1:
     {
         p = arg0->unk24->unk30;
-        p->unk8 += (f64)((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        t = &((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90];
+        p->unk8 += (f64)((doorOpenLift_Struct_Table *)gDoorKindTable)[arg0->unk90].unk8;
+        t = &((doorOpenLift_Struct_Table *)gDoorKindTable)[arg0->unk90];
         total = (f64)arg0->unk94 + (f64)t->unk8;
         arg0->unk94 = total;
         if ((f32)(u32)t->unk6 <= total) {
@@ -180,8 +180,8 @@ s32 doorOpenLift(obj013Init_Struct *arg0, s32 arg1) {
     state3:
     {
         p = arg0->unk24->unk30;
-        p->unk8 = (f64)p->unk8 - (f64)((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        t = &((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90];
+        p->unk8 = (f64)p->unk8 - (f64)((doorOpenLift_Struct_Table *)gDoorKindTable)[arg0->unk90].unk8;
+        t = &((doorOpenLift_Struct_Table *)gDoorKindTable)[arg0->unk90];
         total = (f64)arg0->unk94 + (f64)t->unk8;
         arg0->unk94 = total;
         if ((f32)(u32)t->unk6 <= total) {

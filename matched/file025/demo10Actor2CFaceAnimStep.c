@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern u64 demoTimeGetMicros(void);
 extern f64 func_80034C24(u64);
 
@@ -23,10 +23,10 @@ void demo10Actor2CFaceAnimStep(void *arg0) {
         if (D_801DB984[D_801E1760].action != 1) goto advance;
         goto action1;
 action0:
-        func_8012D844(arg0, 0x28, 4);
+        objSetSeg9FromKind(arg0, 0x28, 4);
         goto advance;
 action1:
-        func_8012D844(arg0, 0x28, 5);
+        objSetSeg9FromKind(arg0, 0x28, 5);
         goto advance;
 advance:
         D_801E1760++;

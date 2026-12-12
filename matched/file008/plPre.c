@@ -29,18 +29,18 @@ void plPre(plPre_StructO *arg0, plPre_StructA *arg1) {
 
     sp24 = arg0->unk5C;
     objPreCheckSignal(arg0);
-    if (!(((plPre_StructG *)D_801BBBF0)->unkEF0 & 0x10)) {
+    if (!(((plPre_StructG *)gGameWork)->unkEF0 & 0x10)) {
         func_801C4A5C(arg0, 0);
     }
-    ((plPre_StructG *)D_801BBBF0)->unk238 = 0.0f;
-    ((plPre_StructG *)D_801BBBF0)->unk23C = 0.0f;
-    ((plPre_StructG *)D_801BBBF0)->unk240 = 0.0f;
-    if (((plPre_StructG *)D_801BBBF0)->unkF5 != 0) {
+    ((plPre_StructG *)gGameWork)->unk238 = 0.0f;
+    ((plPre_StructG *)gGameWork)->unk23C = 0.0f;
+    ((plPre_StructG *)gGameWork)->unk240 = 0.0f;
+    if (((plPre_StructG *)gGameWork)->unkF5 != 0) {
         humanoidStoreJointPositions((s32)arg1, (s32)sp24);
         if ((arg1->unk0->unk22 != 0) && ((t = sp24->unk74, (t == 0)) || (t == 2))) {
-            ((plPre_StructG *)D_801BBBF0)->unk238 = (f32)((f64)(arg1->unk18->unk2C->unkA4 + arg1->unk18->unk2C->unk98) * 0.5);
-            ((plPre_StructG *)D_801BBBF0)->unk23C = (f32)((f64)(arg1->unk18->unk2C->unkA8 + arg1->unk18->unk2C->unk9C) * 0.5);
-            ((plPre_StructG *)D_801BBBF0)->unk240 = (f32)((f64)(arg1->unk18->unk2C->unkAC + arg1->unk18->unk2C->unkA0) * 0.5);
+            ((plPre_StructG *)gGameWork)->unk238 = (f32)((f64)(arg1->unk18->unk2C->unkA4 + arg1->unk18->unk2C->unk98) * 0.5);
+            ((plPre_StructG *)gGameWork)->unk23C = (f32)((f64)(arg1->unk18->unk2C->unkA8 + arg1->unk18->unk2C->unk9C) * 0.5);
+            ((plPre_StructG *)gGameWork)->unk240 = (f32)((f64)(arg1->unk18->unk2C->unkAC + arg1->unk18->unk2C->unkA0) * 0.5);
         }
         modelFaceUpdate((s32)arg0);
         func_801DE7EC(arg0, (s32)arg0->unk5C);

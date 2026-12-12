@@ -1,13 +1,13 @@
 #include "context.h"
 void gobjSetMidProc(void *, void (*)());
-s32 func_80133A24(s32);
+s32 evtFlagTest(s32);
 
 
 extern struct obj113WaitFlag140_Cfg D_80258D8C;
 extern s32 D_80258DF8[];
 extern void obj113FightBegin();
-s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
-extern s32 func_80010550();
+s32 objMotionStep(s32, void *, struct obj113WaitFlag140_Cfg, s32);
+extern s32 motionPlay();
 
 struct obj113WaitFlag140_Body {
     u8 pad0[0x12];
@@ -48,9 +48,9 @@ void obj113WaitFlag140(struct obj113WaitFlag140_Arg0 *arg0, s32 arg1) {
 
     temp_s0 = arg0->unk5C;
     arg0->unk24->unk2C->unk12 = 0x1000;
-    if (func_8012CE9C(arg1, temp_s0, D_80258D8C, 0x14) == 0) {
-        func_80010550(arg1, temp_s0);
-        if (func_80133A24(0x140) != 0) {
+    if (objMotionStep(arg1, temp_s0, D_80258D8C, 0x14) == 0) {
+        motionPlay(arg1, temp_s0);
+        if (evtFlagTest(0x140) != 0) {
             var_a1 = 1;
             var_v0 = (struct obj113WaitFlag140_Node **) arg1 + 1;
             if (temp_s0->unkC >= 2) {

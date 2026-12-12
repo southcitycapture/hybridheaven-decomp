@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
@@ -8,18 +8,18 @@ typedef struct playerResumeEnd_Table {
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216BA8;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550(s32, void *);
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionPlay(s32, void *);
+extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
-extern void func_801E5010(void *, s32);
+void playerSetFlags(u16 arg0);
+extern void playerMoveMain(void *, s32);
 void playerTurnByStick(f32 arg0);
 
 
@@ -53,7 +53,7 @@ extern s32 B_80011140(s32, void *, playerResumeEnd_Table, s32);
 extern void D_80011198(void *, void *);
 extern s32 playerFireShot();
 extern void func_801DC9C4(Vec3f, s32, f32);
-#define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
+#define G (*(playerMoveAim_StructGlobal *)&gGameWork)
 void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
     playerMoveAim_StructData *data;
     playerMoveAim_StructAnim *anim;
@@ -75,7 +75,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
     if (G.unk18E) {
         humanoidSetHandModels(arg0,arg1,0);
         D_80011198(arg1,data);
-        gobjSetMidProc(arg0,func_801E5010);
+        gobjSetMidProc(arg0,playerMoveMain);
         return;
     }
     if (G.unkEF0 & 0x2000) {
@@ -93,13 +93,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         anim->id=0x1680053;
         anim->frame=0;
         anim->flags=1;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
         arg0->unk40=0.0f;
         arg0->unk48=0.0f;
-        func_801E4F60((G.unkEFC | 4 | 8)&0xFFFF);
+        playerSetFlags((G.unkEFC | 4 | 8)&0xFFFF);
         G.unkEF0 |= 0x208;
         humanoidSetHandModels(arg0,arg1,0);
-        gobjSetMidProc(arg0,func_801E5010);
+        gobjSetMidProc(arg0,playerMoveMain);
         return;
     }
     G.unkEF0 |= 0x80;
@@ -107,7 +107,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         case 0x1680048:
             if (!(input->unk2 & 0x10)) {
             anim->flags |= 2;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)anim);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)anim);
         }
         if (anim->frame==3) {
             if (anim->flags & 2) {
@@ -117,12 +117,12 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 humanoidSetHandModels(arg0,arg1,2);
             }
         }
-        if (func_80010550(arg1,data)) {
+        if (motionPlay(arg1,data)) {
             if (anim->flags & 2) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216B90);
-                func_80010550(arg1,data);
-                func_80010550(arg1,data);
-                gobjSetMidProc(arg0,func_801E5010);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216B90);
+                motionPlay(arg1,data);
+                motionPlay(arg1,data);
+                gobjSetMidProc(arg0,playerMoveMain);
                 return;
             }
             D_8021AFC9=0;
@@ -145,36 +145,36 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
                         humanoidSetHandModels(arg0,arg1,0);
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
-                        func_80010550(arg1,data);
-                        func_80010550(arg1,data);
-                        gobjSetMidProc(arg0,func_801E5010);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
+                        motionPlay(arg1,data);
+                        motionPlay(arg1,data);
+                        gobjSetMidProc(arg0,playerMoveMain);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=4;
                     B_80011140(arg1, data, D_80216C20, 3);
                     return;
                 }
                 playerTurnByStick(x);
                 if (y>3.0) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=2;
                     B_80011140(arg1, data, D_80216C38, 4);
                     return;
                 }
                 if (y< -3.0) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=3;
                     B_80011140(arg1, data, D_80216C44, 4);
                     return;
                 }
             }
             if (input->unk4 & 0xA000) {
-                func_800113D0(arg1,&anim->flags);
+                motionClearHold(arg1,&anim->flags);
             }
-            if (func_80010550(arg1,data)) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C2C);
+            if (motionPlay(arg1,data)) {
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C2C);
                 return;
             }
             if (anim->frame == 2) {
@@ -208,13 +208,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
                         humanoidSetHandModels(arg0,arg1,0);
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
-                        func_80010550(arg1,data);
-                        func_80010550(arg1,data);
-                        gobjSetMidProc(arg0,func_801E5010);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
+                        motionPlay(arg1,data);
+                        motionPlay(arg1,data);
+                        gobjSetMidProc(arg0,playerMoveMain);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=4;
                     B_80011140(arg1, data, D_80216C20, 3);
                     return;
@@ -222,22 +222,22 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 playerTurnByStick(x);
                 if (!(y>3.0)) {
                     if (y< -3.0) {
-                        func_800113D0(arg1,&anim->flags);
+                        motionClearHold(arg1,&anim->flags);
                         D_8021AFC9=3;
                         B_80011140(arg1, data, D_80216C44, 4);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=1;
                     B_80011140(arg1, data, D_80216C2C, 4);
                     return;
                 }
             }
             if (input->unk4 & 0xA000) {
-                func_800113D0(arg1,&anim->flags);
+                motionClearHold(arg1,&anim->flags);
             }
-            if (func_80010550(arg1,data)) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C38);
+            if (motionPlay(arg1,data)) {
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C38);
                 return;
             }
             if (anim->frame == 2) {
@@ -271,36 +271,36 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
                         humanoidSetHandModels(arg0,arg1,0);
-                        func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
-                        func_80010550(arg1,data);
-                        func_80010550(arg1,data);
-                        gobjSetMidProc(arg0,func_801E5010);
+                        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216BA8);
+                        motionPlay(arg1,data);
+                        motionPlay(arg1,data);
+                        gobjSetMidProc(arg0,playerMoveMain);
                         return;
                     }
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=4;
                     B_80011140(arg1, data, D_80216C20, 3);
                     return;
                 }
                 playerTurnByStick(x);
                 if (y>3.0) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=2;
                     B_80011140(arg1, data, D_80216C38, 4);
                     return;
                 }
                 if (!(y< -3.0)) {
-                    func_800113D0(arg1,&anim->flags);
+                    motionClearHold(arg1,&anim->flags);
                     D_8021AFC9=1;
                     B_80011140(arg1, data, D_80216C2C, 4);
                     return;
                 }
             }
             if (input->unk4 & 0xA000) {
-                func_800113D0(arg1,&anim->flags);
+                motionClearHold(arg1,&anim->flags);
             }
-            if (func_80010550(arg1,data)) {
-                func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C44);
+            if (motionPlay(arg1,data)) {
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C44);
                 return;
             }
             if (anim->frame == 2) {
@@ -336,7 +336,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         pos.y=G.unkE0->unk2C->y;
         pos.z=G.unkE0->unk2C->z;
         if (anim->id==0x1680041) {
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)&D_80216C14);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216C14);
             func_801DC9C4(pos,0x505,(1.2f));
             return;
         }

@@ -35,8 +35,8 @@ extern void demo01Sprite732Main();
 void demo01Sprite732Init(demo01Sprite732Create_Struct *arg0, demo01Sprite732Init_StructA **arg1) {
     dobjCreate(arg0, D_8038D89C);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DC, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DC, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk91;
     (*arg1)->unk30->unkC = arg0->unk92;

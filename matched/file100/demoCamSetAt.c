@@ -18,7 +18,7 @@ struct demoCamSetAt_Glob {
 };
 
 void demoCamSetAt(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk3C = arg0;
-    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk40 = arg1;
-    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk44 = arg2;
+    ((struct demoCamSetAt_Glob *) &gGameWork)->unkE8->unk2C->unk3C = arg0;
+    ((struct demoCamSetAt_Glob *) &gGameWork)->unkE8->unk2C->unk40 = arg1;
+    ((struct demoCamSetAt_Glob *) &gGameWork)->unkE8->unk2C->unk44 = arg2;
 }

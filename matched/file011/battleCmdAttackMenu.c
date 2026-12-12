@@ -23,7 +23,7 @@ struct battleCmdComboSlotSelect_Struct;
 extern void gobjSetMidProc();
 extern void battleCmdTopMenu();
 extern void battleCmdComboMenu();
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void battleCmdBuildComboMenu(struct battleCmdComboSlotSelect_Struct *, s32);
 extern void battleCmdUpdatePageArrows(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 extern s32 battleCmdMoveCursor();
@@ -40,11 +40,11 @@ void battleCmdAttackMenu(battleCmdAttackMenu_Struct *arg0, s32 arg1) {
     if (arg0->unkA2 == 0) {
         if (battleCmdMoveCursor() == 0) {
             if ((v->unkC & 0x200) || (v->unk4 & 0x4000)) {
-                func_80020744(0x300);
+                sndPlay2(0x300);
                 arg0->unkA2 = 1;
                 battleCmdBuildTopRow(V, arg1);
             } else if ((v->unkC & 0x100) || (v->unk4 & 0x8000)) {
-                func_80020744(0x300);
+                sndPlay2(0x300);
                 arg0->unkA2 = -1;
                 arg0->unkA1 = 1;
                 D_8023E3A4 = 0;

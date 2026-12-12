@@ -5,7 +5,7 @@ extern f32 D_8025874C;
 extern f32 D_80258750;
 extern s32 func_801C3044();
 extern s32 func_801C2F0C(u16, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct obj063ActSequence2_StructG {
     u8 pad0[0x1E8];
@@ -16,7 +16,7 @@ typedef struct obj063ActSequence2_StructG {
     f32 f1F8;
     f32 f1FC;
 } obj063ActSequence2_StructG;
-#define G ((obj063ActSequence2_StructG *)D_801BBBF0)
+#define G ((obj063ActSequence2_StructG *)gGameWork)
 
 void obj063ActSequence2(obj063Delay_Struct *arg0, s32 arg1) {
     obj063Delay_StructLocal sp;
@@ -57,8 +57,8 @@ L3:
     G->f1F4 = (-54.4000015f);
     G->f1F8 = 15.5f;
     G->f1FC = 273.799988f;
-    func_8011AAF4((void *)"/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s03elevatordemo.c", 0x26D, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
-    func_80133980(0x73);
+    camera_changeEX((void *)"/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s03elevatordemo.c", 0x26D, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
+    evtFlagSet(0x73);
     gobjSetMidProc(arg0, (void *)obj063Idle);
 end:;
 }

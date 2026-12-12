@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void sndPlay(s32);
-extern u8 D_801BBBF0[];
-extern obj013Init_Struct_Table D_8018294C[];
+extern u8 gGameWork[];
+extern obj013Init_Struct_Table gDoorKindTable[];
 
 typedef struct doorElevatorRun_Struct_Pos {
     u8 pad0[0x6];
@@ -31,7 +31,7 @@ typedef struct doorElevatorRun_Struct_Table {
     u8 padC[6];
     u16 unk12;
 } doorElevatorRun_Struct_Table;
-#define ET ((doorElevatorRun_Struct_Table *)D_8018294C)
+#define ET ((doorElevatorRun_Struct_Table *)gDoorKindTable)
 #define MOVE(i, field, op, fn) arg1[i]->unk30->field op (f64)fn(arg0->unk24->unk30->unk12) * (f64)ET[arg0->unk90].unk8
 
 s32 doorElevatorRun(doorElevatorRun_Struct *arg0, obj013Init_Struct_Sub **arg1) {
@@ -43,8 +43,8 @@ s32 doorElevatorRun(doorElevatorRun_Struct *arg0, obj013Init_Struct_Sub **arg1) 
     if (state == 1) goto opening;
     if (state == 2) goto waiting;
     if (state == 3) goto closing;
-                if (state == 4 && D_801BBBF0[0x434] == 1) {
-                    D_801BBBF0[0x434] = 2;
+                if (state == 4 && gGameWork[0x434] == 1) {
+                    gGameWork[0x434] = 2;
                     arg0->unk93 = 1;
                     arg0->unk94 = 0.0f;
                     arg0->unk98 = arg0->unk74;
@@ -54,28 +54,28 @@ s32 doorElevatorRun(doorElevatorRun_Struct *arg0, obj013Init_Struct_Sub **arg1) 
                 }
                 goto done;
 opening:
-    MOVE(0, unk4, +=, func_8001EB64);
-    MOVE(0, unkC, -=, func_8001EAD0);
-    MOVE(1, unk4, -=, func_8001EB64);
-    MOVE(1, unkC, +=, func_8001EAD0);
+    MOVE(0, unk4, +=, mathCosTbl13);
+    MOVE(0, unkC, -=, mathSinTbl13);
+    MOVE(1, unk4, -=, mathCosTbl13);
+    MOVE(1, unkC, +=, mathSinTbl13);
     if (arg0->unk94 >= 6.0f) {
-        MOVE(2, unk4, +=, func_8001EB64);
-        MOVE(2, unkC, -=, func_8001EAD0);
-        MOVE(3, unk4, -=, func_8001EB64);
-        MOVE(3, unkC, +=, func_8001EAD0);
+        MOVE(2, unk4, +=, mathCosTbl13);
+        MOVE(2, unkC, -=, mathSinTbl13);
+        MOVE(3, unk4, -=, mathCosTbl13);
+        MOVE(3, unkC, +=, mathSinTbl13);
     }
     table = &ET[arg0->unk90];
     cur = (f64)arg0->unk94 + (f64)table->unk8;
     arg0->unk94 = cur;
     if ((f32)(u32)table->unk6 + 6.0f <= cur) {
-        D_801BBBF0[0x434] = 3;
+        gGameWork[0x434] = 3;
         arg0->unk93 = 2;
         arg0->unk94 = 0.0f;
     }
     goto done;
 waiting:
-        if (D_801BBBF0[0x434] == 4) {
-            D_801BBBF0[0x434] = 5;
+        if (gGameWork[0x434] == 4) {
+            gGameWork[0x434] = 5;
             arg0->unk93 = 3;
             arg0->unk94 = 0.0f;
             arg0->unk74 = arg0->unk98;
@@ -84,22 +84,22 @@ waiting:
         }
         goto done;
 closing:
-            MOVE(0, unk4, -=, func_8001EB64);
-            MOVE(0, unkC, +=, func_8001EAD0);
-            MOVE(1, unk4, +=, func_8001EB64);
-            MOVE(1, unkC, -=, func_8001EAD0);
+            MOVE(0, unk4, -=, mathCosTbl13);
+            MOVE(0, unkC, +=, mathSinTbl13);
+            MOVE(1, unk4, +=, mathCosTbl13);
+            MOVE(1, unkC, -=, mathSinTbl13);
             table = &ET[arg0->unk90];
             if (arg0->unk94 < (f32)(u32)table->unk6) {
-                MOVE(2, unk4, -=, func_8001EB64);
-                MOVE(2, unkC, +=, func_8001EAD0);
-                MOVE(3, unk4, +=, func_8001EB64);
-                MOVE(3, unkC, -=, func_8001EAD0);
+                MOVE(2, unk4, -=, mathCosTbl13);
+                MOVE(2, unkC, +=, mathSinTbl13);
+                MOVE(3, unk4, +=, mathCosTbl13);
+                MOVE(3, unkC, -=, mathSinTbl13);
             }
             table = &ET[arg0->unk90];
             cur = (f64)arg0->unk94 + (f64)table->unk8;
             arg0->unk94 = cur;
             if ((f32)(u32)table->unk6 + 6.0f <= cur) {
-                D_801BBBF0[0x434] = 0;
+                gGameWork[0x434] = 0;
                 arg0->unk93 = 4;
                 arg0->unk94 = 0.0f;
                 arg1[0]->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;

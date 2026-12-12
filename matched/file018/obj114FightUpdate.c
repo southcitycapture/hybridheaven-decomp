@@ -23,7 +23,7 @@ struct obj114BlendMotion20_StructMid;
 extern struct obj114BlendMotion20_StructMid *D_801BBCD0;
 extern s8 D_8025C704;
 extern s16 D_8025C7E6;
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern f32 D_8002FC20(f32);
 extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
@@ -58,7 +58,7 @@ s32 obj114FightUpdate(obj114FightUpdate_Struct *arg0) {
         z = n->unkC;
         az = (z < 0.0f) ? -z : z;
         if (az + ax > 40.0f) {
-            func_8011AAF4(D_8025BF90, 0x14D, arg0, 0, 1, 4.0f, (x / d) * -120.0f + x, 270.0f,
+            camera_changeEX(D_8025BF90, 0x14D, arg0, 0, 1, 4.0f, (x / d) * -120.0f + x, 270.0f,
                           (z / d) * -120.0f + z, 4294967296.0f, x, n->unk8 + 20.0f, z, 0.0f, 35.0f, -1, -1);
         }
     }

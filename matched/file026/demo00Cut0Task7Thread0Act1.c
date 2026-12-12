@@ -1,8 +1,8 @@
 #include "common.h"
 extern s32 D_801FD47C;
 extern s32 D_801FD480;
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern s32 func_801302CC(void);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern s32 gfxIsHiResVariant1(void);
 extern s32 demoSoundPlay(s32 arg0);
 
 
@@ -21,7 +21,7 @@ s32 demo00Cut0Task7Thread0Act1(s32 arg0, s32 arg1)
     sp24 = 0;
     temp_s0 = D_801FD47C / 16;
     sp28 = D_801FD47C % 16;
-    if (func_801302CC() != 0)
+    if (gfxIsHiResVariant1() != 0)
     {
       sp24 = -0x14;
     }
@@ -29,15 +29,15 @@ s32 demo00Cut0Task7Thread0Act1(s32 arg0, s32 arg1)
     {
       D_8038CAF4(D_801FD488, D_801FAF7C, sp28 + 1);
       (D_801FD488 + sp28)[1] = 0;
-      func_8001B204(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
+      msgPrintf(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
     }
     else
     {
       D_8038CAF4(D_801FD488, D_801FAF7C, 0x10);
-      func_8001B204(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
+      msgPrintf(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
       D_8038CAF4(D_801FD488, D_801FAF80, sp28 + 1);
       (D_801FD488 + sp28)[1] = 0;
-      func_8001B204(1, 0x64, (s16) (sp24 + 0xBA), D_801FD488);
+      msgPrintf(1, 0x64, (s16) (sp24 + 0xBA), D_801FD488);
     }
     if (((u16) *(D_801FD488 + sp28) != 0x20) && ((u16) *(D_801FD488 + sp28) != 0))
     {

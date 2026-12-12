@@ -9,7 +9,7 @@ void gobjPauseInit(void) {
 }
 
 
-void func_8001F6E4(void) {
+void gobjPauseOn(void) {
     s32 *p;
 
     p = (s32 *) ((u8 *) &D_800892B0 + 0x429C);
@@ -17,7 +17,7 @@ void func_8001F6E4(void) {
 }
 
 
-void func_8001F6FC(void) {
+void gobjPauseOff(void) {
     s32 *p;
     p = (s32 *) ((u8 *) &D_800892B0 + 0x429C);
     *p = *p & ~1;
@@ -42,22 +42,22 @@ void gobjFlagsNop(struct gobjFlagsNop_Struct *arg0) {
 }
 
 
-struct func_8001F74C_Struct {
+struct gobjSetPausable_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-void func_8001F74C(struct func_8001F74C_Struct *arg0) {
+void gobjSetPausable(struct gobjSetPausable_Struct *arg0) {
     arg0->unk28 = arg0->unk28 | 1;
 }
 
 
-struct func_8001F75C_Struct {
+struct gobjClearPausable_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-void func_8001F75C(struct func_8001F75C_Struct *arg0) {
+void gobjClearPausable(struct gobjClearPausable_Struct *arg0) {
     arg0->unk28 &= 0xFFFE;
 }
 

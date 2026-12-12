@@ -12,8 +12,8 @@ typedef struct efKind41Init_Struct {
     u16 unk3E;
 } efKind41Init_Struct;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern u8 efKind41Main[];
 
 void efKind41Init(u8 *arg0, s32 *arg1) {
@@ -27,8 +27,8 @@ void efKind41Init(u8 *arg0, s32 *arg1) {
         for (i = 0; i < arg0[0x94]; i++) {
             t = randInt(0x2000);
             p = *(efKind41Init_Struct **)(arg1[i] + 0x30);
-            p->unk4 += func_8001EAD0(t) * 5.0;
-            p->unkC += func_8001EB64((s16)t) * 5.0;
+            p->unk4 += mathSinTbl13(t) * 5.0;
+            p->unkC += mathCosTbl13((s16)t) * 5.0;
             p->unk8 += randInt(0xC8) / 10.0;
             p->unk3B = randInt(8);
             p->unk3D = 0xA;

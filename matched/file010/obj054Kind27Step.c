@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -12,18 +12,18 @@ struct obj054Kind06Step_StructPlayer {
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern f32 D_801BBF74;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern void sndPlay(s32);
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt();
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 extern u16 roomGetStartRoom();
-extern s32 func_80133A24(s32);
-extern s32 func_80150584();
+extern s32 evtFlagTest(s32);
+extern s32 doorIsPassing();
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
     u8 pad0[0x2C];
@@ -56,12 +56,12 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern f32 func_801FD780(u8);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054Spawn(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern f32 obj054DamageForLevel(u8);
+extern s32 playerShotRemove(s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -123,10 +123,10 @@ typedef struct {
     obj054Kind27Step_StructPos *unk2C;
 } obj054Kind27Step_StructPlayer;
 extern f32 mathVec3Length(f32, f32, f32);
-extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 mapViewRemoveMarker(s32, s32, s32, s32, s32);
 extern void sndSetParam(s32, s32, s16);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
-extern void func_801FCAE0(f32, f32, f32, s32);
+extern void sndSetVolByDist(f32, f32, f32, f32, s32);
+extern void sndSetPanByDir(f32, f32, f32, s32);
 extern f32 D_801BBF44[];
 extern f32 D_801BBF40[];
 extern f32 D_801BBF54;
@@ -153,10 +153,10 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
     cnt = arg0->unk3C;
     arg0->unk3C = cnt + 1;
     s0 = cnt;
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         return 1;
     }
-    if ((arg0->unk90 != 7) && (arg0->unk90 != 8) && (func_80133A24(0x287) != 0)) {
+    if ((arg0->unk90 != 7) && (arg0->unk90 != 8) && (evtFlagTest(0x287) != 0)) {
         arg0->unk98 = -127.0f;
         arg0->unk90 = 2;
         arg0->unk3C = 0;
@@ -183,13 +183,13 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
         break;
     case 4:
         if (s0 < 0x14) {
-            arg0->unk40 += func_8001EAD0(arg0->unkA0) * 0.15;
-            arg0->unk48 += func_8001EB64(arg0->unkA0) * 0.15;
+            arg0->unk40 += mathSinTbl13(arg0->unkA0) * 0.15;
+            arg0->unk48 += mathCosTbl13(arg0->unkA0) * 0.15;
             arg0->unkA6 = arg0->unkA6 + 0xB;
         }
         if (s0 >= 0x28) {
-            arg0->unk40 -= func_8001EAD0(arg0->unkA0) * 0.15;
-            arg0->unk48 -= func_8001EB64(arg0->unkA0) * 0.15;
+            arg0->unk40 -= mathSinTbl13(arg0->unkA0) * 0.15;
+            arg0->unk48 -= mathCosTbl13(arg0->unkA0) * 0.15;
             arg0->unkA6 = arg0->unkA6 - 0xB;
         }
         if (s0 >= 0x3C) {
@@ -207,11 +207,11 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
                 if ((f64) fs0 > 3.0) {
                     fs0 = 3.0f;
                 }
-                spAE = func_8001EF38(spA0, fs1);
-                fs1 = func_8001EAD0(spAE);
-                v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, fs1 * fs0, 3.2f, func_8001EB64(spAE) * fs0, 0, 0, 0, 0x22, 0, 0x64);
+                spAE = mathAtan2Tbl13(spA0, fs1);
+                fs1 = mathSinTbl13(spAE);
+                v0 = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, fs1 * fs0, 3.2f, mathCosTbl13(spAE) * fs0, 0, 0, 0, 0x22, 0, 0x64);
                 if (v0 != 0) {
-                    func_801FD260(v0, arg0);
+                    obj054AdoptChild(v0, arg0);
                 }
             }
         }
@@ -220,12 +220,12 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
             do {
                 spAE = (s16)(arg0->unkA2 + hit) & 0x1FFF;
                 v1 = spAE;
-                sp80 = func_8001EAD0(v1), sp84 = func_8001EB64(v1), fs1 = func_8001EAD0(v1), sp90 = func_8001EB64(v1);
-                func_801FD168((f32) (((f64) sp80 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp84 * 10.0) + (f64) arg0->unk9C), (f32) (f64) fs1, 0.0, (f32) (f64) sp90, 0, 0, 0, 0x10, 0, (roomGetStartRoom() / 10) * 0x14);
+                sp80 = mathSinTbl13(v1), sp84 = mathCosTbl13(v1), fs1 = mathSinTbl13(v1), sp90 = mathCosTbl13(v1);
+                obj054Spawn((f32) (((f64) sp80 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp84 * 10.0) + (f64) arg0->unk9C), (f32) (f64) fs1, 0.0, (f32) (f64) sp90, 0, 0, 0, 0x10, 0, (roomGetStartRoom() / 10) * 0x14);
                 hit += 0x1000;
             } while (hit != 0x2000);
         }
-        if (func_80150584() != 0) {
+        if (doorIsPassing() != 0) {
             arg0->unk90 = 0;
             sndPlay(0x649);
         }
@@ -234,7 +234,7 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
         if (s0 >= 0xF) {
             if (arg0->unk92 < 5) {
                 arg0->unk90 = 4;
-                arg0->unkA0 = func_8001EF38(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
+                arg0->unkA0 = mathAtan2Tbl13(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
                 arg0->unk3C = 0;
                 sndPlay(0x581);
             } else {
@@ -249,9 +249,9 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
             arg0->unkA6 = arg0->unkA6 - 1;
         }
         if (s0 == 0x1E) {
-            v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, 10.0f, 0.0, 0, 0, 0, 0x1C, 0, 0);
+            v0 = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, 10.0f, 0.0, 0, 0, 0, 0x1C, 0, 0);
             if (v0 != 0) {
-                func_801FD260(v0, arg0);
+                obj054AdoptChild(v0, arg0);
             }
         }
         if (s0 >= 0x5A) {
@@ -279,22 +279,22 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
         }
         switch (s0) {
         case 0x1E:
-            v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, -4.0f, 0.0, 0x800, 0, 0, 0x17, 0, 0);
+            v0 = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, -4.0f, 0.0, 0x800, 0, 0, 0x17, 0, 0);
             if (v0 != 0) {
-                func_801FD260(v0, arg0);
+                obj054AdoptChild(v0, arg0);
             }
         case 0x30:
             hit = 0;
             do {
                 spAE = (s16)(arg0->unkA2 + hit) & 0x1FFF;
                 v1 = spAE;
-                sp78 = func_8001EAD0(v1), sp80 = func_8001EB64(v1), sp84 = func_8001EAD0(v1), fs1 = func_8001EAD0(0x1C7), v0 = func_801FD168((f32) (((f64) sp78 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp80 * 10.0) + (f64) arg0->unk9C), (f32) ((f64) sp84 * 5.0), (f32) ((f64) -fs1 * 4.7), (f32) ((f64) func_8001EB64(v1) * 5.0), 0x1C7, v1, arg0->unkA4, 0x13, 0, 0);
+                sp78 = mathSinTbl13(v1), sp80 = mathCosTbl13(v1), sp84 = mathSinTbl13(v1), fs1 = mathSinTbl13(0x1C7), v0 = obj054Spawn((f32) (((f64) sp78 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp80 * 10.0) + (f64) arg0->unk9C), (f32) ((f64) sp84 * 5.0), (f32) ((f64) -fs1 * 4.7), (f32) ((f64) mathCosTbl13(v1) * 5.0), 0x1C7, v1, arg0->unkA4, 0x13, 0, 0);
                 if (v0 != 0) {
-                    func_801FD260(v0, arg0);
+                    obj054AdoptChild(v0, arg0);
                 }
-                fs1 = func_8001EAD0(v1), v0 = func_801FD168((f32) (((f64) fs1 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) func_8001EB64(v1) * 10.0) + (f64) arg0->unk9C), 0.0, 0.0, 0.0, 0x1C7, v1, arg0->unkA4, 0x15, 0, 0);
+                fs1 = mathSinTbl13(v1), v0 = obj054Spawn((f32) (((f64) fs1 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) mathCosTbl13(v1) * 10.0) + (f64) arg0->unk9C), 0.0, 0.0, 0.0, 0x1C7, v1, arg0->unkA4, 0x15, 0, 0);
                 if (v0 != 0) {
-                    func_801FD260(v0, arg0);
+                    obj054AdoptChild(v0, arg0);
                 }
                 hit += 0x800;
             } while (hit != 0x2000);
@@ -303,9 +303,9 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
         case 0x2A:
         case 0x36:
             if (roomGetStartRoom() >= 0x28) {
-                v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, -4.0f, 0.0, 0x800, 0, 0, 0x17, 0, 0);
+                v0 = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, -4.0f, 0.0, 0x800, 0, 0, 0x17, 0, 0);
                 if (v0 != 0) {
-                    func_801FD260(v0, arg0);
+                    obj054AdoptChild(v0, arg0);
                 }
             }
             break;
@@ -318,8 +318,8 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
         }
         break;
     case 16:
-        func_801FCA4C(arg0->unk94, arg0->unk98, arg0->unk9C, 300.0f, 0x5D1);
-        func_801FCAE0(arg0->unk94, arg0->unk98, arg0->unk9C, 0x5D1);
+        sndSetVolByDist(arg0->unk94, arg0->unk98, arg0->unk9C, 300.0f, 0x5D1);
+        sndSetPanByDir(arg0->unk94, arg0->unk98, arg0->unk9C, 0x5D1);
         if (arg0->unkA6 < 0x3C) {
             arg0->unkA6 = arg0->unkA6 + 0xB;
         }
@@ -344,9 +344,9 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
             arg0->unk44 = 0.0;
             arg1->unk4->unk22 = 0;
         } else {
-            spAE = func_8001EF38(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
-            arg0->unk40 += func_8001EAD0(spAE) * 0.02;
-            arg0->unk48 += func_8001EB64(spAE) * 0.02;
+            spAE = mathAtan2Tbl13(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
+            arg0->unk40 += mathSinTbl13(spAE) * 0.02;
+            arg0->unk48 += mathCosTbl13(spAE) * 0.02;
             if ((f64) arg0->unk40 < -0.8) {
                 arg0->unk40 = -0.8f;
             }
@@ -359,7 +359,7 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
             if ((f64) arg0->unk48 > 0.8) {
                 arg0->unk48 = 0.8f;
             }
-            func_8012D918(arg0, 0xD9, 2, 1, 0);
+            dobjSetSegFromKind(arg0, 0xD9, 2, 1, 0);
             arg1->unk4->unk30->unk4C = arg1->unk4->unk30->unk4C + 4;
             arg1->unk4->unk30->unk4D = arg1->unk4->unk30->unk4D - 0xC;
             arg1->unk4->unk30->unk4 = arg0->unk94;
@@ -372,9 +372,9 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
                     }
                 }
                 s0 = roomGetStartRoom() & 0xFFFF;
-                if (func_801FD644(arg0->unk94, arg0->unk98 - 8.0f, arg0->unk9C, 5.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * (f32) (((s0 / 10) * 0x19) + 0xA))) == 0) {
+                if (obj054HitPlayer(arg0->unk94, arg0->unk98 - 8.0f, arg0->unk9C, 5.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (obj054DamageForLevel(arg0->unk91) * (f32) (((s0 / 10) * 0x19) + 0xA))) == 0) {
                     s0 = roomGetStartRoom() & 0xFFFF;
-                    func_801FD644(arg0->unk94, arg0->unk98 - 20.0f, arg0->unk9C, 5.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * (f32) (((s0 / 10) * 0x19) + 0xA)));
+                    obj054HitPlayer(arg0->unk94, arg0->unk98 - 20.0f, arg0->unk9C, 5.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (obj054DamageForLevel(arg0->unk91) * (f32) (((s0 / 10) * 0x19) + 0xA)));
                 }
             }
         }
@@ -389,7 +389,7 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
             arg0->unk98 = D_801BBF74 + 3.0f;
             arg0->unk90 = 4;
             arg0->unk44 = 0.0;
-            arg0->unkA0 = func_8001EF38(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
+            arg0->unkA0 = mathAtan2Tbl13(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
             arg0->unk3C = 0;
         }
         break;
@@ -411,7 +411,7 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
         }
         switch (s0) {
         case 0:
-            func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0, 0.0, 0.0, 0.0, 0xFF, 0xFF, 0xFF, 0xFF, 0xA4, 0, 0xB4, -4, 0.24f, 4, 0);
+            fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0, 0.0, 0.0, 0.0, 0xFF, 0xFF, 0xFF, 0xFF, 0xA4, 0, 0xB4, -4, 0.24f, 4, 0);
             break;
         case 9:
         case 15:
@@ -433,20 +433,20 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
     }
     spA0 = mathVec3Length(arg0->unk40, 0.0, arg0->unk48);
     if (spA0 != (f32) 0.0) {
-        spAE = func_8001EF38(arg0->unk40, arg0->unk48);
-        fs1 = func_8001EAD0(spAE);
-        if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) fs1 * 12.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) func_8001EB64(spAE) * 12.0) + (f64) arg0->unk9C)) != 0) {
-            len = mathVec3Length(*(f32 *) (D_801BBBF0 + 0x35C), 0.0, *(f32 *) (D_801BBBF0 + 0x364));
+        spAE = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
+        fs1 = mathSinTbl13(spAE);
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) fs1 * 12.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) mathCosTbl13(spAE) * 12.0) + (f64) arg0->unk9C)) != 0) {
+            len = mathVec3Length(*(f32 *) (gGameWork + 0x35C), 0.0, *(f32 *) (gGameWork + 0x364));
             sp84 = D_801BBF44[2];
             fs1 = -(((arg0->unk48 * D_801BBF54) + (arg0->unk40 * sp84)) / (spA0 * len));
             fs0 = spA0 * fs1;
             arg0->unk40 = arg0->unk40 + (((fs0 * sp84) / len) * (f32) 2.0);
             arg0->unk48 = ((((sp84 = fs0) * D_801BBF40[5]) / len) * (f32) 2.0) + (sp80 = arg0->unk48);
-            arg0->unkA0 = func_8001EF38(arg0->unk40, arg0->unk48);
+            arg0->unkA0 = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
         }
     }
     if ((arg0->unk90 != 7) && (arg0->unk90 != 8) && (arg0->unk90 != 0)) {
-        s0 = func_801FD68C((void *) arg0);
+        s0 = obj054CheckShotHit((void *) arg0);
         if (s0 != 0) {
             sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
             fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0, 0.0, 0.0, 0x11);
@@ -458,20 +458,20 @@ s32 obj054Kind27Step(obj054Kind27Step_StructArg0 *arg0, obj054Kind27Step_StructA
                 arg0->unk3C = 0;
                 arg1->unk4->unk22 = 0;
                 obj = (s32) arg0->unk24->unk30;
-                func_8013E5C4(arg1->unk0, 0, obj + 4, obj + 8, obj + 0xC);
+                mapViewRemoveMarker(arg1->unk0, 0, obj + 4, obj + 8, obj + 0xC);
                 sndPlay(0x649);
                 sndPlay(0x6C0);
             }
-            func_801FDB3C(s0);
+            playerShotRemove(s0);
         }
     }
     s0 = roomGetStartRoom() & 0xFFFF;
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 3.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * (f32) ((s0 / 10) * 0xF))) != 0) {
-        func_80129FB8(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4, (f32) ((f64) ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk8 + 9.0), ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC, 0, 0.0, 0.0, 0.0, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0xD2, -6, 0.1f, 0x16, 0);
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 3.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (obj054DamageForLevel(arg0->unk91) * (f32) ((s0 / 10) * 0xF))) != 0) {
+        fxSpawnParticle(((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk4, (f32) ((f64) ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unk8 + 9.0), ((obj054Kind27Step_StructPlayer *) D_801BBCD0)->unk2C->unkC, 0, 0.0, 0.0, 0.0, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0xD2, -6, 0.1f, 0x16, 0);
     }
     arg0->unkA2 = (s16) (arg0->unkA6 + arg0->unkA2) & 0x1FFF;
-    func_801FCA4C(arg0->unk94, arg0->unk98, arg0->unk9C, 300.0f, 0x581);
-    func_801FCAE0(arg0->unk94, arg0->unk98, arg0->unk9C, 0x581);
+    sndSetVolByDist(arg0->unk94, arg0->unk98, arg0->unk9C, 300.0f, 0x581);
+    sndSetPanByDir(arg0->unk94, arg0->unk98, arg0->unk9C, 0x581);
     fs0 = (f32) ((arg0->unkA6 * 3) - 0x153);
     if (fs0 > 768.0f) {
         fs0 = 768.0f;

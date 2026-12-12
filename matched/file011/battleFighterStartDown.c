@@ -20,21 +20,21 @@ void battleFighterStartDown(struct battleFighterQuickStep_Actor *arg0, s32 arg1)
     struct battleFighterTurnToOpponent_Struct sp2C;
 
     sp3C = arg0->unk5C;
-    if ((s32)arg0 == ((struct battleFighterQuickStep_Dev *)&D_801BBBF0)->unkDC) {
+    if ((s32)arg0 == ((struct battleFighterQuickStep_Dev *)&gGameWork)->unkDC) {
         p = (battleFighterStartDown_Struct *)&D_801BC03C;
     } else {
         p = (battleFighterStartDown_Struct *)&D_801BC3D8;
     }
     sp2C = *(struct battleFighterTurnToOpponent_Struct *)D_8023C2BC;
-    if (((struct battleFighterQuickStep_Dev *)&D_801BBBF0)->unk1031 != 0xF) {
+    if (((struct battleFighterQuickStep_Dev *)&gGameWork)->unk1031 != 0xF) {
         p->d = 0;
         p->b = 1;
         p->c = 1;
         p->a = 1;
-        func_802237B0((s32)arg0, 1);
-        func_800113D0(arg1, sp3C + 0x22);
+        battleFighterSetCamFollow((s32)arg0, 1);
+        motionClearHold(arg1, sp3C + 0x22);
         humanoidSetNode22To24Motion((s32)arg0, arg1, 0);
-        if (func_80011140(arg1, sp3C, sp2C, 3) != 0) {
+        if (motionBlendToAll(arg1, sp3C, sp2C, 3) != 0) {
             gobjSetMidProc((s32)arg0, battleFighterDownSecondMotion);
         }
     }

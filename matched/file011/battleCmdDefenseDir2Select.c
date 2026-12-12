@@ -28,12 +28,12 @@ void battleCmdDefenseDir2Select(struct battleCmdDefenseDir2Select_Struct *arg0, 
     battleCmdSlideCursorPanel(arg0, arg1, 0xF);
     if (sp22 & 0x100) {
         arg0->unkA5--;
-        func_80020744(0x300);
+        sndPlay2(0x300);
         if (arg0->unkA5 < 0) {
             arg0->unkA5 = 1;
         }
     } else if (sp22 & 0x200) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         arg0->unkA5++;
     }
     arg0->unkA5 = arg0->unkA5 % 2;
@@ -46,7 +46,7 @@ void battleCmdDefenseDir2Select(struct battleCmdDefenseDir2Select_Struct *arg0, 
         var_v0 = sp24->unk4;
     }
     if (var_v0 & 0x8000) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, battleCmdDefenseDirChosen);
     }
 }

@@ -14,7 +14,7 @@ extern u8 D_80247C1C[];
 extern void sndPlay(s32);
 extern u8 obj165CamLine4F0[];
 
-#define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define G(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 struct obj165CamLine4C9Shake_Struct { u8 pad[0x3C]; u16 unk3C; };
 
 void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) {
@@ -24,7 +24,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
     v = arg0->unk3C++;
     if (v >= 6) {
         if (v == 6) {
-            func_8015115C(D_80248804, D_80246984);
+            motionModelPlay(D_80248804, D_80246984);
             sndPlay(0x19A);
         }
         if (!(v % 2)) {
@@ -34,7 +34,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
         }
         G(0x1EC) = G(0x1EC) + d;
     }
-    func_8011AAF4(D_80247BE0, 0x4C9, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247BE0, 0x4C9, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
     G(0x1E8) = G(0x1E8) + (-0.02500000000000001);
     G(0x1EC) = G(0x1EC) + 0.044444444444444446;
     G(0x1F0) = G(0x1F0) + (-0.052777777777777764);
@@ -48,7 +48,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
         G(0x1F4) = (-0.600000024f);
         G(0x1F8) = 16.7999992f;
         G(0x1FC) = -32.5f;
-        func_8011AAF4(D_80247C1C, 0x4DD, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80247C1C, 0x4DD, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165CamLine4F0);
     }

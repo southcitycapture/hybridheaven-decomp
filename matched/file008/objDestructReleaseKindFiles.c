@@ -18,12 +18,12 @@ void objDestructReleaseKindFiles(struct objDestructReleaseKindFiles_Struct *arg0
         var_v0 = gKindTable[arg1->unk36][0];
         temp_a0 = *var_v0 & 0x0FFFFFFF & 0xFFFF;
         if (temp_a0 != 0) {
-            func_80126E88(temp_a0);
+            fileRelease(temp_a0);
             var_v0 = gKindTable[arg1->unk36][0];
         }
         temp_a0 = var_v0[1] & 0x0FFFFFFF & 0xFFFF;
         if (temp_a0 != 0) {
-            func_80126E88(temp_a0);
+            fileRelease(temp_a0);
         }
         gobjDestroy(arg1);
     }

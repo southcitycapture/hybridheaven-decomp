@@ -13,7 +13,7 @@ void obj053Actor2DPlace(void *arg0, struct obj053Actor30Place_Obj **arg1) {
     (*arg1)->unk2C->unk8 = -114.0f;
     (*arg1)->unk2C->unkC = 378.0f;
     (*arg1)->unk2C->unk12 = 0;
-    func_8013A1B4((void **)arg1, D_802529AC, 0xFFFFFF);
+    humanoidSetNodesMotion((void **)arg1, D_802529AC, 0xFFFFFF);
     ((struct obj053Actor2DPlace_Arg0 *)arg0)->unk92 = 0;
     gobjSetMidProc(arg0, (void *)obj053Actor2DWaitCue);
 }

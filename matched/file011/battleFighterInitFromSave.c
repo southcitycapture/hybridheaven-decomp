@@ -7,7 +7,7 @@ struct battleUpdatePowerStocks_Struct {
 };
 extern struct battleUpdatePowerStocks_Struct gPlayerParams;
 extern u8 D_8017DD92;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
@@ -47,18 +47,18 @@ typedef struct battleFighterCopyTechSkills_StructObj {
     u8 unk38F;
 } battleFighterCopyTechSkills_StructObj;
 void battleFighterCopyTechSkills(battleFighterCopyTechSkills_StructObj *obj);
-struct func_8022C5AC_Struct {
+struct battleFighterResetParts_Struct {
     u8 b[12];
 };
-struct func_8022C5AC_Obj {
+struct battleFighterResetParts_Obj {
     s16 unk0;
     u8 pad2[0x2AC - 2];
-    struct func_8022C5AC_Struct unk2AC;
+    struct battleFighterResetParts_Struct unk2AC;
     s16 unk2B8[6];
     s16 unk2C4[6];
     u8 unk2D0;
 };
-void func_8022C5AC(struct func_8022C5AC_Obj *arg0);
+void battleFighterResetParts(struct battleFighterResetParts_Obj *arg0);
 extern void battleSyncItemCounts(u8 *, s32, void *);
 
 
@@ -87,18 +87,18 @@ extern u16 D_8017DCDE[];
 extern Pair D_8023E30C;
 
 void battleFighterInitFromSave(Dst *self) {
-extern void func_8022C5AC();
+extern void battleFighterResetParts();
 extern void battleSyncItemCounts();
     Src *src;
     s32 ent;
     struct { u8 head[16]; Pair tbl; } sp28;
     s32 stage;
     ent = (s32)self - 0x44C;
-    if (ent == (s32)D_801BBBF0) src = (Src *)&gPlayerParams;
+    if (ent == (s32)gGameWork) src = (Src *)&gPlayerParams;
     else src = (Src *)D_8017DCDE;
     sp28.tbl = D_8023E30C;
     self->unk0 = src->unk0;
-    if (((Dst *)D_801BBBF0)->unk2C == 10U || ((Dst *)D_801BBBF0)->unk2C == 11U) {
+    if (((Dst *)gGameWork)->unk2C == 10U || ((Dst *)gGameWork)->unk2C == 11U) {
         self->unk2 = self->unk46 = src->unk0;
     } else {
         self->unk2 = self->unk46 = src->unk2;
@@ -148,7 +148,7 @@ extern void battleSyncItemCounts();
     self->unk38A = 0;
     self->unk38D = 0;
     self->unk2C4 = src->unk56;
-    func_8022C5AC((struct func_8022C5AC_Obj *)self, ent, D_801BBBF0);
+    battleFighterResetParts((struct battleFighterResetParts_Obj *)self, ent, gGameWork);
     self->unk4A = self->unk8;
     self->unk310 = 0x1000;
     self->unk30C = 0;

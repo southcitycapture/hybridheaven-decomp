@@ -40,7 +40,7 @@ void battleListDownAttackTechs(arg0)
     out = D_8038CE1C;
     for (i = 0; i < count; i++) {
         out->entry = entries[i];
-        if (arg0->value >= entries[i]->value && *(f32 *)((u8 *)&D_801BBBF0 + 0xB94) < 20.0f) {
+        if (arg0->value >= entries[i]->value && *(f32 *)((u8 *)&gGameWork + 0xB94) < 20.0f) {
             out->enabled = 1;
         } else {
             out->enabled = 0;

@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_8012D844(void *, s32, s32);
-extern void func_8012D894(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
+extern void objSetSeg10FromKind(void *, s32, s32);
 
 typedef struct demoBlinkEnable_Struct {
     u8 pad[0x24];
@@ -21,9 +21,9 @@ void demoBlinkEnable(s32 arg0, s32 arg1) {
         temp_a0 = temp_v0->unk24;
         var_v1 = NULL;
         if (temp_a0 == 1) {
-            var_v1 = func_8012D844;
+            var_v1 = objSetSeg9FromKind;
         } else if (temp_a0 == 2) {
-            var_v1 = func_8012D894;
+            var_v1 = objSetSeg10FromKind;
         }
         if (temp_v0->unk2C != 0) {
             var_v1(temp_a3, temp_v0->unk14, temp_v0->unk18);

@@ -6,6 +6,6 @@ void vsStageSelectGo(vsStageSelectGo_Struct *arg0, s32 arg1) {
         arg0->unk3C = arg0->unk3C - 1;
         return;
     }
-    ((u16 *)&D_801BBBF0)[2] = D_801CD0D4[D_801CFDC0];
-    func_8012FE50(0x1B, ((u16 *)&D_801BBBF0)[2], 1, 1, 0);
+    ((u16 *)&gGameWork)[2] = D_801CD0D4[D_801CFDC0];
+    roomRequestChange(0x1B, ((u16 *)&gGameWork)[2], 1, 1, 0);
 }

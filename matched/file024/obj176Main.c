@@ -14,7 +14,7 @@ struct obj176SaveMenu_Struct {
     u8 unk22;
 };
 
-extern s32 func_8001B204(s32, s32, s32, void *, ...);
+extern s32 msgPrintf(s32, s32, s32, void *, ...);
 extern s32 pauseMenuOpen(void);
 struct obj176Main_StructInput {
     u8 pad[4];
@@ -57,22 +57,22 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct obj176SaveMenu_Struct
     if (hours >= 100) {
         hours = 99;
     }
-    func_8001B204(0, 0x50, 0x46, D_801CF978, 2);
+    msgPrintf(0, 0x50, 0x46, D_801CF978, 2);
     if (D_801BBC0D == 0) {
-        func_8001B204(4, 0x50, 0x64, D_801CF9A0, 2, 2, 0);
+        msgPrintf(4, 0x50, 0x64, D_801CF9A0, 2, 2, 0);
     } else if (D_801BBC0D == 1) {
-        func_8001B204(4, 0x50, 0x64, D_801CF9BC, 2, 4, 0);
+        msgPrintf(4, 0x50, 0x64, D_801CF9BC, 2, 4, 0);
     } else {
-        func_8001B204(4, 0x50, 0x64, D_801CF9D4, 2, 1, 0);
+        msgPrintf(4, 0x50, 0x64, D_801CF9D4, 2, 1, 0);
     }
     seconds = (ticks / 30U) & 0xFF;
-    func_8001B204(1, 0x50, 0x74, D_801CF9F4, 2, 2, hours, 0, 2, m, 0, 2, seconds);
-    func_8001B204(2, 0x50, 0x84, D_801CFA28, 2, 2, (s32) D_8017DD9E);
+    msgPrintf(1, 0x50, 0x74, D_801CF9F4, 2, 2, hours, 0, 2, m, 0, 2, seconds);
+    msgPrintf(2, 0x50, 0x84, D_801CFA28, 2, 2, (s32) D_8017DD9E);
     if (D_8017DD93 != 0) {
         if (arg0->unk90 == 0) { a = 1; } else { a = 0; }
         if (arg0->unk90 == 0) { b = 0; } else { b = 3; }
         if (arg0->unk90 == 0) { c = 0; } else { c = 1; }
-        func_8001B204(3, 0x68, 0xC8, D_801CFA4C, a, b, c,
+        msgPrintf(3, 0x68, 0xC8, D_801CFA4C, a, b, c,
                       arg0->unk90 == 0 ? 3 : 0);
         if (D_801BBC8E[5] & 0x200) {
             arg0->unk90 = 0;
@@ -84,11 +84,11 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct obj176SaveMenu_Struct
                 gobjSetMidProc(arg0, obj176EndChoose);
                 return;
             }
-            func_8001B204(0, 0, 0, D_801CFA6C);
-            func_8001B204(1, 0, 0, D_801CFA70);
-            func_8001B204(2, 0, 0, D_801CFA74);
-            func_8001B204(3, 0, 0, D_801CFA78);
-            func_8001B204(4, 0, 0, D_801CFA7C);
+            msgPrintf(0, 0, 0, D_801CFA6C);
+            msgPrintf(1, 0, 0, D_801CFA70);
+            msgPrintf(2, 0, 0, D_801CFA74);
+            msgPrintf(3, 0, 0, D_801CFA78);
+            msgPrintf(4, 0, 0, D_801CFA7C);
             i = 0;
             do {
                 arg1[i]->unk22 = 0;

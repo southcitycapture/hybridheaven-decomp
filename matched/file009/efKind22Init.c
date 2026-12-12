@@ -19,8 +19,8 @@ typedef struct efKind22Init_StructB {
     efKind22Init_StructC *unk30;
 } efKind22Init_StructB;
 
-extern f32 func_8001EB64(s16);
-extern f32 func_8001EAD0(s16);
+extern f32 mathCosTbl13(s16);
+extern f32 mathSinTbl13(s16);
 extern s16 D_801BBE22;
 
 void efKind22Init(efKind22Init_StructA *arg0, efKind22Init_StructB **arg1) {
@@ -33,8 +33,8 @@ void efKind22Init(efKind22Init_StructA *arg0, efKind22Init_StructB **arg1) {
     efKind22Init_StructC *p;
 
     temp_s0 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
-    temp_fs3 = func_8001EB64(temp_s0);
-    temp_fs4 = func_8001EAD0(temp_s0);
+    temp_fs3 = mathCosTbl13(temp_s0);
+    temp_fs4 = mathSinTbl13(temp_s0);
     sp5B = 0;
     if (efSetupDobjs(arg0, &sp5B) == 0) {
         i = 0;

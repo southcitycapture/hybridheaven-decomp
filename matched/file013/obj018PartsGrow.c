@@ -26,7 +26,7 @@ typedef struct obj018PartsGrow_Struct_Arg0 {
     f32 unk90;
     s16 unk94;
 } obj018PartsGrow_Struct_Arg0;
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern u8 D_802456C0[];
 extern void obj018Count1(void *, void *);
 
@@ -42,6 +42,6 @@ void obj018PartsGrow(obj018PartsGrow_Struct_Arg0 *arg0, obj018PartsGrow_Struct_A
     return;
   }
   arg0->unk94 = 7;
-  func_800179B0(D_802456C0);
+  msgStart(D_802456C0);
   gobjSetMidProc(arg0, obj018Count1);
 }

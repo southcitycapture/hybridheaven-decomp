@@ -22,7 +22,7 @@ typedef struct {
     s32 unk30;
 } cpuBeastInvisibleChooseAttack_Struct2;
 
-void func_802294BC(void *);
+void battleCpuPickCommand8Tech(void *);
 void battleCpuPickTechnique(void *, void *, s32);
 s32 battleRand(s32);
 
@@ -33,7 +33,7 @@ void cpuBeastInvisibleChooseAttack(cpuBeastInvisibleChooseAttack_Struct0 *arg0, 
         arg0->unkA0 = arg0->unkA0 - 1;
         arg0->unk9A = arg0->unk9A | 0x20;
     } else if (((u32) arg2->unk30 << 0xB) >> 0x1E != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else {
         if (battleRand(2) == 0) {

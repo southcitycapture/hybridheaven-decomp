@@ -39,18 +39,18 @@ void battleBodyStatusInit(struct battleBodyStatusInit_StructA *arg0, s32 arg1) {
 #define var_s0 arg1
 
         var_s0 = 0;
-        if (temp_v1 == D_801BBBF0) {
+        if (temp_v1 == gGameWork) {
             var_a0 = 1;
         } else {
             var_a0 = 2;
         }
         arg0->unkC[0x9B] |= var_a0;
-        if (temp_v1 == D_801BBBF0) {
+        if (temp_v1 == gGameWork) {
             var_v0 = 0xDC;
             var_v1 = 0x16;
         } else {
             var_v1 = 0xB4;
-            if ((*(u16 *)(D_801BBBF0 + 0x2C) == 0xA) || (*(u16 *)(D_801BBBF0 + 0x2C) == 0xB)) {
+            if ((*(u16 *)(gGameWork + 0x2C) == 0xA) || (*(u16 *)(gGameWork + 0x2C) == 0xB)) {
                 var_v0 = 0x50;
             } else {
                 var_v0 = 0x10E;

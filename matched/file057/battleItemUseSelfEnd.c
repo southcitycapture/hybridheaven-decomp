@@ -49,6 +49,6 @@ void battleItemUseSelfEnd(battleItemUseSelfEnd_StructArg *arg0, void *arg1) {
     var_v0->unk30.high = 0;
     battleItemRestoreMotion(arg0, arg1);
     func_801CBE90(arg0, arg1);
-    func_800113D0(arg1, sp24 + 0x22);
+    motionClearHold(arg1, sp24 + 0x22);
     gobjSetMidProc(arg0, var_v0->unk324);
 }

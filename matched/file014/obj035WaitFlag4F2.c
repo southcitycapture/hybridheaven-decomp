@@ -1,5 +1,5 @@
 #include "context.h"
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 typedef struct {
     u8 pad0[0x4];
     f32 unk4;
@@ -11,12 +11,12 @@ typedef struct {
     obj035CamLine496_Sub *unk2C;
 } obj035CamLine496_Mid;
 extern obj035CamLine496_Mid *D_801BBCD0;
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 struct obj035WaitFlag4F2_Struct { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; };
 struct obj035WaitFlag4F2_Mid { u8 pad0[0x2C]; struct obj035WaitFlag4F2_Struct *unk2C; };
 struct obj035WaitFlag4F2_Obj { u8 pad0[0x18]; struct obj035WaitFlag4F2_Mid *unk18; u8 pad1[0x8]; struct obj035WaitFlag4F2_Mid *unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x28]; struct obj035Motion3_Child *unk5C; u8 pad4[0x34]; s16 unk94; };
-extern u16 func_80010454(u32 **, void *, u32);
-extern s32 func_8012CF10(s32, void *, struct obj035Think_Table, s32, s32);
+extern u16 motionPlayMasked(u32 **, void *, u32);
+extern s32 objMotionStepEx(s32, void *, struct obj035Think_Table, s32, s32);
 extern s32 randInt(s32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern f32 D_8024AAE0;
@@ -41,20 +41,20 @@ void obj035WaitFlag4F2(struct obj035WaitFlag4F2_Obj *arg0, s32 arg1) {
         if (arg0->unk30 & 0x10) {
             sp54->unk78 = 1;
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, 1.2f, 1.0f);
+            sndPlayPositional(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, 1.2f, 1.0f);
             gobjSetMidProc(arg0, obj035BlendMotion9);
             return;
         }
         if (arg0->unk30 & 0x80) {
             sp54->unk78 = 1;
-            if (func_80133A24(0x4F) != 0 && D_801BBBF4 == 0x10) {
+            if (evtFlagTest(0x4F) != 0 && D_801BBBF4 == 0x10) {
                 gobjSetMidProc(arg0, obj035BlendMotion9);
                 return;
             }
             gobjSetMidProc(arg0, obj035BlendMotion8);
             return;
         }
-        func_8013A334(sp48, arg1, sp54, 0xC);
+        humanoidGetNodePos(sp48, arg1, sp54, 0xC);
         if (arg0->unk94 != 0) {
             s = ((struct obj035WaitFlag4F2_Mid *)D_801BBCD0)->unk2C;
             t = s->unk8;
@@ -66,14 +66,14 @@ void obj035WaitFlag4F2(struct obj035WaitFlag4F2_Obj *arg0, s32 arg1) {
             if (c * 1.0f + (b + a) < 30.0f) {
                 arg0->unk94 = 0;
                 s = arg0->unk24->unk2C;
-                func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x6BD, 1.2f, 1.0f);
+                sndPlayPositional(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x6BD, 1.2f, 1.0f);
                 playerDamageRequestAngle(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8024AB46);
             }
         }
-        func_80010454(arg1, sp54, 0xE3F001);
-        if (func_8012CF10(arg1, sp54, D_8024850C, 0xA, 0x1C0FFE) == 0) {
-            func_80010454(arg1, sp54, 0x1C0FFE);
-            func_80010550(arg1, sp54);
+        motionPlayMasked(arg1, sp54, 0xE3F001);
+        if (objMotionStepEx(arg1, sp54, D_8024850C, 0xA, 0x1C0FFE) == 0) {
+            motionPlayMasked(arg1, sp54, 0x1C0FFE);
+            motionPlay(arg1, sp54);
             if (((u8 *)((struct obj035WaitFlag4F2_Obj *)arg1)->unk18->unk2C)[0x6A] != 0) {
                 sp54->unk78 = 1;
                 arg0->unk94 = randInt(0x40) + 0x10;

@@ -9,27 +9,27 @@ struct pauseMenuClose_Struct {
 
 extern void joyResetRepeat(s32);
 extern void gobjDestroy(s32);
-extern void func_8001F6FC(void);
-extern void func_80020744();
-extern s32 func_80126944(void);
+extern void gobjPauseOff(void);
+extern void sndPlay2();
+extern s32 battleIsActive(void);
 extern s32 gameIsMode11();
-extern void func_801FBB20();
+extern void hudHpShow();
 
 void pauseMenuClose(s32 arg0, s32 arg1) {
     struct pauseMenuClose_Struct *dev;
 
     msgClearLines(0x1C);
-    dev = (struct pauseMenuClose_Struct *) D_801BBBF0;
+    dev = (struct pauseMenuClose_Struct *) gGameWork;
     dev->unk1035 = 0;
     dev->unkEF0 &= 0xFFEF;
-    if (func_80126944() == 0) {
+    if (battleIsActive() == 0) {
         joyResetRepeat(0);
     }
     D_801BBD58 = 0;
-    func_8001F6FC();
-    func_80020744(4);
+    gobjPauseOff();
+    sndPlay2(4);
     if (gameIsMode11() == 0) {
-        func_801FBB20();
+        hudHpShow();
     }
     gobjDestroy(arg0);
 }

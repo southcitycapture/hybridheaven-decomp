@@ -51,7 +51,7 @@ extern void obj022VoiceIfVisible();
 extern s32 D_8012CE9C(s32, s32, obj022Kind4Chase_Struct3, s32);
 extern void D_801F474C(void *, s32, f32, f32);
 void obj022WanderTarget(obj022WanderTarget_Struct *arg0, u16 arg1);
-extern s32 func_80010550();
+extern s32 motionPlay();
 
 typedef struct obj022Kind4GuardRush_Struct {
     u8 pad0[0x5C];
@@ -108,7 +108,7 @@ void obj022Kind4GuardRush(obj022Kind4GuardRush_Struct *arg0, s32 arg1) {
                 D_801F474C(arg0, arg0->unk90, (f32)arg0->unk94, (f32)arg0->unk96);
                 arg0->unk9D = 0;
 end:
-                func_80010550(arg1, sp2C);
+                motionPlay(arg1, sp2C);
             }
         }
     }

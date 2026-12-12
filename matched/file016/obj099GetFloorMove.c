@@ -27,7 +27,7 @@ s32 obj099GetFloorMove(struct obj099GetFloorMove_StructA *arg0, struct obj099Get
     arg1->unk4 = (f32)arg0->unk38->unk8 / 10.0;
     arg1->unk8 = (f32)arg0->unk38->unkA / 10.0;
     arg1->unkC = arg0->unk38->unkC;
-    if (func_80133A24(0xBF)) {
+    if (evtFlagTest(0xBF)) {
         arg1->unk10 = (f64)(arg0->unk38->unk10 >> 16) / 10.0;
     } else {
         arg1->unk10 = -(f32)((f64)(arg0->unk38->unk10 >> 16) / 10.0);

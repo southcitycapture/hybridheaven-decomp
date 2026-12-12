@@ -40,7 +40,7 @@ void pauseTechListMain(pauseTechListMain_Struct *arg0, s32 arg1) {
         var_v0 = arg0->unk96;
     }
     if (temp_a2 != var_v0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         pauseTechDrawList(arg0);
     }
     pauseTechScrollArrows((struct pauseTechScrollArrows_Struct *)arg0);

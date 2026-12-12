@@ -3,8 +3,8 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32, void *);
-extern void func_80011198(s32 arg0, void *arg1);
-extern void func_802237B0(s32, s32);
+extern void motionResetBlend(s32 arg0, void *arg1);
+extern void battleFighterSetCamFollow(s32, s32);
 
 typedef struct battleDizzyStart_StructArg {
     u8 pad[0x5C];
@@ -23,7 +23,7 @@ void battleDizzyStart(battleDizzyStart_StructArg *arg0, s32 arg1) {
     } else {
         var_v0 = (u8 *)&D_801BC3D8;
     }
-    func_802237B0(arg0, 0);
+    battleFighterSetCamFollow(arg0, 0);
     var_v0[0x30] &= ~0x80;
     var_v0[0x30] &= 0xFE;
     var_v0[0x31] &= ~0x80;
@@ -33,6 +33,6 @@ void battleDizzyStart(battleDizzyStart_StructArg *arg0, s32 arg1) {
     var_v0[0x2F1] = 0;
     var_v0[0x391] = 0;
     var_v0[0x393] = 0;
-    func_80011198(arg1, temp_a3);
+    motionResetBlend(arg1, temp_a3);
     gobjSetMidProc((s32)arg0, (void *)battleDizzyBlend);
 }

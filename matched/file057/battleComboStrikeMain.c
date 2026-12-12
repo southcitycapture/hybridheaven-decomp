@@ -1,13 +1,13 @@
 #include "common.h"
 extern void D_8013AE20(void *, s32, s32);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_80360588(s32, s32);
 extern void gobjSetMidProc();
 extern s32 func_801DB480(void *, s32, f32, u8);
-extern void func_802237B0();
-extern s32 func_802254F8(s32, u16, u8);
+extern void battleFighterSetCamFollow();
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 void battleStrikeOnHitStub(s32 arg0);
 extern void *battleGetStrikeEntry(void *arg0);
 typedef struct battleStrikePlaySwingSound_Struct0 {
@@ -143,7 +143,7 @@ typedef struct battleComboStrikeMain_StructState {
     u8 unk392;
 } battleComboStrikeMain_StructState;
 
-#define G ((battleComboStrikeMain_StructGlobals *)D_801BBBF0)
+#define G ((battleComboStrikeMain_StructGlobals *)gGameWork)
 
 typedef struct battleComboStrikeMain_StructMove {    /* what battleGetStrikeEntry returns */
     s32 unk0;
@@ -198,14 +198,14 @@ void battleComboStrikeMain(battleComboStrikeMain_StructActor *arg0, s32 arg1) {
             G->unk1118->unk5C = (u32)((f32)(u32)value->unk6 * entry->unk8 + 5.0f);
         }
     } else {
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
     }
     battleStrikeHitWindowStart(arg0, arg1, value, state, opponent);
     if (state->unk2E8 >= 2 && state->unk32C == 0) {
         state->unk32C = 1;
         battleStrikeHitCheckEnd((s32)arg0, arg1, (battleStrikeHitCheckEnd_Struct *)state);
         power = (u8)(u32)(D_8036153C(arg0) * 7.0f);
-        func_802254F8(arg0, 5, power);
+        battleFighterRumblePlay(arg0, 5, power);
         battleStrikeOnHitStub((s32)arg0);
         opponent->unk320 = D_80360588((s32)arg0, arg1);
         if (opponent->unk2D8 == 13 && opponent->unk2DB != 0) {
@@ -229,7 +229,7 @@ void battleComboStrikeMain(battleComboStrikeMain_StructActor *arg0, s32 arg1) {
             battleStrikeHitCheckEnd((s32)arg0, arg1, (battleStrikeHitCheckEnd_Struct *)state);
             D_8013AE20(arg0, arg1, 0);
             power2 = (u8)(u32)(D_8036153C(arg0) * 7.0f);
-            func_802254F8(arg0, 5, power2);
+            battleFighterRumblePlay(arg0, 5, power2);
             battleStrikeSetAfterHitMotion((battleStrikeSetAfterHitMotion_StructA *)opponent, (battleStrikeSetAfterHitMotion_StructB *)sub, (battleStrikeSetAfterHitMotion_StructC *)value);
             if (opponent->bits30 != 0 || opponent->unk2 <= 0 || state->unk375 >= state->unk376) {
                 gobjSetMidProc(arg0, battleStrikeFollowThrough);

@@ -1,12 +1,12 @@
 #include "common.h"
 typedef struct obj064WaitFlag79_StructV { s32 w[4]; } obj064WaitFlag79_StructV;
-extern obj064WaitFlag79_StructV D_80164F40;
+extern obj064WaitFlag79_StructV gSdataModelDobjDesc;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_80010550(void **, s32, void **);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern s32 motionPlay(void **, s32, void **);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct obj064ChildAWaitFlag7B_Arg {
     u8 pad[0x90];
     f32 unk90;
@@ -61,21 +61,21 @@ typedef struct obj064ChildAInit_StructP {
     f32 f94;
     f32 f98;
 } obj064ChildAInit_StructP;
-extern void func_8012D814(void *, s32, s32, f32, s32);
+extern void objTexAnimStartRoot(void *, s32, s32, f32, s32);
 extern u8 D_80254C78[];
 
 void obj064ChildAInit(obj064ChildAInit_StructP *arg0, obj064ChildAInit_StructO **arg1) {
     obj064WaitFlag79_StructV v;
 
-    v = D_80164F40;
+    v = gSdataModelDobjDesc;
     v.w[1] = 0x80000600;
     dobjCreate(arg0, &v);
     gobjCollectDobjs(arg0);
     arg0->f90 = 0.6f;
     arg0->f94 = 0.01f;
     arg0->f98 = 0.6f;
-    func_8012C89C(arg0, 0, 0x225, 1);
-    func_8012D814(arg0, 0x225, 0, 1.0f, 1);
+    objSetDobjKindModel(arg0, 0, 0x225, 1);
+    objTexAnimStartRoot(arg0, 0x225, 0, 1.0f, 1);
     (*arg1)->p->flags24 |= 0x300;
     (*arg1)->p->ptr30 = (u32) D_80254C78 | 0x40000000;
     (*arg1)->p->x4 = -192.7f;

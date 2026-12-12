@@ -31,9 +31,9 @@ typedef struct {
     u16 unkA4;
 } obj054Kind04Start_Arg0;
 
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern u8 D_8017B5A8[];
-extern struct obj054Kind15Start_Local D_80164F40;
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 
 typedef struct {
     s32 unk0;
@@ -45,12 +45,12 @@ typedef struct {
 void obj054Kind04Start(obj054Kind04Start_Arg0 *arg0, obj054Kind04Start_Outer **arg1) {
     obj054Kind04Start_Local sp20;
 
-    sp20 = *(obj054Kind04Start_Local *) &D_80164F40;
+    sp20 = *(obj054Kind04Start_Local *) &gSdataModelDobjDesc;
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012CF8C(arg0, (u8 *) (*arg1)->unk30 + 0x40, 1, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 1, 0);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
     (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
     (*arg1)->unk30->unk1C = (0.001f);

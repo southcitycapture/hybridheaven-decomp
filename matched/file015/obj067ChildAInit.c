@@ -28,8 +28,8 @@ struct obj067ChildAInit_Top {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern s32 func_8015105C(s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern s32 motionModelCreate(s32);
 struct obj067ChildAInit_Words {
     s32 w0;
     s32 w1;
@@ -37,17 +37,17 @@ struct obj067ChildAInit_Words {
     s32 w3;
 };
 
-extern struct obj067ChildAInit_Words D_80164F40;
+extern struct obj067ChildAInit_Words gSdataModelDobjDesc;
 extern u8 D_80254260[];
 
 void obj067ChildAInit(s32 arg0, struct obj067ChildAInit_Top **arg1) {
     struct obj067ChildAInit_Words sp20;
 
-    sp20 = D_80164F40;
+    sp20 = gSdataModelDobjDesc;
     sp20.w1 = 0x80000C00;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 1);
+    objSetDobjKindModel(arg0, 0, 3, 1);
     (*arg1)->unk30->unk30 = D_80254260;
     (*arg1)->unk30->unk24 = 0x100;
     (*arg1)->unk30->unk4 = -600.0f;
@@ -60,6 +60,6 @@ void obj067ChildAInit(s32 arg0, struct obj067ChildAInit_Top **arg1) {
     (*arg1)->unk30->unk18 = 1.0f;
     (*arg1)->unk30->unk1C = 1.0f;
     (*arg1)->unk30->unk20 = 1.0f;
-    D_8025A2E4 = func_8015105C(0x30);
+    D_8025A2E4 = motionModelCreate(0x30);
     gobjSetMidProc((void *) arg0, (void *) obj067ChildAModelPlay);
 }

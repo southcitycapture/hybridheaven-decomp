@@ -7,18 +7,18 @@ extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern void obj099GetFloorMove(s32, void *);
 extern f64 D_802187B8;
 
-#define V (*(playerRideFloorObject_Vec **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C))
+#define V (*(playerRideFloorObject_Vec **)(*(u8 **)((u8 *)&gGameWork + 0xE0) + 0x2C))
 s32 playerRideFloorObject(void) {
     f64 k;
     playerRideFloorObject_Buf sp3C;
     playerRideFloorObject_Obj *o;
 
-    o = (playerRideFloorObject_Obj *)D_801BBBF0.unkDC;
-    if (func_801C5A1C(V->x, V->y + 2.0, V->z, V->x, V->y - 2.0, V->z) != 0 && ((u8 *)&D_801BBBF0)[0x35A] == 0x25) {
-        obj099GetFloorMove(*(s32 *)((u8 *)&D_801BBBF0 + 0x38C), &sp3C);
-        o->unk40 = -func_8001EAD0(sp3C.unkC) * sp3C.unk10;
+    o = (playerRideFloorObject_Obj *)gGameWork.unkDC;
+    if (func_801C5A1C(V->x, V->y + 2.0, V->z, V->x, V->y - 2.0, V->z) != 0 && ((u8 *)&gGameWork)[0x35A] == 0x25) {
+        obj099GetFloorMove(*(s32 *)((u8 *)&gGameWork + 0x38C), &sp3C);
+        o->unk40 = -mathSinTbl13(sp3C.unkC) * sp3C.unk10;
         o->unk44 = 0.0f;
-        o->unk48 = -func_8001EB64(sp3C.unkC) * sp3C.unk10;
+        o->unk48 = -mathCosTbl13(sp3C.unkC) * sp3C.unk10;
         return 1;
     }
     k = (0.95);

@@ -26,8 +26,8 @@ typedef struct obj114FightBegin_Struct {
     obj114FightBegin_StructInner *unk5C;
 } obj114FightBegin_Struct;
 
-extern void func_801FBB20(void);
-extern s32 func_8013E570(s32, s32, s32, s32, s32);
+extern void hudHpShow(void);
+extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
 extern u8 D_801BC3D8[];
 
 void obj114FightBegin(obj114FightBegin_Struct *arg0, s32 *arg1) {
@@ -38,7 +38,7 @@ void obj114FightBegin(obj114FightBegin_Struct *arg0, s32 *arg1) {
     temp_v0 = arg0->unk5C;
     temp_v0->unk1C = D_80258F3C;
     temp_v0->unk78 = 1;
-    func_801FBB20();
+    hudHpShow();
     D_801BC3D8[0x3BA] = 1;
     arg0->unk2C |= 0x23E0;
     arg0->unk4C = 0x1B;
@@ -49,6 +49,6 @@ void obj114FightBegin(obj114FightBegin_Struct *arg0, s32 *arg1) {
     arg0->unk54 |= 0xE1;
     value = *arg1;
     temp_v0_2 = arg0->unk24->unk2C;
-    func_8013E570(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
+    mapViewAddMarker(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
     gobjSetMidProc(arg0, obj114BlendMotion3);
 }

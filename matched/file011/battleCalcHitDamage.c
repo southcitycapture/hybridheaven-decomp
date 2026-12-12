@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_802176F0[];
@@ -10,10 +10,10 @@ struct battleCheckPartBreaks_Ret {
 };
 extern struct battleCheckPartBreaks_Ret *gobjCreateChild();
 s32 battleRand(u16);
-struct func_8022DA7C_C { u8 pad[0x12]; s16 u12; };
-struct func_8022DA7C_B { u8 pad[0x2C]; struct func_8022DA7C_C *u2C; };
-struct func_8022DA7C_A { u8 pad[0x24]; struct func_8022DA7C_B *u24; };
-s32 func_8022DA7C(struct func_8022DA7C_A *);
+struct battleFighterFacingInArc_C { u8 pad[0x12]; s16 u12; };
+struct battleFighterFacingInArc_B { u8 pad[0x2C]; struct battleFighterFacingInArc_C *u2C; };
+struct battleFighterFacingInArc_A { u8 pad[0x24]; struct battleFighterFacingInArc_B *u24; };
+s32 battleFighterFacingInArc(struct battleFighterFacingInArc_A *);
 struct battleDamageParts_Struct {
     u8 pad0[0x8E];
     u16 unk8E[6];
@@ -29,7 +29,7 @@ extern u8 D_8038972C[];
 extern u8 D_801842A5[];
 extern void sndPlay(s32);
 extern s32 battleComboLinkBonus(void *);
-extern void func_8023011C(u16);
+extern void battleSetHitReaction(u16);
 
 #define BYTE(p,n) (((u8 *)(p))[n])
 #define HALF(p,n) (*(s16 *)((u8 *)(p)+(n)))
@@ -48,11 +48,11 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
     u8 *info;
     s32 percent;
 
-    if (D_801BBBF0 == self - 0x44C) other = D_801BC3D8;
+    if (gGameWork == self - 0x44C) other = D_801BC3D8;
     else other = D_801BC03C;
     damage = attack - guard;
-    if (D_801BBBF0 == self - 0x44C) info = PTR(D_801BBBF0,0x444);
-    else info = PTR(D_801BBBF0,0x448);
+    if (gGameWork == self - 0x44C) info = PTR(gGameWork,0x444);
+    else info = PTR(gGameWork,0x448);
     if (damage < 0) damage = 0;
     if (UHALF(other,0x300) < 100 && BYTE(other,0x2D9) < 0x52) {
         g = UHALF(other,0x300) % 100;
@@ -75,7 +75,7 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
                 }
             }
         }
-        if (func_8022DA7C((struct func_8022DA7C_A *)(other == D_801BBBF0+0x44C ? PTR(D_801BBBF0,0xEC) : PTR(D_801BBBF0,0xDC))) == 0) {
+        if (battleFighterFacingInArc((struct battleFighterFacingInArc_A *)(other == gGameWork+0x44C ? PTR(gGameWork,0xEC) : PTR(gGameWork,0xDC))) == 0) {
             damage = (s16)((f32)damage * 1.5 + 0.5);
         }
     } else if (BYTE(self,0x2DB) == 0) {
@@ -85,7 +85,7 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
         damage = (s16)(damage * 1.5);
         BYTE(self,0x2DB) = 0;
     }
-    if (self == D_801BBBF0+0x7E8 && BYTE(PTR(D_801BBBF0,0x448),0x74) == 3) {
+    if (self == gGameWork+0x7E8 && BYTE(PTR(gGameWork,0x448),0x74) == 3) {
         switch (BYTE(other,0x2D9)) {
         case 0: case 1: case 8: case 9: case 85:
             percent = BYTE(PTR(self,0x334),0x5B);
@@ -161,7 +161,7 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
     }
     damage = (100 - battleComboLinkBonus(other)) * damage / 100;
     damage += battleRand(damage / 10);
-    fl = BYTE(D_801BBBF0,0x1033);
+    fl = BYTE(gGameWork,0x1033);
     if (fl & 7) damage = damage * (8 - fl) / 8;
     if (BYTE(self,0x2DB)) {
         if (BYTE(self,0x2D8) == 13) damage = (s16)((f32)damage / 3.0f + 0.5);
@@ -169,13 +169,13 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
         else if (BYTE(self,0x2D8) != 14 && BYTE(self,0x2D8) != 20 && BYTE(other,0x2D8) != 16) damage = 0;
     }
     if (damage >= 10000) damage = 9999;
-    if ((fl & 8) && D_801BBBF0 == self - 0x44C) damage = 0;
-    func_8023011C(damage);
+    if ((fl & 8) && gGameWork == self - 0x44C) damage = 0;
+    battleSetHitReaction(damage);
     HALF(self,0x40) = damage;
     UHALF(self,0x9A) = damage;
     effect = (u8 *)gobjCreateChild(owner,D_802176F0);
     UHALF(effect,0x94) = damage;
-    if (D_801BBBF0 == self - 0x44C) BYTE(effect,0x96) = 0;
+    if (gGameWork == self - 0x44C) BYTE(effect,0x96) = 0;
     else BYTE(effect,0x96) = 1;
     BYTE(effect,0x97) = 0;
     BYTE(effect,0x98) = 1;

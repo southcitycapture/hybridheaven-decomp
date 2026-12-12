@@ -4,8 +4,8 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32, void *);                    /* extern */
-extern s32 func_80010550();
-extern void func_8013A28C(void *, struct AnimT);
+extern s32 motionPlay();
+extern void humanoidSetBodyMotion(void *, struct AnimT);
 extern u8 battleFighterEndAction[];
 typedef struct battleGroundTechToGrappleMove_Struct {
     u32 unk0;
@@ -73,12 +73,12 @@ void battleGroundTechRecover(battleGroundTechRecover_StructArg *arg0, struct bat
     } else {
         state = (battleGroundTechStart_StructD *) D_801BC3D8;
     }
-    if (func_80010550(arg1, value) != 0) {
+    if (motionPlay(arg1, value) != 0) {
         if (state->unk2D8 == 5) {
             anim.anim = D_80387AE4;
             anim.anim.id = *((battleGroundTechRecover_StructInfo *) battleGroundTechFindRecord((u8 *) state))->unk18;
-            func_8013A28C(arg1, anim.anim);
-            func_80010550(arg1, value);
+            humanoidSetBodyMotion(arg1, anim.anim);
+            motionPlay(arg1, value);
             (*arg1)->unk2C->unk12 += 0x1000;
             (*arg1)->unk2C->unk12 &= 0x1FFF;
         }

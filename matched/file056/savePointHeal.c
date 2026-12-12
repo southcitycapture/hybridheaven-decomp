@@ -4,7 +4,7 @@ typedef struct savePointSaveMenuInit_Struct {
     u16 unk6;
     u16 unk8;
 } savePointSaveMenuInit_Struct;
-extern savePointSaveMenuInit_Struct D_801BBBF0;
+extern savePointSaveMenuInit_Struct gGameWork;
 extern u8 D_803887E4[];
 extern void *gobjCreateChild(s32, void *);
 extern void gobjSetMidProc(void *, void *);
@@ -13,7 +13,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk4;
     s32 unk8;
 } savePointStepOff_Glob;
-extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
+extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 extern s32 itemObjBoxIsMoving(u16);
 struct savePointWaitMotion_StructInner {
     u8 pad[0x1C];
@@ -67,7 +67,7 @@ typedef struct savePointHeal_Glob {
     savePointHeal_Sub *unkE0;
 } savePointHeal_Glob;
 
-#define GL ((savePointHeal_Glob *)&D_801BBBF0)
+#define GL ((savePointHeal_Glob *)&gGameWork)
 
 struct savePointWaitMotion_Struct;
 void savePointWaitMotion(struct savePointWaitMotion_Struct *arg0, s32 arg1);
@@ -81,15 +81,15 @@ void savePointHeal(savePointHeal_Arg0 *arg0, s32 arg1) {
     savePointHeal_Vec vec;
 
     sp34 = arg0->unk5C;
-    D_8014B4A0(D_801BBBF0.unk8, (f32 *)&vec);
+    D_8014B4A0(gGameWork.unk8, (f32 *)&vec);
     GL->unkE0->unk2C->unk4 = vec.unk0;
     GL->unkE0->unk2C->unk8 = vec.unk4;
     GL->unkE0->unk2C->unkC = vec.unk8;
     GL->unkE0->unk2C->unk12 = vec.unkC + 0x1000;
     if (sp34->unk1C != 0x01680059) {
-        func_80011140(arg1, sp34, D_80388784, 0xA);
+        motionBlendToAll(arg1, sp34, D_80388784, 0xA);
     }
-    if (itemObjBoxIsMoving(D_801BBBF0.unk8) == 0) {
+    if (itemObjBoxIsMoving(gGameWork.unk8) == 0) {
         D_803887E4[0] = 1;
         gPlayerParams.unk2 = gPlayerParams.unk0;
         gobjCreateChild((s32)arg0, D_80388790);

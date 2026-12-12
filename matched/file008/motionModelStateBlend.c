@@ -17,10 +17,10 @@ typedef struct motionModelStateBlend_Struct {
     motionModelStateBlend_StructVec unk98;
 } motionModelStateBlend_Struct;
 
-extern s32 func_80011140();
+extern s32 motionBlendToAll();
 
 s32 motionModelStateBlend(motionModelStateBlend_Struct *arg0, s32 arg1) {
-    if (func_80011140(arg1, arg0->unk5C, arg0->unk98, arg0->unk94) != 0) {
+    if (motionBlendToAll(arg1, arg0->unk5C, arg0->unk98, arg0->unk94) != 0) {
         arg0->unk91 = 0;
         return 0;
     }

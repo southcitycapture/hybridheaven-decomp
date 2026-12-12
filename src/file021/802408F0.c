@@ -4,9 +4,9 @@
 void a09ElevatorDemoIdle(s32 arg0, s32 arg1);
 extern void gobjSetMidProc(void *, void *);
 
-extern s32 func_80133A24(s32);
-extern void func_801339D0(s32);
-extern void func_801FBB30();
+extern s32 evtFlagTest(s32);
+extern void evtFlagClear(s32);
+extern void hudHpHide();
 extern void a09ElevatorDemoArrive();
 extern s32 D_801BBCCC;
 
@@ -16,13 +16,13 @@ struct func_802408F0_Struct {
 };
 
 void func_802408F0(struct func_802408F0_Struct *arg0, s32 arg1) {
-    if (func_80133A24(0x1A0) == 0) {
+    if (evtFlagTest(0x1A0) == 0) {
         gobjSetMidProc(arg0, a09ElevatorDemoIdle);
         return;
     }
     if (D_801BBCCC != 0) {
-        func_801339D0(0x1A0);
-        func_801FBB30();
+        evtFlagClear(0x1A0);
+        hudHpHide();
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, a09ElevatorDemoArrive);
     }
@@ -39,7 +39,7 @@ extern s32 D_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f
 struct a09ElevatorDemoPlayerAct5_Struct;
 void a09ElevatorDemoPlayerAct5(struct a09ElevatorDemoPlayerAct5_Struct *arg0, s32 arg1);
 struct obj126StartScript_Struct;
-extern struct obj126StartScript_Struct D_801BBBF0;
+extern struct obj126StartScript_Struct gGameWork;
 struct a09ElevatorDemoArrive_Struct0 { u8 pad0[0x2C]; struct a09ElevatorDemoArrive_Struct1 *unk2C; };
 struct a09ElevatorDemoArrive_Struct1 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; };
 struct a09ElevatorDemoArrive_Local {
@@ -52,7 +52,7 @@ void a09ElevatorDemoArrive(struct a09ElevatorDemoArrive_Obj *arg0, s32 arg1) {
 
     if (arg0->unk3C == 1) {
         D_8011AAF4(D_80256EB8, 0x99, (s32)arg0, 0, 1, 0.0f, (-283.899994f), (-551.400024f), 605.200012f, 0.0f, -231.0f, (-585.0f), 511.0f, 0.0f, 35.0f, -1, -1);
-        b = (u8 *)&D_801BBBF0;
+        b = (u8 *)&gGameWork;
         b[0x434] = 1;
         ((struct a09ElevatorDemoArrive_Struct0 *)(*(u8 **)(b + 0xE0)))->unk2C->unk4 = -198.0f;
         ((struct a09ElevatorDemoArrive_Struct0 *)(*(u8 **)(b + 0xE0)))->unk2C->unk8 = -600.0f;

@@ -13,8 +13,8 @@ struct fxPoolMain_Struct {
     f32 unk9C;
 };
 
-extern void func_8001F74C(void *);
-extern void func_8001F75C(void *);
+extern void gobjSetPausable(void *);
+extern void gobjClearPausable(void *);
 extern u16 D_801BCAE0;
 extern s32 gFxPoolStepProcs[];
 
@@ -22,9 +22,9 @@ void fxPoolMain(struct fxPoolMain_Struct *arg0, s32 arg1) {
     void (*temp_v0)(void *, s32);
 
     if (D_801BCAE0 & 0x10) {
-        func_8001F74C(arg0);
+        gobjSetPausable(arg0);
     } else {
-        func_8001F75C(arg0);
+        gobjClearPausable(arg0);
     }
     temp_v0 = (void (*)(void *, s32)) gFxPoolStepProcs[arg0->unk90];
     if (temp_v0 != NULL) {

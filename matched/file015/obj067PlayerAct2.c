@@ -10,7 +10,7 @@ typedef struct obj067PlayerAct2_Struct {
     u8 pad[4];
 } obj067PlayerAct2_Struct;
 
-s32 func_800178E8();
+s32 msgIsDone();
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C2FF8();
@@ -21,7 +21,7 @@ extern u8 obj067PlayerAct5[];
 void obj067PlayerAct2(s32 arg0, s32 arg1) {
     obj067PlayerAct2_Struct sp18;
 
-    if ((func_801C2FF8() != 0) && (func_800178E8() != 0)) {
+    if ((func_801C2FF8() != 0) && (msgIsDone() != 0)) {
         sp18.v[0] = 593.099976f;
         sp18.v[1] = (-82.3000031f);
         sp18.v[2] = 0.0f;

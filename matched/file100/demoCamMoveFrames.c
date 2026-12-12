@@ -25,7 +25,7 @@ extern s32 demoFrameTimerGet(s32, s32);
 
 s32 demoCamMoveFrames(u32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
     f32 t;
-#define G ((struct demoCamMoveFrames_StructG *)&D_801BBBF0)
+#define G ((struct demoCamMoveFrames_StructG *)&gGameWork)
     if (demoFrameTimerElapsed(0, 0x20FC, arg0) != 0) {
         t = (f32)(u32)(demoFrameTimerGet(0, 0x20FC) - arg0) / (f32)(arg1 - arg0);
         G->unkE8->unk2C->unk30 = (arg5 - arg2) * t + arg2;

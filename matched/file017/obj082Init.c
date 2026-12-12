@@ -7,7 +7,7 @@ extern f32 D_8025DDA8;
 extern void obj082Init2();
 extern void obj082CamLine214();
 
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 void obj082Init(void *arg0, s32 arg1) {
     D_8025DDA0 = 0.0f;
     D_8025DDA4 = (-2382.0f);
@@ -23,7 +23,7 @@ void obj082Init(void *arg0, s32 arg1) {
     obj082CreateChild(155.0f, 95.0f, -80.0f);
     obj082CreateChild(195.0f, 95.0f, -40.0f);
     obj082CreateChild(234.0f, 95.0f, 0.0f);
-    if (func_80133A24(0x13D) == 0) {
+    if (evtFlagTest(0x13D) == 0) {
         gobjSetMidProc(arg0, obj082Init2);
         return;
     }

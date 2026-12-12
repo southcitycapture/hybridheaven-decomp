@@ -8,9 +8,9 @@
 #define gobjSetMidProc gobjSetMidProc__obj052Init
 #define dobjCreate dobjCreate__obj052Init
 #define gobjCollectDobjs gobjCollectDobjs__obj052Init
-#define func_8012C784 func_8012C784__obj052Init
-#define func_8012C89C func_8012C89C__obj052Init
-#define func_801302CC func_801302CC__obj052Init
+#define objSetDobjOwnKindModel objSetDobjOwnKindModel__obj052Init
+#define objSetDobjKindModel objSetDobjKindModel__obj052Init
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__obj052Init
 #define obj052Main obj052Main__obj052Init
 typedef struct T_D_8016379C { /* size >= 0x10 */
     /* 0x000 */ s32 unk0; /* 1 use */
@@ -35,7 +35,7 @@ typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fiel
 extern struct T_bootSoundInit_a0 *D_801BBCCC;
 extern s32 gMapMarkers;
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
-extern s32 func_801302CC();
+extern s32 gfxIsHiResVariant1();
 void obj052Main(s32 arg0, s32 arg1);
 
 
@@ -69,8 +69,8 @@ typedef struct obj052Init_StructA {
 } obj052Init_StructA;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern void func_8012C784(s32, s32, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjOwnKindModel(s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
 
 #undef D_8017B3E0
@@ -81,9 +81,9 @@ extern s32 D_8017B3E0;
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8012C784
-#undef func_8012C89C
-#undef func_801302CC
+#undef objSetDobjOwnKindModel
+#undef objSetDobjKindModel
+#undef gfxIsHiResVariant1
 #undef obj052Main
 #define D_8017B3E0 D_8017B3E0__obj052Init_3411d235
 #define D_8017E484 D_8017E484__obj052Init_3411d235
@@ -96,9 +96,9 @@ extern s32 D_8017B3E0;
 #define gobjSetMidProc gobjSetMidProc__obj052Init_3411d235
 #define dobjCreate dobjCreate__obj052Init_3411d235
 #define gobjCollectDobjs gobjCollectDobjs__obj052Init_3411d235
-#define func_8012C784 func_8012C784__obj052Init_3411d235
-#define func_8012C89C func_8012C89C__obj052Init_3411d235
-#define func_801302CC func_801302CC__obj052Init_3411d235
+#define objSetDobjOwnKindModel objSetDobjOwnKindModel__obj052Init_3411d235
+#define objSetDobjKindModel objSetDobjKindModel__obj052Init_3411d235
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__obj052Init_3411d235
 #define obj052Init_StructA obj052Init_StructA__obj052Init_3411d235
 #define obj052Init_StructB obj052Init_StructB__obj052Init_3411d235
 #define obj052Main obj052Main__obj052Init_3411d235
@@ -126,7 +126,7 @@ typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fiel
 extern struct T_bootSoundInit_a0 *D_801BBCCC;
 extern s32 gMapMarkers;
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
-extern s32 func_801302CC();
+extern s32 gfxIsHiResVariant1();
 void obj052Main(s32 arg0, s32 arg1);
 
 
@@ -160,8 +160,8 @@ typedef struct obj052Init_StructA {
 } obj052Init_StructA;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern void func_8012C784(s32, s32, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjOwnKindModel(s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
 
 void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
@@ -184,7 +184,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         arg1[0]->unk30->unk49 = 0xFF;
         arg1[0]->unk30->unk4A = 0;
         arg1[0]->unk30->unk4B = 0x40;
-        if (func_801302CC() == 0) {
+        if (gfxIsHiResVariant1() == 0) {
             arg1[0]->unk30->unk18 = 0.1f;
             arg1[0]->unk30->unk1C = 1.0f;
             arg1[0]->unk30->unk20 = 0.1f;
@@ -193,7 +193,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
             arg1[0]->unk30->unk1C = 1.0f;
             arg1[0]->unk30->unk20 = 0.075f;
         }
-        func_8012C784(arg0, 0, 0);
+        objSetDobjOwnKindModel(arg0, 0, 0);
         arg1[1]->unk22 = 0;
         arg1[1]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg1[1]->unk30->unk24 |= 0x100;
@@ -210,7 +210,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         arg1[1]->unk30->unk18 = 0.3f;
         arg1[1]->unk30->unk1C = 0.3f;
         arg1[1]->unk30->unk20 = 0.3f;
-        func_8012C89C(arg0, 1, 0x3F2, 0);
+        objSetDobjKindModel(arg0, 1, 0x3F2, 0);
         for (i = 0; i < 3; i++) {
             arg1[i + 2]->unk22 = 0;
             arg1[i + 2]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
@@ -228,7 +228,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
             arg1[i + 2]->unk30->unk18 = 0.3f;
             arg1[i + 2]->unk30->unk1C = 0.3f;
             arg1[i + 2]->unk30->unk20 = 0.3f;
-            func_8012C89C(arg0, i + 2, 0x3F3, 0);
+            objSetDobjKindModel(arg0, i + 2, 0x3F3, 0);
         }
         gobjSetMidProc(arg0, (void (*)(void))obj052Main);
     }
@@ -244,9 +244,9 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8012C784
-#undef func_8012C89C
-#undef func_801302CC
+#undef objSetDobjOwnKindModel
+#undef objSetDobjKindModel
+#undef gfxIsHiResVariant1
 #undef obj052Init_StructA
 #undef obj052Init_StructB
 #undef obj052Main
@@ -258,9 +258,9 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #define gobjSetMidProc gobjSetMidProc__obj052Init
 #define dobjCreate dobjCreate__obj052Init
 #define gobjCollectDobjs gobjCollectDobjs__obj052Init
-#define func_8012C784 func_8012C784__obj052Init
-#define func_8012C89C func_8012C89C__obj052Init
-#define func_801302CC func_801302CC__obj052Init
+#define objSetDobjOwnKindModel objSetDobjOwnKindModel__obj052Init
+#define objSetDobjKindModel objSetDobjKindModel__obj052Init
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__obj052Init
 #define obj052Main obj052Main__obj052Init
 #undef D_8017B3E0
 #undef D_8017E484
@@ -270,9 +270,9 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8012C784
-#undef func_8012C89C
-#undef func_801302CC
+#undef objSetDobjOwnKindModel
+#undef objSetDobjKindModel
+#undef gfxIsHiResVariant1
 #undef obj052Main
 
 
@@ -307,11 +307,11 @@ struct obj052Main_StructD {
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 void mapViewStart(s32 arg0, s32 arg1);
 extern s32 mainIsHiRes();
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
 extern s32 camera_create(u16);
-extern s32 func_801302CC();
-extern struct obj052Main_StructD D_801BBBF0;
+extern s32 gfxIsHiResVariant1();
+extern struct obj052Main_StructD gGameWork;
 extern f32 D_801BEB40;
 extern f32 D_801BEB44;
 extern f32 D_801BEB48;
@@ -326,32 +326,32 @@ void obj052Main(s32 arg0, s32 arg1) {
     D_801BEB4E = 0;
     camera_create(0x20);
     if (mainIsHiRes() == 0) {
-        D_801BBBF0.p26C->p2C->x0 = 0xC5;
-        D_801BBBF0.p26C->p2C->x2 = 0x8F;
-        D_801BBBF0.p26C->p2C->x4 = 0x115;
-        D_801BBBF0.p26C->p2C->x6 = 0xDF;
-    } else if (func_801302CC() == 0) {
-        D_801BBBF0.p26C->p2C->x0 = 0x18A;
-        D_801BBBF0.p26C->p2C->x2 = 0x11E;
-        D_801BBBF0.p26C->p2C->x4 = 0x22A;
-        D_801BBBF0.p26C->p2C->x6 = 0x1BE;
+        gGameWork.p26C->p2C->x0 = 0xC5;
+        gGameWork.p26C->p2C->x2 = 0x8F;
+        gGameWork.p26C->p2C->x4 = 0x115;
+        gGameWork.p26C->p2C->x6 = 0xDF;
+    } else if (gfxIsHiResVariant1() == 0) {
+        gGameWork.p26C->p2C->x0 = 0x18A;
+        gGameWork.p26C->p2C->x2 = 0x11E;
+        gGameWork.p26C->p2C->x4 = 0x22A;
+        gGameWork.p26C->p2C->x6 = 0x1BE;
     } else {
-        D_801BBBF0.p26C->p2C->x0 = 0x1E2;
-        D_801BBBF0.p26C->p2C->x2 = 0x110;
-        D_801BBBF0.p26C->p2C->x4 = 0x25A;
-        D_801BBBF0.p26C->p2C->x6 = 0x188;
+        gGameWork.p26C->p2C->x0 = 0x1E2;
+        gGameWork.p26C->p2C->x2 = 0x110;
+        gGameWork.p26C->p2C->x4 = 0x25A;
+        gGameWork.p26C->p2C->x6 = 0x188;
     }
-    D_801BBBF0.p26C->p2C->f28 = 10.0f;
-    D_801BBBF0.p26C->p2C->f2C = 20.0f;
-    D_801BBBF0.p26C->p2C->f50 = 0.0f;
-    D_801BBBF0.p26C->p2C->f34 = -1.0f;
-    D_801BBBF0.p26C->p2C->f38 = -100.0f;
-    D_801BBBF0.p26C->p2C->f3C = 0.0f;
-    D_801BBBF0.p26C->p2C->f40 = 0.0f;
-    D_801BBBF0.p26C->p2C->f44 = 0.0f;
-    D_801BBBF0.p26C->p2C->f48 = 0.0f;
-    D_801BBBF0.p26C->p2C->f4C = func_8001EAD0(-0x800);
-    D_801BBBF0.p26C->p2C->f54 = func_8001EB64(-0x800);
+    gGameWork.p26C->p2C->f28 = 10.0f;
+    gGameWork.p26C->p2C->f2C = 20.0f;
+    gGameWork.p26C->p2C->f50 = 0.0f;
+    gGameWork.p26C->p2C->f34 = -1.0f;
+    gGameWork.p26C->p2C->f38 = -100.0f;
+    gGameWork.p26C->p2C->f3C = 0.0f;
+    gGameWork.p26C->p2C->f40 = 0.0f;
+    gGameWork.p26C->p2C->f44 = 0.0f;
+    gGameWork.p26C->p2C->f48 = 0.0f;
+    gGameWork.p26C->p2C->f4C = mathSinTbl13(-0x800);
+    gGameWork.p26C->p2C->f54 = mathCosTbl13(-0x800);
     gobjSetMidProc(arg0, (void (*)(void))mapViewStart);
 }
 
@@ -365,12 +365,12 @@ void mapViewStart(s32 arg0, s32 arg1) {
 
 #define gMapRoomOffsets gMapRoomOffsets__mapViewUpdate
 #define gMapViewParams gMapViewParams__mapViewUpdate
-#define D_801BBBF0 D_801BBBF0__mapViewUpdate
+#define gGameWork gGameWork__mapViewUpdate
 #define gMapMarkers gMapMarkers__mapViewUpdate
 #define gobjIsPaused gobjIsPaused__mapViewUpdate
 #define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate
 #define camGetViewAngles camGetViewAngles__mapViewUpdate
-#define func_80126944 func_80126944__mapViewUpdate
+#define battleIsActive battleIsActive__mapViewUpdate
 #define obj052Main_StructB obj052Main_StructB__mapViewUpdate
 #define obj052Main_StructC obj052Main_StructC__mapViewUpdate
 #define obj052Main_StructD obj052Main_StructD__mapViewUpdate
@@ -401,7 +401,7 @@ struct obj052Main_StructD {
     u8 pad[0x26C];
     struct obj052Main_StructC *p26C;
 };
-extern struct obj052Main_StructD D_801BBBF0;
+extern struct obj052Main_StructD gGameWork;
 extern s32 gMapMarkers;
 
 
@@ -441,40 +441,40 @@ struct mapViewUpdate_P {
     s16 x;
     s16 y;
 };
-extern s32 func_80126944();
+extern s32 battleIsActive();
 extern s32 gobjIsPaused();
 extern s32 roomGetAreaRoomCode();
 extern void camGetViewAngles(s16 *, s16 *);
 extern Vec3s gMapRoomOffsets[][10];
 extern struct mapViewUpdate_P gMapViewParams[];
 
-#define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
+#define G(T, off) (*(T *)((u8 *)&gGameWork + (off)))
 #define E0 G(struct mapViewUpdate_E *, 0xE0)
 #define OBJ(i) arg1[i]
-#define CAM D_801BBBF0.p26C->p2C
+#define CAM gGameWork.p26C->p2C
 
 #undef CAM
 #undef gMapRoomOffsets
 #undef gMapViewParams
-#undef D_801BBBF0
+#undef gGameWork
 #undef gMapMarkers
 #undef E0
 #undef G
 #undef gobjIsPaused
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
-#undef func_80126944
+#undef battleIsActive
 #undef obj052Main_StructB
 #undef obj052Main_StructC
 #undef obj052Main_StructD
 #define gMapRoomOffsets gMapRoomOffsets__mapViewUpdate_196d7d51
 #define gMapViewParams gMapViewParams__mapViewUpdate_196d7d51
-#define D_801BBBF0 D_801BBBF0__mapViewUpdate_196d7d51
+#define gGameWork gGameWork__mapViewUpdate_196d7d51
 #define gMapMarkers gMapMarkers__mapViewUpdate_196d7d51
 #define gobjIsPaused gobjIsPaused__mapViewUpdate_196d7d51
 #define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate_196d7d51
 #define camGetViewAngles camGetViewAngles__mapViewUpdate_196d7d51
-#define func_80126944 func_80126944__mapViewUpdate_196d7d51
+#define battleIsActive battleIsActive__mapViewUpdate_196d7d51
 #define obj052Main_StructB obj052Main_StructB__mapViewUpdate_196d7d51
 #define obj052Main_StructC obj052Main_StructC__mapViewUpdate_196d7d51
 #define obj052Main_StructD obj052Main_StructD__mapViewUpdate_196d7d51
@@ -505,7 +505,7 @@ struct obj052Main_StructD {
     u8 pad[0x26C];
     struct obj052Main_StructC *p26C;
 };
-extern struct obj052Main_StructD D_801BBBF0;
+extern struct obj052Main_StructD gGameWork;
 extern s32 gMapMarkers;
 
 
@@ -545,16 +545,16 @@ struct mapViewUpdate_StructPair {
     s16 x;
     s16 y;
 };
-extern s32 func_80126944();
+extern s32 battleIsActive();
 extern s32 gobjIsPaused();
 extern s16 roomGetAreaRoomCode(void);
 extern void camGetViewAngles(s16 *, s16 *);
 extern Vec3s gMapRoomOffsets[][10];
 extern struct mapViewUpdate_StructPair gMapViewParams[];
 
-#define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
+#define G(T, off) (*(T *)((u8 *)&gGameWork + (off)))
 #define E0 G(struct mapViewUpdate_StructEntity *, 0xE0)
-#define CAM D_801BBBF0.p26C->p2C
+#define CAM gGameWork.p26C->p2C
 
 void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     s32 i;
@@ -568,7 +568,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     for (i = 0; i < 3; i++) {
         arg1[i + 2]->f22 = 0;
     }
-    if (func_80126944() != 0 || gobjIsPaused() != 0) {
+    if (battleIsActive() != 0 || gobjIsPaused() != 0) {
         return;
     }
     if (G(u16, 0xEF0) & 0x40) {
@@ -596,7 +596,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     G(u8, 0x39E) = 1;
     arg1[0]->f22 = 1;
     arg1[1]->f22 = 1;
-    if (func_801302CC() == 0) {
+    if (gfxIsHiResVariant1() == 0) {
         D_801BEB40 = (E0->p2C->f4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1;
         if (G(struct mapViewUpdate_StructHeight *, 0xDC)->f44 == 0.0f) {
             D_801BEB44 = E0->p2C->f8 + gMapRoomOffsets[room - 1][sub - 1].y;
@@ -616,34 +616,34 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     } else {
         camGetViewAngles(&D_801BEB4E, &otherAngle);
     }
-    if (func_801302CC() == 0) {
-        arg1[0]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+    if (gfxIsHiResVariant1() == 0) {
+        arg1[0]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
         arg1[0]->p30->f8 = 0.0f;
-        arg1[0]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f;
-        arg1[1]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB40;
+        arg1[0]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+        arg1[1]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB40;
         arg1[1]->p30->f8 = D_801BEB44;
-        arg1[1]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB48;
+        arg1[1]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB48;
         arg1[1]->p30->s12 = D_801BEB4C;
     } else {
-        arg1[0]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+        arg1[0]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
         arg1[0]->p30->f8 = 0.0f;
-        arg1[0]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f;
-        arg1[1]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB40;
+        arg1[0]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+        arg1[1]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB40;
         arg1[1]->p30->f8 = D_801BEB44;
-        arg1[1]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB48;
+        arg1[1]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB48;
         arg1[1]->p30->s12 = D_801BEB4C;
     }
     for (i = 0; i != 3; i++) {
         if (((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].a != 0) {
             arg1[i + 2]->f22 = 1;
-            if (func_801302CC() == 0) {
-                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1 + func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+            if (gfxIsHiResVariant1() == 0) {
+                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1 + mathCosTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
                 arg1[i + 2]->p30->f8 = *((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p8 + gMapRoomOffsets[room - 1][sub - 1].y;
-                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.1 + func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.1 + mathSinTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
             } else {
-                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.075 + func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.075 + mathCosTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
                 arg1[i + 2]->p30->f8 = *((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p8 + gMapRoomOffsets[room - 1][sub - 1].y;
-                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.075 + func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.075 + mathSinTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
             }
         }
     }
@@ -655,8 +655,8 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     CAM->f40 = D_801BEB40;
     CAM->f44 = D_801BEB44;
     CAM->f48 = D_801BEB48;
-    CAM->f4C = func_8001EAD0((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
-    CAM->f54 = func_8001EB64((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
+    CAM->f4C = mathSinTbl13((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
+    CAM->f54 = mathCosTbl13((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
     if (room == 4 && sub == 6) {
         CAM->f28 = 50.0f;
         CAM->f2C = 150.0f;
@@ -671,26 +671,26 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
 #undef CAM
 #undef gMapRoomOffsets
 #undef gMapViewParams
-#undef D_801BBBF0
+#undef gGameWork
 #undef gMapMarkers
 #undef gobjIsPaused
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
-#undef func_80126944
+#undef battleIsActive
 #undef obj052Main_StructB
 #undef obj052Main_StructC
 #undef obj052Main_StructD
-#define CAM D_801BBBF0.p26C->p2C
+#define CAM gGameWork.p26C->p2C
 #define gMapRoomOffsets gMapRoomOffsets__mapViewUpdate
 #define gMapViewParams gMapViewParams__mapViewUpdate
-#define D_801BBBF0 D_801BBBF0__mapViewUpdate
+#define gGameWork gGameWork__mapViewUpdate
 #define gMapMarkers gMapMarkers__mapViewUpdate
 #define E0 G(struct mapViewUpdate_E *, 0xE0)
-#define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
+#define G(T, off) (*(T *)((u8 *)&gGameWork + (off)))
 #define gobjIsPaused gobjIsPaused__mapViewUpdate
 #define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate
 #define camGetViewAngles camGetViewAngles__mapViewUpdate
-#define func_80126944 func_80126944__mapViewUpdate
+#define battleIsActive battleIsActive__mapViewUpdate
 #define obj052Main_StructB obj052Main_StructB__mapViewUpdate
 #define obj052Main_StructC obj052Main_StructC__mapViewUpdate
 #define obj052Main_StructD obj052Main_StructD__mapViewUpdate
@@ -700,12 +700,12 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
 #undef CAM
 #undef gMapRoomOffsets
 #undef gMapViewParams
-#undef D_801BBBF0
+#undef gGameWork
 #undef gMapMarkers
 #undef gobjIsPaused
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
-#undef func_80126944
+#undef battleIsActive
 #undef obj052Main_StructB
 #undef obj052Main_StructC
 #undef obj052Main_StructD
@@ -714,23 +714,23 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
 extern s32 gMapMarkers;
 extern s32 gPakDir1;
 
-struct func_8013E570_Struct {
+struct mapViewAddMarker_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-s32 func_8013E570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+s32 mapViewAddMarker(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  struct func_8013E570_Struct *var_v1;
-  struct func_8013E570_Struct *var_v2;
- var_v1 = (struct func_8013E570_Struct *) (&gMapMarkers); var_v2 = (struct func_8013E570_Struct *) (&gPakDir1); while (1) { if (var_v1->unk0 == 0) { var_v1->unkC = arg4;
+  struct mapViewAddMarker_Struct *var_v1;
+  struct mapViewAddMarker_Struct *var_v2;
+ var_v1 = (struct mapViewAddMarker_Struct *) (&gMapMarkers); var_v2 = (struct mapViewAddMarker_Struct *) (&gPakDir1); while (1) { if (var_v1->unk0 == 0) { var_v1->unkC = arg4;
       var_v1->unk0 = arg0;
       var_v1->unk4 = arg2;
       var_v1->unk8 = arg3;
       return 1;
-      var_v1 = (struct func_8013E570_Struct *) (&gMapMarkers);
+      var_v1 = (struct mapViewAddMarker_Struct *) (&gMapMarkers);
     }
     var_v1++;
     if (var_v1 == var_v2)
@@ -742,9 +742,9 @@ s32 func_8013E570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 }
 
 
-s32 func_8013E5C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 mapViewRemoveMarker(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
-    struct func_8013E570_Struct *arr = (struct func_8013E570_Struct *)&gMapMarkers;
+    struct mapViewAddMarker_Struct *arr = (struct mapViewAddMarker_Struct *)&gMapMarkers;
 
     for (i = 0; i < 3; i++) {
         if (arg0 == arr[i].unk0) {

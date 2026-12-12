@@ -57,13 +57,13 @@ typedef struct pauseMenuOpen_Struct {
     s32 unk0[5];
 } pauseMenuOpen_Struct;
 
-extern s32 func_8012C4D0(s32, pauseMenuOpen_Struct, s32);
+extern s32 objCreate(s32, pauseMenuOpen_Struct, s32);
 extern s32 gPauseHolder;
 extern pauseMenuOpen_Struct gPauseHolderDesc;
 
 s32 pauseMenuOpen(void) {
     if (gPauseHolder == 0) {
-        gPauseHolder = func_8012C4D0(0, gPauseHolderDesc, 3);
+        gPauseHolder = objCreate(0, gPauseHolderDesc, 3);
         if (gPauseHolder != 0) {
             return 1;
         }
@@ -234,7 +234,7 @@ void pauseStatusDrawPage(void *a0, void *a1) {
 #undef pauseDrawNumber
 
 
-extern s32 D_8008DA88[];
+extern s32 gProcDobjs[];
 
 s32 pauseTechCursorCreate(s32 arg0, s16 arg1, s16 arg2) {
     s8 sp3F;
@@ -243,7 +243,7 @@ s32 pauseTechCursorCreate(s32 arg0, s16 arg1, s16 arg2) {
     sp3E = gobjCollectDobjs();
     dobjCreateSprite(arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
     gobjSetLastDobjColors(arg0, 0x10, 0x11);
-    return D_8008DA88[sp3E];
+    return gProcDobjs[sp3E];
 }
 
 
@@ -260,7 +260,7 @@ s32 pauseTechLabelCreate(pauseTechLabelCreate_Arg0 *arg0, s16 arg1, s16 arg2) {
     sp3E = gobjCollectDobjs();
     dobjCreateSprite((s32) arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[arg0->unk97]);
     gobjSetLastDobjColors((s32) arg0, 1, 0);
-    return D_8008DA88[sp3E];
+    return gProcDobjs[sp3E];
 }
 
 #define pauseTechCursorCreate pauseTechCursorCreate__pauseTechSlide
@@ -373,7 +373,7 @@ struct pauseComboHighlight_Obj {
     s8 unk97;
 };
 
-extern s32 func_8001B204(s32, s32, s16, void *, ...);
+extern s32 msgPrintf(s32, s32, s16, void *, ...);
 extern s32 gPauseComboNames[];
 extern u8 D_803899D0[];
 extern u8 D_803899D8[];
@@ -392,10 +392,10 @@ void pauseComboHighlight(struct pauseComboHighlight_Obj *arg0) {
         temp_s1 = var_s3->unk30;
         if (var_s0 == arg0->unk97) {
             dobjSetPaletteColors(var_s2, 0x10, 0x11);
-            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, gPauseComboNames[var_s0]);
+            msgPrintf((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, gPauseComboNames[var_s0]);
         } else {
             dobjSetPaletteColors(var_s2, 2, 0);
-            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, gPauseComboNames[var_s0]);
+            msgPrintf((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, gPauseComboNames[var_s0]);
         }
         var_s2 = var_s2->unk10;
         var_s3 = var_s3->unk10;
@@ -517,7 +517,7 @@ void pauseComboDrawPreset(pauseComboDrawPreset_Struct *arg0, pauseComboDrawPrese
     dobjCreateFillRect(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
     for (j = 0; arg0->unk91 > j; j++) {
         temp_s1 = j * 0x1A + 0x3C;
-        func_8001B204((u8)(j + 4), 0x7D0, temp_s1 + 0x13, D_803899EC, 0xFF, 0, battleComboTechName(arg0->unk91, arg0->unk97, j));
+        msgPrintf((u8)(j + 4), 0x7D0, temp_s1 + 0x13, D_803899EC, 0xFF, 0, battleComboTechName(arg0->unk91, arg0->unk97, j));
         dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x9C, temp_s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
         gobjSetLastDobjColors((s32)arg0, 0x19, 0xD);
     }
@@ -536,7 +536,7 @@ void pauseComboDrawCustom(void *arg0, s32 arg1) {
     dobjCreateFillRect(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
     for (i = 0; i < 5; i++) {
         s1 = i * 0x1A + 0x3C;
-        func_8001B204((u8)(i + 4), 0x7D0, s1 + 0x13, D_803899F4, 0xFF, 0, battleComboTechName(5, ((pauseComboDrawPreset_Struct *)arg0)->unk97, i));
+        msgPrintf((u8)(i + 4), 0x7D0, s1 + 0x13, D_803899F4, 0xFF, 0, battleComboTechName(5, ((pauseComboDrawPreset_Struct *)arg0)->unk97, i));
         dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x9C, s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
         gobjSetLastDobjColors((s32)arg0, 0x19, 0xD);
         if (battleComboTechName(5, ((pauseComboDrawPreset_Struct *)arg0)->unk97, i + 1) == 0) break;
@@ -739,14 +739,14 @@ void pauseOptionsDrawText(void *arg) {
         if (s1 == arg0->unk96) v = 0xFF; else v = 0x6E;
         p = gPauseOptionTexts[s4];
         y = s1 * 0x14 + 0x46;
-        func_8001B204(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
+        msgPrintf(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
         if (s1 == arg0->unk96) {
             v = D_8038A950[s4];
             if (v == 2) s6 = 0xFF;
             if (v == 1) s5 = 0xFF;
         }
-        func_8001B204(s0++ & 0xFF, 0x49C, y, D_80389A14, s5, 0, p[1]);
-        func_8001B204(s0++ & 0xFF, 0x4E2, y, D_80389A1C, s6, 0, p[2]);
+        msgPrintf(s0++ & 0xFF, 0x49C, y, D_80389A14, s5, 0, p[1]);
+        msgPrintf(s0++ & 0xFF, 0x4E2, y, D_80389A1C, s6, 0, p[2]);
         s1 = ++s4;
     } while (s4 < 6);
 }
@@ -939,7 +939,7 @@ void pauseOptionsRead(void) {
 extern s32 D_8038A9A0;
 extern void *D_8038A9A8;
 extern void gobjSetMidProc(void *a0, void (*a1)());
-extern s32 func_80126A0C(void *a0, s32 a1, s32 a2);
+extern s32 fileLoadThrottled(void *a0, s32 a1, s32 a2);
 void pauseStatusDrawCounters(s32 arg0, s32 arg1);
 void pauseStatusDrawPage(void *a0, void *a1);
 struct pauseStatusMain_Sub {
@@ -1012,7 +1012,7 @@ void pauseStatusInit(pauseStatusInit_A *arg0, pauseStatusInit_T **arg1) {
     sp6C = D_80388D4C;
     sp64 = D_80388D54;
     sp5C = D_80388D5C;
-    if (func_80126A0C(arg0, 0x122, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x122, 0) != 0) {
         for (i = 0; i < 6; i++) {
 
             dobjCreateSprite((s32)arg0, &spE6, 0x26, sp98.e[i].v[4], sp98.e[i].v[5] + 0x14, 0x30, 0x1A, 0, 0, 0xFF, 0x21D, 0);
@@ -1091,7 +1091,7 @@ struct pauseStatusMain_Obj {
     u8 pad95[0xF];
     struct pauseStatusMain_Sub *unkA4;
 };
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void itemMenuShowPageTabs(void *, s32, s32);
 extern void pauseStatusDrawPage(void *, void *);
 extern void pauseMenuBuild();
@@ -1118,7 +1118,7 @@ void pauseStatusMain(struct pauseStatusMain_Obj *arg0, u8 *arg1) {
     }
     arg0->unk91 = arg0->unk91 % 4;
     if (old != arg0->unk91) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     itemMenuShowPageTabs(arg0, D_8038A9A0, 4);
     dobjPulseColors(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);
@@ -1149,7 +1149,7 @@ extern s32 pauseTechCategoryMain;
 
 
 void pauseTechInit(void *arg0, s32 arg1) {
-    if (func_80126A0C(arg0, 0x123, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x123, 0) != 0) {
         pauseTechCategoryInit(arg0, arg1);
         gobjSetMidProc(arg0, (void (*)())&pauseTechCategoryMain);
     }
@@ -1244,7 +1244,7 @@ void pauseTechCategoryMain(pauseTechCategoryMain_Obj *arg0, s32 arg1) {
             var_s2 = ((s32 *)var_s2)[4];
         }
         arg0->unk3C = 0;
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, (void (*)())pauseTechChosen);
         return;
     }
@@ -1260,7 +1260,7 @@ void pauseTechCategoryMain(pauseTechCategoryMain_Obj *arg0, s32 arg1) {
     }
 block_17:
     if (var_s0 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     arg0->unk97 = arg0->unk97 + var_s0;
     pauseTechHighlight((pauseTechHighlight_Struct *)arg0);
@@ -1385,7 +1385,7 @@ void pauseTechListMain(pauseTechListMain_Struct *arg0, s32 arg1) {
         var_v0 = arg0->unk96;
     }
     if (temp_a2 != var_v0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         pauseTechDrawList(arg0);
     }
     pauseTechScrollArrows((struct pauseTechScrollArrows_Struct *)arg0);
@@ -1485,16 +1485,16 @@ void pauseComboSelect(struct pauseComboSelect_Obj *arg0, s32 arg1) {
         dobjListDestroy(D_8038A9B0);
         msgClearLinesFrom(2);
         D_8038A9B8 = (void *)pauseTechCursorCreate((s32)arg0, 0x78, 0x28);
-        func_8001B204(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, gPauseComboNames[arg0->unk97]);
+        msgPrintf(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, gPauseComboNames[arg0->unk97]);
         if (arg0->unk97 < 2) {
             arg0->unk91 = 2;
             pauseComboDrawPreset(arg0, arg1);
-            func_80020744(0x104);
+            sndPlay2(0x104);
             gobjSetMidProc(arg0, pauseComboShowPreset);
             return;
         }
         pauseComboDrawCustom(arg0, arg1);
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, pauseComboShowCustom);
         return;
     }
@@ -1513,7 +1513,7 @@ void pauseComboSelect(struct pauseComboSelect_Obj *arg0, s32 arg1) {
     }
 end:
     if (sp != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     arg0->unk97 = arg0->unk97 + sp;
     pauseComboHighlight((void *)arg0);
@@ -1544,7 +1544,7 @@ void pauseComboShowPreset(struct pauseComboShowPreset_Obj *arg0, s32 arg1) {
         var_a2 = 1;
     }
     if (var_a2 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         arg0->unk91 = arg0->unk91 + var_a2;
         msgClearLinesFrom(3);
         dobjListDestroy((s32)D_8038A9C0);
@@ -1639,7 +1639,7 @@ void pauseOptionsInit(u8 *arg0, s32 *arg1)
     s32 j;
 extern u8 gobjCollectDobjs();
 
-    if (func_80126A0C(arg0, 0x124, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x124, 0) != 0) {
         sp5D = gobjCollectDobjs(arg0);
         dobjCreateSprite((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
         dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x80, 0x28, 0x40, 0x10, 0, 0, 0xFF, 0x21F, 0);
@@ -1716,17 +1716,17 @@ void pauseOptionsMain(pauseOptionsMain_Obj *arg0, s32 arg1) {
         arg0->unk96++;
     } else if (f & 0x100) {
         if (D_8038A950[arg0->unk96] == 1) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         D_8038A950[arg0->unk96] = 2;
     } else if (f & 0x200) {
         if (D_8038A950[arg0->unk96] == 2) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         D_8038A950[arg0->unk96] = 1;
     }
     if (sp21 != arg0->unk96) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     pauseOptionsDrawMarks(arg0);
     pauseOptionsDrawText(arg0);

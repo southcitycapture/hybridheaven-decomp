@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_8008DA88[];
+extern s32 gProcDobjs[];
 extern s32 D_8038CFB0;
 typedef struct battleRobotFragmentInit_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } battleRobotFragmentInit_SB;
 typedef struct battleRobotFragmentInit_SA { u8 pad[0x2C]; battleRobotFragmentInit_SB *unk2C; } battleRobotFragmentInit_SA;
@@ -7,7 +7,7 @@ extern struct battleRobotFragmentInit_SA *D_8038CFB4;
 extern void gobjSetMidProc(void *, s32);
 extern void (*D_803897C0)(void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_80020744();
+extern void sndPlay2();
 typedef struct battleRobotExplodeFlash_StructP {
     u8 pad0[0x90];
     s16 unk90;
@@ -70,7 +70,7 @@ void battleRobotExplodeInit(battleRobotExplodeInit_StructArg *arg0, s32 arg1) {
     for (arg1 = 1; arg1 < arg0->unk94; arg1 = (u8)(arg1 + 1)) {
         if (entries[arg1] >= 0) {
             battleRobotExplodeInit_StructState *state;
-            object = &((battleRobotExplodeInit_StructObject **)D_8008DA88)[arg1];
+            object = &((battleRobotExplodeInit_StructObject **)gProcDobjs)[arg1];
             state = (*object)->state;
             state->flags |= 0x100;
             (*object)->state->callback = (s32)D_80389820 | 0x40000000;
@@ -80,6 +80,6 @@ void battleRobotExplodeInit(battleRobotExplodeInit_StructArg *arg0, s32 arg1) {
             (*object)->state->a = 0xFF;
         }
     }
-    func_80020744(0x138, arg1);
+    sndPlay2(0x138, arg1);
     gobjSetMidProc(arg0, battleRobotExplodeFlash);
 }

@@ -3,7 +3,7 @@ extern s8 D_801E4011;
 extern f32 D_8021AFB4;
 extern f32 D_8021AFBC;
 extern s16 D_8021AFC0;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct playerMoveJumpUp_In {
     u8 pad0[4];
     f32 unk4;
@@ -40,20 +40,20 @@ typedef struct playerMoveJumpForward_G {
     u8 pad8[5];
     s32 unkEFC;
 } playerMoveJumpForward_G;
-#define g ((playerMoveJumpForward_G *)&D_801BBBF0)
+#define g ((playerMoveJumpForward_G *)&gGameWork)
 #define P (g->unkE0->unk2C)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801E4F60(u16 arg0);
+void playerSetFlags(u16 arg0);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -62,7 +62,7 @@ typedef struct playerMoveJog_Arg0 {
     u8 pad2[0x48 - 0x44];
     f32 unk48;
 } playerMoveJog_Arg0;
-s32 func_801F11C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4);
+s32 playerEaseToPoint(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4);
 
 
 typedef struct playerMoveLedgeHang_StructSub {
@@ -110,7 +110,7 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 }
                 break;
             case 3:
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) != 0) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) != 0) {
                     break;
                 }
                 if (g->unkEF0 & 2) {
@@ -130,41 +130,41 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 sub->unk4 = 0;
                 sub->unk6 = 0;
                 arg0->unk2C |= 0x40;
-                func_801E4F60(g->unkEFC | 4 | 8);
+                playerSetFlags(g->unkEFC | 4 | 8);
                 g->unkEF0 &= 0xFEF9;
                 g->unkEF0 |= 0x200;
-                P->unk4 -= func_8001EAD0(P->unk12) * 3.5;
-                P->unkC -= func_8001EB64(P->unk12) * 3.5;
+                P->unk4 -= mathSinTbl13(P->unk12) * 3.5;
+                P->unkC -= mathCosTbl13(P->unk12) * 3.5;
                 break;
             }
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         } else {
-            func_801F11C0(D_8021AFB4, D_8021AFB8, D_8021AFBC, 2.0f, D_8021AFC0);
+            playerEaseToPoint(D_8021AFB4, D_8021AFB8, D_8021AFBC, 2.0f, D_8021AFC0);
         }
         break;
     case 0x0168000E:
-        func_801E4F60(0xD);
+        playerSetFlags(0xD);
         if (arg3 != 0) {
             sub->unk0 = 0x0168000F;
             sub->unk4 = 0;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         }
         break;
     case 0x0168000F:
-        if (func_801C5A1C(func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8 + 22.0, func_8001EB64(P->unk12) * 5.0 + P->unkC, func_8001EAD0(P->unk12) * 5.0 + P->unk4, P->unk8 + 16.0, func_8001EB64(P->unk12) * 5.0 + P->unkC) == 0) {
+        if (func_801C5A1C(mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8 + 22.0, mathCosTbl13(P->unk12) * 5.0 + P->unkC, mathSinTbl13(P->unk12) * 5.0 + P->unk4, P->unk8 + 16.0, mathCosTbl13(P->unk12) * 5.0 + P->unkC) == 0) {
             if (g->unkEF0 & 4) {
                 func_801BF1A0(0xB);
             }
             sub->unk0 = 0x01680050;
             sub->unk4 = 0;
             sub->unk6 = 0;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
             arg0->unk2C |= 0x40;
-            func_801E4F60(g->unkEFC | 4 | 8);
+            playerSetFlags(g->unkEFC | 4 | 8);
             g->unkEF0 &= 0xFEF9;
             g->unkEF0 |= 0x200;
-            P->unk4 -= func_8001EAD0(P->unk12) * 3.5;
-            P->unkC -= func_8001EB64(P->unk12) * 3.5;
+            P->unk4 -= mathSinTbl13(P->unk12) * 3.5;
+            P->unkC -= mathCosTbl13(P->unk12) * 3.5;
         } else if (arg3 != 0) {
             switch (arg4) {
             case 1:
@@ -201,7 +201,7 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 sub->unk4 = 0;
                 break;
             }
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         }
         break;
     case 0x01680010:
@@ -227,7 +227,7 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 }
                 break;
             case 3:
-                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, func_8001EAD0(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, func_8001EB64(P->unk12) * 7.0 + P->unkC) != 0) {
+                if (func_801C5A1C(P->unk4, P->unk8 + 28.0, P->unkC, mathSinTbl13(P->unk12) * 7.0 + P->unk4, P->unk8 + 28.0, mathCosTbl13(P->unk12) * 7.0 + P->unkC) != 0) {
                     break;
                 }
                 if (g->unkEF0 & 2) {
@@ -247,14 +247,14 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
                 sub->unk4 = 0;
                 sub->unk6 = 0;
                 arg0->unk2C |= 0x40;
-                func_801E4F60(g->unkEFC | 4 | 8);
+                playerSetFlags(g->unkEFC | 4 | 8);
                 g->unkEF0 &= 0xFEF9;
                 g->unkEF0 |= 0x200;
-                P->unk4 -= func_8001EAD0(P->unk12) * 3.5;
-                P->unkC -= func_8001EB64(P->unk12) * 3.5;
+                P->unk4 -= mathSinTbl13(P->unk12) * 3.5;
+                P->unkC -= mathCosTbl13(P->unk12) * 3.5;
                 break;
             }
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
         }
         break;
     case 0x01680011:
@@ -268,8 +268,8 @@ void playerMoveLedgeHang(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveLedgeHang
             sub->unk4 = 0;
             sub->unk6 = 0;
             sub->unk8 = 1.0f;
-            func_8013A28C(arg1, *(playerMoveJog_Sub *)sub);
-            func_801E4F60(0xC);
+            humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)sub);
+            playerSetFlags(0xC);
         }
         break;
     }

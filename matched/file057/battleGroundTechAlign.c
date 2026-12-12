@@ -6,7 +6,7 @@ typedef struct battleDownAttackTakeHit_Anim {
     u8 pad6[2];
     f32 speed;
 } battleDownAttackTakeHit_Anim;
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 struct battleGroundTechApproachSide_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -27,14 +27,14 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038CC62;
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern void gobjCollectDobjs(void *);
-extern void func_802237B0(void *, s32);
+extern void battleFighterSetCamFollow(void *, s32);
 s32 battleGroundTechMirrorSide(struct battleGroundTechApproachSide_Obj1 *arg0, s16 arg1);
 s32 battleStepEvadeDirOk(void *arg0);
 s32 battleStepEvadePathClear(void *arg0);
@@ -64,7 +64,7 @@ struct battleGroundTechAlign_StructG {
     u8 pad1[0xEC - 0xE0];
     struct battleGroundTechApproachSide_Obj1 *unkEC;
 };
-#define battleGroundTechAlign_G (*(struct battleGroundTechAlign_StructG *)&D_801BBBF0)
+#define battleGroundTechAlign_G (*(struct battleGroundTechAlign_StructG *)&gGameWork)
 
 typedef struct battleGroundTechAlign_Struct {
     u8 pad0[0x10];
@@ -123,7 +123,7 @@ void battleGroundTechAlign(struct battleGroundTechApproachSide_Obj1 *arg0, struc
     t = s1->unk10 * 128.0f;
     a = ABS(WRAP(t));
     b = o2->unk12;
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     D_8038CC62 = 0;
     if (s1->unk2D8 == 5) {
         b += 0x1000;
@@ -153,7 +153,7 @@ void battleGroundTechAlign(struct battleGroundTechApproachSide_Obj1 *arg0, struc
             s1->unk2DA = 0;
             s2->unk2DB = 1;
             gobjCollectDobjs(sp5C);
-            battleCounterAttackStart(sp5C, D_8008DA88);
+            battleCounterAttackStart(sp5C, gProcDobjs);
             gobjCollectDobjs(arg0);
             gobjSetMidProc((s32)arg0, battleCounterIdleStub);
             return;
@@ -167,7 +167,7 @@ void battleGroundTechAlign(struct battleGroundTechApproachSide_Obj1 *arg0, struc
                     s1->unk2DA = 0;
                     s2->unk2DB = 1;
                     gobjCollectDobjs(sp5C);
-                    battleDownEvadeStart((struct battleDownEvadeStart_StructArg *)sp5C, (s32)D_8008DA88);
+                    battleDownEvadeStart((struct battleDownEvadeStart_StructArg *)sp5C, (s32)gProcDobjs);
                     gobjCollectDobjs(arg0);
                     return;
                 }

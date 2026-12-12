@@ -13,7 +13,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
@@ -30,7 +30,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 
 /* camera move: eye glides from one point to the next, the look-at point stays where it is */
 #define FUNC_801E8D6C_LERP(t, from, to) ((t) * ((to) - (from)) + (from))
-#define FUNC_801E8D6C_CAM ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FUNC_801E8D6C_CAM ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 s32 demo00Cut2Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
     f64 a;
     u64 t;

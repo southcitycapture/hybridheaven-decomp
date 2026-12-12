@@ -4,7 +4,7 @@ extern void battleModeAddHandicap(u8, s8);
 extern void battleModeSetCreature(u8, u16);
 extern void vsStageSelectInit(s32, void *);
 extern s8 D_801CD0C8[];
-extern func_801C659C_Obj *D_801CFD80[];
+extern obj170Init_Obj *D_801CFD80[];
 
 void obj170Main(void *arg0, s32 arg1) {
     u8 i;

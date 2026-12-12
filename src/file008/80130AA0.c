@@ -9,8 +9,8 @@ const u8 D_8018D6A0[0x10] =
 #define mathVecToDirFrame mathVecToDirFrame__decl
 #define mathSinCos mathSinCos__decl
 extern s32 D_801309EC(f32, f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 extern void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2);
 
@@ -24,14 +24,14 @@ void mathRotVecEuler(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *ar
     f32 ox, oy, oz;
 
     angle = arg0;
-    sa = func_8001EAD0(angle);
-    ca = func_8001EB64(angle);
+    sa = mathSinTbl13(angle);
+    ca = mathCosTbl13(angle);
     angle = arg1;
-    sb = func_8001EAD0(angle);
-    cb = func_8001EB64(angle);
+    sb = mathSinTbl13(angle);
+    cb = mathCosTbl13(angle);
     angle = arg2;
-    sc = func_8001EAD0(angle);
-    cc = func_8001EB64(angle);
+    sc = mathSinTbl13(angle);
+    cc = mathCosTbl13(angle);
     sasb = sa * sb;
     ox = cb * cc * *arg3 + (sasb * cc - ca * sc) * *arg4 + (ca * sb * cc + sa * sc) * *arg5;
     oy = cb * sc * *arg3 + (sasb * sc + ca * cc) * *arg4 + (ca * sb * sc - sa * cc) * *arg5;
@@ -51,8 +51,8 @@ void mathRot2D(s16 arg0, f32 *arg1, f32 *arg2) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    sp1C = func_8001EAD0(arg0);
-    temp_fv0 = func_8001EB64(arg0);
+    sp1C = mathSinTbl13(arg0);
+    temp_fv0 = mathCosTbl13(arg0);
     temp_fv1 = *arg1;
     temp_fa0 = *arg2;
     *arg1 = (temp_fv1 * temp_fv0) + (temp_fa0 * -sp1C);
@@ -108,8 +108,8 @@ f32 camProjectView(camProjectView_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f3
     sp38[2] = arg3 - arg0->f38;
     mathVecNormalize(sp44);
     mathVecToDirFrame(sp38, sp2C, sp44);
-    sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
-    r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
+    sp24 = mathCosTbl13((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
+    r = (-sp2C[2] * mathSinTbl13((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
     if (r < 0.0f) {
         return r;
     }

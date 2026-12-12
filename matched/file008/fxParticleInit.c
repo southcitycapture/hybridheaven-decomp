@@ -27,10 +27,10 @@ typedef struct {
     u8 pad0[0x3C]; s16 u3C; u8 pad3E[2]; f32 u40; f32 u44; f32 u48;
     u8 pad4C[0x44]; u8 u90; u8 u91; s16 u92; f32 u94; f32 u98; f32 u9C; f32 uA0; f32 uA4;
     u8 uA8; u8 uA9; u8 uAA; u8 uAB; u8 uAC; u8 uAD; u8 uAE;
-} func_80129FB8_Obj;
+} fxSpawnParticle_Obj;
 
 void gobjDestroy();
-void func_8001F74C();
+void gobjSetPausable();
 
 typedef struct { s32 w0, w4, w8, wC; } fxParticleInit_StructInit;
 typedef struct {
@@ -45,16 +45,16 @@ typedef struct {
 typedef struct {
     u8 pad0[0x30]; fxParticleInit_StructSub *sub;
 } fxParticleInit_StructOuter;
-extern fxParticleInit_StructInit D_80164F40;
+extern fxParticleInit_StructInit gSdataModelDobjDesc;
 extern fxParticleInit_StructTable gParticleTypes[];
 extern s32 dobjCreate(void *, fxParticleInit_StructInit *);
 extern s32 gobjCollectDobjs(void *);
 extern void gobjSetMidProc(void *, void (*)(fxParticleMain_Obj *, fxParticleMain_Outer **));
-extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012D8C8(void *, u32, u16, f32, s32, void *);
-extern void func_8012D918(void *, u16, u16, s32, s32);
+extern void objSetDobjKindModel(void *, s32, u16, u16);
+extern void objTexAnimStart(void *, u32, u16, f32, s32, void *);
+extern void dobjSetSegFromKind(void *, u16, u16, s32, s32);
 
-void fxParticleInit(func_80129FB8_Obj *arg0, fxParticleInit_StructOuter **arg1)
+void fxParticleInit(fxSpawnParticle_Obj *arg0, fxParticleInit_StructOuter **arg1)
 {
     fxParticleInit_StructInit init;
     u8 index;
@@ -62,7 +62,7 @@ void fxParticleInit(func_80129FB8_Obj *arg0, fxParticleInit_StructOuter **arg1)
     fxParticleInit_StructTable *table;
 
     index = arg0->u90;
-    init = D_80164F40;
+    init = gSdataModelDobjDesc;
     table = &gParticleTypes[index];
     init.w4 = table->w10;
     if (dobjCreate(arg0, &init) == 0) {
@@ -83,20 +83,20 @@ void fxParticleInit(func_80129FB8_Obj *arg0, fxParticleInit_StructOuter **arg1)
     (*arg1)->sub->b4C = arg0->uAC;
     (*arg1)->sub->b4D = arg0->uAD;
     (*arg1)->sub->b4E = arg0->uAE;
-    func_8012C89C(arg0, 0, gParticleTypes[index].u2, gParticleTypes[index].u4);
+    objSetDobjKindModel(arg0, 0, gParticleTypes[index].u2, gParticleTypes[index].u4);
     if (gParticleTypes[index].u6 != 0) {
         if (arg0->u91 & 1) {
-            func_8012D8C8(arg0, (s32)gParticleTypes[index].u6, gParticleTypes[index].u8, 1.0f, 1, 0);
+            objTexAnimStart(arg0, (s32)gParticleTypes[index].u6, gParticleTypes[index].u8, 1.0f, 1, 0);
         } else {
-            func_8012D8C8(arg0, (s32)gParticleTypes[index].u6, gParticleTypes[index].u8, 1.0f, 0, 0);
+            objTexAnimStart(arg0, (s32)gParticleTypes[index].u6, gParticleTypes[index].u8, 1.0f, 0, 0);
         }
     }
     temp_a1 = gParticleTypes[index].uA;
     if (temp_a1 != 0) {
-        func_8012D918(arg0, temp_a1, gParticleTypes[index].uC, 0, 0);
+        dobjSetSegFromKind(arg0, temp_a1, gParticleTypes[index].uC, 0, 0);
     }
     (*arg1)->sub->w24 = gParticleTypes[index].w14;
     (*arg1)->sub->w30 = gParticleTypes[index].w18 | 0x40000000;
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     gobjSetMidProc(arg0, fxParticleMain);
 }

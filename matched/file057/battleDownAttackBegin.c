@@ -39,24 +39,24 @@ void battleDownAttackBegin(struct battleGroundTechApproachSide_Obj1 *arg0, s32 a
     struct battleGroundTechApproachSide_Obj3 *sp24;
     battleDownAttackBegin_Rec *rec;
 
-    if (arg0 != D_801BBBF0.unkDC) {
-        sp34 = D_801BBBF0.unkDC;
+    if (arg0 != gGameWork.unkDC) {
+        sp34 = gGameWork.unkDC;
     } else {
-        sp34 = D_801BBBF0.unkEC;
+        sp34 = gGameWork.unkEC;
     }
     t0 = ((battleDownAttackBegin_Struct *)arg0)->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s0 = (battleDownAttackBegin_St *)D_801BC03C;
     } else {
         s0 = (battleDownAttackBegin_St *)D_801BC3D8;
     }
-    if (arg0 != D_801BBBF0.unkDC) {
+    if (arg0 != gGameWork.unkDC) {
         a3 = (battleDownAttackBegin_St *)D_801BC03C;
     } else {
         a3 = (battleDownAttackBegin_St *)D_801BC3D8;
     }
     sp24 = sp34->unk24->unk2C;
-    if (func_80224AC4(arg0, 0) == 0) {
+    if (battleFighterRotateToOpponent(arg0, 0) == 0) {
         if (battleGroundTechMirrorSide(arg0, sp24->unk12) != 0) {
             ((battleDownAttackBegin_Bits *)a3)->b65 = 3;
         } else {
@@ -66,7 +66,7 @@ void battleDownAttackBegin(struct battleGroundTechApproachSide_Obj1 *arg0, s32 a
             s0->unk2DA = 0;
             a3->unk2DB = 1;
             gobjCollectDobjs(sp34);
-            battleCounterAttackStart(sp34, D_8008DA88);
+            battleCounterAttackStart(sp34, gProcDobjs);
             gobjCollectDobjs(arg0);
             gobjSetMidProc((s32)arg0, battleCounterIdleStub);
             return;
@@ -91,7 +91,7 @@ void battleDownAttackBegin(struct battleGroundTechApproachSide_Obj1 *arg0, s32 a
                     s0->unk2DA = 0;
                     a3->unk2DB = 1;
                     gobjCollectDobjs(sp34);
-                    battleDownEvadeStart(sp34, D_8008DA88);
+                    battleDownEvadeStart(sp34, gProcDobjs);
                     gobjCollectDobjs(arg0);
                     return;
                 }

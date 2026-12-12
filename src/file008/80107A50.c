@@ -5,13 +5,13 @@ extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(s32);
 extern void resClearTable(void);
 extern void heapInit(void *, s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 gPakMenuDesc[];
 extern u8 D_8038F800[];
 extern u8 func_801BF1A0[];
 
 void pakMenuInit(s32 arg0, s32 arg1) {
-    func_80020744(1);
+    sndPlay2(1);
     heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
     resClearTable();
     initobj(0x64, 0x12C, 0x190, 0xC8, 0x12C);
@@ -68,12 +68,12 @@ void pakMenuSetup(void *arg0, s32 arg1) {
 #define D_801857F8 D_801857F8__pakMenuMain
 #define gPakMenuDir gPakMenuDir__pakMenuMain
 #define D_801BB812 D_801BB812__pakMenuMain
-#define D_801BBBF0 D_801BBBF0__pakMenuMain
+#define gGameWork gGameWork__pakMenuMain
 #define contPakProbe contPakProbe__pakMenuMain
 #define contPakReadDirectory contPakReadDirectory__pakMenuMain
-#define func_80017990 func_80017990__pakMenuMain
-#define func_8001A804 func_8001A804__pakMenuMain
-#define func_8001B204 func_8001B204__pakMenuMain
+#define msgStartIfIdle msgStartIfIdle__pakMenuMain
+#define winSet winSet__pakMenuMain
+#define msgPrintf msgPrintf__pakMenuMain
 #define pakMenuWaitMessage pakMenuWaitMessage__pakMenuMain
 #define pakMenuExit pakMenuExit__pakMenuMain
 void pakMenuWaitMessage(s32 arg0, s32 arg1);
@@ -83,7 +83,7 @@ void pakMenuExit(s32 arg0, s32 arg1);
 extern u8 D_800892B0[];
 extern u8 gPakMenuDir[];
 extern u8 D_801BB812[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_80163390[];
 extern u8 D_80163004[];
 extern u8 D_801630D0[];
@@ -106,11 +106,11 @@ extern const u8 D_801857F4[];
 extern const u8 D_801857F8[];
 extern s32 contPakProbe(s32);
 extern void contPakReadDirectory(s32, void *);
-extern void func_80017990(void *);
-extern void func_8001A804(u8, u8 *, ...);
-extern s32 func_8001B204(u8, s16, s16, void *, ...);
+extern void msgStartIfIdle(void *);
+extern void winSet(u8, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, void *, ...);
 #define U(x) (*(u8 *)&(x))
-#define CLEAR_ROWS(msg) for (i = 0; i != 16; i++) func_8001B204(i + 4, 0, 0, msg)
+#define CLEAR_ROWS(msg) for (i = 0; i != 16; i++) msgPrintf(i + 4, 0, 0, msg)
 void pakMenuMain(void *arg0, s32 arg1)
 {
     s32 i;
@@ -120,9 +120,9 @@ void pakMenuMain(void *arg0, s32 arg1)
             if (!gPakMenuDir[0x200]) {
                 U(D_801BBAC4) = 1;
                 U(D_801BBAC5) = 1;
-                *(s16 *)(D_801BBBF0 + 0x352) = 0;
-                *(s16 *)(D_801BBBF0 + 0x354) = U(gPakMenuCursor);
-                func_80017990(D_80163390);
+                *(s16 *)(gGameWork + 0x352) = 0;
+                *(s16 *)(gGameWork + 0x354) = U(gPakMenuCursor);
+                msgStartIfIdle(D_80163390);
                 gobjSetMidProc(arg0, pakMenuWaitMessage);
             }
         } else {
@@ -164,55 +164,55 @@ void pakMenuMain(void *arg0, s32 arg1)
         }
         if (U(D_801BBAC4)) {
             U(D_801BBAC4) = 0;
-            func_8001A804(0, D_80185620, 36, 50, 248, 166, 1, 0, 0, 0, 160, 255, 255, 255, 255);
-            func_8001B204(1, 2000, 21, D_80185648, 4);
+            winSet(0, D_80185620, 36, 50, 248, 166, 1, 0, 0, 0, 160, 255, 255, 255, 255);
+            msgPrintf(1, 2000, 21, D_80185648, 4);
             if (!U(gPakMenuOption)) {
-                func_8001B204(2, 56, 35, D_80185674, 4, 6, 0, gPakMenuDir[0x201]);
+                msgPrintf(2, 56, 35, D_80185674, 4, 6, 0, gPakMenuDir[0x201]);
             } else {
-                func_8001B204(2, 56, 35, D_801856B8, 4, 6, 0, gPakMenuDir[0x201]);
+                msgPrintf(2, 56, 35, D_801856B8, 4, 6, 0, gPakMenuDir[0x201]);
             }
             switch (gPakMenuDir[0x200]) {
             case 0:
-                func_8001B204(3, 0, 0, D_801856FC);
+                msgPrintf(3, 0, 0, D_801856FC);
                 for (i = 0; i < 16; i++) {
                     text[2] = 0;
                     text[0] = gPakMenuDir[i * 9 + 0x412];
                     text[1] = gPakMenuDir[i * 9 + 0x413];
                     if (i == U(gPakMenuCursor)) {
-                        func_8001B204(i + 4, 40, i * 10 + 50, D_80185700, 0, i + 1, D_801BB812 + i * 33, text, gPakMenuDir[i + 0x4A2]);
+                        msgPrintf(i + 4, 40, i * 10 + 50, D_80185700, 0, i + 1, D_801BB812 + i * 33, text, gPakMenuDir[i + 0x4A2]);
                     } else {
-                        func_8001B204(i + 4, 40, i * 10 + 50, D_8018571C, 6, i + 1, D_801BB812 + i * 33, text, gPakMenuDir[i + 0x4A2]);
+                        msgPrintf(i + 4, 40, i * 10 + 50, D_8018571C, 6, i + 1, D_801BB812 + i * 33, text, gPakMenuDir[i + 0x4A2]);
                     }
                 }
                 break;
             case 1:
-                func_8001B204(3, 2000, 120, D_80185738, 4);
+                msgPrintf(3, 2000, 120, D_80185738, 4);
                 CLEAR_ROWS(D_8018577C);
                 U(gPakMenuCursor) = 0;
                 break;
             case 3:
-                func_8001B204(3, 0, 0, D_80185780);
+                msgPrintf(3, 0, 0, D_80185780);
                 CLEAR_ROWS(D_80185784);
                 U(gPakMenuCursor) = 0;
-                func_80017990(D_80163004);
+                msgStartIfIdle(D_80163004);
                 gobjSetMidProc(arg0, pakMenuWaitMessage);
                 break;
             case 7:
-                func_8001B204(3, 2000, 120, D_80185788, 4);
+                msgPrintf(3, 2000, 120, D_80185788, 4);
                 CLEAR_ROWS(D_801857BC);
                 U(gPakMenuCursor) = 0;
                 break;
             case 15:
-                func_8001B204(3, 2000, 120, D_801857C0, 4);
+                msgPrintf(3, 2000, 120, D_801857C0, 4);
                 CLEAR_ROWS(D_801857F0);
                 U(gPakMenuCursor) = 0;
                 break;
             case 4:
             case 5:
-                func_8001B204(3, 0, 0, D_801857F4);
+                msgPrintf(3, 0, 0, D_801857F4);
                 CLEAR_ROWS(D_801857F8);
                 U(gPakMenuCursor) = 0;
-                func_80017990(D_801630D0);
+                msgStartIfIdle(D_801630D0);
                 gobjSetMidProc(arg0, pakMenuWaitMessage);
                 break;
             }
@@ -245,20 +245,20 @@ void pakMenuMain(void *arg0, s32 arg1)
 #undef D_801857F8
 #undef gPakMenuDir
 #undef D_801BB812
-#undef D_801BBBF0
+#undef gGameWork
 #undef contPakProbe
 #undef contPakReadDirectory
-#undef func_80017990
-#undef func_8001A804
-#undef func_8001B204
+#undef msgStartIfIdle
+#undef winSet
+#undef msgPrintf
 #undef pakMenuWaitMessage
 #undef pakMenuExit
 
 
-extern s32 func_800178E8(void);
+extern s32 msgIsDone(void);
 
 void pakMenuWaitMessage(s32 arg0, s32 arg1) {
-    if (func_800178E8() != 0) {
+    if (msgIsDone() != 0) {
         D_801BBAC4 = 1;
         D_801BBAC5 = 1;
         gobjSetMidProc(arg0, pakMenuMain);

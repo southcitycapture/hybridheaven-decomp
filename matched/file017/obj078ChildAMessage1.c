@@ -5,8 +5,8 @@
 #define DPRINT(args)
 #endif
 extern void obj078ChildACheckFlag13A();
-extern void func_800179B0(void *);
-extern void func_800208C4(s32);
+extern void msgStart(void *);
+extern void sndPlayMusic(s32);
 extern void gobjSetMidProc(void *, void *);
 extern void obj078ChildAPlayerAct5(s16 *arg0);
 extern u8 D_80259A30[];
@@ -29,8 +29,8 @@ void obj078ChildAMessage1(obj078ChildAMessage1_Ctx *arg0) {
     obj078ChildACheckFlag13A();
     if (count >= 0x78) {
         DPRINT((&state));
-        func_800179B0(D_80259A30);
-        func_800208C4(0x73);
+        msgStart(D_80259A30);
+        sndPlayMusic(0x73);
         gobjSetMidProc(arg0, obj078ChildAPlayerAct5);
     }
 }

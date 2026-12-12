@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 typedef struct battleItemFxRestorer_StructA {
@@ -34,7 +34,7 @@ typedef struct battleItemRingEraserSucceed_StructGlobals {
     u8 unk1035;
 } battleItemRingEraserSucceed_StructGlobals;
 
-#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)D_801BBBF0)
+#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)gGameWork)
 
 typedef struct battleItemRingEraserSucceed_Fighter {
     u8 pad0[0x324];

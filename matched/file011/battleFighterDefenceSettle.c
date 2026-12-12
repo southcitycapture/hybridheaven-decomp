@@ -4,12 +4,12 @@ struct battleFighterDefenceFace_Actor {
     s32 unk5C;
 };
 void battleFighterDefenceFace(struct battleFighterDefenceFace_Actor *arg0, s32 arg1);
-extern s32 func_80011258(s32 *, u16 *);
-extern s32 func_800113D0();
+extern s32 motionClearLoop(s32 *, u16 *);
+extern s32 motionClearHold();
 void battleFighterFinishMotion(s32 arg0, s32 arg1);
 extern void battleIceFreezeStart(void *, s32);
-extern u16 func_80011590(s32);
-extern void func_80011198(s32 arg0, void *arg1);
+extern u16 motionScaleFrames(s32);
+extern void motionResetBlend(s32 arg0, void *arg1);
 
 struct battleFighterDefenceSettle_StructR {
     u8 pad0[4];
@@ -65,8 +65,8 @@ struct battleFighterDefenceSettle_StructS {
 };
 extern void battleDownWait();
 extern u8 D_8022560C(void *);
-extern void func_800112B0();
-extern void func_80224E00(s32, s16);
+extern void motionSetReverse();
+extern void battleFighterRotateHitBox(s32, s16);
 
 #define BYTE(o) (*(u8 *)((u8 *)p + (o)))
 #define Q ((u8 *)a + 0x22)
@@ -85,7 +85,7 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
     u8 t;
     s16 sp34;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         p = (void *)&D_801BC03C;
     } else {
         p = (void *)&D_801BC3D8;
@@ -94,7 +94,7 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
     v = &a->unk1C;
     m = (*arg1)->unk2C;
     p->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (p->u30.f.t == 1 || p->unk2D8 == 0x14) {
             gobjSetMidProc(arg0, (void *)battleFighterFinishMotion);
             return;
@@ -116,9 +116,9 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
             battleIceFreezeStart(arg0, (s32)arg1);
             return;
         }
-        func_802237B0(arg0, 1);
-        func_80011258((s32)arg1, Q);
-        func_800113D0((s32)arg1, Q);
+        battleFighterSetCamFollow(arg0, 1);
+        motionClearLoop((s32)arg1, Q);
+        motionClearHold((s32)arg1, Q);
         if (p->u30.f.m == 0) {
             B31.f = p->unk2F9 + 2;
         }
@@ -127,9 +127,9 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
             gobjSetMidProc(arg0, (void *)battleFighterDefenceFace);
             return;
         }
-        if ((t == 0xA && !(v->unk4 < func_80011590((u32)(v->unk8 * 5.0f) & 0xFFFF)))
-            || (t == 0xC && !(v->unk4 < func_80011590((u32)(v->unk8 * 8.0f) & 0xFFFF)))
-            || (t == 0xB && !(v->unk4 < func_80011590((u32)(v->unk8 * 8.0f) & 0xFFFF)))) {
+        if ((t == 0xA && !(v->unk4 < motionScaleFrames((u32)(v->unk8 * 5.0f) & 0xFFFF)))
+            || (t == 0xC && !(v->unk4 < motionScaleFrames((u32)(v->unk8 * 8.0f) & 0xFFFF)))
+            || (t == 0xB && !(v->unk4 < motionScaleFrames((u32)(v->unk8 * 8.0f) & 0xFFFF)))) {
             if (v->unk6 & 0x10) {
                 B31.f = 2;
             } else {
@@ -137,9 +137,9 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
             }
         }
         if (t == 9 || t == 8 || t == 7) {
-            func_800112B0((s32)arg1, Q, p, t);
+            motionSetReverse((s32)arg1, Q, p, t);
         }
-        if (func_80010550((s32)arg1, (s32)a) != 0) {
+        if (motionPlay((s32)arg1, (s32)a) != 0) {
             sp34 = 0;
             if (t == 6) {
                 sp34 = 0x1000;
@@ -165,12 +165,12 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
             m->unk12 = m->unk12 & 0x1FFF;
             if (sp34 != 0) {
                 struct battleFighterTurnToOpponent_Struct sp28;
-                func_802256E4(&sp28, arg0, 0);
-                func_8013A28C((s32)arg1, sp28);
-                func_80010550((s32)arg1, (s32)a);
+                battleFighterMotionRequestIdx(&sp28, arg0, 0);
+                humanoidSetBodyMotion((s32)arg1, sp28);
+                motionPlay((s32)arg1, (s32)a);
             }
-            func_80224E00(arg0, sp34);
-            func_80011198((s32)arg1, a);
+            battleFighterRotateHitBox(arg0, sp34);
+            motionResetBlend((s32)arg1, a);
             gobjSetMidProc(arg0, (void *)battleFighterDefenceFace);
         }
     }

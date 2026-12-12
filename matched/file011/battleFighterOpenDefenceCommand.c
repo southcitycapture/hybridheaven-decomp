@@ -7,20 +7,20 @@ extern u8 D_8023E3C4[];
 void *gobjCreateChild(void *arg0, void *arg1);
 extern void gobjSetMidProc(void *, void *);
 extern u8 battleFighterRunCommand[];
-struct func_802237B0_Struct {
+struct battleFighterSetCamFollow_Struct {
     u8 pad0[0x74];
     u8 unk74;
 };
-struct func_802237B0_Arg {
+struct battleFighterSetCamFollow_Arg {
     u8 pad0[0x5C];
-    struct func_802237B0_Struct *unk5C;
+    struct battleFighterSetCamFollow_Struct *unk5C;
 };
-void func_802237B0(struct func_802237B0_Arg *arg0, u8 arg1);
+void battleFighterSetCamFollow(struct battleFighterSetCamFollow_Arg *arg0, u8 arg1);
 typedef struct battleFighterOpenAttackCommand_P {
     u8 pad0[0x1C];
     s32 unk1C;
     u8 pad20[0x5C - 0x20];
-    struct func_802237B0_Struct *unk5C;
+    struct battleFighterSetCamFollow_Struct *unk5C;
     u8 pad60[0x68 - 0x60];
     s32 unk68;
 } battleFighterOpenAttackCommand_P;
@@ -45,10 +45,10 @@ typedef struct battleFighterOpenAttackCommand_T {
 } battleFighterOpenAttackCommand_T;
 extern void *func_80242E58(void *);
 
-void func_8022696C(void);
+void battleCmdOpenHook(void);
 
 void battleFighterOpenDefenceCommand(battleFighterOpenAttackCommand_P *arg0) {
-    struct func_802237B0_Struct *sp34;
+    struct battleFighterSetCamFollow_Struct *sp34;
     s32 sp30;
     battleFighterOpenAttackCommand_S *s0;
     void *sp28;
@@ -68,9 +68,9 @@ void battleFighterOpenDefenceCommand(battleFighterOpenAttackCommand_P *arg0) {
         sp28 = D_801BC3D8;
     }
     sp20 = NULL;
-    func_8022696C();
+    battleCmdOpenHook();
     s0->unk324 = arg0->unk1C;
-    func_802237B0((void *)arg0, 0);
+    battleFighterSetCamFollow((void *)arg0, 0);
     if (sp34->unk74 == 2) {
         sp20 = func_80242E58(arg0);
     }

@@ -10,12 +10,12 @@ struct cpuHornManChooseDefense_Arg1 {
     s16 unk6;
 };
 
-void func_8022A834();
+void battleCpuPickEvadeDir();
 
 void cpuHornManChooseDefense(struct cpuHornManChooseDefense_Arg0 *arg0, struct cpuHornManChooseDefense_Arg1 *arg1) {
     if (arg1->unk6 >= 0x64) {
         arg0->unkA5 = 1;
         return;
     }
-    func_8022A834();
+    battleCpuPickEvadeDir();
 }

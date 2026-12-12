@@ -24,7 +24,7 @@ struct battleGroundTechApproachSide_Struct {
     s16 unkB98;
 };
 
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 
 s32 battleGroundTechApproachSide(struct battleGroundTechApproachSide_Obj1 *arg0)
 {
@@ -33,16 +33,16 @@ s32 battleGroundTechApproachSide(struct battleGroundTechApproachSide_Obj1 *arg0)
   s32 temp_v1;
   s32 temp_a1;
   struct battleGroundTechApproachSide_Obj1 *var_v1;
-  if (arg0 != D_801BBBF0.unkDC)
+  if (arg0 != gGameWork.unkDC)
   {
-    var_v1 = D_801BBBF0.unkDC;
+    var_v1 = gGameWork.unkDC;
   }
   else
   {
-    var_v1 = D_801BBBF0.unkEC;
+    var_v1 = gGameWork.unkEC;
   }
   var_a0 = var_v1->unk24->unk2C->unk12;
-  if (var_v1 == D_801BBBF0.unkDC)
+  if (var_v1 == gGameWork.unkDC)
   {
     var_v0 = 0;
   }
@@ -50,7 +50,7 @@ s32 battleGroundTechApproachSide(struct battleGroundTechApproachSide_Obj1 *arg0)
   {
     var_v0 = 0x1000;
   }
-  temp_v1 = (s16) (var_v0 + D_801BBBF0.unkB98);
+  temp_v1 = (s16) (var_v0 + gGameWork.unkB98);
   temp_v1 = (s16) temp_v1;
   temp_a1 = temp_v1 - var_a0;
   var_v0 = temp_a1;

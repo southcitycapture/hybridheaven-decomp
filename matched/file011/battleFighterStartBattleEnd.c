@@ -2,7 +2,7 @@
 
 extern s32 D_801BBCCC;
 extern u8 fxPoolType20Step[];
-extern void func_80011198(s32 arg0, void *arg1);
+extern void motionResetBlend(s32 arg0, void *arg1);
 extern void battleFighterBattleEndPose();
 void battleFighterBattleEndWait(s32 arg0, s32 arg1);
 
@@ -27,9 +27,9 @@ void battleFighterStartBattleEnd(s32 arg0, s32 arg1) {
         var_v1 = (struct battleFighterStartBattleEnd_Var *) &D_801BC3D8;
     }
     sp18 = (struct battleFighterStartBattleEnd_Obj *) ((struct battleFighterQuickStep_Actor *) arg0)->unk5C;
-    func_80011198(arg1, sp18);
+    motionResetBlend(arg1, sp18);
     if (((u32) (var_v1->unk30 << 0xB) >> 0x1E) != 0) {
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         if ((u32) (var_v1->unk30 << 0xB) >> 0x1E == 2) {
             sp18->unk7C = (void *) (fxPoolType20Step + 0x60);
         } else if ((u32) (var_v1->unk30 << 0xB) >> 0x1E == 3) {

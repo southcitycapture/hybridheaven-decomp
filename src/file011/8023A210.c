@@ -57,13 +57,13 @@ typedef struct battleCmdFailMarkCreate_Struct {
     s32 unk10;
 } battleCmdFailMarkCreate_Struct;
 
-s32 func_8012C4D0(s32, battleCmdFailMarkCreate_Struct, s32); /* extern */
+s32 objCreate(s32, battleCmdFailMarkCreate_Struct, s32); /* extern */
 extern s32 D_801BBC2C;
 extern battleCmdFailMarkCreate_Struct D_8023E530;
 
 s32 battleCmdFailMarkCreate(void) {
     if (D_8023E544 == 0) {
-        D_8023E544 = func_8012C4D0(D_801BBC2C, D_8023E530, 8);
+        D_8023E544 = objCreate(D_801BBC2C, D_8023E530, 8);
         return 1;
     }
     return 0;
@@ -304,7 +304,7 @@ s32 battleCmdCButtonCurTechKnown(s32 a) {
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 extern u8 gobjCollectDobjs(s32);
-extern s32 D_8008DA88[];
+extern s32 gProcDobjs[];
 
 void battleCmdCButtonCreateIcons(s32 arg0) {
     u8 sp47;
@@ -315,7 +315,7 @@ void battleCmdCButtonCreateIcons(s32 arg0) {
     dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 + 2), D_80240880.unk16 - 8, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 2);
     dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 8), D_80240880.unk16 + 2, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 1);
     dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 0x12), D_80240880.unk16 - 8, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 3);
-    *(s32 *) ((u8 *) &D_80240880 + 8) = D_8008DA88[sp46];
+    *(s32 *) ((u8 *) &D_80240880 + 8) = gProcDobjs[sp46];
 }
 
 #define D_8023E548 D_8023E548__battleCmdCButtonCreateCodeRows
@@ -366,14 +366,14 @@ void battleCmdCButtonCreateCodeRows(s32 arg0) {
     dobjCreateSprite((void *)arg0, &output, 6, 0xE1, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[q]);
     dobjCreateSprite((void *)arg0, &output, 6, 0xF2, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[r]);
     if (((battleCmdCButtonCreateCodeRows_StructEntry *)(B + off + (s32)n))->active == 0) {
-        ((u8 *)D_8008DA88[idx + 1])[0x22] = 0;
-        ((u8 *)D_8008DA88[idx])[0x22] = ((u8 *)D_8008DA88[idx + 1])[0x22];
+        ((u8 *)gProcDobjs[idx + 1])[0x22] = 0;
+        ((u8 *)gProcDobjs[idx])[0x22] = ((u8 *)gProcDobjs[idx + 1])[0x22];
     }
     if (B[0x22] == B[0x20] && (s32)n >= B[0x23] - B[0x20] * 4 - 1) {
         break;
     }
     }
-    *(s32 *)(B + 8) = D_8008DA88[saved];
+    *(s32 *)(B + 8) = gProcDobjs[saved];
 }
 #undef B
 #undef D_8023E548
@@ -386,7 +386,7 @@ const u8 D_802405E0[0x8] =
 const u8 D_802405E8[0x4] =
     "Z+\000";
 
-extern s32 func_8001B204(s32, s32, s16, void *, ...);
+extern s32 msgPrintf(s32, s32, s16, void *, ...);
 extern void msgClearLines(s32);
 extern const u8 D_802405E0[];
 extern const u8 D_802405E8[];
@@ -404,7 +404,7 @@ void battleCmdCButtonPrintZMarks(u8 arg0) {
         u8 *e = p + j;
         u8 q = e[0x51] / 10;
         if (q >= 4 && e[0x38] != 0) {
-            func_8001B204((u8)(j + 4), 0xD1, j * 0x14 + 0x50, D_802405E0, arg0, 4, (s32)D_802405E8);
+            msgPrintf((u8)(j + 4), 0xD1, j * 0x14 + 0x50, D_802405E0, arg0, 4, (s32)D_802405E8);
         }
         i = (i + 1) & 0xFF;
         if (B[0x22] == B[0x20] && j >= B[0x23] - B[0x20] * 4 - 1) {
@@ -435,7 +435,7 @@ void battleCmdCButtonCreatePageArrows(s32 arg0) {
     gobjSetLastDobjColors((void *)arg0, 0x1A, 3);
     dobjCreateSprite((void *)arg0, &sp47, 0x66, 0x10A, 0x70, 8, 8, 0, 0, 0xFF, 0x209, 6);
     gobjSetLastDobjColors((void *)arg0, 0x1A, 3);
-    D_80240884 = D_8008DA88[sp46];
+    D_80240884 = gProcDobjs[sp46];
 }
 
 extern s32 dobjPulseColors(s32, s32, s32, u8, s32, s32, s32);
@@ -1108,11 +1108,11 @@ void battleCmdCButtonPrintTechRows(u8 arg0)
     temp_p = temp_s3 + var_v0;
     if (temp_p[0x38] != 0)
     {
-      func_8001B204(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406DC, arg0, 0, *((s32 *) ((base + 0x24) + (var_s0 * 4))));
+      msgPrintf(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406DC, arg0, 0, *((s32 *) ((base + 0x24) + (var_s0 * 4))));
     }
     else
     {
-      func_8001B204(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406E4, 3, 0, *((s32 *) ((base + 0x24) + ((var_s0 * 2) * 2))));
+      msgPrintf(var_s0 & 0xFF, 0x3F, (s16) ((var_v0 * 0x14) + 0x50), D_802406E4, 3, 0, *((s32 *) ((base + 0x24) + ((var_s0 * 2) * 2))));
     }
     var_s0 = (var_s0 + 1) & 0xFF;
     var_v0 = var_s0;
@@ -1275,8 +1275,8 @@ void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
 #define battleCmdCButtonTechListSetup battleCmdCButtonTechListSetup__battleCmdCButtonInit
 #define battleCmdCButtonMenu battleCmdCButtonMenu__battleCmdCButtonInit
 extern u8 D_8038CEC0[];
-extern u8 D_801BBBF0[];
-extern s8 func_802242D0(s32);
+extern u8 gGameWork[];
+extern s8 battleFighterFacingOpponent(s32);
 extern s32 battleCmdSelfFlag38Bit31(void *);
 extern void battleCmdCButtonSetLabels(u8);
 extern void D_80145310(void *, u8, u8);
@@ -1292,7 +1292,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
     u8 sp4E;
 
     battleCmdCButtonSetLayout();
-    arg0[0xA8] = func_802242D0(D_801BBBF0[0x1030] == 0 ? *(s32 *)(D_801BBBF0 + 0xDC) : *(s32 *)(D_801BBBF0 + 0xEC));
+    arg0[0xA8] = battleFighterFacingOpponent(gGameWork[0x1030] == 0 ? *(s32 *)(gGameWork + 0xDC) : *(s32 *)(gGameWork + 0xEC));
     if (gameFlag1ASet() == 0) {
         sp4E = gobjCollectDobjs((s32)arg0);
         dobjCreateSprite(arg0, &sp4F, 0x66, D_80240880.unk10, D_80240880.unk12, 0x20, 0x18, 0, 0, 0xFF, 0x20C, D_80240880.unk1A);
@@ -1324,7 +1324,7 @@ struct battleCmdCButtonMenu_Struct {
 };
 
 extern void dobjListSetVisible(s32, s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void dobjListDestroy(s32);
 extern void itemMenuSetProcDelayed(void *, void *, s32, s32);
 extern void battleSetOutsideItemScreen(s32);
@@ -1352,7 +1352,7 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
     dobjListSetVisible(arg0->unk24, 1);
     a = sp23;
     if ((a != 0) && (battleCmdCButtonLevelTest(a) != 0)) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         if (D_802408A0 == 0) {
             if (battleCmdOtherFlag19Set(arg0) != 0) {
                 if (sp23 == 3) {
@@ -1766,7 +1766,7 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
         flag = 1;
     }
     if (flag) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         dobjListDestroy(D_80240888);
         battleCmdCButtonSetPageLabels();
         battleCmdCButtonCreateCodeRows((s32)arg0);
@@ -1775,7 +1775,7 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
     battleCmdCButtonPrintZMarks(0xFF);
     battleCmdCButtonPrintTechRows(0xFF);
     if (battleCmdCButtonReadCode(arg0) != 0) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, battleCmdCButtonCodeTechChosen);
         return;
     }

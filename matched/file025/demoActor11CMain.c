@@ -17,10 +17,10 @@ struct demoActor11CMain_P { u8 pad[0x2C]; struct demoActor11CMain_O *p2C; };
 struct demoActor11CMain_S { u8 pad[0x5C]; u8 *p5C; };
 struct demoActor11CMain_A { u8 pad[0x4]; struct demoActor11CMain_P *p4; };
 extern s32 demoActorsWaiting();
-extern void func_8013A28C(u8 *, struct demoActor11CMain_V);
-extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_80011140(void *, void *, struct demoActor11CMain_V, u32);
-extern s32 func_80010550();
+extern void humanoidSetBodyMotion(u8 *, struct demoActor11CMain_V);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern s32 motionBlendToAll(void *, void *, struct demoActor11CMain_V, u32);
+extern s32 motionPlay();
 extern u8 D_801BC025[];
 extern u8 *D_801DAEE4;
 extern u8 D_801CFAC8[];
@@ -34,18 +34,18 @@ void demoActor11CMain(struct demoActor11CMain_S *arg0, struct demoActor11CMain_A
     }
     if (D_801DAECC != 0) {
         gobjCollectDobjs(arg0);
-        func_8013A28C(D_8008DA88, *(struct demoActor11CMain_V *)D_801DAECC);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor11CMain_V *)D_801DAECC);
         p = arg0->p5C;
         p[0x76] = 1;
         D_801DAECC = 0;
     }
     p = (u8 *)D_801DAED0;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->p5C, *(struct demoActor11CMain_V *)p, (u32)*(f32 *)(p + 8)) != 0) {
+        if (motionBlendToAll(arg1, arg0->p5C, *(struct demoActor11CMain_V *)p, (u32)*(f32 *)(p + 8)) != 0) {
             D_801DAED0 = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->p5C) != 0) {
+        if (motionPlay(arg1, arg0->p5C) != 0) {
             D_801DAEF0 = 1;
         } else {
             D_801DAEF0 = 0;
@@ -53,8 +53,8 @@ void demoActor11CMain(struct demoActor11CMain_S *arg0, struct demoActor11CMain_A
         *(struct demoActor11CMain_V *)&D_801E1290 = arg1->p4->p2C->v;
         *(struct demoActor11CMain_V *)&D_801E1280 = *(struct demoActor11CMain_V *)(D_801BC025 + 3);
         D_801DAEB4 = (s32)arg1;
-        func_8013A334(&D_801E12A0, arg1, arg0->p5C, 0xF);
-        func_8013A334(&D_801E12B0, arg1, arg0->p5C, 0x12);
+        humanoidGetNodePos(&D_801E12A0, arg1, arg0->p5C, 0xF);
+        humanoidGetNodePos(&D_801E12B0, arg1, arg0->p5C, 0x12);
     }
     if (D_801DAEE8 != 0) {
         D_801DAEE4[0x22] = D_801DAEEC;

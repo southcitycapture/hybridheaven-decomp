@@ -17,11 +17,11 @@ typedef struct dobjTexAnimSet_StructO {
     dobjTexAnimSet_StructV *unk30;
 } dobjTexAnimSet_StructO;
 extern dobjTexAnimSet_StructO *B_8008DA88[];
-typedef struct func_8012C784_StructE {
+typedef struct objSetDobjOwnKindModel_StructE {
     u16 *unk0;
     s32 *unk4;
-} func_8012C784_StructE;
-extern func_8012C784_StructE *D_80171CF0[];
+} objSetDobjOwnKindModel_StructE;
+extern objSetDobjOwnKindModel_StructE *D_80171CF0[];
 extern int resFileAddr(unsigned short);
 extern void resFindFile(u16, u8 *, u8 *, u8 *);
 typedef struct dobjTexAnimSet_Elem {

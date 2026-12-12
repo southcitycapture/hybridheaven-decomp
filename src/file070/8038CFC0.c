@@ -2,39 +2,39 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuApeFrogManMoveInit();
 extern void cpuApeFrogManAttackThinkInit();
-u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuApeFrogManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuApeFrogManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuApeFrogManMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuApeFrogManAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuApeFrogManMove();
 
 void cpuApeFrogManMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuApeFrogManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuApeFrogManMove
+#define gGameWork gGameWork__cpuApeFrogManMove
 #define D_801BBC8C D_801BBC8C__cpuApeFrogManMove
 #define D_801BBCAC D_801BBCAC__cpuApeFrogManMove
 #define D_801BC03C D_801BC03C__cpuApeFrogManMove
 #define D_801BC3D8 D_801BC3D8__cpuApeFrogManMove
-#define func_8001EAD0 func_8001EAD0__cpuApeFrogManMove
-#define func_8001EB64 func_8001EB64__cpuApeFrogManMove
-#define func_8001EF38 func_8001EF38__cpuApeFrogManMove
-#define func_8022559C func_8022559C__cpuApeFrogManMove
+#define mathSinTbl13 mathSinTbl13__cpuApeFrogManMove
+#define mathCosTbl13 mathCosTbl13__cpuApeFrogManMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuApeFrogManMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuApeFrogManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuApeFrogManMove
-#define func_80228D90 func_80228D90__cpuApeFrogManMove
-#define func_80228FD0 func_80228FD0__cpuApeFrogManMove
-#define func_80229260 func_80229260__cpuApeFrogManMove
-#define func_802292D0 func_802292D0__cpuApeFrogManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuApeFrogManMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuApeFrogManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuApeFrogManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuApeFrogManMove
 #define battleRand battleRand__cpuApeFrogManMove
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern s32 battleRand();
@@ -65,49 +65,49 @@ struct cpuApeFrogManMove_StructE {
  u8 pad7[0x312-0x2FD]; s16 unk312; u8 pad8[0x328-0x314]; u8 unk328,unk329; s16 unk32A;
 };
 struct cpuApeFrogManMove_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
-#define G (*(struct cpuApeFrogManMove_StructG *)D_801BBBF0)
+#define G (*(struct cpuApeFrogManMove_StructG *)gGameWork)
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32,f32);
-extern s32 func_8022559C();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32,f32);
+extern s32 battleMotionIndexOf();
 extern s16 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_80229260();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons();
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef G
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
-#define D_801BBBF0 D_801BBBF0__cpuApeFrogManMove_e942e9c4
+#define gGameWork gGameWork__cpuApeFrogManMove_e942e9c4
 #define D_801BBC8C D_801BBC8C__cpuApeFrogManMove_e942e9c4
 #define D_801BBCAC D_801BBCAC__cpuApeFrogManMove_e942e9c4
 #define D_801BC03C D_801BC03C__cpuApeFrogManMove_e942e9c4
 #define D_801BC3D8 D_801BC3D8__cpuApeFrogManMove_e942e9c4
-#define func_8001EAD0 func_8001EAD0__cpuApeFrogManMove_e942e9c4
-#define func_8001EB64 func_8001EB64__cpuApeFrogManMove_e942e9c4
-#define func_8001EF38 func_8001EF38__cpuApeFrogManMove_e942e9c4
-#define func_8022559C func_8022559C__cpuApeFrogManMove_e942e9c4
+#define mathSinTbl13 mathSinTbl13__cpuApeFrogManMove_e942e9c4
+#define mathCosTbl13 mathCosTbl13__cpuApeFrogManMove_e942e9c4
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuApeFrogManMove_e942e9c4
+#define battleMotionIndexOf battleMotionIndexOf__cpuApeFrogManMove_e942e9c4
 #define battleAngleToOpponent battleAngleToOpponent__cpuApeFrogManMove_e942e9c4
-#define func_80228D90 func_80228D90__cpuApeFrogManMove_e942e9c4
-#define func_80228FD0 func_80228FD0__cpuApeFrogManMove_e942e9c4
-#define func_80229260 func_80229260__cpuApeFrogManMove_e942e9c4
-#define func_802292D0 func_802292D0__cpuApeFrogManMove_e942e9c4
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuApeFrogManMove_e942e9c4
+#define battleCpuStickSideways battleCpuStickSideways__cpuApeFrogManMove_e942e9c4
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuApeFrogManMove_e942e9c4
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuApeFrogManMove_e942e9c4
 #define battleRand battleRand__cpuApeFrogManMove_e942e9c4
 #define cpuApeFrogManMove_StructA cpuApeFrogManMove_StructA__cpuApeFrogManMove_e942e9c4
 #define cpuApeFrogManMove_StructE cpuApeFrogManMove_StructE__cpuApeFrogManMove_e942e9c4
@@ -116,7 +116,7 @@ extern void func_802292D0();
 #define cpuApeFrogManMove_StructQ cpuApeFrogManMove_StructQ__cpuApeFrogManMove_e942e9c4
 #define cpuApeFrogManMove_StructR cpuApeFrogManMove_StructR__cpuApeFrogManMove_e942e9c4
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern s32 battleRand();
@@ -145,18 +145,18 @@ struct cpuApeFrogManMove_StructE {
  u8 pad7[0x312-0x2FD]; s16 unk312; u8 pad8[0x328-0x314]; u8 unk328,unk329; s16 unk32A;
 };
 struct cpuApeFrogManMove_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
-#define G (*(struct cpuApeFrogManMove_StructG *)D_801BBBF0)
+#define G (*(struct cpuApeFrogManMove_StructG *)gGameWork)
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32,f32);
-extern s32 func_8022559C();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32,f32);
+extern s32 battleMotionIndexOf();
 extern s16 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_80228FD0();
-extern s32 func_80229260();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways();
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons();
 
 void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  f32 sp4C, scaled, component; s16 v1,base;
@@ -170,7 +170,7 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  if(q==arg0->unkC->unkC) e=(void *)&D_801BC03C; else e=(void *)D_801BC3D8;
  if(q==arg0->unkC->unkC) t1=(void *)D_801BC3D8; else t1=(void *)&D_801BC03C;
  if(t1==(void *)&G.unk44C) a0v=q->unk5C->unk1C; else a0v=G.unkEC->unk5C->unk1C;
- func_8022559C(a0v,e);
+ battleMotionIndexOf(a0v,e);
  if(arg0->unk91==1 && G.unk1031==7) arg0->unk91=2;
  w=e->u30.w;
  if(((w<<9)>>30)==0) return;
@@ -178,7 +178,7 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  if(G.unk1031>=7 && G.unk1031!=0xF) arg0->unk92=arg0->unk95=0;
  if(G.unk1031!=5) return;
  if(e->u30.hb.d) return;
- if(func_80229260(arg0,e,o,0xC)!=0) return;
+ if(battleCpuMashRWhenGrabbed(arg0,e,o,0xC)!=0) return;
  if(G.unkB90<20.0 || arg0->unk95==1) {
   v1=e->unk6;
   if(v1>=0x64) {
@@ -197,12 +197,12 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
      return;
     }
     if(e->unk6>=0x47){
-     func_802292D0(o,e);
+     battleCpuPadHoldTechButtons(o,e);
      arg0->unk91=1;
      arg0->unk92=2;
      return;
     }
-    func_80228FD0(arg0,o,4);
+    battleCpuStickSideways(arg0,o,4);
    } else if(arg0->unk92==2){
     if((e->unk38>>31)!=0){arg0->unk90=0;arg0->unk92=3;}
     if((e->u30.b.unk32&3)==2U) arg0->unk92=4;
@@ -213,8 +213,8 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
     w=e->unk38;
     if(((w<<1)>>30)==0 && (w>>31)==0)arg0->unk92=1;
    } else if(arg0->unk92==4){
-    if(e->unk6>=0x64 && func_80228D90(arg0,e)!=0){e->u30.b.unk32=e->u30.b.unk32&0xFFFC;o->unk4=0x8000;arg0->unk91=0;return;}
-    func_80228FD0(arg0,o,4);
+    if(e->unk6>=0x64 && battleCpuFacingOpponent(arg0,e)!=0){e->u30.b.unk32=e->u30.b.unk32&0xFFFC;o->unk4=0x8000;arg0->unk91=0;return;}
+    battleCpuStickSideways(arg0,o,4);
    }
    return;
   }
@@ -224,8 +224,8 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  if(e->unkA<0xA){
   d=(s16)(base+battleAngleToOpponent(arg0))&0x1FFF;
   ang=d;
-  o->unk6=-func_8001EB64(d)*40.0f;
-  o->unk8=func_8001EAD0(ang)*40.0f;
+  o->unk6=-mathCosTbl13(d)*40.0f;
+  o->unk8=mathSinTbl13(ang)*40.0f;
   return;
  }
  v1=e->unk6;
@@ -233,8 +233,8 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  if(v1<0x32 || arg0->unk98!=0){
   if(arg0->unk92==0xA && arg0->unk98!=0){
    o->unk2=0x2000;
-   o->unk6=-func_8001EB64(arg0->unk96)*40.0f;
-   o->unk8=func_8001EAD0(arg0->unk96)*40.0f;
+   o->unk6=-mathCosTbl13(arg0->unk96)*40.0f;
+   o->unk8=mathSinTbl13(arg0->unk96)*40.0f;
    if(arg0->unk98==0x1E)arg0->unk92=0xB;else arg0->unk98--;
   } else if(arg0->unk92==0xB){
    if(arg0->unk98==0)arg0->unk92=0;else arg0->unk98--;
@@ -247,37 +247,37 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
   } else if(arg0->unk98==0){
    e->unk328=3;
    e->unk329=0;
-   scaled=func_8001EB64(battleAngleToOpponent(arg0)+0x1000)*80.0f;
+   scaled=mathCosTbl13(battleAngleToOpponent(arg0)+0x1000)*80.0f;
    sp4C=scaled/20.0;
-   component=(func_8001EAD0(battleAngleToOpponent(arg0)+0x1000)*80.0f)/20.0;
-   e->unk32A=(s16)(func_8001EF38(sp4C,component)-base)&0x1FFF;
+   component=(mathSinTbl13(battleAngleToOpponent(arg0)+0x1000)*80.0f)/20.0;
+   e->unk32A=(s16)(mathAtan2Tbl13(sp4C,component)-base)&0x1FFF;
    arg0->unk98=0x14;
   } else arg0->unk98--;
  } else if(arg0->unk98==0){
   e->unk328=3;
   e->unk329=0;
-  scaled=func_8001EB64(battleAngleToOpponent(arg0))*80.0f;
+  scaled=mathCosTbl13(battleAngleToOpponent(arg0))*80.0f;
   sp4C=scaled/20.0;
-  component=(func_8001EAD0(battleAngleToOpponent(arg0))*80.0f)/20.0;
-  e->unk32A=(s16)(func_8001EF38(sp4C,component)-base)&0x1FFF;
+  component=(mathSinTbl13(battleAngleToOpponent(arg0))*80.0f)/20.0;
+  e->unk32A=(s16)(mathAtan2Tbl13(sp4C,component)-base)&0x1FFF;
   arg0->unk98=0x28;
  } else arg0->unk98--;
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 #undef cpuApeFrogManMove_StructA
 #undef cpuApeFrogManMove_StructE
@@ -285,37 +285,37 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
 #undef cpuApeFrogManMove_StructO
 #undef cpuApeFrogManMove_StructQ
 #undef cpuApeFrogManMove_StructR
-#define D_801BBBF0 D_801BBBF0__cpuApeFrogManMove
+#define gGameWork gGameWork__cpuApeFrogManMove
 #define D_801BBC8C D_801BBC8C__cpuApeFrogManMove
 #define D_801BBCAC D_801BBCAC__cpuApeFrogManMove
 #define D_801BC03C D_801BC03C__cpuApeFrogManMove
 #define D_801BC3D8 D_801BC3D8__cpuApeFrogManMove
-#define G (*(struct cpuApeFrogManMove_StructG *)D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__cpuApeFrogManMove
-#define func_8001EB64 func_8001EB64__cpuApeFrogManMove
-#define func_8001EF38 func_8001EF38__cpuApeFrogManMove
-#define func_8022559C func_8022559C__cpuApeFrogManMove
+#define G (*(struct cpuApeFrogManMove_StructG *)gGameWork)
+#define mathSinTbl13 mathSinTbl13__cpuApeFrogManMove
+#define mathCosTbl13 mathCosTbl13__cpuApeFrogManMove
+#define mathAtan2Tbl13 mathAtan2Tbl13__cpuApeFrogManMove
+#define battleMotionIndexOf battleMotionIndexOf__cpuApeFrogManMove
 #define battleAngleToOpponent battleAngleToOpponent__cpuApeFrogManMove
-#define func_80228D90 func_80228D90__cpuApeFrogManMove
-#define func_80228FD0 func_80228FD0__cpuApeFrogManMove
-#define func_80229260 func_80229260__cpuApeFrogManMove
-#define func_802292D0 func_802292D0__cpuApeFrogManMove
+#define battleCpuFacingOpponent battleCpuFacingOpponent__cpuApeFrogManMove
+#define battleCpuStickSideways battleCpuStickSideways__cpuApeFrogManMove
+#define battleCpuMashRWhenGrabbed battleCpuMashRWhenGrabbed__cpuApeFrogManMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuApeFrogManMove
 #define battleRand battleRand__cpuApeFrogManMove
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_8001EAD0
-#undef func_8001EB64
-#undef func_8001EF38
-#undef func_8022559C
+#undef mathSinTbl13
+#undef mathCosTbl13
+#undef mathAtan2Tbl13
+#undef battleMotionIndexOf
 #undef battleAngleToOpponent
-#undef func_80228D90
-#undef func_80228FD0
-#undef func_80229260
-#undef func_802292D0
+#undef battleCpuFacingOpponent
+#undef battleCpuStickSideways
+#undef battleCpuMashRWhenGrabbed
+#undef battleCpuPadHoldTechButtons
 #undef battleRand
 
 extern u8 D_801BC3D8[];
@@ -355,13 +355,13 @@ struct cpuApeFrogManChooseAttack_StructC {
     u8 unk2D9;
 };
 
-extern void func_80229404();
+extern void battleCpuPickTechByFacing();
 extern void battleCpuPickTechnique();
 extern s32 battleRand();
 
 s32 cpuApeFrogManChooseAttack(struct cpuApeFrogManChooseAttack_StructA *arg0, struct cpuApeFrogManChooseAttack_StructC *arg1, struct cpuApeFrogManChooseAttack_StructB *arg2) {
     if (arg2->pick != 0) {
-        func_80229404(arg1);
+        battleCpuPickTechByFacing(arg1);
         arg0->unk9A = arg0->unk9A | 8;
     } else if (arg1->f0 != 0) {
         arg1->unk2D8 = 2;
@@ -416,7 +416,7 @@ void cpuApeFrogManAttackThinkInit(struct cpuApeFrogManAttackThinkInit_Struct *ar
     gobjSetMidProc(arg0, (void *)cpuApeFrogManAttackThink);
 }
 
-#define D_801BBBF0 D_801BBBF0__cpuApeFrogManAttackThink
+#define gGameWork gGameWork__cpuApeFrogManAttackThink
 struct cpuApeFrogManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
@@ -425,9 +425,9 @@ struct cpuApeFrogManAttackThink_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuApeFrogManAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern struct cpuApeFrogManAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 struct cpuApeFrogManAttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -501,32 +501,32 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
     struct cpuApeFrogManChooseAttack_StructC *a3;
     struct cpuApeFrogManChooseAttack_StructB *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if (a3->request || (D_801BBBF0.unk1031 == 6)) {
+    if (a3->request || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = (void *)cpuApeFrogManAttackThink;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (D_801BBBF0.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
+    if (gGameWork.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (D_801BBBF0.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
+    if (gGameWork.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
@@ -560,18 +560,18 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
 #undef cpuApeFrogManChooseAttack_StructB
 #undef cpuApeFrogManChooseAttack_StructC
 #undef cpuApeFrogManAttackThink_Struct
-#undef D_801BBBF0
+#undef gGameWork
 
 
-extern void func_8022A824();
-extern void func_8022A834();
+extern void battleCpuPickDefenseEntry1();
+extern void battleCpuPickEvadeDir();
 
 void cpuApeFrogManChooseDefense(s32 arg0, s16 *arg1) {
     if (arg1[3] >= 0x64) {
-        func_8022A824(arg0);
+        battleCpuPickDefenseEntry1(arg0);
         return;
     }
-    func_8022A834(arg0);
+    battleCpuPickEvadeDir(arg0);
 }
 
 

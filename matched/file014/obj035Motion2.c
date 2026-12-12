@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
-extern void func_80010550(s32, void *);
-extern s32 func_8012A94C(s32, s16);
+extern void motionPlay(s32, void *);
+extern s32 objTurnToPlayer(s32, s16);
 struct obj035CheckEvents_Struct_Sub {
     u8 pad0[0x4];
     f32 unk4;
@@ -69,7 +69,7 @@ struct obj035Motion2_StructObj {
     u8 pad60[0x34];
     s16 unk94;
 };
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 
 void obj035Motion2(struct obj035Motion2_StructObj *arg0, s32 arg1) {
     s32 direction;
@@ -83,7 +83,7 @@ void obj035Motion2(struct obj035Motion2_StructObj *arg0, s32 arg1) {
         arg0->unk94 = 0;
     }
     if (obj035CheckEvents(arg0) == 0) {
-        func_80010550(arg1, sp20);
+        motionPlay(arg1, sp20);
         angle = arg0->unk94;
         if (angle != 0) {
             arg0->unk94 = angle - 1;
@@ -91,12 +91,12 @@ void obj035Motion2(struct obj035Motion2_StructObj *arg0, s32 arg1) {
         }
         pos0 = D_801BBCD0->unk2C;
         pos1 = arg0->unk24->unk2C;
-        direction = func_8001EF38(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC);
+        direction = mathAtan2Tbl13(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC);
         angle = (arg0->unk24->unk2C->unk12 - direction) & 0x1FFF & 0xFFFF;
         if (angle < 0x200 || (angle >= 0x1E01 && angle < 0x1FFF)) {
             sp20->unk78 = 1;
             gobjSetMidProc(arg0, obj035Think);
         }
-        func_8012A94C(arg0, 0x40);
+        objTurnToPlayer(arg0, 0x40);
     }
 }

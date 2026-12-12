@@ -1,6 +1,6 @@
 #include "context.h"
-extern u8 D_801BBBF0[];
-extern s8 func_802242D0(s32);
+extern u8 gGameWork[];
+extern s8 battleFighterFacingOpponent(s32);
 extern s32 battleCmdSelfFlag38Bit31(void *);
 extern void battleCmdCButtonSetLabels(u8);
 extern void D_80145310(void *, u8, u8);
@@ -16,7 +16,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
     u8 sp4E;
 
     battleCmdCButtonSetLayout();
-    arg0[0xA8] = func_802242D0(D_801BBBF0[0x1030] == 0 ? *(s32 *)(D_801BBBF0 + 0xDC) : *(s32 *)(D_801BBBF0 + 0xEC));
+    arg0[0xA8] = battleFighterFacingOpponent(gGameWork[0x1030] == 0 ? *(s32 *)(gGameWork + 0xDC) : *(s32 *)(gGameWork + 0xEC));
     if (gameFlag1ASet() == 0) {
         sp4E = gobjCollectDobjs((s32)arg0);
         dobjCreateSprite(arg0, &sp4F, 0x66, D_80240880.unk10, D_80240880.unk12, 0x20, 0x18, 0, 0, 0xFF, 0x20C, D_80240880.unk1A);

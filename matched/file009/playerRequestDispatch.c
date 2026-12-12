@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *a, void *b);
 extern void playerRequest1Stand();
 struct playerRequest1Stand_Sub {
@@ -72,7 +72,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
     arg0->unk44 = 0.0f;
     arg0->unk40 = 0.0f;
     arg0->unk48 = 0.0f;
-    g = (struct playerRequestDispatch_StructGlobal *)D_801BBBF0;
+    g = (struct playerRequestDispatch_StructGlobal *)gGameWork;
     g->timer = 0;
     g->mode = 2;
     switch (g->state) {

@@ -25,7 +25,7 @@ void battleStatResultClose(struct battleStatResultClose_Struct *arg0, s32 arg1) 
     }
 block_5:
     do {
-        func_8001B204(var_s0 & 0xFF, 0, 0, D_8038CB10);
+        msgPrintf(var_s0 & 0xFF, 0, 0, D_8038CB10);
         var_s0 = (var_s0 + 1) & 0xFF;
     } while (var_s0 < 6);
     gobjCreateChild(arg0->unkC, D_80389B78);

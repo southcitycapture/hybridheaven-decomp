@@ -51,17 +51,17 @@ s32 demo00Cut3Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
     }
     {
         struct demo00Cut3Task0Thread0Act11CameraWait_Cam *c;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[0] += 0.0512499996f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[1] += 1.68208337f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[2] += 0.0212500002f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[3] += 0.00208333344f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[4] += (-0.00249999994f);
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[5] += (-0.000833333354f);
     }
     return 0xB;

@@ -21,7 +21,7 @@ void titleNewGameMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CED50);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 10 + 0x8A), D_801CED50);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C56B8);
     }

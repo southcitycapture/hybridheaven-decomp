@@ -54,7 +54,7 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
-extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern cam_battle_2p_init1_StructA gGameWork;
 extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 extern void cam_battle_2p_init2();
 extern void camChangeFinishInstant(void);
@@ -70,13 +70,13 @@ typedef struct cam_battle_2p_main_StructA {
     u8 pad2B6[0x192]; cam_battle_2p_init1_StructB **unk448;
     u8 pad44C[0xBE5], unk1031;
 } cam_battle_2p_main_StructA;
-#define G (*(cam_battle_2p_main_StructA *)&D_801BBBF0)
+#define G (*(cam_battle_2p_main_StructA *)&gGameWork)
 #define ANG (*(s16 *)D_801BBB40)
 extern void camSetSlotInstant(s32);
 extern void camBattleStepSwitchStub(void), camBattleActionSwitchStub(void);
 extern f32 func_8002FC20(f32);
-extern s16 func_8001EF38(f32, f32);
-extern f32 func_8001EB64(s16), func_8001EAD0(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern f32 mathCosTbl13(s16), mathSinTbl13(s16);
 extern void dbgPrintf(s32, s32, s32, char *, ...);
 extern s32 D_801636F4;
 extern s32 D_80163C9C;
@@ -134,7 +134,7 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             sp54 = D_801BBB50 - D_801BBB44;
             sp4C = D_801BBB58 - D_801BBB4C;
             sp48 = func_8002FC20(sp54 * sp54 + sp4C * sp4C);
-            sp60 = func_8001EF38(sp4C, sp54);
+            sp60 = mathAtan2Tbl13(sp4C, sp54);
             p = G.unkE0->p2C;
             dx = p->x - D_80163C8C; dz = p->z - D_80163C94;
             func_8002FC20(dx * dx + dz * dz);
@@ -161,11 +161,11 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             diff = (s16)((s16)((((s16)((sp60 - 0x800))) & 0x1fff)) - ANG);
             arg1 = (diff & 0x1000) ? (diff & 0x1FFF) - 0x2000 : (diff & 0x1FFF);
             sp64 = ((arg1 / 16) << 16) >> 16; sp64 += ANG;
-            sp54 = func_8001EB64((sp64 = sp64 & 0x1fff)) * sp44;
+            sp54 = mathCosTbl13((sp64 = sp64 & 0x1fff)) * sp44;
             arg1 = (s32)G.unkE8->p2C;
             ((cam_battle_2p_init1_StructC *)arg1)->f30 = ((cam_battle_2p_init1_StructC *)arg1)->f3C - sp54;
             G.unkE8->p2C->f34 = (D_801BBB48 + D_801BBB54) * 0.5 + 35.0;
-            sp54 = func_8001EAD0((s32)sp64) * sp44;
+            sp54 = mathSinTbl13((s32)sp64) * sp44;
             arg1 = (s32)G.unkE8->p2C;
             ((cam_battle_2p_init1_StructC *)arg1)->f38 = ((cam_battle_2p_init1_StructC *)arg1)->f44 - sp54;
             G.unk232 = sp64; ANG = sp64;

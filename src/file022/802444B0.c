@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
 extern f64 D_80252770;
 extern f64 D_80252778;
@@ -52,84 +52,84 @@ void obj153SpawnParticles(u16 temp_a0) {
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
         size_random = randInt(0x14);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 70.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 245.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xDC, -4, (f32) (((f64) size_random / 100.0) + 2.0), 0xA, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 70.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 245.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xDC, -4, (f32) (((f64) size_random / 100.0) + 2.0), 0xA, 0);
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 50.0f), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-775.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 200.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 50.0f), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-775.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 200.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) ((f64) (sp88 - 0x1F4) / 10.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 250.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 0, 0);
+        fxSpawnParticle((f32) ((f64) (sp88 - 0x1F4) / 10.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 250.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 0, 0);
     }
     if ((temp_a0 < 0x3C0) && (temp_a0 >= 0x385) && !(temp_a0 & 3)) {
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-900.0) + ((f64) (temp_a0 - 0x348) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-900.0) + ((f64) (temp_a0 - 0x348) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
     }
     if ((temp_a0 >= 0x371) && !(temp_a0 & 1)) {
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x2E4) / 20.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x2E4) / 20.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
     }
     if ((temp_a0 >= 0x213) && !(temp_a0 & 1)) {
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 8, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 8, 0);
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-720.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 0xA, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-720.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 0xA, 0);
     }
     if ((temp_a0 >= 0x97) && !(temp_a0 & 3)) {
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + (-105.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-186.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 8, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 10.0) + (-105.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-186.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 8, 0);
         sp88 = randInt(0x3E8);
         sp8C = randInt(0x3E8);
         sp90 = randInt(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + -32.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-225.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 0xA, 0);
+        fxSpawnParticle((f32) (((f64) (sp88 - 0x1F4) / 10.0) + -32.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-225.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 0xA, 0);
     }
     if ((temp_a0 >= 0x213) && (temp_a0 < 0x33E)) {
         if (!((temp_a0 + 0x28) & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8((-151.5f), (-750.0f), 98.0f, -6.0f, 1.0f, 1.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
+            fxSpawnParticle((-151.5f), (-750.0f), 98.0f, -6.0f, 1.0f, 1.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
         }
         if (!(temp_a0 & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8(-181.0f, -700.0f, 0.0f, -6.0f, 1.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
+            fxSpawnParticle(-181.0f, -700.0f, 0.0f, -6.0f, 1.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
         }
     }
     if (temp_a0 >= 0x1F5) {
         if ((temp_a0 & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8(-185.0f, -740.0f, -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
+            fxSpawnParticle(-185.0f, -740.0f, -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
         }
     } else if ((temp_a0 >= 0x12D) && (temp_a0 < 0x1F4)) {
         if ((temp_a0 & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8(-185.0f, (-750.0f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + (0.8)), 3, 0);
+            fxSpawnParticle(-185.0f, (-750.0f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + (0.8)), 3, 0);
         }
     } else if ((temp_a0 >= 0x97) && (temp_a0 < 0xF0)) {
         if (!(temp_a0 & 3)) {
-            func_80129FB8(-185.0f, (-7.3e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
+            fxSpawnParticle(-185.0f, (-7.3e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
             sp80 = randInt(0x3E8);
             temp_s0 = randInt(0x3E8);
             sp88 = randInt(0x3E8);
             sp8C = randInt(0x14);
             sp90 = randInt(0x28);
-            func_80129FB8((f32) (((f64) (sp80 - 0x1F4) / 50.0) + -52.0), (f32) (((f64) (temp_s0 - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp88 - 0x1F4) / 50.0) + (-245.0)), 0.0f, 0.0f, 0.0f, 0.0f, sp8C + 0xEB, sp90 + 0xC8, 0, 0xFF, 0, 0, 0xC8, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 9, 0);
+            fxSpawnParticle((f32) (((f64) (sp80 - 0x1F4) / 50.0) + -52.0), (f32) (((f64) (temp_s0 - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp88 - 0x1F4) / 50.0) + (-245.0)), 0.0f, 0.0f, 0.0f, 0.0f, sp8C + 0xEB, sp90 + 0xC8, 0, 0xFF, 0, 0, 0xC8, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 9, 0);
         }
         if (!(temp_a0 & 1)) {
-            func_80129FB8(-185.0f, (-7.5e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + (0.8)), 3, 0);
+            fxSpawnParticle(-185.0f, (-7.5e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + (0.8)), 3, 0);
         }
     }
 }
 
-#define D_80164F40 D_80164F40__obj153Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj153Init
 #define D_8017AE98 D_8017AE98__obj153Init
 #define D_8017B608 D_8017B608__obj153Init
-#define D_801BBBF0 D_801BBBF0__obj153Init
+#define gGameWork gGameWork__obj153Init
 #define D_80250454 D_80250454__obj153Init
 #define D_802528D0 D_802528D0__obj153Init
 #define D_802528E8 D_802528E8__obj153Init
@@ -145,8 +145,8 @@ void obj153SpawnParticles(u16 temp_a0) {
 #define gobjSetMidProc gobjSetMidProc__obj153Init
 #define dobjCreate dobjCreate__obj153Init
 #define gobjCollectDobjs gobjCollectDobjs__obj153Init
-#define func_8000C3B0 func_8000C3B0__obj153Init
-#define func_8012C784 func_8012C784__obj153Init
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__obj153Init
+#define objSetDobjOwnKindModel objSetDobjOwnKindModel__obj153Init
 #define obj153Main obj153Main__obj153Init
 
 
@@ -215,9 +215,9 @@ typedef struct obj153Init_StructGlobal {
     u8 env3;
 } obj153Init_StructGlobal;
 
-extern obj153Init_StructConfig D_80164F40;
+extern obj153Init_StructConfig gSdataModelDobjDesc;
 extern obj153Init_StructEntry D_80250454[];
-extern obj153Init_StructGlobal D_801BBBF0;
+extern obj153Init_StructGlobal gGameWork;
 extern u8 D_8017B608[];
 extern u8 D_8017AE98[];
 extern s16 D_802528D0[];
@@ -233,8 +233,8 @@ extern s8 D_8025291B;
 extern s8 D_8025291C;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern u32 func_8000C3B0(obj153Init_StructNode *);
-extern void func_8012C784(s32, s32, u8);
+extern u32 dobjFlagsToDisplayList(obj153Init_StructNode *);
+extern void objSetDobjOwnKindModel(s32, s32, u8);
 extern void obj153Main(s32, void *);
 extern void gobjSetMidProc(s32, void (*)(void));
 
@@ -245,7 +245,7 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
 #define DPRINT(args) ((void)(args))
 
     for (i = 0; i < 11; i++) {
-        configs[i] = D_80164F40;
+        configs[i] = gSdataModelDobjDesc;
         D_802528D0[i] = 0;
         entry = &D_80250454[i];
         D_802528E8[i] = (f32)entry->value;
@@ -263,11 +263,11 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             arg1[i]->object->color1 = entry->color1;
             arg1[i]->object->color2 = entry->color2;
             arg1[i]->object->flags |= 0x400;
-            arg1[i]->object->env0 = D_801BBBF0.env0;
-            arg1[i]->object->env1 = D_801BBBF0.env1;
-            arg1[i]->object->env2 = D_801BBBF0.env2;
-            arg1[i]->object->env3 = D_801BBBF0.env3;
-            func_8012C784(arg0, i, entry->id);
+            arg1[i]->object->env0 = gGameWork.env0;
+            arg1[i]->object->env1 = gGameWork.env1;
+            arg1[i]->object->env2 = gGameWork.env2;
+            arg1[i]->object->env3 = gGameWork.env3;
+            objSetDobjOwnKindModel(arg0, i, entry->id);
             break;
         case 7:
             configs[i].b = 0x80000C00;
@@ -278,15 +278,15 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             arg1[i]->object->model = (u32)D_8017AE98;
             if (entry->mode == 1) {
                 arg1[i]->object->flags = 0x13;
-                arg1[i]->object->model = func_8000C3B0(*arg1);
-                arg1[i]->object->env0 = D_801BBBF0.env0;
-                arg1[i]->object->env1 = D_801BBBF0.env1;
-                arg1[i]->object->env2 = D_801BBBF0.env2;
-                arg1[i]->object->env3 = D_801BBBF0.env3;
+                arg1[i]->object->model = dobjFlagsToDisplayList(*arg1);
+                arg1[i]->object->env0 = gGameWork.env0;
+                arg1[i]->object->env1 = gGameWork.env1;
+                arg1[i]->object->env2 = gGameWork.env2;
+                arg1[i]->object->env3 = gGameWork.env3;
             } else {
                 DPRINT((entry->mode));
             }
-            func_8012C784(arg0, i, entry->id);
+            objSetDobjOwnKindModel(arg0, i, entry->id);
             if (entry->scale == 0) {
                 arg1[i]->object->sx = arg1[i]->object->sy = arg1[i]->object->sz = 1.0f;
             } else {
@@ -297,21 +297,21 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
         }
     }
 #undef DPRINT
-    D_80252914 = D_801BBBF0.color0;
-    D_80252915 = D_801BBBF0.color1;
-    D_80252916 = D_801BBBF0.color2;
-    D_80252917 = D_801BBBF0.color3;
-    D_80252918 = D_801BBBF0.color4;
-    D_80252919 = D_801BBBF0.color5;
-    D_8025291A = D_801BBBF0.color6;
-    D_8025291B = D_801BBBF0.color7;
-    D_8025291C = D_801BBBF0.color8;
+    D_80252914 = gGameWork.color0;
+    D_80252915 = gGameWork.color1;
+    D_80252916 = gGameWork.color2;
+    D_80252917 = gGameWork.color3;
+    D_80252918 = gGameWork.color4;
+    D_80252919 = gGameWork.color5;
+    D_8025291A = gGameWork.color6;
+    D_8025291B = gGameWork.color7;
+    D_8025291C = gGameWork.color8;
     gobjSetMidProc(arg0, obj153Main);
 }
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_8017AE98
 #undef D_8017B608
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80250454
 #undef D_802528D0
 #undef D_802528E8
@@ -327,11 +327,11 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8000C3B0
-#undef func_8012C784
+#undef dobjFlagsToDisplayList
+#undef objSetDobjOwnKindModel
 #undef obj153Main
 
-#define D_801BBBF0 D_801BBBF0__obj153Main
+#define gGameWork gGameWork__obj153Main
 #define D_801BCAE0 D_801BCAE0__obj153Main
 #define D_801BCB0E D_801BCB0E__obj153Main
 #define D_801BCB0F D_801BCB0F__obj153Main
@@ -356,19 +356,19 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
 #define D_80252915 D_80252915__obj153Main
 #define D_80252916 D_80252916__obj153Main
 #define sndPlay sndPlay__obj153Main
-#define func_8011AAF4 func_8011AAF4__obj153Main
-#define func_8012FE50 func_8012FE50__obj153Main
-#define func_80130264 func_80130264__obj153Main
-#define func_80130290 func_80130290__obj153Main
-#define func_801518D4 func_801518D4__obj153Main
+#define camera_changeEX camera_changeEX__obj153Main
+#define roomRequestChange roomRequestChange__obj153Main
+#define gfxIsHiRes gfxIsHiRes__obj153Main
+#define gfxIsHiResVariant0 gfxIsHiResVariant0__obj153Main
+#define rumblePlay rumblePlay__obj153Main
 #define func_801C3B10 func_801C3B10__obj153Main
 #define func_801C3B2C func_801C3B2C__obj153Main
-#define func_801FBB30 func_801FBB30__obj153Main
+#define hudHpHide hudHpHide__obj153Main
 #define a10FallSpeedStep a10FallSpeedStep__obj153Main
 #define a10SinOffset a10SinOffset__obj153Main
 #define a10FlashPattern a10FlashPattern__obj153Main
 #define a10RumblePattern a10RumblePattern__obj153Main
-extern obj153Init_StructGlobal D_801BBBF0;
+extern obj153Init_StructGlobal gGameWork;
 extern s16 D_802528D0[];
 extern f32 D_802528E8[];
 extern u8 D_80252914;
@@ -415,20 +415,20 @@ extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern s32 func_80130264();
-extern s32 func_80130290();
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern s32 gfxIsHiRes();
+extern s32 gfxIsHiResVariant0();
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
-extern void func_801FBB30();
+extern void hudHpHide();
 extern f32 a10FallSpeedStep(f32);
 extern f32 a10SinOffset(f32, u16, f32, u16);
 extern s32 a10FlashPattern(u16);
 extern s32 a10RumblePattern(u16);
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BCAE0
 #undef D_801BCB0E
 #undef D_801BCB0F
@@ -443,19 +443,19 @@ extern s32 a10RumblePattern(u16);
 #undef D_80252915
 #undef D_80252916
 #undef sndPlay
-#undef func_8011AAF4
-#undef func_8012FE50
-#undef func_80130264
-#undef func_80130290
-#undef func_801518D4
+#undef camera_changeEX
+#undef roomRequestChange
+#undef gfxIsHiRes
+#undef gfxIsHiResVariant0
+#undef rumblePlay
 #undef func_801C3B10
 #undef func_801C3B2C
-#undef func_801FBB30
+#undef hudHpHide
 #undef a10FallSpeedStep
 #undef a10SinOffset
 #undef a10FlashPattern
 #undef a10RumblePattern
-#define D_801BBBF0 D_801BBBF0__obj153Main_4e33b63d
+#define gGameWork gGameWork__obj153Main_4e33b63d
 #define D_801BCAE0 D_801BCAE0__obj153Main_4e33b63d
 #define D_801BCB0E D_801BCB0E__obj153Main_4e33b63d
 #define D_801BCB0F D_801BCB0F__obj153Main_4e33b63d
@@ -469,14 +469,14 @@ extern s32 a10RumblePattern(u16);
 #define D_80252915 D_80252915__obj153Main_4e33b63d
 #define D_80252916 D_80252916__obj153Main_4e33b63d
 #define sndPlay sndPlay__obj153Main_4e33b63d
-#define func_8011AAF4 func_8011AAF4__obj153Main_4e33b63d
-#define func_8012FE50 func_8012FE50__obj153Main_4e33b63d
-#define func_80130264 func_80130264__obj153Main_4e33b63d
-#define func_80130290 func_80130290__obj153Main_4e33b63d
-#define func_801518D4 func_801518D4__obj153Main_4e33b63d
+#define camera_changeEX camera_changeEX__obj153Main_4e33b63d
+#define roomRequestChange roomRequestChange__obj153Main_4e33b63d
+#define gfxIsHiRes gfxIsHiRes__obj153Main_4e33b63d
+#define gfxIsHiResVariant0 gfxIsHiResVariant0__obj153Main_4e33b63d
+#define rumblePlay rumblePlay__obj153Main_4e33b63d
 #define func_801C3B10 func_801C3B10__obj153Main_4e33b63d
 #define func_801C3B2C func_801C3B2C__obj153Main_4e33b63d
-#define func_801FBB30 func_801FBB30__obj153Main_4e33b63d
+#define hudHpHide hudHpHide__obj153Main_4e33b63d
 #define a10FallSpeedStep a10FallSpeedStep__obj153Main_4e33b63d
 #define a10SinOffset a10SinOffset__obj153Main_4e33b63d
 #define a10FlashPattern a10FlashPattern__obj153Main_4e33b63d
@@ -484,7 +484,7 @@ extern s32 a10RumblePattern(u16);
 #define obj153Main_StructG obj153Main_StructG__obj153Main_4e33b63d
 #define obj153Main_StructInner obj153Main_StructInner__obj153Main_4e33b63d
 #define obj153Main_StructMid obj153Main_StructMid__obj153Main_4e33b63d
-extern obj153Init_StructGlobal D_801BBBF0;
+extern obj153Init_StructGlobal gGameWork;
 extern s16 D_802528D0[];
 extern f32 D_802528E8[];
 extern u8 D_80252914;
@@ -520,14 +520,14 @@ extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern s32 func_80130264();
-extern s32 func_80130290();
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern s32 gfxIsHiRes();
+extern s32 gfxIsHiResVariant0();
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
-extern void func_801FBB30();
+extern void hudHpHide();
 extern f32 a10FallSpeedStep(f32);
 extern f32 a10SinOffset(f32, u16, f32, u16);
 extern s32 a10FlashPattern(u16);
@@ -543,12 +543,12 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
     f32 sp6C;
     u16 sp6A;
 
-    if (((obj153Main_StructG *)&D_801BBBF0)->pDC != NULL) {
-        if (((obj153Main_StructG *)&D_801BBBF0)->pDC->p24 != NULL) {
-            if (((obj153Main_StructG *)&D_801BBBF0)->bF5 != 0) {
+    if (((obj153Main_StructG *)&gGameWork)->pDC != NULL) {
+        if (((obj153Main_StructG *)&gGameWork)->pDC->p24 != NULL) {
+            if (((obj153Main_StructG *)&gGameWork)->bF5 != 0) {
                 u8 i;
-                ((obj153Main_StructG *)&D_801BBBF0)->pDC->p24->b22 = 0;
-                func_801FBB30();
+                ((obj153Main_StructG *)&gGameWork)->pDC->p24->b22 = 0;
+                hudHpHide();
                 D_801BCAE0 = 0x10;
                 func_801C3B2C(0);
                 func_801C3B10(0);
@@ -613,13 +613,13 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     }
                 } else if (D_802528E6 > 0x1F4) {
                     if (a10FlashPattern(D_802528E6) != 0) {
-                        D_801BBBF0.color0 = (u32)D_801BBBF0.color0 + (0xFF - D_801BBBF0.color0) * 0.25;
-                        D_801BBBF0.color1 = (u32)D_801BBBF0.color1 + (0x64 - D_801BBBF0.color1) * 0.25;
-                        D_801BBBF0.color2 = (u32)D_801BBBF0.color2 + (0x64 - D_801BBBF0.color2) * 0.25;
+                        gGameWork.color0 = (u32)gGameWork.color0 + (0xFF - gGameWork.color0) * 0.25;
+                        gGameWork.color1 = (u32)gGameWork.color1 + (0x64 - gGameWork.color1) * 0.25;
+                        gGameWork.color2 = (u32)gGameWork.color2 + (0x64 - gGameWork.color2) * 0.25;
                     } else {
-                        D_801BBBF0.color0 = (u32)D_801BBBF0.color0 + (D_80252914 - D_801BBBF0.color0) * 0.25;
-                        D_801BBBF0.color1 = (u32)D_801BBBF0.color1 + (D_80252915 - D_801BBBF0.color1) * 0.25;
-                        D_801BBBF0.color2 = (u32)D_801BBBF0.color2 + (D_80252916 - D_801BBBF0.color2) * 0.25;
+                        gGameWork.color0 = (u32)gGameWork.color0 + (D_80252914 - gGameWork.color0) * 0.25;
+                        gGameWork.color1 = (u32)gGameWork.color1 + (D_80252915 - gGameWork.color1) * 0.25;
+                        gGameWork.color2 = (u32)gGameWork.color2 + (D_80252916 - gGameWork.color2) * 0.25;
                     }
                 }
                 i = 0;
@@ -638,45 +638,45 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 } while (i < 11);
                 obj153SpawnParticles(D_802528E6);
                 if (D_802528E6 == 0x5A) {
-                    func_801518D4(0, 0, 0x3C);
+                    rumblePlay(0, 0, 0x3C);
                 }
                 if (D_802528E6 == 0x96) {
-                    func_801518D4(0, 3, 0x5A);
+                    rumblePlay(0, 3, 0x5A);
                 }
                 if (D_802528E6 == 0xFA) {
-                    func_801518D4(0, 1, 0x32);
+                    rumblePlay(0, 1, 0x32);
                 }
                 if (D_802528E6 == 0x12C) {
-                    func_801518D4(0, 3, 0xC8);
+                    rumblePlay(0, 3, 0xC8);
                 }
                 if (D_802528E6 == 0x1F4) {
-                    func_801518D4(0, 1, 0x1E);
+                    rumblePlay(0, 1, 0x1E);
                 }
                 if (D_802528E6 >= 0x212 && D_802528E6 < 0x33E) {
                     if (a10RumblePattern(D_802528E6) != 0) {
-                        func_801518D4(0, 7, 0xA);
+                        rumblePlay(0, 7, 0xA);
                     } else {
-                        func_801518D4(0, 0, 0xA);
+                        rumblePlay(0, 0, 0xA);
                     }
                 }
                 if (D_802528E6 == 0x33E) {
-                    func_801518D4(0, 0, 0x32);
+                    rumblePlay(0, 0, 0x32);
                 }
                 if (D_802528E6 == 0x370) {
-                    func_801518D4(0, 1, 0x14);
+                    rumblePlay(0, 1, 0x14);
                 }
                 if (D_802528E6 == 0x384) {
-                    func_801518D4(0, 2, 0x3C);
+                    rumblePlay(0, 2, 0x3C);
                 }
                 if (D_802528E6 >= 0x3C0) {
                     if (a10RumblePattern(D_802528E6) != 0) {
-                        func_801518D4(0, 7, 0xA);
+                        rumblePlay(0, 7, 0xA);
                     } else {
-                        func_801518D4(0, 0, 0xA);
+                        rumblePlay(0, 0, 0xA);
                     }
                 }
-                if (func_80130264() != 0) {
-                    if (func_80130290() != 0) {
+                if (gfxIsHiRes() != 0) {
+                    if (gfxIsHiResVariant0() != 0) {
                         sp6A = 0x900;
                     } else {
                         sp6A = 0x700;
@@ -717,18 +717,18 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                         fv1 = (-758.0f);
                     }
                 }
-                func_8011AAF4(D_8025272C, 0x243, arg0, 0, 1, 10.0f, sp80, sp7C, sp78, 10.0f, sp74, fv1, sp6C, 0.0f, 35.0f, -1, -1);
+                camera_changeEX(D_8025272C, 0x243, arg0, 0, 1, 10.0f, sp80, sp7C, sp78, 10.0f, sp74, fv1, sp6C, 0.0f, 35.0f, -1, -1);
                 if (D_802528E6++ == 0x3FC) {
                     sndPlay(0x6BF);
-                    ((obj153Main_StructG *)&D_801BBBF0)->h2 = 4;
-                    func_8012FE50(0xF, 0x5D, 2, 2, 2);
+                    ((obj153Main_StructG *)&gGameWork)->h2 = 4;
+                    roomRequestChange(0xF, 0x5D, 2, 2, 2);
                 }
             }
         }
     }
 }
 #undef D_802528E6
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BCAE0
 #undef D_801BCB0E
 #undef D_801BCB0F
@@ -742,14 +742,14 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #undef D_80252915
 #undef D_80252916
 #undef sndPlay
-#undef func_8011AAF4
-#undef func_8012FE50
-#undef func_80130264
-#undef func_80130290
-#undef func_801518D4
+#undef camera_changeEX
+#undef roomRequestChange
+#undef gfxIsHiRes
+#undef gfxIsHiResVariant0
+#undef rumblePlay
 #undef func_801C3B10
 #undef func_801C3B2C
-#undef func_801FBB30
+#undef hudHpHide
 #undef a10FallSpeedStep
 #undef a10SinOffset
 #undef a10FlashPattern
@@ -757,7 +757,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #undef obj153Main_StructG
 #undef obj153Main_StructInner
 #undef obj153Main_StructMid
-#define D_801BBBF0 D_801BBBF0__obj153Main
+#define gGameWork gGameWork__obj153Main
 #define D_801BCAE0 D_801BCAE0__obj153Main
 #define D_801BCB0E D_801BCB0E__obj153Main
 #define D_801BCB0F D_801BCB0F__obj153Main
@@ -772,20 +772,20 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #define D_80252915 D_80252915__obj153Main
 #define D_80252916 D_80252916__obj153Main
 #define sndPlay sndPlay__obj153Main
-#define func_8011AAF4 func_8011AAF4__obj153Main
-#define func_8012FE50 func_8012FE50__obj153Main
-#define func_80130264 func_80130264__obj153Main
-#define func_80130290 func_80130290__obj153Main
-#define func_801518D4 func_801518D4__obj153Main
+#define camera_changeEX camera_changeEX__obj153Main
+#define roomRequestChange roomRequestChange__obj153Main
+#define gfxIsHiRes gfxIsHiRes__obj153Main
+#define gfxIsHiResVariant0 gfxIsHiResVariant0__obj153Main
+#define rumblePlay rumblePlay__obj153Main
 #define func_801C3B10 func_801C3B10__obj153Main
 #define func_801C3B2C func_801C3B2C__obj153Main
-#define func_801FBB30 func_801FBB30__obj153Main
+#define hudHpHide hudHpHide__obj153Main
 #define a10FallSpeedStep a10FallSpeedStep__obj153Main
 #define a10SinOffset a10SinOffset__obj153Main
 #define a10FlashPattern a10FlashPattern__obj153Main
 #define a10RumblePattern a10RumblePattern__obj153Main
 #undef D_802528E6
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BCAE0
 #undef D_801BCB0E
 #undef D_801BCB0F
@@ -810,14 +810,14 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #undef D_80252915
 #undef D_80252916
 #undef sndPlay
-#undef func_8011AAF4
-#undef func_8012FE50
-#undef func_80130264
-#undef func_80130290
-#undef func_801518D4
+#undef camera_changeEX
+#undef roomRequestChange
+#undef gfxIsHiRes
+#undef gfxIsHiResVariant0
+#undef rumblePlay
 #undef func_801C3B10
 #undef func_801C3B2C
-#undef func_801FBB30
+#undef hudHpHide
 #undef a10FallSpeedStep
 #undef a10SinOffset
 #undef a10FlashPattern

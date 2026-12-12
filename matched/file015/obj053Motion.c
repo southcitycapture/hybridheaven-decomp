@@ -6,7 +6,7 @@ struct obj053Motion_Struct {
 
 
 #define DPRINT(args)
-extern u16 func_80010550();
+extern u16 motionPlay();
 
 void obj053Motion(struct obj053Motion_Struct *arg0, s32 arg1, s32 arg2)
 {
@@ -16,5 +16,5 @@ void obj053Motion(struct obj053Motion_Struct *arg0, s32 arg1, s32 arg2)
     DPRINT((arg0));
   }
   temp = arg0->unk5C;
-  func_80010550(arg1, temp, arg2);
+  motionPlay(arg1, temp, arg2);
 }

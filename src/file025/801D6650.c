@@ -2,7 +2,7 @@
 
 
 extern void demo10Actor2CWaitBuilt();
-extern s32 func_8013B570(s32 a0, s32 a1, s32 a2, s32 a3, void *cb);
+extern s32 modelCreate(s32 a0, s32 a1, s32 a2, s32 a3, void *cb);
 extern u8 D_801BC3D8[];
 extern s32 D_801DB950;
 extern s32 D_801DB968;
@@ -22,7 +22,7 @@ void demo10Actor2CInit(s32 arg0, s32 arg1) {
     D_801DB978 = 0;
     D_801DB950 = 0;
     D_801DB980 = 0;
-    func_8013B570(arg0, 0x2C, 0, 4, demo10Actor2CWaitBuilt);
+    modelCreate(arg0, 0x2C, 0, 4, demo10Actor2CWaitBuilt);
     *(s16 *)(D_801BC3D8 + 0x3B2) = 0;
 }
 
@@ -32,13 +32,13 @@ typedef struct demo10Actor2CWaitBuilt_Struct {
     s32 unk24;
 } demo10Actor2CWaitBuilt_Struct;
 
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void demo10Actor2CMain();
 
 void demo10Actor2CWaitBuilt(demo10Actor2CWaitBuilt_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_8012D844(arg0, 0x28, 4);
+        objSetSeg9FromKind(arg0, 0x28, 4);
         gobjSetMidProc(arg0, demo10Actor2CMain);
         return;
     }
@@ -53,16 +53,16 @@ typedef struct demo10Actor2CMain_A { u8 pad[4]; struct demo10Actor2CMain_B *unk4
 typedef struct demo10Actor2CMain_B { u8 pad[0x2C]; u8 *unk2C; } demo10Actor2CMain_B;
 typedef struct demo10Actor2CMain_W { s32 a; s32 b; s32 c; } demo10Actor2CMain_W;
 extern s32 demoActorsWaiting();
-extern void func_8013A28C(void *, demo10Actor2CMain_W);
-extern s32 func_80010550(void *, void *);
-extern s32 func_80011140(void *, void *, demo10Actor2CMain_V, u32);
-extern s32 func_80129554(void *, s32, s32);
+extern void humanoidSetBodyMotion(void *, demo10Actor2CMain_W);
+extern s32 motionPlay(void *, void *);
+extern s32 motionBlendToAll(void *, void *, demo10Actor2CMain_V, u32);
+extern s32 fxCreatureDissolve(void *, s32, s32);
 extern void demo10Actor2CFaceAnimStep(void *);
 extern s32 gobjCollectDobjs(void *);
 void demo10Actor2CFadeStep(s32 arg0);
 struct demo10Actor2CIsAtMotionFrame_Struct;
 extern struct demo10Actor2CIsAtMotionFrame_Struct D_801E1748;
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801D672C[];
 extern u8 D_801BC025[];
 extern u8 D_801E1748_[];
@@ -76,18 +76,18 @@ void demo10Actor2CMain(demo10Actor2CMain_O *arg0, demo10Actor2CMain_A *arg1) {
     }
     if (D_801DB968 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(demo10Actor2CMain_W *)D_801DB968);
+        humanoidSetBodyMotion(gProcDobjs, *(demo10Actor2CMain_W *)D_801DB968);
         p = arg0->unk5C;
         p->unk76 = 1;
         D_801DB968 = 0;
     }
     v = (demo10Actor2CMain_V *)D_801DB96C;
     if (v != 0) {
-        if (func_80011140(arg1, arg0->unk5C, *v, (u32)v->c) != 0) {
+        if (motionBlendToAll(arg1, arg0->unk5C, *v, (u32)v->c) != 0) {
             D_801DB96C = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->unk5C) != 0) {
+        if (motionPlay(arg1, arg0->unk5C) != 0) {
             D_801DB970 = 1;
         } else {
             D_801DB970 = 0;
@@ -96,7 +96,7 @@ void demo10Actor2CMain(demo10Actor2CMain_O *arg0, demo10Actor2CMain_A *arg1) {
         *(demo10Actor2CMain_W *)&D_801E1738 = *(demo10Actor2CMain_W *)(D_801BC025 + 3);
     }
     if (D_801DB974 != 0) {
-        if (func_80129554(arg0, 0xFF, 0x6E) != 0) {
+        if (fxCreatureDissolve(arg0, 0xFF, 0x6E) != 0) {
             D_801DB974 = 0;
         }
     }
@@ -189,7 +189,7 @@ void demo10Actor2CSetFaceAnim(s32 arg0) {
         D_801E1760 = 0;
         return;
     }
-    func_8012D844((void *)D_801E1730, 0x28, 4);
+    objSetSeg9FromKind((void *)D_801E1730, 0x28, 4);
 }
 
 
@@ -219,10 +219,10 @@ void demo10Actor2CFaceAnimStep(void *arg0) {
         if (D_801DB984[D_801E1760].action != 1) goto advance;
         goto action1;
 action0:
-        func_8012D844(arg0, 0x28, 4);
+        objSetSeg9FromKind(arg0, 0x28, 4);
         goto advance;
 action1:
-        func_8012D844(arg0, 0x28, 5);
+        objSetSeg9FromKind(arg0, 0x28, 5);
         goto advance;
 advance:
         D_801E1760++;

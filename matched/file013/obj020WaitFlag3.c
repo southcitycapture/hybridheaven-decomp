@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 extern void obj020Delay();
 
 struct obj020WaitFlag3_Struct {
@@ -9,7 +9,7 @@ struct obj020WaitFlag3_Struct {
 };
 
 void obj020WaitFlag3(struct obj020WaitFlag3_Struct *arg0, s32 arg1) {
-    if (func_80133A24(3) != 0) {
+    if (evtFlagTest(3) != 0) {
         arg0->unk90 = 0x20;
         gobjSetMidProc(arg0, obj020Delay);
     }

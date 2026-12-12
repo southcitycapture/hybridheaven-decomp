@@ -1,6 +1,6 @@
 #include "context.h"
-extern void func_800179B0();
+extern void msgStart();
 
-void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1) {
-    func_800179B0(arg0, arg1);
+void demoTalkStartScript(s32 arg0, struct msgStart_Struct *arg1) {
+    msgStart(arg0, arg1);
 }

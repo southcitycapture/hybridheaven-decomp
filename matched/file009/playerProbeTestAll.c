@@ -1,27 +1,27 @@
 #include "common.h"
-struct func_801C3D90_StructB {
+struct playerIsReady_StructB {
     u8 pad[0x63];
     u8 unk63;
 };
-struct func_801C3D90_StructA {
+struct playerIsReady_StructA {
     u8 pad[0xDC];
-    struct func_801C3D90_StructB *unkDC;
+    struct playerIsReady_StructB *unkDC;
     s32 unkE0;
 };
-extern struct func_801C3D90_StructA D_801BBBF0;
-typedef struct func_801C4A5C_StructEntry { u16 flag, index; } func_801C4A5C_StructEntry;
-extern func_801C4A5C_StructEntry D_801E0B30[];
+extern struct playerIsReady_StructA gGameWork;
+typedef struct playerProbeSetPoints_StructEntry { u16 flag, index; } playerProbeSetPoints_StructEntry;
+extern playerProbeSetPoints_StructEntry D_801E0B30[];
 extern f32 D_801E4020[6];
-extern f32 func_8001EAD0(s32);
+extern f32 mathSinTbl13(s32);
 extern f32 func_8002FC20(f32);
-u16 func_801C3B20(void);
+u16 playerGetScriptState(void);
 s32 playerSetReport(s32 arg0);
-void func_801C3B7C(s32 arg0);
-extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+void playerSetContactObj(s32 arg0);
+extern s32 playerColLineTest(f32, f32, f32, f32, f32, f32);
 s32 playerCheckBodyClearance(void);
 
-extern f32 func_8001EB64(s32);
-extern s32 func_80126944(void);
+extern f32 mathCosTbl13(s32);
+extern s32 battleIsActive(void);
 extern u16 D_8017DC42;
 
 struct playerProbeTestAll_StructIn2 {
@@ -108,10 +108,10 @@ struct playerProbeTestAll_StructFlag {
     unsigned int index : 16;
 };
 
-#define H ((struct playerProbeTestAll_StructGlobal *)&D_801BBBF0)
-/* its own private alias of func_801C5A1C (6 float args), not playerCheckBodyClearance's */
-s32 func_801C5A1C__playerProbeTestAll(f32, f32, f32, f32, f32, f32);
-#define COLLISION func_801C5A1C__playerProbeTestAll
+#define H ((struct playerProbeTestAll_StructGlobal *)&gGameWork)
+/* its own private alias of playerColLineTest (6 float args), not playerCheckBodyClearance's */
+s32 playerColLineTest__playerProbeTestAll(f32, f32, f32, f32, f32, f32);
+#define COLLISION playerColLineTest__playerProbeTestAll
 #define SQRT_TWO(x, y) func_8002FC20(x)
 #define FABS(x) ((x) < 0.0f ? -(x) : (x))
 
@@ -184,7 +184,7 @@ u16 playerProbeTestAll(void *a0) {
                                 if ((s32) D_8017DC42 > 0) {
                                     t = s6->unk1C;
                                     if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                        func_801C3B7C(H->unk38C);
+                                        playerSetContactObj(H->unk38C);
                                         H->unkEF2 = (u16) (H->unkEF0 | 0x200);
                                         break;
                                     }
@@ -213,7 +213,7 @@ u16 playerProbeTestAll(void *a0) {
                                     if ((s32) D_8017DC42 > 0) {
                                         t = s6->unk1C;
                                         if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                            func_801C3B7C(H->unk38C);
+                                            playerSetContactObj(H->unk38C);
                                             H->unkEF2 = (u16) (H->unkEF0 | 0x200);
                                             H->unkEF0 = (u16) (H->unkEF0 | 1);
                                             break;
@@ -225,9 +225,9 @@ u16 playerProbeTestAll(void *a0) {
                                     H->unkEF0 = (u16) (H->unkEF0 | 0x8000);
                                     break;
                                 } else {
-                                    if ((H->unk35A == 0x13) && (func_801C3B20() == 0)) {
+                                    if ((H->unk35A == 0x13) && (playerGetScriptState() == 0)) {
                                         playerSetReport(1);
-                                        func_801C3B7C(H->unk38C);
+                                        playerSetContactObj(H->unk38C);
                                         arg0->unk40 = 0.0f;
                                         arg0->unk48 = 0.0f;
                                     }
@@ -278,12 +278,12 @@ u16 playerProbeTestAll(void *a0) {
                                     if ((H->unk368 != 0.0f) || (H->unk370 != 0.0f)) {
                                         H->unkEC4 |= *p;
                                     }
-                                    if (!(H->unkEF0 & 0x1000) && (t = s6->unk1C, (t != 0x0168004C)) && (t != 0x0168004F) && (t != 0x01680050) && (t != 0x0168002A) && (t != 0x01680053) && (t != 0x0168003A) && (t != 0x0168003B) && (t != 0x01680051) && (t != 0x01680052) && (H->unkEF8 == 0) && (func_80126944() != 1)) {
+                                    if (!(H->unkEF0 & 0x1000) && (t = s6->unk1C, (t != 0x0168004C)) && (t != 0x0168004F) && (t != 0x01680050) && (t != 0x0168002A) && (t != 0x01680053) && (t != 0x0168003A) && (t != 0x0168003B) && (t != 0x01680051) && (t != 0x01680052) && (H->unkEF8 == 0) && (battleIsActive() != 1)) {
                                         if (!(H->unkEF0 & 0x1000) && !(H->unkEF0 & 0x8000) && (H->unk35A == 0x1A)) {
                                             if ((s32) D_8017DC42 > 0) {
                                                 t = s6->unk1C;
                                                 if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                                    func_801C3B7C(H->unk38C);
+                                                    playerSetContactObj(H->unk38C);
                                                     H->unkEF2 = H->unkEF0;
                                                     break;
                                                 }
@@ -295,16 +295,16 @@ u16 playerProbeTestAll(void *a0) {
                                             break;
                                         } else if ((H->unk35A == 0xB) && (H->unkEC4 & 1)) {
                                             s1 = 0;
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
                                                 s1 = 1;
                                             }
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xB)) {
                                                 s1 = (s1 + 2) & 0xFF;
                                             }
                                             if ((s1 != 1) && (s1 != 2) && (s1 == 3) && (H->unkEF5 == 0)) {
@@ -314,16 +314,16 @@ u16 playerProbeTestAll(void *a0) {
                                             }
                                         } else if ((H->unk35A == 0xC) && (H->unkEC4 & 1)) {
                                             s1 = 0;
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
                                                 s1 = 1;
                                             }
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == 0xC)) {
                                                 s1 = (s1 + 2) & 0xFF;
                                             }
                                             if ((s1 != 1) && (s1 != 2) && (s1 == 3) && (H->unkEF5 == 0)) {
@@ -340,16 +340,16 @@ u16 playerProbeTestAll(void *a0) {
                                         } else if ((H->unk35A == 0x1C) || (H->unk35A == 0x17)) {
                                             sp93 = H->unk35A;
                                             s1 = 0;
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
                                                 s1 = 1;
                                             }
-                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) func_8001EAD0((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) func_8001EB64((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
-                                            fs2 = func_8001EAD0(H->unkE0->unk2C->unk12);
-                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) func_8001EB64(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
+                                            fs1 = (f32) ((f64) H->unkD40[p[1]] + ((f64) mathSinTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs0 = (f32) ((f64) H->unkDC0[p[1]] + ((f64) mathCosTbl13((s16) (H->unkE0->unk2C->unk12 + 0x1800)) * 3.0));
+                                            fs2 = mathSinTbl13(H->unkE0->unk2C->unk12);
+                                            if ((COLLISION(fs1, H->unkD80[p[1]], fs0, (f32) (((f64) fs2 * 6.0) + (f64) fs1), H->unkE40[p[1]] + spA8, (f32) (((f64) mathCosTbl13(H->unkE0->unk2C->unk12) * 6.0) + (f64) fs0)) != 0) && (H->unk35A == sp93)) {
                                                 s1 = (s1 + 2) & 0xFF;
                                             }
                                             if ((s1 != 1) && (s1 != 2) && (s1 == 3)) {
@@ -369,17 +369,17 @@ u16 playerProbeTestAll(void *a0) {
                                                 continue;
                                             }
                                         } else if ((H->unk35A == 6) && (H->unkEF5 == 0)) {
-                                            if (func_801C3B20() == 0) {
+                                            if (playerGetScriptState() == 0) {
                                                 playerSetReport(1);
-                                                func_801C3B7C(H->unk38C);
+                                                playerSetContactObj(H->unk38C);
                                                 arg0->unk40 = 0.0f;
                                                 arg0->unk48 = 0.0f;
                                                 continue;
                                             }
                                         } else if ((H->unk35A == 7) && (H->unkEF5 == 0)) {
-                                            if (func_801C3B20() == 0) {
+                                            if (playerGetScriptState() == 0) {
                                                 playerSetReport(2);
-                                                func_801C3B7C(H->unk38C);
+                                                playerSetContactObj(H->unk38C);
                                                 arg0->unk40 = 0.0f;
                                                 arg0->unk48 = 0.0f;
                                                 continue;
@@ -416,7 +416,7 @@ u16 playerProbeTestAll(void *a0) {
                                     if ((s32) D_8017DC42 > 0) {
                                         t = s6->unk1C;
                                         if ((t != 0x01680012) && (t != 0x01680013) && (t != 0x01680014)) {
-                                            func_801C3B7C(H->unk38C);
+                                            playerSetContactObj(H->unk38C);
                                             H->unkEF2 = H->unkEF0;
                                             break;
                                         }
@@ -563,7 +563,7 @@ u16 playerProbeTestAll(void *a0) {
         *sp9C += fs5;
         *sp98 += spA8;
         *sp94 += fs4;
-        return ((struct playerProbeTestAll_StructResult *)&D_801BBBF0)->flags;
+        return ((struct playerProbeTestAll_StructResult *)&gGameWork)->flags;
     }
     return 0;
 }

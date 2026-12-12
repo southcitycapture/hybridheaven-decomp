@@ -47,18 +47,18 @@ void demoActor57AMain(struct demoActor57AMain_A0 *arg0, struct demoActor2DMain_O
     }
     if (D_801DAF18 != 0) {
         gobjCollectDobjs(arg0);
-        func_8013A28C(D_8008DA88, *(struct demoActor2DMain_S3 *)D_801DAF18);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor2DMain_S3 *)D_801DAF18);
         p = (struct demoActor2DMain_F3 *)arg0->unk5C;
         ((struct demoActor57AMain_In *)p)->unk76 = 1;
         D_801DAF18 = 0;
     }
     p = (struct demoActor2DMain_F3 *)D_801DAF1C;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->unk5C, *p, (u32)p->c) != 0) {
+        if (motionBlendToAll(arg1, arg0->unk5C, *p, (u32)p->c) != 0) {
             D_801DAF1C = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->unk5C) != 0) {
+        if (motionPlay(arg1, arg0->unk5C) != 0) {
             D_801DAF40 = 1;
         } else {
             D_801DAF40 = 0;

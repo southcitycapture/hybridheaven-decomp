@@ -11,7 +11,7 @@ struct cpuBrosChooseDefense_Struct1 {
     u8 unk333;
 };
 extern s32 battleRand();
-extern void func_8022A834(void *, void *);
+extern void battleCpuPickEvadeDir(void *, void *);
 
 void cpuBrosChooseDefense(struct cpuBrosChooseDefense_Struct0 *arg0, struct cpuBrosChooseDefense_Struct1 *arg1) {
     s32 result;
@@ -28,7 +28,7 @@ zero:
     arg1->unk333++;
     return;
 one:
-    func_8022A834(arg0, arg1);
+    battleCpuPickEvadeDir(arg0, arg1);
     arg1->unk333++;
     return;
 other:

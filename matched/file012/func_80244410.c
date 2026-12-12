@@ -1,12 +1,12 @@
 #include "common.h"
 s32 func_80244174(u8 arg0, u8 arg1, s8 arg2);
 
-extern void func_8022C5AC();
+extern void battleFighterResetParts();
 extern u8 gPlayerParams[];
 extern u8 D_8017DCDE[];
 extern s8 D_8017DD8A;
 extern s8 D_8017DD8B;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct {
     s16 f0;
@@ -45,22 +45,22 @@ void func_80244410(func_80244410_Struct *arg0) {
     u8 *other;
     u8 side;
 
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         amount = D_8017DD8A;
     } else {
         amount = D_8017DD8B;
     }
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         self = gPlayerParams;
     } else {
         self = D_8017DCDE;
     }
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         other = D_8017DCDE;
     } else {
         other = gPlayerParams;
     }
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         side = 0;
     } else {
         side = 1;
@@ -83,5 +83,5 @@ void func_80244410(func_80244410_Struct *arg0) {
             func_80244410_ADD_STAT(arg0->f8E[i], amount / 2);
         }
     }
-    func_8022C5AC(arg0);
+    battleFighterResetParts(arg0);
 }

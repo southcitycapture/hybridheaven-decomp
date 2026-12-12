@@ -19,7 +19,7 @@ void obj082PlayerAct5(u16 *arg0, struct obj082PlayerAct5_S3 *arg1) {
 
     v = arg0[0x3C / 2]++;
     if (v == 0x1E) {
-        func_8011AAF4(D_8025C51C, 0x38A, arg0, 0, 1, 0.0f, 36.0f, -310.0f, -115.0f, 0.0f, 83.0f, (-333.0f), -50.0f, 0.0f, 55.0f, -1, -1);
+        camera_changeEX(D_8025C51C, 0x38A, arg0, 0, 1, 0.0f, 36.0f, -310.0f, -115.0f, 0.0f, 83.0f, (-333.0f), -50.0f, 0.0f, 55.0f, -1, -1);
     }
     if (v >= 0x3C) {
         p = arg1->p1C->p30;
@@ -35,9 +35,9 @@ void obj082PlayerAct5(u16 *arg0, struct obj082PlayerAct5_S3 *arg1) {
             sp.c = 6.0f;
             func_801C2F0C(5, &sp);
         } else if (v == 0x96) {
-            func_8011AAF4(D_8025C554, 0x39C, arg0, 0, 1, 0.0f, 160.0f, -316.0f, 0.0f, 0.0f, 69.0f, -342.0f, -2.0f, 0.0f, 30.0f, -1, -1);
+            camera_changeEX(D_8025C554, 0x39C, arg0, 0, 1, 0.0f, 160.0f, -316.0f, 0.0f, 0.0f, 69.0f, -342.0f, -2.0f, 0.0f, 30.0f, -1, -1);
         } else if (v == 0xC3) {
-            func_8011AAF4(D_8025C58C, 0x3A1, arg0, 0, 1, 0.0f, 80.0f, -340.0f, 0.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
+            camera_changeEX(D_8025C58C, 0x3A1, arg0, 0, 1, 0.0f, 80.0f, -340.0f, 0.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
             arg0[0x3C / 2] = 0;
             gobjSetMidProc(arg0, obj082PlayerActs);
         }

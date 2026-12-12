@@ -14,7 +14,7 @@ struct battleCmdCButtonSetLayout_Struct {
 };
 extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 #define B ((u8 *)&D_80240880)
-extern s32 D_8008DA88[];
+extern s32 gProcDobjs[];
 extern u8 gobjCollectDobjs(s32);
 extern void (*D_80216D10[])(void *, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
@@ -47,12 +47,12 @@ void battleCmdCButtonCreateCodeRows(s32 arg0) {
     dobjCreateSprite((void *)arg0, &output, 6, 0xE1, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[q]);
     dobjCreateSprite((void *)arg0, &output, 6, 0xF2, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[r]);
     if (((battleCmdCButtonCreateCodeRows_StructEntry *)(B + off + (s32)n))->active == 0) {
-        ((u8 *)D_8008DA88[idx + 1])[0x22] = 0;
-        ((u8 *)D_8008DA88[idx])[0x22] = ((u8 *)D_8008DA88[idx + 1])[0x22];
+        ((u8 *)gProcDobjs[idx + 1])[0x22] = 0;
+        ((u8 *)gProcDobjs[idx])[0x22] = ((u8 *)gProcDobjs[idx + 1])[0x22];
     }
     if (B[0x22] == B[0x20] && (s32)n >= B[0x23] - B[0x20] * 4 - 1) {
         break;
     }
     }
-    *(s32 *)(B + 8) = D_8008DA88[saved];
+    *(s32 *)(B + 8) = gProcDobjs[saved];
 }

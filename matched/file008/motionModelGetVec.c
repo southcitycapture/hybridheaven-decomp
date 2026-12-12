@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_801517CC();
+extern s32 motionModelIsValid();
 
 struct motionModelGetVec_Struct {
     u8 pad0[0x40];
@@ -16,7 +16,7 @@ struct motionModelGetVec_Dst {
 };
 
 s32 motionModelGetVec(struct motionModelGetVec_Struct *arg0, struct motionModelGetVec_Dst *arg1) {
-    if (func_801517CC() != 0) {
+    if (motionModelIsValid() != 0) {
         arg1->unk0 = arg0->unk40;
         arg1->unk4 = arg0->unk44;
         arg1->unk8 = arg0->unk48;

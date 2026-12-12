@@ -3,7 +3,7 @@
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80387C64[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct battleMotionCamStart_StructCam {
     u8 pad0[0x30];
     f32 unk30;
@@ -72,8 +72,8 @@ typedef struct battleMotionCamStart_StructGlobal {
     u8 padF0[0x1118 - 0xF0];
     battleMotionCamStart_StructNew *unk1118;
 } battleMotionCamStart_StructGlobal;
-#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
-#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
+#define G ((battleMotionCamStart_StructGlobal *)gGameWork)
+#define NEW (*(battleMotionCamStart_StructNew **)(gGameWork + 0x1118))
 typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
     f32 unk4;
@@ -83,8 +83,8 @@ typedef struct battleMotionCamStart_StructPos {
     s16 unk12;
 } battleMotionCamStart_StructPos;
 extern void *gobjCreateChild();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void *battleMotionCamFindEntry(arg0);
 s32 battleMotionCamCheckTrackEitherSide(s32 arg0, u16 *arg1, u8 arg2);
 typedef struct battleMotionCamStart_StructSide {
@@ -158,8 +158,8 @@ found:
                     NEW->unk40 += 0x1000;
                     NEW->unk40 &= 0x1FFF;
                 }
-                NEW->unk44 = func_8001EAD0(NEW->unk40);
-                NEW->unk48 = func_8001EB64(NEW->unk40);
+                NEW->unk44 = mathSinTbl13(NEW->unk40);
+                NEW->unk48 = mathCosTbl13(NEW->unk40);
                 NEW->unk4C = cnt - 1;
                 NEW->unk50 = arg1;
                 NEW->unk54 = ent;

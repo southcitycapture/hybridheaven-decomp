@@ -52,13 +52,13 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern s32 playerShotRemove(s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 extern f32 D_801BBF74;
 extern f32 D_80217CC8[];
@@ -92,8 +92,8 @@ s32 obj054Kind24Step(obj054Kind24Step_Struct *arg0, obj054Kind24Step_Outer **arg
     }
     if (!(arg0->unkAC & 0x10)) {
         ang = (s16)(t * 50) & 0x1FFF;
-        arg1[1]->unk30->unk48 = (u32)(func_8001EB64(ang) * 127.0f + 128.0f);
-        arg1[1]->unk30->unk4A = (u32)(func_8001EAD0(ang) * 127.0f + 128.0f);
+        arg1[1]->unk30->unk48 = (u32)(mathCosTbl13(ang) * 127.0f + 128.0f);
+        arg1[1]->unk30->unk4A = (u32)(mathSinTbl13(ang) * 127.0f + 128.0f);
     }
     if (arg0->unk90 != 7 && arg0->unk90 != 0 && !(arg0->unkAC & 2)) {
         if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - (0.6), arg0->unk9C) != 0) {
@@ -114,7 +114,7 @@ s32 obj054Kind24Step(obj054Kind24Step_Struct *arg0, obj054Kind24Step_Outer **arg
     }
     if (!(arg0->unkAC & 0x10)) {
         if (arg0->unk90 != 7 && arg0->unk90 != 0) {
-            ret = func_801FD68C(arg0);
+            ret = obj054CheckShotHit(arg0);
             if (ret != 0) {
                 if (--arg0->unkB0 == 0) {
                     arg0->unk90 = 7;
@@ -123,7 +123,7 @@ s32 obj054Kind24Step(obj054Kind24Step_Struct *arg0, obj054Kind24Step_Outer **arg
                     sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
                     fxPoolSpawn(arg0->unk94, D_80217CC8[idx] + arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x11);
                 }
-                func_801FDB3C(ret);
+                playerShotRemove(ret);
             }
         }
     }

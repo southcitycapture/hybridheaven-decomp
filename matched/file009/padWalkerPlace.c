@@ -33,7 +33,7 @@ void padWalkerPlace(s32 a0, s32 a1) {
     struct padWalkerPlace_StructA *a;
 
     D_801E4A90 = 0;
-    a = (struct padWalkerPlace_StructA *) D_801BBBF0;
+    a = (struct padWalkerPlace_StructA *) gGameWork;
     a->unkE0->unk2C->unk4 = a->unk198;
     a->unkE0->unk2C->unk8 = a->unk19C;
     a->unkE0->unk2C->unkC = a->unk1A0;

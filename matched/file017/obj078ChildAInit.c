@@ -56,7 +56,7 @@ void obj078ChildAInit(obj078ChildAInit_Struct *arg0, obj078ChildAInit_Args *arg1
     f32 k;
     struct { s32 a[3]; } sp20;
 
-    *(func_80257B10_V *)&sp20 = D_80164F40;
+    *(obj079Init_V *)&sp20 = gSdataModelDobjDesc;
     sp20.a[1] = 0x80000300;
     dobjCreate(arg0, &sp20);
     sp20.a[1] = 0x80000300;
@@ -64,8 +64,8 @@ void obj078ChildAInit(obj078ChildAInit_Struct *arg0, obj078ChildAInit_Args *arg1
     sp20.a[1] = 0x80000300;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x375, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x375, 0);
     k = 0.0399999991f;
     arg1->unk0->unk30->unk24 |= 0x60300;
     arg1->unk0->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
@@ -80,7 +80,7 @@ void obj078ChildAInit(obj078ChildAInit_Struct *arg0, obj078ChildAInit_Args *arg1
     arg1->unk0->unk30->unk4D = 0xFF;
     arg1->unk0->unk30->unk4E = 0x66;
     arg1->unk0->unk22 = 0;
-    func_8012C89C(arg0, 1, 0x4D9, 0);
+    objSetDobjKindModel(arg0, 1, 0x4D9, 0);
     k = 0.00999999978f;
     arg1->unk4->unk30->unk24 |= 0x500;
     arg1->unk4->unk30->unk30 = (u32)D_80259920 | 0x40000000;
@@ -91,11 +91,11 @@ void obj078ChildAInit(obj078ChildAInit_Struct *arg0, obj078ChildAInit_Args *arg1
     arg1->unk4->unk30->unk49 = 0;
     arg1->unk4->unk30->unk4A = 0;
     arg1->unk4->unk30->unk4B = 0xFF;
-    arg1->unk4->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->unk4->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->unk4->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->unk4->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C89C(arg0, 2, 0x4D9, 0);
+    arg1->unk4->unk30->unk4C = gGameWork[0xF32];
+    arg1->unk4->unk30->unk4D = gGameWork[0xF33];
+    arg1->unk4->unk30->unk4E = gGameWork[0xF34];
+    arg1->unk4->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjKindModel(arg0, 2, 0x4D9, 0);
     k = 0.00999000017f;
     arg1->unk8->unk30->unk24 |= 0x100;
     arg1->unk8->unk30->unk30 = (u32)D_80259978 | 0x40000000;
@@ -112,6 +112,6 @@ void obj078ChildAInit(obj078ChildAInit_Struct *arg0, obj078ChildAInit_Args *arg1
     arg0->unk98 = 0.0f;
     arg0->unk9C = 0.0f;
     arg0->unkA0 = 0.0f;
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     gobjSetMidProc(arg0, obj078ChildAPlayerAct3);
 }

@@ -2,7 +2,7 @@
 #ifndef G
 extern int resFileAddr(unsigned short);
 #endif
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
     u16 unk30;
@@ -18,7 +18,7 @@ typedef struct camShakeUpdate_Struct {
     f32 unk1148;
     f32 unk114C;
 } camShakeUpdate_Struct;
-#define G ((camShakeUpdate_Struct *)D_801BBBF0)
+#define G ((camShakeUpdate_Struct *)gGameWork)
 
 
 typedef struct plApplyLaunch_StructObj {
@@ -40,9 +40,9 @@ typedef struct plApplyLaunch_StructGlobal {
     u8 pad2[0xAC];
     u16 angle;
 } plApplyLaunch_StructGlobal;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-#define GLOBAL ((plApplyLaunch_StructGlobal *)D_801BBBF0)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+#define GLOBAL ((plApplyLaunch_StructGlobal *)gGameWork)
 #define ANGLE (GLOBAL->p->p->angle)
 
 void plApplyLaunch(void *arg0)
@@ -52,8 +52,8 @@ void plApplyLaunch(void *arg0)
     switch (obj->state) {
     case 1:
         obj->y = 1.8f;
-        obj->x = (f64)func_8001EAD0(ANGLE);
-        obj->z = (f64)func_8001EB64(ANGLE);
+        obj->x = (f64)mathSinTbl13(ANGLE);
+        obj->z = (f64)mathCosTbl13(ANGLE);
         break;
     case 2:
         obj->y = 1.6f;
@@ -67,39 +67,39 @@ void plApplyLaunch(void *arg0)
         break;
     case 4:
         obj->y = 2.5f;
-        obj->x = func_8001EAD0(ANGLE) * 2.5;
-        obj->z = func_8001EB64(ANGLE) * 2.5;
+        obj->x = mathSinTbl13(ANGLE) * 2.5;
+        obj->z = mathCosTbl13(ANGLE) * 2.5;
         break;
     case 5:
-        obj->x = func_8001EAD0(ANGLE) * 0.3;
-        obj->z = func_8001EB64(ANGLE) * 0.3;
+        obj->x = mathSinTbl13(ANGLE) * 0.3;
+        obj->z = mathCosTbl13(ANGLE) * 0.3;
         break;
     case 6:
-        obj->x = (f64)func_8001EAD0(ANGLE);
-        obj->z = (f64)func_8001EB64(ANGLE);
+        obj->x = (f64)mathSinTbl13(ANGLE);
+        obj->z = (f64)mathCosTbl13(ANGLE);
         break;
     case 7:
         obj->y += 2.0;
         break;
     case 8:
-        obj->x = func_8001EAD0(ANGLE) * 0.1;
-        obj->z = func_8001EB64(ANGLE) * 0.1;
+        obj->x = mathSinTbl13(ANGLE) * 0.1;
+        obj->z = mathCosTbl13(ANGLE) * 0.1;
         break;
     case 9:
         obj->y = 2.0f;
         offset = GLOBAL->angle << 11;
-        obj->x = 2.0 * func_8001EAD0((s16)(ANGLE + offset));
-        obj->z = 2.0 * func_8001EB64((s16)(ANGLE + offset));
+        obj->x = 2.0 * mathSinTbl13((s16)(ANGLE + offset));
+        obj->z = 2.0 * mathCosTbl13((s16)(ANGLE + offset));
         break;
     case 10:
         obj->y = 2.2f;
-        obj->x = func_8001EAD0(ANGLE) * 1.8;
-        obj->z = func_8001EB64(ANGLE) * 1.8;
+        obj->x = mathSinTbl13(ANGLE) * 1.8;
+        obj->z = mathCosTbl13(ANGLE) * 1.8;
         break;
     case 11:
         obj->y = 2.5f;
-        obj->x = func_8001EAD0(ANGLE) * 0.5;
-        obj->z = func_8001EB64(ANGLE) * 0.5;
+        obj->x = mathSinTbl13(ANGLE) * 0.5;
+        obj->z = mathCosTbl13(ANGLE) * 0.5;
         break;
     }
     obj->state = 0;

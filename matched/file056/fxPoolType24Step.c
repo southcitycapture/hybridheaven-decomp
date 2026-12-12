@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 
 struct fxPoolType24Step_In {
     u8 pad0[8];
@@ -25,8 +25,8 @@ struct fxPoolType24Step_A {
 void fxPoolType24Step(struct fxPoolType24Step_A *arg0, struct fxPoolType24Step_Out **arg1) {
     s32 a;
     a = arg0->unk3C++;
-    (*arg1)->unk30->unk8 = func_8001EB64(arg0->unkA0) * (f32)(0xE - a) * (f64)1.0f + arg0->unk98;
-    (*arg1)->unk30->unkC = func_8001EAD0(arg0->unkA0) * (f32)(0xE - a) * (f64)1.0f + arg0->unk9C;
+    (*arg1)->unk30->unk8 = mathCosTbl13(arg0->unkA0) * (f32)(0xE - a) * (f64)1.0f + arg0->unk98;
+    (*arg1)->unk30->unkC = mathSinTbl13(arg0->unkA0) * (f32)(0xE - a) * (f64)1.0f + arg0->unk9C;
     if (a < 4) {
         (*arg1)->unk30->unk4B += 0x3C;
         return;

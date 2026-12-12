@@ -17,7 +17,7 @@ void cpuPoisonSacManAttackThinkInit(cpuPoisonSacManAttackThinkInit_Struct *arg0,
     void *var_a1;
     void *var_a2;
 
-    extern void func_80229500();
+    extern void battleCpuMoveReset();
 
     if (D_801BBCCC == arg0->unkC) {
         var_a1 = D_801BC03C;
@@ -29,7 +29,7 @@ void cpuPoisonSacManAttackThinkInit(cpuPoisonSacManAttackThinkInit_Struct *arg0,
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unk98 = 3;
     cpuPoisonSacManChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuPoisonSacManAttackThink);

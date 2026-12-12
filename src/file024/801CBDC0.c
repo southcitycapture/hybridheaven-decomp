@@ -16,21 +16,21 @@ struct obj181Init_Struct1 {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(s32, s32);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjFromPlacement(s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void dobjSetPriority(void *, u32);
 extern void gobjSetMidProc(s32, void *);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern s16 D_801CFE00;
 extern s8 D_801CFE02;
 extern s8 D_801CFE03;
 extern void obj181Main();
 
 void obj181Init(s32 arg0, struct obj181Init_Struct1 **arg1) {
-    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
-    func_8012C89C(arg0, 0, 0xE8, 0);
+    objSetDobjFromPlacement(arg0, 0);
+    objSetDobjKindModel(arg0, 0, 0xE8, 0);
     dobjSetPriority(*arg1, 0x80000C00);
     (*arg1)->unk30->unk18 = 1.0f;
     (*arg1)->unk30->unk1C = 1.0f;
@@ -43,8 +43,8 @@ void obj181Init(s32 arg0, struct obj181Init_Struct1 **arg1) {
 #undef obj181Main
 
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s16 D_80037750;
 extern u16 D_80089474[];
 extern const u8 D_801CFB44[];
@@ -83,8 +83,8 @@ void obj181Main(void *arg0, s32 arg1) {
     if (D_80089474[2] & 0xB000) {
         if (ST < 4) {
             ST = 4;
-            func_8011AAF4(D_801CFB44, 0xC1, arg0, 0, 2, 0.0f, 15.0f, 226.0f, 860.0f, 0.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
-            func_8001B204(0xF, 0x7D0, 0xB4, D_801CFB80, 0xFF, 4, 1);
+            camera_changeEX(D_801CFB44, 0xC1, arg0, 0, 2, 0.0f, 15.0f, 226.0f, 860.0f, 0.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
+            msgPrintf(0xF, 0x7D0, 0xB4, D_801CFB80, 0xFF, 4, 1);
         } else {
             D_80037750 = 1;
             return;
@@ -104,10 +104,10 @@ void obj181Main(void *arg0, s32 arg1) {
     if (k != 4) return;
     goto c4;
 c1:
-    func_8011AAF4(D_801CFBD4, 0xDC, arg0, 0, 1, 10.0f, 0.0f, 120.0f, 50.0f, 10.0f, 0.0f, 95.0f, -200.0f, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_801CFBD4, 0xDC, arg0, 0, 1, 10.0f, 0.0f, 120.0f, 50.0f, 10.0f, 0.0f, 95.0f, -200.0f, 0.0f, 35.0f, -1, -1);
     return;
 c2:
-    if (func_8011AAF4(D_801CFC10, 0xE2, arg0, 0, 2, 10.0f, 15.0f, 226.0f, 860.0f, 4294967296.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1) == 0) {
+    if (camera_changeEX(D_801CFC10, 0xE2, arg0, 0, 2, 10.0f, 15.0f, 226.0f, 860.0f, 4294967296.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1) == 0) {
         ST = 3;
     }
     return;
@@ -118,9 +118,9 @@ c3:
     } else {
         ST = 4;
     }
-    func_8001B204(0xF, 0x7D0, 0xB4, D_801CFC4C, v, 4, 1);
+    msgPrintf(0xF, 0x7D0, 0xB4, D_801CFC4C, v, 4, 1);
 c4:
-    func_8011AAF4(D_801CFC80, 0xEE, arg0, 0, 1, 10.0f, 15.0f, 226.0f, 860.0f, 10.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_801CFC80, 0xEE, arg0, 0, 1, 10.0f, 15.0f, 226.0f, 860.0f, 10.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
     p = ((void **)((u8 *)((void **)arg0)[9]))[12];
     p->unk12 += 0x20;
     p = ((void **)((void **)arg0)[9])[12];
@@ -144,10 +144,10 @@ struct obj182Start_Struct1 {
 };
 void obj182Start(struct obj182Start_Struct1 *arg0, s32 arg1);
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 
 void obj182Main(void *arg0, s32 arg1) {
-    func_8013B570(arg0, 0x50, 2, 3, obj182Start);
+    modelCreate(arg0, 0x50, 2, 3, obj182Start);
 }
 #undef obj182Start
 
@@ -159,8 +159,8 @@ struct obj182Start_Struct3 {
     s32 unk8;
 };
 
-extern void func_8013A28C(s32, struct obj182Start_Struct3);
-extern s32 func_80010550();
+extern void humanoidSetBodyMotion(s32, struct obj182Start_Struct3);
+extern s32 motionPlay();
 extern struct obj182Start_Struct3 D_801CE688;
 extern void obj182Motion2();
 
@@ -169,15 +169,15 @@ void obj182Start(struct obj182Start_Struct1 *arg0, s32 arg1) {
 
     temp_v0 = arg0->unk5C;
     temp_v0->unk78 = 1;
-    func_8013A28C(arg1, D_801CE688);
-    func_80010550(arg1, temp_v0);
+    humanoidSetBodyMotion(arg1, D_801CE688);
+    motionPlay(arg1, temp_v0);
     gobjSetMidProc((s32)arg0, (void *)obj182Motion2);
 }
 #undef obj182Motion2
 
 #define obj182Motion3 obj182Motion3__obj182Motion2
 
-extern void func_80127014();
+extern void objCommonHumanDestruct();
 extern void obj182Motion3();
 extern struct obj182Start_Struct3 D_801CE6AC;
 
@@ -186,12 +186,12 @@ void obj182Motion2(struct obj182Start_Struct1 *arg0, s32 arg1) {
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
-    sp1A = (u16) func_80010550(arg1, (s32) temp_a1);
+    sp1A = (u16) motionPlay(arg1, (s32) temp_a1);
     if ((u8) D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if (sp1A != 0) {
-        func_8013A28C(arg1, D_801CE6AC);
+        humanoidSetBodyMotion(arg1, D_801CE6AC);
         gobjSetMidProc((s32) arg0, obj182Motion3);
     }
 }
@@ -209,12 +209,12 @@ void obj182Motion3(struct obj182Start_Struct1 *arg0, s32 arg1) {
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
-    sp1A = (u16) func_80010550(arg1, temp_a1);
+    sp1A = (u16) motionPlay(arg1, temp_a1);
     if ((u8) D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if (sp1A != 0) {
-        func_8013A28C(arg1, D_801CE6B8);
+        humanoidSetBodyMotion(arg1, D_801CE6B8);
         D_801CFE04 = 3.0f;
         gobjSetMidProc((s32) arg0, obj182Hop);
     }
@@ -244,7 +244,7 @@ extern f64 D_801CFCE8;
 
 #undef obj182Motion5
 #define D_801CE6C4 D_801CE6C4__obj182Hop_f871d1cc
-#define func_8013A28C func_8013A28C__obj182Hop_f871d1cc
+#define humanoidSetBodyMotion humanoidSetBodyMotion__obj182Hop_f871d1cc
 #define obj182Start_Struct1 obj182Start_Struct1__obj182Hop_f871d1cc
 #define obj182Start_Struct2 obj182Start_Struct2__obj182Hop_f871d1cc
 #define obj182Start_Struct3 obj182Start_Struct3__obj182Hop_f871d1cc
@@ -281,7 +281,7 @@ struct obj182Hop_Struct1 {
     u8 pad2[0x5C - 0x28];
     void *unk5C;
 };
-extern void func_8013A28C(s32, struct obj182Start_Struct3);
+extern void humanoidSetBodyMotion(s32, struct obj182Start_Struct3);
 extern struct obj182Start_Struct3 D_801CE6C4;
 
 void obj182Hop(struct obj182Hop_Struct1 *arg0, s32 arg1) {
@@ -289,20 +289,20 @@ void obj182Hop(struct obj182Hop_Struct1 *arg0, s32 arg1) {
     void *temp_a1;
 
     temp_a1 = arg0->unk5C;
-    func_80010550(arg1, temp_a1);
+    motionPlay(arg1, temp_a1);
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk8 = temp_v0->unk8 + D_801CFE04;
     D_801CFE04 = (f32) ((f64) D_801CFE04 - (0.2));
     if (*(u8 *)&D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if ((f64) D_801CFE04 <= 0.0) {
-        func_8013A28C(arg1, D_801CE6C4);
+        humanoidSetBodyMotion(arg1, D_801CE6C4);
         gobjSetMidProc((s32) arg0, obj182Motion5);
     }
 }
 #undef D_801CE6C4
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef obj182Start_Struct1
 #undef obj182Start_Struct2
 #undef obj182Start_Struct3
@@ -323,12 +323,12 @@ void obj182Motion5(struct obj182Start_Struct1 *arg0, s32 arg1) {
     u16 temp_v1;
 
     temp_a1 = arg0->unk5C;
-    temp_v1 = func_80010550(arg1, temp_a1);
+    temp_v1 = motionPlay(arg1, temp_a1);
     if ((u8) D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if (temp_v1 != 0) {
-        func_8013A28C(arg1, D_801CE6D0);
+        humanoidSetBodyMotion(arg1, D_801CE6D0);
         D_801CFE02 = 1;
         gobjSetMidProc((s32) arg0, obj182Motion6);
     }
@@ -348,12 +348,12 @@ void obj182Motion6(struct obj182Start_Struct1 *arg0, s32 arg1) {
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
-    sp1A = (u16) func_80010550(arg1, (s32) temp_a1);
+    sp1A = (u16) motionPlay(arg1, (s32) temp_a1);
     if ((u8) D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if (sp1A != 0) {
-        func_8013A28C(arg1, D_801CE6DC);
+        humanoidSetBodyMotion(arg1, D_801CE6DC);
         gobjSetMidProc((s32) arg0, obj182Motion7);
     }
 }
@@ -370,12 +370,12 @@ void obj182Motion7(struct obj182Start_Struct1 *arg0, s32 arg1) {
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
-    sp1A = (u16) func_80010550(arg1, (s32) temp_a1);
+    sp1A = (u16) motionPlay(arg1, (s32) temp_a1);
     if ((u8) D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if (sp1A != 0) {
-        func_8013A28C(arg1, D_801CE6E8);
+        humanoidSetBodyMotion(arg1, D_801CE6E8);
         gobjSetMidProc((s32) arg0, obj182Motion8);
     }
 }
@@ -389,12 +389,12 @@ void obj182Motion8(struct obj182Start_Struct1 *arg0, s32 arg1) {
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
-    sp1A = (u16) func_80010550(arg1, (s32) temp_a1);
+    sp1A = (u16) motionPlay(arg1, (s32) temp_a1);
     if ((u8) D_801CFE02 >= 3) {
-        gobjSetMidProc((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, objCommonHumanDestruct);
     }
     if (sp1A != 0) {
-        func_8013A28C(arg1, D_801CE694);
+        humanoidSetBodyMotion(arg1, D_801CE694);
         D_801CFE02 = 2;
     }
 }

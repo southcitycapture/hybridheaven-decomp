@@ -3,13 +3,13 @@
 #include "common.h"
 #define DPRINT(args)
 
-typedef struct func_80233288_Struct {
+typedef struct battleCountTechUse_Struct {
     u8 pad[4];
     u8 count;
     u8 pad2;
-} func_80233288_Struct;
-extern struct func_80233288_Struct D_80183CE0[];
-extern u8 D_801BBBF0[];
+} battleCountTechUse_Struct;
+extern struct battleCountTechUse_Struct D_80183CE0[];
+extern u8 gGameWork[];
 
 
 typedef struct battleFighterCopyTechSkills_StructEntry {
@@ -45,7 +45,7 @@ void battleFighterCopyTechSkills(battleFighterCopyTechSkills_StructObj *obj) {
     u8 i;
 
     base = (u32)obj - 0x44C;
-    target = D_801BBBF0;
+    target = gGameWork;
     if (target) {
         DPRINT((target));
     }

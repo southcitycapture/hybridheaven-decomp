@@ -1,13 +1,13 @@
 #include "common.h"
 extern void D_8013AE20(void *, s32, s32);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_80360588(s32, s32);
 extern f32 D_8036153C(void *);
 extern void gobjSetMidProc();
 extern s32 func_801DB6B8(void *, s32, s32);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 void battleStrikeOnHitStub(s32 arg0);
 extern void *battleGetStrikeEntry(void *arg0);
 typedef struct battleStrikePlaySwingSound_Struct0 {
@@ -120,12 +120,12 @@ void battleComboFollowThrough(u8 *arg0, s32 arg1) {
     s32 first;
 
     sp34 = *(battleComboFollowThrough_Struct34 **)(arg0 + 0x5C);
-    if ((s32)arg0 == ((battleComboFollowThrough_StructGlobals *)D_801BBBF0)->unkDC) {
+    if ((s32)arg0 == ((battleComboFollowThrough_StructGlobals *)gGameWork)->unkDC) {
         s1 = D_801BC03C;
     } else {
         s1 = D_801BC3D8;
     }
-    if ((s32)arg0 != ((battleComboFollowThrough_StructGlobals *)D_801BBBF0)->unkDC) {
+    if ((s32)arg0 != ((battleComboFollowThrough_StructGlobals *)gGameWork)->unkDC) {
         sp2C = (battleComboCutToNext_StructS *) D_801BC03C;
     } else {
         sp2C = (battleComboCutToNext_StructS *) D_801BC3D8;
@@ -136,7 +136,7 @@ void battleComboFollowThrough(u8 *arg0, s32 arg1) {
         if (s1[0x2E8] >= 2 && s1[0x32C] == 0) {
             s1[0x32C] = 1;
             battleStrikeHitCheckEnd((s32)arg0, arg1, (void *)s1);
-            func_802254F8(arg0, 5, (u8)(u32)(D_8036153C(arg0) * 7.0f));
+            battleFighterRumblePlay(arg0, 5, (u8)(u32)(D_8036153C(arg0) * 7.0f));
             D_8013AE20(arg0, arg1, 0);
             battleStrikeOnHitStub((s32)arg0);
             ret_v = D_80360588((s32)arg0, arg1);
@@ -144,9 +144,9 @@ void battleComboFollowThrough(u8 *arg0, s32 arg1) {
             if (sp2C->unk2D8 == 0xD && sp2C->unk2DB != 0) {
                 battleStrikeGuardedHit(arg0, arg1, 0xA);
             } else {
-                first = ((battleComboFollowThrough_StructGlobals *)D_801BBBF0)->unkDC;
+                first = ((battleComboFollowThrough_StructGlobals *)gGameWork)->unkDC;
                 if ((s32)arg0 == first) {
-                    a3 = (u8 *)((battleComboFollowThrough_StructGlobals *)D_801BBBF0)->unkEC;
+                    a3 = (u8 *)((battleComboFollowThrough_StructGlobals *)gGameWork)->unkEC;
                 } else {
                     a3 = (u8 *)first;
                 }

@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_802294BC();
+extern void battleCpuPickCommand8Tech();
 extern void battleCpuPickTechnique();
 extern s32 battleRand();
 typedef struct cpuAlienBoss2ChooseAttack_StructA {
@@ -38,7 +38,7 @@ s32 cpuAlienBoss2ChooseAttack(cpuAlienBoss2ChooseAttack_StructA *arg0, cpuAlienB
         arg0->unkA0 = arg0->unkA0 - 1;
         arg0->unk9A = arg0->unk9A | 0x20;
     } else if (arg2->f != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else if ((f64)*(f32 *)(&D_801BC3D8 + 0x3A8) > 20.0) {
         arg1->unk2D8 = 0x13;

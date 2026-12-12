@@ -26,7 +26,7 @@ void obj032Sink(obj032Sink_Struct *arg0, s32 arg1) {
     t = arg0->unk94;
     arg0->unk94 = t - 1;
     if (t == 0) {
-        func_80020744(0x142);
+        sndPlay2(0x142);
         gobjSetMidProc(arg0, obj032Idle);
     }
 }

@@ -5,12 +5,12 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern u8 D_80164EF0[];
-extern void func_8012E584();
-extern void func_8012E654();
 extern void fxWallHitInit();
 extern void itemUseFxInit();
 extern void obj043Main();
 extern void obj046Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern void plAft();
 extern void plPre();
 extern void playerInit();
@@ -41,8 +41,8 @@ u32 D_801E0B78[0x16] = {
 };
 
 u32 D_801E0BD0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)playerStepFxInit,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)playerStepFxInit,
+    (u32)objCommonAft,
 };
 
 u32 D_801E0BE4[0x4] = {

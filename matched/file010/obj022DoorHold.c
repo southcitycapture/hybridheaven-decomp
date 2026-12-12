@@ -7,12 +7,12 @@ typedef struct obj022DoorHold_Struct {
 } obj022DoorHold_Struct;
 
 
-extern s32 func_8012CE9C(void *, void *, obj022DoorHold_Struct, s32);
+extern s32 objMotionStep(void *, void *, obj022DoorHold_Struct, s32);
 extern obj022DoorHold_Struct D_80216EB8;
 
 void obj022DoorHold(obj022DoorHold_Obj *arg0, s32 arg1) {
     s32 a;
 
     a = arg0->unk5C;
-    func_8012CE9C(arg1, a, D_80216EB8, 0x3C);
+    objMotionStep(arg1, a, D_80216EB8, 0x3C);
 }

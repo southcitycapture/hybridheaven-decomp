@@ -36,7 +36,7 @@ typedef struct SData {
     /* 0x28 */ s32 unk28;
     /* 0x2C */ u16 poolFile;        /* the texture pool's file id: dobjDraw sets segment 0xD to its base */
     /* 0x2E */ u8 pad2E[2];
-    /* 0x30 */ void *dl;            /* the display list (func_8000C3B0); dobjDraw masks 0x8FFFFFFF, bit 30 forces a
+    /* 0x30 */ void *dl;            /* the display list (dobjFlagsToDisplayList); dobjDraw masks 0x8FFFFFFF, bit 30 forces a
                                        redraw, bit 29 copies the list inline */
     /* 0x34 */ s32 unk34;
     /* 0x38 */ u8 pad38[2];
@@ -71,7 +71,7 @@ typedef struct NData {            /* 0x00-0x4F: as SData */
     /* 0x28 */ s32 unk28;
     /* 0x2C */ u16 poolFile;        /* the texture pool's file id: dobjDraw sets segment 0xD to its base */
     /* 0x2E */ u8 pad2E[2];
-    /* 0x30 */ void *dl;            /* the display list (func_8000C3B0); dobjDraw masks 0x8FFFFFFF, bit 30 forces a
+    /* 0x30 */ void *dl;            /* the display list (dobjFlagsToDisplayList); dobjDraw masks 0x8FFFFFFF, bit 30 forces a
                                        redraw, bit 29 copies the list inline */
     /* 0x34 */ s32 unk34;
     /* 0x38 */ u8 pad38[2];
@@ -107,7 +107,7 @@ typedef struct NData {            /* 0x00-0x4F: as SData */
 typedef struct GObj GObj;
 typedef struct DObj DObj;
 
-/* proc(obj, dobjs): dobjs is the object's DOBJ list as an array (gobjCollectDobjs fills D_8008DA88) */
+/* proc(obj, dobjs): dobjs is the object's DOBJ list as an array (gobjCollectDobjs fills gProcDobjs) */
 typedef void (*GObjProc)(GObj *obj, DObj **dobjs);
 
 /* what gobjCreate/gobjCreateChild/gobjReplace take (gobjSetup copies it to 0x10..0x20) */

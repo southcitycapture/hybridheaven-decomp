@@ -15,8 +15,8 @@ typedef struct obj018PlayerAct2_StructBBBF0 {
     u8 pad3[0xF10 - 0xF0E];
     s32 unkF10;
 } obj018PlayerAct2_StructBBBF0;
-extern struct obj018PlayerAct2_StructBBBF0 D_801BBBF0;
-extern f32 func_8001518C(f32);
+extern struct obj018PlayerAct2_StructBBBF0 gGameWork;
+extern f32 mathWrapDeg360(f32);
 extern f32 func_80029280(f32);
 extern f32 func_80032720(f32);
 struct obj018Pulse_StructA { u8 pad[0x90]; f32 unk90; };
@@ -31,18 +31,18 @@ void obj018Pulse(struct obj018Pulse_StructA *arg0, s32 arg1) {
     f32 t;
 
     arg0->unk90 = (f32)((f64)arg0->unk90 + (0.2));
-    t = func_80029280(func_8001518C(arg0->unk90)) * 40.0f;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF26 = (s32)(t + 40.0f);
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF28 = 0x28;
-    t = func_80032720(func_8001518C(arg0->unk90)) * 40.0f;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF27 = (s32)(t + 40.0f);
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF32 = 0x50;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF33 = 0;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF34 = 0;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF20 = (u16)(u32)(func_80029280(func_8001518C(arg0->unk90)) * 40.0f) + 0x96;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF21 = 0x80;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF22 = 0x80;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF23 = 0xFF;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF24 = 0;
-    ((struct obj018Pulse_StructB *)&D_801BBBF0)->unkF25 = 0;
+    t = func_80029280(mathWrapDeg360(arg0->unk90)) * 40.0f;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF26 = (s32)(t + 40.0f);
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF28 = 0x28;
+    t = func_80032720(mathWrapDeg360(arg0->unk90)) * 40.0f;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF27 = (s32)(t + 40.0f);
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF32 = 0x50;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF33 = 0;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF34 = 0;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF20 = (u16)(u32)(func_80029280(mathWrapDeg360(arg0->unk90)) * 40.0f) + 0x96;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF21 = 0x80;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF22 = 0x80;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF23 = 0xFF;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF24 = 0;
+    ((struct obj018Pulse_StructB *)&gGameWork)->unkF25 = 0;
 }

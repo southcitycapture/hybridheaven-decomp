@@ -7,9 +7,9 @@ typedef struct battleGrappleMoveAttempt_Struct {
     u8 unk22[2];
 } battleGrappleMoveAttempt_Struct;
 extern s32 func_801DB6B8();
-extern s32 func_8000E634(void *);
-extern s32 func_80011590(s32);
-extern void func_800112B0(s32, void *);
+extern s32 motionGetLength(void *);
+extern s32 motionScaleFrames(s32);
+extern void motionSetReverse(s32, void *);
 extern void battleGrappleMoveResolve();
 
 void battleGrappleMoveAttempt(s32 arg0, s32 arg1) {
@@ -38,12 +38,12 @@ void battleGrappleMoveAttempt(s32 arg0, s32 arg1) {
     if (a0 == 0x3C || a0 == 0x3B || a0 == 0x3D) {
         v1 = 0;
     } else if (a0 == 0x2B) {
-        v1 = func_80011590(10) & 0xFFFF;
+        v1 = motionScaleFrames(10) & 0xFFFF;
     } else {
-        v1 = (u32)((f64)(u32)func_8000E634(sp24->unk1C) * (0.15)) & 0xFFFF;
+        v1 = (u32)((f64)(u32)motionGetLength(sp24->unk1C) * (0.15)) & 0xFFFF;
     }
     if (v1 < sp24->unk20) {
-        func_800112B0(arg1, sp24->unk22);
+        motionSetReverse(arg1, sp24->unk22);
         gobjSetMidProc(arg0, battleGrappleMoveResolve);
     }
 }

@@ -50,17 +50,17 @@ struct obj054Kind00Start_Local {
     s32 unkC;
 };
 struct obj054Kind15Start_Local;
-extern struct obj054Kind15Start_Local D_80164F40;
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8000C3B0(void *);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00Start_Arg1 *arg1) {
     struct obj054Kind00Start_Local sp30;
     f32 t;
 
-    sp30 = *(struct obj054Kind00Start_Local *)&D_80164F40;
+    sp30 = *(struct obj054Kind00Start_Local *)&gSdataModelDobjDesc;
     sp30.unk4 = 0x80000900;
     dobjCreate(arg0, &sp30);
     dobjCreate(arg0, &sp30);
@@ -71,31 +71,31 @@ void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00S
         dobjCreate(arg0, &sp30);
     }
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCF, 0);
+    objSetDobjKindModel(arg0, 0, 0xCF, 0);
     arg1->o[0]->unk30->unk24 = 0x13;
-    arg1->o[0]->unk30->unk30 = func_8000C3B0(arg1->o[0]);
+    arg1->o[0]->unk30->unk30 = dobjFlagsToDisplayList(arg1->o[0]);
     arg1->o[0]->unk30->unk20 = (0.01f);
     t = arg1->o[0]->unk30->unk20;
     arg1->o[0]->unk30->unk1C = t;
     arg1->o[0]->unk30->unk18 = t;
     arg1->o[0]->unk30->unk24 |= 0x400;
-    arg1->o[0]->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->o[0]->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->o[0]->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->o[0]->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C89C(arg0, 1, 0xCF, 1);
+    arg1->o[0]->unk30->unk4C = gGameWork[0xF32];
+    arg1->o[0]->unk30->unk4D = gGameWork[0xF33];
+    arg1->o[0]->unk30->unk4E = gGameWork[0xF34];
+    arg1->o[0]->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjKindModel(arg0, 1, 0xCF, 1);
     arg1->o[1]->unk30->unk24 = 0x13;
-    arg1->o[1]->unk30->unk30 = func_8000C3B0(arg1->o[1]);
+    arg1->o[1]->unk30->unk30 = dobjFlagsToDisplayList(arg1->o[1]);
     arg1->o[1]->unk30->unk20 = (0.01f);
     t = arg1->o[1]->unk30->unk20;
     arg1->o[1]->unk30->unk1C = t;
     arg1->o[1]->unk30->unk18 = t;
     arg1->o[1]->unk30->unk24 |= 0x400;
-    arg1->o[1]->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->o[1]->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->o[1]->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->o[1]->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C89C(arg0, 2, 0xCF, 5);
+    arg1->o[1]->unk30->unk4C = gGameWork[0xF32];
+    arg1->o[1]->unk30->unk4D = gGameWork[0xF33];
+    arg1->o[1]->unk30->unk4E = gGameWork[0xF34];
+    arg1->o[1]->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjKindModel(arg0, 2, 0xCF, 5);
     t = (0.01f);
     arg1->o[2]->unk30->unk24 |= 0x100;
     arg1->o[2]->unk30->unk30 = (s32)D_8017B5A8 | 0x40000000;
@@ -110,17 +110,17 @@ void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00S
         arg1->o[2]->unk22 = 0;
     }
     if (arg0->unkAC & 0x20) {
-        func_8012C89C(arg0, 3, 0xE2, 0);
+        objSetDobjKindModel(arg0, 3, 0xE2, 0);
         arg1->o[3]->unk30->unk24 |= 0x400;
         arg1->o[3]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
         arg1->o[3]->unk30->unk20 = (0.01f);
         t = arg1->o[3]->unk30->unk20;
         arg1->o[3]->unk30->unk1C = t;
         arg1->o[3]->unk30->unk18 = t;
-        arg1->o[3]->unk30->unk4C = D_801BBBF0[0xF32];
-        arg1->o[3]->unk30->unk4D = D_801BBBF0[0xF33];
-        arg1->o[3]->unk30->unk4E = D_801BBBF0[0xF34];
-        arg1->o[3]->unk30->unk4F = D_801BBBF0[0xF35];
+        arg1->o[3]->unk30->unk4C = gGameWork[0xF32];
+        arg1->o[3]->unk30->unk4D = gGameWork[0xF33];
+        arg1->o[3]->unk30->unk4E = gGameWork[0xF34];
+        arg1->o[3]->unk30->unk4F = gGameWork[0xF35];
     }
     arg0->unk3C = randInt(0x32) + 0x14;
     arg0->unk92 = 0;

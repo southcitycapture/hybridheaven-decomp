@@ -1,6 +1,6 @@
 #include "context.h"
-extern s32 func_802039B0();
+extern s32 kugutuScriptRun();
 
-void obj062Run(s32 arg0, struct func_802039B0_Struct *arg1) {
-    func_802039B0(arg0, arg1);
+void obj062Run(s32 arg0, struct kugutuScriptRun_Struct *arg1) {
+    kugutuScriptRun(arg0, arg1);
 }

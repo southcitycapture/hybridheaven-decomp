@@ -31,13 +31,13 @@ typedef struct itemUsePlayerEnd_G {
     u8 pad3[0x324 - 0x40];
     void *unk324;
 } itemUsePlayerEnd_G;
-extern u8 func_801E5010[];
-extern u8 D_801BBBF0[];
-extern void func_8013A28C(void *, itemUsePlayerEnd_S12);
-extern void func_8001F6FC(void);
+extern u8 playerMoveMain[];
+extern u8 gGameWork[];
+extern void humanoidSetBodyMotion(void *, itemUsePlayerEnd_S12);
+extern void gobjPauseOff(void);
 
 void itemUsePlayerEnd(arg0, arg1)
-    struct func_801CBE90_Top *arg0;
+    struct itemUseModelOffCamera_Top *arg0;
     s32 arg1;
 {
     struct itemUsePlayerEnd_Mid *t0;
@@ -45,8 +45,8 @@ void itemUsePlayerEnd(arg0, arg1)
 
     t0 = (struct itemUsePlayerEnd_Mid *)arg0->unk5C;
     if (D_801E4080 == 0) {
-        if (func_80126944() == 1) {
-            if ((void *)arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
+        if (battleIsActive() == 1) {
+            if ((void *)arg0 == *(void **)(gGameWork + 0xDC)) {
                 v0 = (itemUsePlayerEnd_G *)D_801BC03C;
             } else {
                 v0 = (itemUsePlayerEnd_G *)D_801BC3D8;
@@ -57,18 +57,18 @@ void itemUsePlayerEnd(arg0, arg1)
             v0->u30.bf.a = 0;
             v0->u30.bf.c = 0;
             v0->u30.bf.d = 0;
-            func_801CBE90(arg0, (void *)arg1);
+            itemUseModelOffCamera(arg0, (void *)arg1);
             t0->unk1C = t0->unk88;
-            func_8013A28C((void *)arg1, t0->unk1C);
+            humanoidSetBodyMotion((void *)arg1, t0->unk1C);
             gobjSetMidProc(arg0, v0->unk324);
             return;
         }
-        func_801CBE90(arg0, (void *)arg1);
+        itemUseModelOffCamera(arg0, (void *)arg1);
         t0->unk1C = t0->unk88;
-        func_8013A28C((void *)arg1, t0->unk1C);
+        humanoidSetBodyMotion((void *)arg1, t0->unk1C);
         arg0->unk2C |= 0x80;
-        *(u16 *)(D_801BBBF0 + 0xEF0) &= 0xFFEF;
-        func_8001F6FC();
-        gobjSetMidProc(arg0, func_801E5010);
+        *(u16 *)(gGameWork + 0xEF0) &= 0xFFEF;
+        gobjPauseOff();
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }

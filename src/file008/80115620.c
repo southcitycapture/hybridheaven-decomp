@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_80163B8C[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -17,7 +17,7 @@ typedef struct cam_rail_init1_StructA {
     u8 pad0[0x54]; s32 s54; u8 pad58[0x8C]; s32 sE4; cam_rail_init1_StructB *sE8;
     u8 padEC[0x1B0]; f32 f29C; f32 f2A0; u8 pad2A4[0x11]; u8 b2B5;
 } cam_rail_init1_StructA;
-#define F8010E680_G ((cam_rail_init1_StructA *)D_801BBBF0)
+#define F8010E680_G ((cam_rail_init1_StructA *)gGameWork)
 
 void cam_rail_init1(s32 arg0, s32 arg1) {
     dobjCreate(arg0, D_80163B8C);
@@ -91,16 +91,16 @@ typedef struct cam_rail_main_StructG {
     cam_rail_main_StructO *o1048;
 } cam_rail_main_StructG;
 
-#define G_80115734 ((cam_rail_main_StructG *)D_801BBBF0)
+#define G_80115734 ((cam_rail_main_StructG *)gGameWork)
 
 extern u8 D_80115734[];
 extern f32 D_80163B9C;
 extern f32 D_80163BA0;
 extern f32 D_80163BA4;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, s32, s32);
 extern void camGetViewAngles(s16 *, s16 *);
 extern void camGetRoll(s16 *);
@@ -158,9 +158,9 @@ void cam_rail_main(s32 arg0, s32 arg1) {
     G_80115734->oE8->p2C->f3C = (G_80115734->oE0->p2C->f4 + var_ft5) * 0.5;
     G_80115734->oE8->p2C->f40 = G_80115734->oE0->p2C->f8 + 17.0f;
     G_80115734->oE8->p2C->f44 = (G_80115734->oE0->p2C->fC + var_ft4) * 0.5;
-    sp46 = func_8001EF38(G_80115734->oE0->p2C->fC - G_80115734->oE8->p2C->f38, G_80115734->oE0->p2C->f4 - G_80115734->oE8->p2C->f30);
+    sp46 = mathAtan2Tbl13(G_80115734->oE0->p2C->fC - G_80115734->oE8->p2C->f38, G_80115734->oE0->p2C->f4 - G_80115734->oE8->p2C->f30);
 #define v1 G_80115734->oE8->p2C
-    d = sp46 - func_8001EF38(v1->f44 - v1->f38, v1->f3C - v1->f30);
+    d = sp46 - mathAtan2Tbl13(v1->f44 - v1->f38, v1->f3C - v1->f30);
     if (d & 0x1000) {
         a1 = (d & 0x1FFF) - 0x2000;
     } else {
@@ -174,11 +174,11 @@ void cam_rail_main(s32 arg0, s32 arg1) {
     if (a0b > 0x180) {
         sp3C = func_8002FC20((v1->f30 - v1->f3C) * (v1->f30 - v1->f3C) + (v1->f38 - v1->f44) * (v1->f38 - v1->f44), a1, sp46);
         if (a1 < 0) {
-            G_80115734->oE8->p2C->f3C = func_8001EB64(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f30;
-            G_80115734->oE8->p2C->f44 = func_8001EAD0(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f38;
+            G_80115734->oE8->p2C->f3C = mathCosTbl13(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f30;
+            G_80115734->oE8->p2C->f44 = mathSinTbl13(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f38;
         } else {
-            G_80115734->oE8->p2C->f3C = func_8001EB64(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f30;
-            G_80115734->oE8->p2C->f44 = func_8001EAD0(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f38;
+            G_80115734->oE8->p2C->f3C = mathCosTbl13(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f30;
+            G_80115734->oE8->p2C->f44 = mathSinTbl13(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f38;
         }
     }
     camUpdateControlYaw(D_80163B9C, D_80163BA4);
@@ -200,7 +200,7 @@ typedef struct cam_fix_chase_init1_StructA {
     u8 pad0[0x54]; s32 s54; u8 pad58[0x8C]; s32 sE4; cam_fix_chase_init1_StructB *sE8;
     u8 padEC[0x1B0]; f32 f29C; f32 f2A0; u8 pad2A4[0x11]; u8 b2B5;
 } cam_fix_chase_init1_StructA;
-#define F8010E680_G ((cam_fix_chase_init1_StructA *)D_801BBBF0)
+#define F8010E680_G ((cam_fix_chase_init1_StructA *)gGameWork)
 
 void cam_fix_chase_init1(s32 arg0, s32 arg1) {
     dobjCreate(arg0, D_80163BFC);
@@ -314,8 +314,8 @@ typedef struct cam_fix_chase_main_Struct {
     f32 f304;
 } cam_fix_chase_main_Struct;
 
-#define G ((cam_fix_chase_main_Struct *)D_801BBBF0)
-#define H ((cam_fix_chase_main_Struct *)(u32)D_801BBBF0)
+#define G ((cam_fix_chase_main_Struct *)gGameWork)
+#define H ((cam_fix_chase_main_Struct *)(u32)gGameWork)
 extern f32 D_80163C0C;
 extern f32 D_80163C10;
 extern f32 D_80163C14;
@@ -378,9 +378,9 @@ typedef struct cam_fix_chase_main_Struct {
     f32 f304;
 } cam_fix_chase_main_Struct;
 
-#define G ((cam_fix_chase_main_Struct *)D_801BBBF0)
+#define G ((cam_fix_chase_main_Struct *)gGameWork)
 /* second view of the same data, used for the translation reads; the (u32) is needed to match */
-#define H ((cam_fix_chase_main_Struct *)(u32)D_801BBBF0)
+#define H ((cam_fix_chase_main_Struct *)(u32)gGameWork)
 #define VEC3F_SET(dx, dy, dz, x, y, z) \
     do {                               \
         dx = x;                        \
@@ -450,8 +450,8 @@ void cam_fix_chase_main(s32 a0, s32 a1) {
 #define D_80163C0C D_80163C0C__cam_fix_chase_main
 #define D_80163C10 D_80163C10__cam_fix_chase_main
 #define D_80163C14 D_80163C14__cam_fix_chase_main
-#define G ((cam_fix_chase_main_Struct *)D_801BBBF0)
-#define H ((cam_fix_chase_main_Struct *)(u32)D_801BBBF0)
+#define G ((cam_fix_chase_main_Struct *)gGameWork)
+#define H ((cam_fix_chase_main_Struct *)(u32)gGameWork)
 #undef G
 #undef H
 #undef D_80115C64

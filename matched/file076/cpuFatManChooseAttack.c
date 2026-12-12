@@ -23,13 +23,13 @@ struct cpuFatManChooseAttack_StructC {
     u8 unk2D9;
 };
 
-extern void func_802294BC();
+extern void battleCpuPickCommand8Tech();
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand();
 
 s32 cpuFatManChooseAttack(struct cpuFatManChooseAttack_StructA *arg0, struct cpuFatManChooseAttack_StructC *arg1, struct cpuFatManChooseAttack_StructB *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;

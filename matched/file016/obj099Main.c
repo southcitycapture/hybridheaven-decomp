@@ -4,9 +4,9 @@ struct obj099Main_SC { u8 pad[0x30]; s32 unk30; f32 unk34; f32 unk38; };
 struct obj099Main_SB { u8 pad[0x2C]; struct obj099Main_SC *unk2C; };
 extern struct obj099Main_SB *D_801BBCD8;
 extern f32 D_8024F500;
-extern f32 func_8012FFDC(f32, f32, f32, s32, f32, f32);
-extern s32 func_80133A24(s32 arg0);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
+extern f32 mathDist3(f32, f32, f32, s32, f32, f32);
+extern s32 evtFlagTest(s32 arg0);
+extern void sndSetVolByDist(f32, f32, f32, f32, s32);
 struct obj099Main_S6 { u8 pad[6]; s16 unk6; s16 unk8; s16 unkA; u8 padC[4]; u32 unk10; };
 struct obj099Main_SE { u8 pad[0x4D]; u8 unk4D; };
 struct obj099Main_SD { u8 pad[0x30]; struct obj099Main_SE *unk30; };
@@ -18,13 +18,13 @@ void obj099Main(struct obj099Main_SO *arg0, struct obj099Main_SA *arg1) {
     struct obj099Main_S6 *s;
 
     s = arg0->unk38;
-    t = func_8012FFDC((f32)s->unk6 / 10.0, (f32)s->unk8 / 10.0, (f32)s->unkA / 10.0, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
+    t = mathDist3((f32)s->unk6 / 10.0, (f32)s->unk8 / 10.0, (f32)s->unkA / 10.0, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
     if (t < D_8024F500) {
         D_8024F500 = t;
-        func_801FCA4C((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x173);
+        sndSetVolByDist((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x173);
     }
     sp2C = (arg0->unk38->unk10 >> 16) / 10.0;
-    if (func_80133A24(0xBF)) {
+    if (evtFlagTest(0xBF)) {
         sp2C = -sp2C;
     }
     arg0->unk90 = arg0->unk90 - sp2C * (5.12);

@@ -22,7 +22,7 @@ struct battleCalcStaminaDamage_Dst {
     u8 pad2[0x2DB - 0x44];
     u8 unk2DB;
 };
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern f64 D_8023FAE0;
 
 void battleCalcStaminaDamage(s32 arg0, struct battleCalcStaminaDamage_Struct *arg1) {
@@ -32,7 +32,7 @@ void battleCalcStaminaDamage(s32 arg0, struct battleCalcStaminaDamage_Struct *ar
     s32 a;
     s16 m;
     s16 t;
-    u32 b = (u32)D_801BBBF0;
+    u32 b = (u32)gGameWork;
 
     if ((u32)arg1 == b + 0x44C) {
         dst = (struct battleCalcStaminaDamage_Dst *)D_801BC3D8;

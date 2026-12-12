@@ -1,6 +1,6 @@
 #include "common.h"
 u8 demoActor141TalkAnimStep_bss_prefix[8];
-extern void func_8012D894(void *arg0, s32 arg1, s32 arg2);
+extern void objSetSeg10FromKind(void *arg0, s32 arg1, s32 arg2);
 
 
 typedef struct demoActor141TalkAnimStep_Struct { f32 unk0; s32 unk4; } demoActor141TalkAnimStep_Struct;
@@ -20,13 +20,13 @@ void demoActor141TalkAnimStep(void *arg0) {
         if (D_801DB0B4[D_801E1360].unk4 != 2) goto end;
         if (1) goto c2;
     c0:
-        func_8012D894(arg0, 0x140, 3);
+        objSetSeg10FromKind(arg0, 0x140, 3);
         goto end;
     c1:
-        func_8012D894(arg0, 0x140, 4);
+        objSetSeg10FromKind(arg0, 0x140, 4);
         goto end;
     c2:
-        func_8012D894(arg0, 0x140, 5);
+        objSetSeg10FromKind(arg0, 0x140, 5);
     end:
         D_801E1360++;
         if (D_801E1360 >= 0xF) {

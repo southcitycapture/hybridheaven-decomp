@@ -1,11 +1,11 @@
 #include "context.h"
 
 extern void demo00Sprite168Main();
-extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+extern void kindGetSegAddr(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
 
 typedef struct demo00Sprite168Init_Struct3 {
@@ -36,8 +36,8 @@ typedef struct demo00Sprite168Init_Struct2 {
 void demo00Sprite168Init(demo00Sprite168Create_Struct *arg0, demo00Sprite168Init_Struct2 **arg1) {
     dobjCreate(arg0, D_8038D89C);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0xA8, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0xA8, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk91;
     (*arg1)->unk30->unkC = arg0->unk92;

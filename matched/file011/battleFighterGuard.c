@@ -7,14 +7,14 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterStartLookAround_Dev {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 };
-#define DEV_8021DC6C (*(struct battleFighterStartLookAround_Dev *)&D_801BBBF0)
+#define DEV_8021DC6C (*(struct battleFighterStartLookAround_Dev *)&gGameWork)
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -34,13 +34,13 @@ struct battleFighterTurnToOpponent_Struct {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 struct battleFighterDefenceFace_Actor {
     u8 pad0[0x5C];
     s32 unk5C;
 };
 void battleFighterFinishMotion(s32 arg0, s32 arg1);
-extern void *func_80225664(void *, s32, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 
 
 struct battleFighterGuard_Tbl {
@@ -81,7 +81,7 @@ void battleFighterGuard(s32 arg0, s32 arg1) {
         if (3.0f * f <= *(f32 *)(anim + 0x50)) {
             v1[0x2F1] = 1;
         }
-        func_80225664((void *)&vec, arg0, sp3C.w[v1[0x2D9]]); if (func_80011140(arg1, sp64, vec, (u32)(7.0f * f))) {
+        battleFighterMotionRequest((void *)&vec, arg0, sp3C.w[v1[0x2D9]]); if (motionBlendToAll(arg1, sp64, vec, (u32)(7.0f * f))) {
             gobjSetMidProc(arg0, (void *)battleFighterGuardHold);
         }
     }

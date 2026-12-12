@@ -33,7 +33,7 @@ void battleLowPowerMarkInit(struct battleVsWinnerAddSideMark_Struct *arg0, s32 a
     battleLowPowerMarkAddSprite(arg0, (s16)var_v0, (s16)var_v1, &sp25[1]);
     gobjCollectDobjs(arg0);
     if (*(s16 *)(var_t0 + 6) >= 0x1E) {
-        ((struct battleDownMarkMain_Tab *)D_8008DA88)->unk30->unkB = 0;
+        ((struct battleDownMarkMain_Tab *)gProcDobjs)->unk30->unkB = 0;
     }
     arg0->unkB0 = 0;
     gobjSetMidProc(arg0, battleLowPowerMarkMain);

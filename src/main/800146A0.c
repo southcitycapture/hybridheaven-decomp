@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern f32 D_80043860[];
-#define func_8001518C func_8001518C__decl
-extern f32 func_8001518C();                                /* extern */
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+#define mathWrapDeg360 mathWrapDeg360__decl
+extern f32 mathWrapDeg360();                                /* extern */
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void mathMtxRotRPYF(void *, s16, s16, s16);
 #define mathMtxScaleRowsF mathMtxScaleRowsF__decl
 extern void mathMtxScaleRowsF(void *, void *, s32, s32, f32);
@@ -122,12 +122,12 @@ void mathMtxRotXYZTransF(void *a0, f32 a1, f32 a2, f32 a3, s16 a4, s16 a5, s16 a
     f32 n1;
     f32 c;
 
-    s1 = func_8001EAD0(a4);
-    s0 = func_8001EB64(a4);
-    sp40 = func_8001EAD0(a5);
-    sp34 = func_8001EB64(a5);
-    sp3C = func_8001EAD0(a6);
-    c = func_8001EB64(a6);
+    s1 = mathSinTbl13(a4);
+    s0 = mathCosTbl13(a4);
+    sp40 = mathSinTbl13(a5);
+    sp34 = mathCosTbl13(a5);
+    sp3C = mathSinTbl13(a6);
+    c = mathCosTbl13(a6);
     n1 = -s1;
     neg_s0 = -s0;
     m->f0 = sp34 * c;
@@ -174,12 +174,12 @@ void mathMtxRotRPYF(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     f32 t4;
     f32 pad1, pad2, pad3, pad4;
 
-    sx = func_8001EAD0(arg1);
-    cx = func_8001EB64(arg1);
-    sy = func_8001EAD0(arg2);
-    cy = func_8001EB64(arg2);
-    sz = func_8001EAD0(arg3);
-    cz = func_8001EB64(arg3);
+    sx = mathSinTbl13(arg1);
+    cx = mathCosTbl13(arg1);
+    sy = mathSinTbl13(arg2);
+    cy = mathCosTbl13(arg2);
+    sz = mathSinTbl13(arg3);
+    cz = mathCosTbl13(arg3);
     ((f32 *)arg0)[0] = cy * cz;
     ((f32 *)arg0)[1] = cy * sz;
     t2 = sx * sz;
@@ -213,13 +213,13 @@ void mathMtxRotXYZF(f32 arg0[4][4], s16 arg1, s16 arg2, s16 arg3) {
     f32 cz;
     f32 (*m)[4];
 
-    sx = func_8001EAD0(arg1);
-    cx = func_8001EB64(arg1);
-    sy = func_8001EAD0(arg2);
+    sx = mathSinTbl13(arg1);
+    cx = mathCosTbl13(arg1);
+    sy = mathSinTbl13(arg2);
     cz = sx * sz;
-    cy = func_8001EB64(arg2);
-    sz = func_8001EAD0(arg3);
-    cz = func_8001EB64(arg3);
+    cy = mathCosTbl13(arg2);
+    sz = mathSinTbl13(arg3);
+    cz = mathCosTbl13(arg3);
     m = arg0;
     m[0][0] = cy * cz;
     m[0][1] = sx * cz * sy + cx * sz;
@@ -344,10 +344,10 @@ void mathMtxFromPosRotScale(s32 arg0, struct mathMtxFromPosRotScale_Struct *arg1
     guMtxF2L(&sp28, arg0);
 }
 
-#undef func_8001518C
+#undef mathWrapDeg360
 
 
-f32 func_8001518C(f32 arg0) {
+f32 mathWrapDeg360(f32 arg0) {
     s16 n;
 
     if ((arg0 < 0.0) || (arg0 >= 360.0)) {
@@ -359,14 +359,14 @@ f32 func_8001518C(f32 arg0) {
     }
     return arg0;
 }
-#define func_8001518C func_8001518C__decl
+#define mathWrapDeg360 mathWrapDeg360__decl
 
 
 
 f32 mathWrapDeg180(f32 arg0) {
     if (((f64) arg0 < -180.0) || (180.0 <= (f64) arg0)) {
         if (((f64) arg0 < 0.0) || (360.0 <= (f64) arg0)) {
-            arg0 = func_8001518C();
+            arg0 = mathWrapDeg360();
         }
         if (180.0 <= (f64) arg0) {
             arg0 = (f32) ((f64) arg0 - 360.0);

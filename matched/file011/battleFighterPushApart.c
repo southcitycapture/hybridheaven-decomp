@@ -1,11 +1,11 @@
 #include "common.h"
-struct func_802237B0_Struct {
+struct battleFighterSetCamFollow_Struct {
     u8 pad0[0x74];
     u8 unk74;
 };
-struct func_802237B0_Arg {
+struct battleFighterSetCamFollow_Arg {
     u8 pad0[0x5C];
-    struct func_802237B0_Struct *unk5C;
+    struct battleFighterSetCamFollow_Struct *unk5C;
 };
 struct battleEllipsesOverlap_Struct {
     u8 pad0[4];
@@ -32,26 +32,26 @@ typedef struct battleFighterPushApart_StructPos { u8 pad0[4]; f32 unk4; f32 unk8
 typedef struct battleFighterPushApart_StructUnit { u8 pad0[0x2C]; battleFighterPushApart_StructPos *unk2C; } battleFighterPushApart_StructUnit;
 typedef struct battleFighterPushApart_StructG {
     u8 pad0[0xDC];
-    struct func_802237B0_Arg *unkDC;
+    struct battleFighterSetCamFollow_Arg *unkDC;
     battleFighterPushApart_StructUnit *unkE0;
     u8 padE4[0xEC - 0xE4];
-    struct func_802237B0_Arg *unkEC;
+    struct battleFighterSetCamFollow_Arg *unkEC;
     battleFighterPushApart_StructUnit *unkF0;
 } battleFighterPushApart_StructG;
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 extern f32 battleBodyRadiusScale(u8);
 extern void battleFighterGetEllipse(void *, void *);
 extern s32 battleEllipsesOverlap(struct battleEllipsesOverlap_Struct *, struct battleEllipsesOverlap_Struct *, struct battleEllipsesOverlap_Struct2 *, struct battleEllipsesOverlap_Struct2 *, f32, f32);
-extern void func_802237B0(struct func_802237B0_Arg *, u8);
-extern struct battleFighterRumblePort_Struct D_801BBBF0;
+extern void battleFighterSetCamFollow(struct battleFighterSetCamFollow_Arg *, u8);
+extern struct battleFighterRumblePort_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern f64 D_8023EF80;
 extern f64 D_8023EF88;
 
-void battleFighterPushApart(struct func_802237B0_Arg *arg0, battleFighterPushApart_StructUnit **arg1) {
-    struct func_802237B0_Arg *sp8C;
+void battleFighterPushApart(struct battleFighterSetCamFollow_Arg *arg0, battleFighterPushApart_StructUnit **arg1) {
+    struct battleFighterSetCamFollow_Arg *sp8C;
     u8 *a1;
     u8 *a2;
     u8 *sp80;
@@ -67,27 +67,27 @@ void battleFighterPushApart(struct func_802237B0_Arg *arg0, battleFighterPushApa
     u8 t;
     u8 flag;
 
-    if (arg0 != ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
-        sp8C = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC;
+    if (arg0 != ((battleFighterPushApart_StructG *)&gGameWork)->unkDC) {
+        sp8C = ((battleFighterPushApart_StructG *)&gGameWork)->unkDC;
     } else {
-        sp8C = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkEC;
+        sp8C = ((battleFighterPushApart_StructG *)&gGameWork)->unkEC;
     }
     a1 = (u8 *)arg0->unk5C;
-    if (arg0 == ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleFighterPushApart_StructG *)&gGameWork)->unkDC) {
         a2 = (u8 *)&D_801BC03C;
     } else {
         a2 = (u8 *)&D_801BC3D8;
     }
-    if (arg0 != ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
+    if (arg0 != ((battleFighterPushApart_StructG *)&gGameWork)->unkDC) {
         sp80 = (u8 *)&D_801BC03C;
     } else {
         sp80 = (u8 *)&D_801BC3D8;
     }
     s1 = (*arg1)->unk2C;
-    if (arg0 == ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
-        s0 = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkF0->unk2C;
+    if (arg0 == ((battleFighterPushApart_StructG *)&gGameWork)->unkDC) {
+        s0 = ((battleFighterPushApart_StructG *)&gGameWork)->unkF0->unk2C;
     } else {
-        s0 = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkE0->unk2C;
+        s0 = ((battleFighterPushApart_StructG *)&gGameWork)->unkE0->unk2C;
     }
     sp6C = *(Vec3f *)(a1 + 0xA4);
     t = a2[0x392];
@@ -116,14 +116,14 @@ void battleFighterPushApart(struct func_802237B0_Arg *arg0, battleFighterPushApa
                       (struct battleEllipsesOverlap_Struct2 *)&sp5C, (struct battleEllipsesOverlap_Struct2 *)&sp4C, sp40, sp3C) == 0) {
         return;
     }
-    if (flag && func_8010843C(s0->unk4, s0->unk8, s0->unkC, (s0->unk4 + s1->unk4) - sp6C.x, s0->unk8, (s0->unkC + s1->unkC) - sp6C.z)) {
+    if (flag && colLineTest(s0->unk4, s0->unk8, s0->unkC, (s0->unk4 + s1->unk4) - sp6C.x, s0->unk8, (s0->unkC + s1->unkC) - sp6C.z)) {
         s0->unk4 = s0->unk4 + (s1->unk4 - sp6C.x);
         s0->unkC = s0->unkC + (s1->unkC - sp6C.z);
-        func_802237B0(sp8C, 1);
+        battleFighterSetCamFollow(sp8C, 1);
     } else {
         s1->unk4 = sp6C.x;
         s1->unkC = sp6C.z;
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
     }
     if (battleEllipsesOverlap((struct battleEllipsesOverlap_Struct *)s1, (struct battleEllipsesOverlap_Struct *)s0,
                       (struct battleEllipsesOverlap_Struct2 *)&sp5C, (struct battleEllipsesOverlap_Struct2 *)&sp4C, sp40, sp3C) == 0) {
@@ -135,7 +135,7 @@ void battleFighterPushApart(struct func_802237B0_Arg *arg0, battleFighterPushApa
         if (!colLineTestBattle(s0->unk4, s0->unk8, s0->unkC, sp48, s0->unk8, sp44)) {
             s0->unk4 = sp48;
             s0->unkC = sp44;
-            func_802237B0(sp8C, 1);
+            battleFighterSetCamFollow(sp8C, 1);
         }
     } else {
         sp48 = s0->unk4 + (s1->unk4 - s0->unk4) * 1.1;
@@ -143,7 +143,7 @@ void battleFighterPushApart(struct func_802237B0_Arg *arg0, battleFighterPushApa
         if (!colLineTestBattle(s1->unk4, s1->unk8, s1->unkC, sp48, s1->unk8, sp44)) {
             s1->unk4 = sp48;
             s1->unkC = sp44;
-            func_802237B0(arg0, 1);
+            battleFighterSetCamFollow(arg0, 1);
         }
     }
 }

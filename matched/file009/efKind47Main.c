@@ -20,7 +20,7 @@ typedef struct efKind47Main_Struct {
 
 extern u8 D_801CD500(s32, u8, f32);
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_8012D7A8();
+extern void objTexAnimStep();
 extern void efDestroyDobjs();
 extern u8 efDestroy[];
 
@@ -29,7 +29,7 @@ void efKind47Main(efKind47Main_Struct *arg0, efKind47Main_StructB **arg1) {
     f32 f;
     efKind47Main_StructB **p;
 
-    func_8012D7A8();
+    objTexAnimStep();
     if (arg0->unk90 - 10 < arg0->unk92) {
         f = (arg0->unk92 - arg0->unk90 + 10) / 10.0;
         for (i = 0, p = *(efKind47Main_StructB ***)&arg1; i < arg0->unk94; i++, p++) {

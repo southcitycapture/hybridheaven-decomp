@@ -20,8 +20,8 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
 extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32 a, s32 b, s32 c, s32 d);
-extern void func_8012CF8C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32 a, s32 b, s32 c, s32 d);
+extern void kindGetSegAddr(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 
 
@@ -65,15 +65,15 @@ s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     }
     dobjCreate(D_8038D8CC, func_8038D830 + 0x6C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0xA3, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x25A, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x25C, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x25D, 0);
-    func_8012C89C(D_8038D8CC, 4, 0x25E, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x25F, 0);
-    func_8012C89C(D_8038D8CC, 6, 0xA4, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0xA3, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x25A, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x25C, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x25D, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x25E, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x25F, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0xA4, 0);
     do {
-        func_8012CF8C(D_8038D8CC, (s32)((u8 *)FUNC_801E3B30_LEAF(1) + 0x40), 0x25B, 1);
+        kindGetSegAddr(D_8038D8CC, (s32)((u8 *)FUNC_801E3B30_LEAF(1) + 0x40), 0x25B, 1);
     } while (0);
 
     FUNC_801E3B30_LEAF(0)->unk4 = 4096.0f;

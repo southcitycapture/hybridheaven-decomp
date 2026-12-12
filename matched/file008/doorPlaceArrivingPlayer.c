@@ -4,9 +4,9 @@ typedef struct doorOpenMain_Struct_Table {
     u8 pad[18];
 } doorOpenMain_Struct_Table;
 extern doorOpenMain_Struct_Table D_80182950[];
-extern u8 D_801BBBF0[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern u8 gGameWork[];
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 typedef struct doorStartOpen_Struct_Pos {
     u8 pad[6];
     s16 x, y, z;
@@ -95,7 +95,7 @@ typedef struct obj013Init_Struct_Obj {
     obj013Init_Struct_ObjSub *unk30;
 } obj013Init_Struct_Obj;
 extern void (*gDoorSetupProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct doorStartFrontCamera_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
@@ -128,7 +128,7 @@ typedef struct doorPlaceArrivingPlayer_Struct_G {
 extern const u8 D_801904A0[];
 extern f64 D_801906C0;
 extern f64 D_801906C8;
-#define FBG ((doorPlaceArrivingPlayer_Struct_G *)D_801BBBF0)
+#define FBG ((doorPlaceArrivingPlayer_Struct_G *)gGameWork)
 #define FBT(i) (*(u16 *)&D_80182950[i].pad[6])
 
 void doorPlaceArrivingPlayer(doorStartFrontCamera_Struct *arg0, s32 arg1) {
@@ -146,14 +146,14 @@ void doorPlaceArrivingPlayer(doorStartFrontCamera_Struct *arg0, s32 arg1) {
         } else {
             angle = arg0->unk24->unk30->unk12;
         }
-        FBG->unk198 = func_8001EAD0((s16)angle) * distance + arg0->unk24->unk30->unk4;
-        FBG->unk1A0 = func_8001EB64((s16)angle) * distance + arg0->unk24->unk30->unkC;
+        FBG->unk198 = mathSinTbl13((s16)angle) * distance + arg0->unk24->unk30->unk4;
+        FBG->unk1A0 = mathCosTbl13((s16)angle) * distance + arg0->unk24->unk30->unkC;
         FBG->unk19C = arg0->unk24->unk30->unk8;
         FBG->unk32 = angle;
-        FBG->unk328 = (f64)func_8001EAD0((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + (0.01)) + (f64)(f32)arg0->unk38->unk6 / 10.0;
+        FBG->unk328 = (f64)mathSinTbl13((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + (0.01)) + (f64)(f32)arg0->unk38->unk6 / 10.0;
         FBG->unk32C = (f64)(f32)arg0->unk38->unk8 / 10.0 + 15.0;
-        FBG->unk330 = (f64)func_8001EB64((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + (0.01)) + (f64)(f32)arg0->unk38->unkA / 10.0;
-        func_8011AAF4(D_801904A0, 0x85A, (s32)arg0, 2, 1, 0.0f, FBG->unk328, FBG->unk32C, FBG->unk330, 0.0f, FBG->unk198, FBG->unk19C + 18.0f, FBG->unk1A0, 0.0f, 35.0f, -1, -1);
+        FBG->unk330 = (f64)mathCosTbl13((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + (0.01)) + (f64)(f32)arg0->unk38->unkA / 10.0;
+        camera_changeEX(D_801904A0, 0x85A, (s32)arg0, 2, 1, 0.0f, FBG->unk328, FBG->unk32C, FBG->unk330, 0.0f, FBG->unk198, FBG->unk19C + 18.0f, FBG->unk1A0, 0.0f, 35.0f, -1, -1);
     }
     FBG->unk3A8 = arg0->unk24->unk30->unk4;
     FBG->unk3AC = arg0->unk24->unk30->unk8;

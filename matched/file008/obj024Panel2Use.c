@@ -13,8 +13,8 @@ void obj024Panel2Use(obj024Panel2Use_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unk90;
     arg0->unk90 = temp_v0 - 1;
     if (temp_v0 == 0) {
-        func_800179B0(D_80217FB0);
-        func_80020744(0x3DC);
+        msgStart(D_80217FB0);
+        sndPlay2(0x3DC);
         gobjSetMidProc(arg0, obj024Panel2End);
     }
 }

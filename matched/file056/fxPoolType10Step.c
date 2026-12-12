@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void gobjDestroy();
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern f64 D_80389BE8;
 extern f64 D_80389BF0;
 
@@ -34,12 +34,12 @@ void fxPoolType10Step(struct fxPoolType10Step_StructArg *arg0, struct fxPoolType
     temp_a3 = arg0->unk3C;
     temp_t0 = temp_a3 + 1;
     arg0->unk3C++;
-    (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
-    (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
-    (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
-    (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
+    (*arg1)->unk30->unk48 = gGameWork[0x204];
+    (*arg1)->unk30->unk49 = gGameWork[0x205];
+    (*arg1)->unk30->unk4A = gGameWork[0x206];
+    (*arg1)->unk30->unk4C = gGameWork[0x208];
+    (*arg1)->unk30->unk4D = gGameWork[0x209];
+    (*arg1)->unk30->unk4E = gGameWork[0x20A];
     (*arg1)->unk30->unk18 = 1.5 / ((f64) temp_t0 * 6.0);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk20 = temp_v0->unk18;

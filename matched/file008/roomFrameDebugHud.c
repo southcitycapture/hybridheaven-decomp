@@ -2,7 +2,7 @@
 #ifndef G
 extern int resFileAddr(unsigned short);
 #endif
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
     u16 unk30;
@@ -18,7 +18,7 @@ typedef struct camShakeUpdate_Struct {
     f32 unk1148;
     f32 unk114C;
 } camShakeUpdate_Struct;
-#define G ((camShakeUpdate_Struct *)D_801BBBF0)
+#define G ((camShakeUpdate_Struct *)gGameWork)
 s32 demoGetMode();                                /* extern */
 
 extern f32 func_8002FC20(f32);
@@ -98,7 +98,7 @@ extern void demoJoyRecordFrame();
 extern roomFrameDebugHud_Glob B_801BBBF0[];
 extern roomFrameDebugHud_Glob func_801BBBF0[];
 #undef G
-#define G ((roomFrameDebugHud_Glob *)D_801BBBF0)
+#define G ((roomFrameDebugHud_Glob *)gGameWork)
 #define D_801760B0 (*(s32 *)((u8 *)&D_80176090 + 0x20))
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
@@ -146,7 +146,7 @@ void roomFrameDebugHud(void) {
         done:
             v = D_801BBC1C;
         } else {
-            *(roomFrameDebugHud_Vec *)(D_801BBBF0 + 0x9C) = D_80089474;
+            *(roomFrameDebugHud_Vec *)(gGameWork + 0x9C) = D_80089474;
             v = G->unk2C;
         }
     }

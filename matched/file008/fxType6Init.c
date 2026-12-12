@@ -49,7 +49,7 @@ void fxType6Init(fxType6Init_Arg0 *arg0, fxType6Init_StructP **arg1) {
     temp = arg0->unk3C;
     arg0->unk3C = temp - 1;
     if (temp == 0) {
-        func_8012C89C(arg0, 0, 3, 3);
+        objSetDobjKindModel(arg0, 0, 3, 3);
         obj = (*arg1)->unk30;
         obj->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) D_8017B558 | 0x40000000;

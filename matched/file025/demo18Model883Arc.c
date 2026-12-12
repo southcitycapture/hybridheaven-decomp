@@ -11,7 +11,7 @@ typedef struct demo18Sprite733AInit_StructE {
 } demo18Sprite733AInit_StructE;
 extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
 extern void gobjDestroy(s32 arg0);
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 typedef struct demo15Sprite733Create_Struct {
     u8 pad[0x90];
@@ -89,10 +89,10 @@ void demo18Model883Arc(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit_
     (*arg1)->unk30->unk8 = (f32)count * velocity + y - 0.5f * (gravity * (f32)(count * count));
     dx = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     dz = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    ang = func_8001EF38(dx, dz);
+    ang = mathAtan2Tbl13(dx, dz);
     (*arg1)->unk30->unk12 = (ang + 0x1000) & 0x1FFF;
     dist = func_8002FC20(dx * dx + dz * dz);
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, dist) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, dist) & 0x1FFF;
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB2 < arg0->unkB0) {
         gobjDestroy((s32)arg0);

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void joySetRepeat(u32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800179B0(void *p);
+extern void msgStart(void *p);
 extern void pakBattleLoadDrawFrame(void);
 extern u8 D_801812A0[];
 extern u8 D_801BEBCC;
@@ -24,6 +24,6 @@ void pakBattleLoadInit(void) {
     gPakCursorLeft = 0;
     joySetRepeat(0x0C000C0C, 10, 2, 0);
     joySetRepeat(0x0C000C0C, 10, 2, 1);
-    func_800179B0(D_801812A0);
+    msgStart(D_801812A0);
     pakBattleLoadDrawFrame();
 }

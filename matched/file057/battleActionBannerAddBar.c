@@ -13,7 +13,7 @@ struct battleVsBlinkMarkAddSprite_Struct2 {
     void *unkC;
 };
 extern struct battleVsBlinkMarkAddSprite_Struct2 gSpriteDobjDesc;
-void func_80146088(void *a0, void *a1, s32 a2);
+void dobjCreateCount(void *a0, void *a1, s32 a2);
 struct battleDownMarkAddSprite_Struct0 {
     u16 *unk0;
     s32 *unk4;
@@ -75,5 +75,5 @@ void battleActionBannerAddBar(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4)
     s.f38 = ((struct battleDownMarkAddSprite_Struct0 *)*tex)->unk4[6];
     s.s4A = s.s48 = 0;
     gSpriteDobjDesc.unkC = &s;
-    func_80146088(arg0, &gSpriteDobjDesc, (s32)arg4);
+    dobjCreateCount(arg0, &gSpriteDobjDesc, (s32)arg4);
 }

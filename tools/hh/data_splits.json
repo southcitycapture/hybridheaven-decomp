@@ -25,7 +25,7 @@
       "0x80248480",
       "0x20"
     ],
-    "function": "func_80242A90"
+    "function": "obj035Init"
   },
   "file008/8010E680": {
     "span": [
@@ -155,7 +155,7 @@
       "0xE0"
     ],
     "storage": "tools/hh/data_storage/file057/8037AAC0.c",
-    "function": "func_8037D320"
+    "function": "battleActionBannerText"
   },
   "file058/8038CFC0": {
     "span": [

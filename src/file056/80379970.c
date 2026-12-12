@@ -2,7 +2,7 @@
 
 #define D_80011140 D_80011140__playerDamageStart
 #define gPlayerParams gPlayerParams__playerDamageStart
-#define D_801BBBF0 D_801BBBF0__playerDamageStart
+#define gGameWork gGameWork__playerDamageStart
 #define D_801BBCD0 D_801BBCD0__playerDamageStart
 #define D_801BCAE0 D_801BCAE0__playerDamageStart
 #define D_801E4010 D_801E4010__playerDamageStart
@@ -20,10 +20,10 @@
 #define D_8038A93D D_8038A93D__playerDamageStart
 #define D_8038A93E D_8038A93E__playerDamageStart
 #define gobjSetMidProc gobjSetMidProc__playerDamageStart
-#define func_80011198 func_80011198__playerDamageStart
-#define func_800113D0 func_800113D0__playerDamageStart
-#define func_8001EF38 func_8001EF38__playerDamageStart
-#define func_801518D4 func_801518D4__playerDamageStart
+#define motionResetBlend motionResetBlend__playerDamageStart
+#define motionClearHold motionClearHold__playerDamageStart
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerDamageStart
+#define rumblePlay rumblePlay__playerDamageStart
 #define func_801BF1A0 func_801BF1A0__playerDamageStart
 #define func_801C4A5C func_801C4A5C__playerDamageStart
 #define func_801DFE50 func_801DFE50__playerDamageStart
@@ -49,7 +49,7 @@ typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
 } playerDamageRequest_StructBBBF0;
-extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+extern playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
@@ -80,7 +80,7 @@ typedef struct playerDamageRequest_StructA930 {
 extern playerDamageRequest_StructA930 D_8038A930;
 extern u8 D_8038A93E;
 void gobjSetMidProc(void *, void *);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
@@ -109,9 +109,9 @@ typedef struct playerDamageRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s
 extern void playerDamageAltHit(void *, s32);
 extern void func_801BF1A0(s32);
 extern void func_801DFE50(void *, s32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern void func_80011198(s32, void *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern void motionResetBlend(s32, void *);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern u8 D_801E4010;
 extern s8 D_8038A93D;
 
@@ -129,7 +129,7 @@ typedef struct playerDamageStart_StructP {
 
 #undef D_80011140
 #undef gPlayerParams
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_801BCAE0
 #undef D_801E4010
@@ -147,10 +147,10 @@ typedef struct playerDamageStart_StructP {
 #undef D_8038A93D
 #undef D_8038A93E
 #undef gobjSetMidProc
-#undef func_80011198
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_801518D4
+#undef motionResetBlend
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C4A5C
 #undef func_801DFE50
@@ -170,7 +170,7 @@ typedef struct playerDamageStart_StructP {
 #undef playerDamageRequest_StructBBBF0
 #define D_80011140 D_80011140__playerDamageStart_a0a4a1ea
 #define gPlayerParams gPlayerParams__playerDamageStart_a0a4a1ea
-#define D_801BBBF0 D_801BBBF0__playerDamageStart_a0a4a1ea
+#define gGameWork gGameWork__playerDamageStart_a0a4a1ea
 #define D_801BBCD0 D_801BBCD0__playerDamageStart_a0a4a1ea
 #define D_801BCAE0 D_801BCAE0__playerDamageStart_a0a4a1ea
 #define D_801E4010 D_801E4010__playerDamageStart_a0a4a1ea
@@ -188,10 +188,10 @@ typedef struct playerDamageStart_StructP {
 #define D_8038A93D D_8038A93D__playerDamageStart_a0a4a1ea
 #define D_8038A93E D_8038A93E__playerDamageStart_a0a4a1ea
 #define gobjSetMidProc gobjSetMidProc__playerDamageStart_a0a4a1ea
-#define func_80011198 func_80011198__playerDamageStart_a0a4a1ea
-#define func_800113D0 func_800113D0__playerDamageStart_a0a4a1ea
-#define func_8001EF38 func_8001EF38__playerDamageStart_a0a4a1ea
-#define func_801518D4 func_801518D4__playerDamageStart_a0a4a1ea
+#define motionResetBlend motionResetBlend__playerDamageStart_a0a4a1ea
+#define motionClearHold motionClearHold__playerDamageStart_a0a4a1ea
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerDamageStart_a0a4a1ea
+#define rumblePlay rumblePlay__playerDamageStart_a0a4a1ea
 #define func_801BF1A0 func_801BF1A0__playerDamageStart_a0a4a1ea
 #define func_801C4A5C func_801C4A5C__playerDamageStart_a0a4a1ea
 #define func_801DFE50 func_801DFE50__playerDamageStart_a0a4a1ea
@@ -221,7 +221,7 @@ typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
 } playerDamageRequest_StructBBBF0;
-extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+extern playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
@@ -253,7 +253,7 @@ extern playerDamageRequest_StructA930 D_8038A930;
 extern u8 D_8038A93D;
 extern u8 D_8038A93E;
 void gobjSetMidProc(void *, void *);
-extern s32 func_801518D4(u8, u8, s32);
+extern s32 rumblePlay(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
 extern void func_801DFE50(void *, s32);
 typedef struct playerDamageKnockback_StructE {
@@ -292,9 +292,9 @@ typedef struct playerDamageKnockback_StructA {
 } playerDamageKnockback_StructA;
 void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1);
 extern void func_801BF1A0(s32);
-extern s32 func_800113D0(s32 *, u16 *);
-extern void func_80011198(s32, void *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 motionClearHold(s32 *, u16 *);
+extern void motionResetBlend(s32, void *);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern u8 D_801E4010;
 
 typedef struct playerDamageStart_StructV { u8 pad[0x12]; s16 unk12; } playerDamageStart_StructV;
@@ -317,8 +317,8 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 
     s0 = (playerDamageStart_StructP *) arg0->unk5C;
     p = &s0->e;
-    D_8038A93E = ((playerDamageRecover_B *) &D_801BBBF0)->unk230;
-    ((playerDamageRecover_B *) &D_801BBBF0)->unk230 = 1;
+    D_8038A93E = ((playerDamageRecover_B *) &gGameWork)->unk230;
+    ((playerDamageRecover_B *) &gGameWork)->unk230 = 1;
     if (D_80388A68 >= (s32) gPlayerParams[1]) {
         var_a1 = 5;
     } else {
@@ -347,13 +347,13 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
         } else {
             D_8038A93D = 1;
         }
-        func_800113D0(arg1, &p->h6);
-        func_80011198(arg1, s0);
+        motionClearHold(arg1, &p->h6);
+        motionResetBlend(arg1, s0);
         gobjSetMidProc(arg0, &playerDamageAltHit);
         return;
     }
-    func_800113D0(arg1, &p->h6);
-    D_801BCAE0 = D_801BBBF0.unkEF0 & 0xFEFF;
+    motionClearHold(arg1, &p->h6);
+    D_801BCAE0 = gGameWork.unkEF0 & 0xFEFF;
     if (D_801E4010 != 0) {
         func_801BF1A0(0xD);
     }
@@ -361,7 +361,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
     arg0->unk2C |= 0x20;
     arg0->unk2C &= ~0x80;
     temp_v1_2 = (s16) (((playerDamageStart_StructV *) D_801BBCD0->unk2C)->unk12 -
-        (s16) ((func_8001EF38(D_8038A930.unk0, D_8038A930.unk8) + 0x1000) & 0xFFFF)) & 0x1FFF;
+        (s16) ((mathAtan2Tbl13(D_8038A930.unk0, D_8038A930.unk8) + 0x1000) & 0xFFFF)) & 0x1FFF;
     if (temp_v1_2 < 0x400) {
         D_80388A6C = 0;
     } else if (temp_v1_2 < 0xC00) {
@@ -379,11 +379,11 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
     arg0->unk54 = 0x1F;
     func_801C4A5C(arg0, 0);
     if ((s32) D_80388A6C < 4) {
-        func_801518D4(0, 7, 8);
+        rumblePlay(0, 7, 8);
     } else {
-        func_801518D4(0, 3, 5);
+        rumblePlay(0, 3, 5);
     }
-    func_80011198(arg1, s0);
+    motionResetBlend(arg1, s0);
     switch (D_80388A6C) {
     case 0:
         D_80011140(arg1, (s32) s0, D_803889C0, 2);
@@ -414,7 +414,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 }
 #undef D_80011140
 #undef gPlayerParams
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_801BCAE0
 #undef D_801E4010
@@ -432,10 +432,10 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 #undef D_8038A93D
 #undef D_8038A93E
 #undef gobjSetMidProc
-#undef func_80011198
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_801518D4
+#undef motionResetBlend
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C4A5C
 #undef func_801DFE50
@@ -459,7 +459,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 #undef playerDamageRequest_StructBBBF0
 #define D_80011140 D_80011140__playerDamageStart
 #define gPlayerParams gPlayerParams__playerDamageStart
-#define D_801BBBF0 D_801BBBF0__playerDamageStart
+#define gGameWork gGameWork__playerDamageStart
 #define D_801BBCD0 D_801BBCD0__playerDamageStart
 #define D_801BCAE0 D_801BCAE0__playerDamageStart
 #define D_801E4010 D_801E4010__playerDamageStart
@@ -477,10 +477,10 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 #define D_8038A93D D_8038A93D__playerDamageStart
 #define D_8038A93E D_8038A93E__playerDamageStart
 #define gobjSetMidProc gobjSetMidProc__playerDamageStart
-#define func_80011198 func_80011198__playerDamageStart
-#define func_800113D0 func_800113D0__playerDamageStart
-#define func_8001EF38 func_8001EF38__playerDamageStart
-#define func_801518D4 func_801518D4__playerDamageStart
+#define motionResetBlend motionResetBlend__playerDamageStart
+#define motionClearHold motionClearHold__playerDamageStart
+#define mathAtan2Tbl13 mathAtan2Tbl13__playerDamageStart
+#define rumblePlay rumblePlay__playerDamageStart
 #define func_801BF1A0 func_801BF1A0__playerDamageStart
 #define func_801C4A5C func_801C4A5C__playerDamageStart
 #define func_801DFE50 func_801DFE50__playerDamageStart
@@ -500,7 +500,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 #define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageStart
 #undef D_80011140
 #undef gPlayerParams
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_801BCAE0
 #undef D_801E4010
@@ -518,10 +518,10 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 #undef D_8038A93D
 #undef D_8038A93E
 #undef gobjSetMidProc
-#undef func_80011198
-#undef func_800113D0
-#undef func_8001EF38
-#undef func_801518D4
+#undef motionResetBlend
+#undef motionClearHold
+#undef mathAtan2Tbl13
+#undef rumblePlay
 #undef func_801BF1A0
 #undef func_801C4A5C
 #undef func_801DFE50
@@ -556,7 +556,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
 #define D_8038A930 D_8038A930__playerDamageHit
 #define gobjCreateChild gobjCreateChild__playerDamageHit
 #define gobjSetMidProc gobjSetMidProc__playerDamageHit
-#define func_8013A28C func_8013A28C__playerDamageHit
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageHit
 #define playerDamageKnockback playerDamageKnockback__playerDamageHit
 #define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageHit
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageHit
@@ -581,7 +581,7 @@ typedef struct playerDamageKnockback_StructE {
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
     playerDamageKnockback_StructE e;
@@ -680,7 +680,7 @@ void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1) {
         ((playerDamageHit_StructW *) p)->w8 = 1.0f;
         gPlayerParams[1] = 0;
     }
-    func_8013A28C(arg1, *p);
+    humanoidSetBodyMotion(arg1, *p);
     gobjSetMidProc(arg0, &playerDamageKnockback);
 }
 #undef CASE
@@ -700,7 +700,7 @@ void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1) {
 #undef D_8038A930
 #undef gobjCreateChild
 #undef gobjSetMidProc
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef playerDamageKnockback
 #undef playerDamageKnockback_StructA
 #undef playerDamageKnockback_StructE
@@ -748,8 +748,8 @@ struct playerDamageCheckDead_StructB;
 s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801DFAA4(void *, u8);
-extern s32 func_801518D4(u8, u8, s32);
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern s32 rumblePlay(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 extern void func_801CD228(void *, s32);
 extern u16 D_801BBBF4;
 extern playerDamageKnockback_StructG *D_801BBCD0;
@@ -763,8 +763,8 @@ extern u8 playerDamageSlide[];
 #undef playerDamageFall
 #undef playerDamageCheckDead
 #define D_801BBCD0 D_801BBCD0__playerDamageKnockback_c391e27a
-#define func_80010550 func_80010550__playerDamageKnockback_c391e27a
-#define func_8013A28C func_8013A28C__playerDamageKnockback_c391e27a
+#define motionPlay motionPlay__playerDamageKnockback_c391e27a
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageKnockback_c391e27a
 #define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageKnockback_c391e27a
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageKnockback_c391e27a
 #define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageKnockback_c391e27a
@@ -789,14 +789,14 @@ typedef struct playerDamageKnockback_StructG {
     playerDamageKnockback_StructV *unk2C;
 } playerDamageKnockback_StructG;
 extern playerDamageKnockback_StructG *D_801BBCD0;
-extern s32 func_80010550(u32 **, void *);
+extern s32 motionPlay(u32 **, void *);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
     playerDamageKnockback_StructE e;
@@ -841,10 +841,10 @@ void playerDamageKnockback(playerDamageKnockback_StructA *arg0, s32 arg1) {
     u16 sp26;
     playerDamageKnockback_StructV *v;
     playerDamageKnockback_StructE *e;
-extern s32 func_80010550();
+extern s32 motionPlay();
 
     sp2C = arg0->unk5C;
-    sp26 = func_80010550(arg1, sp2C);
+    sp26 = motionPlay(arg1, sp2C);
     sp28 = playerDamageCheckDead((struct playerDamageCheckDead_StructB *)arg0);
     if (sp28 == 0) {
         if (arg0->unk30 & 8) {
@@ -852,9 +852,9 @@ extern s32 func_80010550();
             if (func_801C5A1C(v->unk4, v->unk8 + 0.5, v->unkC, v->unk4, v->unk8 - 6.0, v->unkC) == 0) {
                 func_801DFAA4(arg0, 2);
                 if (D_80388A6C < 4) {
-                    func_801518D4(0, 7, 6);
+                    rumblePlay(0, 7, 6);
                 } else {
-                    func_801518D4(0, 3, 5);
+                    rumblePlay(0, 3, 5);
                 }
                 e = &sp2C->e;
                 if ((D_80388A6C == 1) || (D_80388A6C == 2) || (D_80388A6C == 5) || (D_80388A6C == 6)) {
@@ -864,7 +864,7 @@ extern s32 func_80010550();
                 }
                 e->h4 = 0;
                 e->h6 = 0;
-                func_8013A28C(arg1, *e);
+                humanoidSetBodyMotion(arg1, *e);
                 D_80388A6C = D_80388A6C % 4;
                 gobjSetMidProc(arg0, playerDamageFall);
                 return;
@@ -874,9 +874,9 @@ extern s32 func_80010550();
         }
         if ((sp26 != 0) && (arg0->unk30 & 4)) {
             if (D_80388A6C < 4) {
-                func_801518D4(0, 7, 6);
+                rumblePlay(0, 7, 6);
             } else {
-                func_801518D4(0, 3, 5);
+                rumblePlay(0, 3, 5);
             }
             e = &sp2C->e;
             if ((D_80388A6C == 1) || (D_80388A6C == 2)) {
@@ -890,7 +890,7 @@ extern s32 func_80010550();
             }
             e->h4 = 0;
             e->h6 = 0;
-            func_8013A28C(arg1, *e);
+            humanoidSetBodyMotion(arg1, *e);
             v = D_801BBCD0->unk2C;
             if ((func_801C5A1C(v->unk4, v->unk8 + 0.5, v->unkC, v->unk4, v->unk8 - 1.0, v->unkC) == 0) || ((((D_801BBBF4 != 0x4D) && (D_801BBBF4 != 0x50)) || (D_801BBF44[7] < 2)) && ((D_801BBBF4 != 0x51) || (D_801BBF44[7] != 2)))) {
                 func_801CD228(arg0, arg1);
@@ -901,8 +901,8 @@ extern s32 func_80010550();
     }
 }
 #undef D_801BBCD0
-#undef func_80010550
-#undef func_8013A28C
+#undef motionPlay
+#undef humanoidSetBodyMotion
 #undef playerDamageKnockback_StructA
 #undef playerDamageKnockback_StructE
 #undef playerDamageKnockback_StructG
@@ -926,10 +926,10 @@ extern s32 func_80010550();
 #define D_8017DC42 D_8017DC42__playerDamageSlide
 #define D_801BBCD0 D_801BBCD0__playerDamageSlide
 #define D_8038A93C D_8038A93C__playerDamageSlide
-#define func_80010550 func_80010550__playerDamageSlide
-#define func_80020744 func_80020744__playerDamageSlide
-#define func_80020DAC func_80020DAC__playerDamageSlide
-#define func_8013A28C func_8013A28C__playerDamageSlide
+#define motionPlay motionPlay__playerDamageSlide
+#define sndPlay2 sndPlay2__playerDamageSlide
+#define sndIsPlaying sndIsPlaying__playerDamageSlide
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageSlide
 #define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageSlide
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageSlide
 #define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageSlide
@@ -953,16 +953,16 @@ typedef struct playerDamageKnockback_StructG {
 } playerDamageKnockback_StructG;
 extern playerDamageKnockback_StructG *D_801BBCD0;
 extern s8 D_8038A93C;
-extern s32 func_80010550(u32 **, void *);
-void func_80020744(s32);
-extern s32 func_80020DAC(s32);
+extern s32 motionPlay(u32 **, void *);
+void sndPlay2(s32);
+extern s32 sndIsPlaying(s32);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
     playerDamageKnockback_StructE e;
@@ -1004,7 +1004,7 @@ typedef struct playerDamageSlide_StructO {
 } playerDamageSlide_StructO;
 
 void playerDamageSlide(playerDamageSlide_StructO *arg0, s32 arg1) {
-extern s32 func_80010550();
+extern s32 motionPlay();
     playerDamageSlide_StructP *p;
     playerDamageFall_StructCam *cam;
     u16 result;
@@ -1021,12 +1021,12 @@ extern s32 func_80010550();
         }
     }
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
-        result = func_80010550(arg1, (s32)p);
+        result = motionPlay(arg1, (s32)p);
         if (arg0->unk30 & 4) {
             arg0->unk40 = arg0->unk40 * 0.9;
             arg0->unk44 = arg0->unk44 * 0.9;
             arg0->unk48 = arg0->unk48 * 0.9;
-            if (func_80020DAC(0x308) == 0 && func_80020DAC(0x309) == 0 && func_80020DAC(0x30A) == 0) {
+            if (sndIsPlaying(0x308) == 0 && sndIsPlaying(0x309) == 0 && sndIsPlaying(0x30A) == 0) {
                 func_801DFAA4(arg0, 0);
             }
         }
@@ -1036,7 +1036,7 @@ extern s32 func_80010550();
                              cam->unk4, cam->unk8 - 5.0, cam->unkC) != 0) {
                 if ((s32)*(u16 *)&D_8017DC42 <= 0) {
                     D_8038A93C = 0;
-                    func_80020744(0xA);
+                    sndPlay2(0xA);
                     gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
                     return;
                 }
@@ -1048,7 +1048,7 @@ extern s32 func_80010550();
                 }
                 value->h4 = 0;
                 value->h6 = 0;
-                func_8013A28C(arg1, *value);
+                humanoidSetBodyMotion(arg1, *value);
                 arg0->unk48 = 0.0f;
                 arg0->unk44 = 0.0f;
                 arg0->unk40 = 0.0f;
@@ -1060,10 +1060,10 @@ extern s32 func_80010550();
 #undef D_8017DC42
 #undef D_801BBCD0
 #undef D_8038A93C
-#undef func_80010550
-#undef func_80020744
-#undef func_80020DAC
-#undef func_8013A28C
+#undef motionPlay
+#undef sndPlay2
+#undef sndIsPlaying
+#undef humanoidSetBodyMotion
 #undef playerDamageKnockback_StructA
 #undef playerDamageKnockback_StructE
 #undef playerDamageKnockback_StructG
@@ -1082,13 +1082,13 @@ void playerDamageGetUp(playerDamageKnockback_StructA *arg0, s32 arg1) {
     playerDamageKnockback_StructP *sp[1];
     playerDamageKnockback_StructV *q;
     playerDamageKnockback_StructE *e;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
     extern void playerDamageGetUpEnd();
     sp[0] = arg0->unk5C;
     if (playerDamageCheckDead((struct playerDamageCheckDead_StructB *)arg0) == 0) {
         q = D_801BBCD0->unk2C;
         if (func_801C5A1C(q->unk4, q->unk8 + 1.0, q->unkC, q->unk4, q->unk8 - 7.0, q->unkC) != 0) {
-            if (func_80010550(arg1, (s32)sp[0]) != 0) {
+            if (motionPlay(arg1, (s32)sp[0]) != 0) {
                 if (D_80388A6C == 1 || D_80388A6C == 2) {
                     e = (playerDamageKnockback_StructE *)sp[0];
                     ((playerDamageKnockback_StructP *)e)->e.w0 = 0x01900075;
@@ -1100,7 +1100,7 @@ void playerDamageGetUp(playerDamageKnockback_StructA *arg0, s32 arg1) {
                 }
                 e->h4 = 0;
                 e->h6 = 0;
-                func_8013A28C(arg1, *e);
+                humanoidSetBodyMotion(arg1, *e);
                 gobjSetMidProc(arg0, playerDamageGetUpEnd);
             }
         }
@@ -1111,24 +1111,24 @@ void playerDamageGetUp(playerDamageKnockback_StructA *arg0, s32 arg1) {
 typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
 typedef struct playerDamageGetUpEnd_StructA { u8 pad[0x5C]; s32 unk5C; } playerDamageGetUpEnd_StructA;
 extern playerDamageGetUpEnd_Struct D_80216B90;
-extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern u16 motionBlendToAll(s32, s32, playerDamageGetUpEnd_Struct, s32);
 extern void playerDamageRecover();
 
 extern s32 playerDamageCheckDead();
 void playerDamageGetUpEnd(playerDamageGetUpEnd_StructA *arg0, s32 arg1) {
     s32 sp24;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
 
     sp24 = arg0->unk5C;
-    if ((playerDamageCheckDead((void *)arg0) == 0) && (func_80010550(arg1, sp24) != 0)) {
-        func_80011140(arg1, sp24, D_80216B90, 5);
+    if ((playerDamageCheckDead((void *)arg0) == 0) && (motionPlay(arg1, sp24) != 0)) {
+        motionBlendToAll(arg1, sp24, D_80216B90, 5);
         gobjSetMidProc(arg0, playerDamageRecover);
     }
 }
 #undef playerDamageRecover
 
 #define D_80216B90 D_80216B90__playerDamageRecover
-#define func_80011140 func_80011140__playerDamageRecover
+#define motionBlendToAll motionBlendToAll__playerDamageRecover
 #define playerDamageCheckDead playerDamageCheckDead__playerDamageRecover
 typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
 s32 playerDamageCheckDead(playerDamageCheckDead_StructB *arg0);
@@ -1136,7 +1136,7 @@ typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
 } playerDamageRequest_StructBBBF0;
-extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+extern playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageRecover_S { s32 a; s32 b; s32 c; } playerDamageRecover_S;
 typedef struct playerDamageRecover_P { u8 pad[0x1C]; s32 unk1C; } playerDamageRecover_P;
 typedef struct playerDamageRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; playerDamageRecover_P *unk5C; } playerDamageRecover_O;
@@ -1144,34 +1144,34 @@ typedef struct playerDamageRecover_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0
 extern playerDamageRecover_S D_80216B90;
 extern s16 D_80216BF8;
 extern u8 D_8038A93E;
-extern playerDamageRecover_B D_801BBBF0_;
-extern u16 func_80011140(s32, s32, playerDamageRecover_S, s32);
+extern playerDamageRecover_B gGameWork_;
+extern u16 motionBlendToAll(s32, s32, playerDamageRecover_S, s32);
 extern void func_801C4A5C(void *, s32);
-extern u8 func_801E5010[];
+extern u8 playerMoveMain[];
 void playerDamageRecover(playerDamageRecover_O *arg0, s32 arg1) {
     playerDamageRecover_P *p = arg0->unk5C;
     if (playerDamageCheckDead(arg0) == 0) {
-        func_80011140(arg1, p, D_80216B90, 5);
+        motionBlendToAll(arg1, p, D_80216B90, 5);
         if (p->unk1C == 0x01680041) {
-            arg0->unk54 = ((playerDamageRecover_B *)&D_801BBBF0)->unkEFC;
+            arg0->unk54 = ((playerDamageRecover_B *)&gGameWork)->unkEFC;
             func_801C4A5C(arg0, 0);
             arg0->unk2C |= 0x40;
             arg0->unk2C |= 0x20;
             arg0->unk2C |= 0x80;
-            ((playerDamageRecover_B *)&D_801BBBF0)->unkEF0 = 0x80;
+            ((playerDamageRecover_B *)&gGameWork)->unkEF0 = 0x80;
             D_80216BF8 = 0x2D;
-            ((playerDamageRecover_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
-            ((playerDamageRecover_B *)&D_801BBBF0)->unk230 = D_8038A93E;
-            gobjSetMidProc(arg0, func_801E5010);
+            ((playerDamageRecover_B *)&gGameWork)->unkEF0 |= 0x2000;
+            ((playerDamageRecover_B *)&gGameWork)->unk230 = D_8038A93E;
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     }
 }
 #undef D_80216B90
-#undef func_80011140
+#undef motionBlendToAll
 #undef playerDamageCheckDead
 
 #define D_801BBCD0 D_801BBCD0__playerDamageFall
-#define func_8013A28C func_8013A28C__playerDamageFall
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageFall
 #define playerDamageDownDir03 playerDamageDownDir03__playerDamageFall
 
 typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
@@ -1186,13 +1186,13 @@ extern u8 playerDamageDownDir12[];
 extern u8 playerDamageDownDir03[];
 
 #undef D_801BBCD0
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef playerDamageDownDir12
 #undef playerDamageDownDir03
-#define D_801BBBF0 D_801BBBF0__playerDamageFall_4f29beb4
+#define gGameWork gGameWork__playerDamageFall_4f29beb4
 #define D_801BBCD0 D_801BBCD0__playerDamageFall_4f29beb4
-#define func_80010550 func_80010550__playerDamageFall_4f29beb4
-#define func_8013A28C func_8013A28C__playerDamageFall_4f29beb4
+#define motionPlay motionPlay__playerDamageFall_4f29beb4
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageFall_4f29beb4
 #define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageFall_4f29beb4
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageFall_4f29beb4
 #define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageFall_4f29beb4
@@ -1214,7 +1214,7 @@ typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
 } playerDamageRequest_StructBBBF0;
-extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+extern playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
@@ -1226,14 +1226,14 @@ typedef struct playerDamageKnockback_StructG {
     playerDamageKnockback_StructV *unk2C;
 } playerDamageKnockback_StructG;
 extern playerDamageKnockback_StructG *D_801BBCD0;
-extern u16 func_80010550();
+extern u16 motionPlay();
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
@@ -1274,22 +1274,22 @@ void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1) {
         arg0->unk48 = 0.0f;
         arg0->unk44 = 0.0f;
         arg0->unk40 = 0.0f;
-        (*(playerDamageFall_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C->unk8 -= 5.0;
+        (*(playerDamageFall_StructHolder **)((u8 *)&gGameWork + 0xE0))->unk2C->unk8 -= 5.0;
         if (D_80388A6C == 2) {
-            cam = (*(playerDamageFall_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
+            cam = (*(playerDamageFall_StructHolder **)((u8 *)&gGameWork + 0xE0))->unk2C;
             cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
         } else if (D_80388A6C == 3) {
-            cam = (*(playerDamageFall_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
+            cam = (*(playerDamageFall_StructHolder **)((u8 *)&gGameWork + 0xE0))->unk2C;
             cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
         }
     }
-    s = func_80010550(arg1, (s32)p, (s32)arg0);
+    s = motionPlay(arg1, (s32)p, (s32)arg0);
     if (playerDamageCheckDead((void *)arg0) == 0 && s != 0) {
         if (arg0->unk30 & 4) {
             if (D_80388A6C < 4) {
-                func_801518D4(0, 7, 6);
+                rumblePlay(0, 7, 6);
             } else {
-                func_801518D4(0, 3, 5);
+                rumblePlay(0, 3, 5);
             }
             v = (u8 *)&p->unk1C;
             if (D_80388A6C == 1 || D_80388A6C == 2) {
@@ -1299,10 +1299,10 @@ void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1) {
             }
             *(u16 *)(v + 4) = 0;
             *(u16 *)(v + 6) = 0;
-            func_8013A28C(arg1, *(playerDamageKnockback_StructE *)v);
+            humanoidSetBodyMotion(arg1, *(playerDamageKnockback_StructE *)v);
             cam = (playerDamageFall_StructCam *)D_801BBCD0->unk2C;
             r = func_801C5A1C(cam->unk4, cam->unk8 + 0.5, cam->unkC, cam->unk4, cam->unk8 - 1.0, cam->unkC);
-            if (r == 0 || !(((*(u16 *)((u8 *)&D_801BBBF0 + 4) == 0x4D || *(u16 *)((u8 *)&D_801BBBF0 + 4) == 0x50) && *((u8 *)&D_801BBBF0 + 0x35B) >= 2) || (*(u16 *)((u8 *)&D_801BBBF0 + 4) == 0x51 && *((u8 *)&D_801BBBF0 + 0x35B) == 2))) {
+            if (r == 0 || !(((*(u16 *)((u8 *)&gGameWork + 4) == 0x4D || *(u16 *)((u8 *)&gGameWork + 4) == 0x50) && *((u8 *)&gGameWork + 0x35B) >= 2) || (*(u16 *)((u8 *)&gGameWork + 4) == 0x51 && *((u8 *)&gGameWork + 0x35B) == 2))) {
                 func_801CD228(arg0, arg1);
             }
             if (D_80388A6C == 1 || D_80388A6C == 2) {
@@ -1313,10 +1313,10 @@ void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1) {
         }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
-#undef func_80010550
-#undef func_8013A28C
+#undef motionPlay
+#undef humanoidSetBodyMotion
 #undef playerDamageKnockback_StructA
 #undef playerDamageKnockback_StructE
 #undef playerDamageKnockback_StructG
@@ -1335,21 +1335,21 @@ void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1) {
 #undef playerDamageCheckDead_StructB
 #undef playerDamageRequest_StructBBBF0
 #define D_801BBCD0 D_801BBCD0__playerDamageFall
-#define func_8013A28C func_8013A28C__playerDamageFall
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageFall
 #define playerDamageDownDir12 playerDamageDownDir12__decl228
 #define playerDamageDownDir03 playerDamageDownDir03__playerDamageFall
 #undef playerDamageDownDir12
 #undef D_801BBCD0
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 #undef playerDamageDownDir03
 
 #define D_8017DC42 D_8017DC42__playerDamageDownDir12
 #define D_8038A93C D_8038A93C__playerDamageDownDir12
 #define gobjSetMidProc gobjSetMidProc__playerDamageDownDir12
-#define func_80010550 func_80010550__playerDamageDownDir12
-#define func_80020744 func_80020744__playerDamageDownDir12
-#define func_80020DAC func_80020DAC__playerDamageDownDir12
-#define func_8013A28C func_8013A28C__playerDamageDownDir12
+#define motionPlay motionPlay__playerDamageDownDir12
+#define sndPlay2 sndPlay2__playerDamageDownDir12
+#define sndIsPlaying sndIsPlaying__playerDamageDownDir12
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageDownDir12
 #define func_801DFAA4 func_801DFAA4__playerDamageDownDir12
 #define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageDownDir12
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageDownDir12
@@ -1364,9 +1364,9 @@ void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1) {
 #define playerDamageDownDir12 D_8037AEA8
 extern u16 D_8017DC42;
 extern s8 D_8038A93C;
-extern u16 func_80010550();
-void func_80020744(s32);
-extern s32 func_80020DAC(s32);
+extern u16 motionPlay();
+void sndPlay2(s32);
+extern s32 sndIsPlaying(s32);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
@@ -1408,7 +1408,7 @@ typedef struct playerDamageDownDir12_StructP {
 extern void playerDamageDir12Turn();
 extern void playerDamageDeathChangeRoom();
 
-extern void func_8013A28C();
+extern void humanoidSetBodyMotion();
 extern void gobjSetMidProc(void *, s32);
 extern s32 func_801DFAA4(void *, u8);
 void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 arg2) {
@@ -1419,15 +1419,15 @@ void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 ar
 
     n = (s32)arg0->unk5C;
     sp24 = (playerDamageDownDir12_StructP *)n;
-    sp1E = func_80010550(arg1, n, arg2);
+    sp1E = motionPlay(arg1, n, arg2);
     n = 0;
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
         v = &sp24->x.e;
         sp24 = NULL;
         if (((playerDamageDownDir12_StructU *)v)->h4 >= 0x15) {
-            if (func_80020DAC(0x308) == 0) {
-                if (func_80020DAC(0x309) == 0) {
-                    if (func_80020DAC(0x30A) == 0) {
+            if (sndIsPlaying(0x308) == 0) {
+                if (sndIsPlaying(0x309) == 0) {
+                    if (sndIsPlaying(0x30A) == 0) {
                         func_801DFAA4(arg0, 0);
                     }
                 }
@@ -1439,12 +1439,12 @@ void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 ar
                 v->w0 = 0x0190001A;
                 v->h4 = 0;
                 v->h6 = 0;
-                func_8013A28C(arg1, *v);
+                humanoidSetBodyMotion(arg1, *v);
                 gobjSetMidProc(arg0, playerDamageDir12Turn);
                 return;
             }
             D_8038A93C = 0;
-            func_80020744(0xA);
+            sndPlay2(0xA);
             gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
         }
     }
@@ -1452,10 +1452,10 @@ void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 ar
 #undef D_8017DC42
 #undef D_8038A93C
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_80020744
-#undef func_80020DAC
-#undef func_8013A28C
+#undef motionPlay
+#undef sndPlay2
+#undef sndIsPlaying
+#undef humanoidSetBodyMotion
 #undef func_801DFAA4
 #undef playerDamageKnockback_StructA
 #undef playerDamageKnockback_StructE
@@ -1472,8 +1472,8 @@ void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 ar
 
 #define D_801BBCD0 D_801BBCD0__playerDamageDir12Turn
 #define D_80388A5C D_80388A5C__playerDamageDir12Turn
-#define func_80010550 func_80010550__playerDamageDir12Turn
-#define func_80011140 func_80011140__playerDamageDir12Turn
+#define motionPlay motionPlay__playerDamageDir12Turn
+#define motionBlendToAll motionBlendToAll__playerDamageDir12Turn
 #define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageDir12Turn
 #define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageDir12Turn
 #define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageDir12Turn
@@ -1497,8 +1497,8 @@ typedef struct playerDamageKnockback_StructG {
 extern playerDamageKnockback_StructG *D_801BBCD0;
 typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
 extern playerDamageGetUpEnd_Struct D_80388A5C;
-extern u16 func_80010550(u32 **, void *);
-extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern u16 motionPlay(u32 **, void *);
+extern u16 motionBlendToAll(s32, s32, playerDamageGetUpEnd_Struct, s32);
 typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
@@ -1525,8 +1525,8 @@ s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 
 #undef D_801BBCD0
 #undef D_80388A5C
-#undef func_80010550
-#undef func_80011140
+#undef motionPlay
+#undef motionBlendToAll
 #undef playerDamageKnockback_StructG
 #undef playerDamageKnockback_StructV
 #undef playerDamageSlide_StructO
@@ -1539,8 +1539,8 @@ s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 #undef playerDamageCheckDead_StructB
 #define D_801BBCD0 D_801BBCD0__playerDamageDir12Turn_d5452d47
 #define D_80388A5C D_80388A5C__playerDamageDir12Turn_d5452d47
-#define func_80010550 func_80010550__playerDamageDir12Turn_d5452d47
-#define func_80011140 func_80011140__playerDamageDir12Turn_d5452d47
+#define motionPlay motionPlay__playerDamageDir12Turn_d5452d47
+#define motionBlendToAll motionBlendToAll__playerDamageDir12Turn_d5452d47
 #define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageDir12Turn_d5452d47
 #define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageDir12Turn_d5452d47
 #define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageDir12Turn_d5452d47
@@ -1564,8 +1564,8 @@ typedef struct playerDamageKnockback_StructG {
 extern playerDamageKnockback_StructG *D_801BBCD0;
 typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
 extern playerDamageGetUpEnd_Struct D_80388A5C;
-extern u16 func_80010550();
-extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern u16 motionPlay();
+extern u16 motionBlendToAll(s32, s32, playerDamageGetUpEnd_Struct, s32);
 typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
@@ -1603,16 +1603,16 @@ void playerDamageDir12Turn(playerDamageSlide_StructO *arg0, s32 arg1) {
         cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
     }
     saved = p;
-    result = func_80010550(arg1, (s32)*pp, (s32)p);
+    result = motionPlay(arg1, (s32)*pp, (s32)p);
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0 && result != 0) {
-        func_80011140(arg1, (s32)saved, D_80388A5C, 10);
+        motionBlendToAll(arg1, (s32)saved, D_80388A5C, 10);
         gobjSetMidProc(arg0, playerDamageDir12Rise);
     }
 }
 #undef D_801BBCD0
 #undef D_80388A5C
-#undef func_80010550
-#undef func_80011140
+#undef motionPlay
+#undef motionBlendToAll
 #undef playerDamageKnockback_StructG
 #undef playerDamageKnockback_StructV
 #undef playerDamageSlide_StructO
@@ -1625,8 +1625,8 @@ void playerDamageDir12Turn(playerDamageSlide_StructO *arg0, s32 arg1) {
 #undef playerDamageCheckDead_StructB
 #define D_801BBCD0 D_801BBCD0__playerDamageDir12Turn
 #define D_80388A5C D_80388A5C__playerDamageDir12Turn
-#define func_80010550 func_80010550__playerDamageDir12Turn
-#define func_80011140 func_80011140__playerDamageDir12Turn
+#define motionPlay motionPlay__playerDamageDir12Turn
+#define motionBlendToAll motionBlendToAll__playerDamageDir12Turn
 #define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageDir12Turn
 #define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageDir12Turn
 #define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageDir12Turn
@@ -1639,8 +1639,8 @@ void playerDamageDir12Turn(playerDamageSlide_StructO *arg0, s32 arg1) {
 #define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageDir12Turn
 #undef D_801BBCD0
 #undef D_80388A5C
-#undef func_80010550
-#undef func_80011140
+#undef motionPlay
+#undef motionBlendToAll
 #undef playerDamageKnockback_StructG
 #undef playerDamageKnockback_StructV
 #undef playerDamageSlide_StructO
@@ -1658,21 +1658,21 @@ extern s32 playerDamageCheckDead();
 void playerDamageDir12Rise(playerDamageGetUpEnd_StructA *arg0, s32 arg1) {
     playerDamageRecover_P *p;
     p = (playerDamageRecover_P *)arg0->unk5C;
-    func_80011140(arg1, (s32)p, D_80388A5C, 10);
+    motionBlendToAll(arg1, (s32)p, D_80388A5C, 10);
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0 && p->unk1C == 0x1900075) {
         gobjSetMidProc(arg0, playerDamageGetUpEnd);
     }
 }
 
-#define func_8013A28C func_8013A28C__playerDamageDownDir03
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageDownDir03
 
 typedef struct playerDamageDownDir03_StructV { s32 w0; s32 w4; s32 w8; } playerDamageDownDir03_StructV;
 typedef struct playerDamageDownDir03_StructP { u8 pad[0x1C]; playerDamageDownDir03_StructV v; } playerDamageDownDir03_StructP;
 typedef struct playerDamageDownDir03_StructA { u8 pad[0x5C]; playerDamageDownDir03_StructP *p; } playerDamageDownDir03_StructA;
 typedef struct playerDamageDownDir03_StructV2 { s32 w0; u16 h4; u16 h6; s32 w8; } playerDamageDownDir03_StructV2;
 
-extern s32 func_80020DAC(s32);
-extern void func_8013A28C(s32, playerDamageDownDir03_StructV);
+extern s32 sndIsPlaying(s32);
+extern void humanoidSetBodyMotion(s32, playerDamageDownDir03_StructV);
 extern u16 D_8017DC42;
 
 extern s32 playerDamageCheckDead();
@@ -1680,17 +1680,17 @@ void playerDamageDownDir03(playerDamageDownDir03_StructA *arg0, s32 arg1) {
     playerDamageDownDir03_StructP *sp24;
     playerDamageDownDir03_StructV *v;
     u16 sp1E;
-    extern s32 func_80010550();
-    extern void func_80020744(s32);
+    extern s32 motionPlay();
+    extern void sndPlay2(s32);
     extern s8 D_8038A93C;
     extern void playerDamageDeathChangeRoom();
 
     sp24 = arg0->p;
     v = &sp24->v;
-    sp1E = func_80010550(arg1, sp24);
+    sp1E = motionPlay(arg1, sp24);
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
         if (((playerDamageDownDir03_StructV2 *)v)->h4 >= 0xA) {
-            if (func_80020DAC(0x30C) == 0 && func_80020DAC(0x30D) == 0 && func_80020DAC(0x30E) == 0) {
+            if (sndIsPlaying(0x30C) == 0 && sndIsPlaying(0x30D) == 0 && sndIsPlaying(0x30E) == 0) {
                 func_801DFAA4(arg0, 1);
             }
         }
@@ -1699,17 +1699,17 @@ void playerDamageDownDir03(playerDamageDownDir03_StructA *arg0, s32 arg1) {
                 v->w0 = 0x01900077;
                 ((playerDamageDownDir03_StructV2 *)v)->h4 = 0;
                 ((playerDamageDownDir03_StructV2 *)v)->h6 = 0;
-                func_8013A28C(arg1, *v);
+                humanoidSetBodyMotion(arg1, *v);
                 gobjSetMidProc(arg0, playerDamageGetUpEnd);
                 return;
             }
             D_8038A93C = 0;
-            func_80020744(0xA);
+            sndPlay2(0xA);
             gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
         }
     }
 }
-#undef func_8013A28C
+#undef humanoidSetBodyMotion
 
 
 
@@ -1720,8 +1720,8 @@ void playerDamageDownDir03(playerDamageDownDir03_StructA *arg0, s32 arg1) {
 #define D_80388A68 D_80388A68__playerDamageAltHit
 #define D_8038A93D D_8038A93D__playerDamageAltHit
 #define gobjCreateChild gobjCreateChild__playerDamageAltHit
-#define func_80011140 func_80011140__playerDamageAltHit
-#define func_8013A28C func_8013A28C__playerDamageAltHit
+#define motionBlendToAll motionBlendToAll__playerDamageAltHit
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerDamageAltHit
 #define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageAltHit
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageAltHit
 #define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageAltHit
@@ -1732,14 +1732,14 @@ void playerDamageDownDir03(playerDamageDownDir03_StructA *arg0, s32 arg1) {
 #define playerDamageAltDie playerDamageAltDie__playerDamageAltHit
 extern s16 D_80388A68;
 typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
-extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern u16 motionBlendToAll(s32, s32, playerDamageGetUpEnd_Struct, s32);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
     playerDamageKnockback_StructE e;
@@ -1786,18 +1786,18 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
 
     p = arg0->unk5C;
     if ((f64)(u32)gPlayerParams[0] * 0.05 < (f64)D_80388A68) {
-        func_801518D4(0, 7, 6);
+        rumblePlay(0, 7, 6);
         if (0 < (u32)D_8038A93D) {
-            func_80011140(arg1, (s32)p, D_80388A2C, 15);
+            motionBlendToAll(arg1, (s32)p, D_80388A2C, 15);
         } else {
-            func_80011140(arg1, (s32)p, D_80388A20, 15);
+            motionBlendToAll(arg1, (s32)p, D_80388A20, 15);
         }
     } else {
-        func_801518D4(0, 3, 5);
+        rumblePlay(0, 3, 5);
         if (0 < (u32)D_8038A93D) {
-            func_80011140(arg1, (s32)p, D_80388A2C, 5);
+            motionBlendToAll(arg1, (s32)p, D_80388A2C, 5);
         } else {
-            func_80011140(arg1, (s32)p, D_80388A20, 5);
+            motionBlendToAll(arg1, (s32)p, D_80388A20, 5);
         }
     }
     eLocal = (playerDamageAltHit_StructEntry *)p;
@@ -1822,7 +1822,7 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
         }
         eLocal->h4 = 0;
         eLocal->w8 = 8.0f;
-        func_8013A28C(arg1, *(playerDamageKnockback_StructE *)eLocal);
+        humanoidSetBodyMotion(arg1, *(playerDamageKnockback_StructE *)eLocal);
         gPlayerParams[1] = 0;
         gobjSetMidProc(arg0, playerDamageAltDie);
     }
@@ -1835,8 +1835,8 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
 #undef D_80388A68
 #undef D_8038A93D
 #undef gobjCreateChild
-#undef func_80011140
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef humanoidSetBodyMotion
 #undef playerDamageKnockback_StructA
 #undef playerDamageKnockback_StructE
 #undef playerDamageKnockback_StructP
@@ -1846,37 +1846,37 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
 #undef playerDamageAltRecover_S
 #undef playerDamageAltDie
 
-#define D_801BBBF0 D_801BBBF0__playerDamageAltRecover
-#define func_80011140 func_80011140__playerDamageAltRecover
+#define gGameWork gGameWork__playerDamageAltRecover
+#define motionBlendToAll motionBlendToAll__playerDamageAltRecover
 typedef struct playerDamageAltRecover_V { s32 a; s32 b; s32 c; } playerDamageAltRecover_V;
 typedef struct playerDamageAltRecover_S { u8 pad[0x1C]; s32 unk1C; u8 pad2[2]; u16 unk22; } playerDamageAltRecover_S;
 typedef struct playerDamageAltRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]; playerDamageAltRecover_S *unk5C; } playerDamageAltRecover_O;
-extern u16 func_80011140(s32, s32, playerDamageAltRecover_V, s32);
+extern u16 motionBlendToAll(s32, s32, playerDamageAltRecover_V, s32);
 extern playerDamageAltRecover_V D_80388A44;
 extern playerDamageAltRecover_V D_80388A38;
 struct playerDamageRequest_StructBBBF0;
-extern struct playerDamageRequest_StructBBBF0 D_801BBBF0;
+extern struct playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageAltRecover_B { u8 pad[0xEF0]; u16 unkEF0; } playerDamageAltRecover_B;
 
 void playerDamageAltRecover(playerDamageAltRecover_O *arg0, s32 arg1) {
     playerDamageAltRecover_S *s = arg0->unk5C;
     if (s->unk22 & 0x10) {
-        func_80011140(arg1, s, D_80388A44, 0xF);
+        motionBlendToAll(arg1, s, D_80388A44, 0xF);
     } else {
-        func_80011140(arg1, s, D_80388A38, 0xF);
+        motionBlendToAll(arg1, s, D_80388A38, 0xF);
     }
     if (s->unk1C == 0x01680017) {
         arg0->unk2C |= 0x40;
         arg0->unk2C |= 0x20;
         arg0->unk2C |= 0x80;
         D_80216BF8 = 0x5A;
-        ((playerDamageAltRecover_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
-        ((playerDamageAltRecover_B *)&D_801BBBF0)->unkEF0 &= 0xEFFF;
-        gobjSetMidProc(arg0, func_801E5010);
+        ((playerDamageAltRecover_B *)&gGameWork)->unkEF0 |= 0x2000;
+        ((playerDamageAltRecover_B *)&gGameWork)->unkEF0 &= 0xEFFF;
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }
-#undef D_801BBBF0
-#undef func_80011140
+#undef gGameWork
+#undef motionBlendToAll
 
 #define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageAltDie
 
@@ -1885,7 +1885,7 @@ typedef struct playerDamageAltDie_Struct {
     s32 unk5C;
 } playerDamageAltDie_Struct;
 
-void func_80020744(s32);
+void sndPlay2(s32);
 extern s8 D_8038A93C;
 extern void playerDamageDeathChangeRoom();
 
@@ -1893,16 +1893,16 @@ void playerDamageAltDie(void *arg0, s32 arg1) {
     s32 temp;
 
     temp = ((playerDamageAltDie_Struct *)arg0)->unk5C;
-    if (func_80010550(arg1, temp, arg1) != 0) {
+    if (motionPlay(arg1, temp, arg1) != 0) {
         D_8038A93C = 0;
-        func_80020744(0xA);
+        sndPlay2(0xA);
         gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
     }
 }
 #undef playerDamageDeathChangeRoom
 
 #define D_8038965C D_8038965C__playerDamageDeathStart
-#define func_8011AAF4 func_8011AAF4__playerDamageDeathStart
+#define camera_changeEX camera_changeEX__playerDamageDeathStart
 #define func_801DFE50 func_801DFE50__playerDamageDeathStart
 #define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageDeathStart
 #define playerDamageDownDir12_StructP playerDamageDownDir12_StructP__playerDamageDeathStart
@@ -1934,19 +1934,19 @@ typedef struct playerDamageDeathStart_StructP { u8 pad[0x2C]; playerDamageDeathS
 typedef struct playerDamageDeathStart_StructQ { u8 pad[0x2C]; playerDamageDeathStart_StructW *unk2C; } playerDamageDeathStart_StructQ;
 typedef struct playerDamageDeathStart_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathStart_StructP *unkE0; u8 pad3[4]; playerDamageDeathStart_StructQ *unkE8; } playerDamageDeathStart_StructG;
 typedef struct playerDamageDeathStart_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; } playerDamageDeathStart_Struct;
-#define FUNC_8037B64C_G ((playerDamageDeathStart_StructG *)&D_801BBBF0)
+#define FUNC_8037B64C_G ((playerDamageDeathStart_StructG *)&gGameWork)
 
 extern const u8 D_8038965C[];
 extern u8 playerDamageDeathCam[];
 extern void func_801DFE50(void *, s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void playerDamageDeathStart(playerDamageDeathStart_Struct *arg0, s32 arg1) {
     playerDamageDeathStart_StructW *temp_v0;
 
     D_8038A93C = 0;
     if (FUNC_8037B64C_G->unk4 != 0x38) {
-        func_8011AAF4(D_8038965C, 0x36E, arg0, 0, 1, 10.0f,
+        camera_changeEX(D_8038965C, 0x36E, arg0, 0, 1, 10.0f,
             (temp_v0 = FUNC_8037B64C_G->unkE8->unk2C)->unk30, temp_v0->unk34, temp_v0->unk38, 10.0f,
             arg0->x + FUNC_8037B64C_G->unkE0->unk2C->unk4, arg0->y + FUNC_8037B64C_G->unkE0->unk2C->unk8,
             arg0->z + FUNC_8037B64C_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
@@ -1956,7 +1956,7 @@ void playerDamageDeathStart(playerDamageDeathStart_Struct *arg0, s32 arg1) {
 }
 #undef FUNC_8037B64C_G
 #undef D_8038965C
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef func_801DFE50
 #undef playerDamageKnockback_StructE
 #undef playerDamageDownDir12_StructP
@@ -1964,7 +1964,7 @@ void playerDamageDeathStart(playerDamageDeathStart_Struct *arg0, s32 arg1) {
 #undef playerDamageDeathCam
 
 #define D_803896A0 D_803896A0__playerDamageDeathCam
-#define func_8011AAF4 func_8011AAF4__playerDamageDeathCam
+#define camera_changeEX camera_changeEX__playerDamageDeathCam
 #define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDeathCam
 #define playerDamageDeathChangeRoom_Struct playerDamageDeathChangeRoom_Struct__playerDamageDeathCam
 #define playerDamageDeathChangeRoom_StructG playerDamageDeathChangeRoom_StructG__playerDamageDeathCam
@@ -1977,27 +1977,27 @@ typedef struct playerDamageDeathChangeRoom_StructP { u8 pad[0x2C]; playerDamageD
 typedef struct playerDamageDeathChangeRoom_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } playerDamageDeathChangeRoom_StructW;
 typedef struct playerDamageDeathChangeRoom_StructQ { u8 pad[0x2C]; playerDamageDeathChangeRoom_StructW *unk2C; } playerDamageDeathChangeRoom_StructQ;
 typedef struct playerDamageDeathChangeRoom_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathChangeRoom_StructP *unkE0; u8 pad3[4]; playerDamageDeathChangeRoom_StructQ *unkE8; } playerDamageDeathChangeRoom_StructG;
-#define FUNC_8037B86C_G ((playerDamageDeathChangeRoom_StructG *)&D_801BBBF0)
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+#define FUNC_8037B86C_G ((playerDamageDeathChangeRoom_StructG *)&gGameWork)
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct playerDamageDeathChangeRoom_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } playerDamageDeathChangeRoom_Struct;
 extern void playerDamageDeathChangeRoom(playerDamageDeathChangeRoom_Struct *arg0, s32 arg1);
 
 extern const u8 D_803896A0[];
 
 #undef D_803896A0
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef playerDamageDeathChangeRoom
-#define D_801BBBF0 D_801BBBF0__playerDamageDeathCam_5fb266ec
+#define gGameWork gGameWork__playerDamageDeathCam_5fb266ec
 #define D_803896A0 D_803896A0__playerDamageDeathCam_5fb266ec
-#define func_8011AAF4 func_8011AAF4__playerDamageDeathCam_5fb266ec
+#define camera_changeEX camera_changeEX__playerDamageDeathCam_5fb266ec
 #define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDeathCam_5fb266ec
 #define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageDeathCam_5fb266ec
 typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
 } playerDamageRequest_StructBBBF0;
-extern playerDamageRequest_StructBBBF0 D_801BBBF0;
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern playerDamageRequest_StructBBBF0 gGameWork;
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void playerDamageDeathChangeRoom();
 
 
@@ -2008,7 +2008,7 @@ typedef struct playerDamageDeathCam_StructQ { u8 pad[0x2C]; playerDamageDeathCam
 typedef struct playerDamageDeathCam_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathCam_StructP *unkE0; u8 pad3[4]; playerDamageDeathCam_StructQ *unkE8; } playerDamageDeathCam_StructG;
 typedef struct playerDamageDeathCam_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; s32 unk5C; } playerDamageDeathCam_Struct;
 
-#define FUNC_8037B758_G ((playerDamageDeathCam_StructG *)&D_801BBBF0)
+#define FUNC_8037B758_G ((playerDamageDeathCam_StructG *)&gGameWork)
 
 extern const u8 D_803896A0[];
 
@@ -2016,26 +2016,26 @@ void playerDamageDeathCam(playerDamageDeathCam_Struct *arg0, s32 arg1) {
     s32 t;
 
     t = arg0->unk5C;
-    func_80010550(arg1, t, arg1);
+    motionPlay(arg1, t, arg1);
     if (FUNC_8037B758_G->unk4 != 0x38) {
-        func_8011AAF4(D_803896A0, 0x381, arg0, 0, 1, 10.0f, FUNC_8037B758_G->unkE8->unk2C->unk30, FUNC_8037B758_G->unkE8->unk2C->unk34, FUNC_8037B758_G->unkE8->unk2C->unk38, 10.0f, arg0->x + FUNC_8037B758_G->unkE0->unk2C->unk4, arg0->y + FUNC_8037B758_G->unkE0->unk2C->unk8, arg0->z + FUNC_8037B758_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_803896A0, 0x381, arg0, 0, 1, 10.0f, FUNC_8037B758_G->unkE8->unk2C->unk30, FUNC_8037B758_G->unkE8->unk2C->unk34, FUNC_8037B758_G->unkE8->unk2C->unk38, 10.0f, arg0->x + FUNC_8037B758_G->unkE0->unk2C->unk4, arg0->y + FUNC_8037B758_G->unkE0->unk2C->unk8, arg0->z + FUNC_8037B758_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
     }
     D_8038A93C = 0;
-    func_80020744(0xA);
+    sndPlay2(0xA);
     gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
 }
 #undef FUNC_8037B758_G
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_803896A0
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef playerDamageDeathChangeRoom
 #undef playerDamageRequest_StructBBBF0
 #define D_803896A0 D_803896A0__playerDamageDeathCam
-#define func_8011AAF4 func_8011AAF4__playerDamageDeathCam
+#define camera_changeEX camera_changeEX__playerDamageDeathCam
 #define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDeathCam
 #undef FUNC_8037B86C_G
 #undef D_803896A0
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef playerDamageDeathChangeRoom
 #undef playerDamageDeathChangeRoom_Struct
 #undef playerDamageDeathChangeRoom_StructG
@@ -2055,25 +2055,25 @@ typedef struct playerDamageDeathChangeRoom_Struct { u8 pad[0x40]; f32 x; f32 y; 
 extern const u8 D_803896E8[];
 extern s16 D_80089356;
 extern void joyResetRepeatAll(void);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern void playerDamageDeathIdle();
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-#define FUNC_8037B86C_G ((playerDamageDeathChangeRoom_StructG *)&D_801BBBF0)
+#define FUNC_8037B86C_G ((playerDamageDeathChangeRoom_StructG *)&gGameWork)
 
 void playerDamageDeathChangeRoom(playerDamageDeathChangeRoom_Struct *arg0, s32 arg1) {
     u8 *t0;
 
     t0 = arg0->unk5C;
     if (FUNC_8037B86C_G->unk4 != 0x38) {
-        func_8011AAF4(D_803896E8, 0x39C, arg0, 0, 1, 10.0f, FUNC_8037B86C_G->unkE8->unk2C->unk30, FUNC_8037B86C_G->unkE8->unk2C->unk34, FUNC_8037B86C_G->unkE8->unk2C->unk38, 10.0f, arg0->x + FUNC_8037B86C_G->unkE0->unk2C->unk4, arg0->y + FUNC_8037B86C_G->unkE0->unk2C->unk8, arg0->z + FUNC_8037B86C_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_803896E8, 0x39C, arg0, 0, 1, 10.0f, FUNC_8037B86C_G->unkE8->unk2C->unk30, FUNC_8037B86C_G->unkE8->unk2C->unk34, FUNC_8037B86C_G->unkE8->unk2C->unk38, 10.0f, arg0->x + FUNC_8037B86C_G->unkE0->unk2C->unk4, arg0->y + FUNC_8037B86C_G->unkE0->unk2C->unk8, arg0->z + FUNC_8037B86C_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
     }
     if ((*(u8 *)&D_8038A93C)++ > 20) {
         ((playerDamageKnockback_StructE *)(t0 += 0x1C))->h6 = 0x100;
-        func_8013A28C(arg1, *(playerDamageKnockback_StructE *)t0);
+        humanoidSetBodyMotion(arg1, *(playerDamageKnockback_StructE *)t0);
         D_80089356 = 0;
         joyResetRepeatAll();
-        func_8012FE50(8, 0x75, 4, 4, 0);
+        roomRequestChange(8, 0x75, 4, 4, 0);
         gobjSetMidProc(arg0, playerDamageDeathIdle);
     }
 }
@@ -2094,12 +2094,12 @@ extern playerDamageCheckDead_StructA *D_801BBCD8;
 extern const u8 D_80389730[];
 #define playerDamageDeathStart playerDamageDeathStart__decl591
 extern u8 playerDamageDeathStart[];
-extern void func_801E4F60(s32);
+extern void playerSetFlags(s32);
 
 s32 playerDamageCheckDead(playerDamageCheckDead_StructB *arg0) {
     if (D_801BCAE0 & 0x8000) {
-        func_801E4F60(0x1E);
-        func_8011AAF4(D_80389730, 0x3BC, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 10.0f, arg0->unk40 + D_801BBCD8->unk2C->unk3C, arg0->unk44 + D_801BBCD8->unk2C->unk40, arg0->unk48 + D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
+        playerSetFlags(0x1E);
+        camera_changeEX(D_80389730, 0x3BC, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 10.0f, arg0->unk40 + D_801BBCD8->unk2C->unk3C, arg0->unk44 + D_801BBCD8->unk2C->unk40, arg0->unk48 + D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, playerDamageDeathStart);
         return 1;
     }
@@ -2119,10 +2119,10 @@ extern s16 D_80388A68;
 extern playerDamageRequest_StructA930 D_8038A930;
 
 s32 playerDamageRequest(f32 arg0, f32 arg1, f32 arg2, s16 arg3) {
-    if (D_801BBBF0.unkEF0 & 0x1050) {
+    if (gGameWork.unkEF0 & 0x1050) {
         return 0;
     }
-    D_801BBBF0.unkEF0 = D_801BBBF0.unkEF0 | 0x1000;
+    gGameWork.unkEF0 = gGameWork.unkEF0 | 0x1000;
     D_8038A930.unk0 = arg0;
     D_8038A930.unk4 = arg1;
     D_8038A930.unk8 = arg2;
@@ -2131,21 +2131,21 @@ s32 playerDamageRequest(f32 arg0, f32 arg1, f32 arg2, s16 arg3) {
 }
 
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_8038A938;
 
 s32 playerDamageRequestAngle(s16 arg0, f32 arg1, f32 arg2, s16 arg3) {
     f32 temp_ft1;
 
-    if (D_801BBBF0.unkEF0 & 0x1050) {
+    if (gGameWork.unkEF0 & 0x1050) {
         return 0;
     }
-    D_801BBBF0.unkEF0 = (u16) (D_801BBBF0.unkEF0 | 0x1000);
-    temp_ft1 = func_8001EAD0(arg0) * arg2;
+    gGameWork.unkEF0 = (u16) (gGameWork.unkEF0 | 0x1000);
+    temp_ft1 = mathSinTbl13(arg0) * arg2;
     D_8038A930.unk0 = temp_ft1;
     D_8038A930.unk4 = arg1;
-    D_8038A938 = func_8001EB64(arg0) * arg2;
+    D_8038A938 = mathCosTbl13(arg0) * arg2;
     D_80388A68 = arg3;
     return 1;
 }

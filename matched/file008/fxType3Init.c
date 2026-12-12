@@ -36,10 +36,10 @@ extern u8 fxType3Main[];
 
 void fxType3Init(fxType3Init_Struct *arg0, fxType3Init_Struct24 **arg1) {
     arg0->b90 = 0xF8;
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D844(arg0, 1, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    objSetSeg9FromKind(arg0, 1, 0);
     arg0->p24->p30->w24 = 0x6000F;
-    (*arg1)->p30->w30 = func_8000C3B0(arg0->p24);
+    (*arg1)->p30->w30 = dobjFlagsToDisplayList(arg0->p24);
     arg0->p24->p30->b4B = 0x80;
     arg0->p24->p30->b48 = 0xFF;
     arg0->p24->p30->b49 = 0;

@@ -19,7 +19,7 @@ void obj114Motion3(obj114Motion3_Struct *arg0, s32 arg1) {
     obj114Motion3_StructInner *temp_a3;
 
     temp_a3 = arg0->unk5C;
-    if (func_80010550(arg1, temp_a3) != 0) {
+    if (motionPlay(arg1, temp_a3) != 0) {
         temp_a3->unk78 = 1;
         arg0->unk2C = arg0->unk2C & ~0x80;
         D_8025C704 = 1;

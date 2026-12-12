@@ -33,7 +33,7 @@ void demo27Sprite882Main(demo27Sprite882Main_Struct *arg0, demo27Sprite882Main_O
     t /= arg0->unkA8;
     (*arg1)->unk30->unk4B = (u32)(-255.0f * t + 255.0f);
     c = D_801BBCD8->unk2C;
-    (*arg1)->unk30->unk12 = ((s16)func_8001EF38(c->unk3C - c->unk30, c->unk44 - c->unk38) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk12 = ((s16)mathAtan2Tbl13(c->unk3C - c->unk30, c->unk44 - c->unk38) + 0x1000) & 0x1FFF;
     (*arg1)->unk30->unk1C = arg0->unkA0 * 0.0500000007f * 300.0f * t;
     cond = (s32)(arg0->unkA8 * (f32)arg0->unkB2) < arg0->unkB0++;
     if (cond) {

@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
 extern f32 func_8002FC20(f32, f32);
 
 typedef struct battleSetKnockback_C { u8 pad0[0x12]; s16 unk12; } battleSetKnockback_C;
@@ -21,8 +21,8 @@ void battleSetKnockback(s32 arg0, void *arg1, Vec3f arg2, u8 arg3) {
     d = func_8002FC20(arg2.x * arg2.x + arg2.z * arg2.z, arg2.x);
     if (d <= 1.0) {
         raw = ((battleSetKnockback_A *)arg0)->unk24->unk2C->unk12 + 0x1000;
-        arg2.x = func_8001EAD0((s16)raw);
-        arg2.z = func_8001EB64((s16)raw);
+        arg2.x = mathSinTbl13((s16)raw);
+        arg2.z = mathCosTbl13((s16)raw);
         arg2.y = 0.0f;
     } else {
         arg2.x /= d;

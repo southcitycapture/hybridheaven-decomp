@@ -41,21 +41,21 @@ typedef struct battleFighterOpenAttackCommand_P {
     u8 pad0[0x1C];
     s32 unk1C;
     u8 pad20[0x5C - 0x20];
-    struct func_802237B0_Struct *unk5C;
+    struct battleFighterSetCamFollow_Struct *unk5C;
     u8 pad60[0x68 - 0x60];
     s32 unk68;
 } battleFighterOpenAttackCommand_P;
 
-void func_8022696C(void);
+void battleCmdOpenHook(void);
 void *gobjCreateChild(void *arg0, void *arg1);
 extern void *func_80242E58(void *);
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_8023E3C4[];
 extern u8 battleFighterRunCommand[];
-extern struct battleFighterRumblePort_Struct D_801BBBF0;
+extern struct battleFighterRumblePort_Struct gGameWork;
 
 void battleFighterOpenAttackCommand(battleFighterOpenAttackCommand_P *arg0) {
-    struct func_802237B0_Struct *sp34;
+    struct battleFighterSetCamFollow_Struct *sp34;
     s32 sp30;
     battleFighterOpenAttackCommand_S *a2;
     battleFighterOpenAttackCommand_S *v1;
@@ -75,9 +75,9 @@ void battleFighterOpenAttackCommand(battleFighterOpenAttackCommand_P *arg0) {
         v1 = (battleFighterOpenAttackCommand_S *)&D_801BC3D8;
     }
     sp20 = NULL;
-    func_8022696C();
+    battleCmdOpenHook();
     a2->unk324 = arg0->unk1C;
-    func_802237B0((struct func_802237B0_Arg *)arg0, 0);
+    battleFighterSetCamFollow((struct battleFighterSetCamFollow_Arg *)arg0, 0);
     if (sp34->unk74 == 2) {
         sp20 = func_80242E58(arg0);
     }
@@ -96,10 +96,10 @@ void battleFighterOpenAttackCommand(battleFighterOpenAttackCommand_P *arg0) {
         r->unk9C = v1;
         a2->l31 = 2;
         v1->l31 = 5;
-        if ((s32)arg0 == ((battleFighterOpenAttackCommand_G *)&D_801BBBF0)->unkDC) {
-            ((battleFighterOpenAttackCommand_G *)&D_801BBBF0)->unk1030 = 0;
+        if ((s32)arg0 == ((battleFighterOpenAttackCommand_G *)&gGameWork)->unkDC) {
+            ((battleFighterOpenAttackCommand_G *)&gGameWork)->unk1030 = 0;
         } else {
-            ((battleFighterOpenAttackCommand_G *)&D_801BBBF0)->unk1030 = 1;
+            ((battleFighterOpenAttackCommand_G *)&gGameWork)->unk1030 = 1;
         }
         gobjSetMidProc(arg0, battleFighterRunCommand);
     }

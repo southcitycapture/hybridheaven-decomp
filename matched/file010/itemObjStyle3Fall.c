@@ -1,6 +1,6 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern u8 gGameWork[];
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 obj054OutOfRange(f32, f32, f32);
 typedef struct itemObjBox0Main_StructD {
     u8 pad0[0x35A];
@@ -38,8 +38,8 @@ void itemObjStyle3Fall(itemObjStyle3Fall_Struct *arg0, s32 arg1)
     if (arg0->unkA8 & 8) {
         arg0->unk94 = arg0->unk94 + arg0->unk44;
         arg0->unk44 = ((f64) arg0->unk44) - 0.2;
-        if ((func_8010843C(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((itemObjBox0Main_StructD *) D_801BBBF0)->unk35A != 0x16)) {
-            arg0->unk94 = ((itemObjBox0Main_StructD *) D_801BBBF0)->unk384;
+        if ((colLineTest(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((itemObjBox0Main_StructD *) gGameWork)->unk35A != 0x16)) {
+            arg0->unk94 = ((itemObjBox0Main_StructD *) gGameWork)->unk384;
             arg0->unk44 = 0.0f;
         }
     }

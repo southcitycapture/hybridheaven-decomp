@@ -1,7 +1,7 @@
 #include "common.h"
 void gobjSetMidProc(void *arg0, void *arg1);
-void func_8001A804();
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+void winSet();
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
 extern u8 D_80089474[];
 
@@ -40,24 +40,24 @@ void obj172ShowResults(struct obj172ShowResults_Struct3 *arg0, struct obj172Show
         sp52 = sp52 - 6;
         if (sp52 < 0) {
             sp52 = 0;
-            func_8001B204(0, 0x20, 0x1D, D_801CF444, 1, resultTotalBattles());
-            func_8001B204(2, 0x20, 0x39, D_801CF460, 1, resultOffenseRate());
-            func_8001B204(3, 0x20, 0x47, D_801CF480, 1);
+            msgPrintf(0, 0x20, 0x1D, D_801CF444, 1, resultTotalBattles());
+            msgPrintf(2, 0x20, 0x39, D_801CF460, 1, resultOffenseRate());
+            msgPrintf(3, 0x20, 0x47, D_801CF480, 1);
             D_8001B204(4, 0x7D0, 0x55, D_801CF49C, 1, resultFavoriteFinisher());
-            func_8001B204(5, 0x20, 0x63, D_801CF4A4, 1, (s32)D_801BBBFA >> 6, D_801BBBFA & 0x3F);
-            func_8001B204(6, 0x20, 0x71, D_801CF4C4, 1, resultRankCount(0));
-            func_8001B204(7, 0x20, 0x7F, D_801CF4E0, 1, resultRankCount(1));
-            func_8001B204(8, 0x20, 0x8D, D_801CF4FC, 1, resultRankCount(2));
-            func_8001B204(9, 0x20, 0x9B, D_801CF518, 1, resultRankCount(3));
-            func_8001B204(0xA, 0x20, 0xA9, D_801CF534, 1, resultRankCount(4));
-            func_8001B204(0xB, 0x20, 0xB7, D_801CF550, 1, resultRankCount(5));
-            func_8001B204(0xC, 0x20, 0xC5, D_801CF56C, 1, resultRankCount(6));
-            func_8001B204(0xF, 0, 0, D_801CF588);
+            msgPrintf(5, 0x20, 0x63, D_801CF4A4, 1, (s32)D_801BBBFA >> 6, D_801BBBFA & 0x3F);
+            msgPrintf(6, 0x20, 0x71, D_801CF4C4, 1, resultRankCount(0));
+            msgPrintf(7, 0x20, 0x7F, D_801CF4E0, 1, resultRankCount(1));
+            msgPrintf(8, 0x20, 0x8D, D_801CF4FC, 1, resultRankCount(2));
+            msgPrintf(9, 0x20, 0x9B, D_801CF518, 1, resultRankCount(3));
+            msgPrintf(0xA, 0x20, 0xA9, D_801CF534, 1, resultRankCount(4));
+            msgPrintf(0xB, 0x20, 0xB7, D_801CF550, 1, resultRankCount(5));
+            msgPrintf(0xC, 0x20, 0xC5, D_801CF56C, 1, resultRankCount(6));
+            msgPrintf(0xF, 0, 0, D_801CF588);
             arg0->unk3C = 0xFF;
             gobjSetMidProc(arg0, obj172ResultsFadeIn);
         }
         v = 0xFF - sp52;
-        func_8001A804(5, D_801CF58C, 8, 8, 0x130, 0xE0, 4, 0, 0, 0, v, 0, 0, 0, v);
+        winSet(5, D_801CF58C, 8, 8, 0x130, 0xE0, 4, 0, 0, 0, v, 0, 0, 0, v);
         for (i = 0; i < 5; i++) {
             arg1[i]->unk30->unkB = sp52;
         }

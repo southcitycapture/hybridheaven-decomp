@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801DB884;
 extern s32 D_801E16F0;
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern u64 demoTimeGetMicros(void);
 extern s32 D_801DB8A4;
 u8 demo09Actor36FaceAnimStep_bss_prefix[8];
@@ -16,6 +16,6 @@ void demo09Actor36SetFaceAnimB(s32 arg0) {
         D_801E1718 = demoTimeGetMicros();
         D_801E1720 = 0;
     } else {
-        func_8012D844((void *) D_801E16F0, 0x36, 0);
+        objSetSeg9FromKind((void *) D_801E16F0, 0x36, 0);
     }
 }

@@ -41,13 +41,13 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1);
 
 #define DPRINT(args)
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 
 void cpuHornManMoveInit(void *arg0, s32 arg1)
 {
     if (arg0 == NULL) {
         DPRINT((arg0));
     }
-    func_80229500();
+    battleCpuMoveReset();
     gobjSetMidProc(arg0, (void *)cpuHornManMove);
 }

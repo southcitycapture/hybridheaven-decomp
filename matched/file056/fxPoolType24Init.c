@@ -1,11 +1,11 @@
 #include "common.h"
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80388E98[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern s32 randInt(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012CF8C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void kindGetSegAddr(void *, s32, s32, s32);
 struct fxPoolSpawn_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
@@ -54,12 +54,12 @@ struct fxPoolType6Init_StructOut {
 void fxPoolType24Init(struct fxPoolSpawn_Struct *arg0, struct fxPoolType6Init_StructOut **arg1) {
     struct fxPoolType6Init_Struct16 sp20;
 
-    sp20 = *(struct fxPoolType6Init_Struct16 *) D_80164F40;
+    sp20 = *(struct fxPoolType6Init_Struct16 *) gSdataModelDobjDesc;
     sp20.b = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 0);
-    func_8012CF8C(arg0, (s32) (*arg1)->unk30 + 0x40, 0x374, 0);
+    objSetDobjKindModel(arg0, 0, 3, 0);
+    kindGetSegAddr(arg0, (s32) (*arg1)->unk30 + 0x40, 0x374, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (s32) D_80388E98 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

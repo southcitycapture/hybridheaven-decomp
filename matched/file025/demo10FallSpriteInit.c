@@ -17,7 +17,7 @@ typedef struct demo10FallSpriteInit_K {
     f32 unkC;
 } demo10FallSpriteInit_K;
 
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
 extern u8 D_801D8E60[];
 extern void demo10FallSpriteMain();
@@ -25,7 +25,7 @@ extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern void gobjDestroy(s32 arg0);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 
 #define P (*arg1)->unk30
 void demo10FallSpriteInit(demo10FallSpriteInit_Obj *arg0, demo10FallSpriteInit_Struct **arg1) {
@@ -36,8 +36,8 @@ void demo10FallSpriteInit(demo10FallSpriteInit_Obj *arg0, demo10FallSpriteInit_S
         return;
     }
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
-    func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0xA8, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, 0xA8, 0);
     *(f32 *)(P + 4) = arg0->unk90 * ((demo10FallSpriteInit_K *)kb)->unkC + ((demo10FallSpriteInit_K *)kb)->unk0;
     *(f32 *)(P + 8) = arg0->unk94;
     *(f32 *)(P + 0xC) = arg0->unk98 * ((demo10FallSpriteInit_K *)kb)->unkC + ((demo10FallSpriteInit_K *)kb)->unk8;

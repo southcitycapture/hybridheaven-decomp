@@ -24,7 +24,7 @@ struct gobjRestoreDobjDls_StructTop {
     u8 pad1[0x34];
     struct gobjRestoreDobjDls_StructFlags *flags;
 };
-extern s32 func_8000C3B0(void *);
+extern s32 dobjFlagsToDisplayList(void *);
 extern s32 gDobjSavedFlags[];
 
 void gobjRestoreDobjDls(struct gobjRestoreDobjDls_StructTop *arg0)
@@ -43,9 +43,9 @@ void gobjRestoreDobjDls(struct gobjRestoreDobjDls_StructTop *arg0)
             if (values[index] >= 0) {
                 obj->sub->unk24 = gDobjSavedFlags[index];
                 if (1 == index) {
-                    obj->sub->unk30 = func_8000C3B0(obj) | 0x40000000;
+                    obj->sub->unk30 = dobjFlagsToDisplayList(obj) | 0x40000000;
                 } else {
-                    obj->sub->unk30 = func_8000C3B0(obj);
+                    obj->sub->unk30 = dobjFlagsToDisplayList(obj);
                 }
             }
             obj = obj->next;

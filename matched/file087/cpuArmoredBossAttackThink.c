@@ -41,8 +41,8 @@ typedef struct cpuArmoredBossAttackThink_S2 {
     u32 pad30c:19;
 } cpuArmoredBossAttackThink_S2;
 
-extern s32 func_8022AB58();
-extern u8 D_801BBBF0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 gGameWork[];
 typedef struct cpuArmoredBossAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
@@ -51,8 +51,8 @@ typedef struct cpuArmoredBossAttackThink_G {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuArmoredBossAttackThink_G;
-#define G (*(cpuArmoredBossAttackThink_G *)D_801BBBF0)
-extern u8 func_8022B3E0[];
+#define G (*(cpuArmoredBossAttackThink_G *)gGameWork)
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038DAF8[];
 
 #define CALL() cpuArmoredBossChooseAttack((struct cpuArmoredBossChooseAttack_S0 *)arg0, (struct cpuArmoredBossChooseAttack_S1 *)a1, (struct cpuArmoredBossChooseAttack_S2 *)a2)
@@ -78,29 +78,29 @@ void cpuArmoredBossAttackThink(cpuArmoredBossAttackThink_Struct *arg0, s32 arg1)
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->unk30 & 7) || D_801BBBF0[0x1031] == 6) {
+    if ((a1->unk30 & 7) || gGameWork[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0[0x1031] == 7) {
+    if (gGameWork[0x1031] == 7) {
         arg0->unkB0 = (void *)D_8038DAF8;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if (a1->unk2 < a1->unk0 / 5 && arg0->unkA0 != 0 && !(arg0->unk9A & 0x20)) {
         CALL();
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) > 25.0f && arg0->unk98 == 0 && arg0->unk9A == 0 && !(a1->unkA6 & 0x10)) {
+    if (*(f32 *)(gGameWork + 0xB90) > 25.0f && arg0->unk98 == 0 && arg0->unk9A == 0 && !(a1->unkA6 & 0x10)) {
         CALL();
         return;
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) <= 20.0f) {
+    if (*(f32 *)(gGameWork + 0xB90) <= 20.0f) {
         v = arg0->unk9A;
         if (v & 0x100) {
             arg0->unk9A = v ^ 0x100;

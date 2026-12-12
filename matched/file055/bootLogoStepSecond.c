@@ -5,7 +5,7 @@ extern s32 D_8038DBCC;
 extern s32 D_8038DBD0;
 extern u8 D_8038DBD4;
 extern s32 D_8038DBD8;
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 
 
 void bootLogoStepSecond(void) {
@@ -44,7 +44,7 @@ void bootLogoStepSecond(void) {
         return;
     case 4:
         D_8038DBB0 = 1;
-        func_80020744(1);
+        sndPlay2(1);
         break;
     }
 }

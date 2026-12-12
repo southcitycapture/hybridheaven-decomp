@@ -1,9 +1,9 @@
 #include "common.h"
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 randInt();
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
-extern f32 func_801FD780(u8);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
+extern f32 obj054DamageForLevel(u8);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -50,9 +50,9 @@ struct obj054Kind28Step_StructPalette {
     u32 green;
     u16 blue;
 };
-extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 obj054Spawn(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 
 s32 obj054Kind28Step(struct obj054Kind28Step_StructA0 *arg0, struct obj054Kind28Step_StructOut **arg1) {
     u32 white;
@@ -70,9 +70,9 @@ s32 obj054Kind28Step(struct obj054Kind28Step_StructA0 *arg0, struct obj054Kind28
     if ((f64)arg0->unk44 < (0.1)) {
         do {
             j = i;
-            r = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, (f32)((f64)func_8001EAD0(j) * 4.0), 0.2f, (f32)((f64)func_8001EB64(j) * 4.0), 0, 0, 0, 0x1D, 0, 0);
+            r = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, (f32)((f64)mathSinTbl13(j) * 4.0), 0.2f, (f32)((f64)mathCosTbl13(j) * 4.0), 0, 0, 0, 0x1D, 0, 0);
             if (r != 0) {
-                func_801FD260(r, arg0);
+                obj054AdoptChild(r, arg0);
             }
             i += 0x400;
         } while (i != 0x2000);
@@ -102,12 +102,12 @@ s32 obj054Kind28Step(struct obj054Kind28Step_StructA0 *arg0, struct obj054Kind28
         random.y = randInt(0xC8);
         random.z = randInt(0xC8);
         random.size = randInt(0x28);
-        func_80129FB8((f32)(((f64)(random.x - 0x64) / 100.0) + (f64)arg0->unk94), (f32)(((f64)(random.y - 0x64) / 100.0) + (f64)arg0->unk98), (f32)(((f64)(random.z - 0x64) / 100.0) + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x50, -6, (f32)(((f64)random.size / (1e+03)) + (0.15)), 9, 0);
+        fxSpawnParticle((f32)(((f64)(random.x - 0x64) / 100.0) + (f64)arg0->unk94), (f32)(((f64)(random.y - 0x64) / 100.0) + (f64)arg0->unk98), (f32)(((f64)(random.z - 0x64) / 100.0) + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x50, -6, (f32)(((f64)random.size / (1e+03)) + (0.15)), 9, 0);
     }
     if (!(sp90 % 4)) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
-    if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 40.0f)) != 0) {
+    if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * 40.0f)) != 0) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x1E);
         return 0;
     }

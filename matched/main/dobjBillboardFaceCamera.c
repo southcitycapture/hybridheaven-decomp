@@ -1,6 +1,6 @@
 #include "common.h"
 extern void *D_80089460;
-s32 func_8001EF38(f32, f32);
+s32 mathAtan2Tbl13(f32, f32);
 
 
 struct dobjBillboardFaceCamera_StructA {
@@ -38,7 +38,7 @@ void dobjBillboardFaceCamera(struct dobjBillboardFaceCamera_StructB *arg0)
     }
     sp24 = ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk3C - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk30;
     sp20 = ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk44 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk38;
-    angle = func_8001EF38(sp24, sp20);
+    angle = mathAtan2Tbl13(sp24, sp20);
     sp1C->unk12 = (angle + 0x1000) & 0x1FFF;
-    sp1C->unk10 = func_8001EF38(((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk40 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk34, func_8002FC20((sp24 * sp24) + (sp20 * sp20), sp20));
+    sp1C->unk10 = mathAtan2Tbl13(((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk40 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk34, func_8002FC20((sp24 * sp24) + (sp20 * sp20), sp20));
 }

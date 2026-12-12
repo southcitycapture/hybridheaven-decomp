@@ -9,27 +9,27 @@ typedef struct playerResumeEnd_Obj {
 } playerResumeEnd_Obj;
 
 
-extern s32 func_80010550(s32, void *);
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
+extern s32 motionPlay(s32, void *);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216BCC;
-extern void func_801E5010(void *, s32);
+extern void playerMoveMain(void *, s32);
 
 void playerResumeEnd(playerResumeEnd_Struct *arg0, s32 arg1) {
     playerResumeEnd_Obj *temp_a1;
     s32 temp_v1;
 
     temp_a1 = arg0->unk5C;
-    func_80010550(arg1, temp_a1);
+    motionPlay(arg1, temp_a1);
     temp_v1 = temp_a1->unk1C;
     if (temp_v1 == 0x01680041) {
         D_801BCAE0 = 0x80;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else if (temp_v1 != 0x03480010) {
-        func_80011140(arg1, temp_a1, D_80216BCC, 0x14);
+        motionBlendToAll(arg1, temp_a1, D_80216BCC, 0x14);
     } else {
-        if (func_80010550(arg1, temp_a1) != 0) {
-            func_80011140(arg1, temp_a1, D_80216B90, 0xA);
+        if (motionPlay(arg1, temp_a1) != 0) {
+            motionBlendToAll(arg1, temp_a1, D_80216B90, 0xA);
         }
     }
 }

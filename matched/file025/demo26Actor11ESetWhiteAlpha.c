@@ -38,7 +38,7 @@ void demo26Actor11ESetWhiteAlpha(u8 arg0) {
     offset = 1;
     if (list->count >= 2) {
         do {
-            object = (struct demo26Actor11ESetWhiteAlpha_StructObject **)(D_8008DA88 + offset * 4);
+            object = (struct demo26Actor11ESetWhiteAlpha_StructObject **)(gProcDobjs + offset * 4);
             if (entry[offset] < 0) {
             } else {
                 data = (*object)->data;

@@ -1,9 +1,9 @@
 #include "common.h"
-extern u8 D_80164F30[];
+extern u8 gNdataModelDobjDesc[];
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C784(void *, s32, s32);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
 typedef struct obj006Main_S2 {
     u8 pad[0x10];
     s16 unk10;
@@ -58,15 +58,15 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     s32 c = 0x64;
     s32 r;
 
-    r = D_80005E44(arg0, D_80164F30);
-    dobjCreateChild(arg0, r, D_80164F30);
+    r = D_80005E44(arg0, gNdataModelDobjDesc);
+    dobjCreateChild(arg0, r, gNdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
+    objSetDobjFromPlacement(arg0, 0);
     k = (0.01f);
     arg1->unk0->unk2C->unk18 = k;
     arg1->unk0->unk2C->unk1C = k;
     arg1->unk0->unk2C->unk20 = k;
-    func_8012C784(arg0, 0, 0);
+    objSetDobjOwnKindModel(arg0, 0, 0);
     arg0->unk24->unk2C->unk4 = 0.0f;
     arg0->unk24->unk2C->unk8 = 20.0f;
     arg0->unk24->unk2C->unkC = -34.0f;
@@ -77,7 +77,7 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     arg1->unk0->unk2C->unk49 = c;
     arg1->unk0->unk2C->unk4A = c;
     arg1->unk0->unk2C->unk4B = 0xFF;
-    func_8012C784(arg0, 1, 1);
+    objSetDobjOwnKindModel(arg0, 1, 1);
     k = (0.02f);
     arg1->unk4->unk2C->unk10 = 0x800;
     arg1->unk4->unk2C->unk12 = 0x1000;

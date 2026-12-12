@@ -17,15 +17,15 @@ typedef struct playerTestFlag20Or880_Struct {
     u16 unkEF0;
 } playerTestFlag20Or880_Struct;
 
-extern playerTestFlag20Or880_Struct D_801BBBF0;
+extern playerTestFlag20Or880_Struct gGameWork;
 
 s32 playerTestFlag20Or880(void) {
     s32 var_a0;
     playerTestFlag20Or880_Struct_Inner2 *p;
     s32 flags;
 
-    p = D_801BBBF0.unkDC->unk68;
-    flags = D_801BBBF0.unkEF0;
+    p = gGameWork.unkDC->unk68;
+    flags = gGameWork.unkEF0;
     if (flags & 0x20) {
         return 1;
     }

@@ -11,18 +11,18 @@ void demo02Actor2FMain(struct demo02Actor2FMain_StructT *arg0, struct demo02Acto
     }
     if (D_801DB314 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct demo01Actor32Main_StructA *)D_801DB314);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo01Actor32Main_StructA *)D_801DB314);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DB314 = 0;
     }
     p = (struct demo01Actor32Main_StructB *)D_801DB318;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
+        if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DB318 = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->u5C) != 0) {
+        if (motionPlay(arg1, arg0->u5C) != 0) {
             D_801DB31C = 1;
         } else {
             D_801DB31C = 0;

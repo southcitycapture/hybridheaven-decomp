@@ -3,33 +3,33 @@
 extern f32 D_8018DC88;
 extern f32 D_8018DCF4;
 extern f32 D_8018DCF8;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f64 D_8018DC90;
 extern f64 D_8018DC98;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_80126CC0(s32, void *);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 objStructStart(s32, void *);
 extern s32 randInt(s32);
-extern s32 func_80133A24(u32);
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, s32);
-extern u8 D_80164F40[];
+extern s32 evtFlagTest(u32);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AF38[];
-extern u8 D_801BBBF0[];
-extern u8 func_80126EAC[];
+extern u8 gGameWork[];
+extern u8 objCommonDestruct[];
 #define obj152Main obj152Main__decl
 extern u8 obj152Main[];
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, u32);
-extern void func_8012636C(void *, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern void func_8012C784(void *, s32, u32);
+extern void objSetDobjFromPlacement(void *, s32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern void objSetDobjOwnKindModel(void *, s32, u32);
 extern void obj160Main();
 extern void obj160WaitClose(void *arg0, void *arg1);
 extern void obj160SlideClose();
 extern void obj149FireBurstDone(s32 arg0, s32 arg1);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
+extern void sndSetVolByDist(f32, f32, f32, f32, s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -68,17 +68,17 @@ void obj160Init(struct obj160Init_Struct0 *arg0, struct obj160Init_Struct1 **arg
     f32 temp_fv0;
     struct obj160Init_Struct2 *temp_v0;
 
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
+    objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
     (*arg1)->unk30->unk30 = D_8017AF38;
     (*arg1)->unk30->unk24 = 0x400;
-    (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C784(arg0, 0, arg0->unk38->unk10 >> 24);
+    (*arg1)->unk30->unk4C = gGameWork[0xF32];
+    (*arg1)->unk30->unk4D = gGameWork[0xF33];
+    (*arg1)->unk30->unk4E = gGameWork[0xF34];
+    (*arg1)->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjOwnKindModel(arg0, 0, arg0->unk38->unk10 >> 24);
     (*arg1)->unk30->unk20 = 1.0f;
     temp_v0 = (*arg1)->unk30;
     temp_fv0 = temp_v0->unk20;
@@ -105,7 +105,7 @@ struct obj160SlideOpen_Struct;
 void obj160SlideOpen(struct obj160SlideOpen_Struct *arg0, void *arg1);
 
 void obj160Main(obj160Main_Struct *arg0, void *arg1) {
-    if (func_80133A24(arg0->unk38->unk14 >> 16) != 0) {
+    if (evtFlagTest(arg0->unk38->unk14 >> 16) != 0) {
         arg0->unk90 = (s16) ((arg0->unk38->unk10 >> 16) & 0xFF);
         gobjSetMidProc(arg0, obj160SlideOpen);
     }
@@ -139,11 +139,11 @@ typedef struct obj160SlideOpen_Struct {
 
 void obj160SlideOpen(obj160SlideOpen_Struct *arg0, void *arg1) {
     if (((arg0->unk38->unk10 >> 8) & 0xFF) < 0x80) {
-        arg0->unk24->unk30->unk4 += func_8001EB64(arg0->unk24->unk30->unk12) * ((arg0->unk38->unk10 >> 8) & 0xFF) / 10.0f;
-        arg0->unk24->unk30->unkC -= func_8001EAD0(arg0->unk24->unk30->unk12) * ((arg0->unk38->unk10 >> 8) & 0xFF) / 10.0f;
+        arg0->unk24->unk30->unk4 += mathCosTbl13(arg0->unk24->unk30->unk12) * ((arg0->unk38->unk10 >> 8) & 0xFF) / 10.0f;
+        arg0->unk24->unk30->unkC -= mathSinTbl13(arg0->unk24->unk30->unk12) * ((arg0->unk38->unk10 >> 8) & 0xFF) / 10.0f;
     } else {
-        arg0->unk24->unk30->unk4 += func_8001EB64(arg0->unk24->unk30->unk12) * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80) / -10.0f;
-        arg0->unk24->unk30->unkC -= func_8001EAD0(arg0->unk24->unk30->unk12) * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80) / -10.0f;
+        arg0->unk24->unk30->unk4 += mathCosTbl13(arg0->unk24->unk30->unk12) * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80) / -10.0f;
+        arg0->unk24->unk30->unkC -= mathSinTbl13(arg0->unk24->unk30->unk12) * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80) / -10.0f;
     }
     if (arg0->unk90--) {
     } else {
@@ -170,7 +170,7 @@ void obj160WaitClose(void *arg0, void *arg1) {
     obj160WaitClose_Struct *s;
 
     s = arg0;
-    if (func_80133A24(s->unk38->unk14 >> 16) == 0) {
+    if (evtFlagTest(s->unk38->unk14 >> 16) == 0) {
         s->unk90 = (s16) ((s->unk38->unk10 >> 16) & 0xFF);
         gobjSetMidProc(s, obj160SlideClose);
     }
@@ -210,14 +210,14 @@ typedef struct obj160SlideClose_Struct0 {
 
 void obj160SlideClose(obj160SlideClose_Struct0 *arg0, void *arg1) {
     if (((arg0->unk38->unk10 >> 8) & 0xFF) < 0x80) {
-        f32 a = func_8001EB64(arg0->unk24->unk30->unk12);
+        f32 a = mathCosTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unk4 = arg0->unk24->unk30->unk4 - (a * ((arg0->unk38->unk10 >> 8) & 0xFF)) / 10.0f;
-        a = func_8001EAD0(arg0->unk24->unk30->unk12);
+        a = mathSinTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unkC = arg0->unk24->unk30->unkC + (a * ((arg0->unk38->unk10 >> 8) & 0xFF)) / 10.0f;
     } else {
-        f32 a = func_8001EB64(arg0->unk24->unk30->unk12);
+        f32 a = mathCosTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unk4 = arg0->unk24->unk30->unk4 - (a * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80)) / -10.0f;
-        a = func_8001EAD0(arg0->unk24->unk30->unk12);
+        a = mathSinTbl13(arg0->unk24->unk30->unk12);
         arg0->unk24->unk30->unkC = arg0->unk24->unk30->unkC + (a * (((arg0->unk38->unk10 >> 8) & 0xFF) - 0x80)) / -10.0f;
     }
     if (arg0->unk90--) {
@@ -234,7 +234,7 @@ void func_801373D0(void) {
 
 
 void obj152Init(s32 arg0, s32 arg1) {
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         gobjSetMidProc(arg0, obj152Main);
     }
 }
@@ -243,8 +243,8 @@ void obj152Init(s32 arg0, s32 arg1) {
 #define D_80133A24 D_80133A24__obj152Main
 #define D_8017AC58 D_8017AC58__obj152Main
 #define sndPlay sndPlay__obj152Main
-#define func_8012C89C func_8012C89C__obj152Main
-#define func_8012D8C8 func_8012D8C8__obj152Main
+#define objSetDobjKindModel objSetDobjKindModel__obj152Main
+#define objTexAnimStart objTexAnimStart__obj152Main
 #define obj152Burn obj152Burn__obj152Main
 
 
@@ -299,8 +299,8 @@ typedef struct obj152Main_Struct1 {
     obj152Main_Struct2 *unk30;
 } obj152Main_Struct1;
 extern void sndPlay(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 extern u8 D_8017AC58[];
 extern void obj152Burn();
 extern s32 D_80133A24(s32);
@@ -308,14 +308,14 @@ extern s32 D_80133A24(s32);
 #undef D_80133A24
 #undef D_8017AC58
 #undef sndPlay
-#undef func_8012C89C
-#undef func_8012D8C8
+#undef objSetDobjKindModel
+#undef objTexAnimStart
 #undef obj152Burn
 #define D_80133A24 D_80133A24__obj152Main_6d7de25c
 #define D_8017AC58 D_8017AC58__obj152Main_6d7de25c
 #define sndPlay sndPlay__obj152Main_6d7de25c
-#define func_8012C89C func_8012C89C__obj152Main_6d7de25c
-#define func_8012D8C8 func_8012D8C8__obj152Main_6d7de25c
+#define objSetDobjKindModel objSetDobjKindModel__obj152Main_6d7de25c
+#define objTexAnimStart objTexAnimStart__obj152Main_6d7de25c
 #define obj152Main_Struct0 obj152Main_Struct0__obj152Main_6d7de25c
 #define obj152Main_Struct1 obj152Main_Struct1__obj152Main_6d7de25c
 #define obj152Main_Struct2 obj152Main_Struct2__obj152Main_6d7de25c
@@ -382,8 +382,8 @@ typedef struct obj152Main_Struct1 {
     obj152Main_Struct2 *unk30;
 } obj152Main_Struct1;
 extern void sndPlay(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 extern u8 D_8017AC58[];
 extern void obj152Burn();
 extern s32 D_80133A24(s32);
@@ -396,18 +396,18 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
   u16 a;
   if (((arg0->unk38->unk14 >> 16) == 0) || (D_80133A24(arg0->unk38->unk14 >> 16) != 0))
   {
-    sp88.v = *((obj152Main_StructA *) D_80164F40);
+    sp88.v = *((obj152Main_StructA *) gSdataModelDobjDesc);
     sp88.v.unk4 = 0x80000300;
     for (i = 0; i < 14; i++)
     {
-      func_80005F6C(arg0, &sp88.v);
+      dobjCreateWrapper(arg0, &sp88.v);
     }
 
     gobjCollectDobjs(arg0);
     for (i = 0; i < 14; i++)
     {
-      func_8012C89C(arg0, i, 0x4B2, 0);
-      func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, i);
+      objSetDobjKindModel(arg0, i, 0x4B2, 0);
+      objTexAnimStart(arg0, 0x4B2, 1, 1.0f, 1, i);
       arg1[i]->unk30->unk24 = 0x60300;
       arg1[i]->unk30->unk30 = ((s32) D_8017AC58) | 0x40000000;
       arg1[i]->unk30->unk48 = 0xFF;
@@ -432,9 +432,9 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
       arg1[i]->unk30->unk1C = f;
       arg1[i]->unk30->unk18 = f;
       a = randInt(0x2000);
-      arg1[i]->unk30->unk4 = (func_8001EAD0(a) * 10.0f) + (((f32) arg0->unk38->unk6) / 10.0);
+      arg1[i]->unk30->unk4 = (mathSinTbl13(a) * 10.0f) + (((f32) arg0->unk38->unk6) / 10.0);
       arg1[i]->unk30->unk8 = (((f32) arg0->unk38->unk8) / 10.0) + 8.0;
-      arg1[i]->unk30->unkC = (func_8001EB64(a) * 10.0f) + (((f32) arg0->unk38->unkA) / 10.0);
+      arg1[i]->unk30->unkC = (mathCosTbl13(a) * 10.0f) + (((f32) arg0->unk38->unkA) / 10.0);
     }
 
     for (i = 6; i != 14; i++)
@@ -444,9 +444,9 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
       arg1[i]->unk30->unk1C = f;
       arg1[i]->unk30->unk18 = f;
       a = randInt(0x2000);
-      arg1[i]->unk30->unk4 = (func_8001EAD0(a) * 15.0f) + (((f32) arg0->unk38->unk6) / 10.0);
+      arg1[i]->unk30->unk4 = (mathSinTbl13(a) * 15.0f) + (((f32) arg0->unk38->unk6) / 10.0);
       arg1[i]->unk30->unk8 = (((f32) arg0->unk38->unk8) / 10.0) + 3.0;
-      arg1[i]->unk30->unkC = (func_8001EB64(a) * 15.0f) + (((f32) arg0->unk38->unkA) / 10.0);
+      arg1[i]->unk30->unkC = (mathCosTbl13(a) * 15.0f) + (((f32) arg0->unk38->unkA) / 10.0);
     }
 
     arg0->unk3C = 0;
@@ -458,8 +458,8 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
 #undef D_80133A24
 #undef D_8017AC58
 #undef sndPlay
-#undef func_8012C89C
-#undef func_8012D8C8
+#undef objSetDobjKindModel
+#undef objTexAnimStart
 #undef obj152Main_Struct0
 #undef obj152Main_Struct1
 #undef obj152Main_Struct2
@@ -469,14 +469,14 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
 #define D_80133A24 D_80133A24__obj152Main
 #define D_8017AC58 D_8017AC58__obj152Main
 #define sndPlay sndPlay__obj152Main
-#define func_8012C89C func_8012C89C__obj152Main
-#define func_8012D8C8 func_8012D8C8__obj152Main
+#define objSetDobjKindModel objSetDobjKindModel__obj152Main
+#define objTexAnimStart objTexAnimStart__obj152Main
 #define obj152Burn obj152Burn__obj152Main
 #undef D_80133A24
 #undef D_8017AC58
 #undef sndPlay
-#undef func_8012C89C
-#undef func_8012D8C8
+#undef objSetDobjKindModel
+#undef objTexAnimStart
 #undef obj152Burn
 #define obj152Main obj152Main__decl
 
@@ -513,9 +513,9 @@ void obj152Burn(obj152Burn_Struct *arg0, s32 arg1) {
     f32 sp74;
     s16 sp72;
 
-    func_801FCA4C((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x5E7);
-    if (func_801FD644((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, arg0->unk90,
-            func_8001EF38((f32)arg0->unk38->unk6 / 10.0 - D_801BBCD0->unk2C->unk4, (f32)arg0->unk38->unkA / 10.0 - D_801BBCD0->unk2C->unkC), 1.0f, 1.0f, 0x14) != 0) {
+    sndSetVolByDist((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x5E7);
+    if (obj054HitPlayer((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, arg0->unk90,
+            mathAtan2Tbl13((f32)arg0->unk38->unk6 / 10.0 - D_801BBCD0->unk2C->unk4, (f32)arg0->unk38->unkA / 10.0 - D_801BBCD0->unk2C->unkC), 1.0f, 1.0f, 0x14) != 0) {
         fxPoolSpawn((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 0.0f, 0.0f, 0.0f, 2);
     }
     if ((arg0->unk38->unk10 >> 24) != 2) {
@@ -523,8 +523,8 @@ void obj152Burn(obj152Burn_Struct *arg0, s32 arg1) {
             sp72 = randInt(0x2000);
             sp74 = randInt(0x3E8) / 100.0;
             arg1 = sp72;
-            func_80129FB8(func_8001EAD0(arg1) * sp74 + (f32)arg0->unk38->unk6 / 10.0, arg0->unk90 + (f32)arg0->unk38->unk8 / 10.0 + 4.0,
-                func_8001EB64(arg1) * sp74 + (f32)arg0->unk38->unkA / 10.0, 0.0f, (0.800000011920929f), 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4,
+            fxSpawnParticle(mathSinTbl13(arg1) * sp74 + (f32)arg0->unk38->unk6 / 10.0, arg0->unk90 + (f32)arg0->unk38->unk8 / 10.0 + 4.0,
+                mathCosTbl13(arg1) * sp74 + (f32)arg0->unk38->unkA / 10.0, 0.0f, (0.800000011920929f), 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4,
                 randInt(0x46) / (1000.0) + (0.15), 0xB, 0);
         }
     }
@@ -630,7 +630,7 @@ struct obj149Init_Struct {
 };
 
 void obj149Init(struct obj149Init_Struct *arg0, s32 arg1) {
-    if (func_80133A24((u32) arg0->unk38->unk10 >> 16) != 0) {
+    if (evtFlagTest((u32) arg0->unk38->unk10 >> 16) != 0) {
         switch (arg0->unk38->unk10 & 0xFFFF) {
         case 0:
             arg0->unk94 = 843.0f;
@@ -733,7 +733,7 @@ void obj149FireTrail(obj149FireTrail_Struct *arg0, s32 arg1) {
         sp6C = randInt(0x14);
         sp70 = randInt(0x14);
         sp74 = randInt(0x14);
-        func_80129FB8(((f32) sp6C + arg0->unk94) - 10.0f, (f32) (((f64) sp70 + 20.0) - 10.0), ((f32) sp74 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, (f32) ((f64) (f32) randInt(0xF) / 20.0), 0xA, 0);
+        fxSpawnParticle(((f32) sp6C + arg0->unk94) - 10.0f, (f32) (((f64) sp70 + 20.0) - 10.0), ((f32) sp74 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, (f32) ((f64) (f32) randInt(0xF) / 20.0), 0xA, 0);
         return;
     case1:
         selection.effect = 0xB;
@@ -754,9 +754,9 @@ void obj149FireTrail(obj149FireTrail_Struct *arg0, s32 arg1) {
         sp6C = randInt(0x1F);
         sp70 = randInt(0x1F);
         sp74 = randInt(0x1F);
-        func_80129FB8(((f32) sp5C + arg0->unk94) - 10.0f, (f32) (((f64) sp60 + 20.0) - 10.0), ((f32) sp64 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, sp68, sp6C + 0xE0, sp70, sp74, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 40.0), selection.effect, 0);
+        fxSpawnParticle(((f32) sp5C + arg0->unk94) - 10.0f, (f32) (((f64) sp60 + 20.0) - 10.0), ((f32) sp64 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, sp68, sp6C + 0xE0, sp70, sp74, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 40.0), selection.effect, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10) == 0) {
         gobjSetMidProc(arg0, obj149FireTrailDone);
     }
 }
@@ -860,9 +860,9 @@ join:
         sp5C = randInt(0x1F);
         sp60 = randInt(0x1F);
         sp64 = randInt(0x1F);
-        func_80129FB8(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, 0.257999986f, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 10.0), sp6C, 0);
+        fxSpawnParticle(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, 0.257999986f, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) randInt(0xF) / 10.0), sp6C, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 0x10) == 0) {
         gobjSetMidProc(arg0, obj149FireTrailSlowDone);
     }
 }
@@ -911,21 +911,21 @@ void obj149FireBurst(obj149FireBurst_Struct *arg0, s32 arg1) {
     c = randInt(0x1F);
     d = randInt(0x1F);
     p = arg0->unk38;
-    func_80129FB8((f32) ((f64) (f32) p->unk6 / 10.0), (f32) ((f64) (f32) p->unk8 / 10.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0xFF, 0xFF, a, b + 0xE0, c, d, 0xFF, 8, 1.0f, 0xE, 0);
+    fxSpawnParticle((f32) ((f64) (f32) p->unk6 / 10.0), (f32) ((f64) (f32) p->unk8 / 10.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0xFF, 0xFF, a, b + 0xE0, c, d, 0xFF, 8, 1.0f, 0xE, 0);
     a = randInt(0x80);
     b = randInt(0x1F);
     c = randInt(0x1F);
     d = randInt(0x1F);
     p = arg0->unk38;
-    func_80129FB8((f32) ((f64) (f32) p->unk6 / 10.0), (f32) (((f64) (f32) p->unk8 / 10.0) + 20.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0xFF, 0xFF, a, b + 0xE0, c, d, 0xFF, 8, (0.30000001192092896f), 0xB, 0);
+    fxSpawnParticle((f32) ((f64) (f32) p->unk6 / 10.0), (f32) (((f64) (f32) p->unk8 / 10.0) + 20.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0xFF, 0xFF, a, b + 0xE0, c, d, 0xFF, 8, (0.30000001192092896f), 0xB, 0);
     a = randInt(0x80);
     b = randInt(0x1F);
     c = randInt(0x1F);
     d = randInt(0x1F);
     p = arg0->unk38;
-    func_80129FB8((f32) ((f64) (f32) p->unk6 / 10.0), (f32) ((f64) (f32) p->unk8 / 10.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0xFF, 0xFF, a, b + 0xE0, c, d, 0xFF, 8, (0.30000001192092896f), 8, 0);
+    fxSpawnParticle((f32) ((f64) (f32) p->unk6 / 10.0), (f32) ((f64) (f32) p->unk8 / 10.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0xFF, 0xFF, a, b + 0xE0, c, d, 0xFF, 8, (0.30000001192092896f), 8, 0);
     p = arg0->unk38;
-    func_80129FB8((f32) ((f64) (f32) p->unk6 / 10.0), (f32) (((f64) (f32) p->unk8 / 10.0) + 20.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, 1.0f, 0xA, 0);
+    fxSpawnParticle((f32) ((f64) (f32) p->unk6 / 10.0), (f32) (((f64) (f32) p->unk8 / 10.0) + 20.0), (f32) ((f64) (f32) p->unkA / 10.0), z, z, z, z, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, 1.0f, 0xA, 0);
     gobjSetMidProc(arg0, obj149FireBurstDone);
 }
 
@@ -1008,7 +1008,7 @@ void obj149FireA(obj149FireA_Struct *arg0, s32 arg1) {
         sp74 = randInt(0xA);
         sp78 = randInt(15);
         temp_v1_2 = arg0->unk38;
-        func_80129FB8((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
+        fxSpawnParticle((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
                      (f32)(((f64)sp70 + (f64)(f32)temp_v1_2->unk8 / 10.0) - 5.0),
                      (f32)(((f64)sp74 + (f64)(f32)temp_v1_2->unkA / 10.0) - 5.0),
                      0.0f, 0.0f, 0.0f, 0.0f, 75, 75, 75, 50, 50, 50, 128, 8,
@@ -1033,13 +1033,13 @@ void obj149FireA(obj149FireA_Struct *arg0, s32 arg1) {
         sp74 = randInt(31);
         sp78 = randInt(15);
         temp_v1_3 = arg0->unk38;
-        func_80129FB8((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
+        fxSpawnParticle((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
                      (f32)(((f64)sp60 + (f64)(f32)temp_v1_3->unk8 / 10.0) - 5.0),
                      (f32)(((f64)sp64 + (f64)(f32)temp_v1_3->unkA / 10.0) - 5.0),
                      0.0f, 0.0f, 0.0f, 0.0f, 255, 255, sp68, sp6C + 224, sp70, sp74, 255, 8,
                      (f32)((f64)(f32)sp78 / 30.0), sp7C, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 16) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 16) == 0) {
         gobjSetMidProc(arg0, obj149FireADone);
     }
 }
@@ -1127,7 +1127,7 @@ void obj149FireB(obj149FireB_Struct *arg0, s32 arg1) {
         sp74 = randInt(0xA);
         sp78 = randInt(15);
         temp_v1_2 = arg0->unk38;
-        func_80129FB8((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
+        fxSpawnParticle((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
                      (f32)(((f64)sp70 + (f64)(f32)temp_v1_2->unk8 / 10.0) - 5.0),
                      (f32)(((f64)sp74 + (f64)(f32)temp_v1_2->unkA / 10.0) - 5.0),
                      0.0f, 0.0f, 0.0f, 0.0f, 75, 75, 75, 50, 50, 50, 128, 8,
@@ -1152,13 +1152,13 @@ void obj149FireB(obj149FireB_Struct *arg0, s32 arg1) {
         sp74 = randInt(31);
         sp78 = randInt(15);
         temp_v1_3 = arg0->unk38;
-        func_80129FB8((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
+        fxSpawnParticle((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
                      (f32)(((f64)sp60 + (f64)(f32)temp_v1_3->unk8 / 10.0) - 5.0),
                      (f32)(((f64)sp64 + (f64)(f32)temp_v1_3->unkA / 10.0) - 5.0),
                      0.0f, 0.0f, 0.0f, 0.0f, 255, 255, sp68, sp6C + 224, sp70, sp74, 255, 8,
                      (f32)((f64)(f32)sp78 / 30.0), sp7C, 0);
     }
-    if (func_80133A24(arg0->unk38->unk10 >> 16) == 0) {
+    if (evtFlagTest(arg0->unk38->unk10 >> 16) == 0) {
         gobjSetMidProc(arg0, obj149FireBDone);
     }
 }

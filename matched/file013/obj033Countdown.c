@@ -16,10 +16,10 @@ typedef struct obj033Countdown_StructObj {
     s16 unk94;
 } obj033Countdown_StructObj;
 
-extern s32 func_8012CE9C();
-extern s32 func_80010550(s32, void *);
-extern void func_80133980(s32);
-extern void func_80020744(s32);
+extern s32 objMotionStep();
+extern s32 motionPlay(s32, void *);
+extern void evtFlagSet(s32);
+extern void sndPlay2(s32);
 extern void obj033StartBattle();
 extern obj033Countdown_StructVec D_80245DF8;
 
@@ -29,14 +29,14 @@ void obj033Countdown(obj033Countdown_StructObj *arg0, s32 arg1) {
     s16 temp_v1;
 
     sp24 = arg0->unk5C;
-    if (func_8012CE9C(arg1, sp24, D_80245DF8, 10) == 0) {
-        func_80010550(arg1, sp24);
+    if (objMotionStep(arg1, sp24, D_80245DF8, 10) == 0) {
+        motionPlay(arg1, sp24);
         temp_v1 = arg0->unk94;
         arg0->unk94 = temp_v1 - 1;
         if (temp_v1 == 0) {
-            func_80133980(11);
+            evtFlagSet(11);
             sp24->unk78 = 1;
-            func_80020744(0x338);
+            sndPlay2(0x338);
             gobjSetMidProc((s32)arg0, obj033StartBattle);
         }
     }

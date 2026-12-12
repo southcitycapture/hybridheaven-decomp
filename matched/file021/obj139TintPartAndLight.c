@@ -30,20 +30,20 @@ void obj139TintPartAndLight(s32 arg0, struct obj139TintPartAndLight_Struct_A *ar
     if (arg1->m->p->c < 3) {
         arg1->m->p->c = 2;
     }
-    ((u8 *)&D_801BBBF0)[0xF23] += 1;
-    ((u8 *)&D_801BBBF0)[0xF24] -= 2;
-    ((u8 *)&D_801BBBF0)[0xF25] -= 2;
-    if (((u8 *)&D_801BBBF0)[0xF23] >= 0x96) {
-        ((u8 *)&D_801BBBF0)[0xF23] = 0x96;
+    ((u8 *)&gGameWork)[0xF23] += 1;
+    ((u8 *)&gGameWork)[0xF24] -= 2;
+    ((u8 *)&gGameWork)[0xF25] -= 2;
+    if (((u8 *)&gGameWork)[0xF23] >= 0x96) {
+        ((u8 *)&gGameWork)[0xF23] = 0x96;
     }
-    if (((u8 *)&D_801BBBF0)[0xF24] < 3) {
-        ((u8 *)&D_801BBBF0)[0xF24] = 2;
+    if (((u8 *)&gGameWork)[0xF24] < 3) {
+        ((u8 *)&gGameWork)[0xF24] = 2;
     }
-    if (((u8 *)&D_801BBBF0)[0xF25] < 3) {
-        ((u8 *)&D_801BBBF0)[0xF25] = 2;
+    if (((u8 *)&gGameWork)[0xF25] < 3) {
+        ((u8 *)&gGameWork)[0xF25] = 2;
     }
     if (arg1->m->p->a == 0x82 && arg1->m->p->b == 2 && arg1->m->p->c == 2 &&
-        ((u8 *)&D_801BBBF0)[0xF23] == 0x96 && ((u8 *)&D_801BBBF0)[0xF24] == 2 && ((u8 *)&D_801BBBF0)[0xF25] == 2) {
+        ((u8 *)&gGameWork)[0xF23] == 0x96 && ((u8 *)&gGameWork)[0xF24] == 2 && ((u8 *)&gGameWork)[0xF25] == 2) {
         gobjSetMidProc(arg0, (void *)obj139WaitFlag1A2);
     }
 }

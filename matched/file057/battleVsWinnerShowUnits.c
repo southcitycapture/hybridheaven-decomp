@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern u8 gBattleModeRecord;
 extern u8 D_8017DD7D;
 extern void battleVsWinnerAddUnits();
@@ -19,7 +19,7 @@ typedef struct battleVsWinnerShowUnits_Struct {
     s16 unkB0;
 } battleVsWinnerShowUnits_Struct;
 
-#define TBL ((battleVsWinnerShowUnits_Obj **)&D_8008DA88)
+#define TBL ((battleVsWinnerShowUnits_Obj **)&gProcDobjs)
 
 extern s32 battleVsWinnerAddSprite(void *, s32, s32, u8, s32, s8 *, s32);
 void battleVsWinnerShowUnits(battleVsWinnerShowUnits_Struct *arg0, s32 arg1) {
@@ -37,10 +37,10 @@ void battleVsWinnerShowUnits(battleVsWinnerShowUnits_Struct *arg0, s32 arg1) {
     s = 0;
     if (arg0->unkB0 < 8) {
         for (i = 3; i < arg0->unkAB; i++) {
-            if (func_8001EAD0(arg0->unkB0 << 9) < 0.0f) {
-                f = -func_8001EAD0(arg0->unkB0 << 9);
+            if (mathSinTbl13(arg0->unkB0 << 9) < 0.0f) {
+                f = -mathSinTbl13(arg0->unkB0 << 9);
             } else {
-                f = func_8001EAD0(arg0->unkB0 << 9);
+                f = mathSinTbl13(arg0->unkB0 << 9);
             }
             v = (u32)(f * 255.0f);
             TBL[i]->p->e = v;

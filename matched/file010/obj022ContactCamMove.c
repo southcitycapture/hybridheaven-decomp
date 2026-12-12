@@ -9,7 +9,7 @@ void obj022ContactCamMove(obj022DoorHold_Obj *arg0, s32 arg1) {
 
     sp4C = arg0->unk5C;
     if (((u8 *)arg0)[0xAF] != 2) {
-        func_8012A94C(arg0, 0x100);
+        objTurnToPlayer(arg0, 0x100);
         D_8012CE9C(arg1, sp4C, *(obj022Kind4Chase_Struct3 *)&D_80216EE8, 0x14);
     }
     D_8013A334(sp40, arg1, (void *)sp4C, 6);

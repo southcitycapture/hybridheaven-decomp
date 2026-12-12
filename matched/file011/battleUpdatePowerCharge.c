@@ -65,8 +65,8 @@ typedef struct battleUpdatePowerCharge_G {
     battleUpdatePowerCharge_E *unk448;
 } battleUpdatePowerCharge_G;
 
-#define GG ((battleUpdatePowerCharge_G *)D_801BBBF0)
-extern u16 func_8022559C(s32, battleUpdatePowerCharge_Struct *, u8 *, u8 *);
+#define GG ((battleUpdatePowerCharge_G *)gGameWork)
+extern u16 battleMotionIndexOf(s32, battleUpdatePowerCharge_Struct *, u8 *, u8 *);
 
 void battleUpdatePowerCharge(battleUpdatePowerCharge_Struct *arg0) {
     u8 *other;
@@ -80,15 +80,15 @@ void battleUpdatePowerCharge(battleUpdatePowerCharge_Struct *arg0) {
     u8 *base;
 
     base = (u8 *)arg0 - 0x44C;
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         other = D_801BC3D8;
     } else {
         other = D_801BC03C;
     }
-    id = (base == D_801BBBF0) ? GG->unkDC->unk5C->unk1C : GG->unkEC->unk5C->unk1C;
-    e = (base == D_801BBBF0) ? GG->unk444 : GG->unk448;
-    t = (battleUpdatePowerCharge_E *)((base == D_801BBBF0) ? GG->unkDC : GG->unkEC);
-    r = func_8022559C(id, arg0, D_801BBBF0, other);
+    id = (base == gGameWork) ? GG->unkDC->unk5C->unk1C : GG->unkEC->unk5C->unk1C;
+    e = (base == gGameWork) ? GG->unk444 : GG->unk448;
+    t = (battleUpdatePowerCharge_E *)((base == gGameWork) ? GG->unkDC : GG->unkEC);
+    r = battleMotionIndexOf(id, arg0, gGameWork, other);
     if (arg0->unkA6 & 0x40) {
         speed = 1;
     } else if (arg0->u30.f.unk30_11 != 0) {

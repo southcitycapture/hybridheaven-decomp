@@ -119,7 +119,7 @@ typedef struct battleItemFxRingEraser_StructOut {
     s32 unk0, unk4;
     f32 unk8, unkC;
 } battleItemFxRingEraser_StructOut;
-extern void func_80223B2C(s32, battleItemFxRingEraser_StructOut *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
+extern void battleFighterCalcEllipse(s32, battleItemFxRingEraser_StructOut *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
 extern void *func_801CE1C8(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, f32, f32, f32, u8);
 extern f64 D_80389ED8;
 
@@ -137,7 +137,7 @@ void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
     } else {
         fl = (battleShotItemFire_StructFlags *)D_801BC3D8;
     }
-    func_80223B2C(arg0->unkC, &bounds, obj->unkC8, obj->unkD4);
+    battleFighterCalcEllipse(arg0->unkC, &bounds, obj->unkC8, obj->unkD4);
     m = bounds.unkC < bounds.unk8 ? bounds.unk8 : bounds.unkC;
     m = m * 0.06;
     m = m + 1.0;

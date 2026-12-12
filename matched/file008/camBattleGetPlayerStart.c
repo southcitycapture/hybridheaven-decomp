@@ -9,11 +9,11 @@ typedef struct camBattleGetPlayerStart_Struct {
     f32 unk1A0;
 } camBattleGetPlayerStart_Struct;
 
-extern camBattleGetPlayerStart_Struct D_801BBBF0;
+extern camBattleGetPlayerStart_Struct gGameWork;
 
 void camBattleGetPlayerStart(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
-    *arg0 = D_801BBBF0.unk198;
-    *arg1 = D_801BBBF0.unk19C;
-    *arg2 = D_801BBBF0.unk1A0;
-    *arg3 = D_801BBBF0.unk32;
+    *arg0 = gGameWork.unk198;
+    *arg1 = gGameWork.unk19C;
+    *arg2 = gGameWork.unk1A0;
+    *arg3 = gGameWork.unk32;
 }

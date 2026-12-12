@@ -3,9 +3,9 @@
 #define obj054Start obj054Start__obj054Init
 #define obj054EndStart obj054EndStart__obj054Init
 extern void gobjSetMidProc();
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 extern s32 (*D_802171F0[])();
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 struct obj054Start_Struct {
     u8 pad0[0x38];
     s32 unk38;
@@ -37,7 +37,7 @@ struct obj054Init_Struct {
     u32 unkA8;
     u8 unkAC;
 };
-extern s32 func_80126CC0(void *, void *);
+extern s32 objStructStart(void *, void *);
 
 void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
     struct obj054Init_Struct *inner;
@@ -46,7 +46,7 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
     s32 id;
     u16 flag;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         inner = arg0->unk38;
         upper = inner->src18 >> 16;
         id = (u16)upper;
@@ -58,7 +58,7 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
         }
         flag = (u16)(bits >> 16);
         if ((flag & 4) && id != 0 &&
-            (bits = bits % 1U + (u32)id, func_80133A24(bits, (void *)upper) != 0)) {
+            (bits = bits % 1U + (u32)id, evtFlagTest(bits, (void *)upper) != 0)) {
                     gobjSetMidProc(arg0, obj054EndStart);
                     return;
         }
@@ -100,7 +100,7 @@ struct obj054Start_Struct {
 
 extern s32 gobjCountFreeChecked(void);
 extern void gobjDestroy();
-extern void func_8001F74C(void *);
+extern void gobjSetPausable(void *);
 extern void obj054Run();
 extern u8 D_80217150[];
 
@@ -110,7 +110,7 @@ void obj054Start(struct obj054Start_Struct *arg0, s32 arg1)
         gobjDestroy(arg0);
         return;
     }
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     if (((u8 **) D_80217434)[arg0->unk91] != 0) {
         arg0->unkB0 = ((u8 **) D_80217434)[arg0->unk91][D_801BBC0D];
     }
@@ -141,7 +141,7 @@ struct obj054Run_Struct {
     u8 padA0[0x2];
     u16 unkA2;
 };
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 void obj054EndStart(u8 *arg0, void *arg1);
 s32 obj054OutOfRange(f32 arg0, f32 arg1, f32 arg2);
 
@@ -165,7 +165,7 @@ void obj054Run(struct obj054Run_Struct *arg0) {
                 gobjSetMidProc(arg0, obj054EndStart);
             }
         }
-        if (func_80150584() == 0) {
+        if (doorIsPassing() == 0) {
             arg0->unk94 = arg0->unk94 + arg0->unk40;
             arg0->unk98 = arg0->unk98 + arg0->unk44;
             arg0->unk9C = arg0->unk9C + arg0->unk48;
@@ -201,7 +201,7 @@ void obj054EndWait(struct obj054EndWait_Struct *arg0, s32 arg1) {
     if ((arg0->unk3C++ >= 0x1E) && (D_801BBD6E[3] == 0)) {
         arg0->unk18 = 0;
         arg0->unk20 = 0;
-        gobjSetMidProc(arg0, func_80126EAC);
+        gobjSetMidProc(arg0, objCommonDestruct);
     }
 }
 
@@ -223,8 +223,8 @@ struct obj054DropItem_Struct {
     u8 padA0[2];
     s16 unkA2;
 };
-extern void func_80133980(s32);
-extern s32 func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
+extern void evtFlagSet(s32);
+extern s32 itemObjSpawn(f32, f32, f32, s32, s32, s32, s32);
 extern s32 itemObjMarkRemove(s32);
 
 void obj054DropItem(struct obj054DropItem_Struct *arg0) {
@@ -251,17 +251,17 @@ void obj054DropItem(struct obj054DropItem_Struct *arg0) {
         }
         pad = sp;
         if ((arg0->unk38->unk10 & 0xFF) &&
-            (sp == 0 || func_80133A24(sp, arg0) == 0 || !((u16)(arg0->unk38->unk10 >> 16) & 8)) &&
+            (sp == 0 || evtFlagTest(sp, arg0) == 0 || !((u16)(arg0->unk38->unk10 >> 16) & 8)) &&
             a3 >= D_801BBC0D + 1) {
             lo = arg0->unk38->unk18 & 0xFFFF;
             if (lo == 0) {
-                itemObjMarkRemove(func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, 0, arg0->unk38->unk10 & 0xFF, 3) & 0xFFFF);
+                itemObjMarkRemove(itemObjSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, 0, arg0->unk38->unk10 & 0xFF, 3) & 0xFFFF);
             } else {
-                func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, lo, arg0->unk38->unk10 & 0xFF, 0);
+                itemObjSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, lo, arg0->unk38->unk10 & 0xFF, 0);
             }
         }
         if (pad) {
-            func_80133980(pad);
+            evtFlagSet(pad);
         }
     }
 }
@@ -288,7 +288,7 @@ struct obj054Kind27Destruct_Struct {
     struct obj054Kind27Destruct_Inner *unk24;
 };
 
-extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 mapViewRemoveMarker(s32, s32, s32, s32, s32);
 
 void obj054Kind27Destruct(struct obj054Kind27Destruct_Struct *arg0, s32 *arg1) {
     s32 temp_a0;
@@ -296,12 +296,12 @@ void obj054Kind27Destruct(struct obj054Kind27Destruct_Struct *arg0, s32 *arg1) {
 
     temp_a0 = *arg1;
     temp_v0 = arg0->unk24->unk30;
-    func_8013E5C4(temp_a0, 0, temp_v0 + 4, temp_v0 + 8, temp_v0 + 0xC);
-    gobjSetMidProc(arg0, func_80126EAC);
+    mapViewRemoveMarker(temp_a0, 0, temp_v0 + 4, temp_v0 + 8, temp_v0 + 0xC);
+    gobjSetMidProc(arg0, objCommonDestruct);
 }
 
 
-struct func_801FD168_Struct {
+struct obj054Spawn_Struct {
     u8 pad0[0x3C];
     s16 unk3C;
     f32 unk40;
@@ -322,7 +322,7 @@ struct func_801FD168_Struct {
     u8 unkAC;
 };
 
-struct func_801FD168_Src {
+struct obj054Spawn_Src {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -331,13 +331,13 @@ struct func_801FD168_Src {
 };
 
 extern s32 D_801BBC2C;
-extern struct func_801FD168_Src D_802172A4;
-void *func_8012C4D0(s32, struct func_801FD168_Src, s32);
+extern struct obj054Spawn_Src D_802172A4;
+void *objCreate(s32, struct obj054Spawn_Src, s32);
 
-void *func_801FD168(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, s16 arg7, s16 arg8, u8 arg9, u8 arg10, s32 arg11) {
-    struct func_801FD168_Struct *temp_v0;
+void *obj054Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, s16 arg7, s16 arg8, u8 arg9, u8 arg10, s32 arg11) {
+    struct obj054Spawn_Struct *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_802172A4, 1);
+    temp_v0 = objCreate(D_801BBC2C, D_802172A4, 1);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = 2;
         temp_v0->unk91 = arg9;
@@ -360,11 +360,11 @@ void *func_801FD168(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, 
     return NULL;
 }
 
-#define obj054ChildDestruct obj054ChildDestruct__func_801FD260
+#define obj054ChildDestruct obj054ChildDestruct__obj054AdoptChild
 
 extern void obj054ChildDestruct();
 
-struct func_801FD260_Struct {
+struct obj054AdoptChild_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad1[0x72 - 0x30];
@@ -373,7 +373,7 @@ struct func_801FD260_Struct {
     void (*unk8C)(void);
 };
 
-void func_801FD260(struct func_801FD260_Struct *arg0, struct func_801FD260_Struct *arg1) {
+void obj054AdoptChild(struct obj054AdoptChild_Struct *arg0, struct obj054AdoptChild_Struct *arg1) {
     void (*temp)(void);
 
     temp = obj054ChildDestruct;
@@ -384,7 +384,7 @@ void func_801FD260(struct func_801FD260_Struct *arg0, struct func_801FD260_Struc
 #undef obj054ChildDestruct
 
 
-s16 func_801FD284(s16 arg0, s16 arg1, f32 arg2) {
+s16 mathAngleLerp(s16 arg0, s16 arg1, f32 arg2) {
     s16 d;
 
     arg0 &= 0x1FFF;
@@ -482,7 +482,7 @@ s32 obj054OutOfRange(f32 arg0, f32 arg1, f32 arg2) {
 extern s32 func_801C80CC(f32, f32, f32, f32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 
-s32 func_801FD644(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, f32 arg5, f32 arg6, s16 arg7) {
+s32 obj054HitPlayer(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, f32 arg5, f32 arg6, s16 arg7) {
     if (func_801C80CC(arg0, arg1, arg2, arg3) != 0) {
         playerDamageRequestAngle(arg4, arg5, arg6, arg7);
         return 1;
@@ -490,13 +490,13 @@ s32 func_801FD644(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, f32 arg5, f3
     return 0;
 }
 
-#define playerShotFindHit playerShotFindHit__func_801FD68C
+#define playerShotFindHit playerShotFindHit__obj054CheckShotHit
 
-extern f32 func_8001EB64(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_8001EAD0(s16);
 void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
-struct func_801FD68C_Struct {
+struct obj054CheckShotHit_Struct {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -504,14 +504,14 @@ struct func_801FD68C_Struct {
     f32 unk10;
 };
 
-void *func_801FD68C(struct obj054Run_Struct *arg0) {
+void *obj054CheckShotHit(struct obj054Run_Struct *arg0) {
     u16 t;
     void *r;
-    struct func_801FD68C_Struct *s1;
+    struct obj054CheckShotHit_Struct *s1;
 
     t = arg0->unkA2;
-    s1 = ((struct func_801FD68C_Struct **)D_80217434)[arg0->unk91];
-    r = playerShotFindHit(s1->unkC * D_8001EAD0((s16)t) + func_8001EB64((s16)t) * s1->unk4 + arg0->unk94, arg0->unk98 + s1->unk8, s1->unkC * func_8001EB64((s16)t) - D_8001EAD0((s16)t) * s1->unk4 + arg0->unk9C, s1->unk10);
+    s1 = ((struct obj054CheckShotHit_Struct **)D_80217434)[arg0->unk91];
+    r = playerShotFindHit(s1->unkC * D_8001EAD0((s16)t) + mathCosTbl13((s16)t) * s1->unk4 + arg0->unk94, arg0->unk98 + s1->unk8, s1->unkC * mathCosTbl13((s16)t) - D_8001EAD0((s16)t) * s1->unk4 + arg0->unk9C, s1->unk10);
     if (r != 0) {
         return r;
     }
@@ -522,7 +522,7 @@ void *func_801FD68C(struct obj054Run_Struct *arg0) {
 
 extern u8 D_802174D4[];
 
-f32 func_801FD780(u16 arg0) {
+f32 obj054DamageForLevel(u16 arg0) {
     return *(f32 *)(D_802174D4 + ((arg0 * 0xC) + (D_801BBC0D * 4)));
 }
 
@@ -558,14 +558,14 @@ struct playerShotInit_Struct {
     f32 unkA0;
 };
 
-extern void func_80129FB8(f32, f32, s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern void fxSpawnParticle(f32, f32, s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern void sndPlayAtRange(f32, f32, s32, f32, s32);
 extern void playerShotMove();
 
 void playerShotInit(struct playerShotInit_Struct *arg0, s32 arg1) {
     f32 zero = 0.0f;
 
-    func_80129FB8(arg0->unk90, arg0->unk94, arg0->unk98, zero, zero, zero, zero, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xB4, -4, (0.03f), 0x14, 0);
+    fxSpawnParticle(arg0->unk90, arg0->unk94, arg0->unk98, zero, zero, zero, zero, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xB4, -4, (0.03f), 0x14, 0);
     sndPlayAtRange(arg0->unk90, arg0->unk94, arg0->unk98, 150.0f, 0x3A8);
     arg0->unk3C = 0;
     arg0->unkA0 = 0.0f;
@@ -573,8 +573,8 @@ void playerShotInit(struct playerShotInit_Struct *arg0, s32 arg1) {
 }
 #undef playerShotMove
 
-#define func_801FDB3C func_801FDB3C__playerShotMove
-s32 func_801FDB3C(s32 arg0);
+#define playerShotRemove playerShotRemove__playerShotMove
+s32 playerShotRemove(s32 arg0);
 
 
 struct playerShotMove_Struct {
@@ -607,28 +607,28 @@ void playerShotMove(struct playerShotMove_Struct *arg0, s32 arg1) {
     arg0->unk98 += d[1];
     arg0->unkA0 = arg0->unkA0 + arg0->unk9C;
     if ((arg0->unkA0 >= 150.0f) || (temp_fv0 = arg0->unk90, temp_fv1 = arg0->unk94, temp_ft4 = arg0->unk98, (colLineTestPlayer(temp_fv0 - (temp_ft5 * two), temp_fv1 - (d[2] * two), temp_ft4 - (d[1] * two), temp_fv0 - temp_ft5, temp_fv1 - d[2], temp_ft4 - d[1]) != 0))) {
-        func_801FDB3C((s32)arg0);
+        playerShotRemove((s32)arg0);
     }
 }
-#undef func_801FDB3C
+#undef playerShotRemove
 
 #define D_802172B8 D_802172B8__playerShotSpawn
-#define func_8012C4D0 func_8012C4D0__playerShotSpawn
-#define func_801FD168_Src func_801FD168_Src__playerShotSpawn
-extern u8 D_801BBBF0[];
-extern s16 func_8001EF38(f32, f32);
+#define objCreate objCreate__playerShotSpawn
+#define obj054Spawn_Src obj054Spawn_Src__playerShotSpawn
+extern u8 gGameWork[];
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-struct func_801FD168_Src {
+struct obj054Spawn_Src {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
 };
-void *func_8012C4D0(s32, struct func_801FD168_Src, s32);
+void *objCreate(s32, struct obj054Spawn_Src, s32);
 
 
-extern struct func_801FD168_Src D_802172B8;
+extern struct obj054Spawn_Src D_802172B8;
 
 struct playerShotSpawn_Struct {
     u8 pad0[0x40];
@@ -653,22 +653,22 @@ void *playerShotSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
     f32 d;
 
     for (i = 0; i < 4; i++) {
-        if (((void **)(D_801BBBF0 + 0x20C))[i] == NULL) {
-            o = func_8012C4D0(*(s32 *)(D_801BBBF0 + 0x3C), D_802172B8, 3);
+        if (((void **)(gGameWork + 0x20C))[i] == NULL) {
+            o = objCreate(*(s32 *)(gGameWork + 0x3C), D_802172B8, 3);
             if (o != NULL) {
                 o->unk90 = arg0;
                 o->unk94 = arg1;
                 o->unk98 = arg2;
-                a = func_8001EF38(arg3, arg5);
+                a = mathAtan2Tbl13(arg3, arg5);
                 o->unkA4 = arg0 - D_8001EAD0(a) * 3.0f;
                 o->unkA8 = arg1;
-                o->unkAC = arg2 - func_8001EB64(a) * 3.0f;
+                o->unkAC = arg2 - mathCosTbl13(a) * 3.0f;
                 d = func_8002FC20(arg3 * arg3 + arg4 * arg4 + arg5 * arg5);
                 o->unk40 = arg3 / d * 15.0f;
                 o->unk44 = arg4 / d * 15.0f;
                 o->unk48 = arg5 / d * 15.0f;
                 o->unk9C = 15.0f;
-                ((void **)(D_801BBBF0 + 0x20C))[i] = o;
+                ((void **)(gGameWork + 0x20C))[i] = o;
                 return o;
             }
         }
@@ -676,16 +676,16 @@ void *playerShotSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
     return NULL;
 }
 #undef D_802172B8
-#undef func_8012C4D0
-#undef func_801FD168_Src
+#undef objCreate
+#undef obj054Spawn_Src
 
 
 extern u8 D_801BBC00[];
 
-s32 func_801FDB3C(s32 arg0)
+s32 playerShotRemove(s32 arg0)
 {
   u8 *var_v0;
- var_v0 = D_801BBBF0; do {
+ var_v0 = gGameWork; do {
     if (arg0 == (*((s32 *) (var_v0 + 0x20C))))
     {
       *((s32 *) (var_v0 + 0x20C)) = 0;
@@ -722,7 +722,7 @@ void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
   f32 dy;
   f32 dz;
   s16 a;
- p = D_801BBBF0; e = D_801BBC00;
+ p = gGameWork; e = D_801BBC00;
   do
   {
     o = *((struct playerShotFindHit_Struct **) (p + 0x20C));
@@ -733,8 +733,8 @@ void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
       dz = o->unk98 - arg2;
       if (((f64) func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz))) <= (((f64) arg3) + 12.0))
       {
-        a = func_8001EF38(o->unk40, o->unk48);
-        if (mathAngleWithin(a, func_8001EF38(arg0 - o->unkA4, arg2 - o->unkAC), 0x555) != 0)
+        a = mathAtan2Tbl13(o->unk40, o->unk48);
+        if (mathAngleWithin(a, mathAtan2Tbl13(arg0 - o->unkA4, arg2 - o->unkAC), 0x555) != 0)
         {
           return *((void **) (p + 0x20C));
         }
@@ -747,7 +747,7 @@ void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
 }
 
 extern u8 D_802176C0[];
-extern void func_80146088(void *, void *, s8 *);
+extern void dobjCreateCount(void *, void *, s8 *);
 
 struct obj056AddSprite_Struct {
     s16 u24, u26, u28, u2A;
@@ -782,7 +782,7 @@ void obj056AddSprite(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, 
     s.u52 = 0;
     s.u50 = 0;
     *(void **)(D_802176C0 + 0xC) = &s;
-    func_80146088(arg0, D_802176C0, arg7);
+    dobjCreateCount(arg0, D_802176C0, arg7);
 }
 
 
@@ -810,7 +810,7 @@ void *a0; s8 *a1; s16 a2; s16 a3; s16 a4; s16 a5; u8 a6; u8 a7; u8 a8; u8 a9; u1
     s.s2C = 0xB;
     s.s2E = a10;
     *(void **)(D_802176C0 + 0xC) = &s;
-    func_80146088(a0, D_802176C0, a1);
+    dobjCreateCount(a0, D_802176C0, a1);
 }
 
 #define obj056Main obj056Main__obj056Init
@@ -919,17 +919,17 @@ struct obj056FadeIn_Obj {
     u8 pad2[4];
     s16 unkB0;
 };
-extern s32 func_80126E88(s32);
-extern f32 func_8001EAD0();
-extern u8 func_80126A0C();
+extern s32 fileRelease(s32);
+extern f32 mathSinTbl13();
+extern u8 fileLoadThrottled();
 
 void obj056FadeIn(struct obj056FadeIn_Obj *arg0, struct obj056FadeIn_Mid **arg1) {
     if (arg0->unkB0 == 0x34) {
-        func_80126E88(0x127);
-        func_80126E88(0x125);
+        fileRelease(0x127);
+        fileRelease(0x125);
     }
     if ((arg0->unkB0 >= 0x35) && (arg0->unkAA == 0)) {
-        arg0->unkAA = func_80126A0C(arg0, 0x128, 0);
+        arg0->unkAA = fileLoadThrottled(arg0, 0x128, 0);
     }
     if (arg0->unkB0 == 0x32) {
         sndPlay(0x82);
@@ -939,7 +939,7 @@ void obj056FadeIn(struct obj056FadeIn_Obj *arg0, struct obj056FadeIn_Mid **arg1)
         gobjSetMidProc(arg0, obj056AddLetters);
         return;
     }
-    arg1[arg0->unkAB + 1]->unk30->unkB = (u32)(func_8001EAD0((s16)((arg0->unkB0++ << 6) / 4)) * 255.0f);
+    arg1[arg0->unkAB + 1]->unk30->unkB = (u32)(mathSinTbl13((s16)((arg0->unkB0++ << 6) / 4)) * 255.0f);
 }
 #undef obj056AddLetters
 
@@ -1232,9 +1232,9 @@ void obj056SetRepeat(obj056SetRepeat_Struct *arg0, s32 arg1)
 #undef obj056Leave
 
 
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void joyResetRepeatAll(void);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern s16 D_80089356;
 
 struct obj056Leave_Struct {
@@ -1244,10 +1244,10 @@ struct obj056Leave_Struct {
 
 void obj056Leave(struct obj056Leave_Struct *arg0, s32 arg1) {
     if (arg0->unkB0++ >= 0x33) {
-        func_80020744(0xA);
+        sndPlay2(0xA);
         D_80089356 = 0;
         joyResetRepeatAll();
-        func_8012FE50(0xE, 0x73, 1, 1, 0);
+        roomRequestChange(0xE, 0x73, 1, 1, 0);
     }
 }
 

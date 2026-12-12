@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 
 typedef struct playerHitSpheres_StructN { u8 pad[4]; f32 x; f32 y; f32 z; u8 pad2[2]; s16 unk12; } playerHitSpheres_StructN;
@@ -14,10 +14,10 @@ typedef struct playerHitSpheres_StructG {
     u16 unkEF0;
 } playerHitSpheres_StructG;
 extern f32 mathVec3Dist();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern playerHitSpheres_StructM *D_801BBCD0;
-#define GG ((playerHitSpheres_StructG *)&D_801BBBF0)
+#define GG ((playerHitSpheres_StructG *)&gGameWork)
 
 s32 playerHitSpheres(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 res;
@@ -45,9 +45,9 @@ s32 playerHitSpheres(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         i = 0;
         m = GG->unkE0;
         do {
-            sp80[i].x = (func_8001EAD0(m->unk2C->unk12) + (m = GG->unkE0, 0.0f)) * ((f32)(i - 1) * fs2) + m->unk2C->x;
+            sp80[i].x = (mathSinTbl13(m->unk2C->unk12) + (m = GG->unkE0, 0.0f)) * ((f32)(i - 1) * fs2) + m->unk2C->x;
             sp80[i].y = m->unk2C->y + fs2 * 0.5;
-            sp80[i].z = (func_8001EB64(m->unk2C->unk12) + (m = GG->unkE0, 0.0f)) * ((f32)(i - 1) * fs2) + m->unk2C->z;
+            sp80[i].z = (mathCosTbl13(m->unk2C->unk12) + (m = GG->unkE0, 0.0f)) * ((f32)(i - 1) * fs2) + m->unk2C->z;
             i++;
         } while (i < 3);
     } else {

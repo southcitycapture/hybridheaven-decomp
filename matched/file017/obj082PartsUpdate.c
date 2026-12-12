@@ -29,9 +29,9 @@ void obj082PartsUpdate(void *a0, s32 a1) {
     arg1->a[4]->p30->f8 = arg1->a[0]->p30->f8;
     v = arg0->u90 % 90;
     if (!(v % 2)) {
-        func_8012CF8C(arg0, arg1->a[3]->p30->b40, 0x2F8, 0xF);
+        kindGetSegAddr(arg0, arg1->a[3]->p30->b40, 0x2F8, 0xF);
     } else {
-        func_8012CF8C(arg0, arg1->a[3]->p30->b40, 0x2F8, 0xE);
+        kindGetSegAddr(arg0, arg1->a[3]->p30->b40, 0x2F8, 0xE);
     }
     t = arg1->a[4]->p30;
     t->b4C = t->b4C + 1;

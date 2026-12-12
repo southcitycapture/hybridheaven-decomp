@@ -275,13 +275,13 @@ s32 motionNodeAnimRot(motionNodeAnimRot_StructA *arg0, motionNodeAnimRot_StructC
 #undef mathWrapDeg180
 
 
-s32 func_8000511C(u16);
+s32 fileRomStart(u16);
 extern u32 *gKindTable[];
 
 s64 motionRomBase(s32 arg0) {
     s32 ret;
 
-    ret = func_8000511C(**(u16 **) gKindTable[((u32) (arg0 & 0xFFFF0000) >> 0x10) & 0xFFFF]);
+    ret = fileRomStart(**(u16 **) gKindTable[((u32) (arg0 & 0xFFFF0000) >> 0x10) & 0xFFFF]);
     return ret;
 }
 
@@ -297,14 +297,14 @@ void motionLoadHeader(s32 arg0) {
 }
 
 
-struct func_8000E634_Struct {
+struct motionGetLength_Struct {
     s32 unk0;
     u8 pad4[4];
     f32 unk8;
 };
 extern u16 D_800631EA;
 
-u16 func_8000E634(struct func_8000E634_Struct *arg0) {
+u16 motionGetLength(struct motionGetLength_Struct *arg0) {
     motionLoadHeader(arg0->unk0);
     return (u32)(((f64)((f32)(u32)(D_800631EA & 0xFFFF7FFF & 0xFFFF) * arg0->unk8) / 1.0) + 0.5) - 1;
 }
@@ -905,8 +905,8 @@ f32 mathQuantize1024(f32 arg0) {
 #define motionReadJointKey_StructC motionReadJointKey_StructC__motionApplyRootMotion
 #define mathQuantize1024 mathQuantize1024__motionApplyRootMotion
 #define motionBlendRoot_Key motionBlendRoot_Key__motionApplyRootMotion
-#define func_8001EAD0 func_8001EAD0__motionApplyRootMotion
-#define func_8001EB64 func_8001EB64__motionApplyRootMotion
+#define mathSinTbl13 mathSinTbl13__motionApplyRootMotion
+#define mathCosTbl13 mathCosTbl13__motionApplyRootMotion
 extern f32 D_8000E748(void *, f32 *, s32 *, s32, u16 *);
 extern Vec3f D_800631B0[4];
 extern Vec3f D_800631C8;
@@ -934,8 +934,8 @@ typedef struct motionBlendRoot_Key {
     u16 unk6;
     s32 unk8;
 } motionBlendRoot_Key;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 typedef struct motionApplyRootMotion_StructSub {
     u8 pad0[4];
@@ -1059,8 +1059,8 @@ zero:
     a->delta.x *= s1->sx;
     a->delta.y *= s1->sy;
     a->delta.z *= s1->sz;
-    sine = func_8001EAD0(s1->angle);
-    cosine = func_8001EB64(s1->angle);
+    sine = mathSinTbl13(s1->angle);
+    cosine = mathCosTbl13(s1->angle);
     z = a->delta.z;
     a->rotated.y = a->delta.y;
     a->rotated.x = z * sine + a->delta.x * cosine;
@@ -1091,8 +1091,8 @@ zero:
 #undef motionReadJointKey_StructC
 #undef mathQuantize1024
 #undef motionBlendRoot_Key
-#undef func_8001EAD0
-#undef func_8001EB64
+#undef mathSinTbl13
+#undef mathCosTbl13
 
 
 struct motionAppendRequest_Struct;
@@ -1470,40 +1470,40 @@ u16 motionStepRequest(u16 arg0, u32 **arg1, u16 arg2) {
 #undef motionStepRequest_Struct
 
 
-typedef struct func_80010454_StructVec {
+typedef struct motionPlayMasked_StructVec {
     s32 x, y, z;
-} func_80010454_StructVec;
-typedef struct func_80010454_StructArg {
+} motionPlayMasked_StructVec;
+typedef struct motionPlayMasked_StructArg {
     u8 pad[0xC];
     u16 unkC;
     u8 padE[0x44 - 0xE];
-    func_80010454_StructVec unk44;
-} func_80010454_StructArg;
+    motionPlayMasked_StructVec unk44;
+} motionPlayMasked_StructArg;
 extern void motionApplyRootMotion(u32 **, void *);
-extern func_80010454_StructVec D_801BC028;
+extern motionPlayMasked_StructVec D_801BC028;
 
-#define D_801BC028 D_801BC028__func_80010454
-#define motionApplyRootMotion motionApplyRootMotion__func_80010454
-#define motionCollectRequestsMasked motionCollectRequestsMasked__func_80010454
-#define motionStepRequest motionStepRequest__func_80010454
-#define func_80010454_StructArg func_80010454_StructArg__func_80010454
-#define func_80010454_StructVec func_80010454_StructVec__func_80010454
+#define D_801BC028 D_801BC028__motionPlayMasked
+#define motionApplyRootMotion motionApplyRootMotion__motionPlayMasked
+#define motionCollectRequestsMasked motionCollectRequestsMasked__motionPlayMasked
+#define motionStepRequest motionStepRequest__motionPlayMasked
+#define motionPlayMasked_StructArg motionPlayMasked_StructArg__motionPlayMasked
+#define motionPlayMasked_StructVec motionPlayMasked_StructVec__motionPlayMasked
 extern u16 motionCollectRequestsMasked(u32 **, u16, void *, u16 *, u32);
 
-typedef struct func_80010454_StructVec {
+typedef struct motionPlayMasked_StructVec {
     s32 x, y, z;
-} func_80010454_StructVec;
-typedef struct func_80010454_StructArg {
+} motionPlayMasked_StructVec;
+typedef struct motionPlayMasked_StructArg {
     u8 pad[0xC];
     u16 unkC;
     u8 padE[0x44 - 0xE];
-    func_80010454_StructVec unk44;
-} func_80010454_StructArg;
+    motionPlayMasked_StructVec unk44;
+} motionPlayMasked_StructArg;
 extern u16 motionStepRequest(u16, u32 **, u16);
 extern void motionApplyRootMotion(u32 **, void *);
-extern func_80010454_StructVec D_801BC028;
+extern motionPlayMasked_StructVec D_801BC028;
 
-u16 func_80010454(u32 **arg0, func_80010454_StructArg *arg1, u32 arg2) {
+u16 motionPlayMasked(u32 **arg0, motionPlayMasked_StructArg *arg1, u32 arg2) {
     s32 value;
     u16 first;
     u16 count;
@@ -1529,22 +1529,22 @@ u16 func_80010454(u32 **arg0, func_80010454_StructArg *arg1, u32 arg2) {
 #undef motionApplyRootMotion
 #undef motionCollectRequestsMasked
 #undef motionStepRequest
-#undef func_80010454_StructArg
-#undef func_80010454_StructVec
+#undef motionPlayMasked_StructArg
+#undef motionPlayMasked_StructVec
 
 
-#define D_801BC028 D_801BC028__func_80010550
-#define motionApplyRootMotion motionApplyRootMotion__func_80010550
-#define motionAppendRequest_Struct motionAppendRequest_Struct__func_80010550
-#define motionCollectRequests motionCollectRequests__func_80010550
-#define motionCollectRequests_StructObj motionCollectRequests_StructObj__func_80010550
-#define motionStepRequest motionStepRequest__func_80010550
-#define func_80010454_StructArg func_80010454_StructArg__func_80010550
-#define func_80010454_StructVec func_80010454_StructVec__func_80010550
-typedef struct func_80010454_StructVec {
+#define D_801BC028 D_801BC028__motionPlay
+#define motionApplyRootMotion motionApplyRootMotion__motionPlay
+#define motionAppendRequest_Struct motionAppendRequest_Struct__motionPlay
+#define motionCollectRequests motionCollectRequests__motionPlay
+#define motionCollectRequests_StructObj motionCollectRequests_StructObj__motionPlay
+#define motionStepRequest motionStepRequest__motionPlay
+#define motionPlayMasked_StructArg motionPlayMasked_StructArg__motionPlay
+#define motionPlayMasked_StructVec motionPlayMasked_StructVec__motionPlay
+typedef struct motionPlayMasked_StructVec {
     s32 x, y, z;
-} func_80010454_StructVec;
-extern func_80010454_StructVec D_801BC028;
+} motionPlayMasked_StructVec;
+extern motionPlayMasked_StructVec D_801BC028;
 void motionApplyRootMotion(u32 **arg0, void *arg1);
 typedef struct motionAppendRequest_Struct {
     s32 x;
@@ -1557,15 +1557,15 @@ struct motionCollectRequests_StructObj {
 };
 u16 motionCollectRequests(struct motionCollectRequests_StructObj **arg0, u16 arg1, motionAppendRequest_Struct *arg2, u16 *arg3);
 u16 motionStepRequest(u16 arg0, u32 **arg1, u16 arg2);
-typedef struct func_80010454_StructArg {
+typedef struct motionPlayMasked_StructArg {
     u8 pad[0xC];
     u16 unkC;
     u8 padE[0x44 - 0xE];
-    func_80010454_StructVec unk44;
-} func_80010454_StructArg;
+    motionPlayMasked_StructVec unk44;
+} motionPlayMasked_StructArg;
 
 
-u16 func_80010550(u32 **arg0, func_80010454_StructArg *arg1) {
+u16 motionPlay(u32 **arg0, motionPlayMasked_StructArg *arg1) {
     u16 n;
     u16 i;
     u16 sp32;
@@ -1588,8 +1588,8 @@ u16 func_80010550(u32 **arg0, func_80010454_StructArg *arg1) {
 #undef motionCollectRequests
 #undef motionCollectRequests_StructObj
 #undef motionStepRequest
-#undef func_80010454_StructArg
-#undef func_80010454_StructVec
+#undef motionPlayMasked_StructArg
+#undef motionPlayMasked_StructVec
 
 #define D_80063670 D_80063670__motionBlendNode
 #define D_80063A30 D_80063A30__motionBlendNode
@@ -1933,7 +1933,7 @@ extern void D_80010884(void *, void *, motionBlendTo_Vec, u16);
 #define D_80063E50 D_80063E50__motionBlendTo_a5938164
 #define D_801BC028 D_801BC028__motionBlendTo_a5938164
 #define motionStepRequest_Ent motionStepRequest_Ent__motionBlendTo_a5938164
-#define func_80010454_StructVec func_80010454_StructVec__motionBlendTo_a5938164
+#define motionPlayMasked_StructVec motionPlayMasked_StructVec__motionBlendTo_a5938164
 #define motionBlendTo_Obj motionBlendTo_Obj__motionBlendTo_a5938164
 #define motionBlendTo_StructArg1 motionBlendTo_StructArg1__motionBlendTo_a5938164
 #define motionBlendTo_Sub motionBlendTo_Sub__motionBlendTo_a5938164
@@ -1944,10 +1944,10 @@ typedef struct motionStepRequest_Ent {
 } motionStepRequest_Ent;
 extern motionStepRequest_Ent D_80063670[];
 extern motionStepRequest_Ent D_80063A30[];
-typedef struct func_80010454_StructVec {
+typedef struct motionPlayMasked_StructVec {
     s32 x, y, z;
-} func_80010454_StructVec;
-extern func_80010454_StructVec D_801BC028;
+} motionPlayMasked_StructVec;
+extern motionPlayMasked_StructVec D_801BC028;
 #define motionBlendTo D_80010D08
 #undef motionBlendTo
 
@@ -2062,7 +2062,7 @@ u16 motionBlendTo(motionBlendTo_Obj **arg0, motionBlendTo_StructArg1 *arg1,
 #undef D_80063E50
 #undef D_801BC028
 #undef motionStepRequest_Ent
-#undef func_80010454_StructVec
+#undef motionPlayMasked_StructVec
 #undef motionBlendTo_Obj
 #undef motionBlendTo_StructArg1
 #undef motionBlendTo_Sub
@@ -2083,61 +2083,61 @@ u16 motionBlendTo(motionBlendTo_Obj **arg0, motionBlendTo_StructArg1 *arg1,
 #undef D_80063E50
 
 
-struct func_80011140_Struct {
+struct motionBlendToAll_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
 
 #define motionBlendTo motionBlendTo__decl1272
-extern u16 motionBlendTo(s32, s32, struct func_80011140_Struct, s32, s32);
+extern u16 motionBlendTo(s32, s32, struct motionBlendToAll_Struct, s32, s32);
 
-u16 func_80011140(s32 arg0, s32 arg1, struct func_80011140_Struct arg2, u16 arg5) {
+u16 motionBlendToAll(s32 arg0, s32 arg1, struct motionBlendToAll_Struct arg2, u16 arg5) {
     return motionBlendTo(arg0, arg1, arg2, arg5, 0xFFFFFF);
 }
 #undef motionBlendTo
 
 
-typedef struct func_80011198_Struct_Sub {
+typedef struct motionResetBlend_Struct_Sub {
     u8 pad0[0x50];
     f32 unk50;
-} func_80011198_Struct_Sub;
+} motionResetBlend_Struct_Sub;
 
-typedef struct func_80011198_Struct_Obj {
+typedef struct motionResetBlend_Struct_Obj {
     u8 pad0[0x2C];
-    func_80011198_Struct_Sub *unk2C;
-} func_80011198_Struct_Obj;
+    motionResetBlend_Struct_Sub *unk2C;
+} motionResetBlend_Struct_Obj;
 
-typedef struct func_80011198_Struct {
+typedef struct motionResetBlend_Struct {
     u8 pad0[0xC];
     u16 unkC;
     u8 pad1[0x76 - 0xE];
     u8 unk76;
-} func_80011198_Struct;
+} motionResetBlend_Struct;
 
-#define func_80011198_Struct func_80011198_Struct__func_80011198
-#define func_80011198_Struct_Obj func_80011198_Struct_Obj__func_80011198
-#define func_80011198_Struct_Sub func_80011198_Struct_Sub__func_80011198
+#define motionResetBlend_Struct motionResetBlend_Struct__motionResetBlend
+#define motionResetBlend_Struct_Obj motionResetBlend_Struct_Obj__motionResetBlend
+#define motionResetBlend_Struct_Sub motionResetBlend_Struct_Sub__motionResetBlend
 
 
-typedef struct func_80011198_Struct_Sub {
+typedef struct motionResetBlend_Struct_Sub {
     u8 pad0[0x50];
     f32 unk50;
-} func_80011198_Struct_Sub;
+} motionResetBlend_Struct_Sub;
 
-typedef struct func_80011198_Struct_Obj {
+typedef struct motionResetBlend_Struct_Obj {
     u8 pad0[0x2C];
-    func_80011198_Struct_Sub *unk2C;
-} func_80011198_Struct_Obj;
+    motionResetBlend_Struct_Sub *unk2C;
+} motionResetBlend_Struct_Obj;
 
-typedef struct func_80011198_Struct {
+typedef struct motionResetBlend_Struct {
     u8 pad0[0xC];
     u16 unkC;
     u8 pad1[0x76 - 0xE];
     u8 unk76;
-} func_80011198_Struct;
+} motionResetBlend_Struct;
 
-void func_80011198(func_80011198_Struct_Obj **arg0, func_80011198_Struct *arg1)
+void motionResetBlend(motionResetBlend_Struct_Obj **arg0, motionResetBlend_Struct *arg1)
 {
     s32 i;
 
@@ -2146,15 +2146,15 @@ void func_80011198(func_80011198_Struct_Obj **arg0, func_80011198_Struct *arg1)
     }
     arg1->unk76 = 1;
 }
-#undef func_80011198_Struct
-#undef func_80011198_Struct_Obj
-#undef func_80011198_Struct_Sub
+#undef motionResetBlend_Struct
+#undef motionResetBlend_Struct_Obj
+#undef motionResetBlend_Struct_Sub
 
 
 #define dobjTreeSetMotionFlags dobjTreeSetMotionFlags__decl1111
 extern void dobjTreeSetMotionFlags(s32, s32, s32, s32);
 
-void func_800111E0(s32 *arg0, u16 *arg1) {
+void motionSetLoop(s32 *arg0, u16 *arg1) {
     u16 temp_v0;
 
     temp_v0 = *arg1;
@@ -2169,7 +2169,7 @@ void func_800111E0(s32 *arg0, u16 *arg1) {
 
 
 
-s32 func_80011258(s32 *arg0, u16 *arg1) {
+s32 motionClearLoop(s32 *arg0, u16 *arg1) {
     u16 temp_v0;
 
     temp_v0 = *arg1;
@@ -2183,7 +2183,7 @@ s32 func_80011258(s32 *arg0, u16 *arg1) {
 
 
 
-void func_800112B0(s32 *arg0, u16 *arg1) {
+void motionSetReverse(s32 *arg0, u16 *arg1) {
     u16 temp_v0;
 
     temp_v0 = *arg1;
@@ -2211,7 +2211,7 @@ s32 motionClearReverse(s32 *arg0, u16 *arg1) {
 
 
 
-void func_80011380(s32 *arg0, u16 *arg1) {
+void motionSetHold(s32 *arg0, u16 *arg1) {
     u16 temp_v0;
 
     temp_v0 = *arg1;
@@ -2223,7 +2223,7 @@ void func_80011380(s32 *arg0, u16 *arg1) {
 
 
 
-s32 func_800113D0(s32 *arg0, u16 *arg1) {
+s32 motionClearHold(s32 *arg0, u16 *arg1) {
     u16 temp_v0;
 
     temp_v0 = *arg1;
@@ -2279,7 +2279,7 @@ s32 motionGetFrame(struct motionGetFrame_Struct *arg0)
 }
 
 
-u16 func_80011590(u16 arg0) {
+u16 motionScaleFrames(u16 arg0) {
     return (u32)((f64)arg0 / 1.0 + 0.5);
 }
 

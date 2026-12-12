@@ -1,9 +1,9 @@
 #include "common.h"
 extern s32 D_802588F0;
 extern void gobjSetMidProc(void *, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 struct a05S04DemoPlayerAct1_Struct {
     u8 pad[0x3C];
@@ -52,7 +52,7 @@ struct a05S04DemoPlayerAct4_StructG {
     struct a05S04DemoPlayerAct4_StructT *unk2C;
 };
 extern struct a05S04DemoPlayerAct4_StructG *D_801BBCD8;
-extern s32 func_8012C97C(s32, s32);
+extern s32 kindGetAddr(s32, s32);
 extern s32 func_801C2FF8(void);
 extern u8 D_8025C8C8[];
 
@@ -66,13 +66,13 @@ void a05S04DemoPlayerAct4(struct a05S04DemoPlayerAct4_StructO *arg0, struct a05S
         func_801C2F0C(4, &sp60);
         D_802588F0 = 1;
     }
-    arg1->unk0->unk30->unk4 = (f32) ((f64) arg1->unk0->unk30->unk4 - (f64) func_8001EB64(arg0->unk9C));
-    arg1->unk0->unk30->unkC += (f64) func_8001EAD0(arg0->unk9C);
+    arg1->unk0->unk30->unk4 = (f32) ((f64) arg1->unk0->unk30->unk4 - (f64) mathCosTbl13(arg0->unk9C));
+    arg1->unk0->unk30->unkC += (f64) mathSinTbl13(arg0->unk9C);
     arg0->unkA0 = (f32) ((f64) arg0->unkA0 + 1.0);
     if ((f64) arg0->unkA0 >= 46.0) {
-        func_8011AAF4(D_8025C8C8, 0x24B, arg0, 2, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025C8C8, 0x24B, arg0, 2, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
         arg0->unk2C = 0x800;
-        arg0->unk74 = func_8012C97C(0x30A, 1);
+        arg0->unk74 = kindGetAddr(0x30A, 1);
         arg0->unk84 = 0;
         arg0->unk88 = 0;
         arg0->unk78 = arg0->unk90;

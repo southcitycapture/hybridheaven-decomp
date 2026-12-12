@@ -1,5 +1,5 @@
 #include "common.h"
-void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1);
+void demoTalkStartScript(s32 arg0, struct msgStart_Struct *arg1);
 extern s32 demoTimerElapsed(s32, s32, f32);
 extern void demoTimerStop(s32, s32);
 extern s32 D_8038E138;

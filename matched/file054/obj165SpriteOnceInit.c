@@ -35,19 +35,19 @@ typedef struct obj165SpriteOnceInit_Struct {
     f32 unk9C;
 } obj165SpriteOnceInit_Struct;
 
-extern void func_8012D918(void *, u16, s32, u8, u8);
+extern void dobjSetSegFromKind(void *, u16, s32, u8, u8);
 extern u8 D_80246990[];
 extern u8 obj165SpriteOnceMain[];
 
 void obj165SpriteOnceInit(obj165SpriteOnceInit_Struct *arg0, obj165SpriteOnceInit_StructN **arg1) {
     func_802408F0_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.w[1] = 0x80000600;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D918(arg0, 0x2DD, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    dobjSetSegFromKind(arg0, 0x2DD, 0, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80246990 | 0x40000000;
     (*arg1)->unk30->unk18 = arg0->unk9C;

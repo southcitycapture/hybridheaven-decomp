@@ -2,20 +2,20 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuBeastShockwaveMoveInit();
 extern void cpuBeastShockwaveAttackThinkInit();
-u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastShockwaveMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastShockwaveAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastShockwaveMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuBeastShockwaveAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern void cpuBeastShockwaveMove();
 
 void cpuBeastShockwaveMoveInit(s32 arg0, s32 arg1) {
-    func_80229500();
+    battleCpuMoveReset();
     gobjSetMidProc(arg0, &cpuBeastShockwaveMove);
 }
 
@@ -108,19 +108,19 @@ typedef struct cpuBeastShockwaveMove_StructA {
     s16 unk9A;
 } cpuBeastShockwaveMove_StructA;
 
-extern cpuBeastShockwaveMove_StructG D_801BBBF0;
+extern cpuBeastShockwaveMove_StructG gGameWork;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8022559C();
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 battleMotionIndexOf();
 extern s32 battleAngleToOpponent(void *, void *, void *);
-extern s32 func_80228D90();
-extern s32 func_80228E5C();
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern s32 battleCpuStickBackThenForward();
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
-#define D_801BBBF0 D_801BBBF0__cpuBeastShockwaveMove
+#define gGameWork gGameWork__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructA cpuBeastShockwaveMove_StructA__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructB cpuBeastShockwaveMove_StructB__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructC cpuBeastShockwaveMove_StructC__cpuBeastShockwaveMove
@@ -215,9 +215,9 @@ typedef struct cpuBeastShockwaveMove_StructA {
     s16 unk9A;
 } cpuBeastShockwaveMove_StructA;
 
-extern cpuBeastShockwaveMove_StructG D_801BBBF0;
+extern cpuBeastShockwaveMove_StructG gGameWork;
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef cpuBeastShockwaveMove_StructA
 #undef cpuBeastShockwaveMove_StructB
 #undef cpuBeastShockwaveMove_StructC
@@ -225,7 +225,7 @@ extern cpuBeastShockwaveMove_StructG D_801BBBF0;
 #undef cpuBeastShockwaveMove_StructP
 #undef cpuBeastShockwaveMove_StructT
 #undef cpuBeastShockwaveMove_StructU
-#define D_801BBBF0 D_801BBBF0__cpuBeastShockwaveMove_272d2532
+#define gGameWork gGameWork__cpuBeastShockwaveMove_272d2532
 #define cpuBeastShockwaveMove_StructA cpuBeastShockwaveMove_StructA__cpuBeastShockwaveMove_272d2532
 #define cpuBeastShockwaveMove_StructB cpuBeastShockwaveMove_StructB__cpuBeastShockwaveMove_272d2532
 #define cpuBeastShockwaveMove_StructC cpuBeastShockwaveMove_StructC__cpuBeastShockwaveMove_272d2532
@@ -233,7 +233,7 @@ extern cpuBeastShockwaveMove_StructG D_801BBBF0;
 #define cpuBeastShockwaveMove_StructP cpuBeastShockwaveMove_StructP__cpuBeastShockwaveMove_272d2532
 #define cpuBeastShockwaveMove_StructT cpuBeastShockwaveMove_StructT__cpuBeastShockwaveMove_272d2532
 #define cpuBeastShockwaveMove_StructU cpuBeastShockwaveMove_StructU__cpuBeastShockwaveMove_272d2532
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 
 typedef struct cpuBeastShockwaveMove_StructU { u8 pad0[0x1C]; s32 unk1C; } cpuBeastShockwaveMove_StructU;
@@ -251,7 +251,7 @@ typedef struct cpuBeastShockwaveMove_StructG { u8 pad0[0xDC]; cpuBeastShockwaveM
 typedef struct cpuBeastShockwaveMove_StructB { u8 pad0[0xC]; void *unkC; u8 pad10[0x88]; s16 unk98; } cpuBeastShockwaveMove_StructB;
 typedef struct cpuBeastShockwaveMove_StructA { u8 pad0[0xC]; cpuBeastShockwaveMove_StructB *unkC; u8 pad10[0x81]; u8 unk91; u8 unk92; u8 pad93[2]; u8 unk95; u8 pad96[2]; s16 unk98; s16 unk9A; } cpuBeastShockwaveMove_StructA;
 
-#define G (*(cpuBeastShockwaveMove_StructG *)D_801BBBF0)
+#define G (*(cpuBeastShockwaveMove_StructG *)gGameWork)
 
 void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
     s16 sp2E;
@@ -274,7 +274,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
     } else {
         var_a0 = G.unkEC->unk5C->unk1C;
     }
-    sp1B = func_8022559C(var_a0, a, &G);
+    sp1B = battleMotionIndexOf(var_a0, a, &G);
     if (arg0->unk91 == 1 && G.unk1031 == 7) {
         arg0->unk91 = 2;
     }
@@ -313,11 +313,11 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                     }
                     if (arg0->unk92 == 1) {
                         if (a->unk6 >= 0x47) {
-                            func_802292D0(sp28, a);
+                            battleCpuPadHoldTechButtons(sp28, a);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                         } else {
-                            func_80228E5C(arg0, sp28, 4);
+                            battleCpuStickBackThenForward(arg0, sp28, 4);
                         }
                     } else if (arg0->unk92 == 2) {
                         if (a->u30.b.bf22 == 2) {
@@ -328,14 +328,14 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 3) {
                         if (a->unk6 >= 100) {
-                            if (func_80228D90(arg0, a, &G) != 0) {
+                            if (battleCpuFacingOpponent(arg0, a, &G) != 0) {
                                 a->u30.b.bf22 = 0;
                                 sp28->unk4 = 0x8000;
                                 arg0->unk91 = 0;
                                 return;
                             }
                         }
-                        func_80228E5C(arg0, sp28, 4);
+                        battleCpuStickBackThenForward(arg0, sp28, 4);
                     }
                 }
             } else {
@@ -347,7 +347,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                 }
                 sp2E = (s16)(battleAngleToOpponent(arg0, a, &G) + sp2C) & 0x1FFF;
                 if (G.unkB90 < 45.0f && G.unkB90 > 25.0f && a->unk6 >= 100) {
-                    if (func_80228D90(arg0, a, &G) != 0 && arg0->unkC->unk98 != 0 && b->u30.b.bf11 == 0) {
+                    if (battleCpuFacingOpponent(arg0, a, &G) != 0 && arg0->unkC->unk98 != 0 && b->u30.b.bf11 == 0) {
                         sp28->unk4 = 0x8000;
                         arg0->unkC->unk98--;
                         return;
@@ -360,23 +360,23 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                 arg0->unk9A--;
                 if (var_a0) {
                     sp28->unk2 = 0x2000;
-                    sp28->unk6 = -func_8001EB64(sp2E) * 40.0f;
-                    sp28->unk8 = func_8001EAD0(sp2E) * 40.0f;
+                    sp28->unk6 = -mathCosTbl13(sp2E) * 40.0f;
+                    sp28->unk8 = mathSinTbl13(sp2E) * 40.0f;
                     return;
                 }
                 if (sp1B >= 21 || G.unkB90 > 20.0f) {
-                    sp28->unk6 = -func_8001EB64(sp2E) * 80.0f;
-                    sp28->unk8 = func_8001EAD0(sp2E) * 80.0f;
+                    sp28->unk6 = -mathCosTbl13(sp2E) * 80.0f;
+                    sp28->unk8 = mathSinTbl13(sp2E) * 80.0f;
                     return;
                 }
-                sp28->unk6 = -func_8001EB64(sp2E) * 40.0f;
-                sp28->unk8 = func_8001EAD0(sp2E) * 40.0f;
+                sp28->unk6 = -mathCosTbl13(sp2E) * 40.0f;
+                sp28->unk8 = mathSinTbl13(sp2E) * 40.0f;
             }
         }
     }
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef cpuBeastShockwaveMove_StructA
 #undef cpuBeastShockwaveMove_StructB
 #undef cpuBeastShockwaveMove_StructC
@@ -384,7 +384,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
 #undef cpuBeastShockwaveMove_StructP
 #undef cpuBeastShockwaveMove_StructT
 #undef cpuBeastShockwaveMove_StructU
-#define D_801BBBF0 D_801BBBF0__cpuBeastShockwaveMove
+#define gGameWork gGameWork__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructA cpuBeastShockwaveMove_StructA__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructB cpuBeastShockwaveMove_StructB__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructC cpuBeastShockwaveMove_StructC__cpuBeastShockwaveMove
@@ -392,7 +392,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
 #define cpuBeastShockwaveMove_StructP cpuBeastShockwaveMove_StructP__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructT cpuBeastShockwaveMove_StructT__cpuBeastShockwaveMove
 #define cpuBeastShockwaveMove_StructU cpuBeastShockwaveMove_StructU__cpuBeastShockwaveMove
-#undef D_801BBBF0
+#undef gGameWork
 #undef cpuBeastShockwaveMove_StructA
 #undef cpuBeastShockwaveMove_StructB
 #undef cpuBeastShockwaveMove_StructC
@@ -422,7 +422,7 @@ struct cpuBeastShockwaveChooseAttack_StructC {
     s32 unk30;
 };
 
-void func_802294BC(void *);
+void battleCpuPickCommand8Tech(void *);
 void battleCpuPickTechnique(void *, void *, s32);
 s32 battleRand(s32);
 
@@ -438,7 +438,7 @@ void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2) {
         a1->unk2D8 = 0x13;
         a1->unk2D9 = 3;
     } else if (((u32) (a2->unk30 << 0xB) >> 0x1E) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         a0->unk9A = 8;
     } else if (battleRand(2) == 0) {
         a1->unk2D8 = 0;
@@ -477,7 +477,7 @@ void cpuBeastShockwaveAttackThinkInit(struct cpuBeastShockwaveAttackThinkInit_St
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuBeastShockwaveChooseAttack(arg0, var_a1, var_a2);
     arg0->unk98 = 5;
     gobjSetMidProc(arg0, cpuBeastShockwaveAttackThink);
@@ -485,8 +485,8 @@ void cpuBeastShockwaveAttackThinkInit(struct cpuBeastShockwaveAttackThinkInit_St
 #undef cpuBeastShockwaveAttackThink
 
 #define D_8038D76C D_8038D76C__cpuBeastShockwaveAttackThink
-#define func_8022AB58 func_8022AB58__cpuBeastShockwaveAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuBeastShockwaveAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuBeastShockwaveAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuBeastShockwaveAttackThink
 
 struct cpuBeastShockwaveAttackThink_StructObj {
     u8 pad0[0x0C];
@@ -511,20 +511,20 @@ struct cpuBeastShockwaveAttackThink_StructB {
     u8 pad0[0x30];
     s32 unk30;
 };
-extern s32 func_8022AB58(void *, void *);
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged(void *, void *);
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038D76C[];
 
-#undef func_8022AB58
-#undef func_8022B3E0
-#define D_801BBBF0 D_801BBBF0__cpuBeastShockwaveAttackThink_ef49f038
-#define func_8022AB58 func_8022AB58__cpuBeastShockwaveAttackThink_ef49f038
-#define func_8022B3E0 func_8022B3E0__cpuBeastShockwaveAttackThink_ef49f038
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
+#define gGameWork gGameWork__cpuBeastShockwaveAttackThink_ef49f038
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuBeastShockwaveAttackThink_ef49f038
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuBeastShockwaveAttackThink_ef49f038
 #define cpuBeastShockwaveChooseAttack cpuBeastShockwaveChooseAttack__cpuBeastShockwaveAttackThink_ef49f038
 #define cpuBeastShockwaveAttackThink_StructA cpuBeastShockwaveAttackThink_StructA__cpuBeastShockwaveAttackThink_ef49f038
 #define cpuBeastShockwaveAttackThink_StructB cpuBeastShockwaveAttackThink_StructB__cpuBeastShockwaveAttackThink_ef49f038
 #define cpuBeastShockwaveAttackThink_StructObj cpuBeastShockwaveAttackThink_StructObj__cpuBeastShockwaveAttackThink_ef49f038
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2);
 
 
@@ -561,9 +561,9 @@ struct cpuBeastShockwaveAttackThink_StructG {
     u8 unk1031;
 };
 
-#define G (*(struct cpuBeastShockwaveAttackThink_StructG *)D_801BBBF0)
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+#define G (*(struct cpuBeastShockwaveAttackThink_StructG *)gGameWork)
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 
 void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj *arg0, void *arg1) {
     struct cpuBeastShockwaveAttackThink_StructA *var_a1;
@@ -586,10 +586,10 @@ void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj 
     }
     if (G.unk1031 == 7) {
         arg0->unkB0 = cpuBeastShockwaveAttackThink;
-        gobjSetMidProc((s32) arg0, func_8022B3E0);
+        gobjSetMidProc((s32) arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
         cpuBeastShockwaveChooseAttack(arg0, var_a1, var_a2);
         return;
@@ -621,23 +621,23 @@ void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj 
     }
 }
 #undef G
-#undef D_801BBBF0
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef gGameWork
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 #undef cpuBeastShockwaveChooseAttack
 #undef cpuBeastShockwaveAttackThink_StructA
 #undef cpuBeastShockwaveAttackThink_StructB
 #undef cpuBeastShockwaveAttackThink_StructObj
-#define func_8022AB58 func_8022AB58__cpuBeastShockwaveAttackThink
-#define func_8022B3E0 func_8022B3E0__cpuBeastShockwaveAttackThink
+#define battleCpuLimbBreakChanged battleCpuLimbBreakChanged__cpuBeastShockwaveAttackThink
+#define battleCpuThinkCommitAtMain battleCpuThinkCommitAtMain__cpuBeastShockwaveAttackThink
 #undef D_8038D76C
-#undef func_8022AB58
-#undef func_8022B3E0
+#undef battleCpuLimbBreakChanged
+#undef battleCpuThinkCommitAtMain
 
-extern void func_8022A834(void *, void *);
+extern void battleCpuPickEvadeDir(void *, void *);
 
-void cpuBeastShockwaveChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
-    func_8022A834(arg0, arg1);
+void cpuBeastShockwaveChooseDefense(s32 arg0, struct battleCpuPickEvadeDir_Struct *arg1) {
+    battleCpuPickEvadeDir(arg0, arg1);
 }
 
 

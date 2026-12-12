@@ -29,7 +29,7 @@ void obj082CamLine2F7(struct obj082CamLine2F7_StructSelf *arg0, struct obj082Cam
     obj082PartsUpdate(arg0, (s32)arg1);
     obj082PassingLightUpdate(arg0, arg1);
     if (D_8011AAF4(D_8025C474, 0x2F3, arg0, 0, 2, 0.25f, 59.0f, (-2378.0f), 10.0f, 4294967296.0f, 69.0f, (-2365.0f), -10.0f, 0.0f, 55.0f, -1, -1) == 0) {
-        func_8011AAF4(D_8025C4AC, 0x2F7, arg0, 0, 1, 0.0f, 0.0f, (-1111.0f), 900.0f, 0.0f, -7.0f, (-921.0f), -197.0f, 0.0f, 55.0f, -1, -1);
+        camera_changeEX(D_8025C4AC, 0x2F7, arg0, 0, 1, 0.0f, 0.0f, (-1111.0f), 900.0f, 0.0f, -7.0f, (-921.0f), -197.0f, 0.0f, 55.0f, -1, -1);
         arg1->unk18->unk22 = 1;
         arg1->unk14->unk22 = 0;
         arg1->unk0->unk30->unk8 = (-1450.0f);

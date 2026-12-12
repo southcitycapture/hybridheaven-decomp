@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_80020744(s32);
-extern void func_80133980(s32);
+extern void sndPlay2(s32);
+extern void evtFlagSet(s32);
 extern void gobjSetMidProc(void *, void *);
 struct obj020WaitFlag3_Struct;
 void obj020WaitFlag3(struct obj020WaitFlag3_Struct *arg0, s32 arg1);
@@ -31,7 +31,7 @@ void obj020Part1Turn(struct obj020Part1Turn_Obj *arg0, struct obj020Part1Turn_Ou
     if (arg0->unk90--) {
         return;
     }
-    func_80020744(0x1C5);
-    func_80133980(2);
+    sndPlay2(0x1C5);
+    evtFlagSet(2);
     gobjSetMidProc(arg0, obj020WaitFlag3);
 }

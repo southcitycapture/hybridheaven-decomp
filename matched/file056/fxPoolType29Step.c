@@ -53,7 +53,7 @@ void fxPoolType29Step(fxPoolType29Step_StructA *arg0, fxPoolType29Step_Struct1 *
     {
       x = randInt(0xC8);
       y = randInt(0x258);
-      func_80129FB8(arg0->f94, arg0->f98, arg0->f9C, (-(((f64) x) / 100.0)) - 5.0, ((f64) (y - 0xFA)) / 100.0, ((f64) (randInt(0x258) - 0x12C)) / 100.0, -0.03999999910593033f, 0xFF, 0xFF, 0xFF, 0x64, 0, 0xFF, 0xF0, -0xC, fs3, 0x15, 0);
+      fxSpawnParticle(arg0->f94, arg0->f98, arg0->f9C, (-(((f64) x) / 100.0)) - 5.0, ((f64) (y - 0xFA)) / 100.0, ((f64) (randInt(0x258) - 0x12C)) / 100.0, -0.03999999910593033f, 0xFF, 0xFF, 0xFF, 0x64, 0, 0xFF, 0xF0, -0xC, fs3, 0x15, 0);
     }
 
   }

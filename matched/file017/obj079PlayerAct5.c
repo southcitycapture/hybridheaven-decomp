@@ -13,9 +13,9 @@ typedef struct obj079PlayerAct1_StructOuter {
 } obj079PlayerAct1_StructOuter;
 extern obj079PlayerAct1_StructOuter *D_801BBCD0;
 extern void gobjSetMidProc(void *, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern void func_80133980(s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern void evtFlagSet(s32);
 extern s32 func_801C2F0C(u16, void *);
 void obj079PlayerAct1(void *arg0, s32 arg1);
 
@@ -46,7 +46,7 @@ typedef struct obj079PlayerAct5_Struct_M { s16 a; s32 b; f32 c; s16 d; } obj079P
 extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
 extern s32 func_801C2FF8(void);
 extern s32 func_801C3044();
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 D_8025DD88;
 extern f64 D_8025DD90;
 extern const u8 D_8025DCE0[];
@@ -73,10 +73,10 @@ void obj079PlayerAct5(obj079PlayerAct5_Struct_A0 *arg0, obj079PlayerAct5_Struct_
         func_801C2F0C(5, &m);
     }
     v = D_801BBCD0->inner;
-    sp84 = func_8001EF38(v->x, v->z);
+    sp84 = mathAtan2Tbl13(v->x, v->z);
     sp8C = (f32)((s16)(arg0->unk3C * 10 + sp84 - 0x1C7) & 0x1FFF);
     a0 = (s16)(s32)sp8C;
-    D_8011AAF4(D_8025DCE0, 0x15A, arg0, 0, 1, 0.0f, (func_8001EAD0(a0) * 20.0f) + D_801BBCD0->inner->x, 4.0f, (func_8001EB64(a0) * 20.0f) + D_801BBCD0->inner->z, 0.0f, func_8001EAD0(a0 = (s16)(s32)(sp8C - 2048.0f) & 0x1FFF) * 30.0f, 80.0f, func_8001EB64(a0) * 30.0f, 0.0f, 55.0f, -1, -1);
+    D_8011AAF4(D_8025DCE0, 0x15A, arg0, 0, 1, 0.0f, (mathSinTbl13(a0) * 20.0f) + D_801BBCD0->inner->x, 4.0f, (mathCosTbl13(a0) * 20.0f) + D_801BBCD0->inner->z, 0.0f, mathSinTbl13(a0 = (s16)(s32)(sp8C - 2048.0f) & 0x1FFF) * 30.0f, 80.0f, mathCosTbl13(a0) * 30.0f, 0.0f, 55.0f, -1, -1);
     p = arg1->unk8->unk30;
     p->unk8 += arg0->unk44;
     arg0->unk44 = (f32)((f64)arg0->unk44 - 0.04);
@@ -86,7 +86,7 @@ void obj079PlayerAct5(obj079PlayerAct5_Struct_A0 *arg0, obj079PlayerAct5_Struct_
         n = arg1->unk8;
         if (n->unk30->unk4B < 6) {
             n->unk22 = 0;
-            func_80133980(0x137);
+            evtFlagSet(0x137);
             gobjSetMidProc(arg0, obj079PlayerAct1);
         }
     }

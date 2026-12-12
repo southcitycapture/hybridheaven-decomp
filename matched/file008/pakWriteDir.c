@@ -14,7 +14,7 @@ u8 pakWriteDir(arg0, arg1)
     v = contPakProbe(arg0);
     r = v;
     if (v == 0) {
-        sp20 = func_8001F430(0x100);
+        sp20 = heapMallocClear(0x100);
         pakHeaderBuild(arg1, sp20);
         r = contPakWriteSave(arg0, 0, 0, 0x100, sp20);
         heapFree(sp20);

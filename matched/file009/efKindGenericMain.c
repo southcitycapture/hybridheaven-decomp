@@ -24,7 +24,7 @@ typedef struct efKindGenericMain_Struct {
     u8 unk97;
 } efKindGenericMain_Struct;
 
-extern void func_801CD878(void *arg0, void **arg1);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
 extern void efDestroy();
 
 void efKindGenericMain(efKindGenericMain_Struct *arg0, efKindGenericMain_StructB **arg1) {
@@ -33,8 +33,8 @@ void efKindGenericMain(efKindGenericMain_Struct *arg0, efKindGenericMain_StructB
 
     temp_v1 = (*arg1)->unk30->unk3E;
     if (arg0->unk97 >= 0xD || arg0->unk97 == 5) {
-        extern void func_8012D7A8();
-        func_8012D7A8(arg0);
+        extern void objTexAnimStep();
+        objTexAnimStep(arg0);
         if (temp_v1 & 1) {
             var_a2 = 1;
         } else if (arg0->unk30 & 0x20) {
@@ -45,7 +45,7 @@ void efKindGenericMain(efKindGenericMain_Struct *arg0, efKindGenericMain_StructB
     } else {
         var_a2 = 1;
     }
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     if ((arg0->unk90 < arg0->unk92++ && var_a2 != 0) || (arg0->unkC->unk4C & 0x8000)) {
         efDestroyDobjs((void *)arg0, (s32 *)arg1);
         gobjSetMidProc(arg0, (s32)efDestroy);

@@ -35,12 +35,12 @@ extern u8 D_80217CE0[];
 void obj054Kind29Start(obj054Kind29Start_Arg0 *arg0, obj054Kind29Start_Outer **arg1) {
     struct obj054Kind15Start_Local sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.unk4 = 0x80000600;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 0);
-    func_8012D918(arg0, 0x4B7, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 0);
+    dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80217CE0 | 0x40000000;
     (*arg1)->unk30->unk18 = 0.04f;

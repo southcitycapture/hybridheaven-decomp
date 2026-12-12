@@ -8,13 +8,13 @@ typedef struct {
 
 void dobjCamPerspAnglesInit(dobjCamPerspLookAtInit_Struct *arg0, dobjCamPerspAnglesInit_Src *arg1) {
     arg0->flag = 1;
-    if (func_80130290() != 0) {
+    if (gfxIsHiResVariant0() != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x10;
         arg0->p->c = 0x260;
         arg0->p->d = 0x1D0;
         arg0->p->v = D_800433B0;
-    } else if (func_801302CC(arg0, arg1) != 0) {
+    } else if (gfxIsHiResVariant1(arg0, arg1) != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x5A;
         arg0->p->c = 0x260;

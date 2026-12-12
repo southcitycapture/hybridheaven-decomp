@@ -5,7 +5,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } cpuBoneSkinManAttackThink_StructG;
-extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
+extern cpuBoneSkinManAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -44,8 +44,8 @@ typedef struct cpuBoneSkinManAttackThink_StructP {
         u32 g : 1;
     } unk38;
 } cpuBoneSkinManAttackThink_StructP;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 
 #define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
 
@@ -53,23 +53,23 @@ void cpuBoneSkinManAttackThink(cpuBoneSkinManAttackThink_StructO *arg0, s32 arg1
     cpuBoneSkinManAttackThink_StructP *a3;
     cpuBoneSkinManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C : (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8 : (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C : (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8 : (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if ((a3->unk30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a3->unk30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuBoneSkinManAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;

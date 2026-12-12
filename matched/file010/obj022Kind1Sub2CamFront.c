@@ -16,8 +16,8 @@ typedef struct obj022VecDiff_Struct {
 #define VEC ((obj022VecDiff_Struct *)&D_8021B028)
 extern void (*D_80216D10[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_80010550();
-extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 motionPlay();
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void plVecSetLength(f32 *, f32);
 typedef struct obj022AngleVec_Struct {
     f32 unk0;
@@ -36,7 +36,7 @@ typedef struct obj022StartBattle_Struct {
     u8 unkAF;
 } obj022StartBattle_Struct;
 void obj022StartBattle(obj022StartBattle_Struct *arg0, s32 arg1);
-extern s32 func_801FA2E0();
+extern s32 encounterBannerShow();
 
 
 typedef struct obj022Kind1Sub2CamFront_Pos {
@@ -74,7 +74,7 @@ void obj022Kind1Sub2CamFront(obj022Kind1Sub2CamFront_Obj *arg0, s32 arg1) {
     s8 sp43;
 
     temp_s0 = arg0->unk5C;
-    func_8013A334(sp50, arg1, temp_s0, 6);
+    humanoidGetNodePos(sp50, arg1, temp_s0, 6);
     obj022AngleVec(arg0->unk24->unk2C->unk12, &sp44);
     plVecSetLength((f32 *)&sp44, 22.0f);
     sp43 = B_801F3C90(arg0, 0.01f, 0.15f,
@@ -83,8 +83,8 @@ void obj022Kind1Sub2CamFront(obj022Kind1Sub2CamFront_Obj *arg0, s32 arg1) {
                       arg0->unk24->unk2C->unkC + sp44.unk8 + VEC->unk8,
                       (0.2f), sp50[0], sp50[1], sp50[2], 0.15f, 35.0f);
     if (B_8012CE9C(arg1, (s32)temp_s0, D_80216EE8, 0x14) == 0) {
-        func_801FA2E0();
-        if ((func_80010550(arg1, temp_s0) != 0) && (sp43 == 1)) {
+        encounterBannerShow();
+        if ((motionPlay(arg1, temp_s0) != 0) && (sp43 == 1)) {
             temp_s0->unk78 = 1;
             gobjSetMidProc(arg0, (s32)obj022StartBattle);
         }

@@ -148,8 +148,8 @@ extern void battleStatResultInit();
 extern void battleStatResultRowPulse();
 extern void battleVsRetryMenuDelay();
 extern void battleWinSummaryInit();
-extern void func_8012E584();
-extern void func_8012E654();
+extern void objCommonAft();
+extern void objCommonPre();
 
 u32 D_80389780[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)battleKeepComboMenuInit,
@@ -177,8 +177,8 @@ u32 D_803897E0[0x5] = {
 };
 
 u32 D_803897F4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)battleRobotSmokeMain,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)battleRobotSmokeMain,
+    (u32)objCommonAft,
 };
 
 u32 D_80389808[0x4] = {

@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -27,7 +27,7 @@ struct battleFighterTurnToOpponent_Struct {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 void battleFighterFinishMotion(s32 arg0, s32 arg1);
 
 
@@ -54,13 +54,13 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
     s32 hit;
 
     actor = (struct battleFighterStartEvade_Actor *)arg0;
-    p = (arg0 == D_801BBBF0.unkDC) ? &D_801BC03C : &D_801BC3D8;
-    other = (arg0 != D_801BBBF0.unkDC) ? &D_801BC03C : &D_801BC3D8;
+    p = (arg0 == gGameWork.unkDC) ? &D_801BC03C : &D_801BC3D8;
+    other = (arg0 != gGameWork.unkDC) ? &D_801BC03C : &D_801BC3D8;
     data = actor->unk5C;
     p->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 15) {
+    if (gGameWork.unk1031 != 15) {
         if (!(*(u8 *)&other->unk30 & 1)) {
-            D_800058DC(arg0, battleFighterFinishMotion, &D_801BBBF0);
+            D_800058DC(arg0, battleFighterFinishMotion, &gGameWork);
             return;
         }
         value = ((u8 *)p)[0x2D9];
@@ -81,7 +81,7 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
         } else {
             B_802256E4(&vec, arg0, D_8023C280[dir], dir);
         }
-        hit = func_80011140(arg1, data, vec, 1);
+        hit = motionBlendToAll(arg1, data, vec, 1);
         if (hit) {
             p->unk32 = (p->unk32 & 0xFF1F) | 0x20;
             gobjSetMidProc(arg0, battleFighterEvade);

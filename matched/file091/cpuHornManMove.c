@@ -72,14 +72,14 @@ extern cpuHornManMove_StructG B_801BBBF0;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
-s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
+s32 colLineTest(f32, f32, f32, f32, f32, f32);
 s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90();
-void func_80228FD0(void *, void *, s32);
-s32 func_802291FC(void *, void *, void *, s32);
-void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+void battleCpuStickSideways(void *, void *, s32);
+s32 battleCpuMashRInGrab(void *, void *, void *, s32);
+void battleCpuPadHoldTechButtons(void *, void *);
 
 void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) {
     s16 sp4E;
@@ -108,7 +108,7 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
     if (G.unk1031 >= 7 && G.unk1031 != 0xF) {
         arg0->unk92 = arg0->unk95 = 0;
     }
-    if (G.unk1031 == 5 && !(a1->u30.h & 7) && func_802291FC(arg0, a1, sp48, 10) == 0) {
+    if (G.unk1031 == 5 && !(a1->u30.h & 7) && battleCpuMashRInGrab(arg0, a1, sp48, 10) == 0) {
     if ((G.unkB90 < 15.0 || arg0->unk95 == 1) && a1->unk6 >= 0x64) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
@@ -131,12 +131,12 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
         }
         if (arg0->unk92 == 1) {
             if (a1->unk6 >= 0x46) {
-                func_802292D0(sp48, a1);
+                battleCpuPadHoldTechButtons(sp48, a1);
                 arg0->unk91 = 1;
                 arg0->unk92 = 2;
                 return;
             }
-            func_80228FD0(arg0, sp48, 4);
+            battleCpuStickSideways(arg0, sp48, 4);
             return;
         }
         if (arg0->unk92 == 2) {
@@ -148,14 +148,14 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
             }
         } else if (arg0->unk92 == 3) {
             if (a1->unk6 >= 0x64) {
-                if (func_80228D90(arg0, a1) != 0) {
+                if (battleCpuFacingOpponent(arg0, a1) != 0) {
                     a1->u30.b[2] = a1->u30.b[2] & 0xFFFC;
                     *(u16 *)&sp48[2] = 0x8000;
                     arg0->unk91 = 0;
                     return;
                 }
             }
-            func_80228FD0(arg0, sp48, 4);
+            battleCpuStickSideways(arg0, sp48, 4);
         }
     } else {
     if (arg0->unk91 == 1) {
@@ -167,16 +167,16 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
     }
     if (a1->unk6 < 0x64) {
         if (G.unkB90 < 50.0f && arg0->unk98 == 0) {
-            sp2C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
-            if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF) * 50.0f) == 0) {
+            sp2C = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+            if (colLineTest(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF) * 50.0f) == 0) {
                 sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x1000) & 0x1FFF;
             } else {
-                sp2C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1800) & 0x1FFF);
-                if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1800) & 0x1FFF) * 50.0f) == 0) {
+                sp2C = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x1800) & 0x1FFF);
+                if (colLineTest(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x1800) & 0x1FFF) * 50.0f) == 0) {
                     sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x1800) & 0x1FFF;
                 } else {
-                    sp2C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF);
-                    if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF) * 50.0f) == 0) {
+                    sp2C = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF);
+                    if (colLineTest(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF) * 50.0f) == 0) {
                         sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x800) & 0x1FFF;
                     }
                 }
@@ -188,12 +188,12 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
         if (arg0->unk98 != 0) {
             arg0->unk98 = arg0->unk98 - 1;
             sp48[1] = 0x2000;
-            sp48[3] = -func_8001EB64(arg0->unk96) * 40.0f;
-            sp48[4] = func_8001EAD0(arg0->unk96) * 40.0f;
+            sp48[3] = -mathCosTbl13(arg0->unk96) * 40.0f;
+            sp48[4] = mathSinTbl13(arg0->unk96) * 40.0f;
         }
     } else {
     if (G.unkB90 > 40.0f) {
-        if (func_80228D90(arg0, a1) != 0 && arg0->unkC->unk98 != 0 && (a1->unk2FC % 4) == 3) {
+        if (battleCpuFacingOpponent(arg0, a1) != 0 && arg0->unkC->unk98 != 0 && (a1->unk2FC % 4) == 3) {
             *(u16 *)&sp48[2] = 0x8000;
             arg0->unkC->unk98 = arg0->unkC->unk98 - 1;
             return;
@@ -201,8 +201,8 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
     }
     s0 = (s16)(battleAngleToOpponent(arg0) + sp4C) & 0x1FFF;
     sp48[1] = 0x2000;
-    sp48[3] = -func_8001EB64(s0) * 40.0f;
-    sp48[4] = func_8001EAD0(s0) * 40.0f;
+    sp48[3] = -mathCosTbl13(s0) * 40.0f;
+    sp48[4] = mathSinTbl13(s0) * 40.0f;
     }
     }
     }

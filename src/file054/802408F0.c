@@ -43,10 +43,10 @@ extern void gobjSetMidProc(void *, void (*)(void));
 extern s32 gobjCreateChild(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8015105C(s32);
-extern func_802408F0_V D_80164F40;
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 motionModelCreate(s32);
+extern func_802408F0_V gSdataModelDobjDesc;
+extern struct obj165RequestNextRoom_Struct gGameWork;
 extern u8 D_8017AF38[];
 extern u8 D_802467D4[];
 
@@ -55,13 +55,13 @@ extern s32 D_80248804;
 extern s32 D_80248808;
 extern void obj165Main();
 
-#define C(i) (((u8 *) &D_801BBBF0)[i])
+#define C(i) (((u8 *) &gGameWork)[i])
 
 extern const f32 D_80248108__load;
 void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     s32 sp38[4];
 
-    *(func_802408F0_V *) sp38 = D_80164F40;
+    *(func_802408F0_V *) sp38 = gSdataModelDobjDesc;
     sp38[1] = 0x80000C00;
     dobjCreate(arg0, sp38);
     sp38[1] = 0x80000C00;
@@ -79,14 +79,14 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     sp38[1] = 0x80000C00;
     dobjCreate(arg0, sp38);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x4D8, 0);
+    objSetDobjKindModel(arg0, 0, 0x4D8, 0);
     arg1->unk0->unk30->unk24 = arg1->unk0->unk30->unk24 | 0x400;
     arg1->unk0->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unk0->unk30->unk4C = C(0xF32);
     arg1->unk0->unk30->unk4D = C(0xF33);
     arg1->unk0->unk30->unk4E = C(0xF34);
     arg1->unk0->unk30->unk4F = C(0xF35);
-    func_8012C89C(arg0, 1, 0x4D8, 1);
+    objSetDobjKindModel(arg0, 1, 0x4D8, 1);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
     arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unk4->unk30->unk4 = 0.0f;
@@ -96,7 +96,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk4->unk30->unk4D = C(0xF33);
     arg1->unk4->unk30->unk4E = C(0xF34);
     arg1->unk4->unk30->unk4F = C(0xF35);
-    func_8012C89C(arg0, 2, 0x4D8, 2);
+    objSetDobjKindModel(arg0, 2, 0x4D8, 2);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x400;
     arg1->unk8->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unk8->unk30->unk4 = 0.0f;
@@ -106,7 +106,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk8->unk30->unk4D = C(0xF33);
     arg1->unk8->unk30->unk4E = C(0xF34);
     arg1->unk8->unk30->unk4F = C(0xF35);
-    func_8012C89C(arg0, 3, 0x4D8, 4);
+    objSetDobjKindModel(arg0, 3, 0x4D8, 4);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
     arg1->unkC->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unkC->unk30->unk4 = 47.0f;
@@ -117,7 +117,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unkC->unk30->unk4E = C(0xF34);
     arg1->unkC->unk30->unk4F = C(0xF35);
     arg1->unkC->unk22 = 0;
-    func_8012C89C(arg0, 4, 0x4D8, 4);
+    objSetDobjKindModel(arg0, 4, 0x4D8, 4);
     arg1->unk10->unk30->unk24 = arg1->unk10->unk30->unk24 | 0x400;
     arg1->unk10->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unk10->unk30->unk4 = D_80248108__load;
@@ -128,7 +128,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk10->unk30->unk4E = C(0xF34);
     arg1->unk10->unk30->unk4F = C(0xF35);
     arg1->unk10->unk22 = 0;
-    func_8012C89C(arg0, 5, 0x4D8, 3);
+    objSetDobjKindModel(arg0, 5, 0x4D8, 3);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x400;
     arg1->unk14->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unk14->unk30->unk4 = 0.0f;
@@ -138,7 +138,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk14->unk30->unk4D = C(0xF33);
     arg1->unk14->unk30->unk4E = C(0xF34);
     arg1->unk14->unk30->unk4F = C(0xF35);
-    func_8012C89C(arg0, 6, 0x4D8, 3);
+    objSetDobjKindModel(arg0, 6, 0x4D8, 3);
     arg1->unk18->unk30->unk24 = arg1->unk18->unk30->unk24 | 0x400;
     arg1->unk18->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
     arg1->unk18->unk30->unk4 = 0.0f;
@@ -148,8 +148,8 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk18->unk30->unk4D = C(0xF33);
     arg1->unk18->unk30->unk4E = C(0xF34);
     arg1->unk18->unk30->unk4F = C(0xF35);
-    D_80248800 = func_8015105C(0x29);
-    D_80248804 = func_8015105C(0x11B);
+    D_80248800 = motionModelCreate(0x29);
+    D_80248804 = motionModelCreate(0x11B);
     D_80248808 = gobjCreateChild(arg0, D_802467D4);
     gobjSetMidProc(arg0, obj165Main);
 }
@@ -157,11 +157,11 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
 
 #define obj165FadeStartMessage obj165FadeStartMessage__obj165Main
 extern u8 D_802468C4[];
-extern s32 func_801517CC(s32);
-extern s32 func_80151430(void *, u16);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801512CC(void *, f32, f32, f32);
-extern s32 func_8015115C(void *, void *);
+extern s32 motionModelIsValid(s32);
+extern s32 motionModelSetRotY(void *, u16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionModelSetPos(void *, f32, f32, f32);
+extern s32 motionModelPlay(void *, void *);
 extern u8 D_80246810[];
 extern u8 D_80247460[];
 
@@ -176,15 +176,15 @@ typedef struct obj165Main_Arg0 {
     u16 unk3C;
 } obj165Main_Arg0;
 void obj165Main(obj165Main_Arg0 *arg0, s32 arg1) {
-    if (func_801517CC(D_80248800) != 0 && func_801517CC(D_80248804) != 0) {
+    if (motionModelIsValid(D_80248800) != 0 && motionModelIsValid(D_80248804) != 0) {
         f32 z = 0.0f;
-        func_801512CC(D_80248800, z, z, -33.0f);
-        func_80151430(D_80248800, 0);
-        func_8015115C(D_80248800, D_80246810);
-        func_801512CC(D_80248804, z, z, 17.0f);
-        func_80151430(D_80248804, 0x1000);
-        func_8015115C(D_80248804, D_802468C4);
-        func_8011AAF4(D_80247460, 0x2CC, arg0, 0, 1, z, (D_8024810C__load), 2.5f, (D_8024810C__load), z, (D_80248110__load), D_80248114__load, D_80248118__load, z, 35.0f, -1, -1);
+        motionModelSetPos(D_80248800, z, z, -33.0f);
+        motionModelSetRotY(D_80248800, 0);
+        motionModelPlay(D_80248800, D_80246810);
+        motionModelSetPos(D_80248804, z, z, 17.0f);
+        motionModelSetRotY(D_80248804, 0x1000);
+        motionModelPlay(D_80248804, D_802468C4);
+        camera_changeEX(D_80247460, 0x2CC, arg0, 0, 1, z, (D_8024810C__load), 2.5f, (D_8024810C__load), z, (D_80248110__load), D_80248114__load, D_80248118__load, z, 35.0f, -1, -1);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj165FadeStartMessage);
     }
@@ -193,9 +193,9 @@ void obj165Main(obj165Main_Arg0 *arg0, s32 arg1) {
 
 #define obj165Message2 obj165Message2__obj165FadeStartMessage
 
-extern void func_800179B0(void *);
-extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_800208C4(s32);
+extern void msgStart(void *);
+extern void fadeStart(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void sndPlayMusic(s32);
 struct obj165Message2_Struct;
 extern void obj165Message2(struct obj165Message2_Struct *, void *);
 extern u8 D_802469F0[];
@@ -212,11 +212,11 @@ void obj165FadeStartMessage(obj165FadeStartMessage_Struct *arg0, s32 arg1) {
     if (temp == 0x1E) {
         C(0x164) = 0;
         C(0x15D) = 0;
-        func_8001E978(arg0, 0, 0, 0, 0x1E, 0, 2, 0);
-        func_800208C4(0x6A);
+        fadeStart(arg0, 0, 0, 0, 0x1E, 0, 2, 0);
+        sndPlayMusic(0x6A);
     }
     if (temp >= 0x3C) {
-        func_800179B0(D_802469F0);
+        msgStart(D_802469F0);
         gobjSetMidProc(arg0, (void (*)(void)) obj165Message2);
     }
 }
@@ -228,16 +228,16 @@ struct obj165Message2_Struct {
     u8 unk90;
 };
 
-extern s32 func_800178E8(void);
-extern s32 func_8015122C(void *, void *, u16);
+extern s32 msgIsDone(void);
+extern s32 motionModelBlendThenPlay(void *, void *, u16);
 extern void obj165CamLine307();
 extern u8 D_802468D0[];
 extern u8 D_80246A30[];
 
 void obj165Message2(struct obj165Message2_Struct *arg0, void *arg1) {
-    if (func_800178E8() != 0) {
-        func_800179B0(D_80246A30);
-        func_8015122C(D_80248804, D_802468D0, 5);
+    if (msgIsDone() != 0) {
+        msgStart(D_80246A30);
+        motionModelBlendThenPlay(D_80248804, D_802468D0, 5);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj165CamLine307);
     }
@@ -261,7 +261,7 @@ void obj165Message2(struct obj165Message2_Struct *arg0, void *arg1) {
 #define D_8024813C D_8024813C__obj165CamLine307
 #define D_80248140 D_80248140__obj165CamLine307
 #define D_80248144 D_80248144__obj165CamLine307
-#define func_80151790 func_80151790__obj165CamLine307
+#define motionModelIsBusy motionModelIsBusy__obj165CamLine307
 #define obj165CamLine322 obj165CamLine322__obj165CamLine307
 #define obj165CamLine38D obj165CamLine38D__obj165CamLine307
 #define obj165CamLine38D_Struct obj165CamLine38D_Struct__obj165CamLine307
@@ -271,7 +271,7 @@ struct obj165CamLine38D_Struct {
 };
 extern void obj165CamLine38D(struct obj165CamLine38D_Struct *arg0, s32 arg1);
 extern u8 D_802468DC[];
-extern s32 func_80151790(s32);
+extern s32 motionModelIsBusy(s32);
 #undef obj165CamLine38D
 
 extern u8 D_8024749C[];
@@ -293,15 +293,15 @@ extern const f32 D_80248144;
 
 void obj165CamLine307(u8 *arg0, s32 arg1) {
     f32 k;
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0[0x90] = 1;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
     }
     k = D_8024811C;
-    if ((D_8011AAF4(D_8024749C, 0x307, arg0, 0, 2, 4294967296.0f, k, 2.5f, k, D_80248120, D_80248124, D_80248128, D_8024812C, 0.0f, 35.0f, -1, -1) == 0) && (func_800178E8() != 0) && (arg0[0x90] != 0)) {
-        func_8011AAF4(D_802474D8, 0x30C, arg0, 0, 1, 0.0f, D_80248130, D_80248134, D_80248138, 0.0f, D_8024813C, D_80248140, D_80248144, 0.0f, 35.0f, -1, -1);
-        func_800179B0(D_80246A84);
-        func_8015122C(D_80248804, D_802468DC, 5);
+    if ((D_8011AAF4(D_8024749C, 0x307, arg0, 0, 2, 4294967296.0f, k, 2.5f, k, D_80248120, D_80248124, D_80248128, D_8024812C, 0.0f, 35.0f, -1, -1) == 0) && (msgIsDone() != 0) && (arg0[0x90] != 0)) {
+        camera_changeEX(D_802474D8, 0x30C, arg0, 0, 1, 0.0f, D_80248130, D_80248134, D_80248138, 0.0f, D_8024813C, D_80248140, D_80248144, 0.0f, 35.0f, -1, -1);
+        msgStart(D_80246A84);
+        motionModelBlendThenPlay(D_80248804, D_802468DC, 5);
         arg0[0x90] = 0;
         gobjSetMidProc(arg0, obj165CamLine322);
     }
@@ -322,7 +322,7 @@ void obj165CamLine307(u8 *arg0, s32 arg1) {
 #undef D_8024813C
 #undef D_80248140
 #undef D_80248144
-#undef func_80151790
+#undef motionModelIsBusy
 #undef obj165CamLine322
 #undef obj165CamLine38D
 #undef obj165CamLine38D_Struct
@@ -342,10 +342,10 @@ void obj165CamLine307(u8 *arg0, s32 arg1) {
 #define D_80246B28 D_80246B28__obj165CamLine322
 #define D_80247514 D_80247514__obj165CamLine322
 #define D_80247550 D_80247550__obj165CamLine322
-#define func_80151790 func_80151790__obj165CamLine322
+#define motionModelIsBusy motionModelIsBusy__obj165CamLine322
 #define obj165CamLine33F obj165CamLine33F__obj165CamLine322
 extern u8 D_802468E8[];
-extern s32 func_80151790(s32);
+extern s32 motionModelIsBusy(s32);
 
 
 extern u8 D_80246B28[];
@@ -365,15 +365,15 @@ extern void obj165CamLine33F();
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void obj165CamLine322(u8 *arg0, s32 arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0[0x90] = 1;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
     }
     if (D_8011AAF4(D_80247514, 0x322, arg0, 0, 2, D_80248148__load, D_8024814C__load, D_80248150__load, 58.0f, 4294967296.0f, -1.0f, D_80248154__load, D_80248158__load, 0.0f, 35.0f, -1, -1) == 0
-        && func_800178E8() != 0 && arg0[0x90] != 0) {
-        func_8011AAF4(D_80247550, 0x328, arg0, 0, 1, 0.0f, D_8024815C__load, D_80248160__load, D_80248164__load, 0.0f, D_80248168__load, D_8024816C__load, 16.5f, 0.0f, 35.0f, -1, -1);
-        func_800179B0(D_80246B28);
-        func_8015122C(D_80248804, D_802468E8, 5);
+        && msgIsDone() != 0 && arg0[0x90] != 0) {
+        camera_changeEX(D_80247550, 0x328, arg0, 0, 1, 0.0f, D_8024815C__load, D_80248160__load, D_80248164__load, 0.0f, D_80248168__load, D_8024816C__load, 16.5f, 0.0f, 35.0f, -1, -1);
+        msgStart(D_80246B28);
+        motionModelBlendThenPlay(D_80248804, D_802468E8, 5);
         arg0[0x90] = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine33F);
     }
@@ -383,12 +383,12 @@ void obj165CamLine322(u8 *arg0, s32 arg1) {
 #undef D_80246B28
 #undef D_80247514
 #undef D_80247550
-#undef func_80151790
+#undef motionModelIsBusy
 #undef obj165CamLine33F
 
 
 struct obj165CamLine33F_Struct { u8 pad[0x90]; u8 unk90; };
-extern s32 func_80151790(s32);
+extern s32 motionModelIsBusy(s32);
 extern u8 D_8024681C[];
 extern u8 D_802468B8[];
 extern u8 D_80246B98[];
@@ -403,15 +403,15 @@ extern const f32 D_80248178__load_obj165CamLine33F;
 extern const f32 D_8024817C__load_obj165CamLine33F;
 extern const f32 D_80248180__load_obj165CamLine33F;
 void obj165CamLine33F(struct obj165CamLine33F_Struct *arg0, s32 arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
     }
-    if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
-        func_8011AAF4(D_8024758C, 0x33F, arg0, 0, 1, 0.0f, D_80248170__load_obj165CamLine33F, D_80248174__load_obj165CamLine33F, 28.0f, 0.0f, D_80248178__load_obj165CamLine33F, D_8024817C__load_obj165CamLine33F, D_80248180__load_obj165CamLine33F, 0.0f, 35.0f, -1, -1);
-        func_800179B0(D_80246B98);
-        func_8015122C(D_80248804, D_802468B8, 5);
-        func_8015122C(D_80248800, D_8024681C, 0x14);
+    if ((msgIsDone() != 0) && (arg0->unk90 != 0)) {
+        camera_changeEX(D_8024758C, 0x33F, arg0, 0, 1, 0.0f, D_80248170__load_obj165CamLine33F, D_80248174__load_obj165CamLine33F, 28.0f, 0.0f, D_80248178__load_obj165CamLine33F, D_8024817C__load_obj165CamLine33F, D_80248180__load_obj165CamLine33F, 0.0f, 35.0f, -1, -1);
+        msgStart(D_80246B98);
+        motionModelBlendThenPlay(D_80248804, D_802468B8, 5);
+        motionModelBlendThenPlay(D_80248800, D_8024681C, 0x14);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine359);
     }
@@ -459,19 +459,19 @@ extern const f32 D_802481A8__load_obj165CamLine359;
 extern const f32 D_802481AC__load_obj165CamLine359;
 extern const f32 D_802481B0__load_obj165CamLine359;
 void obj165CamLine359(obj165CamLine359_Struct *arg0, s32 arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
     }
-    if (func_80151790(D_80248800) == 0) {
-        func_8015122C(D_80248800, D_80246828, 0xF);
+    if (motionModelIsBusy(D_80248800) == 0) {
+        motionModelBlendThenPlay(D_80248800, D_80246828, 0xF);
     }
     if (D_8011AAF4(D_802475C8, 0x359, arg0, 0, 2, D_80248184__load_obj165CamLine359, D_80248188__load_obj165CamLine359, D_8024818C__load_obj165CamLine359, D_80248190__load_obj165CamLine359, 4294967296.0f, D_80248194__load_obj165CamLine359, D_80248198__load_obj165CamLine359, D_8024819C__load_obj165CamLine359, 0.0f, 35.0f, -1, -1) == 0) {
-        if (func_800178E8() != 0) {
+        if (msgIsDone() != 0) {
             if (arg0->unk90 != 0) {
-                func_8011AAF4(D_80247604, 0x35F, arg0, 0, 1, 0.0f, D_802481A0__load_obj165CamLine359, D_802481A4__load_obj165CamLine359, 10.0f, 0.0f, D_802481A8__load_obj165CamLine359, D_802481AC__load_obj165CamLine359, D_802481B0__load_obj165CamLine359, 0.0f, 35.0f, -1, -1);
-                func_800179B0(D_80246C10);
-                func_8015122C(D_80248804, D_802468D0, 5);
+                camera_changeEX(D_80247604, 0x35F, arg0, 0, 1, 0.0f, D_802481A0__load_obj165CamLine359, D_802481A4__load_obj165CamLine359, 10.0f, 0.0f, D_802481A8__load_obj165CamLine359, D_802481AC__load_obj165CamLine359, D_802481B0__load_obj165CamLine359, 0.0f, 35.0f, -1, -1);
+                msgStart(D_80246C10);
+                motionModelBlendThenPlay(D_80248804, D_802468D0, 5);
                 arg0->unk90 = 0;
                 gobjSetMidProc(arg0, (void (*)(void))obj165CamLine376);
             }
@@ -503,20 +503,20 @@ void obj165CamLine376(struct obj165Message2_Struct *arg0, s32 arg1)
 {
   f32 new_var;
   int new_var3;
-  if (func_80151790(D_80248804) == 0)
+  if (motionModelIsBusy(D_80248804) == 0)
   {
-    func_8015115C(D_80248804, D_802468C4);
+    motionModelPlay(D_80248804, D_802468C4);
     arg0->unk90 = 1;
   }
-  if ((func_800178E8() != (new_var3 = 0)) && (arg0->unk90 != new_var3))
+  if ((msgIsDone() != (new_var3 = 0)) && (arg0->unk90 != new_var3))
   {
     new_var = (D_802481B4__load_obj165CamLine376);
     if (1)
     {
-      func_8011AAF4(D_80247640, 0x376, arg0, new_var3, 1, 0.0f, D_802481B8__load_obj165CamLine376, D_802481BC__load_obj165CamLine376, (D_802481C0__load_obj165CamLine376), 0.0f, new_var, D_802481C4__load_obj165CamLine376, new_var, 0.0f, 35.0f, -1, -1);
-      func_800179B0(D_80246D10);
+      camera_changeEX(D_80247640, 0x376, arg0, new_var3, 1, 0.0f, D_802481B8__load_obj165CamLine376, D_802481BC__load_obj165CamLine376, (D_802481C0__load_obj165CamLine376), 0.0f, new_var, D_802481C4__load_obj165CamLine376, new_var, 0.0f, 35.0f, -1, -1);
+      msgStart(D_80246D10);
     }
-    func_8015122C(D_80248804, D_802468E8, 5);
+    motionModelBlendThenPlay(D_80248804, D_802468E8, 5);
     (*arg0).unk90 = new_var3;
     gobjSetMidProc(arg0, obj165CamLine38D);
   }
@@ -539,13 +539,13 @@ extern const f32 D_802481CC__load_obj165CamLine38D;
 extern const f32 D_802481D0__load_obj165CamLine38D;
 extern const f32 D_802481D4__load_obj165CamLine38D;
 void obj165CamLine38D(struct obj165CamLine38D_Struct *arg0, s32 arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
     }
-    if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
-        func_8011AAF4(D_8024767C, 0x38D, arg0, 0, 1, 0.0f, 10.0f, D_802481C8__load_obj165CamLine38D, (D_802481CC__load_obj165CamLine38D), 0.0f, -1.0f, D_802481D0__load_obj165CamLine38D, (D_802481D4__load_obj165CamLine38D), 0.0f, 35.0f, -1, -1);
-        func_800179B0(D_80246DBC);
+    if ((msgIsDone() != 0) && (arg0->unk90 != 0)) {
+        camera_changeEX(D_8024767C, 0x38D, arg0, 0, 1, 0.0f, 10.0f, D_802481C8__load_obj165CamLine38D, (D_802481CC__load_obj165CamLine38D), 0.0f, -1.0f, D_802481D0__load_obj165CamLine38D, (D_802481D4__load_obj165CamLine38D), 0.0f, 35.0f, -1, -1);
+        msgStart(D_80246DBC);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine39D);
     }
 }
@@ -566,11 +566,11 @@ extern const f32 D_802481DC__load_obj165CamLine39D;
 extern const f32 D_802481E0__load_obj165CamLine39D;
 extern const f32 D_802481E4__load_obj165CamLine39D;
 void obj165CamLine39D(void *arg0, s32 arg1) {
-    if (func_800178E8() != 0) {
-        func_8011AAF4(D_802476B8, 0x39D, arg0, 0, 1, 0.0f, (D_802481D8__load_obj165CamLine39D), 7.5f, D_802481DC__load_obj165CamLine39D, 0.0f, 0.5f, D_802481E0__load_obj165CamLine39D, D_802481E4__load_obj165CamLine39D, 0.0f, 35.0f, -1, -1);
-        func_800179B0(D_80246E10);
-        func_8015122C(D_80248804, D_802468F4, 5);
-        func_801512CC(D_80248804, 1.0f, 0.0f, 17.0f);
+    if (msgIsDone() != 0) {
+        camera_changeEX(D_802476B8, 0x39D, arg0, 0, 1, 0.0f, (D_802481D8__load_obj165CamLine39D), 7.5f, D_802481DC__load_obj165CamLine39D, 0.0f, 0.5f, D_802481E0__load_obj165CamLine39D, D_802481E4__load_obj165CamLine39D, 0.0f, 35.0f, -1, -1);
+        msgStart(D_80246E10);
+        motionModelBlendThenPlay(D_80248804, D_802468F4, 5);
+        motionModelSetPos(D_80248804, 1.0f, 0.0f, 17.0f);
         ((struct obj165CamLine39D_Struct *) arg0)->unk90 = 0;
         gobjSetMidProc(arg0, obj165CamLine3B4);
     }
@@ -598,16 +598,16 @@ extern const f32 D_802481F4__load_obj165CamLine3B4;
 extern const f32 D_802481F8__load_obj165CamLine3B4;
 extern const f32 D_802481FC__load_obj165CamLine3B4;
 void obj165CamLine3B4(u8 *arg0, void *arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0[0x90] = 1;
-        func_8015115C(D_80248804, D_80246900);
+        motionModelPlay(D_80248804, D_80246900);
     }
-    if ((D_8011AAF4(D_802476F4, 0x3B4, arg0, 0, 2, D_802481E8__load_obj165CamLine3B4, (D_802481EC__load_obj165CamLine3B4), D_802481F0__load_obj165CamLine3B4, D_802481F4__load_obj165CamLine3B4, 4294967296.0f, 0.5f, D_802481F8__load_obj165CamLine3B4, D_802481FC__load_obj165CamLine3B4, 0.0f, 35.0f, -1, -1) == 0) && (func_800178E8() != 0) && (arg0[0x90] != 0)) {
+    if ((D_8011AAF4(D_802476F4, 0x3B4, arg0, 0, 2, D_802481E8__load_obj165CamLine3B4, (D_802481EC__load_obj165CamLine3B4), D_802481F0__load_obj165CamLine3B4, D_802481F4__load_obj165CamLine3B4, 4294967296.0f, 0.5f, D_802481F8__load_obj165CamLine3B4, D_802481FC__load_obj165CamLine3B4, 0.0f, 35.0f, -1, -1) == 0) && (msgIsDone() != 0) && (arg0[0x90] != 0)) {
         gobjCollectDobjs((void *)D_80248804);
         humanoidSetHandModels(D_80248804, arg1, 2);
         gobjCollectDobjs(arg0);
-        func_800179B0(D_80246E60);
-        func_8015122C(D_80248804, D_8024690C, 5);
+        msgStart(D_80246E60);
+        motionModelBlendThenPlay(D_80248804, D_8024690C, 5);
         arg0[0x90] = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine3D5);
     }
@@ -634,14 +634,14 @@ extern const f32 D_80248204__load_obj165CamLine3D5;
 extern const f32 D_80248208__load_obj165CamLine3D5;
 extern const f32 D_8024820C__load_obj165CamLine3D5;
 void obj165CamLine3D5(obj165CamLine3D5_Struct *arg0, s32 arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248804, D_80246918);
+        motionModelPlay(D_80248804, D_80246918);
     }
-    if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
-        func_8011AAF4(D_80247730, 0x3D5, arg0, 0, 1, 0.0f, D_80248200__load_obj165CamLine3D5, 18.5f, (D_80248204__load_obj165CamLine3D5), 0.0f, D_80248208__load_obj165CamLine3D5, D_8024820C__load_obj165CamLine3D5, -32.0f, 0.0f, 35.0f, -1, -1);
-        func_800179B0(D_80246F3C);
-        func_8015115C(D_80248800, D_80246834);
+    if ((msgIsDone() != 0) && (arg0->unk90 != 0)) {
+        camera_changeEX(D_80247730, 0x3D5, arg0, 0, 1, 0.0f, D_80248200__load_obj165CamLine3D5, 18.5f, (D_80248204__load_obj165CamLine3D5), 0.0f, D_80248208__load_obj165CamLine3D5, D_8024820C__load_obj165CamLine3D5, -32.0f, 0.0f, 35.0f, -1, -1);
+        msgStart(D_80246F3C);
+        motionModelPlay(D_80248800, D_80246834);
         gobjSetMidProc(arg0, obj165CamLine3E6);
     }
 }
@@ -669,10 +669,10 @@ extern const f32 D_80248218__load_obj165CamLine3E6;
 extern const f32 D_8024821C__load_obj165CamLine3E6;
 extern const f32 D_80248220__load_obj165CamLine3E6;
 void obj165CamLine3E6(struct obj165CamLine3E6_Struct *arg0, s32 arg1) {
-    if (func_800178E8() != 0) {
-        func_8011AAF4(D_8024776C, 0x3E6, arg0, 0, 1, 0.0f, (D_80248210__load_obj165CamLine3E6), D_80248214__load_obj165CamLine3E6, 9.5f, 0.0f, 0.5f, D_80248218__load_obj165CamLine3E6, D_8024821C__load_obj165CamLine3E6, 0.0f, D_80248220__load_obj165CamLine3E6, -1, -1);
-        func_800179B0(D_80247034);
-        func_8015115C(D_80248804, D_80246924);
+    if (msgIsDone() != 0) {
+        camera_changeEX(D_8024776C, 0x3E6, arg0, 0, 1, 0.0f, (D_80248210__load_obj165CamLine3E6), D_80248214__load_obj165CamLine3E6, 9.5f, 0.0f, 0.5f, D_80248218__load_obj165CamLine3E6, D_8024821C__load_obj165CamLine3E6, 0.0f, D_80248220__load_obj165CamLine3E6, -1, -1);
+        msgStart(D_80247034);
+        motionModelPlay(D_80248804, D_80246924);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165WaitMessage);
     }
@@ -686,13 +686,13 @@ extern void obj165CamLine406();
 
 
 void obj165WaitMessage(struct obj165WaitMessage_Struct *arg0, s32 arg1) {
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248804, D_80246918);
+        motionModelPlay(D_80248804, D_80246918);
     }
-    if (func_800178E8() != 0 && arg0->unk90 != 0) {
-        func_801512CC(D_80248800, -2.0f, 0.0f, -33.0f);
-        func_8015122C(D_80248804, D_80246930, 5);
+    if (msgIsDone() != 0 && arg0->unk90 != 0) {
+        motionModelSetPos(D_80248800, -2.0f, 0.0f, -33.0f);
+        motionModelBlendThenPlay(D_80248804, D_80246930, 5);
         gobjSetMidProc(arg0, obj165CamLine406);
     }
 }
@@ -722,7 +722,7 @@ extern const f32 D_80248250__load_obj165CamLine406;
 void obj165CamLine406(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_802477A8, 0x406, arg0, 0, 2, D_80248224__load_obj165CamLine406, 0.0f, D_80248228__load_obj165CamLine406, D_8024822C__load_obj165CamLine406, 4294967296.0f, 0.5f, D_80248230__load_obj165CamLine406, D_80248234__load_obj165CamLine406, D_80248238__load_obj165CamLine406, D_8024823C__load_obj165CamLine406, -1, -1) == 0) {
         D_8011AAF4(D_802477E4, 0x40B, arg0, 0, 1, 0.0f, D_80248240__load_obj165CamLine406, D_80248244__load_obj165CamLine406, -22.5f, 0.0f, (D_80248248__load_obj165CamLine406), D_8024824C__load_obj165CamLine406, (D_80248250__load_obj165CamLine406), 0.0f, 35.0f, -1, -1);
-        func_8015115C(D_80248800, D_80246840);
+        motionModelPlay(D_80248800, D_80246840);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine41E);
     }
 }
@@ -773,13 +773,13 @@ extern u8 D_8024785C[];
 extern u8 D_8024684C[];
 extern u8 D_8024693C[];
 void obj165CamLine41E(void *arg0, s32 arg1) {
-    if (func_80151790(D_80248800) == 0) {
-        func_8015122C(D_80248800, D_8024684C, 0xF);
+    if (motionModelIsBusy(D_80248800) == 0) {
+        motionModelBlendThenPlay(D_80248800, D_8024684C, 0xF);
     }
     if (D_8011AAF4(D_80247820, 0x41E, arg0, 0, 2, (0.07043333f), (-4.9f), (9.7f), -25.8f, 4294967296.0f, -0.7f, 15.8f, -31.8f, 0.0f, 35.0f, -1, -1) == 0) {
-        func_8011AAF4(D_8024785C, 0x423, arg0, 0, 1, 0.0f, -9.1f, 12.2f, 7.2f, 0.0f, 0.4f, 16.0f, 12.2f, 0.0f, 35.0f, -1, -1);
-        func_801512CC(D_80248804, 1.0f, 0.0f, 12.0f);
-        func_8015115C(D_80248804, D_8024693C);
+        camera_changeEX(D_8024785C, 0x423, arg0, 0, 1, 0.0f, -9.1f, 12.2f, 7.2f, 0.0f, 0.4f, 16.0f, 12.2f, 0.0f, 35.0f, -1, -1);
+        motionModelSetPos(D_80248804, 1.0f, 0.0f, 12.0f);
+        motionModelPlay(D_80248804, D_8024693C);
         sndPlay(0x215);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine435);
     }
@@ -822,7 +822,7 @@ extern const f32 D_80248298__load_obj165CamLine435;
 extern const f32 D_8024829C__load_obj165CamLine435;
 void obj165CamLine435(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_80247898, 0x435, arg0, 0, 2, (0.08958332985639572f), ((-5.699999809265137f)), 13.0f, -3.0f, 4294967296.0f, (0.4000000059604645f), 16.0f, (12.199999809265137f), 0.0f, 35.0f, -1, -1) == 0) {
-        func_8011AAF4(D_802478D4, 0x43A, arg0, 0, 1, 0.0f, ((-3.200000047683716f)), (14.300000190734863f), 27.5f, 0.0f, ((-1.2000000476837158f)), 15.0f, (14.100000381469727f), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802478D4, 0x43A, arg0, 0, 1, 0.0f, ((-3.200000047683716f)), (14.300000190734863f), 27.5f, 0.0f, ((-1.2000000476837158f)), 15.0f, (14.100000381469727f), 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, obj165CamLine447);
     }
 }
@@ -842,12 +842,12 @@ void obj165CamLine435(void *arg0, s32 arg1) {
 #define D_802482C4 D_802482C4__obj165CamLine447
 #define D_802482C8 D_802482C8__obj165CamLine447
 #define D_802482CC D_802482CC__obj165CamLine447
-#define func_8011AAF4 func_8011AAF4__obj165CamLine447
+#define camera_changeEX camera_changeEX__obj165CamLine447
 #define obj165CamLine459 obj165CamLine459__obj165CamLine447
 #define ZZC2(a, b) a##b
 #define ZZC(a, b) ZZC2(a, b)
 void obj165CamLine459(void *arg0, s32 arg1);
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_802482A0;
 extern f32 D_802482A4;
 extern f32 D_802482A8;
@@ -864,8 +864,8 @@ extern u8 D_80247910[];
 extern u8 D_8024794C[];
 
 void obj165CamLine447(void *arg0, s32 arg1) {
-    if (func_8011AAF4(D_80247910, 0x447, arg0, 0, 2, (0.05691666528582573f), (-3.200000047683716f), (17.700000762939453f), (27.200000762939453f), 4294967296.0f, (-1.2999999523162842f), (15.699999809265137f), (13.899999618530273f), 0.0f, 35.0f, -1, -1) == 0) {
-        func_8011AAF4(D_8024794C, 0x44C, arg0, 0, 1, 0.0f, (-6.199999809265137f), 16.399999618530273f, (-11.600000381469727f), 0.0f, (-1.2000000476837158f), (17.700000762939453f), -33.0f, 0.0f, 16.399999618530273f, -1, -1);
+    if (camera_changeEX(D_80247910, 0x447, arg0, 0, 2, (0.05691666528582573f), (-3.200000047683716f), (17.700000762939453f), (27.200000762939453f), 4294967296.0f, (-1.2999999523162842f), (15.699999809265137f), (13.899999618530273f), 0.0f, 35.0f, -1, -1) == 0) {
+        camera_changeEX(D_8024794C, 0x44C, arg0, 0, 1, 0.0f, (-6.199999809265137f), 16.399999618530273f, (-11.600000381469727f), 0.0f, (-1.2000000476837158f), (17.700000762939453f), -33.0f, 0.0f, 16.399999618530273f, -1, -1);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine459);
     }
 }
@@ -885,7 +885,7 @@ void obj165CamLine447(void *arg0, s32 arg1) {
 #undef D_802482C4
 #undef D_802482C8
 #undef D_802482CC
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef obj165CamLine459
 
 
@@ -908,7 +908,7 @@ extern const f32 D_802482F8__load_obj165CamLine459;
 extern const f32 D_802482FC__load_obj165CamLine459;
 void obj165CamLine459(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_80247988, 0x459, arg0, 0, 2, (0.0617000013589859f), ((-6.199999809265137f)), 15.5f, ((-11.699999809265137f)), 4294967296.0f, ((-1.100000023841858f)), (16.799999237060547f), ((-33.099998474121094f)), 0.0f, (16.399999618530273f), -1, -1) == 0) {
-        func_8011AAF4(D_802479C4, 0x45E, arg0, 0, 1, 0.0f, -10.5f, (11.300000190734863f), (11.699999809265137f), 0.0f, (1.7999999523162842f), (15.699999809265137f), (12.699999809265137f), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802479C4, 0x45E, arg0, 0, 1, 0.0f, -10.5f, (11.300000190734863f), (11.699999809265137f), 0.0f, (1.7999999523162842f), (15.699999809265137f), (12.699999809265137f), 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, obj165CamLine46B);
     }
 }
@@ -945,7 +945,7 @@ extern f32 D_80248324;
 
 void obj165CamLine46B(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_80247A00, 0x46B, arg0, 0, 2, (0.06366666406393051f), (-9.100000381469727f), (11.800000190734863f), (9.899999618530273f), 4294967296.0f, (1.899999976158142f), (15.800000190734863f), (10.800000190734863f), 0.0f, 35.0f, -1, -1) == 0) {
-        func_8011AAF4(D_80247A3C, 0x470, arg0, 0, 1, 0.0f, (-4.300000190734863f), (3.5999999046325684f), -48.5f, 0.0f, 0.0f, 19.5f, (12.199999809265137f), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80247A3C, 0x470, arg0, 0, 1, 0.0f, (-4.300000190734863f), (3.5999999046325684f), -48.5f, 0.0f, 0.0f, 19.5f, (12.199999809265137f), 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine47D);
     }
 }
@@ -993,7 +993,7 @@ extern void obj165CamLine48F(void *, s32);
 
 void obj165CamLine47D(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_80247A78, 0x47D, arg0, 0, 2, (0.11194444447755814f), -4.0f, 5.5f, (-49.099998474121094f), 4294967296.0f, (0.30000001192092896f), (21.600000381469727f), (11.699999809265137f), 0.0f, 35.0f, -1, -1) == 0) {
-        func_8011AAF4(D_80247AB4, 0x482, arg0, 0, 1, 0.0f, (-7.800000190734863f), 14.0f, (3.4000000953674316f), 0.0f, (3.9000000953674316f), 16.5f, (7.900000095367432f), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80247AB4, 0x482, arg0, 0, 1, 0.0f, (-7.800000190734863f), 14.0f, (3.4000000953674316f), 0.0f, (3.9000000953674316f), 16.5f, (7.900000095367432f), 0.0f, 35.0f, -1, -1);
         gobjSetMidProc(arg0, obj165CamLine48F);
     }
 }
@@ -1015,26 +1015,26 @@ void obj165CamLine47D(void *arg0, s32 arg1) {
 
 #define D_80247AF0 D_80247AF0__obj165CamLine48F
 #define D_80247B2C D_80247B2C__obj165CamLine48F
-#define func_8011AAF4 func_8011AAF4__obj165CamLine48F
+#define camera_changeEX camera_changeEX__obj165CamLine48F
 #define obj165CamLine4A3 obj165CamLine4A3__obj165CamLine48F
 #define obj165CamLine4C9Shake_Struct obj165CamLine4C9Shake_Struct__obj165CamLine48F
 struct obj165CamLine4C9Shake_Struct { u8 pad[0x3C]; u16 unk3C; };
 void obj165CamLine4A3(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1);
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_80247AF0[];
 extern u8 D_80247B2C[];
 
 void obj165CamLine48F(void *arg0, s32 arg1) {
-    if (func_8011AAF4(D_80247AF0, 0x48F, arg0, 0, 2, 0.294f, -6.4f, 14.2f, -1.7f, 4294967296.0f, 3.9f, 16.5f, 4.9f,
+    if (camera_changeEX(D_80247AF0, 0x48F, arg0, 0, 2, 0.294f, -6.4f, 14.2f, -1.7f, 4294967296.0f, 3.9f, 16.5f, 4.9f,
                       0.0f, 35.0f, -1, -1) == 0) {
-        func_8011AAF4(D_80247B2C, 0x494, arg0, 0, 1, 0.0f, -5.3f, 16.4f, -15.7f, 0.0f, -1.2f, 17.5f, -33.1f, 0.0f,
+        camera_changeEX(D_80247B2C, 0x494, arg0, 0, 1, 0.0f, -5.3f, 16.4f, -15.7f, 0.0f, -1.2f, 17.5f, -33.1f, 0.0f,
                       16.4f, -1, -1);
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine4A3);
     }
 }
 #undef D_80247AF0
 #undef D_80247B2C
-#undef func_8011AAF4
+#undef camera_changeEX
 #undef obj165CamLine4A3
 #undef obj165CamLine4C9Shake_Struct
 
@@ -1070,7 +1070,7 @@ extern f32 D_80248394;
 extern f32 D_80248398;
 extern f32 D_8024839C;
 
-#define F80242B8C(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F80242B8C(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine4A3(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) {
     if (D_8011AAF4(D_80247B68, 0x4A3, arg0, 0, 2, (0.03943999856710434f), (-5.199999809265137f), (15.899999618530273f), -16.0f, 4294967296.0f, (-1.2000000476837158f), (16.899999618530273f), (-33.099998474121094f), 0.0f, 35.0f, -1, -1) == 0) {
@@ -1080,7 +1080,7 @@ void obj165CamLine4A3(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) {
         F80242B8C(0x1F4) = (1.100000023841858f);
         F80242B8C(0x1F8) = 16.5f;
         F80242B8C(0x1FC) = 13.0f;
-        func_8011AAF4(D_80247BA4, 0x4AF, arg0, 0, 1, 0.0f, F80242B8C(0x1E8), F80242B8C(0x1EC), F80242B8C(0x1F0), 0.0f, F80242B8C(0x1F4), F80242B8C(0x1F8), F80242B8C(0x1FC), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80247BA4, 0x4AF, arg0, 0, 1, 0.0f, F80242B8C(0x1E8), F80242B8C(0x1EC), F80242B8C(0x1F0), 0.0f, F80242B8C(0x1F4), F80242B8C(0x1F8), F80242B8C(0x1FC), 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine4C9Shake);
     }
@@ -1109,7 +1109,7 @@ extern void sndPlay(s32);
 #define obj165CamLine4F0 obj165CamLine4F0__decl820
 extern u8 obj165CamLine4F0[];
 
-#define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define G(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 struct obj165CamLine4C9Shake_Struct { u8 pad[0x3C]; u16 unk3C; };
 
 void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) {
@@ -1119,7 +1119,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
     v = arg0->unk3C++;
     if (v >= 6) {
         if (v == 6) {
-            func_8015115C(D_80248804, D_80246984);
+            motionModelPlay(D_80248804, D_80246984);
             sndPlay(0x19A);
         }
         if (!(v % 2)) {
@@ -1129,7 +1129,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
         }
         G(0x1EC) = G(0x1EC) + d;
     }
-    func_8011AAF4(D_80247BE0, 0x4C9, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247BE0, 0x4C9, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
     G(0x1E8) = G(0x1E8) + (-0.02500000000000001);
     G(0x1EC) = G(0x1EC) + 0.044444444444444446;
     G(0x1F0) = G(0x1F0) + (-0.052777777777777764);
@@ -1143,7 +1143,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
         G(0x1F4) = (-0.600000024f);
         G(0x1F8) = 16.7999992f;
         G(0x1FC) = -32.5f;
-        func_8011AAF4(D_80247C1C, 0x4DD, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80247C1C, 0x4DD, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165CamLine4F0);
     }
@@ -1159,7 +1159,7 @@ void obj165CamLine4C9Shake(struct obj165CamLine4C9Shake_Struct *arg0, s32 arg1) 
 #define obj165CamLine51A obj165CamLine51A__obj165CamLine4F0
 #define obj165CamLine51A_Struct obj165CamLine51A_Struct__obj165CamLine4F0
 #define obj165CamLine4F0 hz_self_80243018
-#define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define G(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 typedef struct obj165FadeStartMessage_Struct {
     u8 pad[0x3C];
     u16 unk3C;
@@ -1183,7 +1183,7 @@ void obj165CamLine4F0(obj165FadeStartMessage_Struct *arg0, s32 arg1) {
     f32 a;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80247C58, 0x4F0, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247C58, 0x4F0, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
     G(0x1E8) = G(0x1E8) + 0.0911111111111111;
     G(0x1EC) = G(0x1EC) + (-0.039999999999999994);
     G(0x1F0) = G(0x1F0) + 0.037777777777777764;
@@ -1199,9 +1199,9 @@ void obj165CamLine4F0(obj165FadeStartMessage_Struct *arg0, s32 arg1) {
         G(0x1F4) = a;
         G(0x1F8) = 18.1000004f;
         G(0x1FC) = 9.19999981f;
-        func_8011AAF4(D_80247C94, 0x506, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
-        func_8015115C(D_80248804, D_80246978);
-        func_800179B0(D_802470B0);
+        camera_changeEX(D_80247C94, 0x506, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+        motionModelPlay(D_80248804, D_80246978);
+        msgStart(D_802470B0);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine51A);
     }
@@ -1214,7 +1214,7 @@ void obj165CamLine4F0(obj165FadeStartMessage_Struct *arg0, s32 arg1) {
 #undef obj165FadeStartMessage_Struct
 #undef obj165CamLine51A
 #undef obj165CamLine51A_Struct
-#define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define G(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 #define obj165CamLine543 obj165CamLine543__obj165CamLine51A
 
@@ -1229,7 +1229,7 @@ extern u8 D_80247CD0[];
 void obj165CamLine543();
 void obj165CamLine51A(obj165CamLine51A_Struct *arg0, s32 arg1);
 
-#define F802432D4(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F802432D4(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine51A(obj165CamLine51A_Struct *arg0, s32 arg1) {
     s32 t;
@@ -1255,7 +1255,7 @@ void obj165CamLine51A(obj165CamLine51A_Struct *arg0, s32 arg1) {
     if (t >= 0x1000) {
         arg0->unk3C = arg0->unk3C - 0x10;
     }
-    if ((t >= 0x3C) && (func_800178E8() != 0)) {
+    if ((t >= 0x3C) && (msgIsDone() != 0)) {
         arg0->unk3C = 0;
         arg0->unk94 = 0.0f;
         sndPlay(0x19B);
@@ -1281,7 +1281,7 @@ extern u8 D_80247D0C[];
 
 #define obj165CamLine596 obj165CamLine596__decl1005
 extern u8 obj165CamLine596[];
-#define FF(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define FF(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine543(obj165CamLine543_Struct_A0 *arg0, obj165CamLine543_Struct_A1 *arg1) {
     s32 t;
@@ -1290,7 +1290,7 @@ void obj165CamLine543(obj165CamLine543_Struct_A0 *arg0, obj165CamLine543_Struct_
     t = arg0->unk3C++;
     arg1->unk14->unk30->unk8 = arg1->unk14->unk30->unk8 + arg0->unk94;
     arg0->unk94 = (f32) ((f64) arg0->unk94 - 0.0388);
-    func_8011AAF4(D_80247D0C, 0x543, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 58.5f, -1, -1);
+    camera_changeEX(D_80247D0C, 0x543, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 58.5f, -1, -1);
     if (!(t % 2)) {
         v = 0.05;
     } else {
@@ -1332,7 +1332,7 @@ void obj165CamLine543(obj165CamLine543_Struct_A0 *arg0, obj165CamLine543_Struct_
 }
 #undef obj165CamLine596
 
-#define D_801BBBF0 D_801BBBF0__obj165CamLine596
+#define gGameWork gGameWork__obj165CamLine596
 #define D_80246864 D_80246864__obj165CamLine596
 #define D_80247D48 D_80247D48__obj165CamLine596
 #define obj165CamLine5C4 obj165CamLine5C4__obj165CamLine596
@@ -1340,7 +1340,7 @@ void obj165CamLine543(obj165CamLine543_Struct_A0 *arg0, obj165CamLine543_Struct_
 #define obj165CamLine5C4_Struct obj165CamLine5C4_Struct__obj165CamLine596
 #define obj165SpriteOnceSpawn obj165SpriteOnceSpawn__obj165CamLine596
 #define obj165RequestNextRoom_Struct obj165RequestNextRoom_Struct__obj165CamLine596
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 struct obj165RequestNextRoom_Struct {
     u8 pad0[4];
     u16 unk4;
@@ -1350,8 +1350,8 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+extern struct obj165RequestNextRoom_Struct gGameWork;
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 struct obj165CamLine5C4_Arg1 {
     u8 pad[0x14];
     u8 *unk14;
@@ -1418,7 +1418,7 @@ c16:
 c17:
     obj165SpriteOnceSpawn(0.0f, 11.0f, -13.0f, 0.2f);
 done:
-    func_8011AAF4(D_80247D48, 0x596, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 58.5f, 0, (s32) arg0->unkA0);
+    camera_changeEX(D_80247D48, 0x596, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 58.5f, 0, (s32) arg0->unkA0);
     F(0x1E8) = F(0x1E8) + (-0.15833333333333333);
     F(0x1EC) = F(0x1EC) + 0.525;
     F(0x1F0) = F(0x1F0) + 0.8333333333333331;
@@ -1434,8 +1434,8 @@ done:
         F(0x1F4) = (-1.39999998f);
         F(0x1F8) = 9.30000019f;
         F(0x1FC) = (-117.199997f);
-        func_801512CC(D_80248800, 0, 0, -110.0f);
-        func_8015115C(D_80248800, D_80246864);
+        motionModelSetPos(D_80248800, 0, 0, -110.0f);
+        motionModelPlay(D_80248800, D_80246864);
         arg0->unk3C = 0;
         arg0->unk90 = 0;
         arg0->unkA0 = 759.0f;
@@ -1443,7 +1443,7 @@ done:
     }
 }
 #undef F
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80246864
 #undef D_80247D48
 #undef obj165CamLine5C4
@@ -1466,20 +1466,20 @@ struct obj165CamLine5C4_Arg1 {
     u8 pad[0x14];
     u8 *unk14;
 };
-extern s32 func_801511C4(s32, void *, s32);
+extern s32 motionModelBlend(s32, void *, s32);
 extern u8 D_80246870[];
 extern u8 D_80247D84[];
 
 extern void obj165CamLine60E();
-#define F80243A8C(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F80243A8C(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine5C4(struct obj165CamLine5C4_Struct *arg0, struct obj165CamLine5C4_Arg1 *arg1) {
     s32 sp5C;
 
     sp5C = arg0->unk3C++;
-    if (func_80151790(D_80248800) == 0) {
+    if (motionModelIsBusy(D_80248800) == 0) {
         arg0->unk90 = 1;
-        func_801511C4(D_80248800, D_80246870, 10);
+        motionModelBlend(D_80248800, D_80246870, 10);
     }
     D_8011AAF4(D_80247D84, 0x5C4, arg0, 0, 1, 0.0f, F80243A8C(0x1E8), F80243A8C(0x1EC), F80243A8C(0x1F0), 0.0f, F80243A8C(0x1F4), F80243A8C(0x1F8), F80243A8C(0x1FC), 0.0f, 40.0f, 0, (s32) arg0->unkA0);
     F80243A8C(0x1E8) = F80243A8C(0x1E8) + (-0.225);
@@ -1496,7 +1496,7 @@ void obj165CamLine5C4(struct obj165CamLine5C4_Struct *arg0, struct obj165CamLine
         F80243A8C(0x1F4) = (-2.29999995f);
         F80243A8C(0x1F8) = 6.30000019f;
         F80243A8C(0x1FC) = (-135.600006f);
-        func_8015115C(D_80248800, D_80246870);
+        motionModelPlay(D_80248800, D_80246870);
         arg1->unk14[0x22] = 0;
         arg0->unk3C = 0;
         arg0->unk90 = 0;
@@ -1520,17 +1520,17 @@ typedef struct obj165CamLine60E_Struct {
     u8 pad3E[0x90 - 0x3E];
     u8 unk90;
 } obj165CamLine60E_Struct;
-#define F80243CD4(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F80243CD4(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine60E(obj165CamLine60E_Struct *arg0, s32 arg1) {
     s32 sp54;
     s32 m;
-    extern s32 func_80151790();
+    extern s32 motionModelIsBusy();
 
     sp54 = arg0->unk3C++;
-    if (func_80151790(D_80248804, arg0) == 0) {
+    if (motionModelIsBusy(D_80248804, arg0) == 0) {
         arg0->unk90 = 1;
-        func_801511C4(D_80248800, D_8024687C, 10);
+        motionModelBlend(D_80248800, D_8024687C, 10);
     }
     m = sp54 % 16;
     if (m == 0) goto c0;
@@ -1565,7 +1565,7 @@ end:
         F80243CD4(0x1F4) = (-2.4000001f);
         F80243CD4(0x1F8) = 6.80000019f;
         F80243CD4(0x1FC) = (-134.199997f);
-        func_8015115C(D_80248800, D_8024687C);
+        motionModelPlay(D_80248800, D_8024687C);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine632);
     }
@@ -1580,12 +1580,12 @@ extern u8 D_80247DFC[];
 struct obj165CamLine678_Arg0;
 struct obj165CamLine678_Arg1;
 void obj165CamLine678(struct obj165CamLine678_Arg0 *arg0, struct obj165CamLine678_Arg1 *arg1);
-#define F80244014(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F80244014(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 void obj165CamLine632(obj165CamLine632_Struct *arg0, s32 arg1) {
     s32 v;
     f64 k;
     v = arg0->unk3C++;
-    func_8011AAF4(D_80247DFC, 0x632, arg0, 0, 1, 0.0f, F80244014(0x1E8), F80244014(0x1EC), F80244014(0x1F0), 0.0f, F80244014(0x1F4), F80244014(0x1F8), F80244014(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247DFC, 0x632, arg0, 0, 1, 0.0f, F80244014(0x1E8), F80244014(0x1EC), F80244014(0x1F0), 0.0f, F80244014(0x1F4), F80244014(0x1F8), F80244014(0x1FC), 0.0f, 35.0f, -1, -1);
     F80244014(0x1E8) = F80244014(0x1E8) + (-0.060000000000000026);
     F80244014(0x1EC) = F80244014(0x1EC) + (-0.006666666666666665);
     F80244014(0x1F0) = F80244014(0x1F0);
@@ -1621,7 +1621,7 @@ struct obj165CamLine678_Node { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; struct ob
 struct obj165CamLine678_Arg1 { u8 pad0[0x18]; struct obj165CamLine678_Node *unk18; };
 struct obj165CamLine678_Arg0 { u8 pad0[0x3C]; u16 unk3C; u8 pad3E[0x56]; f32 unk94; };
 #undef F
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 void obj165SpriteOnceSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern u8 D_80247E38[];
 
@@ -1660,7 +1660,7 @@ l8:
 l12:
     obj165SpriteOnceSpawn(0.0f, 56.0f, 10.0f, 0.5f);
 done:
-    func_8011AAF4(D_80247E38, 0x678, *pp, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247E38, 0x678, *pp, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     F(0x1E8) = F(0x1E8) + (-0.9422222222222221);
     F(0x1EC) = F(0x1EC) + 0.19555555555555557;
     F(0x1F0) = F(0x1F0) + (-0.6133333333333332);
@@ -1680,9 +1680,9 @@ done:
         F(0x1F4) = 5.9000001f;
         F(0x1F8) = 18.3999996f;
         F(0x1FC) = (-140.600006f);
-        func_801512CC(D_80248800, 8.0f, 0.0f, -138.0f);
-        func_80151430(D_80248800, 0xF49);
-        func_8015115C(D_80248800, D_80246888);
+        motionModelSetPos(D_80248800, 8.0f, 0.0f, -138.0f);
+        motionModelSetRotY(D_80248800, 0xF49);
+        motionModelPlay(D_80248800, D_80246888);
         (*pp)->unk3C = 0;
         gobjSetMidProc(*pp, obj165CamLine69E);
     }
@@ -1706,7 +1706,7 @@ void obj165CamLine69E(struct obj165CamLine678_Arg0 *arg0, s32 arg1) {
     f64 k2;
 
     sp5C = arg0->unk3C++;
-    func_8011AAF4(D_80247E74, 0x69E, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247E74, 0x69E, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     k1 = (-0.023076923076923078);
     k2 = (-0.046153846153846156);
     F(0x1E8) = F(0x1E8) + 0.035384615384615396;
@@ -1716,7 +1716,7 @@ void obj165CamLine69E(struct obj165CamLine678_Arg0 *arg0, s32 arg1) {
     F(0x1F8) = F(0x1F8) + k1;
     F(0x1FC) = F(0x1FC) + k2;
     if (sp5C == 0x1E) {
-        func_8015115C(D_80248800, D_802468A0);
+        motionModelPlay(D_80248800, D_802468A0);
     }
     if (sp5C == 0x41) {
         F(0x1E8) = 17.8999996f;
@@ -1725,8 +1725,8 @@ void obj165CamLine69E(struct obj165CamLine678_Arg0 *arg0, s32 arg1) {
         F(0x1F4) = 7.19999981f;
         F(0x1F8) = 17.5f;
         F(0x1FC) = (-142.199997f);
-        func_800179B0(D_8024712C);
-        func_8015115C(D_80248800, D_80246894);
+        msgStart(D_8024712C);
+        motionModelPlay(D_80248800, D_80246894);
         obj165SpriteLoopSpawn(3.0f, 19.0f, 85.0f, 0.4f);
         obj165SpriteLoopSpawn(-18.0f, 21.0f, 86.0f, 0.4f);
         obj165SpriteLoopSpawn(1.0f, 31.0f, 88.0f, 0.4f);
@@ -1777,28 +1777,28 @@ typedef struct obj165CamLine6DC_Obj {
 } obj165CamLine6DC_Obj;
 
 void obj165SpriteLoopSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-extern s32 func_80130264(void);
+extern s32 gfxIsHiRes(void);
 extern void humanoidSetHandModels(s32, void *, s32);
 extern void obj165CamLine72A();
 extern u8 D_80247EB0[];
 
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine6DC(obj165CamLine6DC_Obj *arg0, obj165CamLine6DC_Args *arg1) {
     s32 cnt;
     f64 d;
-    extern s32 func_800178E8();
+    extern s32 msgIsDone();
 
     cnt = arg0->unk3C;
     arg0->unk3C++;
     if (arg0->unk3C > 0x1000) {
         arg0->unk3C -= 0x100;
     }
-    if (func_80151790(D_80248800) == 0) {
+    if (motionModelIsBusy(D_80248800) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248800, D_80246888);
+        motionModelPlay(D_80248800, D_80246888);
     }
-    func_8011AAF4(D_80247EB0, 0x6DC, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247EB0, 0x6DC, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     if (cnt < 0x1E) {
         F(0x1E8) = F(0x1E8) + (-0.2133333333333333);
         F(0x1EC) = (f64) F(0x1EC);
@@ -1813,16 +1813,16 @@ void obj165CamLine6DC(obj165CamLine6DC_Obj *arg0, obj165CamLine6DC_Args *arg1) {
         d = (-0.05);
     }
     F(0x1EC) = F(0x1EC) + d;
-    if (func_800178E8(cnt) != 0 && arg0->unk90 != 0) {
+    if (msgIsDone(cnt) != 0 && arg0->unk90 != 0) {
         F(0x1E8) = 4.0f;
         F(0x1EC) = (-6.5999999f);
         F(0x1F0) = (-61.4000015f);
         F(0x1F4) = (-1.60000002f);
         F(0x1F8) = 23.7999992f;
         F(0x1FC) = 48.2000008f;
-        func_801512CC(D_80248804, -5.0f, 0.0f, 53.0f);
-        func_8015115C(D_80248804, D_802468C4);
-        if (func_80130264() == 0) {
+        motionModelSetPos(D_80248804, -5.0f, 0.0f, 53.0f);
+        motionModelPlay(D_80248804, D_802468C4);
+        if (gfxIsHiRes() == 0) {
             obj165SpriteLoopSpawn(3.0f, 19.0f, 85.0f, 0.4f);
             obj165SpriteLoopSpawn(-18.0f, 21.0f, 86.0f, 0.4f);
             obj165SpriteLoopSpawn(1.0f, 31.0f, 88.0f, 0.4f);
@@ -1876,7 +1876,7 @@ void obj165CamLine72A(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     f64 d;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80247EEC, 0x72A, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 29.5f, -1, -1);
+    camera_changeEX(D_80247EEC, 0x72A, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 29.5f, -1, -1);
     F(0x1E8) = F(0x1E8) + (-0.006666666666666663);
     F(0x1EC) = F(0x1EC) + 0.04666666666666666;
     F(0x1F0) = F(0x1F0) + 0.16444444444444442;
@@ -1902,8 +1902,8 @@ void obj165CamLine72A(obj165CamLine6DC_Obj *arg0, s32 arg1) {
         F(0x1F4) = (-1.10000002f);
         F(0x1F8) = 13.8999996f;
         F(0x1FC) = 50.7000008f;
-        func_800179B0(D_80247188);
-        func_8015115C(D_80248804, D_802468DC);
+        msgStart(D_80247188);
+        motionModelPlay(D_80248804, D_802468DC);
         arg0->unk90 = 0;
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165CamLine757);
@@ -1922,26 +1922,26 @@ void obj165CamLine757(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     f64 k;
 
     sp5C = arg0->unk3C++;
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015122C(D_80248804, D_802468C4, 0x14);
+        motionModelBlendThenPlay(D_80248804, D_802468C4, 0x14);
     }
-    func_8011AAF4(D_80247F28, 0x757, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 25.5f, -1, -1);
+    camera_changeEX(D_80247F28, 0x757, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 25.5f, -1, -1);
     if (!(sp5C % 2)) {
         k = 0.5;
     } else {
         k = -0.5;
     }
     F(0x1EC) = F(0x1EC) + k;
-    if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
+    if ((msgIsDone() != 0) && (arg0->unk90 != 0)) {
         F(0x1E8) = (-3.79999995f);
         F(0x1EC) = 14.1000004f;
         F(0x1F0) = 41.2000008f;
         F(0x1F4) = (-3.9000001f);
         F(0x1F8) = 16.2000008f;
         F(0x1FC) = 50.0999985f;
-        func_800179B0(D_80247208);
-        func_8015115C(D_80248804, D_802468DC);
+        msgStart(D_80247208);
+        motionModelPlay(D_80248804, D_802468DC);
         arg0->unk90 = 0;
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj165CamLine77C);
@@ -1967,25 +1967,25 @@ void obj165CamLine77C(obj165CamLine77C_Struct *arg0, s32 arg1) {
     f64 d;
 
     sp5C = arg0->unk3C++;
-    if (func_80151790(D_80248804) == 0) {
+    if (motionModelIsBusy(D_80248804) == 0) {
         arg0->unk90 = 1;
-        func_8015122C(D_80248804, D_802468C4, 0x14);
+        motionModelBlendThenPlay(D_80248804, D_802468C4, 0x14);
     }
-    func_8011AAF4(D_80247F64, 0x77C, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 25.5f, -1, -1);
+    camera_changeEX(D_80247F64, 0x77C, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 25.5f, -1, -1);
     if (!(sp5C % 2)) {
         d = 0.5;
     } else {
         d = -0.5;
     }
     FF(0x1EC) = FF(0x1EC) + d;
-    if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
+    if ((msgIsDone() != 0) && (arg0->unk90 != 0)) {
         FF(0x1E8) = 11.5f;
         FF(0x1EC) = 11.8999996f;
         FF(0x1F0) = (-130.100006f);
         FF(0x1F4) = 5.30000019f;
         FF(0x1F8) = 17.6000004f;
         FF(0x1FC) = (-140.699997f);
-        func_800179B0(D_80247244);
+        msgStart(D_80247244);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine799);
     }
@@ -2000,16 +2000,16 @@ extern void obj165CamLine7B7();
 
 void obj165CamLine799(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     arg0->unk3C = arg0->unk3C + 1;
-    func_8011AAF4(D_80247FA0, 0x799, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
-    if (func_800178E8() != 0) {
+    camera_changeEX(D_80247FA0, 0x799, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    if (msgIsDone() != 0) {
         F(0x1E8) = (-13.6000004f);
         F(0x1EC) = 4.5999999f;
         F(0x1F0) = 40.0f;
         F(0x1F4) = (-4.30000019f);
         F(0x1F8) = 15.6999998f;
         F(0x1FC) = 52.5f;
-        func_800179B0(D_802472D4);
-        func_8015115C(D_80248804, D_80246960);
+        msgStart(D_802472D4);
+        motionModelPlay(D_80248804, D_80246960);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj165CamLine7B7);
     }
@@ -2030,7 +2030,7 @@ extern u8 D_8024737C[];
 extern u8 D_80247FDC[];
 extern void obj165CamLine7D2(void *, s32);
 
-#define FL(off) (*(f32 *)((u8 *)&D_801BBBF0 + (off)))
+#define FL(off) (*(f32 *)((u8 *)&gGameWork + (off)))
 
 void obj165CamLine7B7(obj165CamLine7B7_Struct *arg0, s32 arg1) {
     s32 cnt;
@@ -2044,9 +2044,9 @@ void obj165CamLine7B7(obj165CamLine7B7_Struct *arg0, s32 arg1) {
         d = -0.5;
     }
     FL(0x1EC) += d;
-    if (func_800178E8() != 0 && func_80151790(D_80248804) == 0) {
-        func_800179B0(D_8024737C);
-        func_8015115C(D_80248804, D_8024696C);
+    if (msgIsDone() != 0 && motionModelIsBusy(D_80248804) == 0) {
+        msgStart(D_8024737C);
+        motionModelPlay(D_80248804, D_8024696C);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj165CamLine7D2);
     }
@@ -2059,7 +2059,7 @@ void obj165CamLine7B7(obj165CamLine7B7_Struct *arg0, s32 arg1) {
 
 
 
-#define D_801BBBF0 D_801BBBF0__obj165CamLine7D2
+#define gGameWork gGameWork__obj165CamLine7D2
 #define D_80248018 D_80248018__obj165CamLine7D2
 #define D_80248728 D_80248728__obj165CamLine7D2
 #define D_80248730 D_80248730__obj165CamLine7D2
@@ -2081,7 +2081,7 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern struct obj165RequestNextRoom_Struct gGameWork;
 typedef struct obj165CamLine6DC_Obj {
     u8 pad0[0x3C];
     u16 unk3C;
@@ -2119,7 +2119,7 @@ extern f32 D_80248744;
 extern f32 D_80248748;
 extern f32 D_8024874C;
 
-#define CAMERA ((obj165CamLine7D2_StructCamera *)&D_801BBBF0)
+#define CAMERA ((obj165CamLine7D2_StructCamera *)&gGameWork)
 
 void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
     s32 timer;
@@ -2130,7 +2130,7 @@ void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
     if (arg0->unk3C >= 0x1000) {
         arg0->unk3C -= 0x100;
     }
-    func_8011AAF4(D_80248018, 0x7D2, arg0, 0, 1, 0.0f,
+    camera_changeEX(D_80248018, 0x7D2, arg0, 0, 1, 0.0f,
                   CAMERA->unk1E8, CAMERA->unk1EC, CAMERA->unk1F0,
                   0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC,
                   0.0f, 25.5f, -1, -1);
@@ -2148,7 +2148,7 @@ void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
         step = -0.5;
     }
     CAMERA->unk1EC += step;
-    if (func_800178E8() && !func_80151790(D_80248804)) {
+    if (msgIsDone() && !motionModelIsBusy(D_80248804)) {
         CAMERA->unk1E8 = (9.699999809265137f);
         CAMERA->unk1EC = (8.600000381469727f);
         CAMERA->unk1F0 = (-120.19999694824219f);
@@ -2160,7 +2160,7 @@ void obj165CamLine7D2(obj165CamLine7D2_Struct *arg0, s32 arg1) {
     }
 }
 #undef CAMERA
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80248018
 #undef D_80248728
 #undef D_80248730
@@ -2183,7 +2183,7 @@ void obj165CamLine7F6(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     s32 t;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80248054, 0x7F6, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80248054, 0x7F6, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     F(0x1E8) = F(0x1E8) + 0.13333333333333333;
     F(0x1EC) = F(0x1EC) + 0.2800000000000001;
     F(0x1F0) = F(0x1F0) + (-0.7533333333333332);
@@ -2197,7 +2197,7 @@ void obj165CamLine7F6(obj165CamLine6DC_Obj *arg0, s32 arg1) {
         F(0x1F4) = (-1.89999998f);
         F(0x1F8) = 22.7000008f;
         F(0x1FC) = 48.5f;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
         arg0->unk98 = 7395.0f;
         arg0->unk9C = 0.0f;
         arg0->unk3C = 0;
@@ -2207,7 +2207,7 @@ void obj165CamLine7F6(obj165CamLine6DC_Obj *arg0, s32 arg1) {
 }
 
 
-#define D_801BBBF0 D_801BBBF0__obj165CamLine83C
+#define gGameWork gGameWork__obj165CamLine83C
 #define D_80248090 D_80248090__obj165CamLine83C
 #define obj165CamLine6DC_Args obj165CamLine6DC_Args__obj165CamLine83C
 #define obj165CamLine6DC_Inner obj165CamLine6DC_Inner__obj165CamLine83C
@@ -2216,7 +2216,7 @@ void obj165CamLine7F6(obj165CamLine6DC_Obj *arg0, s32 arg1) {
 #define obj165FadeChangeRoom obj165FadeChangeRoom__obj165CamLine83C
 #define obj165SpriteOnceSpawn obj165SpriteOnceSpawn__obj165CamLine83C
 #define obj165RequestNextRoom_Struct obj165RequestNextRoom_Struct__obj165CamLine83C
-#define CAMERA ((obj165CamLine7D2_StructCamera *)&D_801BBBF0)
+#define CAMERA ((obj165CamLine7D2_StructCamera *)&gGameWork)
 struct obj165RequestNextRoom_Struct {
     u8 pad0[4];
     u16 unk4;
@@ -2226,7 +2226,7 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern struct obj165RequestNextRoom_Struct gGameWork;
 typedef struct obj165CamLine7D2_StructCamera {
     u8 pad[0x1E8];
     f32 unk1E8;
@@ -2236,7 +2236,7 @@ typedef struct obj165CamLine7D2_StructCamera {
     f32 unk1F8;
     f32 unk1FC;
 } obj165CamLine7D2_StructCamera;
-#define CAMERA ((obj165CamLine7D2_StructCamera *)&D_801BBBF0)
+#define CAMERA ((obj165CamLine7D2_StructCamera *)&gGameWork)
 typedef struct obj165CamLine6DC_Inner {
     u8 pad0[4];
     f32 unk4;
@@ -2298,7 +2298,7 @@ void obj165CamLine83C(struct obj165CamLine83C_Obj *arg0, obj165CamLine6DC_Args *
             break;
         }
     }
-    func_8011AAF4(&D_80248090, 0x83C, arg0, 0, 1, 0.0f, CAMERA->unk1E8, CAMERA->unk1EC, CAMERA->unk1F0, 0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC, 0.0f, 29.5f, -1, -1);
+    camera_changeEX(&D_80248090, 0x83C, arg0, 0, 1, 0.0f, CAMERA->unk1E8, CAMERA->unk1EC, CAMERA->unk1F0, 0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC, 0.0f, 29.5f, -1, -1);
     CAMERA->unk1E8 = (f32)((f64) CAMERA->unk1E8 + -0.018333333333333333);
     CAMERA->unk1EC = (f32)((f64) CAMERA->unk1EC + 0.1);
     CAMERA->unk1F0 = (f32)((f64) CAMERA->unk1F0 + 0.35833333333333334);
@@ -2314,13 +2314,13 @@ void obj165CamLine83C(struct obj165CamLine83C_Obj *arg0, obj165CamLine6DC_Args *
         CAMERA->unk1F4 = 5.9f;
         CAMERA->unk1F8 = 18.4f;
         CAMERA->unk1FC = -140.6f;
-        func_8015115C(D_80248800, D_802468A0);
+        motionModelPlay(D_80248800, D_802468A0);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165FadeChangeRoom);
     }
 }
 #undef CAMERA
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80248090
 #undef obj165CamLine6DC_Args
 #undef obj165CamLine6DC_Inner
@@ -2349,7 +2349,7 @@ void obj165FadeChangeRoom(u8 *arg0, u8 *arg1) {
         P(arg1, 4)[1] = P(arg1, 4)[1] + 0.7666666666666667;
         P(arg1, 8)[1] = P(arg1, 8)[1] + (-0.7666666666666667);
     }
-    func_8011AAF4(D_802480CC, 0x872, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_802480CC, 0x872, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     F(0x1E8) = F(0x1E8) + (-0.17833333333333334);
     F(0x1EC) = F(0x1EC) + 0.09666666666666668;
     F(0x1F0) = F(0x1F0) + (-0.08666666666666671);
@@ -2357,7 +2357,7 @@ void obj165FadeChangeRoom(u8 *arg0, u8 *arg1) {
     F(0x1F8) = F(0x1F8) + (-0.008333333333333333);
     F(0x1FC) = F(0x1FC) + (-0.009999999999999905);
     if (t == 0x24) {
-        func_8001E978(arg0, 0, 0, 0, 0x18, 0, 1, 0);
+        fadeStart(arg0, 0, 0, 0, 0x18, 0, 1, 0);
     }
     if (t >= 0x5A) {
         obj165RequestNextRoom();
@@ -2388,7 +2388,7 @@ typedef struct obj165SkipWaitStart_Arg0 {
 void obj165SkipWaitStart(obj165SkipWaitStart_Arg0 *arg0, s32 arg1) {
     if (roomIsTransitionActive() == 0) {
         if (D_80089474[2] & 0x1000) {
-            func_8001E978(arg0, 0, 0, 0, 0x18, 0, 1, 0);
+            fadeStart(arg0, 0, 0, 0, 0x18, 0, 1, 0);
             sndPlay(0xA);
             arg0->unk3C = 0;
             gobjSetMidProc(arg0, obj165SkipFade);
@@ -2453,7 +2453,7 @@ typedef struct obj165SpriteOnceInit_Struct {
     f32 unk9C;
 } obj165SpriteOnceInit_Struct;
 
-extern void func_8012D918(void *, u16, s32, u8, u8);
+extern void dobjSetSegFromKind(void *, u16, s32, u8, u8);
 extern u8 D_80246990[];
 #define obj165SpriteOnceMain obj165SpriteOnceMain__decl1964
 extern u8 obj165SpriteOnceMain[];
@@ -2461,12 +2461,12 @@ extern u8 obj165SpriteOnceMain[];
 void obj165SpriteOnceInit(obj165SpriteOnceInit_Struct *arg0, obj165SpriteOnceInit_StructN **arg1) {
     func_802408F0_V sp28;
 
-    sp28 = D_80164F40;
+    sp28 = gSdataModelDobjDesc;
     sp28.w[1] = 0x80000600;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D918(arg0, 0x2DD, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    dobjSetSegFromKind(arg0, 0x2DD, 0, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80246990 | 0x40000000;
     (*arg1)->unk30->unk18 = arg0->unk9C;
@@ -2504,7 +2504,7 @@ void obj165SpriteOnceMain(obj165SpriteOnceMain_Struct *arg0, s32 arg1) {
     }
     v = D_802473C4[t / 2];
     if (v >= 0) {
-        func_8012D918(arg0, 0x2DD, v, 0, 0);
+        dobjSetSegFromKind(arg0, 0x2DD, v, 0, 0);
     } else {
         gobjDestroy(arg0);
     }
@@ -2541,12 +2541,12 @@ void obj165SpriteLoopMain(void *arg0, s32 arg1);
 
 void obj165SpriteLoopInit(struct obj165SpriteLoopInit_StructO *arg0, struct obj165SpriteLoopInit_StructN **arg1) {
     s32 l[4];
-    *(func_802408F0_V *)l = D_80164F40;
+    *(func_802408F0_V *)l = gSdataModelDobjDesc;
     l[1] =0x80000600;
     dobjCreate(arg0, l);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D918(arg0, 0x2DD, 0x14, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    dobjSetSegFromKind(arg0, 0x2DD, 0x14, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80246990 | 0x40000000;
     (*arg1)->unk30->unk18 = arg0->unk9C;
@@ -2581,7 +2581,7 @@ void obj165SpriteLoopMain(void *arg0, s32 arg1) {
 
     s = arg0;
     temp_v1 = s->unk3C++;
-    func_8012D918(arg0, 0x2DD, D_802473F0[temp_v1 % 8], 0, 0);
+    dobjSetSegFromKind(arg0, 0x2DD, D_802473F0[temp_v1 % 8], 0, 0);
 }
 
 
@@ -2601,14 +2601,14 @@ struct obj165SpriteOnceSpawn_Obj {
     f32 unk9C;
 };
 
-void *func_8012C4D0(s32, struct obj165SpriteOnceSpawn_Struct, s32); /* extern */
+void *objCreate(s32, struct obj165SpriteOnceSpawn_Struct, s32); /* extern */
 extern s32 D_801BBC2C;
 extern struct obj165SpriteOnceSpawn_Struct D_802467E8;
 
 void obj165SpriteOnceSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     struct obj165SpriteOnceSpawn_Obj *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_802467E8, 4);
+    temp_v0 = objCreate(D_801BBC2C, D_802467E8, 4);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = arg0;
         temp_v0->unk94 = arg1;
@@ -2631,7 +2631,7 @@ extern struct obj165SpriteOnceSpawn_Struct D_802467FC;
 void obj165SpriteLoopSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     struct obj165SpriteLoopSpawn_Obj *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_802467FC, 4);
+    temp_v0 = objCreate(D_801BBC2C, D_802467FC, 4);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = arg0;
         temp_v0->unk94 = arg1;
@@ -2651,9 +2651,9 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A7;
 };
 
-extern s32 func_8012FE50();
+extern s32 roomRequestChange();
 
-#define D_801BBBF0 D_801BBBF0__obj165RequestNextRoom
+#define gGameWork gGameWork__obj165RequestNextRoom
 #define obj165RequestNextRoom_Struct obj165RequestNextRoom_Struct__obj165RequestNextRoom
 
 struct obj165RequestNextRoom_Struct {
@@ -2665,21 +2665,21 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern struct obj165RequestNextRoom_Struct gGameWork;
 
 void obj165RequestNextRoom(void) {
 
-    if (D_801BBBF0.unk34D == 0) {
-        D_801BBBF0.unk3A6 = 0xF;
-        D_801BBBF0.unk3A7 = 2;
-        D_801BBBF0.unk4 = 0x4B;
-        func_8012FE50(0xF, D_801BBBF0.unk4, 1, 6, 2);
+    if (gGameWork.unk34D == 0) {
+        gGameWork.unk3A6 = 0xF;
+        gGameWork.unk3A7 = 2;
+        gGameWork.unk4 = 0x4B;
+        roomRequestChange(0xF, gGameWork.unk4, 1, 6, 2);
         return;
     }
-    D_801BBBF0.unk4 = 0xC2;
-    func_8012FE50(0xF, D_801BBBF0.unk4, 1, 6, 0);
+    gGameWork.unk4 = 0xC2;
+    roomRequestChange(0xF, gGameWork.unk4, 1, 6, 0);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef obj165RequestNextRoom_Struct
 
 

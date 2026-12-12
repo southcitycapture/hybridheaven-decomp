@@ -26,7 +26,7 @@ void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
     s32 confirm;
     u8 index;
     vsPanelMain_StructInput *input;
-    extern void func_8001B204();
+    extern void msgPrintf();
     extern void gobjSetMidProc();
 
     index = arg0->unk90;
@@ -71,24 +71,24 @@ void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
         color = 0x78;
     }
     if (D_801CD0C8[index] > 0) {
-        func_8001B204((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF30C, color, D_801CD0C8[index]);
+        msgPrintf((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF30C, color, D_801CD0C8[index]);
     } else {
-        func_8001B204((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF314, color, D_801CD0C8[index]);
+        msgPrintf((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF314, color, D_801CD0C8[index]);
     }
     vsPanelColorEntries(arg0);
     if (changed) {
         vsPanelColorModeRows((u8 *)arg0);
         if (D_801CFDB8[arg0->unk90] != 0) {
-            func_80020744(0x104);
+            sndPlay2(0x104);
             gobjSetMidProc(arg0, vsPanelConfirmed);
             return;
         }
-        func_80020744(0x300);
+        sndPlay2(0x300);
         return;
     }
     if ((D_801CFDA6[arg0->unk90] == 4) && (pressed & 0x8000)) {
         D_801CD0CC = 1;
-        func_80020744(0x104);
+        sndPlay2(0x104);
         arg0->unk3C = 0x14;
         sndPlay(7);
         gobjSetMidProc(arg0, vsSelectLeave);

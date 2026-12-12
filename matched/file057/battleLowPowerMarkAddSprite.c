@@ -19,5 +19,5 @@ void battleLowPowerMarkAddSprite(void *arg0, s16 arg1, s16 arg2, s8 *arg3) {
     s.unk1C = ((struct battleDownMarkAddSprite_Struct0 *)D_80172574)->unk4[0x10];
     s.unk2E = s.unk2C = 0;
     ((struct battleDownMarkAddSprite_Struct2 *)&gSpriteDobjDesc)->unkC = &s.unk0;
-    func_80146088(arg0, &gSpriteDobjDesc, (s32)arg3);
+    dobjCreateCount(arg0, &gSpriteDobjDesc, (s32)arg3);
 }

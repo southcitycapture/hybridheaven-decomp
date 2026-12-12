@@ -1,14 +1,14 @@
 #include "common.h"
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void D_800058DC(void *, void *);
-typedef struct func_801C659C_Struct16 {
+typedef struct obj170Init_Struct16 {
     s32 unk0;
     s32 unk4;
     s16 unk8;
     s16 unkA;
     s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
+} obj170Init_Struct16;
+extern obj170Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_801CD0D0;
 extern void *D_801CFD78[];
 extern u8 *D_801CFD90[];
@@ -16,14 +16,14 @@ extern void *D_801CFDA0;
 extern void gobjDestroy(void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
-extern void func_8001B204(s32, s32, s32, void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void msgPrintf(s32, s32, s32, void *);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void dobjSetRGBA(void *, s32, s32, s32, s32);
 extern void dobjSetRGBA2(void *, s32, s32, s32, s32);
-typedef struct func_801C659C_Ret {
+typedef struct obj170Init_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_801C659C_Ret;
+} obj170Init_Ret;
 void vsStageSelectMain(void *arg0, s32 arg1);
 
 
@@ -55,13 +55,13 @@ extern const u8 D_801CF2E4[];
 extern f32 D_801CF39C;
 
 void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
-    func_801C659C_Struct16 spA0;
+    obj170Init_Struct16 spA0;
     u8 i;
     u8 temp_s4;
     u8 k;
 #define temp_fs0 0.2f
 
-    spA0 = D_80164F40;
+    spA0 = gSdataModelDobjDesc;
     for (i = 0; i <= 1; i++) {
         k = i;
         if (D_801CFD78[(u32)k] == 0) {
@@ -69,7 +69,7 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
         }
         gobjDestroy(D_801CFD78[(u32)k]);
     }
-    func_8001B204(0, 0x7D0, 0x7C, D_801CF2E4);
+    msgPrintf(0, 0x7D0, 0x7C, D_801CF2E4);
     dobjCreateSprite2Tex(arg0, 0x2004, 0x80, 0x8D, 0x20, 0x20, 0x20, 0x20, 0, 0, 0, 0x229, 0xD, 0x229, 0xE);
     D_801CFDA0 = arg1[gobjCollectDobjs(arg0) - 1];
     ((vsStageSelectInit_Struct *)D_801CFDA0)->unk30->unk34 = 2.0f;
@@ -79,7 +79,7 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
         spA0.unk8 = 0x10;
         dobjCreate(arg0, &spA0);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, temp_s4 + i, 0x229, 3);
+        objSetDobjKindModel(arg0, temp_s4 + i, 0x229, 3);
 #define p (&arg1[temp_s4 + i])
         (*p)->unk30->unk24 |= 0x300;
         (*p)->unk30->unk30 = (s32)D_801CCE00 | 0x40000000;
@@ -95,7 +95,7 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
         dobjSetRGBA2(*p, 0xFF, 0x20, 0x20, 0xFF);
     }
     D_801CFD90[0] = (u8 *)arg1[temp_s4];
-    ((func_801C659C_Ret *)arg0)->unk90 = 1 - D_801CD0D0;
+    ((obj170Init_Ret *)arg0)->unk90 = 1 - D_801CD0D0;
     D_800058DC((void *)arg0, vsStageSelectMain);
 }
 #undef p

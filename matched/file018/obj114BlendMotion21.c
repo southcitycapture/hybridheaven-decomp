@@ -23,7 +23,7 @@ typedef struct obj114BlendMotion21_StructT {
     u8 pad7A[0x16];
     s16 unk90;
 } obj114BlendMotion21_StructT;
-extern void *func_8012C4D0(void *, obj114BlendMotion21_Struct5, s32);
+extern void *objCreate(void *, obj114BlendMotion21_Struct5, s32);
 extern obj114BlendMotion21_Struct5 D_80258EA4;
 extern f32 D_8025C5D0;
 extern f32 D_8025C70C;
@@ -43,10 +43,10 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
 
     sp38 = ((obj114BlendMotion21_StructObj *)arg0)->unk5C;
     D_8025C708 = 1;
-    if (obj114FightUpdate(arg0) == 0 && func_8012CE9C(arg1, sp38, D_80258F3C, 10) == 0) {
-        func_80010550(arg1, sp38);
+    if (obj114FightUpdate(arg0) == 0 && objMotionStep(arg1, sp38, D_80258F3C, 10) == 0) {
+        motionPlay(arg1, sp38);
         n = ((obj114BlendMotion21_StructObj *)arg0)->unk24->unk2C;
-        ang = (((obj114BlendMotion21_StructObj *)arg0)->unk24->unk2C->unk12 -func_8001EF38(D_8025C70C - n->unk4, D_8025C714 - n->unkC)) & 0x1FFF & 0xFFFF;
+        ang = (((obj114BlendMotion21_StructObj *)arg0)->unk24->unk2C->unk12 -mathAtan2Tbl13(D_8025C70C - n->unk4, D_8025C714 - n->unkC)) & 0x1FFF & 0xFFFF;
         if (ang < 0x280 || (ang >= 0x1D81 && ang < 0x1FFF)) {
             ((obj114BlendMotion21_StructT *)sp38)->unk78 = 1;
             dx = D_8025C70C - D_801BBCD0->unk2C->unk4;
@@ -57,7 +57,7 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
                     e++;
                 }
                 if (i != 8) {
-                    t = func_8012C4D0(arg0, D_80258EA4, 3);
+                    t = objCreate(arg0, D_80258EA4, 3);
                     if (t != NULL) {
                         t->unk90 = i;
                         e->unk4 = D_8025C70C;
@@ -71,6 +71,6 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
                 }
             }
         }
-        func_8012A94C(arg0, 0x80);
+        objTurnToPlayer(arg0, 0x80);
     }
 }

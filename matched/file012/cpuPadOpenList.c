@@ -16,7 +16,7 @@ struct cpuPadOpenList_Struct {
     u8 pad38[0xA];
     u8 unk42;
 };
-extern void func_8022696C();
+extern void battleCmdOpenHook();
 extern u8 battleCmdTopMenu[];
 extern u8 cpuPadPickMenu[];
 
@@ -27,7 +27,7 @@ void cpuPadOpenList(struct cpuPadOpenList_Struct *arg0, s32 arg1) {
     u8 *c = &arg0->unk42;
 
     if (s->unk1C !=(void *)battleCmdTopMenu) {
-        func_8022696C();
+        battleCmdOpenHook();
         return;
     }
     *c += 1;

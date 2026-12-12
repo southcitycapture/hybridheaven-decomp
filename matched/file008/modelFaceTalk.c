@@ -1,8 +1,8 @@
 #include "common.h"
 extern u16 D_8017D1D4[];
-extern u8 D_801BBBF0[];
-extern void func_8012D844(void *, u16, u16);
-extern void func_8012D894(void *, u16, u16);
+extern u8 gGameWork[];
+extern void objSetSeg9FromKind(void *, u16, u16);
+extern void objSetSeg10FromKind(void *, u16, u16);
 struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
 struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
 struct modelIsSpeaker_In { u8 pad[0xE]; u16 unkE; };
@@ -24,7 +24,7 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
 
     inner = ((struct modelFaceIdle_Struct *)arg0)->unk5C;
     id = inner->unkE;
-    switch (((modelFaceTalk_G *)D_801BBBF0)->unk350) {
+    switch (((modelFaceTalk_G *)gGameWork)->unk350) {
     case 0x10:
         result = 4;
         break;
@@ -43,7 +43,7 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
         result = 2;
         break;
     }
-    if ((((modelFaceTalk_G *)D_801BBBF0)->unk34E == 0) ||
+    if ((((modelFaceTalk_G *)gGameWork)->unk34E == 0) ||
         (modelIsSpeaker((struct modelIsSpeaker_Obj *)arg0) == 0)) {
         result = 2;
         inner->unkA0 = 1;
@@ -53,12 +53,12 @@ s32 modelFaceTalk(void *arg0, u16 *arg1)
         inner->unkA0 = 3;
     }
     if ((id == 0x141) || (id == 0x142)) {
-        func_8012D894(arg0, D_8017D1D4[0], D_8017D1D4[result]);
+        objSetSeg10FromKind(arg0, D_8017D1D4[0], D_8017D1D4[result]);
     } else {
         if ((arg1[1] & 0xFF) == 0) {
             return result;
         }
-        func_8012D844(arg0, arg1[0], arg1[result]);
+        objSetSeg9FromKind(arg0, arg1[0], arg1[result]);
     }
     return result;
 }

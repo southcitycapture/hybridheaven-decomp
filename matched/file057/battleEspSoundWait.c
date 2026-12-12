@@ -35,7 +35,7 @@ void battleEspSoundWait(arg0, arg1) struct battleEspSoundWait_Obj *arg0; s32 arg
         sndPlay(0x5C3);
         battleEspSoundPosition(arg0->unkC);
         gobjCollectDobjs(arg0->unkC);
-        battleEspGlowCreate(arg0->unkC, D_8008DA88);
+        battleEspGlowCreate(arg0->unkC, gProcDobjs);
         gobjCollectDobjs(arg0);
         gobjSetMidProc(arg0, battleEspSoundMain);
     }

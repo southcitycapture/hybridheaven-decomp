@@ -15,9 +15,9 @@ typedef struct demo27Sprite1139Init_Struct5 {
 extern demo27Sprite1139Init_Struct5 *D_801BBCD8;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+extern void kindGetSegAddr(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 typedef struct demo27Sprite1139Init_Struct {
     u8 pad0[0x90];
     f32 unk90;
@@ -85,14 +85,14 @@ void demo27Sprite1141Init(demo27Sprite1139Init_Struct *arg0, demo27Sprite1139Ini
     (*arg1)->unk30->unk28 = D_801D9B60;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
-    func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x475, 0);
+    kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x475, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
     v.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
     v.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-    (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(v.x * v.x + v.z * v.z)) & 0x1FFF;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(v.x, v.z) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20(v.x * v.x + v.z * v.z)) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(v.x, v.z) + 0x1000) & 0x1FFF;
     (*arg1)->unk30->unk18 = arg0->unk9C;
     (*arg1)->unk30->unk1C = arg0->unkA0;
     (*arg1)->unk30->unk20 = arg0->unkA4;

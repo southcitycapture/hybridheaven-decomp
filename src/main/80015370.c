@@ -253,10 +253,10 @@ typedef struct picDecode16_Arg {
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16_83aff683
 #define picIsWritten picIsWritten__picDecode16_83aff683
 #define picScratchAlloc picScratchAlloc__picDecode16_83aff683
-#define func_80017014 func_80017014__picDecode16_83aff683
+#define resGetFile resGetFile__picDecode16_83aff683
 #define resSetFile resSetFile__picDecode16_83aff683
 #define heapFree heapFree__picDecode16_83aff683
-unsigned short func_80017014(int arg0);
+unsigned short resGetFile(int arg0);
 int resSetFile(int arg0, unsigned short arg1);
 extern s32 D_8008DFB4;
 typedef struct picDecodeSkips_Struct {
@@ -320,7 +320,7 @@ s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
 #undef picDecodeSkips_Struct
 #undef picIsWritten
 #undef picScratchAlloc
-#undef func_80017014
+#undef resGetFile
 #undef resSetFile
 #undef heapFree
 #define D_8008DFB4 D_8008DFB4__picDecode16
@@ -935,7 +935,7 @@ s32 picReadColor(void *arg0) {
 #undef picCacheNew
 #undef picCacheGet
 
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 typedef struct picCacheNew_StructEntry {
     s16 value;
     s16 unk2;
@@ -1347,9 +1347,9 @@ void resClearTable(void) {
 }
 #undef resSetAddr
 
-#define func_80016EAC func_80016EAC__resAllocTop
+#define resPush resPush__resAllocTop
 
-extern s32 func_80016EAC(s32, s32);
+extern s32 resPush(s32, s32);
 extern s32 heapMallocTop(s32);
 extern void osInvalICache(s32, s32);
 extern void osInvalDCache(s32, s32);
@@ -1363,18 +1363,18 @@ s32 resAllocTop(s32 arg0) {
     }
     temp_v0 = heapMallocTop(arg0);
     D_801BBC10 = temp_v0;
-    func_80016EAC(0xFFFE, temp_v0);
+    resPush(0xFFFE, temp_v0);
     osInvalDCache(temp_v0, arg0);
     osInvalICache(temp_v0, arg0);
     return temp_v0;
 }
-#undef func_80016EAC
+#undef resPush
 
 
 extern s32 resCount(void);
 extern s32 resSetAddr(s32, s32);
 extern s32 resGetAddr(s32);
-s32 func_80016EAC(arg0, arg1)
+s32 resPush(arg0, arg1)
 u16 arg0;
 s32 arg1;
 {
@@ -1384,7 +1384,7 @@ s32 arg1;
     if (v >= 0xFF) {
         return 1;
     }
-    resSetFile(v + 1, func_80017014(v));
+    resSetFile(v + 1, resGetFile(v));
     resSetAddr(v + 1, resGetAddr(v));
     resSetFile(v, arg0);
     resSetAddr(v, arg1);
@@ -1404,14 +1404,14 @@ s32 resRegister(u16 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-#define func_80017014 func_80017014__resCount
+#define resGetFile resGetFile__resCount
 
-s32 func_80017014(s32);
+s32 resGetFile(s32);
 
 /* GGA: resCount */
-#undef func_80017014
-#define func_80017014 func_80017014__resCount_b96855ec
-extern u16 func_80017014(s32 arg0);
+#undef resGetFile
+#define resGetFile resGetFile__resCount_b96855ec
+extern u16 resGetFile(s32 arg0);
 
 /* GGA: resCount */
 s32 resCount(void)
@@ -1421,7 +1421,7 @@ s32 resCount(void)
   u32 bad;
   i = 0;
   bad = 0xFFFF;
-  ret = func_80017014(0);
+  ret = resGetFile(0);
   if (ret != 0)
   {
     while (1)
@@ -1435,7 +1435,7 @@ s32 resCount(void)
       {
         return 0xFF;
       }
-      ret = func_80017014(i);
+      ret = resGetFile(i);
       if ((ret == 0) || (i == 0x100))
       {
         break;
@@ -1444,14 +1444,14 @@ s32 resCount(void)
   }
   return i;
 }
-#undef func_80017014
-#define func_80017014 func_80017014__resCount
-#undef func_80017014
+#undef resGetFile
+#define resGetFile resGetFile__resCount
+#undef resGetFile
 
 
 extern u8 D_8008DFC0[];
 
-u16 func_80017014(s32 arg0) {
+u16 resGetFile(s32 arg0) {
     if (arg0 >= 0x100) {
         return 0xFFFF;
     }
@@ -1473,9 +1473,9 @@ s32 resGetAddr(s32 arg0) {
     return D_8008DFC4[arg0].value;
 }
 
-#define func_80017014 func_80017014__resFindFile
+#define resGetFile resGetFile__resFindFile
 
-volatile unsigned char func_80017014(s32);
+volatile unsigned char resGetFile(s32);
 
 /* GGA: resFindFile */
 s32 resFindFile(u16 arg0)
@@ -1483,7 +1483,7 @@ s32 resFindFile(u16 arg0)
   s32 i;
   for (i = 0; i != 0x100; i++)
   {
-    if (func_80017014(i) == arg0)
+    if (resGetFile(i) == arg0)
     {
       return i;
     }
@@ -1491,7 +1491,7 @@ s32 resFindFile(u16 arg0)
 
   return -1;
 }
-#undef func_80017014
+#undef resGetFile
 
 #define resGetAddr resGetAddr__resFree
 #define resFindFile resFindFile__resFree
@@ -1581,10 +1581,10 @@ s32 resFreeList(s32 *arg0) {
 #undef resFree
 #define resFree resFree__merge_frozen
 #define resCount resCount__resFreeAllBut
-#define func_80017014 func_80017014__resFreeAllBut
+#define resGetFile resGetFile__resFreeAllBut
 #define resFree resFree__resFreeAllBut
 s32 resCount();                                /* extern */
-u16 func_80017014(s32 arg0);
+u16 resGetFile(s32 arg0);
 s32 resFree(s32);                             /* extern */
 
 
@@ -1598,7 +1598,7 @@ s32 resFreeAllBut(u16 arg0) {
     var_s1 = 0;
 loop_1:
     if (resCount() >= var_s0) {
-        temp_v0 = func_80017014(var_s0);
+        temp_v0 = resGetFile(var_s0);
         if (temp_v0 != 0) {
             if (temp_v0 != arg0) {
                 var_s1 = resFree(temp_v0 & 0xFFFF);
@@ -1611,7 +1611,7 @@ loop_1:
     return var_s1;
 }
 #undef resCount
-#undef func_80017014
+#undef resGetFile
 #undef resFree
 #define resFree resFree__merge_frozen
 #define resInList resInList__resFreeNotInList
@@ -1630,7 +1630,7 @@ s32 resFreeNotInList(s32 arg0) {
     var_s2 = 0;
 loop_1:
     if (resCount() >= var_s1) {
-        temp_v0 = func_80017014(var_s1);
+        temp_v0 = resGetFile(var_s1);
         temp_s0 = temp_v0;
         if (temp_v0 != 0) {
             if (resInList(temp_s0, arg0) == -1) {
@@ -1707,7 +1707,7 @@ s32 resRemove(s32 arg0) {
         return -1;
     }
     for (i = arg0; i <= v; i++) {
-        resSetFile(i, func_80017014(i + 1));
+        resSetFile(i, resGetFile(i + 1));
         resSetAddr(i, resGetAddr(i + 1));
     }
     return 0;
@@ -1750,9 +1750,9 @@ extern s16 D_8008E9C0[];
 
 #undef D_8008E7C0
 #define D_8008E7C0 D_8008E7C0__resRefRegister_8e3a5150
-#define func_80017014 func_80017014__resRefRegister_8e3a5150
+#define resGetFile resGetFile__resRefRegister_8e3a5150
 #define resSetFile resSetFile__resRefRegister_8e3a5150
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 extern s16 D_8008E7C0[];
 
@@ -1768,7 +1768,7 @@ s32 resRefRegister(u16 arg0, s32 arg1)
   return 1;
 }
 #undef D_8008E7C0
-#undef func_80017014
+#undef resGetFile
 #undef resSetFile
 #define D_8008E7C0 D_8008E7C0__resRefRegister
 #undef D_8008E7C0
@@ -1877,11 +1877,11 @@ s32 resRefRelease(u16 arg0) {
     return 0;
 }
 
-#define resCount resCount__func_800177BC
+#define resCount resCount__resPrintTable
 
 s32 resCount();                                /* extern */
 
-void func_800177BC(void) {
+void resPrintTable(void) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -1937,7 +1937,7 @@ void msgLoadLayoutPreset(u16 arg0) {
 
 extern s32 D_8008EE78;
 
-s32 func_800178E8(void) {
+s32 msgIsDone(void) {
     return D_8008EE78 == 0;
 }
 
@@ -1957,44 +1957,44 @@ u8 msgIsWaitingKeyB(void) {
 extern s8 D_8008EE83;
 
 
-u8 func_80017910(void) {
+u8 msgKeyPressed(void) {
     return D_8008EE83;
 }
 
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
-s32 func_8001791C(void) {
-    if (*(u16 *)(D_801BBBF0 + 0x354) == *(u16 *)(D_801BBBF0 + 0x352)) {
+s32 msgChoiceMatches(void) {
+    if (*(u16 *)(gGameWork + 0x354) == *(u16 *)(gGameWork + 0x352)) {
         return 1;
     }
     return 0;
 }
 
-#define func_80017990 func_80017990__msgStartIfIdleArg
-void func_80017990(s32 arg0);
+#define msgStartIfIdle msgStartIfIdle__msgStartIfIdleArg
+void msgStartIfIdle(s32 arg0);
 
 extern s32 D_80044118;
 
 void msgStartIfIdleArg(s32 arg0, s32 arg1) {
     D_80044118 = arg1;
-    func_80017990(arg0);
+    msgStartIfIdle(arg0);
 }
-#undef func_80017990
+#undef msgStartIfIdle
 
-#define func_800179B0 func_800179B0__msgStartArg
-void func_800179B0(s32 arg0);
+#define msgStart msgStart__msgStartArg
+void msgStart(s32 arg0);
 
 
 void msgStartArg(s32 arg0, s32 arg1) {
     D_80044118 = arg1;
-    func_800179B0(arg0);
+    msgStart(arg0);
 }
-#undef func_800179B0
+#undef msgStart
 
 
 
-void func_80017990(s32 arg0) {
+void msgStartIfIdle(s32 arg0) {
     if (D_8008EE78 == 0) {
         D_8008EE78 = arg0;
     }
@@ -2041,7 +2041,7 @@ const u8 D_8004C964[0x31C] =
     "\000\000\000";
 /* end readonly objects */
 
-/* Readonly diagnostics, formerly _ro_func_800179B0.s. */
+/* Readonly diagnostics, formerly _ro_msgStart.s. */
 const u8 D_8004CC80[0x10] =
     "sx sy sf wa fa\000";
 
@@ -2051,8 +2051,8 @@ extern u16 D_8008EBCC;
 extern s16 D_8008EBEC;
 extern u8 D_8008EE81;
 
-extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32);
-extern s32 func_8001B204(s32, s32, s32, void *, ...);
+extern void winSet(s32, void *, s32, s32, s32, s32, s32);
+extern s32 msgPrintf(s32, s32, s32, void *, ...);
 extern s16 D_8008EBE4;
 extern s16 D_8008EBE8;
 extern s16 D_8008EBEA;
@@ -2070,14 +2070,14 @@ extern s8 D_8008EE80;
 extern const u8 D_8004CC80[];
 extern const u8 D_8004CC90[];
 
-void func_800179B0(s32 arg0) {
+void msgStart(s32 arg0) {
     s32 var_s0;
 
     for (var_s0 = 0; var_s0 < 7; var_s0++) {
-        func_8001A804(var_s0 & 0xFF, D_8004CC80, 0, 0, 0, 0, 0);
+        winSet(var_s0 & 0xFF, D_8004CC80, 0, 0, 0, 0, 0);
     }
     for (var_s0 = 0; var_s0 != 0x1C; var_s0++) {
-        func_8001B204(var_s0 & 0xFF, 0, 0, D_8004CC90);
+        msgPrintf(var_s0 & 0xFF, 0, 0, D_8004CC90);
     }
     D_8008EE78 = arg0;
     D_8008EE7C = 0;
@@ -2110,24 +2110,24 @@ void func_800179B0(s32 arg0) {
     D_8008EBEC = 0;
     D_8008EBEE = 2;
     D_8008EBF0 = 0;
-    *(s16 *)&D_801BBBF0[0x34E] = 0;
-    *(s16 *)&D_801BBBF0[0x350] = 0;
+    *(s16 *)&gGameWork[0x34E] = 0;
+    *(s16 *)&gGameWork[0x350] = 0;
 }
 
-#define func_800179B0 func_800179B0__msgInit
+#define msgStart msgStart__msgInit
 
-extern void func_800179B0(s32 arg0);
+extern void msgStart(s32 arg0);
 extern void gobjSetMidProc(void *, s32);
 extern void msgMain();
 
 void msgInit(s32 arg0, s32 arg1) {
-    func_800179B0(0);
+    msgStart(0);
     gobjSetMidProc(arg0, msgMain);
 }
-#undef func_800179B0
+#undef msgStart
 
 /* Readonly objects, formerly D_8004CC90.s. */
-/* an empty string func_800179B0 prints */
+/* an empty string msgStart prints */
 const u8 D_8004CC90[0x4] = "";
 /* end readonly objects */
 
@@ -2707,9 +2707,9 @@ void msgPakOp(u32 arg0) {
 #undef msgLoadLayoutPreset
 
 #define D_800440A4 D_800440A4__msgVarOp
-#define func_80017014 func_80017014__msgVarOp
+#define resGetFile resGetFile__msgVarOp
 #define resSetFile resSetFile__msgVarOp
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 extern u16 *D_800440A4[];
 
@@ -2745,7 +2745,7 @@ void msgVarOp(u32 arg0) {
     }
 }
 #undef D_800440A4
-#undef func_80017014
+#undef resGetFile
 #undef resSetFile
 
 
@@ -3278,13 +3278,13 @@ void msgNewPage(s32 arg0, s32 arg1) {
 #define D_80044204 D_80044204__msgScrollStart
 #define D_8004420C D_8004420C__msgScrollStart
 #define D_8008EC18 D_8008EC18__msgScrollStart
-#define func_80017014 func_80017014__msgScrollStart
+#define resGetFile resGetFile__msgScrollStart
 #define resSetFile resSetFile__msgScrollStart
 #define msgParseTextWord_Struct msgParseTextWord_Struct__msgScrollStart
 #define msgShowAllText msgShowAllText__msgScrollStart
 #define msgIsTextAnimating msgIsTextAnimating__msgScrollStart
 #define msgScrollWait msgScrollWait__msgScrollStart
-unsigned short func_80017014(int arg0);            /* identical to context.h:323 */
+unsigned short resGetFile(int arg0);            /* identical to context.h:323 */
 int resSetFile(int arg0, unsigned short arg1);  /* identical to context.h:378 */
 typedef struct msgParseTextWord_Struct {
     s16 unk0;
@@ -3365,7 +3365,7 @@ void msgScrollStart(s32 arg0, s32 arg1) {
 #undef D_80044204
 #undef D_8004420C
 #undef D_8008EC18
-#undef func_80017014
+#undef resGetFile
 #undef resSetFile
 #undef msgParseTextWord_Struct
 #undef msgShowAllText
@@ -3517,10 +3517,10 @@ typedef struct msgWinOpen_Struct {
     u8 pad18[0xE];
 } msgWinOpen_Struct;
 #define E ((msgWinOpen_Struct *)&D_8008EC18[D_8008EBC2])
-#define SET_PARAMS func_8001A804
+#define SET_PARAMS winSet
 
 void msgWinOpen(s32 arg0, s32 arg1) {
-extern void func_8001A804();
+extern void winSet();
     u8 wr, wg, wb, fr, fg, fb;
     if ((s32)D_8008EBC2 < 8) {
         msgBeginLine(D_8008EE81);
@@ -3611,7 +3611,7 @@ typedef struct msgWinFadeIn_Struct {
 } msgWinFadeIn_Struct;
 
 void msgWinFadeIn(s32 arg0, s32 arg1) {
-    extern void func_8001A804();
+    extern void winSet();
     s16 temp_t1;
     s16 temp_v1_2;
     s32 temp_a0;
@@ -3633,11 +3633,11 @@ void msgWinFadeIn(s32 arg0, s32 arg1) {
         temp_v0->unk1E = temp_v0->unk1E + (temp_a0 / 10);
         temp_t1 = temp_v0->unk1C;
         if ((temp_t1 >= temp_v1) || (temp_v1_2 = temp_v0->unk1E, temp_v1_2 >= temp_a0)) {
-            func_8001A804(index & 0xFF, "wa fa", temp_a2, temp_a3);
+            winSet(index & 0xFF, "wa fa", temp_a2, temp_a3);
             gobjSetMidProc(arg0, msgMain);
             return;
         }
-        func_8001A804(index & 0xFF, "wa fa", temp_t1 >> 4, temp_v1_2 >> 4);
+        winSet(index & 0xFF, "wa fa", temp_t1 >> 4, temp_v1_2 >> 4);
         return;
     case 1:
         gobjSetMidProc(arg0, msgMain);
@@ -3700,17 +3700,17 @@ void msgWinFadeOut(s32 arg0, s32 arg1) {
             p->unk20 = 0;
             p->unk22 = 0;
             p->unk24 = 0;
-            func_8001A804(i & 0xFF, "sx sy sf wa fa", 0, 0, 0, 0, 0);
+            winSet(i & 0xFF, "sx sy sf wa fa", 0, 0, 0, 0, 0);
             gobjSetMidProc(arg0, msgMain);
             return;
         }
         {
-            extern void func_8001A804();
-            func_8001A804(i & 0xFF, "wa fa", a >> 4, b >> 4);
+            extern void winSet();
+            winSet(i & 0xFF, "wa fa", a >> 4, b >> 4);
         }
         return;
     case 1:
-        func_8001A804(D_8008EBC3, "sx sy sf wa fa", 0, 0, 0, 0, 0);
+        winSet(D_8008EBC3, "sx sy sf wa fa", 0, 0, 0, 0, 0);
         gobjSetMidProc(arg0, msgMain);
         return;
     }
@@ -3739,10 +3739,10 @@ void msgChoiceStart(s32 arg0, s32 arg1) {
     }
 }
 
-#define func_80017014 func_80017014__msgChoiceMain
+#define resGetFile resGetFile__msgChoiceMain
 #define resSetFile resSetFile__msgChoiceMain
 #ifndef LP
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 #endif
 
@@ -3810,7 +3810,7 @@ void msgChoiceMain(s32 arg0, s32 arg1) {
 #undef CH
 #undef PG
 #undef FL
-#undef func_80017014
+#undef resGetFile
 #undef resSetFile
 
 

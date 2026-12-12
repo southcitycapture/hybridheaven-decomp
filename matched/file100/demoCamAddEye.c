@@ -17,15 +17,15 @@ struct demoCamAddEye_Glob {
     struct demoCamAddEye_Outer *unkE8;
 };
 
-extern struct demoCamAddEye_Glob D_801BBBF0;
+extern struct demoCamAddEye_Glob gGameWork;
 
 void demoCamAddEye(f32 arg0, f32 arg1, f32 arg2) {
     struct demoCamAddEye_Inner *temp_v0;
 
-    temp_v0 = D_801BBBF0.unkE8->unk2C;
+    temp_v0 = gGameWork.unkE8->unk2C;
     temp_v0->unk30 = temp_v0->unk30 + arg0;
-    temp_v0 = D_801BBBF0.unkE8->unk2C;
+    temp_v0 = gGameWork.unkE8->unk2C;
     temp_v0->unk34 = temp_v0->unk34 + arg1;
-    temp_v0 = D_801BBBF0.unkE8->unk2C;
+    temp_v0 = gGameWork.unkE8->unk2C;
     temp_v0->unk38 = temp_v0->unk38 + arg2;
 }

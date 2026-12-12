@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct doorStartPassCamera_Struct_Cam {
     u8 pad0[0x30];
     f32 unk30;
@@ -39,7 +39,7 @@ typedef struct doorStartPassCamera_Struct_G {
     f32 unk344;
     f32 unk348;
 } doorStartPassCamera_Struct_G;
-#define GF ((doorStartPassCamera_Struct_G *)D_801BBBF0)
+#define GF ((doorStartPassCamera_Struct_G *)gGameWork)
 typedef struct doorFrontCamMain_Struct {
     u8 pad0[0x1E8];
     f32 unk1E8;
@@ -58,7 +58,7 @@ typedef struct doorFrontCamMain_Struct {
     f32 unk344;
     f32 unk348;
 } doorFrontCamMain_Struct;
-#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)gGameWork)
 typedef struct doorStartOpen_Struct_Pos {
     u8 pad[6];
     s16 x, y, z;
@@ -148,7 +148,7 @@ typedef struct obj013Init_Struct_Obj {
 } obj013Init_Struct_Obj;
 extern void (*gDoorSetupProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
 extern void gobjDestroy(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 
 extern const u8 D_80190548[];
@@ -163,7 +163,7 @@ void doorPassCamMain(s32 arg0, s32 arg1) {
         GF->unk1E8 = GF->unk334;
         GF->unk1EC = GF->unk338;
         GF->unk1F0 = GF->unk33C;
-        func_8011AAF4(D_80190580, 0x8B8, arg0, 2, 1,
+        camera_changeEX(D_80190580, 0x8B8, arg0, 2, 1,
             0.0f, GF->unk334, GF->unk338, GF->unk33C,
             0.0f, GF->unk340, GF->unk344, GF->unk348,
             0.0f, 35.0f, -1, -1);

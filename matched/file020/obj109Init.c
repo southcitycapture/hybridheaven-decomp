@@ -9,18 +9,18 @@ typedef union obj122Init_Union_Quad {
     s64 align;
     obj122Init_Struct_Quad w;
 } obj122Init_Union_Quad;
-extern obj122Init_Union_Quad D_80164F40;
+extern obj122Init_Union_Quad gSdataModelDobjDesc;
 #define POS(f) ((f32)arg0->unk38->f / 10.0)
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern void func_8001F74C(s32);
-extern s32 func_80126CC0(void *, void *);
-extern u8 func_80126EAC[];
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern void gobjSetPausable(s32);
+extern s32 objStructStart(void *, void *);
+extern u8 objCommonDestruct[];
 extern s16 randInt(s32);
-extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void objSetDobjKindModel(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void obj104PlayerAct6(void *arg0, s32 arg1);
 typedef struct obj109Main_Struct_Obj {
     u8 pad0[0x6];
@@ -66,7 +66,7 @@ typedef struct obj109Init_Struct_Outer {
     u8 pad0[0x30];
     obj109Init_Struct_Inner *unk30;
 } obj109Init_Struct_Outer;
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 extern u8 D_802442D8[];
 
 #define CAM(i) arg1[i]->unk30
@@ -81,17 +81,17 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
     f32 v;
     f32 m;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        func_8001F74C((s32)arg0);
-        sp88 = D_80164F40;
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        gobjSetPausable((s32)arg0);
+        sp88 = gSdataModelDobjDesc;
         sp88.w.unk4 = 0x80000300;
         for (i = 0; i < 0xE; i++) {
             dobjCreate((s32)arg0, &sp88);
         }
         gobjCollectDobjs((s32)arg0);
         for (i = 0; i < 0xE; i++) {
-            func_8012C89C(arg0, i, 0x4B2, 0);
-            func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, i);
+            objSetDobjKindModel(arg0, i, 0x4B2, 0);
+            objTexAnimStart(arg0, 0x4B2, 1, 1.0f, 1, i);
             CAM(i)->unk24 = 0x80300;
             CAM(i)->unk30 = (u32)D_802442D8 | 0x40000000;
             CAM(i)->unk48 = 0xFF;
@@ -116,9 +116,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
                 GETR;
-                CAM(i)->unk4 = func_8001EAD0(ARG1) * 10.0f + POS(unk6);
+                CAM(i)->unk4 = mathSinTbl13(ARG1) * 10.0f + POS(unk6);
                 CAM(i)->unk8 = POS(unk8) + 8.0;
-                CAM(i)->unkC = func_8001EB64(r) * 10.0f + POS(unkA);
+                CAM(i)->unkC = mathCosTbl13(r) * 10.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
                 v = randInt(0x32) / 1000.0 + 0.1;
@@ -126,9 +126,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
                 GETR;
-                CAM(i)->unk4 = func_8001EAD0(ARG1) * 15.0f + POS(unk6);
+                CAM(i)->unk4 = mathSinTbl13(ARG1) * 15.0f + POS(unk6);
                 CAM(i)->unk8 = POS(unk8) + 3.0;
-                CAM(i)->unkC = func_8001EB64(r) * 15.0f + POS(unkA);
+                CAM(i)->unkC = mathCosTbl13(r) * 15.0f + POS(unkA);
             }
             arg0->unk3C = 0;
             arg0->unk90 = 14.0f;
@@ -146,9 +146,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
                 GETR;
-                CAM(i)->unk4 = func_8001EAD0(ARG1) * 7.0f + POS(unk6);
+                CAM(i)->unk4 = mathSinTbl13(ARG1) * 7.0f + POS(unk6);
                 CAM(i)->unk8 = POS(unk8) + 4.0;
-                CAM(i)->unkC = func_8001EB64(r) * 7.0f + POS(unkA);
+                CAM(i)->unkC = mathCosTbl13(r) * 7.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
                 v = randInt(0x1E) / 1000.0 + 0.06;
@@ -156,9 +156,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
                 GETR;
-                CAM(i)->unk4 = func_8001EAD0(ARG1) * 12.0f + POS(unk6);
+                CAM(i)->unk4 = mathSinTbl13(ARG1) * 12.0f + POS(unk6);
                 CAM(i)->unk8 = POS(unk8) + 1.5;
-                CAM(i)->unkC = func_8001EB64(r) * 12.0f + POS(unkA);
+                CAM(i)->unkC = mathCosTbl13(r) * 12.0f + POS(unkA);
             }
             arg0->unk3C = 0;
             arg0->unk90 = 10.0f;
@@ -176,9 +176,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
                 GETR;
-                CAM(i)->unk4 = func_8001EAD0(ARG1) * 6.0f + POS(unk6);
+                CAM(i)->unk4 = mathSinTbl13(ARG1) * 6.0f + POS(unk6);
                 CAM(i)->unk8 = POS(unk8);
-                CAM(i)->unkC = func_8001EB64(r) * 6.0f + POS(unkA);
+                CAM(i)->unkC = mathCosTbl13(r) * 6.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
                 v = randInt(0x14) / 1000.0 + 0.03;
@@ -188,9 +188,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 r = randInt(0x2000);
                 m = randInt(0x3C) / 10.0 + 10.0;
                 t = r;
-                CAM(i)->unk4 = func_8001EAD0(t) * m + POS(unk6);
+                CAM(i)->unk4 = mathSinTbl13(t) * m + POS(unk6);
                 CAM(i)->unk8 = POS(unk8);
-                CAM(i)->unkC = func_8001EB64(t) * m + POS(unkA);
+                CAM(i)->unkC = mathCosTbl13(t) * m + POS(unkA);
             }
             arg0->unk3C = 0;
             arg0->unk90 = 8.0f;

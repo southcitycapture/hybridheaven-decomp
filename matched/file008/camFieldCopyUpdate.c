@@ -23,8 +23,8 @@ typedef struct {
     camFieldCopyUpdate_StructC *arr[1];
 } camFieldCopyUpdate_StructG;
 
-extern u8 D_801BBBF0[];
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
+extern u8 gGameWork[];
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
 
 void camFieldCopyUpdate(s32 arg0, s32 arg1) {
     camFieldCopyUpdate_StructB *d = G.arr[camBitIndex(0x40)]->p;

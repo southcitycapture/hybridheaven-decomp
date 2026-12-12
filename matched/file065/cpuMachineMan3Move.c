@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -21,11 +21,11 @@ struct cpuMachineMan3Move_StructE {
 };
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
 extern s32 battleAngleToOpponent(void *, void *, s16);
-extern s32 func_80228D90();
-extern void func_80228FD0(void *, void *, s32);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways(void *, void *, s32);
 
 void cpuMachineMan3Move(struct cpuMachineMan3Move_StructP *arg0, s32 arg1) {
     s16 a0;
@@ -39,32 +39,32 @@ void cpuMachineMan3Move(struct cpuMachineMan3Move_StructP *arg0, s32 arg1) {
     f64 d;
     u16 t;
 
-    a2 = (s16)(0x2800 - ((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk232) & 0x1FFF;
+    a2 = (s16)(0x2800 - ((struct cpuMachineMan3Move_StructG *)gGameWork)->unk232) & 0x1FFF;
     attack_angle = a2;
-    if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
+    if (((struct cpuMachineMan3Move_StructG *)gGameWork)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
         sp24 = (void *)D_801BBC8C;
     } else {
         sp24 = (void *)D_801BBCAC;
     }
-    if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
+    if (((struct cpuMachineMan3Move_StructG *)gGameWork)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
         a1 = (void *)D_801BC03C;
     } else {
         a1 = (void *)D_801BC3D8;
     }
-    if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
+    if (((struct cpuMachineMan3Move_StructG *)gGameWork)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
         v1 = (void *)D_801BC3D8;
     } else {
         v1 = (void *)D_801BC03C;
     }
     if (a1->f9 == 0) return;
     if (a1->f3 == 1) return;
-    if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk1031 >= 7 && ((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk1031 != 0xF) {
+    if (((struct cpuMachineMan3Move_StructG *)gGameWork)->unk1031 >= 7 && ((struct cpuMachineMan3Move_StructG *)gGameWork)->unk1031 != 0xF) {
         arg0->unk95 = 0;
         arg0->unk92 = 0;
     }
-    if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk1031 != 5) return;
+    if (((struct cpuMachineMan3Move_StructG *)gGameWork)->unk1031 != 5) return;
     if ((a1->f13 & 7) != 0) return;
-    d = ((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unkB90;
+    d = ((struct cpuMachineMan3Move_StructG *)gGameWork)->unkB90;
     if ((d < 15.0 || arg0->unk95 == 1) && arg0->unk98 == 0) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
@@ -82,14 +82,14 @@ void cpuMachineMan3Move(struct cpuMachineMan3Move_StructP *arg0, s32 arg1) {
         }
         if (arg0->unk92 == 1) {
             if (a1->unk6 >= 0x64) {
-                if (func_80228D90(arg0, a1, attack_angle) != 0) {
+                if (battleCpuFacingOpponent(arg0, a1, attack_angle) != 0) {
                     a1->f22 = 0;
                     sp24->unk4 = 0x8000;
                     arg0->unk98 = 0x1E;
                     return;
                 }
             }
-            func_80228FD0(arg0, sp24, 4);
+            battleCpuStickSideways(arg0, sp24, 4);
         }
         return;
     }
@@ -113,6 +113,6 @@ void cpuMachineMan3Move(struct cpuMachineMan3Move_StructP *arg0, s32 arg1) {
     if (arg0->unk98 != 0) arg0->unk98 = arg0->unk98 - 1;
     sp24->unk2 = 0x2000;
     heading = a0;
-    sp24->unk6 = -func_8001EB64(a0) * 40.0f;
-    sp24->unk8 = func_8001EAD0(heading) * 40.0f;
+    sp24->unk6 = -mathCosTbl13(a0) * 40.0f;
+    sp24->unk8 = mathSinTbl13(heading) * 40.0f;
 }

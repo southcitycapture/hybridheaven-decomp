@@ -21,14 +21,14 @@ void pauseOptionsDrawText(void *arg) {
         if (s1 == arg0->unk96) v = 0xFF; else v = 0x6E;
         p = gPauseOptionTexts[s4];
         y = s1 * 0x14 + 0x46;
-        func_8001B204(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
+        msgPrintf(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
         if (s1 == arg0->unk96) {
             v = D_8038A950[s4];
             if (v == 2) s6 = 0xFF;
             if (v == 1) s5 = 0xFF;
         }
-        func_8001B204(s0++ & 0xFF, 0x49C, y, D_80389A14, s5, 0, p[1]);
-        func_8001B204(s0++ & 0xFF, 0x4E2, y, D_80389A1C, s6, 0, p[2]);
+        msgPrintf(s0++ & 0xFF, 0x49C, y, D_80389A14, s5, 0, p[1]);
+        msgPrintf(s0++ & 0xFF, 0x4E2, y, D_80389A1C, s6, 0, p[2]);
         s1 = ++s4;
     } while (s4 < 6);
 }

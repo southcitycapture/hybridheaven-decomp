@@ -25,7 +25,7 @@ struct battleActionBannerFlash_Arg;
 void battleActionBannerFlash(struct battleActionBannerFlash_Arg *arg0, s32 arg1);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-#define GT ((struct battleActionBannerHold_G *)&D_8008DA88)
+#define GT ((struct battleActionBannerHold_G *)&gProcDobjs)
 
 void battleActionBannerHold(struct battleActionBannerHold_Arg *arg0, s32 arg1) {
     s32 x;
@@ -39,12 +39,12 @@ void battleActionBannerHold(struct battleActionBannerHold_Arg *arg0, s32 arg1) {
     if (arg1 != 0 && arg0->unkA0 != 0) {
         x = (arg0->unkB0 << 4) - 0x101;
         v = ABS(x);
-        func_8001B204(arg0->unkA9, (s16)(GT->unk0->unk30->unk0 + 0x468), (s16)(GT->unk0->unk30->unk2 - arg0->unk9A + 3), "%a%m%s", v, arg0->unk98, D_8037D320(arg0, arg1, arg1));
+        msgPrintf(arg0->unkA9, (s16)(GT->unk0->unk30->unk0 + 0x468), (s16)(GT->unk0->unk30->unk2 - arg0->unk9A + 3), "%a%m%s", v, arg0->unk98, D_8037D320(arg0, arg1, arg1));
         arg1 = arg0->unk90;
     }
     if (arg1 == 0 && arg0->unkA2 != 0) {
         x = (arg0->unkB0 << 4) - 0x101;
         v = ABS(x);
-        func_8001B204(arg0->unkAA, (s16)(GT->unk4->unk30->unk0 + 0x468), (s16)(GT->unk4->unk30->unk2 - arg0->unk9B + 3), "%a%m%s", v, arg0->unk99, D_8037D320(arg0, arg1 ^ 1, arg1));
+        msgPrintf(arg0->unkAA, (s16)(GT->unk4->unk30->unk0 + 0x468), (s16)(GT->unk4->unk30->unk2 - arg0->unk9B + 3), "%a%m%s", v, arg0->unk99, D_8037D320(arg0, arg1 ^ 1, arg1));
     }
 }

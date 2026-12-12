@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_802169AC();
+extern void dobjCreateSpriteLocal();
 extern s32 D_80006214(void *);
 typedef struct battleItemGetShow_Struct {
     u8 pad0[8];
@@ -23,15 +23,15 @@ typedef struct battleItemGetShow_Arg {
     s16 unkB0;
 } battleItemGetShow_Arg;
 
-#define G(i) (((battleItemGetShow_Obj **)D_8008DA88)[i])
+#define G(i) (((battleItemGetShow_Obj **)gProcDobjs)[i])
 void battleItemGetShow(s32 a0, s32 a1) {
     u8 sp4F;
     s32 c;
 
-    func_8001B204(0, 0x486, 0xB0, "%m%p%s", 4, 0, itemGetName(((battleItemGetShow_Arg *)a0)->unkA1));
-    func_802169AC(a0, &sp4F, 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
-    func_802169AC(a0, &sp4F, 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
-    func_802169AC(a0, &sp4F, 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
+    msgPrintf(0, 0x486, 0xB0, "%m%p%s", 4, 0, itemGetName(((battleItemGetShow_Arg *)a0)->unkA1));
+    dobjCreateSpriteLocal(a0, &sp4F, 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
+    dobjCreateSpriteLocal(a0, &sp4F, 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
+    dobjCreateSpriteLocal(a0, &sp4F, 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
     D_80006214(a0);
     c = 0xC0;
     G(0)->unk30->unk8 = c;

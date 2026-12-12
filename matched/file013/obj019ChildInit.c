@@ -9,7 +9,7 @@ void obj019ChildMain(struct obj019ChildMain_Struct *arg0, s32 arg1);
 
 extern s32 resSegToAddr(u16, s32);
 extern s32 D_80006214();
-extern u8 D_80164F30[];
+extern u8 gNdataModelDobjDesc[];
 struct obj019ChildInit_StructA { u16 *unk0; struct obj019ChildInit_StructB *unk4; };
 struct obj019ChildInit_StructB { u8 pad[0x24]; s32 unk24; };
 struct obj019ChildInit_StructC { u8 pad[0x18]; f32 unk18; f32 unk1C; f32 unk20; };
@@ -23,7 +23,7 @@ extern struct obj019ChildInit_StructA *D_80171EEC;
 
 void obj019ChildInit(struct obj019ChildInit_Self *arg0, struct obj019ChildInit_StructE *arg1) {
     struct obj019ChildInit_StructA *p;
-    func_80005F6C(arg0, D_80164F30);
+    dobjCreateWrapper(arg0, gNdataModelDobjDesc);
     D_80006214(arg0);
     p = D_80171EEC;
     arg0->unk74 = resSegToAddr(*p->unk0, p->unk4->unk24);

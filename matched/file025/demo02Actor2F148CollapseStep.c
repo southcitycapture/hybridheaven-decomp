@@ -11,7 +11,7 @@ typedef struct demo02Actor2F148CollapseStart_StructObject {
     u8 pad[0x2C];
     demo02Actor2F148CollapseStart_StructState *state;
 } demo02Actor2F148CollapseStart_StructObject;
-extern struct demo02Actor2F148CollapseStart_StructObject *D_8008DA88[];
+extern struct demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
 extern u8 D_801D9360[];
 extern u8 D_801D93B8[];
 extern s32 D_801DB388;
@@ -57,7 +57,7 @@ extern void guMtxL2F(void *, void *);
 struct demo02Actor2F148MtxDecompose_Struct;
 extern void demo02Actor2F148MtxDecompose(f32 *, f32 *, f32 *, u16 *, u16 *, u16 *, f32 *, f32 *, f32 *, struct demo02Actor2F148MtxDecompose_Struct *);
 
-#define OBJS ((demo02Actor2F148CollapseStep_StructObject **)D_8008DA88)
+#define OBJS ((demo02Actor2F148CollapseStep_StructObject **)gProcDobjs)
 #define ROOT() ((demo02Actor2F148CollapseStart_StructRoot *)D_801E14A0)
 
 s32 demo02Actor2F148CollapseStep(void) {

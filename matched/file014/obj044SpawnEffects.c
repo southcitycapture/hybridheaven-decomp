@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(u16);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
 struct obj044Pause_StructArg0 {
     u8 pad0_[0x2C];
@@ -94,7 +94,7 @@ void obj044SpawnEffects(struct obj044Pause_StructArg0 *arg0, s32 arg1) {
         var_fa1 = 5.0f;
     join:
         sp60 = randInt(0x32);
-        func_80129FB8(sp70,var_fa1, 310.0f, zero, zero, zero, zero, 0x60, 0x60, 0x60, 0x40, 0x40, 0x40, 0xFF, -6, (f32)(((f64)sp60 / 1000.0) + 0.05), randInt(1), 0);
+        fxSpawnParticle(sp70,var_fa1, 310.0f, zero, zero, zero, zero, 0x60, 0x60, 0x60, 0x40, 0x40, 0x40, 0xFF, -6, (f32)(((f64)sp60 / 1000.0) + 0.05), randInt(1), 0);
     }
     if (sp68 == 0x1E) {
         sndPlay(0x147);

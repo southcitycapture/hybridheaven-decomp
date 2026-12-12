@@ -101,7 +101,7 @@ class Fields(unittest.TestCase):
         self.assertIn("h(a1->unk34);", new)
 
     def test_view_macro_base(self):
-        text = OBJ + "#define OBJ ((f_Obj *)D_801BBBF0)\nvoid f(void) {\n    h(*(u16 *)((u8 *)OBJ + 0x34));\n}\n"
+        text = OBJ + "#define OBJ ((f_Obj *)gGameWork)\nvoid f(void) {\n    h(*(u16 *)((u8 *)OBJ + 0x34));\n}\n"
         new, _, done, _ = conv(text)
         self.assertEqual(done, 1)
         self.assertIn("h(OBJ->unk34);", new)

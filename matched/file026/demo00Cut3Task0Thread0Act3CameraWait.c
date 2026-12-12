@@ -13,7 +13,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut2Task4Thread0Act3Wait_Struct3 {
     u8 pad0[4];
     f32 unk4;
@@ -48,7 +48,7 @@ void demoCamSetFov(f32);
 
 
 struct demo00Cut3Task0Thread0Act3CameraWait_Struct { u8 pad[0x30]; f32 f[6]; };
-#define Q ((struct demo00Cut3Task0Thread0Act3CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define Q ((struct demo00Cut3Task0Thread0Act3CameraWait_Struct *)gGameWork.unkE8->unk2C)
 extern f64 D_801FCC00;
 extern f64 D_801FCC08;
 extern f64 D_801FCC10;

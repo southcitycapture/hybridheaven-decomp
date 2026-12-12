@@ -1,7 +1,7 @@
 #include "common.h"
 
-#define D_801BBBF0 D_801BBBF0__battleOpponentYawNearLine
-extern u8 D_801BBBF0[];
+#define gGameWork gGameWork__battleOpponentYawNearLine
+extern u8 gGameWork[];
 
 struct battleOpponentYawNearLine_Struct2 { u8 pad[0x12]; s16 unk12; };
 struct battleOpponentYawNearLine_Struct1 { u8 pad[0x2C]; struct battleOpponentYawNearLine_Struct2 *unk2C; };
@@ -23,7 +23,7 @@ s32 battleOpponentYawNearLine(s32 arg0) {
     u32 p;
     u32 base;
     s16 b, a, d;
-    b = (p = arg0 - 0x7E8, base = (u32)D_801BBBF0, base == p) ? G->unkDC->unk24->unk2C->unk12 : G->unkEC->unk24->unk2C->unk12;
+    b = (p = arg0 - 0x7E8, base = (u32)gGameWork, base == p) ? G->unkDC->unk24->unk2C->unk12 : G->unkEC->unk24->unk2C->unk12;
     a = (p == base) ? G->unkB98 : G->unkB98 + 0x1000;
     d = a - b;
     if (ABS(WRAP(d)) < 0x800) {
@@ -34,7 +34,7 @@ s32 battleOpponentYawNearLine(s32 arg0) {
 #undef G
 #undef WRAP
 #undef ABS
-#undef D_801BBBF0
+#undef gGameWork
 
 extern u8 gTechTable[];
 
@@ -254,7 +254,7 @@ void battleListReversalTechs(arg0)
 #undef D_8038CEC4
 #undef battleListThrowTechs_E
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct battleListDownAttackTechs_StructEntry {
     u8 pad[6];
@@ -293,7 +293,7 @@ void battleListDownAttackTechs(arg0)
     out = D_8038CE1C;
     for (i = 0; i < count; i++) {
         out->entry = entries[i];
-        if (arg0->value >= entries[i]->value && *(f32 *)((u8 *)&D_801BBBF0 + 0xB94) < 20.0f) {
+        if (arg0->value >= entries[i]->value && *(f32 *)((u8 *)&gGameWork + 0xB94) < 20.0f) {
             out->enabled = 1;
         } else {
             out->enabled = 0;
@@ -372,12 +372,12 @@ void battleListHoldTechs(void *a0) {
 
     count = 0;
     self = (u8 *)arg0 - 0x44C;
-    if (self == D_801BBBF0) {
-        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)D_801BBBF0)->unkEC;
+    if (self == gGameWork) {
+        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)gGameWork)->unkEC;
     } else {
-        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)D_801BBBF0)->unkDC;
+        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)gGameWork)->unkDC;
     }
-    out = (battleListDownAttackTechs_StructOutput *)((self == D_801BBBF0) ? &D_801BC3D8 : &D_801BC03C);
+    out = (battleListDownAttackTechs_StructOutput *)((self == gGameWork) ? &D_801BC3D8 : &D_801BC03C);
     if (((battleListHoldTechs_StructBf *)out)->mode == 1) {
         if (battleOpponentYawNearLine((s32)arg0) != 0) {
             type = 9;
@@ -407,7 +407,7 @@ void battleListHoldTechs(void *a0) {
         D_8038CEC0 = count;
         for (i = 0, n = count, out = D_8038CEC4; i < n; i++) {
             out->entry = entries.items[i];
-            if (arg0->value >= entries.items[i]->value && *(f32 *)(D_801BBBF0 + 0xB94) < 20.0f && *(u16 *)(ra + 0x36) != 0xF4 && *(u16 *)(ra + 0x36) != 0xF5 && *(u16 *)(ra + 0x36) != 0xF6) {
+            if (arg0->value >= entries.items[i]->value && *(f32 *)(gGameWork + 0xB94) < 20.0f && *(u16 *)(ra + 0x36) != 0xF4 && *(u16 *)(ra + 0x36) != 0xF5 && *(u16 *)(ra + 0x36) != 0xF6) {
                 out->enabled = 1;
             } else {
                 out->enabled = 0;
@@ -444,7 +444,7 @@ void battleBuildTechList(battleBuildTechList_Arg0 *arg0) {
     u8 *var_v0;
     u32 temp_v1;
 
-    if ((u32) arg0 == (u32) &D_801BBBF0 + 0x44C) {
+    if ((u32) arg0 == (u32) &gGameWork + 0x44C) {
         var_v0 = &D_801BC3D8;
     } else {
         var_v0 = &D_801BC03C;

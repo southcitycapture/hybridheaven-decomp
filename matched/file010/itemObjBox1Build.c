@@ -50,12 +50,12 @@ typedef struct itemObjBox1Build_P {
 void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
     itemObjBox1Build_B *v;
     f32 f;
-    dobjCreate(arg0, D_80164F40);
-    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, gSdataModelDobjDesc);
+    dobjCreate(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCD, 3);
+    objSetDobjKindModel(arg0, 0, 0xCD, 3);
     arg1->unk0->unk30->unk24 = 0x13;
-    arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);
+    arg1->unk0->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk0);
     arg1->unk0->unk30->unk20 = 1.0f;
     v = arg1->unk0->unk30;
     f = v->unk20;
@@ -67,13 +67,13 @@ void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
     arg1->unk0->unk30->unk12 = arg0->unk9C;
     v = arg1->unk0->unk30;
     v->unk24 |= 0x400;
-    arg1->unk0->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1->unk0->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1->unk0->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1->unk0->unk30->unk4F = D_801BBBF0.unkF35;
-    func_8012C89C(arg0, 1, 0xCD, 4);
+    arg1->unk0->unk30->unk4C = gGameWork.unkF32;
+    arg1->unk0->unk30->unk4D = gGameWork.unkF33;
+    arg1->unk0->unk30->unk4E = gGameWork.unkF34;
+    arg1->unk0->unk30->unk4F = gGameWork.unkF35;
+    objSetDobjKindModel(arg0, 1, 0xCD, 4);
     arg1->unk4->unk30->unk24 = 0x13;
-    arg1->unk4->unk30->unk30 = func_8000C3B0(arg1->unk4);
+    arg1->unk4->unk30->unk30 = dobjFlagsToDisplayList(arg1->unk4);
     arg1->unk4->unk30->unk20 = 1.0f;
     v = arg1->unk4->unk30;
     f = v->unk20;
@@ -85,15 +85,15 @@ void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
     arg1->unk4->unk30->unk12 = arg0->unk9C;
     v = arg1->unk4->unk30;
     v->unk24 |= 0x400;
-    arg1->unk4->unk30->unk4C = D_801BBBF0.unkF32;
-    arg1->unk4->unk30->unk4D = D_801BBBF0.unkF33;
-    arg1->unk4->unk30->unk4E = D_801BBBF0.unkF34;
-    arg1->unk4->unk30->unk4F = D_801BBBF0.unkF35;
+    arg1->unk4->unk30->unk4C = gGameWork.unkF32;
+    arg1->unk4->unk30->unk4D = gGameWork.unkF33;
+    arg1->unk4->unk30->unk4E = gGameWork.unkF34;
+    arg1->unk4->unk30->unk4F = gGameWork.unkF35;
     arg0->unk2C |= 0x800;
-    arg0->unk74 = func_8012C97C(0xCD, 5);
+    arg0->unk74 = kindGetAddr(0xCD, 5);
     if (*arg0->unkA4 & 8) {
         arg0->unk9E = 2;
         arg1->unk4->unk30->unk8 = arg0->unk94 + 8.0f;
-        arg0->unk74 = func_8012C97C(0xCD, 6);
+        arg0->unk74 = kindGetAddr(0xCD, 6);
     }
 }

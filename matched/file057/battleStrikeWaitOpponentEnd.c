@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_80224F5C(s32, s32);
+extern s32 battleFighterFaceOpponentStep(s32, s32);
 typedef struct battleStrikePrepare_Node {
     u8 pad0[6];
     s16 unk6;
@@ -18,7 +18,7 @@ typedef struct battleStrikePrepare_Arg {
     battleStrikePrepare_Sub *unk5C;
 } battleStrikePrepare_Arg;
 void battleStrikePrepare(battleStrikePrepare_Arg *arg0, s32 arg1);
-extern void func_8022C0A0(s32 arg0);
+extern void battleCommitCommandCost(s32 arg0);
 
 extern void battleStrikeMotion1DStart();
 
@@ -32,12 +32,12 @@ void battleStrikeWaitOpponentEnd(battleStrikeWaitOpponentEnd_Arg0 *arg0, void *a
     u8 *var_a2;
     s32 var_v1;
 
-    if (arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
+    if (arg0 == *(void **)(gGameWork + 0xDC)) {
         var_a3 = D_801BC03C;
     } else {
         var_a3 = D_801BC3D8;
     }
-    if (arg0 != *(void **)(D_801BBBF0 + 0xDC)) {
+    if (arg0 != *(void **)(gGameWork + 0xDC)) {
         var_a2 = D_801BC03C;
     } else {
         var_a2 = D_801BC3D8;
@@ -46,18 +46,18 @@ void battleStrikeWaitOpponentEnd(battleStrikeWaitOpponentEnd_Arg0 *arg0, void *a
     if (arg0->unk36 == 0x11D) {
         var_v1 = 0;
     } else {
-        var_v1 = func_80224F5C((s32)arg0, (s32)arg1) & 0xFFFF;
+        var_v1 = battleFighterFaceOpponentStep((s32)arg0, (s32)arg1) & 0xFFFF;
     }
     if (!(var_a2[0x30] & 1) && (var_v1 == 0)) {
-        if (arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
-            D_801BBBF0[0x1030] = 0;
+        if (arg0 == *(void **)(gGameWork + 0xDC)) {
+            gGameWork[0x1030] = 0;
         } else {
-            D_801BBBF0[0x1030] = 1;
+            gGameWork[0x1030] = 1;
         }
         var_a3[0x2DD] = 0;
         if (var_a2[0x393] != 0) {
             var_a2[0x393] = 0;
-            func_8022C0A0((s32)arg0);
+            battleCommitCommandCost((s32)arg0);
         }
         if (var_a3[0x391] != 0) {
             gobjSetMidProc(arg0, battleStrikeMotion1DStart);

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct obj058Timeline_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } obj058Timeline_Node;
 typedef struct obj058Timeline_Mid { u8 pad0[0x2C]; obj058Timeline_Node *unk2C; } obj058Timeline_Mid;
 typedef struct obj058Timeline_Struct {
@@ -10,9 +10,9 @@ typedef struct obj058Timeline_Struct {
     u8 pad2[0x434 - 0x200];
     u8 unk434;
 } obj058Timeline_Struct;
-#define G ((obj058Timeline_Struct *)&D_801BBBF0)
+#define G ((obj058Timeline_Struct *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 typedef struct obj063PlayerActs_StructArg {
     u8 pad[0x3C];
@@ -27,7 +27,7 @@ typedef struct obj063PlayerActs_StructLocal {
     u8 padC[0x14];
 } obj063PlayerActs_StructLocal;
 
-extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void fadeStart(void *, s32, s32, s32, s32, s32, s32, s32);
 extern const u8 D_80258640[];
 extern s16 D_80089354;
 extern f32 D_80258700;
@@ -51,13 +51,13 @@ void obj063Main(obj063PlayerActs_StructArg *arg0, s32 arg1) {
     G->f1F4 = D_80258710;
     G->f1F8 = D_80258714;
     G->f1FC = D_80258718;
-    func_8011AAF4(D_80258640, 0x164, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80258640, 0x164, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
     loc.unk0 = 0x1000;
     loc.unk4 = 0x04100036;
     loc.unk8 = 10.0f;
     func_801C2F0C(4, &loc.unk0);
     arg0->unk3C = 0;
     D_80089354 = 0;
-    func_8001E978(arg0, 0, 0, 0, 0x1E, 0, 2, 0);
+    fadeStart(arg0, 0, 0, 0, 0x1E, 0, 2, 0);
     gobjSetMidProc(arg0, obj063PlayerActs);
 }

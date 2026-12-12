@@ -26,16 +26,16 @@ struct obj052Main_StructD {
     u8 pad[0x26C];
     struct obj052Main_StructC *p26C;
 };
-extern struct obj052Main_StructD D_801BBBF0;
+extern struct obj052Main_StructD gGameWork;
 extern f32 D_801BEB40;
 extern f32 D_801BEB44;
 extern f32 D_801BEB48;
 extern s16 D_801BEB4C;
 extern s16 D_801BEB4E;
 extern s32 gMapMarkers;
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
-extern s32 func_801302CC();
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
+extern s32 gfxIsHiResVariant1();
 
 
 struct mapViewUpdate_StructPosition {
@@ -74,16 +74,16 @@ struct mapViewUpdate_StructPair {
     s16 x;
     s16 y;
 };
-extern s32 func_80126944();
+extern s32 battleIsActive();
 extern s32 gobjIsPaused();
 extern s16 roomGetAreaRoomCode(void);
 extern void camGetViewAngles(s16 *, s16 *);
 extern Vec3s gMapRoomOffsets[][10];
 extern struct mapViewUpdate_StructPair gMapViewParams[];
 
-#define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
+#define G(T, off) (*(T *)((u8 *)&gGameWork + (off)))
 #define E0 G(struct mapViewUpdate_StructEntity *, 0xE0)
-#define CAM D_801BBBF0.p26C->p2C
+#define CAM gGameWork.p26C->p2C
 
 void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     s32 i;
@@ -97,7 +97,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     for (i = 0; i < 3; i++) {
         arg1[i + 2]->f22 = 0;
     }
-    if (func_80126944() != 0 || gobjIsPaused() != 0) {
+    if (battleIsActive() != 0 || gobjIsPaused() != 0) {
         return;
     }
     if (G(u16, 0xEF0) & 0x40) {
@@ -125,7 +125,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     G(u8, 0x39E) = 1;
     arg1[0]->f22 = 1;
     arg1[1]->f22 = 1;
-    if (func_801302CC() == 0) {
+    if (gfxIsHiResVariant1() == 0) {
         D_801BEB40 = (E0->p2C->f4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1;
         if (G(struct mapViewUpdate_StructHeight *, 0xDC)->f44 == 0.0f) {
             D_801BEB44 = E0->p2C->f8 + gMapRoomOffsets[room - 1][sub - 1].y;
@@ -145,34 +145,34 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     } else {
         camGetViewAngles(&D_801BEB4E, &otherAngle);
     }
-    if (func_801302CC() == 0) {
-        arg1[0]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+    if (gfxIsHiResVariant1() == 0) {
+        arg1[0]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
         arg1[0]->p30->f8 = 0.0f;
-        arg1[0]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f;
-        arg1[1]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB40;
+        arg1[0]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+        arg1[1]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB40;
         arg1[1]->p30->f8 = D_801BEB44;
-        arg1[1]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB48;
+        arg1[1]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f + D_801BEB48;
         arg1[1]->p30->s12 = D_801BEB4C;
     } else {
-        arg1[0]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+        arg1[0]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
         arg1[0]->p30->f8 = 0.0f;
-        arg1[0]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f;
-        arg1[1]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB40;
+        arg1[0]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+        arg1[1]->p30->f4 = mathCosTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB40;
         arg1[1]->p30->f8 = D_801BEB44;
-        arg1[1]->p30->fC = func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB48;
+        arg1[1]->p30->fC = mathSinTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f + D_801BEB48;
         arg1[1]->p30->s12 = D_801BEB4C;
     }
     for (i = 0; i != 3; i++) {
         if (((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].a != 0) {
             arg1[i + 2]->f22 = 1;
-            if (func_801302CC() == 0) {
-                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1 + func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+            if (gfxIsHiResVariant1() == 0) {
+                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1 + mathCosTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
                 arg1[i + 2]->p30->f8 = *((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p8 + gMapRoomOffsets[room - 1][sub - 1].y;
-                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.1 + func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.1 + mathSinTbl13((s16)(D_801BEB4E + 0xB80)) * 100.0f;
             } else {
-                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.075 + func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.075 + mathCosTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
                 arg1[i + 2]->p30->f8 = *((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p8 + gMapRoomOffsets[room - 1][sub - 1].y;
-                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.075 + func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.075 + mathSinTbl13((s16)(D_801BEB4E + 0xA00)) * 120.0f;
             }
         }
     }
@@ -184,8 +184,8 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     CAM->f40 = D_801BEB40;
     CAM->f44 = D_801BEB44;
     CAM->f48 = D_801BEB48;
-    CAM->f4C = func_8001EAD0((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
-    CAM->f54 = func_8001EB64((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
+    CAM->f4C = mathSinTbl13((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
+    CAM->f54 = mathCosTbl13((s16)((-0x800 - D_801BEB4E) & 0x1FFF));
     if (room == 4 && sub == 6) {
         CAM->f28 = 50.0f;
         CAM->f2C = 150.0f;

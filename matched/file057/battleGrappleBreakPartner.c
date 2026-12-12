@@ -10,15 +10,15 @@ typedef struct battleGrappleGoBehindEnd_Sub {
     battleGrappleGoBehindEnd_Copy unk1C;
 } battleGrappleGoBehindEnd_Sub;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void gobjSetMidProc(void *arg0, void *arg1);
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 extern s32 battleFighterStartKnockOut();
-extern void func_802237B0(void *arg0, s32 arg1);
-extern s32 func_802320DC();
-extern u16 func_80011590();
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
+extern s32 battleStubReturn1();
+extern u16 motionScaleFrames();
 extern void battleGrappleBreakFail();
 extern void battleGrappleBreakRecover();
 extern void battleGrappleBreakEnd();
@@ -55,8 +55,8 @@ void battleGrappleBreakPartner(void *arg0, s32 arg1) {
 
     objSave = (battleGrappleGoBehindEnd_Sub *)((battleGrappleBreakPartner_Arg *)arg0)->unk5C;
     sub = &objSave->unk1C;
-    entry = (battleGrappleBreakPartner_StructE *)((arg0 == ((battleGrappleBreakPartner_Globals *)D_801BBBF0)->unkDC) ? D_801BC03C : D_801BC3D8);
-    if (arg0 != ((battleGrappleBreakPartner_Globals *)D_801BBBF0)->unkDC) {
+    entry = (battleGrappleBreakPartner_StructE *)((arg0 == ((battleGrappleBreakPartner_Globals *)gGameWork)->unkDC) ? D_801BC03C : D_801BC3D8);
+    if (arg0 != ((battleGrappleBreakPartner_Globals *)gGameWork)->unkDC) {
         other = D_801BC03C;
     } else {
         other = D_801BC3D8;
@@ -65,13 +65,13 @@ void battleGrappleBreakPartner(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1, entry);
         return;
     }
-    if (((battleGrappleBreakPartner_Globals *)D_801BBBF0)->unk1031 != 0xF) {
-        func_802237B0(arg0, 1);
+    if (((battleGrappleBreakPartner_Globals *)gGameWork)->unk1031 != 0xF) {
+        battleFighterSetCamFollow(arg0, 1);
         entry->mode = 2;
-        sp1E = func_80010550(arg1, (s32)objSave);
+        sp1E = motionPlay(arg1, (s32)objSave);
         if (!entry->flag) {
-            if (func_80011590((u16)(u32)(sub->unk8 * 30.0f)) < sub->unk4) {
-                if (func_802320DC(other) == 0) {
+            if (motionScaleFrames((u16)(u32)(sub->unk8 * 30.0f)) < sub->unk4) {
+                if (battleStubReturn1(other) == 0) {
                     battleGrappleBreakFail(arg0, arg1);
                     return;
                 }
@@ -81,7 +81,7 @@ void battleGrappleBreakPartner(void *arg0, s32 arg1) {
         }
         sub = &objSave->unk1C;
         if (entry->flag == 1) {
-            if (func_80011590((u16)(u32)(sub->unk8 * 13.0f)) == sub->unk4 && func_802320DC(other) == 0) {
+            if (motionScaleFrames((u16)(u32)(sub->unk8 * 13.0f)) == sub->unk4 && battleStubReturn1(other) == 0) {
                 battleGrappleBreakFail(arg0, arg1);
                 return;
             }

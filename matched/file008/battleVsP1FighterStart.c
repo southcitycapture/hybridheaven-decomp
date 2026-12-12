@@ -9,14 +9,14 @@ struct battleVsP1FighterStart_Struct {
     u8 pad4[4];
     s32 unk54;
 };
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 battleFighterInit[];
 extern void func_801C4A5C(void *, s32);
 extern void gobjSetMidProc(void *, void *);
 
 void battleVsP1FighterStart(struct battleVsP1FighterStart_Struct *arg0, s32 arg1)
 {
-  u8 *g = D_801BBBF0;
+  u8 *g = gGameWork;
   arg0->unk3F = 0;
   arg0->unk4F = 1;
   arg0->unk54 = (*((s32 *) (g + 0xEFC)) = 0xE7F);

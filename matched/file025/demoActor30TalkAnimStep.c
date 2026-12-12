@@ -1,6 +1,6 @@
 #include "common.h"
 u8 demoActor30TalkAnimStep_bss_prefix[0x28];
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 
 extern u64 demoTimeGetMicros();
 extern f64 func_80034C24();
@@ -22,13 +22,13 @@ void demoActor30TalkAnimStep(void *arg0) {
         if (b != 2) goto dj;
         if (1) goto c2;
     c0:
-        func_8012D844(arg0, 0x30, 0);
+        objSetSeg9FromKind(arg0, 0x30, 0);
         if (1) goto dj;
     c1:
-        func_8012D844(arg0, 0x30, 1);
+        objSetSeg9FromKind(arg0, 0x30, 1);
         if (1) goto dj;
     c2:
-        func_8012D844(arg0, 0x30, 2);
+        objSetSeg9FromKind(arg0, 0x30, 2);
     dj:
         D_801E1260++;
         if (D_801E1260 >= 0xF) {

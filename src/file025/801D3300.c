@@ -12,7 +12,7 @@ f32 D_801E14C8[3];
 
 #define demo02Actor2F148WaitBuilt demo02Actor2F148WaitBuilt__demo02Actor2F148Init
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern s32 D_801DB374;
 extern s32 D_801DB378;
 extern s32 D_801DB37C;
@@ -32,10 +32,10 @@ void demo02Actor2F148Init(s32 arg0, s32 arg1) {
     D_801DB388 = 0;
     D_801DB38C = 0;
     if (D_801DB380 != 0) {
-        func_8013B570(arg0, 0x2F, 0, 4, &demo02Actor2F148WaitBuilt);
+        modelCreate(arg0, 0x2F, 0, 4, &demo02Actor2F148WaitBuilt);
         return;
     }
-    func_8013B570(arg0, 0x148, 0, 4, &demo02Actor2F148WaitBuilt);
+    modelCreate(arg0, 0x148, 0, 4, &demo02Actor2F148WaitBuilt);
 }
 #undef demo02Actor2F148WaitBuilt
 
@@ -56,21 +56,21 @@ void demo02Actor2F148WaitBuilt(struct demo02Actor2F148WaitBuilt_Struct *arg0, s3
 #define demo02Actor2F148BobStep demo02Actor2F148BobStep__demo02Actor2F148Main
 
 extern s32 demoActorsWaiting();
-extern s32 func_80010550(void *, void *);
+extern s32 motionPlay(void *, void *);
 extern u8 D_801BC025[];
 struct demo02Actor2F148IsAtMotionFrame_Struct;
 struct demo02Actor2F148CollapseStart_StructObject;
 struct demo02Actor2F148BobStep_StructA;
 extern struct demo02Actor2F148IsAtMotionFrame_Struct D_801E14B8;
 extern u8 D_801E14A8;
-extern struct demo02Actor2F148CollapseStart_StructObject *D_8008DA88[];
+extern struct demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 void demo02Actor2F148FadeStep(s32 arg0);
 void demo02Actor2F148BobStep(struct demo02Actor2F148BobStep_StructA *arg0);
 
 typedef struct { s32 unk0; s32 unk4; f32 unk8; } demo02Actor2F148Main_Struct0;
-extern s32 func_80011140(void *, void *, demo02Actor2F148Main_Struct0, u32);
-extern void func_8013A28C(void *, demo02Actor2F148Main_Struct0);
+extern s32 motionBlendToAll(void *, void *, demo02Actor2F148Main_Struct0, u32);
+extern void humanoidSetBodyMotion(void *, demo02Actor2F148Main_Struct0);
 struct demo02Actor2F148Main_Struct1 { u8 pad[0x5C]; demo02Actor2F148Main_Struct0 unk5C; };
 struct demo02Actor2F148Main_Struct3 { u8 pad[0x76]; u8 unk76; };
 struct demo02Actor2F148Main_Struct2 { u8 pad[0x5C]; struct demo02Actor2F148Main_Struct3 *unk5C; };
@@ -87,18 +87,18 @@ void demo02Actor2F148Main(struct demo02Actor2F148Main_Struct2 *arg0, struct demo
         }
         if (D_801DB374 != 0) {
             gobjCollectDobjs((s32)arg0);
-            func_8013A28C(D_8008DA88, *(demo02Actor2F148Main_Struct0 *)D_801DB374);
+            humanoidSetBodyMotion(gProcDobjs, *(demo02Actor2F148Main_Struct0 *)D_801DB374);
             q = arg0->unk5C;
             q->unk76 = 1;
             D_801DB374 = 0;
         }
         p = (demo02Actor2F148Main_Struct0 *)D_801DB378;
         if (p != 0) {
-            if (func_80011140(arg1, arg0->unk5C, *p, p->unk8) != 0) {
+            if (motionBlendToAll(arg1, arg0->unk5C, *p, p->unk8) != 0) {
                 D_801DB378 = 0;
             }
         } else {
-            if (func_80010550(arg1, arg0->unk5C) != 0) {
+            if (motionPlay(arg1, arg0->unk5C) != 0) {
                 D_801DB37C = 1;
             } else {
                 D_801DB37C = 0;
@@ -194,7 +194,7 @@ void demo02Actor2F148SetBob(s32 arg0) {
 }
 #undef demo02Actor2F148BobStart
 
-#define D_8008DA88 D_8008DA88__demo02Actor2F148CollapseStart
+#define gProcDobjs gProcDobjs__demo02Actor2F148CollapseStart
 
 typedef struct demo02Actor2F148CollapseStart_StructState {
     u8 pad[0x24];
@@ -218,7 +218,7 @@ typedef struct demo02Actor2F148CollapseStart_StructRoot {
     u8 pad[0x5C];
     demo02Actor2F148CollapseStart_StructList *list;
 } demo02Actor2F148CollapseStart_StructRoot;
-extern demo02Actor2F148CollapseStart_StructObject *D_8008DA88[];
+extern demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
 extern u8 D_801D9360[];
 extern u8 D_801D93B8[];
 extern s32 D_801DB390;
@@ -234,7 +234,7 @@ void demo02Actor2F148CollapseStart(f32 arg0, f32 arg1, f32 arg2)
   D_801E14C8[0] = arg0;
   D_801E14C8[1] = arg1;
   D_801E14C8[2] = arg2;
- gobjCollectDobjs(D_801E14A0); list = ((demo02Actor2F148CollapseStart_StructRoot *) D_801E14A0)->list; offset = 4; object = (demo02Actor2F148CollapseStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo02Actor2F148CollapseStart_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
+ gobjCollectDobjs(D_801E14A0); list = ((demo02Actor2F148CollapseStart_StructRoot *) D_801E14A0)->list; offset = 4; object = (demo02Actor2F148CollapseStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo02Actor2F148CollapseStart_StructObject **) (((u8 *) gProcDobjs) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
           state->address = ((s32) D_801D9360) | 0x40000000;
         }
         else
@@ -253,7 +253,7 @@ void demo02Actor2F148CollapseStart(f32 arg0, f32 arg1, f32 arg2)
   }
   D_801DB390 = 0;
 }
-#undef D_8008DA88
+#undef gProcDobjs
 
 /* Readonly diagnostics, formerly D_801DD4D0.s. */
 const u8 D_801DD4D0[0x48] =
@@ -261,7 +261,7 @@ const u8 D_801DD4D0[0x48] =
     "\tCA_TO_RXYZ PASSES ILLEGAL CONDISIONAL STATE!!!\n\000\000\000";
 
 #undef D_801E14A0
-#define D_8008DA88 D_8008DA88__demo02Actor2F148CollapseStep
+#define gProcDobjs gProcDobjs__demo02Actor2F148CollapseStep
 #define D_801DB394 D_801DB394__demo02Actor2F148CollapseStep
 #define D_801E14A0 D_801E14A0__demo02Actor2F148CollapseStep
 #define D_801E14D8 D_801E14D8__demo02Actor2F148CollapseStep
@@ -301,7 +301,7 @@ typedef struct demo02Actor2F148CollapseStart_StructObject {
     u8 pad[0x2C];
     demo02Actor2F148CollapseStart_StructState *state;
 } demo02Actor2F148CollapseStart_StructObject;
-extern struct demo02Actor2F148CollapseStart_StructObject *D_8008DA88[];
+extern struct demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
 extern s32 D_801E14A0;
 typedef struct demo02Actor2F148CollapseStart_StructList {
     u8 pad[4];
@@ -341,7 +341,7 @@ extern void guMtxL2F(void *, void *);
 struct demo02Actor2F148MtxDecompose_Struct;
 extern void demo02Actor2F148MtxDecompose(f32 *, f32 *, f32 *, u16 *, u16 *, u16 *, f32 *, f32 *, f32 *, struct demo02Actor2F148MtxDecompose_Struct *);
 
-#define OBJS ((demo02Actor2F148CollapseStep_StructObject **)D_8008DA88)
+#define OBJS ((demo02Actor2F148CollapseStep_StructObject **)gProcDobjs)
 #define ROOT() ((demo02Actor2F148CollapseStart_StructRoot *)D_801E14A0)
 
 s32 demo02Actor2F148CollapseStep(void) {
@@ -468,7 +468,7 @@ s32 demo02Actor2F148CollapseStep(void) {
 }
 #undef OBJS
 #undef ROOT
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_801DB394
 #undef D_801E14A0
 #undef D_801E14D8

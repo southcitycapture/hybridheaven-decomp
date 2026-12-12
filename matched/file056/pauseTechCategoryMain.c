@@ -15,7 +15,7 @@ typedef struct pauseTechSlide_Struct {
 extern pauseTechSlide_Struct *D_8038A9C4;
 extern void gobjSetMidProc(void *a0, void (*a1)());
 extern void dobjDestroy();
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void itemMenuSetProcDelayed(void *, s32, u8, u8);
 extern void pauseMenuBuild();
 extern void pauseMenuClose();
@@ -89,7 +89,7 @@ void pauseTechCategoryMain(pauseTechCategoryMain_Obj *arg0, s32 arg1) {
             var_s2 = ((s32 *)var_s2)[4];
         }
         arg0->unk3C = 0;
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, (void (*)())pauseTechChosen);
         return;
     }
@@ -105,7 +105,7 @@ void pauseTechCategoryMain(pauseTechCategoryMain_Obj *arg0, s32 arg1) {
     }
 block_17:
     if (var_s0 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     arg0->unk97 = arg0->unk97 + var_s0;
     pauseTechHighlight((pauseTechHighlight_Struct *)arg0);

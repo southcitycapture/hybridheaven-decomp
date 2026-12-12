@@ -1,9 +1,9 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012D7A8(void);
-void func_801CD878(void *arg0, void **arg1);
+extern void objTexAnimStep(void);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -53,8 +53,8 @@ void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
     u8 m;
 
     s6 = arg0->unkC->unkC;
-    func_8012D7A8();
-    func_801CD878(arg0, (void **)arg1);
+    objTexAnimStep();
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (arg0->unkC->unk3E == 1) {
         arg0->unk92 = 1;
     }
@@ -66,7 +66,7 @@ void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
         if (m == 0) {
             d->unk22 = 1;
             gobjCollectDobjs(s6);
-            D_801D3060(sp7C, s6, D_8008DA88);
+            D_801D3060(sp7C, s6, gProcDobjs);
             gobjCollectDobjs(arg0);
             ((f32 *)s0)[1] = sp7C[0];
             ((f32 *)s0)[2] = sp7C[1];

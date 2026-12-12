@@ -25,7 +25,7 @@ typedef struct battleEndToField_StructA {
     u8 pad4[6];
     s32 unkEFC;
 } battleEndToField_StructA;
-#define G ((battleEndToField_StructA *)&D_801BBBF0)
+#define G ((battleEndToField_StructA *)&gGameWork)
 extern const u8 D_8018C79C[];
 extern const u8 D_8018C7D4[];
 extern void func_801C4A5C(void *, s32);
@@ -33,9 +33,9 @@ extern u8 plReturnFromBattle[];
 
 s32 battleEndToField(void *arg0) {
     if (G->unk4 == 0x21) {
-        func_8011AAF4(D_8018C79C, 0x69A, arg0, 0, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8018C79C, 0x69A, arg0, 0, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
     } else {
-        func_8011AAF4(D_8018C7D4, 0x69C, arg0, 2, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8018C7D4, 0x69C, arg0, 2, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
     }
     G->unkEF5 = 0;
     G->unkDC->unk54 = G->unkEFC;

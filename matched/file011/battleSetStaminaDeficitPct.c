@@ -18,7 +18,7 @@ void battleSetStaminaDeficitPct(struct battleSetStaminaDeficitPct_Struct *arg0) 
     u8 *var_v0;
     s32 temp_v1;
 
-    if (arg0 == (struct battleSetStaminaDeficitPct_Struct *) (D_801BBBF0 + 0x44C)) {
+    if (arg0 == (struct battleSetStaminaDeficitPct_Struct *) (gGameWork + 0x44C)) {
         var_v0 = D_801BC3D8;
     } else {
         var_v0 = D_801BC03C;

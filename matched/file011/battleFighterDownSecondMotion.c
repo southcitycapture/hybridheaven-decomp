@@ -7,10 +7,10 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern s32 func_80010550(s32, s32);
-extern void func_8013A28C();
+extern s32 motionPlay(s32, s32);
+extern void humanoidSetBodyMotion();
 struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
@@ -37,17 +37,17 @@ void battleFighterDownSecondMotion(s32 arg0, s32 arg1) {
     struct battleFighterTurnToOpponent_Struct sp;
     struct battleFighterTurnToOpponent_Struct *q;
     s32 i;
-extern s32 func_80010550();
+extern s32 motionPlay();
 
     p = *(struct battleFighterDownSecondMotion_Actor **)(arg0 + 0x5C);
     sp = D_8023C2C8;
-    dev = (u32)&D_801BBBF0;
+    dev = (u32)&gGameWork;
     i = 0;
     if (dev >= 0 && ((battleFighterControl_Dev *)dev)->unk1031 != 0xF) {
-        if (func_80010550(arg1, &p[i], p, arg0) != 0) {
+        if (motionPlay(arg1, &p[i], p, arg0) != 0) {
             q = &p->v;
             *q = sp;
-            func_8013A28C(arg1, *q);
+            humanoidSetBodyMotion(arg1, *q);
             gobjSetMidProc(arg0, battleFighterDownFall);
         }
     }

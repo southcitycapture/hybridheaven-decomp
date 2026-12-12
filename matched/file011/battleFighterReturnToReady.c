@@ -51,11 +51,11 @@ void battleFighterReturnToReady(s32 arg0, s32 arg1, u16 arg2) {
     u32 t;
 
     sp44 = ((struct battleFighterReturnToReady_Actor *)arg0)->unk5C;
-    v1 = (arg0 == D_801BBBF0.unkDC) ? (struct battleFighterReturnToReady_Struct *)&D_801BC03C : (struct battleFighterReturnToReady_Struct *)&D_801BC3D8;
-    a2 = (arg0 != D_801BBBF0.unkDC) ? (struct battleFighterReturnToReady_Struct *)&D_801BC03C : (struct battleFighterReturnToReady_Struct *)&D_801BC3D8;
+    v1 = (arg0 == gGameWork.unkDC) ? (struct battleFighterReturnToReady_Struct *)&D_801BC03C : (struct battleFighterReturnToReady_Struct *)&D_801BC3D8;
+    a2 = (arg0 != gGameWork.unkDC) ? (struct battleFighterReturnToReady_Struct *)&D_801BC03C : (struct battleFighterReturnToReady_Struct *)&D_801BC3D8;
     v1->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 0xF) {
-        { extern void func_802237B0(); func_802237B0(arg0, 0, a2, &D_801BBBF0); }
+    if (gGameWork.unk1031 != 0xF) {
+        { extern void battleFighterSetCamFollow(); battleFighterSetCamFollow(arg0, 0, a2, &gGameWork); }
         v1->unk2F1 = 0;
         ((u8 *)&v1->u30.w)[2] &= 0xFF1F;
         v1->unk391 = 0;
@@ -84,11 +84,11 @@ void battleFighterReturnToReady(s32 arg0, s32 arg1, u16 arg2) {
         if (v1->u30.f.c == 0) {
             v1->u30.f.c = v1->unk2F9 + 2;
         }
-        func_802256E4(&sp30, arg0, 0);
+        battleFighterMotionRequestIdx(&sp30, arg0, 0);
         if (((struct battleFighterReturnToReady_Actor *)arg0)->unk36 == 0x11D && v1->u30.f.x != 0 && v1->unk390 == 2) {
             sp30.unk0 = 0x0191009E;
         }
-        if (func_80011140(arg1, sp44, sp30, arg2) != 0) {
+        if (motionBlendToAll(arg1, sp44, sp30, arg2) != 0) {
             humanoidSetNode19Motion(arg0, arg1, 0);
             if (((struct battleFighterReturnToReady_Actor *)arg0)->unk36 != 0x11D) {
                 humanoidSetNode22To24Motion(arg0, arg1, 1);

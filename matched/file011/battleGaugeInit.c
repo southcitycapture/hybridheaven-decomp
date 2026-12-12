@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 gHudGaugeEased[];
@@ -43,7 +43,7 @@ struct battleGaugeInit_StructState {
     u8 pad[0x44C];
     struct battleGaugeInit_StructFighter fighter[2];
 };
-#define BS ((struct battleGaugeInit_StructState *)D_801BBBF0)
+#define BS ((struct battleGaugeInit_StructState *)gGameWork)
 
 void battleGaugeInit(u8 *arg0, s32 arg1)
 {

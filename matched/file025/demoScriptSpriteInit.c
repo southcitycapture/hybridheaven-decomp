@@ -16,11 +16,11 @@ typedef struct demoScriptSpriteInit_Struct0 {
     u8 unkB2;
 } demoScriptSpriteInit_Struct0;
 
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern u8 D_801D8FA0[];
 extern u8 D_801DA818[];
 extern u8 demoScriptSpriteMain[];
@@ -28,13 +28,13 @@ extern u8 demoScriptSpriteMain[];
 void demoScriptSpriteInit(demoScriptSpriteInit_Struct0 *arg0, demoScriptSpriteInit_Struct1 **arg1) {
     dobjCreate((s32)arg0, D_801DA818);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
     switch (arg0->unkB2) {
     case 0:
-        func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 0);
+        kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 0);
         break;
     case 1:
-        func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 3);
+        kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x43C, 3);
         break;
     }
     (*arg1)->unk30->unk4 = arg0->unk90;

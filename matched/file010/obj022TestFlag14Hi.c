@@ -16,7 +16,7 @@ s32 obj022TestFlag14Hi(void *arg0)
   temp_v0 = ((obj022TestFlag14Hi_Struct *) arg0)->unk38->unk14 >> 16;
   if ((((obj022TestFlag14Hi_Struct *) arg0)->unk38->unk14 >> 16) != 0)
   {
-    if (func_80133A24(temp_v0) != 0)
+    if (evtFlagTest(temp_v0) != 0)
     {
       return 1;
     }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_8008DA88;
+extern u8 *gProcDobjs;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -19,8 +19,8 @@ struct battleVsWinnerAddSideMark_Struct {
 };
 
 void battleLowPowerMarkFadeOut(struct battleVsWinnerAddSideMark_Struct *arg0, s32 arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern u8 D_801BCC21;
 
 struct battleLowPowerMarkMain_StructC {
@@ -59,33 +59,33 @@ void battleLowPowerMarkMain(struct battleDownMarkMain_Obj *arg0, s32 arg1)
   }
   if (D_801BCC21 >= 6)
   {
-    ((struct battleLowPowerMarkMain_StructB *) D_8008DA88)->unk22 = 0;
+    ((struct battleLowPowerMarkMain_StructB *) gProcDobjs)->unk22 = 0;
     return;
   }
-  ((struct battleLowPowerMarkMain_StructB *) D_8008DA88)->unk22 = 1;
+  ((struct battleLowPowerMarkMain_StructB *) gProcDobjs)->unk22 = 1;
   n = *((s16 *) (tab + 6));
   if (n < 0x1E)
   {
-    if (func_8001EAD0((arg0->unkB0 << 7) + 0x800) < 0.0f)
+    if (mathSinTbl13((arg0->unkB0 << 7) + 0x800) < 0.0f)
     {
-      f = -func_8001EAD0((arg0->unkB0 << 7) + 0x800);
+      f = -mathSinTbl13((arg0->unkB0 << 7) + 0x800);
     }
     else
     {
-      f = func_8001EAD0((arg0->unkB0 << 7) + 0x800);
+      f = mathSinTbl13((arg0->unkB0 << 7) + 0x800);
     }
-    ((struct battleLowPowerMarkMain_StructB *) D_8008DA88)->unk30->unk9 = (u32) (f * 255.0f);
-    ((struct battleLowPowerMarkMain_StructB *) D_8008DA88)->unk30->unkA = (u32) (f * 255.0f);
-    if (func_8001EB64((arg0->unkB0 << 7) + 0x1000) < 0.0f)
+    ((struct battleLowPowerMarkMain_StructB *) gProcDobjs)->unk30->unk9 = (u32) (f * 255.0f);
+    ((struct battleLowPowerMarkMain_StructB *) gProcDobjs)->unk30->unkA = (u32) (f * 255.0f);
+    if (mathCosTbl13((arg0->unkB0 << 7) + 0x1000) < 0.0f)
     {
-      g = -func_8001EB64((arg0->unkB0 << 7) + 0x1000);
+      g = -mathCosTbl13((arg0->unkB0 << 7) + 0x1000);
     }
     else
     {
-      g = func_8001EB64((arg0->unkB0 << 7) + 0x1000);
+      g = mathCosTbl13((arg0->unkB0 << 7) + 0x1000);
     }
-    ((struct battleLowPowerMarkMain_StructB *) D_8008DA88)->unk30->unkC = (u32) (g * 255.0f);
-    ((struct battleLowPowerMarkMain_StructB *) D_8008DA88)->unk30->unkB = 0xFF;
+    ((struct battleLowPowerMarkMain_StructB *) gProcDobjs)->unk30->unkC = (u32) (g * 255.0f);
+    ((struct battleLowPowerMarkMain_StructB *) gProcDobjs)->unk30->unkB = 0xFF;
     arg0->unkB0 = arg0->unkB0 + 1;
     return;
   }

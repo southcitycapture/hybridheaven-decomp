@@ -9,11 +9,11 @@ struct obj053Actor30WaitCue2_StructA {
 };
 extern struct obj053Actor30WaitCue2_StructA *D_801BBCD8;
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_80010550();
-extern void func_80011198(void *, void *);
+extern s32 motionPlay();
+extern void motionResetBlend(void *, void *);
 extern void sndPlay(s32);
-extern void func_801339D0(s32);
-extern s32 func_80133A24(s32);
+extern void evtFlagClear(s32);
+extern s32 evtFlagTest(s32);
 extern void obj053BlendMotion();
 
 extern void obj053Actor2DWaitCue5();
@@ -30,12 +30,12 @@ void obj053Actor2DWaitCue4(obj053Actor2DWaitCue4_Struct *arg0, s32 arg1) {
             sndPlay(0x1B7);
         }
     }
-    if (func_80010550(arg1, sp1C) != 0) {
-        func_80011198(arg1, sp1C);
+    if (motionPlay(arg1, sp1C) != 0) {
+        motionResetBlend(arg1, sp1C);
         gobjSetMidProc(arg0, obj053Actor2DWaitCue5);
     }
-    if (func_80133A24(0x77) != 0) {
-        func_801339D0(0x77);
+    if (evtFlagTest(0x77) != 0) {
+        evtFlagClear(0x77);
         gobjSetMidProc(arg0, obj053BlendMotion);
     } else {
         return;

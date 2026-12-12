@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 
@@ -76,18 +76,18 @@ typedef struct cpuJerryMove_StructO {
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
-extern s32 func_8022559C();
+extern s32 battleMotionIndexOf();
 extern s16 battleAngleToOpponent();
-extern s32 func_80228D90();
-extern void func_802290C8(void *, void *, u8, f32);
-extern s32 func_80229260();
-extern void func_802292D0();
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSidewaysByDist(void *, void *, u8, f32);
+extern s32 battleCpuMashRWhenGrabbed();
+extern void battleCpuPadHoldTechButtons();
 
-#define GG (*(cpuJerryMove_StructG *)D_801BBBF0)
+#define GG (*(cpuJerryMove_StructG *)gGameWork)
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
@@ -121,12 +121,12 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
     } else {
         t1 = (cpuJerryMove_StructS *)&D_801BC03C;
     }
-    if ((s32)t1 == (s32)D_801BBBF0 + 0x44C) {
+    if ((s32)t1 == (s32)gGameWork + 0x44C) {
         arg1 = ((cpuJerryMove_StructU *)activeEntity)->unk5C->unk1C;
     } else {
         arg1 = GG.unkEC->unk5C->unk1C;
     }
-    sp2B = func_8022559C(arg1, a1);
+    sp2B = battleMotionIndexOf(arg1, a1);
     if ((arg0->unk91 == 1) && (GG.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
@@ -135,7 +135,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
             arg0->unk98 = 0;
             arg0->unk92 = arg0->unk95 = arg0->unk98;
         }
-        if (!(H30(a1) & 7) && (GG.unk1031 == 5) && (func_80229260(arg0, a1, sp38, 10) == 0)) {
+        if (!(H30(a1) & 7) && (GG.unk1031 == 5) && (battleCpuMashRWhenGrabbed(arg0, a1, sp38, 10) == 0)) {
             if (((fv = GG.unkB90) < 15.0) || (arg0->unk95 == 1)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = arg0->unk92 = 1;
@@ -161,12 +161,12 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                             return;
                         }
                         if (a1->unk6 >= 0x47) {
-                            func_802292D0(sp38, a1);
+                            battleCpuPadHoldTechButtons(sp38, a1);
                             arg0->unk91 = 1;
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_802290C8(arg0, sp38, 4, 15.0f);
+                        battleCpuStickSidewaysByDist(arg0, sp38, 4, 15.0f);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -194,7 +194,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                             arg0->unk90 = 1;
                         }
                     } else if (arg0->unk92 == 4) {
-                        if ((a1->unk6 >= 0x64) && (func_80228D90(arg0, a1) != 0)) {
+                        if ((a1->unk6 >= 0x64) && (battleCpuFacingOpponent(arg0, a1) != 0)) {
                             B32(a1) = B32(a1) & 0xFFFC;
                             sp38->unk4 = 0x8000;
                             arg0->unk91 = 0;
@@ -204,7 +204,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                             }
                             return;
                         }
-                        func_802290C8(arg0, sp38, 4, 15.0f);
+                        battleCpuStickSidewaysByDist(arg0, sp38, 4, 15.0f);
                         return;
                     }
                 }
@@ -215,7 +215,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                 if ((B32(a1) & 3) == 2U) {
                     B32(a1) = B32(a1) & 0xFFFC;
                 }
-                if ((a1->unk6 >= 0x64) && (a1->unk2D8 == 0xC) && (func_80228D90(arg0) != 0)) {
+                if ((a1->unk6 >= 0x64) && (a1->unk2D8 == 0xC) && (battleCpuFacingOpponent(arg0) != 0)) {
                     sp38->unk4 = 0x8000;
                     arg0->unk91 = 0;
                     return;

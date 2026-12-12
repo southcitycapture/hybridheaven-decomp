@@ -46,10 +46,10 @@ extern u8 gTechTable[];
 extern void battleMgrExecAction();
 extern void battleHideStatusMarks();
 extern void battleSetTechSkillTier();
-extern void func_80231CEC();
+extern void battleCountCommands();
 extern void battleResolveDefense();
-extern void func_8022C0A0();
-extern s32 func_80236788();
+extern void battleCommitCommandCost();
+extern s32 battleCmdGetHelpPage();
 extern void D_800058DC();
 typedef struct battleMgrStepSelect_StructS1 { u8 pad[0x47D]; s8 f:1; } battleMgrStepSelect_StructS1;
 typedef struct battleMgrStepSelect_StructS2 { u8 pad[0x819]; s8 f:1; } battleMgrStepSelect_StructS2;
@@ -91,9 +91,9 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
         for (i = 0; i < 8; i++) {
             a->unk2E0[i] = b->unk2E0[i] = 0;
         }
-        func_80231CEC(a, b);
+        battleCountCommands(a, b);
         battleResolveDefense();
-        func_8022C0A0();
+        battleCommitCommandCost();
         arg0->unkB3 = 0;
         arg0->unk9C = 0;
         arg0->unk95 = 0;
@@ -108,7 +108,7 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
         D_800058DC(arg0, battleMgrStepMain, H);
         return;
     }
-    if ((*(u16 *)(D_80089474+4) & 0x1000) && func_80236788() &&
+    if ((*(u16 *)(D_80089474+4) & 0x1000) && battleCmdGetHelpPage() &&
         H->mode != 10 && H->mode != 11 &&
         H->mode != 15 && !gameFlag1ASet()) {
         obj = (void *)gobjCreateChild(arg0, D_80389AE8);

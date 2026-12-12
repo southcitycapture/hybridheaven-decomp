@@ -5,7 +5,7 @@ struct fadeEndHold_Struct {
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 extern s32 gobjCollectDobjs(void *);
 struct fadeInStep_Sub {
     u8 pad[0xB];
@@ -35,18 +35,18 @@ struct fadeHold_Struct {
 };
 
 void fadeHold(void *arg0, struct fadeInStep_Struct **arg1) {
-    if ((((struct fadeHold_Struct *)&D_801BBBF0)->unk15D & 0xF) == 1) {
+    if ((((struct fadeHold_Struct *)&gGameWork)->unk15D & 0xF) == 1) {
         D_80089354 = 2;
         gobjSetMidProc(arg0, fadeOutFinish);
         return;
     }
-    if (((struct fadeHold_Struct *)&D_801BBBF0)->unk156 != 0) {
-        if (++((struct fadeHold_Struct *)&D_801BBBF0)->unk158 >= (s32)((struct fadeHold_Struct *)&D_801BBBF0)->unk156) {
+    if (((struct fadeHold_Struct *)&gGameWork)->unk156 != 0) {
+        if (++((struct fadeHold_Struct *)&gGameWork)->unk158 >= (s32)((struct fadeHold_Struct *)&gGameWork)->unk156) {
             gobjCollectDobjs((s32)arg0);
             (*arg1)->unk30->unk10 = 0x1002;
-            ((struct fadeHold_Struct *)&D_801BBBF0)->unk158 = ((struct fadeHold_Struct *)&D_801BBBF0)->unk154;
-            ((struct fadeHold_Struct *)&D_801BBBF0)->unk15D &= 0xF;
-            ((struct fadeHold_Struct *)&D_801BBBF0)->unk15D |= 0xA0;
+            ((struct fadeHold_Struct *)&gGameWork)->unk158 = ((struct fadeHold_Struct *)&gGameWork)->unk154;
+            ((struct fadeHold_Struct *)&gGameWork)->unk15D &= 0xF;
+            ((struct fadeHold_Struct *)&gGameWork)->unk15D |= 0xA0;
             gobjSetMidProc(arg0, fadeInStep);
         }
     }

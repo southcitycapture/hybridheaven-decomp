@@ -22,7 +22,7 @@ void obj049Actor30Motion2(obj049Actor30Motion2_StructObj *arg0, obj049Actor30Mot
     extern void obj049Actor30SetMotion();
 
     temp_a1 = arg0->unk5C;
-    func_80010550((s32) arg1, temp_a1);
+    motionPlay((s32) arg1, temp_a1);
     temp_v0 = (*arg1)->unk2C;
     temp_v0->unk12 = temp_v0->unk12 + 0x5B;
     temp_v0 = (*arg1)->unk2C;

@@ -25,11 +25,11 @@ s32 demo00Cut2Task0Thread0Act22Wait(s32 arg0, s32 arg1) {
     }
     r = demoTimeGetMicros();
     t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 97.91666674613951) / 2;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (t * 15.299999999999983) + (-199.1);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (t * (-10.499999999999996)) + 33.8;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (t * (-15.500000000000002)) + (-1.6);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (t * (-0.6999999999999886)) + (-169.3);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (t * -0.5) + 0.5;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (t * (-0.3000000000000007)) + (-4.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = (t * 15.299999999999983) + (-199.1);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = (t * (-10.499999999999996)) + 33.8;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = (t * (-15.500000000000002)) + (-1.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = (t * (-0.6999999999999886)) + (-169.3);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = (t * -0.5) + 0.5;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = (t * (-0.3000000000000007)) + (-4.6);
     return 0x16;
 }

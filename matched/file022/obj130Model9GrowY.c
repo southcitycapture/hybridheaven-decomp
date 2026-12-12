@@ -1,6 +1,6 @@
 #include "context.h"
 extern void gobjSetMidProc();
-extern void func_80020744(s32 arg0);
+extern void sndPlay2(s32 arg0);
 
 extern void obj130Model9GrowXZ();
 typedef struct obj130Model9GrowY_Struct4 {
@@ -35,6 +35,6 @@ void obj130Model9GrowY(obj130Model9GrowY_Struct *arg0, obj130Model9GrowY_Struct2
         return;
     }
     arg0->unk92 = 0x14;
-    func_80020744(0x234);
+    sndPlay2(0x234);
     gobjSetMidProc(arg0, &obj130Model9GrowXZ);
 }

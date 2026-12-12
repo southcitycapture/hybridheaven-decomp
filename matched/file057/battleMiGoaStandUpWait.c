@@ -18,10 +18,10 @@ typedef struct battleMiGoaStandUpWait_StructB {
     u8 pad3;
     u8 unk392;
 } battleMiGoaStandUpWait_StructB;
-extern battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern battleMiGoaStandUpWait_StructA gGameWork;
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenDefenceCommand();
-extern s32 func_80010550(s32, s32, void *);
+extern s32 motionPlay(s32, s32, void *);
 extern void battleFighterControl();
 
 typedef struct battleMiGoaStandUpWait_Arg0 {
@@ -33,7 +33,7 @@ void battleMiGoaStandUpWait(void *arg0, s32 arg1) {
     battleMiGoaStandUpWait_StructB *v;
     s32 a5c;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         v = (battleMiGoaStandUpWait_StructB *)D_801BC03C;
     } else {
         v = (battleMiGoaStandUpWait_StructB *)D_801BC3D8;
@@ -43,14 +43,14 @@ void battleMiGoaStandUpWait(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         if (v->request == 5) {
             battleFighterOpenDefenceCommand(arg0, a5c);
             return;
         }
         v->unk33_b3 = 1;
         v->unk32_b5 = 1;
-        if (func_80010550(arg1, a5c, arg0) != 0) {
+        if (motionPlay(arg1, a5c, arg0) != 0) {
             v->unk390 = 0;
             v->unk33_b3 = 0;
             gobjSetMidProc((s32)arg0, battleFighterControl);

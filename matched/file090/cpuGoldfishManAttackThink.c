@@ -9,7 +9,7 @@ typedef struct cpuGoldfishManMove_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 } cpuGoldfishManMove_StructG;
-extern cpuGoldfishManMove_StructG D_801BBBF0;
+extern cpuGoldfishManMove_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -69,43 +69,43 @@ typedef struct cpuGoldfishManAttackThink_StructP {
     u32 b28 : 1;
     u32 rest : 28;
 } cpuGoldfishManAttackThink_StructP;
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 
 extern void D_8038D680(void *, s32);
 void cpuGoldfishManAttackThink(cpuGoldfishManAttackThink_StructA *arg0, s32 arg1) {
     cpuGoldfishManAttackThink_StructP *p;
     cpuGoldfishManAttackThink_StructP *q;
 
-    p = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuGoldfishManAttackThink_StructP *)D_801BC03C : (cpuGoldfishManAttackThink_StructP *)D_801BC3D8;
-    q = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuGoldfishManAttackThink_StructP *)D_801BC3D8 : (cpuGoldfishManAttackThink_StructP *)D_801BC03C;
+    p = (gGameWork.unkDC == arg0->unkC) ? (cpuGoldfishManAttackThink_StructP *)D_801BC03C : (cpuGoldfishManAttackThink_StructP *)D_801BC3D8;
+    q = (gGameWork.unkDC == arg0->unkC) ? (cpuGoldfishManAttackThink_StructP *)D_801BC3D8 : (cpuGoldfishManAttackThink_StructP *)D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         arg0->unkA8 = 0;
         return;
     }
-    if ((p->u30.c.h30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((p->u30.c.h30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuGoldfishManAttackThink;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, p, q) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, p, q) != 0) {
         arg0->unk91 = 0;
         cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         return;
     }
-    if (D_801BBBF0.unkB90 > 15.0f) {
+    if (gGameWork.unkB90 > 15.0f) {
         if (arg0->unk9A == 0) {
             arg0->unk9A = arg0->unk9A | 0x100;
             cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
             return;
         }
     }
-    if (D_801BBBF0.unkB90 <= 15.0f) {
+    if (gGameWork.unkB90 <= 15.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A = arg0->unk9A ^ 0x100;
             cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);

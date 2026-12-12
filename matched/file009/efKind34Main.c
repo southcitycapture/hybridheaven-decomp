@@ -1,8 +1,8 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern s32 gobjCollectDobjs(void *);
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -63,7 +63,7 @@ void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
 
     scale = 0.1;
     parent = arg0->unkC->unkC;
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     if (arg0->unkC->unk3E == 1) {
         arg0->unk92 = 1;
     }
@@ -74,7 +74,7 @@ void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
         if (pad == 0) {
             obj->unk22 = 1;
             gobjCollectDobjs(parent);
-            efRandomBonePoint(pos, parent, (struct efKind34Init_StructObj **)D_8008DA88);
+            efRandomBonePoint(pos, parent, (struct efKind34Init_StructObj **)gProcDobjs);
             gobjCollectDobjs(arg0);
             p->x = pos[0];
             p->y = pos[1];

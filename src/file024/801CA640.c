@@ -3,7 +3,7 @@
 typedef struct demoSelectEntryGo_Struct { u8 a; u8 p1; u16 b; u8 c; u8 d; u8 e; u8 p2; } demoSelectEntryGo_Struct;
 typedef struct demoSelectEntryGo_Struct2 { demoSelectEntryGo_Struct e[11]; } demoSelectEntryGo_Struct2;
 extern demoSelectEntryGo_Struct2 D_801CE384;
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 typedef struct demoSelectEntryGo_Arg { u8 pad[0x2C]; u8 unk2C; } demoSelectEntryGo_Arg;
 
 void demoSelectEntryGo(demoSelectEntryGo_Arg *arg0) {
@@ -13,21 +13,21 @@ void demoSelectEntryGo(demoSelectEntryGo_Arg *arg0) {
     sp = D_801CE384;
     i = arg0->unk2C;
     p = &sp.e[i];
-    func_8012FE50(p->a, p->b, p->c, p->d, p->e);
+    roomRequestChange(p->a, p->b, p->c, p->d, p->e);
 }
 
 
 typedef struct demoSelectDrawLine_Struct {
     u8 pad0[0x8];
-    u8 unk8[0x1E];      /* the text func_8001B204 prints (its format argument) */
+    u8 unk8[0x1E];      /* the text msgPrintf prints (its format argument) */
     u8 unk26;
     u8 pad27;
     s16 unk28;
     s16 unk2A;
 } demoSelectDrawLine_Struct;
 
-extern void func_8001B194(u8, s16, s16, s32);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern void msgSetLinePos(u8, s16, s16, s32);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern u8 D_801CF620[];
 
 void demoSelectDrawLine(demoSelectDrawLine_Struct *arg0, s16 arg1, u8 arg2) {
@@ -36,10 +36,10 @@ void demoSelectDrawLine(demoSelectDrawLine_Struct *arg0, s16 arg1, u8 arg2) {
 
     temp_s0 = arg0->unk2A + arg1 + 0x78;
     if ((temp_s0 < 0x6B) || (temp_s0 >= 0xBA)) {
-        func_8001B204(arg0->unk26, 0, 0, D_801CF620);
+        msgPrintf(arg0->unk26, 0, 0, D_801CF620);
         return;
     }
-    func_8001B204(arg0->unk26, arg0->unk28, temp_s0, arg0->unk8, 0, (s32) arg2);
+    msgPrintf(arg0->unk26, arg0->unk28, temp_s0, arg0->unk8, 0, (s32) arg2);
     var_a3 = 0;
     if (temp_s0 < 0x78) {
         var_a3 = (temp_s0 - 0x78) & 0xFF;
@@ -47,11 +47,11 @@ void demoSelectDrawLine(demoSelectDrawLine_Struct *arg0, s16 arg1, u8 arg2) {
     if ((temp_s0 + 0xD) >= 0xBA) {
         var_a3 = (temp_s0 - 0xAC) & 0xFF;
     }
-    func_8001B194(arg0->unk26, arg0->unk28, temp_s0, var_a3);
+    msgSetLinePos(arg0->unk26, arg0->unk28, temp_s0, var_a3);
 }
 
 extern void gobjSetMidProc();
-extern void func_8001A804(u8, u8 *, ...);
+extern void winSet(u8, u8 *, ...);
 extern s32 camera_create(u16);
 extern s32 battleSetActive(s32);
 
@@ -71,7 +71,7 @@ void obj168Init(s32 arg0, s32 arg1) {
     D_801CFDE2 = 0;
     camera_create(0x100);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_8001A804(0, D_801CF624, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
+    winSet(0, D_801CF624, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
     gobjSetMidProc(arg0, obj168Main);
 }
 
@@ -86,7 +86,7 @@ extern u8 dobjCreateSprite(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, 
 extern u8 D_801CF64C[];
 extern void demoSelectWaitRoom();
 
-#define func_8001A804 func_8001A804__obj168Main
+#define winSet winSet__obj168Main
 #define obj168Main_Struct obj168Main_Struct__obj168Main
 #define demoSelectWaitRoom demoSelectWaitRoom__obj168Main
 
@@ -96,7 +96,7 @@ typedef struct obj168Main_Struct {
     s16 unk28;
 } obj168Main_Struct;
 extern void demoSelectWaitRoom();
-extern void func_8001A804();
+extern void winSet();
 
 void obj168Main(s32 arg0, obj168Main_Struct **arg1) {
     u8 sp67;
@@ -116,19 +116,19 @@ void obj168Main(s32 arg0, obj168Main_Struct **arg1) {
     for (i = 0; i < 9; i++) {
         arg1[i]->unk28 = 0x100;
     }
-    func_8001A804(0, D_801CF64C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
+    winSet(0, D_801CF64C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
     gobjSetMidProc(arg0, demoSelectWaitRoom);
 }
-#undef func_8001A804
+#undef winSet
 #undef obj168Main_Struct
 #undef demoSelectWaitRoom
 
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void demoSelectMenu();
 
 void demoSelectWaitRoom(s32 arg0, s32 arg1) {
-    if (D_801BBBF0[0x164] == 0 && D_801BBBF0[0x17E] == 8) {
+    if (gGameWork[0x164] == 0 && gGameWork[0x17E] == 8) {
         gobjSetMidProc(arg0, demoSelectMenu);
     }
 }
@@ -152,8 +152,8 @@ void demoSelectMenu(s32 arg0, s32 arg1) {
     s32 d;
     s32 k;
     s32 t;
-    func_8001B204(0, 0x7D0, 0x50, D_801CF674, 4);
-    func_8001A804(0, D_801CF684, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
+    msgPrintf(0, 0x7D0, 0x50, D_801CF674, 4);
+    winSet(0, D_801CF684, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
     d = *(u8 *)&D_801CFDE2;
     k = d;
     t = -(*(u8 *)&D_801CFDE2 * 0xD);
@@ -317,7 +317,7 @@ void obj174Main(s32 arg0, s32 arg1) {
     i = 0;
     do {
         if (costumeCodeStep(i) != 0) {
-            selector = D_801BBBF0[0xF7];
+            selector = gGameWork[0xF7];
             if (selector == 1) goto c1;
             if (selector == 2) goto c2;
             if (selector == 3) goto c3;
@@ -329,7 +329,7 @@ c1:
                 v = D_801BBCE7;
                 goto call;
             }
-            D_801BBBF0[0xF7] = 0;
+            gGameWork[0xF7] = 0;
             D_801CFDF0[0] = 0;
             return;
 c2:
@@ -338,7 +338,7 @@ c2:
                 v = D_801BBCE7;
                 goto call;
             }
-            D_801BBBF0[0xF7] = 0;
+            gGameWork[0xF7] = 0;
             D_801CFDF1 = 0;
             return;
 c3:
@@ -347,11 +347,11 @@ c3:
                 v = D_801BBCE7;
                 goto call;
             }
-            D_801BBBF0[0xF7] = 0;
+            gGameWork[0xF7] = 0;
             D_801CFDF2 = 0;
             return;
 call:
-            func_8001B204(0xF, 0xEF, 0x62, D_801CF724, 0, v - 1, 0);
+            msgPrintf(0xF, 0xEF, 0x62, D_801CF724, 0, v - 1, 0);
             gobjDestroy(arg0);
             return;
         }
@@ -372,7 +372,7 @@ extern void obj183Main();
 void obj183Init(s32 arg0, s32 arg1) {
     battleSetActive(0);
     camera_create(0x100);
-    func_8001A804(0, D_801CF738, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
+    winSet(0, D_801CF738, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
     gobjSetMidProc(arg0, obj183Main);
 }
 
@@ -385,7 +385,7 @@ typedef struct obj183Main_Struct {
 extern u8 D_801CF760[];
 extern void obj183ShowMessage();
 
-#define func_8001A804 func_8001A804__obj183Main
+#define winSet winSet__obj183Main
 #define obj183Main_Struct obj183Main_Struct__obj183Main
 #define obj183ShowMessage obj183ShowMessage__obj183Main
 
@@ -395,7 +395,7 @@ typedef struct obj183Main_Struct {
     s16 unk28;
 } obj183Main_Struct;
 extern void obj183ShowMessage();
-extern void func_8001A804();
+extern void winSet();
 
 void obj183Main(s32 arg0, obj183Main_Struct **arg1) {
     u8 sp67;
@@ -415,10 +415,10 @@ void obj183Main(s32 arg0, obj183Main_Struct **arg1) {
     for (i = 0; i < 9; i++) {
         arg1[i]->unk28 = 0x100;
     }
-    func_8001A804(0, D_801CF760, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
+    winSet(0, D_801CF760, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
     gobjSetMidProc(arg0, obj183ShowMessage);
 }
-#undef func_8001A804
+#undef winSet
 #undef obj183Main_Struct
 #undef obj183ShowMessage
 
@@ -430,37 +430,37 @@ extern u8 D_801CF788[], D_801CF79C[], D_801CF7C4[], D_801CF7E0[], D_801CF7F8[], 
 void obj183ShowMessage(s32 arg0, s32 arg1) {
     s32 sp4C;
 
-    if (D_801BBBF0[0x164] == 0 && D_801BBBF0[0x17E] == 8) {
+    if (gGameWork[0x164] == 0 && gGameWork[0x17E] == 8) {
         sp4C = pakClearedDifficultyMask() & 0xF;
-        func_8001B204(0, 0x7D0, 0x50, D_801CF788, 4);
-        func_8001A804(0, D_801CF79C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
+        msgPrintf(0, 0x7D0, 0x50, D_801CF788, 4);
+        winSet(0, D_801CF79C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
         if (D_801BBC0D == 0) goto c0;
         if (D_801BBC0D == 1) goto c1;
         if (D_801BBC0D != 2) goto end;
         goto c2;
     c0:
-        func_8001B204(1, 0x7D0, 0x82, D_801CF7C4, 4);
-        func_8001B204(2, 0x7D0, 0x96, D_801CF7E0, 4);
+        msgPrintf(1, 0x7D0, 0x82, D_801CF7C4, 4);
+        msgPrintf(2, 0x7D0, 0x96, D_801CF7E0, 4);
         goto end;
     c1:
         if (sp4C & 2) {
-            func_8001B204(1, 0x7D0, 0x6E, D_801CF7F8, 4);
-            func_8001B204(2, 0x7D0, 0x82, D_801CF810, 4);
-            func_8001B204(3, 0x7D0, 0x96, D_801CF824, 4);
-            func_8001B204(4, 0x7D0, 0xAA, D_801CF840, 4);
+            msgPrintf(1, 0x7D0, 0x6E, D_801CF7F8, 4);
+            msgPrintf(2, 0x7D0, 0x82, D_801CF810, 4);
+            msgPrintf(3, 0x7D0, 0x96, D_801CF824, 4);
+            msgPrintf(4, 0x7D0, 0xAA, D_801CF840, 4);
         } else {
-            func_8001B204(1, 0x7D0, 0x82, D_801CF85C, 4);
-            func_8001B204(2, 0x7D0, 0x96, D_801CF878, 4);
+            msgPrintf(1, 0x7D0, 0x82, D_801CF85C, 4);
+            msgPrintf(2, 0x7D0, 0x96, D_801CF878, 4);
         }
         goto end;
     c2:
         if (sp4C & 4) {
-            func_8001B204(1, 0x7D0, 0x78, D_801CF894, 4);
-            func_8001B204(2, 0x7D0, 0x96, D_801CF8B4, 4);
-            func_8001B204(3, 0x7D0, 0xAA, D_801CF8D0, 4);
+            msgPrintf(1, 0x7D0, 0x78, D_801CF894, 4);
+            msgPrintf(2, 0x7D0, 0x96, D_801CF8B4, 4);
+            msgPrintf(3, 0x7D0, 0xAA, D_801CF8D0, 4);
         } else {
-            func_8001B204(1, 0x7D0, 0x82, D_801CF8F4, 4);
-            func_8001B204(2, 0x7D0, 0x96, D_801CF910, 4);
+            msgPrintf(1, 0x7D0, 0x82, D_801CF8F4, 4);
+            msgPrintf(2, 0x7D0, 0x96, D_801CF910, 4);
         }
     end:
         gobjSetMidProc(arg0, obj183WaitButton);
@@ -471,7 +471,7 @@ void obj183ShowMessage(s32 arg0, s32 arg1) {
 
 void obj183WaitButton(s32 arg0, s32 arg1) {
     if (D_80089474[2] & 0xB000) {
-        func_8012FE50(0x17, 0x73, 1, 1, 0);
+        roomRequestChange(0x17, 0x73, 1, 1, 0);
     }
 }
 

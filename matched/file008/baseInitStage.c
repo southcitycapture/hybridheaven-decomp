@@ -16,7 +16,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct baseInitFromStart_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -46,18 +46,18 @@ typedef struct baseInitFromStart_Struct {
     u8 pad3A4[0xB4E];
     s16 unkEF2;
 } baseInitFromStart_Struct;
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 
 extern void gobjSetMidProc(s32, void *);
 extern void flagAClearAll();
 extern f32 func_8002FC20(f32);
 extern s32 resRefFreeAll(void);
-extern void func_8001F6FC();
+extern void gobjPauseOff();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
 extern void fxResetStateBytes();
-extern s32 func_8012FF4C(void *);
+extern s32 roomGetEntryKind(void *);
 extern void itemObjInit();
 extern void demoJoyInit();
 extern void baseCreateStageTasks();
@@ -82,7 +82,7 @@ extern void *D_801BCD48;
 extern void *D_801BCD4C;
 extern void *D_801BCD50;
 
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 typedef struct baseInitStage_StructA {
     u8 pad[0xF50];
     u8 r32[2][32];
@@ -95,7 +95,7 @@ typedef struct baseInitStage_StructL {
     u8 pad2[0x18];
     f32 b[6][16];
 } baseInitStage_StructL;
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
 typedef struct baseInitStage_StructM {
     u8 pad[0x258];
     s32 c[16];
@@ -110,7 +110,7 @@ typedef struct baseInitStage_StructM {
     u8 pad320[0x3BC - 0x320];
     s32 k[30];
 } baseInitStage_StructM;
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #undef G
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 
@@ -136,7 +136,7 @@ void baseInitStage(s32 arg0, s32 arg1) {
     D_801BBC8C = D_80176090;
     D_801BBC6C = D_80176090;
     D_801BBCAC = D_80176090;
-    if (func_8012FF4C(&D_800892B0) != 0x18) {
+    if (roomGetEntryKind(&D_800892B0) != 0x18) {
         F(f32, 0x198) = 0.0f;
         F(f32, 0x19C) = 0.0f;
         F(f32, 0x1A0) = 0.0f;
@@ -185,9 +185,9 @@ void baseInitStage(s32 arg0, s32 arg1) {
     F(s8, 0xF2D) = (s32)((25.0f / func_8002FC20((1694.0f))) * 100.0f);
     F(s8, 0xF2E) = (s32)((-30.0f / func_8002FC20((1694.0f))) * 100.0f);
     F(u8, 0x164) = 0;
-    D_801BCD48 = ((baseInitStage_StructA *)&D_801BBBF0)->r32[G(s16, 0x9C)];
-    D_801BCD4C = ((baseInitStage_StructA *)&D_801BBBF0)->r16[G(s16, 0x9C)];
-    D_801BCD50 = ((baseInitStage_StructA *)&D_801BBBF0)->r64[G(s16, 0x9C)];
+    D_801BCD48 = ((baseInitStage_StructA *)&gGameWork)->r32[G(s16, 0x9C)];
+    D_801BCD4C = ((baseInitStage_StructA *)&gGameWork)->r16[G(s16, 0x9C)];
+    D_801BCD50 = ((baseInitStage_StructA *)&gGameWork)->r64[G(s16, 0x9C)];
     F(u8, 0xF32) = 0;
     F(u8, 0xF33) = 0;
     F(u8, 0xF34) = 0;
@@ -316,9 +316,9 @@ loop3:
     F(s16, 0x1B0) = 0;
     i = 0;
 loop5:
-    ((baseInitStage_StructM *)((s32 *)&D_801BBBF0 + i))->k[0] = 0;
+    ((baseInitStage_StructM *)((s32 *)&gGameWork + i))->k[0] = 0;
     i++;
-    if ((s32 *)&D_801BBBF0 + i < (s32 *)&D_801BBBF0 + 30) goto loop5;
+    if ((s32 *)&gGameWork + i < (s32 *)&gGameWork + 30) goto loop5;
     F(s32, 0x1AC) = 0;
     itemObjInit();
     fxResetStateBytes();
@@ -327,7 +327,7 @@ loop5:
     D_801BBE04 = 0;
     D_801BBE08 = 0;
     demoJoyInit();
-    func_8001F6FC();
+    gobjPauseOff();
     resRefFreeAll();
     roomResetFrameFlags();
     F(s16, 0x18C) = 0;

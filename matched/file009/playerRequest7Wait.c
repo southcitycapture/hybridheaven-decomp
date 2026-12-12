@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801E5010();
+extern void playerMoveMain();
 
 typedef struct playerRequest7Wait_StructDC {
     u8 pad0[0x2C];
@@ -27,12 +27,12 @@ typedef struct playerRequest7Wait_StructArg {
 } playerRequest7Wait_StructArg;
 
 void playerRequest7Wait(void *arg0, s32 arg1) {
-    if (((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unk194 == 2) {
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unk18E = 3;
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unk190 = 0;
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkEF0 = ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkEF0 & 0xFFBF;
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C = ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C | 0x40;
-        ((playerRequest7Wait_StructArg *) arg0)->unk54 = ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkEFC;
-        gobjSetMidProc(arg0, &func_801E5010);
+    if (((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unk194 == 2) {
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unk18E = 3;
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unk190 = 0;
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkEF0 = ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkEF0 & 0xFFBF;
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkDC->unk2C = ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkDC->unk2C | 0x40;
+        ((playerRequest7Wait_StructArg *) arg0)->unk54 = ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkEFC;
+        gobjSetMidProc(arg0, &playerMoveMain);
     }
 }

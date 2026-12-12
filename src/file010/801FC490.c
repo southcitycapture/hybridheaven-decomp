@@ -37,18 +37,18 @@ struct musicTaskDelaySndPlay_Struct {
 };
 
 extern void sndPlay(s32);
-extern struct musicTaskDelaySndPlay_Struct D_801BBBF0;
+extern struct musicTaskDelaySndPlay_Struct gGameWork;
 
 void musicTaskDelaySndPlay(s32 arg0) {
-    D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
-    if (D_801BBBF0.unk226 == 0) {
-        sndPlay(D_801BBBF0.unk228);
-        D_801BBBF0.unk224 = 0;
-        D_801BBBF0.unk21C = 0;
+    gGameWork.unk226 = gGameWork.unk226 - 1;
+    if (gGameWork.unk226 == 0) {
+        sndPlay(gGameWork.unk228);
+        gGameWork.unk224 = 0;
+        gGameWork.unk21C = 0;
     }
 }
 
-typedef struct func_801FCAE0_Struct2 {
+typedef struct sndSetPanByDir_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -56,25 +56,25 @@ typedef struct func_801FCAE0_Struct2 {
     f32 unk3C;
     u8 pad2[4];
     f32 unk44;
-} func_801FCAE0_Struct2;
-typedef struct func_801FCAE0_Struct1 {
+} sndSetPanByDir_Struct2;
+typedef struct sndSetPanByDir_Struct1 {
     u8 pad0[0x2C];
-    func_801FCAE0_Struct2 *unk2C;
-} func_801FCAE0_Struct1;
-extern func_801FCAE0_Struct1 *D_801BBCD8;
-f32 func_8001EAD0(s16);
-s16 func_8001EF38(f32, f32);
+    sndSetPanByDir_Struct2 *unk2C;
+} sndSetPanByDir_Struct1;
+extern sndSetPanByDir_Struct1 *D_801BBCD8;
+f32 mathSinTbl13(s16);
+s16 mathAtan2Tbl13(f32, f32);
 void sndSetParam(u16, s32, s16);
 
-extern f32 func_8001EB64(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 extern f32 D_80218F5C;
 extern f32 D_80218F60;
 
 #define D_801BBCD8 D_801BBCD8__musicTaskGearSound
-#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__musicTaskGearSound
-#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__musicTaskGearSound
-typedef struct func_801FCAE0_Struct2 {
+#define sndSetPanByDir_Struct1 sndSetPanByDir_Struct1__musicTaskGearSound
+#define sndSetPanByDir_Struct2 sndSetPanByDir_Struct2__musicTaskGearSound
+typedef struct sndSetPanByDir_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -82,19 +82,19 @@ typedef struct func_801FCAE0_Struct2 {
     f32 unk3C;
     u8 pad2[4];
     f32 unk44;
-} func_801FCAE0_Struct2;
-typedef struct func_801FCAE0_Struct1 {
+} sndSetPanByDir_Struct2;
+typedef struct sndSetPanByDir_Struct1 {
     u8 pad0[0x2C];
-    func_801FCAE0_Struct2 *unk2C;
-} func_801FCAE0_Struct1;
-extern func_801FCAE0_Struct1 *D_801BBCD8;
+    sndSetPanByDir_Struct2 *unk2C;
+} sndSetPanByDir_Struct1;
+extern sndSetPanByDir_Struct1 *D_801BBCD8;
 #undef D_801BBCD8
-#undef func_801FCAE0_Struct1
-#undef func_801FCAE0_Struct2
+#undef sndSetPanByDir_Struct1
+#undef sndSetPanByDir_Struct2
 #define D_801BBCD8 D_801BBCD8__musicTaskGearSound_d0fed423
-#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__musicTaskGearSound_d0fed423
-#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__musicTaskGearSound_d0fed423
-typedef struct func_801FCAE0_Struct2 {
+#define sndSetPanByDir_Struct1 sndSetPanByDir_Struct1__musicTaskGearSound_d0fed423
+#define sndSetPanByDir_Struct2 sndSetPanByDir_Struct2__musicTaskGearSound_d0fed423
+typedef struct sndSetPanByDir_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -102,12 +102,12 @@ typedef struct func_801FCAE0_Struct2 {
     f32 unk3C;
     u8 pad2[4];
     f32 unk44;
-} func_801FCAE0_Struct2;
-typedef struct func_801FCAE0_Struct1 {
+} sndSetPanByDir_Struct2;
+typedef struct sndSetPanByDir_Struct1 {
     u8 pad0[0x2C];
-    func_801FCAE0_Struct2 *unk2C;
-} func_801FCAE0_Struct1;
-extern func_801FCAE0_Struct1 *D_801BBCD8;
+    sndSetPanByDir_Struct2 *unk2C;
+} sndSetPanByDir_Struct1;
+extern sndSetPanByDir_Struct1 *D_801BBCD8;
 
 void musicTaskGearSound(s32 arg0) {
     s32 angle;
@@ -120,23 +120,23 @@ void musicTaskGearSound(s32 arg0) {
 
     targetX = -590.0f;
     targetZ = -328.0f;
-    angle = ((s16)(func_8001EF38(D_801BBCD8->unk2C->unk30 - targetX, D_801BBCD8->unk2C->unk38 - targetZ) + 0x270)) & 0x1FFF;
+    angle = ((s16)(mathAtan2Tbl13(D_801BBCD8->unk2C->unk30 - targetX, D_801BBCD8->unk2C->unk38 - targetZ) + 0x270)) & 0x1FFF;
     dx = targetX - D_801BBCD8->unk2C->unk30;
     dz = targetZ - D_801BBCD8->unk2C->unk38;
     dist = func_8002FC20(dx * dx + dz * dz);
-    sndSetParam(0x1F9, 1, (s16)(s32)(((func_8001EAD0((s16)angle) * dist) / 268.0f) * -64.0f));
-    facing = (s16)(func_8001EF38(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38) + 0x270) & 0x1FFF;
-    sndSetParam(0x1F9, 2, (s16)(s32)(func_8001EB64((s16)facing) * 127.0f));
+    sndSetParam(0x1F9, 1, (s16)(s32)(((mathSinTbl13((s16)angle) * dist) / 268.0f) * -64.0f));
+    facing = (s16)(mathAtan2Tbl13(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38) + 0x270) & 0x1FFF;
+    sndSetParam(0x1F9, 2, (s16)(s32)(mathCosTbl13((s16)facing) * 127.0f));
 }
 #undef D_801BBCD8
-#undef func_801FCAE0_Struct1
-#undef func_801FCAE0_Struct2
+#undef sndSetPanByDir_Struct1
+#undef sndSetPanByDir_Struct2
 #define D_801BBCD8 D_801BBCD8__musicTaskGearSound
-#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__musicTaskGearSound
-#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__musicTaskGearSound
+#define sndSetPanByDir_Struct1 sndSetPanByDir_Struct1__musicTaskGearSound
+#define sndSetPanByDir_Struct2 sndSetPanByDir_Struct2__musicTaskGearSound
 #undef D_801BBCD8
-#undef func_801FCAE0_Struct1
-#undef func_801FCAE0_Struct2
+#undef sndSetPanByDir_Struct1
+#undef sndSetPanByDir_Struct2
 
 
 struct musicTaskDelayPlay_Struct {
@@ -148,24 +148,24 @@ struct musicTaskDelayPlay_Struct {
     u16 unk228;
 };
 
-extern void func_800208C4(u16);
+extern void sndPlayMusic(u16);
 
 void musicTaskDelayPlay(s32 arg0) {
-    D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
-    if (D_801BBBF0.unk226 == 0) {
-        func_800208C4(D_801BBBF0.unk228);
-        D_801BBBF0.unk224 = 0;
-        D_801BBBF0.unk21C = 0;
+    gGameWork.unk226 = gGameWork.unk226 - 1;
+    if (gGameWork.unk226 == 0) {
+        sndPlayMusic(gGameWork.unk228);
+        gGameWork.unk224 = 0;
+        gGameWork.unk21C = 0;
     }
 }
 
 
 void musicTaskClear(void) {
-    D_801BBBF0.unk21C = 0;
-    *(s32 *)&D_801BBBF0.pad1[2] = 0;
-    D_801BBBF0.unk224 = 0;
-    D_801BBBF0.unk226 = 0;
-    D_801BBBF0.unk228 = 0;
+    gGameWork.unk21C = 0;
+    *(s32 *)&gGameWork.pad1[2] = 0;
+    gGameWork.unk224 = 0;
+    gGameWork.unk226 = 0;
+    gGameWork.unk228 = 0;
 }
 
 s32 musicTaskSet(u16 arg0, u16 arg1, s32 arg2) {
@@ -175,39 +175,39 @@ s32 musicTaskSet(u16 arg0, u16 arg1, s32 arg2) {
         return 0;
     }
     s = arg1;
-    D_801BBBF0.unk228 = arg0;
-    D_801BBBF0.unk21C = (u16)s;
-    *(s32 *)((u8 *)&D_801BBBF0 + 0x220) = arg2;
-    D_801BBBF0.unk224 = 0;
-    D_801BBBF0.unk226 = 0;
+    gGameWork.unk228 = arg0;
+    gGameWork.unk21C = (u16)s;
+    *(s32 *)((u8 *)&gGameWork + 0x220) = arg2;
+    gGameWork.unk224 = 0;
+    gGameWork.unk226 = 0;
     if (arg1 == 0) {
-        D_801BBBF0.unk228 = 0;
-        D_801BBBF0.unk21C = 0;
+        gGameWork.unk228 = 0;
+        gGameWork.unk21C = 0;
         return 1;
     }
     if (arg1 == 1) {
-        sndPlay(D_801BBBF0.unk228);
-        D_801BBBF0.unk21C = 0;
+        sndPlay(gGameWork.unk228);
+        gGameWork.unk21C = 0;
         return 1;
     }
     if (arg1 == 4) {
-        func_800208C4(D_801BBBF0.unk228);
-        D_801BBBF0.unk21C = 0;
+        sndPlayMusic(gGameWork.unk228);
+        gGameWork.unk21C = 0;
         return 1;
     }
-    s = (u16)D_801BBBF0.unk21C;
+    s = (u16)gGameWork.unk21C;
     if (s == 2) goto c2;
     if (s == 3) goto c3;
     if (s != 5) goto end;
     if (1) goto c5;
 c2:
-    D_801BBBF0.unk226 = arg2;
+    gGameWork.unk226 = arg2;
     if (1) goto end;
 c3:
-    sndPlay(D_801BBBF0.unk228);
+    sndPlay(gGameWork.unk228);
     return 1;
 c5:
-    D_801BBBF0.unk226 = arg2;
+    gGameWork.unk226 = arg2;
 end:
     return 1;
 }
@@ -218,7 +218,7 @@ u16 musicTaskGetMode(void) {
 }
 
 
-extern void func_800207D0(u16, u8, u8);
+extern void sndRequest(u16, u8, u8);
 extern f32 D_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern f64 D_80218F68;
 
@@ -242,11 +242,11 @@ void sndPlayAtRange(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     f32 fv0;
     f32 fv1;
 
-    s.angle = func_8001EF38(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38);
-    s.vol = (s32)(func_8001EAD0((s16)(s.angle - func_8001EF38(arg0 - D_801BBCD8->unk2C->unk30, arg2 - D_801BBCD8->unk2C->unk38)) & 0x1FFF) * 63.0f + 64.0f);
+    s.angle = mathAtan2Tbl13(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38);
+    s.vol = (s32)(mathSinTbl13((s16)(s.angle - mathAtan2Tbl13(arg0 - D_801BBCD8->unk2C->unk30, arg2 - D_801BBCD8->unk2C->unk38)) & 0x1FFF) * 63.0f + 64.0f);
     fv0 = D_8012FFDC(arg0, arg1, arg2, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
     if (arg3 == 0.0f) {
-        func_800207D0(arg4, s.vol, 0);
+        sndRequest(arg4, s.vol, 0);
         return;
     }
     if (arg3 < 0.0f) {
@@ -254,12 +254,12 @@ void sndPlayAtRange(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     }
     fv1 = (f32)((255.0) / (f64)arg3);
     if ((s32)(255.0f - fv1 * fv0) > 0) {
-        func_800207D0(arg4, s.vol, (s32)(255.0f - fv1 * fv0));
+        sndRequest(arg4, s.vol, (s32)(255.0f - fv1 * fv0));
     }
 }
 #undef sndPlayAtRange_Struct
 
-extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
+extern f32 mathDist3(f32, f32, f32, f32, f32, f32);
 extern void sndPlayVol(u16, s32);
 extern f64 D_80218F70;
 typedef struct sndPlayVolByDist_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } sndPlayVolByDist_Struct;
@@ -271,7 +271,7 @@ void sndPlayVolByDist(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     sndPlayVolByDist_Struct *p = (sndPlayVolByDist_Struct *)D_801BBCD8->unk2C;
     f32 r;
     s32 t;
-    r = func_8012FFDC(arg0, arg1, arg2, p->a, p->b, p->c);
+    r = mathDist3(arg0, arg1, arg2, p->a, p->b, p->c);
     t = (s32)(255.0f - ((f32)((255.0) / (f64)arg3) * r));
     if (t > 0) {
         sndPlayVol(arg4, t & 0xFF);
@@ -282,29 +282,29 @@ void sndPlayVolByDist(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
 
 extern f64 D_80218F78;
 
-typedef struct func_801FCA4C_Struct {
+typedef struct sndSetVolByDist_Struct {
     u8 pad[0x30];
     f32 a;
     f32 b;
     f32 c;
-} func_801FCA4C_Struct;
+} sndSetVolByDist_Struct;
 
-#define func_801FCA4C_Struct func_801FCA4C_Struct__func_801FCA4C
-typedef struct func_801FCA4C_Struct {
+#define sndSetVolByDist_Struct sndSetVolByDist_Struct__sndSetVolByDist
+typedef struct sndSetVolByDist_Struct {
     u8 pad[0x30];
     f32 a;
     f32 b;
     f32 c;
-} func_801FCA4C_Struct;
+} sndSetVolByDist_Struct;
 
-void func_801FCA4C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
-    func_801FCA4C_Struct *pos;
+void sndSetVolByDist(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
+    sndSetVolByDist_Struct *pos;
     f32 dist;
     s32 value;
     s32 temp;
 
-    pos = (func_801FCA4C_Struct *) D_801BBCD8->unk2C;
-    dist = func_8012FFDC(arg0, arg1, arg2, pos->a, pos->b, pos->c);
+    pos = (sndSetVolByDist_Struct *) D_801BBCD8->unk2C;
+    dist = mathDist3(arg0, arg1, arg2, pos->a, pos->b, pos->c);
     temp = -((f32) ((255.0) / arg3) * dist);
     value = temp;
     if (temp < -255) {
@@ -312,30 +312,30 @@ void func_801FCA4C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     }
     sndSetParam(arg4, 1, value);
 }
-#undef func_801FCA4C_Struct
+#undef sndSetVolByDist_Struct
 
 
 
 
 
-void func_801FCAE0(f32 arg0, f32 arg1, f32 arg2, u16 arg3) {
-    func_801FCAE0_Struct2 *temp_v1;
+void sndSetPanByDir(f32 arg0, f32 arg1, f32 arg2, u16 arg3) {
+    sndSetPanByDir_Struct2 *temp_v1;
     s16 temp_a0;
     s16 sp18;
 
     temp_v1 = D_801BBCD8->unk2C;
-    sp18 = func_8001EF38(temp_v1->unk3C - temp_v1->unk30, temp_v1->unk44 - temp_v1->unk38);
+    sp18 = mathAtan2Tbl13(temp_v1->unk3C - temp_v1->unk30, temp_v1->unk44 - temp_v1->unk38);
     temp_v1 = D_801BBCD8->unk2C;
-    temp_a0 = (s16) (sp18 - func_8001EF38(arg0 - temp_v1->unk30, arg2 - temp_v1->unk38)) & 0x1FFF;
-    sndSetParam(arg3, 2, (s16) (s32) (func_8001EAD0(temp_a0) * 127.0f));
+    temp_a0 = (s16) (sp18 - mathAtan2Tbl13(arg0 - temp_v1->unk30, arg2 - temp_v1->unk38)) & 0x1FFF;
+    sndSetParam(arg3, 2, (s16) (s32) (mathSinTbl13(temp_a0) * 127.0f));
 }
 
 
-s32 func_80020DAC(u16);
+s32 sndIsPlaying(u16);
 
 void musicPlayIfNotPlaying(u16 arg0) {
-    if (func_80020DAC(arg0) == 0) {
-        func_800208C4(arg0);
+    if (sndIsPlaying(arg0) == 0) {
+        sndPlayMusic(arg0);
     }
 }
 
@@ -361,4 +361,4 @@ const u8 D_80218E60[0xFC] =
 /* hh-owned-pool musicTaskGearSound 80218F5C 80218F64 */
 /* hh-owned-pool sndPlayAtRange 80218F68 80218F70 */
 /* hh-owned-pool sndPlayVolByDist 80218F70 80218F78 */
-/* hh-owned-pool func_801FCA4C 80218F78 80218F80 */
+/* hh-owned-pool sndSetVolByDist 80218F78 80218F80 */

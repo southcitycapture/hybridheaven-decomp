@@ -19,7 +19,7 @@ void obj082CamLine2D4(struct obj082CamLine2D4_StructD *arg0, struct obj082CamLin
     t = arg1->unk0->unk30;
     t->unk8 = (f32)((f64)t->unk8 + 11.766666666666667);
     if (arg1->unk0->unk30->unk8 >= 600.0f) {
-        func_8011AAF4(D_8025C43C, 0x2D4, arg0, 0, 1, 0.0f, 35.0f, (-2375.0f), 43.0f, 0.0f, 46.0f, (-2372.0f), 20.0f, 0.0f, 55.0f, -1, -1);
+        camera_changeEX(D_8025C43C, 0x2D4, arg0, 0, 1, 0.0f, 35.0f, (-2375.0f), 43.0f, 0.0f, 46.0f, (-2372.0f), 20.0f, 0.0f, 55.0f, -1, -1);
         arg1->unk14[0x22] = 1;
         arg1->unk0->unk30->unk8 = (-2382.0f);
         ((struct obj082CamLine2D4_StructE *)D_801BBCD0)->unk2C->unk8 = arg1->unk0->unk30->unk8;

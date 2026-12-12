@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_80010550();
-extern void func_800111E0(s32, s32);
+extern s32 motionPlay();
+extern void motionSetLoop(s32, s32);
 extern void humanoidSetHandModels(s32, s32, s32);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -24,6 +24,6 @@ void battleDefenderHoldMotion(void *arg0, s32 arg1) {
     }
     var_v0[0x32] = var_v0[0x32] & 0xFF1F;
     humanoidSetHandModels((s32) arg0, arg1, 0);
-    func_800111E0(arg1, sp1C + 0x22);
-    func_80010550(arg1, sp1C);
+    motionSetLoop(arg1, sp1C + 0x22);
+    motionPlay(arg1, sp1C);
 }

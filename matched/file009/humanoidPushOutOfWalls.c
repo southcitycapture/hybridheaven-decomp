@@ -5,7 +5,7 @@ typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
 } humanoidCalcBounds_StructGlobal;
-extern humanoidCalcBounds_StructGlobal D_801BBBF0;
+extern humanoidCalcBounds_StructGlobal gGameWork;
 
 
 typedef struct humanoidPushOutOfWalls_StructObj {
@@ -27,8 +27,8 @@ typedef struct humanoidPushOutOfWalls_StructElem {
     u8 pad[0x2C];
     humanoidPushOutOfWalls_StructModel *model;
 } humanoidPushOutOfWalls_StructElem;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 extern f32 D_801E3D10;
@@ -57,11 +57,11 @@ s32 humanoidPushOutOfWalls(humanoidPushOutOfWalls_StructArg *arg0, humanoidPushO
     obj = arg0->obj;
     model = (*arg1)->model;
     pos = obj->pos;
-    sine = func_8001EAD0(model->angle);
-    cosine = func_8001EB64(model->angle);
+    sine = mathSinTbl13(model->angle);
+    cosine = mathCosTbl13(model->angle);
     hit = 0;
     i = 0;
-    if (D_801BBBF0.unk1031 < 5) return 0;
+    if (gGameWork.unk1031 < 5) return 0;
     maxdist = 0.0f;
     do {
         pos = obj->pos;
@@ -98,10 +98,10 @@ s32 humanoidPushOutOfWalls(humanoidPushOutOfWalls_StructArg *arg0, humanoidPushO
         test = colLineTestBattle(pos.x, pos.y, pos.z, x, y, z);
         i++;
         if (test) {
-            ex = *(f32 *)((u8 *)&D_801BBBF0 + 0x380) - pos.x;
-            ey = *(f32 *)((u8 *)&D_801BBBF0 + 0x384) - pos.y;
+            ex = *(f32 *)((u8 *)&gGameWork + 0x380) - pos.x;
+            ey = *(f32 *)((u8 *)&gGameWork + 0x384) - pos.y;
             hit = 1;
-            delta.z = *(f32 *)((u8 *)&D_801BBBF0 + 0x388) - pos.z;
+            delta.z = *(f32 *)((u8 *)&gGameWork + 0x388) - pos.z;
             delta.y = ey;
             delta.x = ex;
             dist = ex*ex + ey*ey + delta.z*delta.z;

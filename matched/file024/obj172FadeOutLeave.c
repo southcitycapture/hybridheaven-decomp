@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 
 typedef struct obj172FadeOutLeave_Struct {
     u8 pad[0x3C];
@@ -15,10 +15,10 @@ void obj172FadeOutLeave(obj172FadeOutLeave_Struct *arg0, struct obj172Main_Struc
         v -= 6;
         if (v < 0) {
             v = 0;
-            func_8012FE50(0x20, 0xC2, 1, 1, 0);
+            roomRequestChange(0x20, 0xC2, 1, 1, 0);
             gobjSetMidProc(arg0, obj172LeaveIdle);
         }
-        func_8001A804(5, "px py sx sy sf wr wg wb wa fr fg fb fa", 8, 8, 0x130, 0xE0, 4, 0, 0, 0, 0xFF - v, 0, 0, 0, 0xFF - v);
+        winSet(5, "px py sx sy sf wr wg wb wa fr fg fb fa", 8, 8, 0x130, 0xE0, 4, 0, 0, 0, 0xFF - v, 0, 0, 0, 0xFF - v);
         for (i = 0; i < 5; i++) {
             arg1[i]->unk30->unkB = v;
         }

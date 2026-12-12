@@ -2,7 +2,7 @@
 
 #define demoActor29WaitModel demoActor29WaitModel__demoActor29Init
 
-extern s32 func_8013B570(s32, s32, s32, s32, void (*)());
+extern s32 modelCreate(s32, s32, s32, s32, void (*)());
 extern s32 demoBlinkAdd(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_801DAC50;
 extern s32 D_801DAC58;
@@ -25,7 +25,7 @@ void demoActor29Init(s32 arg0, s32 arg1) {
     D_801DAC84 = 0;
     D_801DAC88 = 0;
     D_801DAC8C = demoBlinkAdd(arg0, 0x28, 0, 0x28, 1, 0x28, 0, 0x28, 1, 1, 0, 0);
-    func_8013B570(arg0, 0x29, 0, 4, demoActor29WaitModel);
+    modelCreate(arg0, 0x29, 0, 4, demoActor29WaitModel);
 }
 #undef demoActor29WaitModel
 
@@ -36,13 +36,13 @@ struct demoActor29WaitModel_Struct {
     s32 unk24;
 };
 
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern void gobjSetMidProc(void *, void (*)(void));
 extern void demoActor29Main();
 
 void demoActor29WaitModel(struct demoActor29WaitModel_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_8012D844(arg0, 0x28, 0);
+        objSetSeg9FromKind(arg0, 0x28, 0);
         gobjSetMidProc(arg0, demoActor29Main);
         return;
     }
@@ -75,20 +75,20 @@ extern s32 D_801DAC54;
 extern u8 D_801E11C0;
 extern u8 D_801E11D0;
 void demoActor29AlphaFadeStep(s32 arg0);
-extern s32 func_80010550(void *, void *);
-extern s32 func_80011140(void *, void *, demoActor29Main_V, u32);
-extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 motionPlay(void *, void *);
+extern s32 motionBlendToAll(void *, void *, demoActor29Main_V, u32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void demoActor29TalkAnimStep(void *);
-extern struct demoActor29Main_G D_8008DA88;
+extern struct demoActor29Main_G gProcDobjs;
 extern u8 D_801BC025[];
 extern struct demoActor29Main_H D_80171CF0;
 
 #undef demoActor29AlphaFadeStep
-#define D_8008DA88 D_8008DA88__demoActor29Main_67c9af18
+#define gProcDobjs gProcDobjs__demoActor29Main_67c9af18
 #define D_80171CF0 D_80171CF0__demoActor29Main_67c9af18
 #define D_801E11B0 D_801E11B0__demoActor29Main_67c9af18
-#define func_80011140 func_80011140__demoActor29Main_67c9af18
-#define func_8013A28C func_8013A28C__demoActor29Main_67c9af18
+#define motionBlendToAll motionBlendToAll__demoActor29Main_67c9af18
+#define humanoidSetBodyMotion humanoidSetBodyMotion__demoActor29Main_67c9af18
 #define demoActor29Main_A demoActor29Main_A__demoActor29Main_67c9af18
 #define demoActor29Main_B demoActor29Main_B__demoActor29Main_67c9af18
 #define demoActor29Main_G demoActor29Main_G__demoActor29Main_67c9af18
@@ -125,10 +125,10 @@ struct demoActor29Main_L { u8 pad[0x2C]; struct demoActor29Main_K *unk2C; };
 struct demoActor29Main_G { u8 pad[0x30]; struct demoActor29Main_L *unk30; };
 extern struct demoActor29IsMotion_Struct D_801E11B0;
 void demoActor29AlphaFadeStep(s32 arg0);
-extern s32 func_80011140(void *, void *, demoActor29Main_V, u32);
-extern void func_8013A28C(void *, demoActor29Main_W);
+extern s32 motionBlendToAll(void *, void *, demoActor29Main_V, u32);
+extern void humanoidSetBodyMotion(void *, demoActor29Main_W);
 extern void demoActor29TalkAnimStep(void *);
-extern struct demoActor29Main_G D_8008DA88;
+extern struct demoActor29Main_G gProcDobjs;
 extern struct demoActor29Main_H D_80171CF0;
 
 void demoActor29Main(struct demoActor29Main_Obj *arg0, struct demoActor29Main_A *arg1) {
@@ -140,18 +140,18 @@ void demoActor29Main(struct demoActor29Main_Obj *arg0, struct demoActor29Main_A 
     }
     if (D_801DAC70 != 0) {
         gobjCollectDobjs(arg0);
-        func_8013A28C(&D_8008DA88, *(demoActor29Main_W *)D_801DAC70);
+        humanoidSetBodyMotion(&gProcDobjs, *(demoActor29Main_W *)D_801DAC70);
         o = arg0->unk5C;
         o->unk76 = 1;
         D_801DAC70 = 0;
     }
     p = (demoActor29Main_V *)D_801DAC74;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->unk5C, *p, (u32)p->z) != 0) {
+        if (motionBlendToAll(arg1, arg0->unk5C, *p, (u32)p->z) != 0) {
             D_801DAC74 = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->unk5C) != 0) {
+        if (motionPlay(arg1, arg0->unk5C) != 0) {
             D_801DAC78 = 1;
         } else {
             D_801DAC78 = 0;
@@ -159,8 +159,8 @@ void demoActor29Main(struct demoActor29Main_Obj *arg0, struct demoActor29Main_A 
         *(demoActor29Main_W *)&D_801E11B0 = *(demoActor29Main_W *)&arg1->unk4->unk2C->unk5C;
         *(demoActor29Main_W *)&D_801E11A0 = *(demoActor29Main_W *)(D_801BC025 + 3);
         D_801DAC54 = (s32)arg1;
-        func_8013A334(&D_801E11C0, arg1, arg0->unk5C, 0xF);
-        func_8013A334(&D_801E11D0, arg1, arg0->unk5C, 0x12);
+        humanoidGetNodePos(&D_801E11C0, arg1, arg0->unk5C, 0xF);
+        humanoidGetNodePos(&D_801E11D0, arg1, arg0->unk5C, 0x12);
     }
     if (D_801DAC7C != 0) {
         demoActor29AlphaFadeStep((s32)arg0);
@@ -170,16 +170,16 @@ void demoActor29Main(struct demoActor29Main_Obj *arg0, struct demoActor29Main_A 
     }
     if (D_801DAC88 != 0) {
         D_80006214(arg0);
-        D_8008DA88.unk30->unk2C->unk28 = *D_80171CF0.unkD8->unk4;
-        D_8008DA88.unk30->unk2C->unk0 = D_80171CF0.unkD8->unk0->unk0;
-        D_8008DA88.unk30->unk2C->unk2C = D_80171CF0.unkD8->unk0->unk2;
+        gProcDobjs.unk30->unk2C->unk28 = *D_80171CF0.unkD8->unk4;
+        gProcDobjs.unk30->unk2C->unk0 = D_80171CF0.unkD8->unk0->unk0;
+        gProcDobjs.unk30->unk2C->unk2C = D_80171CF0.unkD8->unk0->unk2;
     }
 }
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80171CF0
 #undef D_801E11B0
-#undef func_80011140
-#undef func_8013A28C
+#undef motionBlendToAll
+#undef humanoidSetBodyMotion
 #undef demoActor29Main_A
 #undef demoActor29Main_B
 #undef demoActor29Main_G
@@ -297,7 +297,7 @@ void demoActor29TalkAnim(s32 arg0) {
             D_801E11E0[0] = demoTimeGetMicros();
             D_801E11E8 = 0;
         } else {
-            func_8012D844((void *)D_801DAC50, 0x28, 4);
+            objSetSeg9FromKind((void *)D_801DAC50, 0x28, 4);
         }
     } else {
         if (D_801DAC58 != 0) {
@@ -305,7 +305,7 @@ void demoActor29TalkAnim(s32 arg0) {
             D_801E11E0[0] = demoTimeGetMicros();
             D_801E11E8 = 0;
         } else {
-            func_8012D844((void *)D_801DAC50, 0x28, 0);
+            objSetSeg9FromKind((void *)D_801DAC50, 0x28, 0);
         }
     }
 }
@@ -360,7 +360,7 @@ void demoActor29SetXlu(s32 arg0) {
     temp_t0 = ((struct demoActor29SetXlu_StructRoot *)D_801DAC50)->unk5C;
     p = temp_t0->unk4;
     for (i = 1; i < temp_t0->unkC; i++) {
-        slot = (struct demoActor29SetXlu_StructObj **)((u8 *)&D_8008DA88 + i * 4);
+        slot = (struct demoActor29SetXlu_StructObj **)((u8 *)&gProcDobjs + i * 4);
         if (p[i] < 0) {
         } else {
             if (((*slot)->unk2C->unk24 & 0xFF) == 0x15) {
@@ -434,16 +434,16 @@ void demoActor29TalkAnimStep(void *arg0) {
         goto c1;
     c0:
         if (D_801DAC84 != 0) {
-            func_8012D844(arg0, 0x28, 4);
+            objSetSeg9FromKind(arg0, 0x28, 4);
         } else {
-            func_8012D844(arg0, 0x28, 0);
+            objSetSeg9FromKind(arg0, 0x28, 0);
         }
         goto end;
     c1:
         if (D_801DAC84 != 0) {
-            func_8012D844(arg0, 0x28, 5);
+            objSetSeg9FromKind(arg0, 0x28, 5);
         } else {
-            func_8012D844(arg0, 0x28, 2);
+            objSetSeg9FromKind(arg0, 0x28, 2);
         }
     end:
         D_801E11E8++;

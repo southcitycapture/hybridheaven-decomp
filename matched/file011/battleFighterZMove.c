@@ -33,14 +33,14 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 typedef struct {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 } battleFighterControl_Dev;
-#define DEV ((battleFighterControl_Dev *)&D_801BBBF0)
+#define DEV ((battleFighterControl_Dev *)&gGameWork)
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -55,7 +55,7 @@ struct battleFighterQuickStep_Struct {
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern void battleFighterControl();
 typedef struct {
     u8 pad0[0x2];
@@ -96,7 +96,7 @@ typedef struct {
     f32 unk3A8;
 } battleFighterControl_Player;
 extern void battleFighterControlIdle(void *, s32);
-extern void func_802237B0(s32, s32);
+extern void battleFighterSetCamFollow(s32, s32);
 
 extern void battleFighterZMoveSteer(s32, s32, s16);
 extern void battleFighterZMoveIdle(s32, s32);
@@ -115,17 +115,17 @@ void battleFighterZMove(s32 arg0, s32 arg1) {
         v = &D_801BC3D8;
     }
     p = A->unk68;
-    a = (s16)(0x2800 -*(s16 *)((u8 *)&D_801BBBF0 + 0x232)) & 0x1FFF;
+    a = (s16)(0x2800 -*(s16 *)((u8 *)&gGameWork + 0x232)) & 0x1FFF;
     v->unk392 = 0;
     x = (f32)((f64)-p->unk6 / 20.0);
     y = (f32)((f64)p->unk8 / 20.0);
     if ((f64)(x * x + y * y) > 1.0) {
-        func_802237B0(arg0, 1);
-        ang = func_8001EF38(x, y) + a;
+        battleFighterSetCamFollow(arg0, 1);
+        ang = mathAtan2Tbl13(x, y) + a;
         battleFighterZMoveSteer(arg0, arg1, ang);
         return;
     }
-    func_802237B0(arg0, 0);
+    battleFighterSetCamFollow(arg0, 0);
     if (((battleFighterControl_Player *)v)->unk390 == 4) {
         battleFighterZMoveIdle(arg0, arg1);
         return;

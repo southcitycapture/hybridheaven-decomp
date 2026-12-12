@@ -10,7 +10,7 @@ typedef struct itemUseFxEnd_Struct {
     u16 unk4E;
 } itemUseFxEnd_Struct;
 extern itemUseFxEnd_Struct *D_801E4080;
-typedef struct T_func_801CC9B0_ret_801CC9EC { /* size >= 0x50 */
+typedef struct T_itemUsePlayerStart_ret_801CC9EC { /* size >= 0x50 */
     /* 0x000 */ u8 pad0[0x30];
     /* 0x030 */ u8 unk30; /* 6 uses */
     /* 0x031 */ u8 pad31[0x3];
@@ -20,7 +20,7 @@ typedef struct T_func_801CC9B0_ret_801CC9EC { /* size >= 0x50 */
     /* 0x037 */ u8 pad37[0x15];
     /* 0x04C */ u16 unk4C; /* 13 uses */
     /* 0x04E */ u16 unk4E; /* 4 uses */
-} T_func_801CC9B0_ret_801CC9EC;
+} T_itemUsePlayerStart_ret_801CC9EC;
 extern void gobjSetMidProc(void *, void *);
 void itemUseFxGlowB(void *arg0, s32 arg1);
 void itemUseFxBurstB(u8 *arg0, s32 arg1);
@@ -28,7 +28,7 @@ void itemUseFxBurstB(u8 *arg0, s32 arg1);
 extern void itemUseFxBurstA(void *, s32);
 extern void itemUseFxGlowA(void *, s32);
 
-#define OBJ ((T_func_801CC9B0_ret_801CC9EC *)D_801E4080)
+#define OBJ ((T_itemUsePlayerStart_ret_801CC9EC *)D_801E4080)
 
 void itemUseFxInit(void *arg0, s32 arg1)
 {

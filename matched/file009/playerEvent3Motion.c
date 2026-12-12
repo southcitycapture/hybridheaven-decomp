@@ -23,26 +23,26 @@ typedef struct playerEvent3Motion_StructBBBF0 {
 
 void playerEvent3Motion(playerEvent3Motion_StructArg *arg0, s32 arg1) {
     extern void playerEventDispatch();
-    extern void func_801E5010();
+    extern void playerMoveMain();
     s32 temp_a1;
     s32 temp_a0;
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
-        temp_a0 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk1DA;
-        ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk1DC = 1;
+    if (objMotionStep(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
+        temp_a0 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk1DA;
+        ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk1DC = 1;
         if (temp_a0 == 1) {
             gobjSetMidProc(arg0, playerEventDispatch);
-            temp_a0 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk1DA;
+            temp_a0 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk1DA;
         }
         if (temp_a0 == 2) {
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk18E = 3;
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unk190 = 0;
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkEF0 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkEF0 & 0xFFBF;
-            ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkDC->unk2C = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkDC->unk2C | 0x40;
-            arg0->unk54 = ((playerEvent3Motion_StructBBBF0 *)D_801BBBF0)->unkEFC;
-            gobjSetMidProc(arg0, func_801E5010);
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk18E = 3;
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unk190 = 0;
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkEF0 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkEF0 & 0xFFBF;
+            ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkDC->unk2C = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkDC->unk2C | 0x40;
+            arg0->unk54 = ((playerEvent3Motion_StructBBBF0 *)gGameWork)->unkEFC;
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     }
 }

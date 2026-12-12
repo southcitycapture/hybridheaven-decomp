@@ -17,7 +17,7 @@ extern void battleGetUpStart(void *, void *);
 extern u8 battleFighterDownWaitEnd[];
 extern battleDownAttackTakeHit_Anim D_80387B38;
 
-extern void func_8013A28C();
+extern void humanoidSetBodyMotion();
 
 typedef struct battlePullUpRise_Arg0 {
     u8 pad0[0x5C];
@@ -30,7 +30,7 @@ void battlePullUpRise(battlePullUpRise_Arg0 *arg0, struct battleGroundTechApproa
     battleDownAttackTakeHit_Anim sp24;
 
     sp34 = arg0->unk5C;
-    if (arg0 == (void *)D_801BBBF0.unkDC) {
+    if (arg0 == (void *)gGameWork.unkDC) {
         st = (battlePullUpRise_State *)D_801BC03C;
     } else {
         st = (battlePullUpRise_State *)D_801BC3D8;
@@ -42,13 +42,13 @@ void battlePullUpRise(battlePullUpRise_Arg0 *arg0, struct battleGroundTechApproa
         gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);
         return;
     }
-    if (*((u8 *)&D_801BBBF0 + 0x1031) != 0xF) {
+    if (*((u8 *)&gGameWork + 0x1031) != 0xF) {
         if (st->g == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        func_802237B0(arg0, 1);
-        if (func_80010550(arg1, sp34) != 0) {
+        battleFighterSetCamFollow(arg0, 1);
+        if (motionPlay(arg1, sp34) != 0) {
             if (st->f == 1) {
                 st->f = 2;
                 *(u32 *)&sp24 = 0x0190001C;
@@ -58,9 +58,9 @@ void battlePullUpRise(battlePullUpRise_Arg0 *arg0, struct battleGroundTechApproa
             }
             (*arg1)->unk2C->unk12 += 0x1000;
             (*arg1)->unk2C->unk12 &= 0x1FFF;
-            func_8013A28C(arg1, sp24);
-            func_80010550(arg1, sp34);
-            func_802237B0(arg0, 0);
+            humanoidSetBodyMotion(arg1, sp24);
+            motionPlay(arg1, sp34);
+            battleFighterSetCamFollow(arg0, 0);
             battleGetUpStart(arg0, arg1);
         }
     }

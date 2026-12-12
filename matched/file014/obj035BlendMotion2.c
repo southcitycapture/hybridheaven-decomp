@@ -7,7 +7,7 @@ struct obj035Think_Table {
 };
 extern void gobjSetMidProc(void *, s32);
 extern s32 randInt(s32);
-extern s32 func_8012CE9C();
+extern s32 objMotionStep();
 extern s32 obj035CheckEvents();
 
 typedef struct obj035BlendMotion2_StructInner {
@@ -28,12 +28,12 @@ extern struct obj035Think_Table D_802484D0;
 extern u8 D_80243C48[];
 
 extern s32 obj035CheckEvents();
-extern s32 func_8012CE9C();
+extern s32 objMotionStep();
 void obj035BlendMotion2(obj035BlendMotion2_Struct *arg0, s32 arg1) {
     obj035BlendMotion2_StructInner *sp2C;
 
     sp2C = arg0->unk5C;
-    if ((obj035CheckEvents() == 0) && (func_8012CE9C(arg1, sp2C, D_802484D0, 0xA) == 0) && (D_80010550(arg1, sp2C) != 0)) {
+    if ((obj035CheckEvents() == 0) && (objMotionStep(arg1, sp2C, D_802484D0, 0xA) == 0) && (D_80010550(arg1, sp2C) != 0)) {
         arg0->unk2C = arg0->unk2C | 0x80;
         sp2C->unk78 = 1;
         arg0->unk94 = (s16) (randInt(0x100) + 0x200);

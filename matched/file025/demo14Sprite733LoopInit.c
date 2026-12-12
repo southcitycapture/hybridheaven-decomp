@@ -48,8 +48,8 @@ struct demo14Sprite733LoopInit_Arg {
 void demo14Sprite733LoopInit(struct demo14Sprite733LoopInit_Arg *arg0, struct demo14Sprite733LoopInit_Outer **arg1) {
     dobjCreate((s32)arg0, D_801DA840);
     gobjCollectDobjs((s32)arg0);
-    func_8012C89C(arg0, 0, 0xA7, 0);
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
+    objSetDobjKindModel(arg0, 0, 0xA7, 0);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

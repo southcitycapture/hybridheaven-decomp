@@ -78,8 +78,8 @@ struct demo18Cut0Task3Thread0Act1_Obj {
 #define R ((struct demo18Cut0Task3Thread0Act1_Obj *)D_8038D8D0)
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012CF8C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void kindGetSegAddr(s32, s32, s32, s32);
 extern void *demoGetTask();
 extern u8 func_801D9F00[];
 s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
@@ -106,24 +106,24 @@ s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         var_s0 += 1;
     } while (var_s0 != 3);
     gobjCollectDobjs(Q);
-    func_8012C89C(Q, 0, 0x463, 2);
-    func_8012C89C(Q, 1, 0x463, 3);
-    func_8012C89C(Q, 2, 0x463, 4);
-    func_8012C89C(Q, 3, 0x463, 5);
-    func_8012C89C(Q, 4, 0x464, 0);
-    func_8012C89C(Q, 5, 0x464, 1);
-    func_8012C89C(Q, 6, 0x464, 2);
+    objSetDobjKindModel(Q, 0, 0x463, 2);
+    objSetDobjKindModel(Q, 1, 0x463, 3);
+    objSetDobjKindModel(Q, 2, 0x463, 4);
+    objSetDobjKindModel(Q, 3, 0x463, 5);
+    objSetDobjKindModel(Q, 4, 0x464, 0);
+    objSetDobjKindModel(Q, 5, 0x464, 1);
+    objSetDobjKindModel(Q, 6, 0x464, 2);
     R->m1C->l->unk30 = 0;
     R->m1C->l->unk28 = 0;
     R->m1C->l->unk0 = 0;
     R->m1C->l->unk2C = 0;
-    func_8012CF8C(Q, (s32)R->m1C->l + 0x40, 0x375, 0); goto La; La:
+    kindGetSegAddr(Q, (s32)R->m1C->l + 0x40, 0x375, 0); goto La; La:
     R->m20->l->unk30 = 0;
     R->m20->l->unk28 = 0;
     R->m20->l->unk0 = 0;
     R->m20->l->unk2C = 0;
-    func_8012CF8C(Q, (s32)R->m20->l + 0x40, 0x378, 0); goto Lb; Lb:
-    func_8012C89C(Q, 9, 0x465, 0); goto Lc; Lc:
+    kindGetSegAddr(Q, (s32)R->m20->l + 0x40, 0x378, 0); goto Lb; Lb:
+    objSetDobjKindModel(Q, 9, 0x465, 0); goto Lc; Lc:
     R->m0->l->unk4 = 0.0f;
     R->m0->l->unk8 = 0.0f;
     R->m0->l->unkC = 0.0f;

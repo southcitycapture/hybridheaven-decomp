@@ -39,25 +39,25 @@ typedef struct obj011Init_StructGlobal {
 } obj011Init_StructGlobal;
 extern s32 dobjCreate(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern u8 D_80164F40[];
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80178C94[];
 extern u8 D_8017AE58[];
 extern u8 D_8017B2A0[];
-extern obj011Init_StructGlobal D_801BBBF0;
+extern obj011Init_StructGlobal gGameWork;
 
 void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
     s16 temp_v0;
     obj011Init_Struct30 *temp;
     f32 scale;
 
-    D_801BBBF0.unk168 = 1;
+    gGameWork.unk168 = 1;
     if (arg0->unk98 == 4) {
-        dobjCreate(D_801BBBF0.unk54, D_80178C94);
+        dobjCreate(gGameWork.unk54, D_80178C94);
         gobjSetMidProc((s32)arg0, (void (*)(void))wipeProcNop);
         return;
     }
-    if (dobjCreate(arg0, D_80164F40) != 0) {
+    if (dobjCreate(arg0, gSdataModelDobjDesc) != 0) {
         gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 1;
         D_801BBD54 = 1;
@@ -84,7 +84,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk18 = scale;
             (*arg1)->unk30->unk1C = scale;
             (*arg1)->unk30->unk20 = scale;
-            func_8012C89C(arg0, 0, 5, 0);
+            objSetDobjKindModel(arg0, 0, 5, 0);
             (*arg1)->unk30->unk30 = (u32)D_8017B2A0 | 0x40000000;
             (*arg1)->unk24 = 0x80000000;
             temp = (*arg1)->unk30;
@@ -100,7 +100,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk24 = 0x80000100;
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
-            func_8012C89C(arg0, 0, 5, 2);
+            objSetDobjKindModel(arg0, 0, 5, 2);
             gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
@@ -113,7 +113,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk18 = scale;
             (*arg1)->unk30->unk1C = scale;
             (*arg1)->unk30->unk20 = scale;
-            func_8012C89C(arg0, 0, 5, 1);
+            objSetDobjKindModel(arg0, 0, 5, 1);
             (*arg1)->unk24 = 0x80000000;
             (*arg1)->unk30->unk30 = (u32)D_8017B2A0 | 0x40000000;
             temp = (*arg1)->unk30;
@@ -129,7 +129,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk24 = 0x80000100;
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
-            func_8012C89C(arg0, 0, 5, 3);
+            objSetDobjKindModel(arg0, 0, 5, 3);
             gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)-arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern s8 D_801BBD54;
 extern u8 D_8038F800[];
 extern u8 D_80400000[];
@@ -12,7 +12,7 @@ extern s32 mainIsHiRes(void);
 extern void gobjSetMidProc(s32, void (*)(void));
 extern s32 dobjCreate(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern wipeFadeInit_Gfx *func_8001F430(s32);
+extern wipeFadeInit_Gfx *heapMallocClear(s32);
 void wipeStripsStart(s32 arg0, s32 arg1);
 void wipeStripsWaitFrameBuffer(void *arg0, s32 arg1);
 void wipeStripsProcNop(s32 arg0, s32 arg1);
@@ -80,15 +80,15 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
     case 0:
         arg0->unk2C |= 0x20;
         for (i = 0; i <= arg0->unk91; i++) {
-            if (dobjCreate(arg0, D_80164F40) == 0) {
+            if (dobjCreate(arg0, gSdataModelDobjDesc) == 0) {
                 return;
             }
         }
         gobjCollectDobjs(arg0);
         if (mainIsHiRes() != 0) {
-            gfx = func_8001F430(0x2000);
+            gfx = heapMallocClear(0x2000);
         } else {
-            gfx = func_8001F430(0x1000);
+            gfx = heapMallocClear(0x1000);
         }
         arg0->unk98 = gfx;
         for (i = 0; i <= arg0->unk91; i++) {

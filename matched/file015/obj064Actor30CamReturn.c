@@ -37,10 +37,10 @@ void obj064Actor30CamReturn(obj064Actor30CamReturn_Arg0 *arg0, obj064Actor30CamR
   s32 new_var;
   obj064Actor30CamReturn_Glob *g;
   obj064Actor30CamReturn_Sub *temp_v0;
-  extern s32 func_80010550();
+  extern s32 motionPlay();
   new_var = arg0->unk5C;
-  func_80010550(arg1, new_var);
-  g = (obj064Actor30CamReturn_Glob *) (&D_801BBBF0);
+  motionPlay(arg1, new_var);
+  g = (obj064Actor30CamReturn_Glob *) (&gGameWork);
   g->unk1F0 = (f32) (((f64) (*arg1)->unk2C->unkC) - 3.5);
   g->unk1FC = (*arg1)->unk2C->unkC;
   func_801C3DC8(arg0, g->unk1E8, g->unk1EC, g->unk1F0, g->unk1F4, g->unk1F8, g->unk1FC, 0.1f, 35.0f);

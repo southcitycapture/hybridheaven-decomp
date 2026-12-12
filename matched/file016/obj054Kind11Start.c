@@ -5,11 +5,11 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern u8 D_80249A58[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-void func_8012C89C(void *, s32, s32, s32);
+void objSetDobjKindModel(void *, s32, s32, s32);
 
 
 typedef struct {
@@ -27,11 +27,11 @@ extern f32 D_8024F09C;
 
 void obj054Kind11Start(obj054Kind11Start_Arg *arg0, obj054Kind11Start_Outer **arg1) {
     obj054Kind11Start_Frame sp;
-    sp.s = D_80164F40;
+    sp.s = gSdataModelDobjDesc;
     sp.s.unk4 = 0x80000600;
     dobjCreate(arg0, &sp.s);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xCF, 7);
+    objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->p->u24 |= 0x300;
     (*arg1)->p->u30 = (s32)D_80249A58 | 0x40000000;
     (*arg1)->p->f1C = 0.0199999996f;

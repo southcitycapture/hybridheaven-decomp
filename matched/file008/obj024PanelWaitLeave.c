@@ -10,7 +10,7 @@ typedef struct obj024TriggerMain_Struct {
     u8 pad1[0x54];
     u16 unk90;
 } obj024TriggerMain_Struct;
-s32 func_8012A630(obj024TriggerMain_Struct *arg0, f32 arg1);
+s32 objIsPlayerNear(obj024TriggerMain_Struct *arg0, f32 arg1);
 typedef struct obj024PanelWait_StructPos {
     u8 pad[4];
     f32 x;
@@ -51,7 +51,7 @@ extern s16 D_801BBD84;
 void obj024PanelWaitLeave(obj024PanelWaitLeave_Struct *arg0, s32 arg1)
 {
   D_801BBD84 = 2;
-  if (func_8012A630(arg0, (f32) (((((u32) arg0->unk38->unk10) >> 0x10) & 0xFF) + 0x1E)) == 0)
+  if (objIsPlayerNear(arg0, (f32) (((((u32) arg0->unk38->unk10) >> 0x10) & 0xFF) + 0x1E)) == 0)
   {
     gobjSetMidProc(arg0, &obj024PanelWait);
   }

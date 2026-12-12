@@ -642,17 +642,17 @@ struct mathRotVecYZ_Struct {
     f32 unk8;
 };
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void mathRotVecYZ(struct mathRotVecYZ_Struct *arg0, s16 arg1) {
     f32 sp24;
     f32 sp20;
 
-    sp20 = func_8001EB64(arg1);
-    sp24 = (arg0->unk4 * sp20) - (func_8001EAD0(arg1) * arg0->unk8);
-    sp20 = func_8001EAD0(arg1);
-    arg0->unk8 = (func_8001EB64(arg1) * arg0->unk8) + (arg0->unk4 * sp20);
+    sp20 = mathCosTbl13(arg1);
+    sp24 = (arg0->unk4 * sp20) - (mathSinTbl13(arg1) * arg0->unk8);
+    sp20 = mathSinTbl13(arg1);
+    arg0->unk8 = (mathCosTbl13(arg1) * arg0->unk8) + (arg0->unk4 * sp20);
     arg0->unk4 = sp24;
 }
 
@@ -667,10 +667,10 @@ void mathRotVecXY(struct mathRotVecXY_Struct *arg0, s16 arg1) {
     f32 sp24;
     f32 sp20;
 
-    sp20 = func_8001EB64(arg1);
-    sp24 = (arg0->unk0 * sp20) - (func_8001EAD0(arg1) * arg0->unk4);
-    sp20 = func_8001EAD0(arg1);
-    arg0->unk4 = (func_8001EB64(arg1) * arg0->unk4) + (arg0->unk0 * sp20);
+    sp20 = mathCosTbl13(arg1);
+    sp24 = (arg0->unk0 * sp20) - (mathSinTbl13(arg1) * arg0->unk4);
+    sp20 = mathSinTbl13(arg1);
+    arg0->unk4 = (mathCosTbl13(arg1) * arg0->unk4) + (arg0->unk0 * sp20);
     arg0->unk0 = sp24;
 }
 

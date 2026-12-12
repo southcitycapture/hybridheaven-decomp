@@ -14,10 +14,10 @@ extern f32 D_801BBF44[];
 extern f32 D_801BBF54;
 extern u16 D_80217C88[];
 extern u16 D_80217C90[];
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
@@ -51,12 +51,12 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
-extern s16 func_801FD284(s16,s16,f32);
+extern s32 obj054Spawn(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
+extern s16 mathAngleLerp(s16,s16,f32);
 extern s32 mathAngleWithin(s16, s16, s32);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern s32 playerShotRemove(s32);
 struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -65,8 +65,8 @@ void obj054NextSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
 u8 obj054GetSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 randInt();
 
 typedef struct obj054Kind39Step_StructA {
@@ -104,7 +104,7 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
     case 2:
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
-        if ((func_80150584() == 0) && (func_801C3D20(arg0->unk94, arg0->unk9C, 60.0f) != 0)) {
+        if ((doorIsPassing() == 0) && (func_801C3D20(arg0->unk94, arg0->unk9C, 60.0f) != 0)) {
             if ((arg0->unk98 - 18.0f <= D_801BBCD0->inner->y) && (D_801BBCD0->inner->y < arg0->unk98 + 3.0f) && (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, D_801BBCD0->inner->x, arg0->unk98, D_801BBCD0->inner->z) == 0)) {
                 arg0->unk90 = 4;
                 arg0->unk3C = 0;
@@ -118,10 +118,10 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
         sp6A = (s16)(randInt(0x555) + D_801BBCD0->inner->angle - 0x2AA) & 0x1FFF;
-        sp74 = func_8001EAD0((s16)sp6A) * 40.0f + D_801BBCD0->inner->x;
-        sp70 = func_8001EB64((s16)sp6A) * 40.0f + D_801BBCD0->inner->z;
-        sp6A = func_8001EF38(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C);
-        arg0->unkA2 = func_801FD284(arg0->unkA2, (s16)sp6A, 0.4f);
+        sp74 = mathSinTbl13((s16)sp6A) * 40.0f + D_801BBCD0->inner->x;
+        sp70 = mathCosTbl13((s16)sp6A) * 40.0f + D_801BBCD0->inner->z;
+        sp6A = mathAtan2Tbl13(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C);
+        arg0->unkA2 = mathAngleLerp(arg0->unkA2, (s16)sp6A, 0.4f);
         if (mathAngleWithin(arg0->unkA2, (s16)sp6A, 0x71)) {
             arg0->unk40 = (sp74 - arg0->unk94) / 9.0f;
             arg0->unk48 = (sp70 - arg0->unk9C) / 9.0f;
@@ -132,9 +132,9 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
         }
         break;
     case 5:
-        arg0->unkA2 = func_801FD284(arg0->unkA2, func_8001EF38(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C), 0.3f);
-        hit = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x12, 0, 1);
-        if (hit) func_801FD260(hit, arg0);
+        arg0->unkA2 = mathAngleLerp(arg0->unkA2, mathAtan2Tbl13(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C), 0.3f);
+        hit = obj054Spawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x12, 0, 1);
+        if (hit) obj054AdoptChild(hit, arg0);
         if (sp64 >= 6) {
             arg0->unk40 = (f64)arg0->unk40 * 0.6;
             arg0->unk48 = (f64)arg0->unk48 * 0.6;
@@ -155,10 +155,10 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
         if (sp64 == 9) {
-            hit = func_801FD168((f32)((f64)func_8001EAD0(arg0->unkA2) * 7.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)func_8001EB64(arg0->unkA2) * 7.9 + (f64)arg0->unk9C), (f32)((f64)func_8001EAD0(arg0->unkA2) * 3.0), (f32)((f64)-func_8001EAD0(arg0->unkA0) * 3.0), (f32)((f64)func_8001EB64(arg0->unkA2) * 3.0), arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x13, 0, 0);
-            if (hit) func_801FD260(hit, arg0);
-            hit = func_801FD168((f32)((f64)func_8001EAD0(arg0->unkA2) * 3.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)func_8001EB64(arg0->unkA2) * 3.9 + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x15, 0, 0);
-            if (hit) func_801FD260(hit, arg0);
+            hit = obj054Spawn((f32)((f64)mathSinTbl13(arg0->unkA2) * 7.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)mathCosTbl13(arg0->unkA2) * 7.9 + (f64)arg0->unk9C), (f32)((f64)mathSinTbl13(arg0->unkA2) * 3.0), (f32)((f64)-mathSinTbl13(arg0->unkA0) * 3.0), (f32)((f64)mathCosTbl13(arg0->unkA2) * 3.0), arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x13, 0, 0);
+            if (hit) obj054AdoptChild(hit, arg0);
+            hit = obj054Spawn((f32)((f64)mathSinTbl13(arg0->unkA2) * 3.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)mathCosTbl13(arg0->unkA2) * 3.9 + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x15, 0, 0);
+            if (hit) obj054AdoptChild(hit, arg0);
             sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C90[obj054GetSoundIndex((void *)arg0) % 3]);
         }
         if (sp64 >= 45) {
@@ -192,25 +192,25 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
     }
     if (func_801C3D20(arg0->unk94, arg0->unk9C, 8.0f)) {
         if ((f64)arg0->unk98 - 20.0 <= (f64)D_801BBCD0->inner->y && (f64)D_801BBCD0->inner->y <= (f64)arg0->unk98 + 4.0) {
-            sp6A = (s16)(func_8001EF38(arg0->unk94 - D_801BBCD0->inner->x, arg0->unk9C - D_801BBCD0->inner->z) + 0x16) & 0x1FFF;
-            trig = func_8001EAD0((s16)sp6A);
+            sp6A = (s16)(mathAtan2Tbl13(arg0->unk94 - D_801BBCD0->inner->x, arg0->unk9C - D_801BBCD0->inner->z) + 0x16) & 0x1FFF;
+            trig = mathSinTbl13((s16)sp6A);
             arg0->unk40 = (f64)D_801BBCD0->inner->x + trig * 8.0 - (f64)arg0->unk94;
-            trig = func_8001EB64((s16)sp6A);
+            trig = mathCosTbl13((s16)sp6A);
             arg0->unk48 = (f64)D_801BBCD0->inner->z + trig * 8.0 - (f64)arg0->unk9C;
         }
     }
     if (arg0->unk40 != 0.0f || arg0->unk44 != 0.0f) {
-        sp6A = func_8001EF38(arg0->unk40, arg0->unk48);
+        sp6A = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
         speed = func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40);
         if ((f64)speed < 6.0) speed = 6.0f;
-        if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0((s16)sp6A) * speed + arg0->unk94, arg0->unk98, func_8001EB64((s16)sp6A) * speed + arg0->unk9C)) {
-            sp6A = func_8001EF38(D_801BBF44[2], D_801BBF54);
-            arg0->unk40 = (f64)func_8001EAD0((s16)sp6A) * 3.0;
-            arg0->unk48 = (f64)func_8001EB64((s16)sp6A) * 3.0;
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, mathSinTbl13((s16)sp6A) * speed + arg0->unk94, arg0->unk98, mathCosTbl13((s16)sp6A) * speed + arg0->unk9C)) {
+            sp6A = mathAtan2Tbl13(D_801BBF44[2], D_801BBF54);
+            arg0->unk40 = (f64)mathSinTbl13((s16)sp6A) * 3.0;
+            arg0->unk48 = (f64)mathCosTbl13((s16)sp6A) * 3.0;
         }
     }
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {
-        hit = func_801FD68C((void *)arg0);
+        hit = obj054CheckShotHit((void *)arg0);
         sp78 = hit;
         if (hit) {
             arg0->unk40 = 0.0f;
@@ -227,11 +227,11 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
                 arg1->unk4->unk30->unk49 = 0;
                 arg1->unk4->unk30->unk4A = 0;
             }
-            func_801FDB3C(sp78);
+            playerShotRemove(sp78);
         }
     }
     arg1->unk0->unk30->unk4 = arg0->unk94;
-    arg1->unk0->unk30->unk8 = (f64)func_8001EAD0(arg0->unk92) * 0.5 + (f64)arg0->unk98;
+    arg1->unk0->unk30->unk8 = (f64)mathSinTbl13(arg0->unk92) * 0.5 + (f64)arg0->unk98;
     arg1->unk0->unk30->unkC = arg0->unk9C;
     arg1->unk0->unk30->unk10 = 0;
     arg1->unk0->unk30->unk12 = arg0->unkA2;

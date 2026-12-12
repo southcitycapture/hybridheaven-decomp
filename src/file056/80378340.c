@@ -22,18 +22,18 @@ void playerItemLoadModel(s32 arg0, s32 arg1) {
 #define itemGetWindowIdle itemGetWindowIdle__itemGetWindowInit
 extern void gobjSetMidProc(s32, void *);
 
-extern void func_802169AC(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void dobjCreateSpriteLocal(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void gobjSetLastDobjColors(void *, s32, s32);
 extern void itemGetWindowIdle(s32 arg0, s32 arg1);
 
 void itemGetWindowInit(void *arg0, s32 arg1) {
     u8 sp47[4];
 
-    func_802169AC(arg0, &sp47[3], 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
+    dobjCreateSpriteLocal(arg0, &sp47[3], 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
     gobjSetLastDobjColors(arg0, 2, 0);
-    func_802169AC(arg0, &sp47[3], 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
+    dobjCreateSpriteLocal(arg0, &sp47[3], 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
     gobjSetLastDobjColors(arg0, 2, 0);
-    func_802169AC(arg0, &sp47[3], 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
+    dobjCreateSpriteLocal(arg0, &sp47[3], 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
     gobjSetLastDobjColors(arg0, 2, 0);
     gobjSetMidProc(arg0, itemGetWindowIdle);
 }
@@ -48,12 +48,12 @@ void itemGetWindowIdle(s32 arg0, s32 arg1) {
 }
 
 #define playerItemReach playerItemReach__playerItemStart
-extern void func_8001F75C(s32);
-extern void func_8001F6E4();
-extern s32 func_800113D0(s32 *, u16 *);
-extern void func_80011198(s32, s32);
-extern void func_80011140();
-extern s32 func_80126A0C(s32, s32, s32);
+extern void gobjClearPausable(s32);
+extern void gobjPauseOn();
+extern s32 motionClearHold(s32 *, u16 *);
+extern void motionResetBlend(s32, s32);
+extern void motionBlendToAll();
+extern s32 fileLoadThrottled(s32, s32, s32);
 extern s32 camera_create(u16);
 extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxGetStyle(u16);
@@ -62,7 +62,7 @@ extern s32 gobjCreateChild(s32, void *);
 extern void savePointStart();
 extern void playerItemReach();
 extern u8 D_80388954[];
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 extern struct playerItemWaitMotion_Struct2 D_80216B90;
 extern struct playerItemWaitMotion_Struct2 D_8038897C;
 extern struct playerItemWaitMotion_Struct2 D_80388994;
@@ -88,7 +88,7 @@ typedef struct playerItemStart_Vec {
     s32 unk8;
 } playerItemStart_Vec;
 
-#define G ((u8 *)&D_801BBBF0)
+#define G ((u8 *)&gGameWork)
 extern u16 D_80011140(s32, s32, playerItemStart_Vec, s32);
 #define CALL_80011140 D_80011140
 #define VEC(p) (*(playerItemStart_Vec *)(p))
@@ -99,8 +99,8 @@ void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
 
     sp = arg0->unk5C;
     if (G[0x182] == 0 && G[0x187] == 0) {
-        func_8001F75C(*(s32 *)(G + 0xDC));
-        func_8001F6E4();
+        gobjClearPausable(*(s32 *)(G + 0xDC));
+        gobjPauseOn();
         arg0->unk48 = 0.0f;
         arg0->unk2C |= 0xE0;
         arg0->unk44 = 0.0f;
@@ -110,10 +110,10 @@ void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
         D_8038A900 = 0;
         D_8038A908 = 0;
         D_8038A90A = 0;
-        if (func_80126A0C((s32)arg0, 0xC1, 0) != 0) {
-            func_800113D0(arg1, sp + 0x22);
+        if (fileLoadThrottled((s32)arg0, 0xC1, 0) != 0) {
+            motionClearHold(arg1, sp + 0x22);
             camera_create(0x10);
-            func_80011198(arg1, sp);
+            motionResetBlend(arg1, sp);
             if (itemObjIsBox(*(u16 *)(G + 0x244)) != 0) {
                 v = itemObjBoxGetStyle(*(u16 *)(G + 0x244));
                 if (v != 0) {
@@ -160,8 +160,8 @@ void playerItemWaitBox(s32 arg0, s32 arg1) {
     }
 }
 
-#define D_801BBBF0 D_801BBBF0__playerItemReach
-#define func_80011140 func_80011140__playerItemReach
+#define gGameWork gGameWork__playerItemReach
+#define motionBlendToAll motionBlendToAll__playerItemReach
 #define playerItemWaitBox playerItemWaitBox__playerItemReach
 void playerItemWaitBox(s32 arg0, s32 arg1);
 typedef struct playerItemWaitMotion_Struct2 {
@@ -169,13 +169,13 @@ typedef struct playerItemWaitMotion_Struct2 {
     s32 unk4;
     s32 unk8;
 } playerItemWaitMotion_Struct2;
-extern s32 func_80010550(s32, s32);
-extern u16 func_80011140(s32, s32, playerItemWaitMotion_Struct2, s32);
+extern s32 motionPlay(s32, s32);
+extern u16 motionBlendToAll(s32, s32, playerItemWaitMotion_Struct2, s32);
 typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern playerItemEnd_Globals D_801BBBF0;
+extern playerItemEnd_Globals gGameWork;
 
 typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
@@ -194,15 +194,15 @@ void playerItemReach(playerItemReach_S0 *arg0, s32 arg1) {
     u32 a;
 
     if (s->unk1C == 0x0168003C || *p == 0x0168002D) {
-        a = func_80010550(arg1, (s32)s) & 0xFFFF;
+        a = motionPlay(arg1, (s32)s) & 0xFFFF;
     } else {
-        func_80011140(arg1, (s32)s, *D_8038A904, 5);
+        motionBlendToAll(arg1, (s32)s, *D_8038A904, 5);
         a = 0;
     }
     if (*p == 0x0168003C || *p == 0x0168002D) {
         if (a != 0) {
-            if (itemObjIsBox(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
-                itemObjBoxOpen(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
+            if (itemObjIsBox(*(u16 *)((u8 *)&gGameWork + 0x244)) != 0) {
+                itemObjBoxOpen(*(u16 *)((u8 *)&gGameWork + 0x244));
                 gobjSetMidProc((s32)arg0, playerItemWaitBox);
             } else {
                 gobjSetMidProc((s32)arg0, playerItemTake);
@@ -210,8 +210,8 @@ void playerItemReach(playerItemReach_S0 *arg0, s32 arg1) {
         }
     }
 }
-#undef D_801BBBF0
-#undef func_80011140
+#undef gGameWork
+#undef motionBlendToAll
 #undef playerItemWaitBox
 
 /* Readonly diagnostics, formerly frozen rodata_80378340_803893C0. */
@@ -250,13 +250,13 @@ const u8 D_803894C8[0x8] =
 #define D_803894C8 D_803894C8__playerItemTake
 #define D_803894FC D_803894FC__playerItemTake
 #define D_8038A90C D_8038A90C__playerItemTake
-#define func_80133980 func_80133980__playerItemTake
+#define evtFlagSet evtFlagSet__playerItemTake
 #define itemAddCount itemAddCount__playerItemTake
 #define itemGetName itemGetName__playerItemTake
 #define itemHighlightCreate itemHighlightCreate__playerItemTake
 #define itemObjRemove itemObjRemove__playerItemTake
 #define itemObjSetKind itemObjSetKind__playerItemTake
-#define func_8014B4A0 func_8014B4A0__playerItemTake
+#define itemObjGetPos itemObjGetPos__playerItemTake
 #define playerItemReach_S0 playerItemReach_S0__playerItemTake
 #define playerItemReach_S1 playerItemReach_S1__playerItemTake
 #define playerItemShowIcon playerItemShowIcon__playerItemTake
@@ -296,7 +296,7 @@ typedef struct playerItemTake_Vec {
 
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern void D_8013A28C(s32, s32, s32, s32);
 extern s32 itemAddCount(u8, s32, s32);
 extern s32 itemGetName(u8);
@@ -304,7 +304,7 @@ extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern playerItemTake_StructG *B_801BBCD8;
 extern u8 D_80388968[];
 extern playerItemTake_Vec D_80388988;
@@ -332,13 +332,13 @@ extern u8 playerItemShowIcon[];
 #undef D_803894A0
 #undef D_803894C8
 #undef D_8038A90C
-#undef func_80133980
+#undef evtFlagSet
 #undef itemAddCount
 #undef itemGetName
 #undef itemHighlightCreate
 #undef itemObjRemove
 #undef itemObjSetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef playerItemReach_S0
 #undef playerItemReach_S1
 #undef playerItemShowIcon
@@ -357,13 +357,13 @@ extern u8 playerItemShowIcon[];
 #define D_803894A0 D_803894A0__playerItemTake_920f32c5
 #define D_803894C8 D_803894C8__playerItemTake_920f32c5
 #define D_8038A90C D_8038A90C__playerItemTake_920f32c5
-#define func_80133980 func_80133980__playerItemTake_920f32c5
+#define evtFlagSet evtFlagSet__playerItemTake_920f32c5
 #define itemAddCount itemAddCount__playerItemTake_920f32c5
 #define itemGetName itemGetName__playerItemTake_920f32c5
 #define itemHighlightCreate itemHighlightCreate__playerItemTake_920f32c5
 #define itemObjRemove itemObjRemove__playerItemTake_920f32c5
 #define itemObjSetKind itemObjSetKind__playerItemTake_920f32c5
-#define func_8014B4A0 func_8014B4A0__playerItemTake_920f32c5
+#define itemObjGetPos itemObjGetPos__playerItemTake_920f32c5
 #define playerItemReach_S0 playerItemReach_S0__playerItemTake_920f32c5
 #define playerItemReach_S1 playerItemReach_S1__playerItemTake_920f32c5
 #define playerItemTake_StructA playerItemTake_StructA__playerItemTake_920f32c5
@@ -407,14 +407,14 @@ typedef struct playerItemTake_Vec {
 
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern s32 itemAddCount(u8, s32, s32);
 extern s32 itemGetName(u8);
 extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern playerItemTake_StructG *B_801BBCD8;
 extern u8 D_80388968[];
 extern playerItemTake_Vec D_80388988;
@@ -439,13 +439,13 @@ extern u8 playerItemShowIcon[];
 #undef D_803894A0
 #undef D_803894C8
 #undef D_8038A90C
-#undef func_80133980
+#undef evtFlagSet
 #undef itemAddCount
 #undef itemGetName
 #undef itemHighlightCreate
 #undef itemObjRemove
 #undef itemObjSetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef playerItemReach_S0
 #undef playerItemReach_S1
 #undef playerItemTake_StructA
@@ -464,15 +464,15 @@ extern u8 playerItemShowIcon[];
 #define D_803894A0 D_803894A0__playerItemTake_cf134261
 #define D_803894C8 D_803894C8__playerItemTake_cf134261
 #define D_8038A90C D_8038A90C__playerItemTake_cf134261
-#define func_80133980 func_80133980__playerItemTake_cf134261
-#define func_8013A28C func_8013A28C__playerItemTake_cf134261
+#define evtFlagSet evtFlagSet__playerItemTake_cf134261
+#define humanoidSetBodyMotion humanoidSetBodyMotion__playerItemTake_cf134261
 #define itemAddCount itemAddCount__playerItemTake_cf134261
 #define itemGetName itemGetName__playerItemTake_cf134261
 #define itemCreateModelById itemCreateModelById__playerItemTake_cf134261
 #define itemHighlightCreate itemHighlightCreate__playerItemTake_cf134261
 #define itemObjRemove itemObjRemove__playerItemTake_cf134261
 #define itemObjSetKind itemObjSetKind__playerItemTake_cf134261
-#define func_8014B4A0 func_8014B4A0__playerItemTake_cf134261
+#define itemObjGetPos itemObjGetPos__playerItemTake_cf134261
 #define playerItemReach_S0 playerItemReach_S0__playerItemTake_cf134261
 #define playerItemReach_S1 playerItemReach_S1__playerItemTake_cf134261
 #define playerItemTake_StructA playerItemTake_StructA__playerItemTake_cf134261
@@ -508,7 +508,7 @@ typedef struct itemGetPopupInit_StructA {
 } itemGetPopupInit_StructA;
 extern itemGetPopupInit_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
     s32 unk1C;
@@ -540,9 +540,9 @@ typedef struct playerItemTake_StructVec {
     s32 unk4;
     s32 unk8;
 } playerItemTake_StructVec;
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_8013A28C(s32, playerItemTake_StructVec);
+extern void humanoidSetBodyMotion(s32, playerItemTake_StructVec);
 extern s32 itemAddCount(u8, s32, s32);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
@@ -584,7 +584,7 @@ void playerItemTake(s32 arg0, s32 arg1) {
         if ((sp67 & 0xFF) != 0) {
             icon = (s32)itemCreateModelById(arg0, sp67, 225.0f, 80.0f, 0.0f, 1);
             D_8038A900 = icon;
-            func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp34);
+            itemObjGetPos(*(u16 *)(D_801BBE22 + 0x12), sp34);
             elevation_mode = itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12));
             if (!(elevation_mode & 0xFF)) {
                 D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp34[0], sp34[1] + 5.0f, *(s32 *)&sp34[2], &sp58, &sp54);
@@ -625,14 +625,14 @@ void playerItemTake(s32 arg0, s32 arg1) {
             D_8001B204(0xF, 0x7D0, 0xB0, D_803894C8, 4, 0, alternate_item_name);
             itemObjRemove(*(u16 *)(D_801BBE22 + 0x12), 0);
             if (sp67 == 0x26) {
-                func_80133980(0x272);
+                evtFlagSet(0x272);
             }
         }
     }
     if (sp6C->unk1C == 0x0168003C) {
-        func_8013A28C(arg1, D_80388988);
+        humanoidSetBodyMotion(arg1, D_80388988);
     } else {
-        func_8013A28C(arg1, D_803889A0);
+        humanoidSetBodyMotion(arg1, D_803889A0);
     }
     gobjSetMidProc(arg0, playerItemShowIcon);
 }
@@ -649,15 +649,15 @@ void playerItemTake(s32 arg0, s32 arg1) {
 #undef D_803894A0
 #undef D_803894C8
 #undef D_8038A90C
-#undef func_80133980
-#undef func_8013A28C
+#undef evtFlagSet
+#undef humanoidSetBodyMotion
 #undef itemAddCount
 #undef itemGetName
 #undef itemCreateModelById
 #undef itemHighlightCreate
 #undef itemObjRemove
 #undef itemObjSetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef playerItemReach_S0
 #undef playerItemReach_S1
 #undef playerItemTake_StructA
@@ -678,13 +678,13 @@ void playerItemTake(s32 arg0, s32 arg1) {
 #define D_803894A0 D_803894A0__playerItemTake_920f32c5
 #define D_803894C8 D_803894C8__playerItemTake_920f32c5
 #define D_8038A90C D_8038A90C__playerItemTake_920f32c5
-#define func_80133980 func_80133980__playerItemTake_920f32c5
+#define evtFlagSet evtFlagSet__playerItemTake_920f32c5
 #define itemAddCount itemAddCount__playerItemTake_920f32c5
 #define itemGetName itemGetName__playerItemTake_920f32c5
 #define itemHighlightCreate itemHighlightCreate__playerItemTake_920f32c5
 #define itemObjRemove itemObjRemove__playerItemTake_920f32c5
 #define itemObjSetKind itemObjSetKind__playerItemTake_920f32c5
-#define func_8014B4A0 func_8014B4A0__playerItemTake_920f32c5
+#define itemObjGetPos itemObjGetPos__playerItemTake_920f32c5
 #define playerItemReach_S0 playerItemReach_S0__playerItemTake_920f32c5
 #define playerItemReach_S1 playerItemReach_S1__playerItemTake_920f32c5
 #define playerItemTake_StructA playerItemTake_StructA__playerItemTake_920f32c5
@@ -705,13 +705,13 @@ void playerItemTake(s32 arg0, s32 arg1) {
 #undef D_803894A0
 #undef D_803894C8
 #undef D_8038A90C
-#undef func_80133980
+#undef evtFlagSet
 #undef itemAddCount
 #undef itemGetName
 #undef itemHighlightCreate
 #undef itemObjRemove
 #undef itemObjSetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef playerItemReach_S0
 #undef playerItemReach_S1
 #undef playerItemTake_StructA
@@ -733,13 +733,13 @@ void playerItemTake(s32 arg0, s32 arg1) {
 #define D_803894A0 D_803894A0__playerItemTake
 #define D_803894C8 D_803894C8__playerItemTake
 #define D_8038A90C D_8038A90C__playerItemTake
-#define func_80133980 func_80133980__playerItemTake
+#define evtFlagSet evtFlagSet__playerItemTake
 #define itemAddCount itemAddCount__playerItemTake
 #define itemGetName itemGetName__playerItemTake
 #define itemHighlightCreate itemHighlightCreate__playerItemTake
 #define itemObjRemove itemObjRemove__playerItemTake
 #define itemObjSetKind itemObjSetKind__playerItemTake
-#define func_8014B4A0 func_8014B4A0__playerItemTake
+#define itemObjGetPos itemObjGetPos__playerItemTake
 #define playerItemReach_S0 playerItemReach_S0__playerItemTake
 #define playerItemReach_S1 playerItemReach_S1__playerItemTake
 #define playerItemShowIcon playerItemShowIcon__playerItemTake
@@ -758,13 +758,13 @@ void playerItemTake(s32 arg0, s32 arg1) {
 #undef D_803894C8
 #undef D_803894FC
 #undef D_8038A90C
-#undef func_80133980
+#undef evtFlagSet
 #undef itemAddCount
 #undef itemGetName
 #undef itemHighlightCreate
 #undef itemObjRemove
 #undef itemObjSetKind
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef playerItemReach_S0
 #undef playerItemReach_S1
 #undef playerItemShowIcon
@@ -777,7 +777,7 @@ void playerItemTake(s32 arg0, s32 arg1) {
 #define dobjDestroy dobjDestroy__playerItemShowIcon
 #define camera_delete camera_delete__playerItemShowIcon
 #define itemHighlightDestroy itemHighlightDestroy__playerItemShowIcon
-#define func_8014B4A0 func_8014B4A0__playerItemShowIcon
+#define itemObjGetPos itemObjGetPos__playerItemShowIcon
 #define itemObjBoxClose itemObjBoxClose__playerItemShowIcon
 #define playerItemWaitMotion playerItemWaitMotion__playerItemShowIcon
 #define playerItemCheck_StructB playerItemCheck_StructB__playerItemShowIcon
@@ -803,7 +803,7 @@ typedef struct itemGetPopupInit_StructG {
     s32 unk2C;
 } itemGetPopupInit_StructG;
 extern itemGetPopupInit_StructG *D_801BBCD8;
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 void playerItemWaitMotion(s32 arg0, s32 arg1);
 typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
@@ -842,7 +842,7 @@ extern u8 D_803889B0;
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef itemObjBoxClose
 #undef playerItemWaitMotion
 #undef playerItemCheck_StructB
@@ -859,7 +859,7 @@ extern u8 D_803889B0;
 #define dobjDestroy dobjDestroy__playerItemShowIcon_5f85621d
 #define camera_delete camera_delete__playerItemShowIcon_5f85621d
 #define itemHighlightDestroy itemHighlightDestroy__playerItemShowIcon_5f85621d
-#define func_8014B4A0 func_8014B4A0__playerItemShowIcon_5f85621d
+#define itemObjGetPos itemObjGetPos__playerItemShowIcon_5f85621d
 #define itemObjBoxClose itemObjBoxClose__playerItemShowIcon_5f85621d
 #define playerItemWaitMotion playerItemWaitMotion__playerItemShowIcon_5f85621d
 #define playerItemCheck_StructB playerItemCheck_StructB__playerItemShowIcon_5f85621d
@@ -925,7 +925,7 @@ typedef struct itemGetPopupMain_StructA {
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 void playerItemWaitMotion(s32 arg0, s32 arg1);
 
 extern s32 D_8014C1F0(s32);
@@ -958,7 +958,7 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
             OBJ->unk30->unk20 = OBJ->unk30->unk20 / k;
         } else if (D_803889AC >= 0x33) {
             if (D_803889B0 != 0) {
-                func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp48);
+                itemObjGetPos(*(u16 *)(D_801BBE22 + 0x12), sp48);
                 if (!(itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12)) & 0xFF)) {
                     D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp48[0], sp48[1] + 5.0f, *(s32 *)&sp48[2], &sp44, &sp40);
                 } else {
@@ -1008,7 +1008,7 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef itemObjBoxClose
 #undef playerItemWaitMotion
 #undef playerItemCheck_StructB
@@ -1027,7 +1027,7 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
 #define dobjDestroy dobjDestroy__playerItemShowIcon
 #define camera_delete camera_delete__playerItemShowIcon
 #define itemHighlightDestroy itemHighlightDestroy__playerItemShowIcon
-#define func_8014B4A0 func_8014B4A0__playerItemShowIcon
+#define itemObjGetPos itemObjGetPos__playerItemShowIcon
 #define itemObjBoxClose itemObjBoxClose__playerItemShowIcon
 #define playerItemWaitMotion playerItemWaitMotion__playerItemShowIcon
 #define playerItemCheck_StructB playerItemCheck_StructB__playerItemShowIcon
@@ -1044,7 +1044,7 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_8014B4A0
+#undef itemObjGetPos
 #undef itemObjBoxClose
 #undef playerItemWaitMotion
 #undef playerItemCheck_StructB
@@ -1054,12 +1054,12 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
 #undef itemGetPopupInit_StructG
 
 #define D_80216B90 D_80216B90__playerItemWaitMotion
-#define func_80011140 func_80011140__playerItemWaitMotion
+#define motionBlendToAll motionBlendToAll__playerItemWaitMotion
 #define playerItemEnd playerItemEnd__playerItemWaitMotion
 
 
-extern void func_8001B204(s32, s32, s32, void *);
-extern u16 func_80011140(s32, s32, playerItemWaitMotion_Struct2, s32);
+extern void msgPrintf(s32, s32, s32, void *);
+extern u16 motionBlendToAll(s32, s32, playerItemWaitMotion_Struct2, s32);
 extern playerItemWaitMotion_Struct2 D_80216B90;
 extern s32 D_8038A90C;
 extern void playerItemEnd();
@@ -1068,10 +1068,10 @@ void playerItemWaitMotion(s32 arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = *(s32 *)(arg0 + 0x5C);
-    if (func_80010550(arg1, temp_a1) != 0) {
-        func_8001B204(0xF, 0, 0, "");
+    if (motionPlay(arg1, temp_a1) != 0) {
+        msgPrintf(0xF, 0, 0, "");
         gobjDestroy(D_8038A90C);
-        func_80011140(arg1, temp_a1, D_80216B90, 5);
+        motionBlendToAll(arg1, temp_a1, D_80216B90, 5);
         gobjSetMidProc(arg0, playerItemEnd);
     }
 }
@@ -1080,10 +1080,10 @@ void playerItemWaitMotion(s32 arg0, s32 arg1) {
 const u8 D_803894D4[0x1C] =
     "\245\306\245\257\245\271\245\301\245\343\245\307\241\274\245\277\305\270\263\253\264\260\316\273\241\252";
 #undef D_80216B90
-#undef func_80011140
+#undef motionBlendToAll
 #undef playerItemEnd
 
-#define D_801BBBF0 D_801BBBF0__playerItemEnd
+#define gGameWork gGameWork__playerItemEnd
 
 typedef struct playerItemEnd_Struct {
     u8 pad0[0x1C];
@@ -1096,27 +1096,27 @@ typedef struct playerItemEnd_Arg {
 } playerItemEnd_Arg;
 
 
-extern playerItemEnd_Globals D_801BBBF0;
-extern void func_8001F6FC();
-extern void func_8001F74C(s32);
-extern s32 func_80126E88(s32);
-extern u8 func_801E5010[];
+extern playerItemEnd_Globals gGameWork;
+extern void gobjPauseOff();
+extern void gobjSetPausable(s32);
+extern s32 fileRelease(s32);
+extern u8 playerMoveMain[];
 extern s32 D_801BBCCC;
 
 void playerItemEnd(playerItemEnd_Arg *arg0, s32 arg1) {
     playerItemEnd_Struct *temp_a1;
 
     temp_a1 = arg0->unk5C;
-    D_801BBBF0.unkEF0 = (u16) (D_801BBBF0.unkEF0 & 0xFFAF);
-    func_80011140(arg1, (s32) temp_a1, D_80216B90, 5);
+    gGameWork.unkEF0 = (u16) (gGameWork.unkEF0 & 0xFFAF);
+    motionBlendToAll(arg1, (s32) temp_a1, D_80216B90, 5);
     if (temp_a1->unk1C == 0x01680041) {
-        func_8001F6FC();
-        func_8001F74C(D_801BBCCC);
-        func_80126E88(0xC1);
-        gobjSetMidProc((s32) arg0, func_801E5010);
+        gobjPauseOff();
+        gobjSetPausable(D_801BBCCC);
+        fileRelease(0xC1);
+        gobjSetMidProc((s32) arg0, playerMoveMain);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 
 
 typedef struct playerItemCheck_StructB {
@@ -1138,9 +1138,9 @@ typedef struct playerItemCheck_StructA {
 
 extern playerItemCheck_StructG *D_801BBCD0;
 extern u16 itemObjFindNear(f32, f32, f32, f32);
-extern s32 func_8014B4A0(u16, void *);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_801ED72C(void *, s32, void *, u16);
+extern s32 itemObjGetPos(u16, void *);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 playerMoveClimbStep(void *, s32, void *, u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
@@ -1207,12 +1207,12 @@ void playerItemCheck(playerItemCheck_StructA *arg0, s32 arg1) {
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBE22 + 0x12) = h;
-        func_8014B4A0(h, sp44);
+        itemObjGetPos(h, sp44);
         p = D_801BBCD0->unk2C;
         r = ABS(p->unk8 - sp44[1]);
         limit = 3.0;
         if (r < limit) {
-            t1 = (s16)(0x1800 - func_8001EF38(p->unkC - sp44[2], p->unk4 - sp44[0])) & 0x1FFF;
+            t1 = (s16)(0x1800 - mathAtan2Tbl13(p->unkC - sp44[2], p->unk4 - sp44[0])) & 0x1FFF;
             p = D_801BBCD0->unk2C;
             p->unk12 = p->unk12 & 0x1FFF;
             p = D_801BBCD0->unk2C;
@@ -1223,16 +1223,16 @@ void playerItemCheck(playerItemCheck_StructA *arg0, s32 arg1) {
                 gobjSetMidProc((s32)arg0, playerItemStart);
                 return;
             }
-            func_801ED72C(arg0, arg1, sp40, 0);
-            gobjSetMidProc((s32)arg0, func_801E5010);
+            playerMoveClimbStep(arg0, arg1, sp40, 0);
+            gobjSetMidProc((s32)arg0, playerMoveMain);
             return;
         }
-        func_801ED72C(arg0, arg1, sp40, 0);
-        gobjSetMidProc((s32)arg0, func_801E5010);
+        playerMoveClimbStep(arg0, arg1, sp40, 0);
+        gobjSetMidProc((s32)arg0, playerMoveMain);
         return;
     }
-    func_801ED72C(arg0, arg1, sp40, 0);
-    gobjSetMidProc((s32)arg0, func_801E5010);
+    playerMoveClimbStep(arg0, arg1, sp40, 0);
+    gobjSetMidProc((s32)arg0, playerMoveMain);
 }
 #undef ABS
 #undef WRAP
@@ -1326,7 +1326,7 @@ void itemGetPopupInit(s32 arg0, s32 arg1) {
     f32 sp40;
     u8 sp3F;
 
-    if (func_80126A0C(arg0, 0xC1, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0xC1, 0) != 0) {
         camera_create(0x10);
         D_803889B4 = 0;
         sp3F = *(u16 *)&D_8038A918 & 0xFF;
@@ -1345,8 +1345,8 @@ void itemGetPopupInit(s32 arg0, s32 arg1) {
         itemHighlightCreate(arg0, D_8038A910, sp3F);
         D_8038A90C = gobjCreateChild(arg0, D_80388968);
         {
-            extern void func_8001B204();
-            func_8001B204(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, itemGetName(sp3F));
+            extern void msgPrintf();
+            msgPrintf(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, itemGetName(sp3F));
         }
         gobjSetMidProc(arg0, itemGetPopupMain);
     }
@@ -1355,7 +1355,7 @@ void itemGetPopupInit(s32 arg0, s32 arg1) {
 
 
 #define D_80130E34 D_80130E34__itemGetPopupMain
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain
+#define gGameWork gGameWork__itemGetPopupMain
 #define D_80379690 D_80379690__itemGetPopupMain
 #define D_80388994 D_80388994__itemGetPopupMain
 #define D_803894F8 D_803894F8__itemGetPopupMain
@@ -1372,7 +1372,7 @@ typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 typedef struct playerItemWaitMotion_Struct2 {
     s32 unk0;
     s32 unk4;
@@ -1439,14 +1439,14 @@ extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_803894F8[];
 extern u8 D_80379690[];
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_80388994
 #undef D_803894F8
@@ -1461,7 +1461,7 @@ extern u8 D_80379690[];
 #undef itemGetPopupInit_StructA
 #undef itemGetPopupInit_StructB
 #define D_80130E34 D_80130E34__itemGetPopupMain_2fa4672d
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_2fa4672d
+#define gGameWork gGameWork__itemGetPopupMain_2fa4672d
 #define D_80379690 D_80379690__itemGetPopupMain_2fa4672d
 #define D_80388994 D_80388994__itemGetPopupMain_2fa4672d
 #define D_803894F8 D_803894F8__itemGetPopupMain_2fa4672d
@@ -1483,7 +1483,7 @@ typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 typedef struct playerItemWaitMotion_Struct2 {
     s32 unk0;
     s32 unk4;
@@ -1550,14 +1550,14 @@ extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_803894F8[];
 extern u8 D_80379690[];
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_803894F8
 #undef D_8038A910
@@ -1575,7 +1575,7 @@ extern u8 D_80379690[];
 #undef itemGetPopupMain_StructA
 #undef itemGetPopupMain_StructB
 #define D_80130E34 D_80130E34__itemGetPopupMain_7ab87276
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_7ab87276
+#define gGameWork gGameWork__itemGetPopupMain_7ab87276
 #define D_80379690 D_80379690__itemGetPopupMain_7ab87276
 #define D_803894F8 D_803894F8__itemGetPopupMain_7ab87276
 #define D_8038A910 D_8038A910__itemGetPopupMain_7ab87276
@@ -1595,7 +1595,7 @@ typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -1656,14 +1656,14 @@ extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_803894F8[];
 extern u8 D_80379690[];
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_8038A910
 #undef GB
@@ -1680,7 +1680,7 @@ extern u8 D_80379690[];
 #undef itemGetPopupMain_StructA
 #undef itemGetPopupMain_StructB
 #define D_80130E34 D_80130E34__itemGetPopupMain_626b9c11
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_626b9c11
+#define gGameWork gGameWork__itemGetPopupMain_626b9c11
 #define D_80379690 D_80379690__itemGetPopupMain_626b9c11
 #define D_8038A910 D_8038A910__itemGetPopupMain_626b9c11
 #define dobjDestroy dobjDestroy__itemGetPopupMain_626b9c11
@@ -1699,7 +1699,7 @@ typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -1759,7 +1759,7 @@ typedef struct itemGetPopupMain_CamB {
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_80379690[];
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
@@ -1801,12 +1801,12 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
     if (D_803889B4++ >= 0x47) {
-        func_8001B204(0xF, 0, 0, "");
+        msgPrintf(0xF, 0, 0, "");
         gobjDestroy(D_8038A90C);
         dobjDestroy((s32)D_8038A910);
         itemHighlightDestroy();
         camera_delete(0x10);
-        func_80126E88(0xC1);
+        fileRelease(0xC1);
         gobjDestroy(arg0);
     }
 }
@@ -1815,7 +1815,7 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_8038A910
 #undef dobjDestroy
@@ -1832,10 +1832,10 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 #define D_80130E34 D_80130E34__itemGetPopupMain_7ab87276
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_7ab87276
+#define gGameWork gGameWork__itemGetPopupMain_7ab87276
 #define D_80379690 D_80379690__itemGetPopupMain_7ab87276
 #define D_8038A910 D_8038A910__itemGetPopupMain_7ab87276
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define dobjDestroy dobjDestroy__itemGetPopupMain_7ab87276
 #define camera_delete camera_delete__itemGetPopupMain_7ab87276
@@ -1853,7 +1853,7 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_803894F8
 #undef D_8038A910
@@ -1871,11 +1871,11 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 #define D_80130E34 D_80130E34__itemGetPopupMain_2fa4672d
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_2fa4672d
+#define gGameWork gGameWork__itemGetPopupMain_2fa4672d
 #define D_80379690 D_80379690__itemGetPopupMain_2fa4672d
 #define D_803894F8 D_803894F8__itemGetPopupMain_2fa4672d
 #define D_8038A910 D_8038A910__itemGetPopupMain_2fa4672d
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define dobjDestroy dobjDestroy__itemGetPopupMain_2fa4672d
 #define camera_delete camera_delete__itemGetPopupMain_2fa4672d
@@ -1893,7 +1893,7 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_80388994
 #undef D_803894F8
@@ -1913,12 +1913,12 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 #define D_80130E34 D_80130E34__itemGetPopupMain
-#define D_801BBBF0 D_801BBBF0__itemGetPopupMain
+#define gGameWork gGameWork__itemGetPopupMain
 #define D_80379690 D_80379690__itemGetPopupMain
 #define D_80388994 D_80388994__itemGetPopupMain
 #define D_803894F8 D_803894F8__itemGetPopupMain
 #define D_8038A910 D_8038A910__itemGetPopupMain
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define dobjDestroy dobjDestroy__itemGetPopupMain
 #define camera_delete camera_delete__itemGetPopupMain
@@ -1932,7 +1932,7 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
 #undef CAMA
 #undef CAMB
 #undef D_80130E34
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80379690
 #undef D_80388994
 #undef D_803894F8

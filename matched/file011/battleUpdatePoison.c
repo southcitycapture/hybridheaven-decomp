@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -17,7 +17,7 @@ struct battleUpdatePoison_Struct {
 extern void battleCurePoison();
 
 void battleUpdatePoison(struct battleUpdatePoison_Struct *obj) {
-    s32 g = (s32)D_801BBBF0;
+    s32 g = (s32)gGameWork;
     struct battleUpdatePoison_Struct *v1;
 
     if ((s32)obj == g + 0x44C) {

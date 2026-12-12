@@ -15,8 +15,8 @@ extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_80010550();
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionPlay();
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
 typedef struct obj022StartBattle_Inner {
     u8 pad0[0x14];
@@ -35,7 +35,7 @@ struct obj022Kind5CamOrbit_Arg { u8 pad0[0x3C]; u16 unk3C; u8 pad1[0x1E]; s32 un
 extern u8 D_80218A84[];
 extern f64 D_80218D10;
 extern void plVecScale(void *, f32);
-extern s32 func_801FA2E0();
+extern s32 encounterBannerShow();
 
 void obj022Kind5CamOrbit(struct obj022Kind5CamOrbit_Arg *arg0, s32 arg1) {
     s32 sp7C;
@@ -58,11 +58,11 @@ void obj022Kind5CamOrbit(struct obj022Kind5CamOrbit_Arg *arg0, s32 arg1) {
     (&D_8021B028)[0] = x + (&D_8021B028)[0];
     (&D_8021B028)[1] = ((f64)y + 0.2) + (f64)(&D_8021B028)[1];
     (&D_8021B028)[2] = z + (&D_8021B028)[2];
-    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x820, arg0, 0, 1, 3.0f, (&D_8021B028)[0], (&D_8021B028)[1], (&D_8021B028)[2], 3.0f, x, y, z, 0.0f, 35.0f, -1, -1);
+    camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x820, arg0, 0, 1, 3.0f, (&D_8021B028)[0], (&D_8021B028)[1], (&D_8021B028)[2], 3.0f, x, y, z, 0.0f, 35.0f, -1, -1);
     hit = D_8012CE9C(arg1, sp7C, *(obj022Kind4Chase_Struct3 *)&D_80216EE8, 10);
     if (hit == 0) {
-        func_80010550(arg1, sp7C);
-        func_801FA2E0();
+        motionPlay(arg1, sp7C);
+        encounterBannerShow();
         if (arg0->unk3C-- == 0) {
             gobjSetMidProc(arg0, (s32)obj022StartBattle);
         }

@@ -21,7 +21,7 @@ struct cpuBellowsManMove_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuBellowsManMove_StructG D_801BBBF0;
+extern struct cpuBellowsManMove_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, void *);
@@ -29,8 +29,8 @@ void cpuBellowsManChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2);
 
 
 extern u8 D_8038D9D0[];
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 
 typedef struct {
     u8 pad0[0xC];
@@ -70,23 +70,23 @@ void cpuBellowsManAttackThink(cpuBellowsManAttackThink_StructA *arg0, s32 arg1) 
     struct cpuBellowsManMove_StructO *current;
     u32 status;
 
-    a3 = (cpuBellowsManAttackThink_StructP *)((current = D_801BBBF0.unkDC) == arg0->unkC ? D_801BC03C : D_801BC3D8);
+    a3 = (cpuBellowsManAttackThink_StructP *)((current = gGameWork.unkDC) == arg0->unkC ? D_801BC03C : D_801BC3D8);
     a2 = (cpuBellowsManAttackThink_StructP *)(current == arg0->unkC ? D_801BC3D8 : D_801BC03C);
     if (arg0->unkA8 == 2) {
         cpuBellowsManChooseAttack((u8 *)arg0, (u8 *)a3, (u8 *)a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a3->u30.h & 7) || (status = D_801BBBF0.unk1031) == 6) {
+    if ((a3->u30.h & 7) || (status = gGameWork.unk1031) == 6) {
         arg0->unkA8 = 1;
         return;
     }
     if (status == 7) {
         arg0->unkB0 = D_8038D9D0;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         cpuBellowsManChooseAttack((u8 *)arg0, (u8 *)a3, (u8 *)a2);
         return;

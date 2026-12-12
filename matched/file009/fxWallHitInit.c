@@ -6,7 +6,7 @@ struct fxGroupWait_Struct {
     u16 unk4E;
 };
 
-extern void *func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
+extern void *efSpawn(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 extern f32 D_801E3430;
 struct fxGroupWait_Struct;
 void fxGroupWait(struct fxGroupWait_Struct *arg0, s32 arg1);
@@ -29,9 +29,9 @@ void fxWallHitInit(struct fxWallHitInit_Struct *arg0, s32 arg1) {
     arg0->unk88 = sp82;
     arg0->unk4E = 0;
     effect.lifetime = 5.0f;
-    o = func_801CE1C8(arg0, 0x18, effect.x, effect.y, effect.z, 0xFF, 0xFF, 0xFF, 0xC0, 0x40, 0x40, 0x40, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0x18, effect.scale, effect.scale, effect.scale, effect.lifetime, 1);
+    o = efSpawn(arg0, 0x18, effect.x, effect.y, effect.z, 0xFF, 0xFF, 0xFF, 0xC0, 0x40, 0x40, 0x40, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0x18, effect.scale, effect.scale, effect.scale, effect.lifetime, 1);
     if (o != NULL) o->unk98 = sp82;
-    o = func_801CE1C8(arg0, 0x17, effect.x, effect.y, effect.z, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, sp82, 1, 0xA, 0.15625f, 0.15625f, 0.15625f, 0.0f, 4);
+    o = efSpawn(arg0, 0x17, effect.x, effect.y, effect.z, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, sp82, 1, 0xA, 0.15625f, 0.15625f, 0.15625f, 0.0f, 4);
     if (o != NULL) o->unk98 = sp82;
     gobjSetMidProc(arg0, fxGroupWait);
 }

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -32,7 +32,7 @@ void cpuFile069ChooseAttack(void *arg0, void *arg1, void *arg2) {
     cpuFile069ChooseAttack_StructB *c = arg2;
 
     if ((c->unk30 << 11 >> 30) != 0) {
-        func_802294BC(b);
+        battleCpuPickCommand8Tech(b);
         a->unk9A = 8;
     } else if ((b->unk38 >> 31) != 0) {
         b->unk2D8 = 2;

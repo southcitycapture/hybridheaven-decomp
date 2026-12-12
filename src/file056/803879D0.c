@@ -240,7 +240,7 @@ typedef struct {
     u16 *unk0;
     s32 *unk4;
 } itemUseWindowPart_Struct3;
-extern void func_80146088(s32, itemUseWindowPart_Struct2 *, s32, u8);
+extern void dobjCreateCount(s32, itemUseWindowPart_Struct2 *, s32, u8);
 extern itemUseWindowPart_Struct3 *D_80172594;
 extern itemUseWindowPart_Struct2 D_80388F14;
 void itemUseWindowPart(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
@@ -260,16 +260,16 @@ void itemUseWindowPart(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
     s.s40 = D_80172594->unk4[arg3 & 0xFFFF];
     s.s50 = 0; s.s52 = 0;
     D_80388F14.unkC = &s.x;
-    func_80146088(arg0, &D_80388F14, arg4, arg3);
+    dobjCreateCount(arg0, &D_80388F14, arg4, arg3);
 }
 
 extern void gobjSetMidProc(s32, void *);
 void itemUseMsgWait(s32 arg1, s32 arg2);
 
-s32 func_80126A0C(s32, s32, s32);
+s32 fileLoadThrottled(s32, s32, s32);
 
 void itemUseMsgLoad(s32 arg0, void *arg1) {
-    if (func_80126A0C(arg0, 0x12F, 0) != 0) {
+    if (fileLoadThrottled(arg0, 0x12F, 0) != 0) {
         gobjSetMidProc(arg0, &itemUseMsgWait);
     }
 }
@@ -461,7 +461,7 @@ end:
 void itemUseMsgEnd();
 
 extern void dobjDestroy(s32);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern u8 D_80389E90[];
 extern u8 D_80389E94[];
 
@@ -479,8 +479,8 @@ void itemUseMsgHold(itemUseMsgHold_Arg0 *arg0, s32 *arg1) {
     temp_v0 = arg0->unkB0;
     arg0->unkB0 = temp_v0 - 1;
     if ((temp_v0 < 0) || (D_801BCC25 == 0)) {
-        func_8001B204(3, 0, 0, "");
-        func_8001B204(4, 0, 0, "");
+        msgPrintf(3, 0, 0, "");
+        msgPrintf(4, 0, 0, "");
         var_s0 = 0xD;
         do {
             dobjDestroy(arg1[var_s0]);
@@ -499,7 +499,7 @@ typedef struct itemUseMsgEnd_Struct {
 } itemUseMsgEnd_Struct;
 
 extern void gobjDestroy(void *);
-extern s32 func_80126E88();
+extern s32 fileRelease();
 
 void itemUseMsgEnd(itemUseMsgEnd_Struct *arg0, s32 arg1) {
     s32 temp_v0;
@@ -507,7 +507,7 @@ void itemUseMsgEnd(itemUseMsgEnd_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unkB0;
     arg0->unkB0 = temp_v0 - 1;
     if (temp_v0 < 0) {
-        func_80126E88(0x12F, arg0);
+        fileRelease(0x12F, arg0);
         gobjDestroy(arg0);
     }
 }

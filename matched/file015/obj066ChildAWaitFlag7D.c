@@ -8,13 +8,13 @@ struct obj066ChildACamReturn_Struct {
     f32 unk1F8;
     f32 unk1FC;
 };
-extern struct obj066ChildACamReturn_Struct D_801BBBF0;
+extern struct obj066ChildACamReturn_Struct gGameWork;
 extern s32 D_8025A2D4;
 extern s32 D_8025A2D8;
 extern void gobjSetMidProc(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_80133A24(s32);
-extern s32 func_80151430(void *, u16);
+extern s32 evtFlagTest(s32);
+extern s32 motionModelSetRotY(void *, u16);
 typedef struct obj066Init_Struct4 {
     s32 w[4];
 } obj066Init_Struct4;
@@ -62,7 +62,7 @@ extern f32 D_80259730__load;
 extern f32 D_80259734__load;
 extern f32 D_80259738__load;
 extern f32 D_8025973C__load;
-extern s32 func_801511C4(void *, void *, u16);
+extern s32 motionModelBlend(void *, void *, u16);
 extern s32 D_801512CC(void *, f32, f32, f32);
 void obj066ChildACamReturn(s32 arg0, s32 arg1);
 extern obj066ChildAWaitFlag7D_StructR *dobjCreateChild(s32, void *, void *);
@@ -72,17 +72,17 @@ void obj066ChildAWaitFlag7D(u8 *arg0, void **arg1) {
     obj066ChildAWaitFlag7D_StructR *r;
     obj066ChildAWaitFlag7D_StructC *c;
 
-    if (func_80133A24(0x7D) != 0) {
-        ((obj066ChildAWaitFlag7D_StructD *)&D_801BBBF0)->f[0] = D_80259728__load;
-        ((obj066ChildAWaitFlag7D_StructD *)&D_801BBBF0)->f[1] = D_8025972C__load;
-        ((obj066ChildAWaitFlag7D_StructD *)&D_801BBBF0)->f[2] = D_80259730__load;
-        ((obj066ChildAWaitFlag7D_StructD *)&D_801BBBF0)->f[3] = D_80259734__load;
-        ((obj066ChildAWaitFlag7D_StructD *)&D_801BBBF0)->f[4] = D_80259738__load;
-        ((obj066ChildAWaitFlag7D_StructD *)&D_801BBBF0)->f[5] = D_8025973C__load;
-        func_801511C4(D_8025A2D4, D_80253980, 0xA);
+    if (evtFlagTest(0x7D) != 0) {
+        ((obj066ChildAWaitFlag7D_StructD *)&gGameWork)->f[0] = D_80259728__load;
+        ((obj066ChildAWaitFlag7D_StructD *)&gGameWork)->f[1] = D_8025972C__load;
+        ((obj066ChildAWaitFlag7D_StructD *)&gGameWork)->f[2] = D_80259730__load;
+        ((obj066ChildAWaitFlag7D_StructD *)&gGameWork)->f[3] = D_80259734__load;
+        ((obj066ChildAWaitFlag7D_StructD *)&gGameWork)->f[4] = D_80259738__load;
+        ((obj066ChildAWaitFlag7D_StructD *)&gGameWork)->f[5] = D_8025973C__load;
+        motionModelBlend(D_8025A2D4, D_80253980, 0xA);
         *(s16 *)(arg0 + 0x92) = 0;
         D_801512CC(D_8025A2D8, -760.3f, 0, -6.1f);
-        func_80151430(D_8025A2D8, 0x1800);
+        motionModelSetRotY(D_8025A2D8, 0x1800);
         sp20 = D_802541C4;
         gobjCollectDobjs((void *)D_8025A2D8);
         r = dobjCreateChild(D_8025A2D8, arg1[0x30 / 4], &sp20);

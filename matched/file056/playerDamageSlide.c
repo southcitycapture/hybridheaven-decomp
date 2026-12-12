@@ -14,16 +14,16 @@ extern playerDamageKnockback_StructG *D_801BBCD0;
 extern u8 D_80388A6C;
 extern s8 D_8038A93C;
 void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(u32 **, void *);
-void func_80020744(s32);
-extern s32 func_80020DAC(s32);
+extern s32 motionPlay(u32 **, void *);
+void sndPlay2(s32);
+extern s32 sndIsPlaying(s32);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801DFAA4(void *, u8);
 typedef struct playerDamageKnockback_StructP {
@@ -67,7 +67,7 @@ typedef struct playerDamageSlide_StructO {
 } playerDamageSlide_StructO;
 
 void playerDamageSlide(playerDamageSlide_StructO *arg0, s32 arg1) {
-extern s32 func_80010550();
+extern s32 motionPlay();
     playerDamageSlide_StructP *p;
     playerDamageFall_StructCam *cam;
     u16 result;
@@ -84,12 +84,12 @@ extern s32 func_80010550();
         }
     }
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
-        result = func_80010550(arg1, (s32)p);
+        result = motionPlay(arg1, (s32)p);
         if (arg0->unk30 & 4) {
             arg0->unk40 = arg0->unk40 * 0.9;
             arg0->unk44 = arg0->unk44 * 0.9;
             arg0->unk48 = arg0->unk48 * 0.9;
-            if (func_80020DAC(0x308) == 0 && func_80020DAC(0x309) == 0 && func_80020DAC(0x30A) == 0) {
+            if (sndIsPlaying(0x308) == 0 && sndIsPlaying(0x309) == 0 && sndIsPlaying(0x30A) == 0) {
                 func_801DFAA4(arg0, 0);
             }
         }
@@ -99,7 +99,7 @@ extern s32 func_80010550();
                              cam->unk4, cam->unk8 - 5.0, cam->unkC) != 0) {
                 if ((s32)*(u16 *)&D_8017DC42 <= 0) {
                     D_8038A93C = 0;
-                    func_80020744(0xA);
+                    sndPlay2(0xA);
                     gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
                     return;
                 }
@@ -111,7 +111,7 @@ extern s32 func_80010550();
                 }
                 value->h4 = 0;
                 value->h6 = 0;
-                func_8013A28C(arg1, *value);
+                humanoidSetBodyMotion(arg1, *value);
                 arg0->unk48 = 0.0f;
                 arg0->unk44 = 0.0f;
                 arg0->unk40 = 0.0f;

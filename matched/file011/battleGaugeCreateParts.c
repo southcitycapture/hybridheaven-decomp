@@ -53,10 +53,10 @@ u8 battleGaugeCreateParts(s32 arg0, s32 *arg1, u8 *arg2) {
     } while (i < 4);
     if (gameIsBattleMode() == 0) {
         g[6] = *arg2;
-        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(D_801BBBF0 + 0x44E), 0x193, 0x2D);
+        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(gGameWork + 0x44E), 0x193, 0x2D);
         *arg2 = *arg2 + 4;
         g[7] = *arg2;
-        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(D_801BBBF0 + 0x44C), 0x1BB, 0x2D);
+        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(gGameWork + 0x44C), 0x1BB, 0x2D);
         *arg2 += 4;
     }
     if (gameIsBattleMode() != 0) {

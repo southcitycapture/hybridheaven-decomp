@@ -1,7 +1,7 @@
 #include "common.h"
 void gobjSetMidProc(void *arg0, void *arg1);
-extern u16 func_80011590();
-extern void func_802237B0(void *arg0, s32 arg1);
+extern u16 motionScaleFrames();
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 void battleStrikeOnHitStub(s32 arg0);
 void *battleGetStrikeEntry(void *arg0);
 s32 battleStrikeRangeLevel(void *arg0, u8 arg1);
@@ -80,13 +80,13 @@ extern void D_80367288(s32, s32, u8);
 extern void D_800112B0(s32, void *);
 extern void D_8013AE20(void *,s32,s32);
 extern s8 D_80360588(s32,s32);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void battleStrikeGuardedHit(void *,s32,s32);
 extern void battleMotionCamStart(void *,f32);
 extern s32 func_801DB480(void *,s32,f32,u8);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 
 typedef struct battleStrikeMain_StructVal {
     s32 unk0; u16 unk4,unk6; f32 unk8;
@@ -107,7 +107,7 @@ typedef struct battleStrikeMain_StructGlobals {
     u8 padE0[12]; battleStrikeMain_StructObj *unkEC; u8 padF0[0x1030-0xf0]; u8 unk1030;
     u8 pad1031[0x1118-0x1031]; Eff *unk1118;
 } battleStrikeMain_StructGlobals;
-#define GL ((battleStrikeMain_StructGlobals *)D_801BBBF0)
+#define GL ((battleStrikeMain_StructGlobals *)gGameWork)
 typedef struct battleStrikeMain_StructState {
     u8 pad0[0x10]; f32 unk10; u8 pad14[4]; f32 unk18, unk1C;
     u8 pad20[0x10]; u32 pad30a:9; u32 mode:2; u32 pad30c:21;
@@ -145,17 +145,17 @@ void battleStrikeMain(battleStrikeMain_StructObj *arg0, s32 arg1) {
                 if (GL->unk1118 != NULL) GL->unk1118->unk5C = (u32)((f32)(u32)sp48->unk6 * v->unk8 + 5.0f);
             }
         }
-    } else func_802237B0(arg0, 1);
+    } else battleFighterSetCamFollow(arg0, 1);
     battleStrikeHitWindowStart(arg0, arg1, sp48, s, sp4C);
     if (s->unk2E8 >= 2 && s->unk32C == 0) {
         s->unk32C = 1;
         battleStrikeHitCheckEnd((s32)arg0, arg1, (void *)s);
         sp4C->unk320 = D_80360588((s32)arg0, arg1);
         strength = battleStrikeHitTiming((void *)arg0);
-        func_802254F8(arg0, 5, (u32)(strength * 7.0f));
+        battleFighterRumblePlay(arg0, 5, (u32)(strength * 7.0f));
         battleStrikeOnHitStub((s32)arg0);
         if (attack = &sp58->unk1C, sp58->unk7C == sp48->unk10) {
-            if (attack->unk4 < func_80011590((u16)(u32)((f32)(u32)sp48->unk6 * attack->unk8)) && s->unk300 < 100) {
+            if (attack->unk4 < motionScaleFrames((u16)(u32)((f32)(u32)sp48->unk6 * attack->unk8)) && s->unk300 < 100) {
                 D_800112B0(arg1, &attack->unk6);
                 gobjSetMidProc(arg0, battleStrikeStopped);
             }

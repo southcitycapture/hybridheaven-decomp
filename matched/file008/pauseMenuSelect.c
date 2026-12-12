@@ -40,14 +40,14 @@ void pauseMenuSelect(pauseMenuSelect_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk94 != 0) {
         if (arg0->unkA2 ^ old) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         pauseMenuUpdateHighlight((u8 *)arg0);
     }
     f = in->unk4;
     if ((f & 0x8000) && arg0->unk94 != 0) {
         msgClearLinesFrom(2);
-        func_80020744(0x104);
+        sndPlay2(0x104);
         dobjListDestroy((s32)gPauseMenuFrames);
         if (arg0->unkA2 == 0) goto c0;
         if (arg0->unkA2 == 1) goto c1;

@@ -11,14 +11,14 @@ extern void osViSetSpecialFeatures(s32);
 
 extern u32 mainSchedGetPending(u8 *);
 extern void dmaSubmitFrame(void), joyReadControllers(void), fileLoadQueuedLists(void), gobjRunAll(void), dobjDrawAll(void), hitCheckAll(void);
-extern void func_8001E978(s32,s32,s32,s32,s32,s32,s32,s32), fadeReset(void);
+extern void fadeStart(s32,s32,s32,s32,s32,s32,s32,s32), fadeReset(void);
 extern u64 func_80026E58(u64,u64), func_80026F58(u64,u64);
 extern void func_80029FA0(void *);
 extern u64 func_80031190(void), func_80034AB8(f64);
 extern f64 func_80034C24(u64);
 extern void roomLatchFrameFlags(void);
-extern s32 func_80126944(void), gameGetFrameInterval(void);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 battleIsActive(void), gameGetFrameInterval(void);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern u32 D_80037734;
 extern u32 D_8003773C;
 extern s32 D_80037738;
@@ -32,7 +32,7 @@ extern u8 D_80049A30[];
 extern u8 D_80049C60[];
 extern u8 D_8004A2F0[];
 extern u8 D_8004A520[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BBD54;
 extern u16 D_801BBBFC;
 typedef struct mainGameFrame_StructClock {
@@ -53,7 +53,7 @@ typedef struct mainGameFrame_StructGlobals {
     s32 flag42D0;
 } mainGameFrame_StructGlobals;
 #define GLOBALS ((mainGameFrame_StructGlobals *)D_800892B0)
-#define CLOCK ((mainGameFrame_StructClock *)D_801BBBF0)
+#define CLOCK ((mainGameFrame_StructClock *)gGameWork)
 
 void mainGameFrame(void) {
     struct mainGameFrame_StructState { s32 count; u8 pad[8]; } state;
@@ -65,9 +65,9 @@ void mainGameFrame(void) {
         case 0:
             fadeReset();
             GLOBALS->flagA4 = 0;
-            D_801BBBF0[0x164] = 0;
-            D_801BBBF0[0x15D] = 0;
-            func_8001E978(*(s32 *)(D_801BBBF0+0x3C),0,0,0,0xF,0,1,0);
+            gGameWork[0x164] = 0;
+            gGameWork[0x15D] = 0;
+            fadeStart(*(s32 *)(gGameWork+0x3C),0,0,0,0xF,0,1,0);
             D_80037730++;
             break;
         case 1:
@@ -89,7 +89,7 @@ void mainGameFrame(void) {
             break;
         case 3:
             GLOBALS->flagA4 = 1;
-            func_8012FE50(0x17,0x73,1,6,0);
+            roomRequestChange(0x17,0x73,1,6,0);
             D_80037730 = 0;
             D_80037750 = 0;
             break;
@@ -100,9 +100,9 @@ void mainGameFrame(void) {
         case 0:
             fadeReset();
             GLOBALS->flagA4 = 0;
-            D_801BBBF0[0x164] = 0;
-            D_801BBBF0[0x15D] = 0;
-            func_8001E978(*(s32 *)(D_801BBBF0+0x3C),0,0,0,0xF,0,1,0);
+            gGameWork[0x164] = 0;
+            gGameWork[0x15D] = 0;
+            fadeStart(*(s32 *)(gGameWork+0x3C),0,0,0,0xF,0,1,0);
             D_80037738++;
             break;
         case 1:
@@ -124,7 +124,7 @@ void mainGameFrame(void) {
             break;
         case 3:
             GLOBALS->flagA4 = 1;
-            func_8012FE50(0x17,0x73,1,6,0);
+            roomRequestChange(0x17,0x73,1,6,0);
             D_80037738 = 0;
             D_80037750 = 0;
             break;
@@ -167,7 +167,7 @@ b53:
                 if (GLOBALS->flag4295 != 1) mainSelectFrameBuffers();
                 GLOBALS->unk4290 = GLOBALS->unk4280[GLOBALS->unk9C * 2];
                 dobjDrawAll();
-                if (func_80126944() == 1) hitCheckAll();
+                if (battleIsActive() == 1) hitCheckAll();
                 if (GLOBALS->flag4295 != 1 || mainSchedGetPending(gMainSched) == 0) {
                     dmaSubmitFrame();
                     GLOBALS->unk9C ^= 1;

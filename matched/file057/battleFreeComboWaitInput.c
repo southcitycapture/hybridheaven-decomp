@@ -2,11 +2,11 @@
 #include "common.h"
 typedef struct battleGrappleBreakRecover_Copy { s32 a; s32 b; s32 c; } battleGrappleBreakRecover_Copy;
 typedef struct battleGrabTry_Obj { s32 a; } battleGrabTry_Obj;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_8022C0A0(s32 arg0);
+extern void battleCommitCommandCost(s32 arg0);
 typedef struct battleStrikePlaySwingSound_Struct0 {
     u8 pad[0x36];
     u16 unk36;
@@ -67,12 +67,12 @@ void battleFreeComboWaitInput(battleFreeComboWaitInput_StructArg *arg0, s32 arg1
     battleFreeComboWaitInput_StructA *b;
     battleFreeComboWaitInput_StructInner *sp24;
 
-    if ((void *)arg0 == ((void **)(D_801BBBF0 + 0xDC))[0]) {
+    if ((void *)arg0 == ((void **)(gGameWork + 0xDC))[0]) {
         a =(battleFreeComboWaitInput_StructA *)D_801BC03C;
     } else {
         a = (battleFreeComboWaitInput_StructA *)D_801BC3D8;
     }
-    if ((void *)arg0 != ((void **)(D_801BBBF0 + 0xDC))[0]) {
+    if ((void *)arg0 != ((void **)(gGameWork + 0xDC))[0]) {
         b = (battleFreeComboWaitInput_StructA *)D_801BC03C;
     } else {
         b = (battleFreeComboWaitInput_StructA *)D_801BC3D8;
@@ -83,8 +83,8 @@ void battleFreeComboWaitInput(battleFreeComboWaitInput_StructArg *arg0, s32 arg1
             ((u8 *)a)[0x31] = ((u8 *)a)[0x31] & 0xFF7F;
             battleComboNext(a);
             {
-                extern void func_8022C0A0();
-                func_8022C0A0();
+                extern void battleCommitCommandCost();
+                battleCommitCommandCost();
             }
             battleStrikeStart((s32)arg0, arg1);
             return;
@@ -99,10 +99,10 @@ void battleFreeComboWaitInput(battleFreeComboWaitInput_StructArg *arg0, s32 arg1
             a->unk2F4 = 0.0f;
         } else if (b->unk2D8 != 0xD || b->unk2DB == 0) {
             void *v;
-            if ((void *)arg0 == ((void **)(D_801BBBF0 + 0xDC))[0]) {
-                v = ((void **)(D_801BBBF0 + 0xEC))[0];
+            if ((void *)arg0 == ((void **)(gGameWork + 0xDC))[0]) {
+                v = ((void **)(gGameWork + 0xEC))[0];
             } else {
-                v = ((void **)(D_801BBBF0 + 0xDC))[0];
+                v = ((void **)(gGameWork + 0xDC))[0];
             }
             gobjSetMidProc(v, battleTakeHit);
         }

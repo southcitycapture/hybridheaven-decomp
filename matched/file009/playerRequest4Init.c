@@ -6,7 +6,7 @@ void playerRequest4Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
     playerRequest3Init_StructBBBF0 *src;
     playerRequest3Init_StructInner *inner;
 
-    src = (playerRequest3Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerRequest3Init_StructBBBF0 *) gGameWork;
     inner = arg0->unk5C;
     D_801E0B00.unk4 = 0;
     D_801E0B00.unk0 = src->unkF10;

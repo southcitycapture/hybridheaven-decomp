@@ -5,7 +5,7 @@ struct obj035Think_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
+extern s32 objMotionStep(s32, void *, struct obj035Think_Table, s32);
 struct obj035Motion2_StructSub {
     u8 pad0[4];
     f32 unk4;
@@ -45,7 +45,7 @@ typedef struct {
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern u16 D_80010550(u32 **, void *);
 extern obj035CamLine496_Mid *D_801BBCD0;
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 extern struct obj035Think_Table D_80248524;
 extern f64 D_8024AB00;
 extern f64 D_8024AB08;
@@ -60,12 +60,12 @@ void obj035BlendMotion11(struct obj035Motion2_StructObj *arg0, s32 arg1) {
     s32 cond;
 
     p = arg0->unk5C;
-    if (func_8012CE9C(arg1, p, D_80248524, 0xA) == 0) {
+    if (objMotionStep(arg1, p, D_80248524, 0xA) == 0) {
         D_80010550(arg1, p);
         cond = (arg0->unk94++ % 120) == 0;
         if (cond) {
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x669, 1.5f, 1.0f);
+            sndPlayPositional(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x669, 1.5f, 1.0f);
         }
         t = D_801BBCD0->unk2C;
         y = t->unk8;

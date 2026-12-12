@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC3D8[];
 typedef struct battleGrabTry_Leaf {
     u8 pad0[0x12];
@@ -48,9 +48,9 @@ typedef struct battleGrabTry_Globals {
     u8 padB9A[0x1031 - 0xB9A];
     u8 unk1031;
 } battleGrabTry_Globals;
-#define GL ((battleGrabTry_Globals *)D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+#define GL ((battleGrabTry_Globals *)gGameWork)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32, f32, void *);
 extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 typedef struct battleGrappleSetPosition_StructB {
@@ -88,9 +88,9 @@ void battleGrappleSetPosition(battleGrappleSetPosition_StructO *arg0, s16 arg1, 
     }
     s0 = arg0->unk24->unk2C;
     s1 = o->unk24->unk2C;
-    sp48 = func_8002FC20(arg2 * arg2 + arg3 * arg3, arg3, D_801BBBF0);
-    sp34 = func_8001EB64(arg1);
-    sp30 = func_8001EAD0(arg1);
+    sp48 = func_8002FC20(arg2 * arg2 + arg3 * arg3, arg3, gGameWork);
+    sp34 = mathCosTbl13(arg1);
+    sp30 = mathSinTbl13(arg1);
     if (arg4 != 0 && *(f32 *)(D_801BC3D8 + 0x3A8) + margin < (distance = sp48)) {
         x = ((*(f32 *)(D_801BC3D8 + 0x3A8) + margin) * arg2) / distance;
         z = ((*(f32 *)(D_801BC3D8 + 0x3A8) + margin) * arg3) / distance;

@@ -1,6 +1,6 @@
 #include "common.h"
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 randInt(s32);
 
 
@@ -42,8 +42,8 @@ void efPlaceRings(efPlaceRings_StructC *arg0, efPlaceRings_StructA **arg1, u8 ar
         obj->unk8 = arg5;
         step = 0x2000 / n;
         angle = randInt(step / 2) + ((i << 0xD) / n);
-        obj->unk4 = func_8001EAD0(angle) * arg3 + arg4;
-        obj->unkC = func_8001EB64(angle) * arg3 + arg6;
+        obj->unk4 = mathSinTbl13(angle) * arg3 + arg4;
+        obj->unkC = mathCosTbl13(angle) * arg3 + arg6;
         obj->unk20 *= ((0.1 * ((arg2 * 2) + 0x32)) * (randInt(arg2) + 10.0)) / 10.0;
         obj->unk18 = obj->unk1C = obj->unk20;
     }

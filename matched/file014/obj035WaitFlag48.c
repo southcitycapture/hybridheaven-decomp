@@ -10,7 +10,7 @@ struct obj035EventToMotion12_Obj {
     struct obj035EventToMotion12_Child *unk5C;
 };
 void obj035WaitFlag48B(struct obj035EventToMotion12_Obj *arg0, s32 arg1);
-extern void func_80020744();
+extern void sndPlay2();
 
 struct obj035WaitFlag48_StructObj {
     u8 pad[0x5C];
@@ -18,13 +18,13 @@ struct obj035WaitFlag48_StructObj {
 };
 
 void obj035WaitFlag48(struct obj035WaitFlag48_StructObj *arg0, s32 arg1) {
-    extern void func_80020744();
+    extern void sndPlay2();
     void *child;
 
     child = arg0->unk5C;
-    func_80010550(arg1, child);
-    if (func_80133A24(0x48) != 0) {
-        func_80020744(0x66B);
+    motionPlay(arg1, child);
+    if (evtFlagTest(0x48) != 0) {
+        sndPlay2(0x66B);
         gobjSetMidProc(arg0, (void *)obj035WaitFlag48B);
     }
 }

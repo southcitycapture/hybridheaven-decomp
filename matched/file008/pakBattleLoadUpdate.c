@@ -13,7 +13,7 @@ extern s8 D_801BEC04;
 extern s8 gPakCursorLeft;
 extern s32 contPakProbe(u8);
 s32 contPakFindSave(u8, s32, u8 *);
-s32 func_800178E8();                                /* extern */
+s32 msgIsDone();                                /* extern */
 extern void pakSlotHighlight(u8, u8);
 
 
@@ -35,7 +35,7 @@ extern void pakSlotUnhighlight(s32);
 extern void D_8014307C(u8, u8, void *);
 extern s32 pakScrollStep(void);
 extern void joyResetRepeat(s32);
-extern void func_80017990(void *);
+extern void msgStartIfIdle(void *);
 extern s32 contPakInitRepair(u8);
 
 #define PRESS (*(u16 *)(D_800692B0 + (i << 5) + 0x201C8) & 0xB000)
@@ -67,7 +67,7 @@ s32 pakBattleLoadUpdate(void)
     states = D_80181468;
     values = D_80181470;
     choices = D_80181478;
-    if (!func_800178E8()) return 0;
+    if (!msgIsDone()) return 0;
     if ((u8)D_801BEC03 == 1) {
         pakSlotUnhighlight(0);
         if (pakScrollStep()) D_801BEC03 = 0;
@@ -101,7 +101,7 @@ s32 pakBattleLoadUpdate(void)
             break;
         case 1: if (PRESS) D_801BEBCC = 2; break;
         case 2: joyResetRepeat(0); joyResetRepeat(1); D_801BEBCC = 3; break;
-        case 3: func_80017990(D_801812D8); D_801BEBCC = 4; break;
+        case 3: msgStartIfIdle(D_801812D8); D_801BEBCC = 4; break;
         case 4: return 2;
         START(10, 1, 1)
         case 11:
@@ -263,7 +263,7 @@ s32 pakBattleLoadUpdate(void)
     if (D_801BEBCD == 254 && (u8)D_801BEBCC == 254) {
         pakBattlePrintMsg(0, 0); *(u8 *)&D_801BEBCC = 255;
         pakBattlePrintMsg(1, 0); D_801BEBCD = 255;
-        func_80017990(D_801812D8);
+        msgStartIfIdle(D_801812D8);
     }
     return 0;
 }

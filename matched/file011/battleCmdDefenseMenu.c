@@ -2,7 +2,7 @@
 extern u8 D_802407E0[];
 extern void (*D_80216D10[])(void *, s32);
 extern void gobjSetMidProc();
-void func_80020744(s32);
+void sndPlay2(s32);
 typedef struct battleCmdHighlightDefense_Struct {
     u8 pad[0xA4];
     s8 unkA4;
@@ -74,12 +74,12 @@ void battleCmdDefenseMenu(battleCmdDefenseMenu_Struct *arg0, s32 arg1) {
     }
     if (arg0->unkA2 != 0) {
         if (arg0->unkA5 ^ prev) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         battleCmdHighlightDefense((battleCmdHighlightDefense_Struct *)arg0);
     }
     if ((var_a3->unk4 & 0x8000) && (arg0->unkA2 != 0)) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         arg0->unkAC = 0;
         if ((arg0->unkA5 == 0) && (battleCmdSelfFlag19Set((struct battleCmdSelfFlag19Set_StructArg *)arg0) != 0)) {
             gobjSetMidProc(arg0, battleCmdDefenseDir2Init);

@@ -1,5 +1,5 @@
 #include "common.h"
-u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+u8 efLerpU8(u8 arg0, u8 arg1, f32 arg2);
 
 
 typedef struct efLerpColorAll_StructIn {
@@ -33,10 +33,10 @@ void efLerpColorAll(void *input, void **entries, f32 arg2) {
     efLerpColorAll_StructIterator iter;
     efLerpColorAll_StructOut *temp_v1;
 
-    iter.red = func_801CD500(((efLerpColorAll_StructIn *)input)->unk78, ((efLerpColorAll_StructIn *)input)->unk7C, arg2);
-    iter.green = func_801CD500(((efLerpColorAll_StructIn *)input)->unk79, ((efLerpColorAll_StructIn *)input)->unk7D, arg2);
-    iter.blue = func_801CD500(((efLerpColorAll_StructIn *)input)->unk7A, ((efLerpColorAll_StructIn *)input)->unk7E, arg2);
-    iter.alpha = func_801CD500(((efLerpColorAll_StructIn *)input)->unk7B, ((efLerpColorAll_StructIn *)input)->unk7F, arg2);
+    iter.red = efLerpU8(((efLerpColorAll_StructIn *)input)->unk78, ((efLerpColorAll_StructIn *)input)->unk7C, arg2);
+    iter.green = efLerpU8(((efLerpColorAll_StructIn *)input)->unk79, ((efLerpColorAll_StructIn *)input)->unk7D, arg2);
+    iter.blue = efLerpU8(((efLerpColorAll_StructIn *)input)->unk7A, ((efLerpColorAll_StructIn *)input)->unk7E, arg2);
+    iter.alpha = efLerpU8(((efLerpColorAll_StructIn *)input)->unk7B, ((efLerpColorAll_StructIn *)input)->unk7F, arg2);
     iter.index = 0;
     if ((s32)((efLerpColorAll_StructIn *)input)->unk94 > 0) {
         iter.entry = (efLerpColorAll_StructEntry **)entries;

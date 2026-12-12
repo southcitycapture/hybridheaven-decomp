@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 extern const f32 D_8023F93C;
 extern const f64 D_8023F940;
@@ -27,7 +27,7 @@ struct battleCalcAttack_StructG {
     u8 unk7E8;
 };
 
-#define battleCalcAttack_G ((struct battleCalcAttack_StructG *) (u32) D_801BBBF0)
+#define battleCalcAttack_G ((struct battleCalcAttack_StructG *) (u32) gGameWork)
 
 void battleCalcAttack(struct battleCalcAttack_Struct *obj)
 {

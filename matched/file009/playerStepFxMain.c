@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern u8 gGameWork[];
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 
 typedef struct playerStepFxMain_Obj {
@@ -50,9 +50,9 @@ typedef struct playerStepFxMain_Init {
 } playerStepFxMain_Init;
 extern playerStepFxMain_Init D_801E0C88;
 extern u8 randInt(s32);
-extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+extern s32 playerColLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 playerFxSpawn(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-#define GX ((playerStepFxMain_G *)&D_801BBBF0)
+#define GX ((playerStepFxMain_G *)&gGameWork)
 #define ANG (GX->unkE0->unk2C->unk12)
 
 #define P (GX->unkE0->unk2C)
@@ -61,12 +61,12 @@ extern s32 playerFxSpawn(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, 
     playerFxSpawn(p->x, p->y + 3.0, p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0xA0, 0xA0, 0xA0, 0x80, 0x80, 0x80, 0x50, -1, s, 0, 0)
 #define DUST(off, d) \
     p = P; \
-    playerFxSpawn(func_8001EAD0(ANG + off) * d + p->x, s2->y + p->y, func_8001EB64(ANG + off) * d + p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x96, -2, s2->x, 1, 0)
+    playerFxSpawn(mathSinTbl13(ANG + off) * d + p->x, s2->y + p->y, mathCosTbl13(ANG + off) * d + p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x96, -2, s2->x, 1, 0)
 #define ANGS(off) \
-    fs2 = func_8001EAD0(ANG + (off)); \
-    fs1 = func_8001EB64(ANG + (off)); \
-    fs0 = func_8001EAD0(ANG + (off)); \
-    t0 = func_8001EB64(ANG + (off)); \
+    fs2 = mathSinTbl13(ANG + (off)); \
+    fs1 = mathCosTbl13(ANG + (off)); \
+    fs0 = mathSinTbl13(ANG + (off)); \
+    t0 = mathCosTbl13(ANG + (off)); \
     p = P
 #define SPARK(off, d, v) ANGS(off); SPARK2(d, v)
 #define SPARK2(d, v) \
@@ -91,12 +91,12 @@ void playerStepFxMain(s32 arg0, s32 arg1) {
     spEC = s2->speed;
     spD0 = D_801E0C88;
     p = P;
-    if (func_801C5A1C(p->x, p->y + 0.5, p->z, p->x, p->y - 1.0, p->z) == 0) {
-        fs2 = func_8001EAD0(ANG);
-        fs1 = func_8001EB64(ANG);
-        fs0 = func_8001EAD0(ANG);
-        t0 = func_8001EB64(ANG);
-        if (p = P, func_801C5A1C(fs2 * 5.00 + p->x, p->y + 0.5, fs1 * 5.00 + p->z, fs0 * 5.00 + p->x, p->y - 1.0, t0 * 5.00 + p->z) == 0) {
+    if (playerColLineTest(p->x, p->y + 0.5, p->z, p->x, p->y - 1.0, p->z) == 0) {
+        fs2 = mathSinTbl13(ANG);
+        fs1 = mathCosTbl13(ANG);
+        fs0 = mathSinTbl13(ANG);
+        t0 = mathCosTbl13(ANG);
+        if (p = P, playerColLineTest(fs2 * 5.00 + p->x, p->y + 0.5, fs1 * 5.00 + p->z, fs0 * 5.00 + p->x, p->y - 1.0, t0 * 5.00 + p->z) == 0) {
             return;
         }
     }
@@ -116,24 +116,24 @@ void playerStepFxMain(s32 arg0, s32 arg1) {
             break;
         case 0x168003E:
             if (anim->frame == (u16)(10.0f * spEC) || anim->frame == (u16)(28.0f * spEC)) {
-                fs0 = func_8001EAD0(ANG);
-                t0 = func_8001EB64(ANG);
+                fs0 = mathSinTbl13(ANG);
+                t0 = mathCosTbl13(ANG);
                 p = P;
                 playerFxSpawn(2.0 * fs0 + p->x, p->y + 3.0, 2.0 * t0 + p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0xA0, 0xA0, 0xA0, 0x80, 0x80, 0x80, 0x50, -1, 0.02f, 0, 0);
             }
             break;
         case 0x168003F:
             if (anim->frame == (u16)(9.0f * spEC) || anim->frame == (u16)(18.0f * spEC)) {
-                fs0 = func_8001EAD0(ANG + 0x100);
-                t0 = func_8001EB64(ANG + 0x100);
+                fs0 = mathSinTbl13(ANG + 0x100);
+                t0 = mathCosTbl13(ANG + 0x100);
                 s2 = (void *)&spD0.e[spEB];
                 p = P, playerFxSpawn(fs0 * 3.0 + p->x, s2->y + p->y, t0 * 3.0 + p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x96, -2, s2->x, 1, 0);
                 SMOKE(0.02f);
             }
             if (anim->frame == (u16)(6.0f * spEC) || anim->frame == (u16)(15.0f * spEC)) {
                 s2 = (void *)&spD0.e[spEB];
-                fs0 = func_8001EAD0(ANG - 0x100);
-                t0 = func_8001EB64(ANG - 0x100);
+                fs0 = mathSinTbl13(ANG - 0x100);
+                t0 = mathCosTbl13(ANG - 0x100);
                 p = P, playerFxSpawn(fs0 * 3.0 + p->x, s2->y + p->y, t0 * 3.0 + p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x96, -2, s2->x, 1, 0);
                 SMOKE(0.02f);
             }

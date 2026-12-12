@@ -61,11 +61,11 @@ void obj054Kind07Start(struct obj054Kind07Start_Arg0 *arg0, struct obj054Kind07S
     struct obj054Kind07Start_Local sp28;
     f32 temp;
 
-    sp28 = *(struct obj054Kind07Start_Local *)&D_80164F40;
+    sp28 = *(struct obj054Kind07Start_Local *)&gSdataModelDobjDesc;
     ((s32 *)&sp28)[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0xD4, 0);
+    objSetDobjKindModel(arg0, 0, 0xD4, 0);
     (*arg1)->unk30->unk30 = (s32)D_80217A00;
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk20 = (0.009999999776482582f);
@@ -85,7 +85,7 @@ void obj054Kind07Start(struct obj054Kind07Start_Arg0 *arg0, struct obj054Kind07S
     (*arg1)->unk30->unkC = arg0->unk9C;
     (*arg1)->unk30->unk12 = arg0->unkA2;
     arg0->unk2C |= 0x800;
-    arg0->unk74 = func_8012C97C(0xD4, 1);
+    arg0->unk74 = kindGetAddr(0xD4, 1);
     arg0->unk84 = 0;
     arg0->unk88 = 0;
     arg0->unk78 = arg0->unk94;

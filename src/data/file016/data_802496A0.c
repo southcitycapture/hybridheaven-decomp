@@ -8,11 +8,9 @@ extern u8 D_80096AB0[];
 extern u8 D_A0000000[];
 extern void a04S05DemoEmitterAInit();
 extern void a04S05DemoEmitterBInit();
-extern void func_8012E584();
-extern void func_8012E5B0();
-extern void func_8012E654();
-extern void func_8012E6BC();
 extern void func_802408F0();
+extern void humanoidAft();
+extern void humanoidPre();
 extern void obj094Init();
 extern void obj095Init();
 extern void obj096Init();
@@ -23,6 +21,8 @@ extern void obj099Init();
 extern void obj106Init();
 extern void obj107Init();
 extern void obj123Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern u32 D_80249CE0[];
 extern u32 D_80249CEC[];
 extern u32 D_80249CF8[];
@@ -51,20 +51,20 @@ extern u32 gRoom37Placements[];
 extern u32 gRoom37Script[];
 
 u32 D_802496A0[0xF] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj106Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)obj107Init, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)func_802408F0,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj106Init, (u32)objCommonAft, 0x00000000, (u32)D_80000000,
+    (u32)objCommonPre, (u32)obj107Init, (u32)objCommonAft,
 };
 
 u32 D_802496DC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)a04S05DemoEmitterAInit,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)a04S05DemoEmitterAInit,
+    (u32)objCommonAft,
 };
 
 u32 D_802496F0[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)a04S05DemoEmitterBInit,
-    (u32)func_8012E654, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)a04S05DemoEmitterBInit,
+    (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_80249708[0x28] = {
@@ -187,7 +187,7 @@ u32 D_80249AB8[0x1C] = {
     0xE2001E01, 0x00000000, 0xE3001201, 0x00002000,
     0xE3001001, 0x00000000, 0xDF000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)obj123Init, (u32)func_8012E654, 0x00000000,
+    (u32)objCommonPre, (u32)obj123Init, (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_80249B28[0x1B] = {
@@ -197,13 +197,13 @@ u32 D_80249B28[0x1B] = {
     0xE2001E01, 0x00000000, 0xE3001201, 0x00002000,
     0xE3001001, 0x00000000, 0xDF000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)obj098Init, (u32)func_8012E654,
+    (u32)objCommonPre, (u32)obj098Init, (u32)objCommonAft,
 };
 
 u32 D_80249B94[0xB] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj098ChildSetup,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj099Init, (u32)func_8012E654, 0x00000000,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj098ChildSetup,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj099Init, (u32)objCommonAft, 0x00000000,
 };
 
 u32 D_80249BC0[0x3C] = {
@@ -217,11 +217,11 @@ u32 D_80249BC0[0x3C] = {
     0xF5101000, 0x00050150, 0xF2000000, 0x0007C03C,
     0xD7000002, 0x80008000, 0xE3000F00, 0x00000000,
     0xE3000D01, 0x00000000, 0xDF000000, 0x00000000,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj096Init,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj094Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)obj095Init, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E5B0, (u32)obj097Init, (u32)func_8012E6BC,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj096Init,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj094Init, (u32)objCommonAft, 0x00000000, (u32)D_80000000,
+    (u32)objCommonPre, (u32)obj095Init, (u32)objCommonAft, 0x00000000,
+    (u32)D_80000000, (u32)humanoidPre, (u32)obj097Init, (u32)humanoidAft,
 };
 
 u8 D_80249CB0[0x4] = {

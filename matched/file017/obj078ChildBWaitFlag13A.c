@@ -15,17 +15,17 @@ typedef struct obj078ChildBWaitFlag13A_StructA {
     obj078ChildBWaitFlag13A_StructB *unk30;
 } obj078ChildBWaitFlag13A_StructA;
 
-s32 func_80133A24(s32);
+s32 evtFlagTest(s32);
 extern void gobjDestroy();
 extern u8 *D_8025DE20;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 void obj078ChildBWaitFlag13A(s32 arg0, void **arg1) {
     (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk8 = *(f32 *)(D_8025DE20 + 0x9C) + 43.0f;
-    (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4E = D_801BBBF0[0x20A];
-    if (func_80133A24(0x13A) != 0) {
+    (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4C = gGameWork[0x208];
+    (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4D = gGameWork[0x209];
+    (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4E = gGameWork[0x20A];
+    if (evtFlagTest(0x13A) != 0) {
         (*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4B -= 2;
         if ((*(obj078ChildBWaitFlag13A_StructA **)arg1)->unk30->unk4B < 2) {
             gobjDestroy(arg0, arg1);

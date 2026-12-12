@@ -18,17 +18,17 @@ void battleGrowTechSkillOnUse(void) {
     u8 *P;
     u8 i;
 
-    if (D_801BBBF0[0x1030] == 0) {
+    if (gGameWork[0x1030] == 0) {
         p = (struct battleGrowTechSkillOnUse_Struct *)&D_801BC03C;
     } else {
         p = (struct battleGrowTechSkillOnUse_Struct *)&D_801BC3D8;
     }
     P = (u8 *)p;
-    if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB && *(u16 *)(D_801BBBF0 + 0x2C) != 0xF) {
+    if (*(u16 *)(gGameWork + 0x2C) != 0xA && *(u16 *)(gGameWork + 0x2C) != 0xB && *(u16 *)(gGameWork + 0x2C) != 0xF) {
         i = P[0x2D9];
         if (p->ent[i].a < 0xFF) {
             if (battleTechSkillGrowthAllowed(p, i)) {
-                if (P == D_801BBBF0 + 0x7E8) {
+                if (P == gGameWork + 0x7E8) {
                     p->ent[P[0x2D9]].a++;
                 } else if (P[0x2D9] >= 0x52) {
                     p->ent[P[0x2D9]].a++;

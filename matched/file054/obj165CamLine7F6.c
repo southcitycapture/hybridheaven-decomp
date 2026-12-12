@@ -17,7 +17,7 @@ void obj165CamLine7F6(obj165CamLine6DC_Obj *arg0, s32 arg1) {
     s32 t;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80248054, 0x7F6, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80248054, 0x7F6, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     F(0x1E8) = F(0x1E8) + 0.13333333333333333;
     F(0x1EC) = F(0x1EC) + 0.2800000000000001;
     F(0x1F0) = F(0x1F0) + (-0.7533333333333332);
@@ -31,7 +31,7 @@ void obj165CamLine7F6(obj165CamLine6DC_Obj *arg0, s32 arg1) {
         F(0x1F4) = (-1.89999998f);
         F(0x1F8) = 22.7000008f;
         F(0x1FC) = 48.5f;
-        func_8015115C(D_80248804, D_802468C4);
+        motionModelPlay(D_80248804, D_802468C4);
         arg0->unk98 = 7395.0f;
         arg0->unk9C = 0.0f;
         arg0->unk3C = 0;

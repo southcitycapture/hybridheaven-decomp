@@ -22,7 +22,7 @@ typedef struct cpuPoisonSacManChooseAttack_StructC {
     u8 unkA1;
     u8 unkA2;
 } cpuPoisonSacManChooseAttack_StructC;
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -31,7 +31,7 @@ s32 cpuPoisonSacManChooseAttack(cpuPoisonSacManChooseAttack_StructC *arg0, cpuPo
         arg1->unk2D8 = 0x13;
         arg1->unk2D9 = 7;
     } else if (((arg2->unk30 << 11) >> 30) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A = 8;
     } else if ((arg1->unk38 >> 31) != 0) {
         arg1->unk2D8 = 2;

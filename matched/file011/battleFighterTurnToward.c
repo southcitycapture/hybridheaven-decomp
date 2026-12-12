@@ -5,12 +5,12 @@ extern u8 D_801BC3D8[];
 #define SPD(p) ((s14 > 0.0 ? s14 : (p)->unk10))
 #define RAW(p) ((s16)(s32)(SPD(p) * 128.0f))
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-typedef struct func_80225664_Struct {
+typedef struct battleFighterMotionRequest_Struct {
     u8 pad0[0x10];
     f32 unk10;
     u8 pad14[0x30 - 0x14];
     s32 unk30;
-} func_80225664_Struct;
+} battleFighterMotionRequest_Struct;
 
 
 struct battleFighterTurnToward_Mid {
@@ -30,7 +30,7 @@ struct battleFighterTurnToward_Obj {
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
 s32 battleFighterTurnToward(s32 arg0, s16 arg1) {
-    func_80225664_Struct *p;
+    battleFighterMotionRequest_Struct *p;
     struct battleFighterTurnToward_Mid *m;
     s16 cur;
     s16 d;

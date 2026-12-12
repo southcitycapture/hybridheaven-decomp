@@ -15,10 +15,10 @@ void battleVsWinnerFlashPiece(struct battleVsWinnerFlashPiece_Struct *arg0, s32 
     battleActionBannerSetBarColor_Inner *p;
 
     if (arg0->unkB0 < 8) {
-        if (func_8001EAD0(arg0->unkB0 << 9) < 0.0f) {
-            v = -func_8001EAD0(arg0->unkB0 << 9);
+        if (mathSinTbl13(arg0->unkB0 << 9) < 0.0f) {
+            v = -mathSinTbl13(arg0->unkB0 << 9);
         } else {
-            v = func_8001EAD0(arg0->unkB0 << 9);
+            v = mathSinTbl13(arg0->unkB0 << 9);
         }
         t = (u32)(v * 255.0f);
         G->unk4->unk30->unkE = t;

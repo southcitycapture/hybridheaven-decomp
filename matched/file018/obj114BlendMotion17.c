@@ -26,11 +26,11 @@ void obj114BlendMotion17(obj114BlendMotion17_Struct *arg0, s32 arg1) {
     sp2C = arg0->unk5C;
     if (obj114FightUpdate(arg0) == 0) {
         D_8025C708 = 0;
-        if (func_8012CE9C(arg1, sp2C, D_80258F3C, 5) == 0) {
-            func_80010550(arg1, sp2C);
+        if (objMotionStep(arg1, sp2C, D_80258F3C, 5) == 0) {
+            motionPlay(arg1, sp2C);
             if (D_8012A94C(arg0, 0x40) == 0) {
                 temp_v0 = arg0->unk24->unk2C;
-                func_80127430(temp_v0->x, temp_v0->y, temp_v0->z, 0x66D, 1.20000005f, 1.0f);
+                sndPlayPositional(temp_v0->x, temp_v0->y, temp_v0->z, 0x66D, 1.20000005f, 1.0f);
                 sp2C->unk78 = 1;
                 gobjSetMidProc(arg0, obj114Motion);
             }

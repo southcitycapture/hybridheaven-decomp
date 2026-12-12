@@ -10,11 +10,11 @@ typedef struct obj059Main_Struct {
     u8 pad[0xDC];
     obj059Main_Inner *inner;
 } obj059Main_Struct;
-extern obj059Main_Struct D_801BBBF0;
+extern obj059Main_Struct gGameWork;
 extern u8 D_80258BD0[];
 void gobjSetMidProc(s32, void *);
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2FF8();
 typedef struct obj059CamLineBF_Struct {
     f32 x, y, z;
@@ -29,13 +29,13 @@ typedef struct obj059CamLineBF_StructState {
     f32 a, b, c, d, e, f;
 } obj059CamLineBF_StructState;
 void obj059Message1(s32 arg0, s32 arg1);
-extern s32 func_800178E8(void);
+extern s32 msgIsDone(void);
 extern s32 D_801C2F0C();
 void obj059CamLineBF(s32 arg0, s32 arg1) {
     obj059CamLineBF_StructState *p;
     obj059CamLineBF_Struct s;
 
-    if (func_800178E8() != 0 && func_801C2FF8() != 0) {
+    if (msgIsDone() != 0 && func_801C2FF8() != 0) {
         s.x = (-415.0f);
         s.y = 200.0f;
         s.z = 0.150000006f;
@@ -45,14 +45,14 @@ void obj059CamLineBF(s32 arg0, s32 arg1) {
         s.c = 0;
         s.d = 0x78;
         D_801C2F0C(2, &s);
-        p = (obj059CamLineBF_StructState *)&D_801BBBF0;
+        p = (obj059CamLineBF_StructState *)&gGameWork;
         p->a = (-357.799988f);
         p->b = (-163.100006f);
         p->c = 217.600006f;
         p->d = (-413.5f);
         p->e = (-154.199997f);
         p->f = 186.100006f;
-        func_8011AAF4(D_80258BD0, 0xBF, arg0, 0, 1, 0.0f, p->a, p->b, p->c, 0.0f, p->d, p->e, p->f, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80258BD0, 0xBF, arg0, 0, 1, 0.0f, p->a, p->b, p->c, 0.0f, p->d, p->e, p->f, 0.0f, 35.0f, -1, -1);
         sndPlay(7);
         gobjSetMidProc(arg0, (void *)obj059Message1);
     }

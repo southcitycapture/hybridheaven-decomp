@@ -33,7 +33,7 @@ void demo01Sprite732Main(demo01Sprite732Main_Struct *arg0, demo01Sprite732Main_S
     u32 temp_idx;
 
     temp_idx = arg0->unk9C % 3U;
-    func_8012CF8C(arg0, (u8 *)arg1[0]->unk30 + 0x40, 0x2DC, D_801DA2A0[temp_idx]);
+    kindGetSegAddr(arg0, (u8 *)arg1[0]->unk30 + 0x40, 0x2DC, D_801DA2A0[temp_idx]);
     temp_v1 = arg0->unk90;
     temp_v0 = arg0->unkA8;
     temp_a1 = arg0->unk91;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s8 D_801E4010;
-void func_801BF1A0(s32 arg0);
+void playerDemoCamSetMode(s32 arg0);
 
 
 typedef struct playerDemoCamMain_Struct2C {
@@ -61,15 +61,15 @@ typedef struct playerDemoCamMain_SplH {
     u16 unk2;
 } playerDemoCamMain_SplH;
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 f32 func_8002FC20(f32);
-s32 func_801084C4(f32, f32, f32, f32, f32, f32);
-s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
+s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 camGetEventId(void);
-s32 func_80126944(void);
-s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern playerDemoCamMain_Struct D_801BBBF0[];
+s32 battleIsActive(void);
+s32 playerColLineTest(f32, f32, f32, f32, f32, f32);
+extern playerDemoCamMain_Struct gGameWork[];
 extern playerDemoCamMain_StructObj *D_801BBCD8;
 extern Vec3f D_801E0974[];
 extern playerDemoCamMain_SplH D_801E09B0[];
@@ -101,8 +101,8 @@ extern f32 D_801E4018;
 extern f32 D_801E401C;
 extern u8 D_8021AFC8;
 
-#define PL (D_801BBBF0->unkE0->unk2C)
-#define CM (D_801BBBF0->unkE8->unk2C)
+#define PL (gGameWork->unkE0->unk2C)
+#define CM (gGameWork->unkE8->unk2C)
 #define DPRINT(args)
 
 void playerDemoCamMain(void *arg0, s32 arg1) {
@@ -128,15 +128,15 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
     f32 sp58;
     f64 t;
 
-    if (D_801BBBF0->unkDC != NULL && D_801BBBF0->unkDC->unk24 != 0 && D_801BBBF0->unkF5 != 0) {
+    if (gGameWork->unkDC != NULL && gGameWork->unkDC->unk24 != 0 && gGameWork->unkF5 != 0) {
     if (camGetEventId() != 0) {
-        func_801BF1A0(0);
+        playerDemoCamSetMode(0);
     }
-    if (D_801BBBF0->unkBA2 != 0) {
-        func_801BF1A0(0);
+    if (gGameWork->unkBA2 != 0) {
+        playerDemoCamSetMode(0);
     }
-    if (func_80126944() == 1) {
-        func_801BF1A0(0);
+    if (battleIsActive() == 1) {
+        playerDemoCamSetMode(0);
     }
     switch (*(u8 *)&D_801E4010) {
     case 0:
@@ -149,8 +149,8 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
         tx = cam->unk3C;
         ty = cam->unk40;
         tz = cam->unk44;
-        if (func_8011AAF4(D_801E2170, 0xAC, arg0, 2, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
-            func_801BF1A0(0);
+        if (camera_changeEX(D_801E2170, 0xAC, arg0, 2, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
+            playerDemoCamSetMode(0);
         }
         break;
     case 2:
@@ -173,13 +173,13 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
             cam = CM;
             ey = cam->unk34 - 0.1;
             ty = cam->unk40 - 0.4;
-            s0 = func_8001EAD0(PL->unk12);
-            c0 = func_8001EB64(PL->unk12);
-            s1 = func_8001EAD0(PL->unk12);
-            d = func_8001EB64(PL->unk12);
+            s0 = mathSinTbl13(PL->unk12);
+            c0 = mathCosTbl13(PL->unk12);
+            s1 = mathSinTbl13(PL->unk12);
+            d = mathCosTbl13(PL->unk12);
             pl = PL;
-            if (func_801C5A1C(pl->unk4 - s0 * 30.0, pl->unk8 + 30.0, pl->unkC - c0 * 30.0, pl->unk4 - s1 * 30.0, pl->unk8, pl->unkC - d * 30.0) != 0) {
-                ey = D_801BBBF0->unk384 - 25.0;
+            if (playerColLineTest(pl->unk4 - s0 * 30.0, pl->unk8 + 30.0, pl->unkC - c0 * 30.0, pl->unk4 - s1 * 30.0, pl->unk8, pl->unkC - d * 30.0) != 0) {
+                ey = gGameWork->unk384 - 25.0;
             }
             cam = D_801BBCD8->unk2C;
             break;
@@ -188,101 +188,101 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
         ez = cam->unk38;
         tx = cam->unk3C;
         tz = cam->unk44;
-        if (func_8011AAF4(D_801E21B4, 0xCC, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+        if (camera_changeEX(D_801E21B4, 0xCC, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
             return;
         }
         break;
     case 3:
-        s0 = func_8001EAD0(PL->unk12);
-        c0 = func_8001EB64(PL->unk12);
-        s1 = func_8001EAD0(PL->unk12);
-        d = func_8001EB64(PL->unk12);
+        s0 = mathSinTbl13(PL->unk12);
+        c0 = mathCosTbl13(PL->unk12);
+        s1 = mathSinTbl13(PL->unk12);
+        d = mathCosTbl13(PL->unk12);
         pl = PL;
-        func_801C5A1C(pl->unk4 - s0 * 30.0, pl->unk8 + 30.0, pl->unkC - c0 * 30.0, pl->unk4 - s1 * 30.0, pl->unk8 - 30.0, pl->unkC - d * 30.0);
-        if (D_801BBBF0->unk4 & 1) {
+        playerColLineTest(pl->unk4 - s0 * 30.0, pl->unk8 + 30.0, pl->unkC - c0 * 30.0, pl->unk4 - s1 * 30.0, pl->unk8 - 30.0, pl->unkC - d * 30.0);
+        if (gGameWork->unk4 & 1) {
             ang = (s16)(PL->unk12 + 0x300);
         } else {
             ang = (s16)(PL->unk12 - 0x300);
         }
-        d = func_8001EAD0(ang);
+        d = mathSinTbl13(ang);
         cam = CM;
         ex = ((PL->unk4 - d * 30.0) - cam->unk30) * 0.125 + cam->unk30;
-        ey = cam->unk34 + ((D_801BBBF0->unk384 + 25.0) - cam->unk34) * 0.125;
-        d = func_8001EB64(ang);
+        ey = cam->unk34 + ((gGameWork->unk384 + 25.0) - cam->unk34) * 0.125;
+        d = mathCosTbl13(ang);
         ez = (pl = PL, cam = CM, ((pl->unkC - d * 30.0) - cam->unk38) * 0.125 + cam->unk38);
         tx = pl->unk4;
         ty = cam->unk40 + ((pl->unk8 + 18.0) - cam->unk40) * 0.125;
         tz = pl->unkC;
-        if (func_8011AAF4(D_801E21F8, 0xE0, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+        if (camera_changeEX(D_801E21F8, 0xE0, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
             return;
         }
         break;
     case 4:
-        s0 = func_8001EAD0(PL->unk12);
-        c0 = func_8001EB64(PL->unk12);
-        s1 = func_8001EAD0(PL->unk12);
-        d = func_8001EB64(PL->unk12);
+        s0 = mathSinTbl13(PL->unk12);
+        c0 = mathCosTbl13(PL->unk12);
+        s1 = mathSinTbl13(PL->unk12);
+        d = mathCosTbl13(PL->unk12);
         pl = PL;
-        func_801C5A1C(pl->unk4 - s0 * 30.0, pl->unk8 + 30.0, pl->unkC - c0 * 30.0, pl->unk4 - s1 * 30.0, pl->unk8 - 30.0, pl->unkC - d * 30.0);
+        playerColLineTest(pl->unk4 - s0 * 30.0, pl->unk8 + 30.0, pl->unkC - c0 * 30.0, pl->unk4 - s1 * 30.0, pl->unk8 - 30.0, pl->unkC - d * 30.0);
         cam = CM;
         ex = cam->unk30;
-        ey = cam->unk34 + ((D_801BBBF0->unk384 + 20.0) - cam->unk34) * 0.125;
+        ey = cam->unk34 + ((gGameWork->unk384 + 20.0) - cam->unk34) * 0.125;
         ez = cam->unk38;
         tx = cam->unk3C;
         ty = cam->unk40 + ((PL->unk8 + 18.0) - cam->unk40) * 0.125;
         tz = cam->unk44;
-        if (func_8011AAF4(D_801E223C, 0xF1, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+        if (camera_changeEX(D_801E223C, 0xF1, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
             return;
         }
         break;
     case 5:
-        if (D_801BBBF0->unkEF0 & 0x100) {
-            d = func_8001EAD0((s16)(PL->unk12 + 0x1000));
+        if (gGameWork->unkEF0 & 0x100) {
+            d = mathSinTbl13((s16)(PL->unk12 + 0x1000));
             ex = (pl = PL, d * 30.0) + pl->unk4;
             ey = pl->unk8 + 8.0;
-            d = func_8001EB64((s16)(pl->unk12 + 0x1000));
+            d = mathCosTbl13((s16)(pl->unk12 + 0x1000));
             ez = (pl = PL, d * 30.0) + pl->unkC;
             tx = pl->unk4;
             ty = pl->unk8 + 4.0;
             tz = pl->unkC;
-            func_8011AAF4(D_801E2280, 0x100, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1);
-            func_801BF1A0(6);
+            camera_changeEX(D_801E2280, 0x100, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1);
+            playerDemoCamSetMode(6);
         } else {
-            func_801BF1A0(0xC);
+            playerDemoCamSetMode(0xC);
         }
         break;
     case 6:
-        if (D_801BBBF0->unk4 == 0xC || D_801BBBF0->unk4 == 0xE || D_801BBBF0->unk4 == 0x13 || D_801BBBF0->unkBA2 != 0) {
-            func_801BF1A0(0);
-        } else if (D_801BBBF0->unkEF0 & 0x100) {
-            d = func_8001EAD0((s16)(PL->unk12 + 0x1000));
+        if (gGameWork->unk4 == 0xC || gGameWork->unk4 == 0xE || gGameWork->unk4 == 0x13 || gGameWork->unkBA2 != 0) {
+            playerDemoCamSetMode(0);
+        } else if (gGameWork->unkEF0 & 0x100) {
+            d = mathSinTbl13((s16)(PL->unk12 + 0x1000));
             ex = (pl = PL, d * 30.0) + pl->unk4;
             ey = pl->unk8 + 8.0;
-            d = func_8001EB64((s16)(pl->unk12 + 0x1000));
+            d = mathCosTbl13((s16)(pl->unk12 + 0x1000));
             ez = (pl = PL, d * 30.0) + pl->unkC;
-            if (func_801084C4(pl->unk4, pl->unk8 + 4.0, pl->unkC, ex, ey, ez) != 0 && D_801BBBF0->unk35A != 0x1A) {
-                d = func_8001EAD0((s16)(PL->unk12 + 0x400));
+            if (colLineTestCamera(pl->unk4, pl->unk8 + 4.0, pl->unkC, ex, ey, ez) != 0 && gGameWork->unk35A != 0x1A) {
+                d = mathSinTbl13((s16)(PL->unk12 + 0x400));
                 ex = (pl = PL, d * 30.0) + pl->unk4;
                 ey = pl->unk8 + 25.0;
-                d = func_8001EB64((s16)(pl->unk12 + 0x400));
+                d = mathCosTbl13((s16)(pl->unk12 + 0x400));
                 ez = (pl = PL, d * 30.0) + pl->unkC;
                 tx = pl->unk4;
                 ty = pl->unk8 + 4.0;
                 tz = pl->unkC;
-                if (func_801084C4(tx, ty, tz, ex, ey, ez) != 0 && D_801BBBF0->unk35A != 0x1A) {
-                    d = func_8001EAD0((s16)(PL->unk12 - 0x400));
+                if (colLineTestCamera(tx, ty, tz, ex, ey, ez) != 0 && gGameWork->unk35A != 0x1A) {
+                    d = mathSinTbl13((s16)(PL->unk12 - 0x400));
                     ex = (pl = PL, d * 30.0) + pl->unk4;
                     ey = pl->unk8 + 25.0;
-                    d = func_8001EB64((s16)(pl->unk12 - 0x400));
+                    d = mathCosTbl13((s16)(pl->unk12 - 0x400));
                     ez = (pl = PL, d * 30.0) + pl->unkC;
                     tx = pl->unk4;
                     ty = pl->unk8 + 4.0;
                     tz = pl->unkC;
-                    if (func_801084C4(tx, ty, tz, ex, ey, ez) != 0 && D_801BBBF0->unk35A != 0x1A) {
-                        d = func_8001EAD0(PL->unk12);
+                    if (colLineTestCamera(tx, ty, tz, ex, ey, ez) != 0 && gGameWork->unk35A != 0x1A) {
+                        d = mathSinTbl13(PL->unk12);
                         ex = (pl = PL, cam = CM, ((pl->unk4 - d * 10.0) - cam->unk30) * 0.125 + cam->unk30);
                         ey = cam->unk34 + ((pl->unk8 + 25.0) - cam->unk34) * 0.125;
-                        d = func_8001EB64(pl->unk12);
+                        d = mathCosTbl13(pl->unk12);
                         ez = (pl = PL, cam = CM, ((pl->unkC - d * 10.0) - cam->unk38) * 0.125 + cam->unk38);
                         tx = cam->unk3C + (pl->unk4 - cam->unk3C) * 0.125;
                         ty = cam->unk40 + ((pl->unk8 + 4.0) - cam->unk40) * 0.125;
@@ -291,46 +291,46 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
                     }
                 }
             } else {
-                d = func_8001EAD0((s16)(PL->unk12 + 0x1000));
+                d = mathSinTbl13((s16)(PL->unk12 + 0x1000));
                 ex = (pl = PL, cam = CM, ((d * 30.0 + pl->unk4) - cam->unk30) * 0.125 + cam->unk30);
                 ey = cam->unk34 + ((pl->unk8 + 8.0) - cam->unk34) * 0.125;
-                d = func_8001EB64((s16)(pl->unk12 + 0x1000));
+                d = mathCosTbl13((s16)(pl->unk12 + 0x1000));
                 ez = (pl = PL, cam = CM, ((d * 30.0 + pl->unkC) - cam->unk38) * 0.125 + cam->unk38);
                 tx = pl->unk4;
                 ty = cam->unk40 + ((pl->unk8 + 4.0) - cam->unk40) * 0.125;
                 tz = pl->unkC;
             }
-            if (func_8011AAF4(D_801E22C4, 0x135, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+            if (camera_changeEX(D_801E22C4, 0x135, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
                 return;
             }
-        } else if (D_801BBBF0->unkBA3 != 0) {
-            func_801BF1A0(0xC);
+        } else if (gGameWork->unkBA3 != 0) {
+            playerDemoCamSetMode(0xC);
         } else {
-            func_801BF1A0(0xD);
+            playerDemoCamSetMode(0xD);
         }
         break;
     case 7:
-        d = func_8001EAD0(PL->unk12);
+        d = mathSinTbl13(PL->unk12);
         ex = (pl = PL, d * 50.0) + pl->unk4;
         ey = pl->unk8 + 8.0;
-        d = func_8001EB64(pl->unk12);
+        d = mathCosTbl13(pl->unk12);
         ez = (pl = PL, d * 50.0) + pl->unkC;
         tx = pl->unk4;
         ty = pl->unk8 + 8.0;
-        if (func_801084C4(pl->unk4, pl->unk8, tz = pl->unkC, ex, ey, ez) != 0) {
-            d = func_8001EAD0((s16)(PL->unk12 + 0x600));
+        if (colLineTestCamera(pl->unk4, pl->unk8, tz = pl->unkC, ex, ey, ez) != 0) {
+            d = mathSinTbl13((s16)(PL->unk12 + 0x600));
             ex = (pl = PL, d * 50.0) + pl->unk4;
-            d = func_8001EB64((s16)(pl->unk12 + 0x600));
+            d = mathCosTbl13((s16)(pl->unk12 + 0x600));
             ez = (pl = PL, d * 50.0) + pl->unkC;
-            if (func_801084C4(pl->unk4, pl->unk8, pl->unkC, ex, ey, ez) != 0) {
-                d = func_8001EAD0((s16)(PL->unk12 - 0x600));
+            if (colLineTestCamera(pl->unk4, pl->unk8, pl->unkC, ex, ey, ez) != 0) {
+                d = mathSinTbl13((s16)(PL->unk12 - 0x600));
                 ex = (pl = PL, d * 50.0) + pl->unk4;
-                d = func_8001EB64((s16)(pl->unk12 - 0x600));
+                d = mathCosTbl13((s16)(pl->unk12 - 0x600));
                 ez = d * 50.0 + PL->unkC;
             }
         }
-        func_8011AAF4(D_801E2308, 0x14E, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1);
-        func_801BF1A0(8);
+        camera_changeEX(D_801E2308, 0x14E, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1);
+        playerDemoCamSetMode(8);
         break;
     case 8:
         cam = CM;
@@ -341,9 +341,9 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
         c0 = pl->unk4;
         z = cam->unk40 + ((pl->unk8 + 8.0) - cam->unk40) * 0.125;
         tz = pl->unkC;
-        func_8011AAF4(D_801E234C, 0x15D, arg0, 0, 1, 10.0f, ex, ey, s0, 10.0f, c0, z, tz, 0.0f, 35.0f, -1, -1);
-        if (D_801BBBF0->unkEF0 & 0x880) {
-            func_801BF1A0(1);
+        camera_changeEX(D_801E234C, 0x15D, arg0, 0, 1, 10.0f, ex, ey, s0, 10.0f, c0, z, tz, 0.0f, 35.0f, -1, -1);
+        if (gGameWork->unkEF0 & 0x880) {
+            playerDemoCamSetMode(1);
         }
         break;
     case 9:
@@ -354,36 +354,36 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
         } else {
             side = 0.0f;
         }
-        if (D_801BBBF0->unkEF0 & 4) {
-            d = func_8001EAD0(PL->unk12);
+        if (gGameWork->unkEF0 & 4) {
+            d = mathSinTbl13(PL->unk12);
             ex = (pl = PL, cam = CM, ((pl->unk4 - d * 75.0) - cam->unk30) * 0.125 + cam->unk30);
             ey = (t = cam->unk34) + ((pl->unk8 + 25.0) - t) * 0.125;
-            d = func_8001EB64(pl->unk12);
+            d = mathCosTbl13(pl->unk12);
             ez = (pl = PL, t = CM->unk38, ((pl->unkC - d * 75.0) - t) * 0.125 + t);
-            d = func_8001EAD0((s16)(pl->unk12 + 0x800));
+            d = mathSinTbl13((s16)(pl->unk12 + 0x800));
             tx = (pl = PL, cam = CM, ((d * side * 5.0 + pl->unk4) - cam->unk3C) * 0.125 + cam->unk3C);
             ty = cam->unk40 + ((pl->unk8 + 15.0) - cam->unk40) * 0.125;
-            d = func_8001EB64((s16)(pl->unk12 + 0x800));
+            d = mathCosTbl13((s16)(pl->unk12 + 0x800));
             tz = (pl = PL, ((d * side * 5.0 + pl->unkC) - CM->unk44) * 0.125 + CM->unk44);
-            if (func_801084C4(pl->unk4, ty, pl->unkC, tx, ty, tz) != 0) {
-                tx = D_801BBBF0->unk380;
-                tz = D_801BBBF0->unk388;
+            if (colLineTestCamera(pl->unk4, ty, pl->unkC, tx, ty, tz) != 0) {
+                tx = gGameWork->unk380;
+                tz = gGameWork->unk388;
             }
-            if (func_801084C4(tx, ty, tz, ex, ey, ez) != 0 && D_801BBBF0->unk35A != 0x1A) {
-                ex = D_801BBBF0->unk380;
-                ey = D_801BBBF0->unk384;
-                ez = D_801BBBF0->unk388;
-                d = func_8001EAD0((s16)(PL->unk12 + 0x800));
+            if (colLineTestCamera(tx, ty, tz, ex, ey, ez) != 0 && gGameWork->unk35A != 0x1A) {
+                ex = gGameWork->unk380;
+                ey = gGameWork->unk384;
+                ez = gGameWork->unk388;
+                d = mathSinTbl13((s16)(PL->unk12 + 0x800));
                 tx = (pl = PL, cam = CM, ((2.0 * (d * side) + pl->unk4) - cam->unk3C) * 0.125 + cam->unk3C);
                 ty = cam->unk40 + ((pl->unk8 + 15.0) - cam->unk40) * 0.125;
-                d = func_8001EB64((s16)(pl->unk12 + 0x800));
+                d = mathCosTbl13((s16)(pl->unk12 + 0x800));
                 tz = ((2.0 * (d * side) + PL->unkC) - CM->unk44) * 0.125 + CM->unk44;
             }
-            if (func_8011AAF4(D_801E2390, 0x17D, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+            if (camera_changeEX(D_801E2390, 0x17D, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
                 return;
             }
         } else {
-            func_801BF1A0(0xD);
+            playerDemoCamSetMode(0xD);
         }
         break;
     case 10:
@@ -394,26 +394,26 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
         } else {
             side = 0.0f;
         }
-        if (D_801BBBF0->unkEF0 & 0x204) {
-            d = func_8001EAD0(PL->unk12);
+        if (gGameWork->unkEF0 & 0x204) {
+            d = mathSinTbl13(PL->unk12);
             ex = (pl = PL, cam = CM, ((pl->unk4 - d * 30.0) - cam->unk30) * 0.125 + cam->unk30);
             ey = (t = cam->unk34) + ((pl->unk8 + 50.0) - t) * 0.125;
-            d = func_8001EB64(pl->unk12);
+            d = mathCosTbl13(pl->unk12);
             ez = (pl = PL, t = CM->unk38, ((pl->unkC - d * 30.0) - t) * 0.125 + t);
-            d = func_8001EAD0((s16)(pl->unk12 + 0x800));
+            d = mathSinTbl13((s16)(pl->unk12 + 0x800));
             tx = (pl = PL, cam = CM, ((d * side * 5.0 + pl->unk4) - cam->unk3C) * 0.125 + cam->unk3C);
             ty = cam->unk40 + ((pl->unk8 + 10.0) - cam->unk40) * 0.125;
-            d = func_8001EB64((s16)(pl->unk12 + 0x800));
+            d = mathCosTbl13((s16)(pl->unk12 + 0x800));
             tz = ((d * side * 5.0 + PL->unkC) - CM->unk44) * 0.125 + CM->unk44;
-            if (func_8011AAF4(D_801E23D4, 0x190, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+            if (camera_changeEX(D_801E23D4, 0x190, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
                 return;
             }
         } else {
-            func_801BF1A0(0xD);
+            playerDemoCamSetMode(0xD);
         }
         break;
     case 11:
-        if (D_801BBBF0->unkEF0 & 0x204) {
+        if (gGameWork->unkEF0 & 0x204) {
             cam = CM;
             ex = cam->unk30;
             ey = cam->unk34;
@@ -422,66 +422,66 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
             tx = cam->unk3C + (pl->unk4 - cam->unk3C) * 0.125;
             ty = cam->unk40 + ((pl->unk8 + 10.0) - cam->unk40) * 0.125;
             tz = cam->unk44 + (pl->unkC - cam->unk44) * 0.125;
-            if (func_8011AAF4(D_801E2418, 0x1A0, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
+            if (camera_changeEX(D_801E2418, 0x1A0, arg0, 0, 1, 10.0f, ex, ey, ez, 10.0f, tx, ty, tz, 0.0f, 35.0f, -1, -1) != 0) {
                 return;
             }
         } else {
-            func_801BF1A0(0xD);
+            playerDemoCamSetMode(0xD);
         }
         break;
     case 12:
-        if (D_801BBBF0->unkEF0 & 0xA00) {
-            func_801BF1A0(1);
+        if (gGameWork->unkEF0 & 0xA00) {
+            playerDemoCamSetMode(1);
         }
-        s1 = func_8001EAD0(PL->unk12);
-        d = func_8001EB64(PL->unk12);
+        s1 = mathSinTbl13(PL->unk12);
+        d = mathCosTbl13(PL->unk12);
         pl = PL;
-        if (func_801084C4(pl->unk4, pl->unk8 + 15.0, pl->unkC, pl->unk4 - s1 * 75.0, pl->unk8 + 25.0, pl->unkC - d * 75.0) != 0) {
-            ex = D_801BBBF0->unk380;
-            ey = D_801BBBF0->unk384;
-            ez = D_801BBBF0->unk388;
+        if (colLineTestCamera(pl->unk4, pl->unk8 + 15.0, pl->unkC, pl->unk4 - s1 * 75.0, pl->unk8 + 25.0, pl->unkC - d * 75.0) != 0) {
+            ex = gGameWork->unk380;
+            ey = gGameWork->unk384;
+            ez = gGameWork->unk388;
             pl = PL;
             tx = pl->unk4;
             ty = pl->unk8 + 15.0;
             tz = pl->unkC;
         } else {
-            d = func_8001EAD0(PL->unk12);
+            d = mathSinTbl13(PL->unk12);
             ex = (pl = PL, pl->unk4 - d * 75.0);
             ey = pl->unk8 + 25.0;
-            d = func_8001EB64(pl->unk12);
+            d = mathCosTbl13(pl->unk12);
             ez = (pl = PL, pl->unkC - d * 75.0);
             tx = pl->unk4;
             ty = pl->unk8 + 15.0;
             tz = pl->unkC;
         }
-        if (func_8011AAF4(D_801E245C, 0x1BB, arg0, 0, 2, 1.5f, ex, ey, ez, 0.36f, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
-            func_801BF1A0(1);
+        if (camera_changeEX(D_801E245C, 0x1BB, arg0, 0, 2, 1.5f, ex, ey, ez, 0.36f, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
+            playerDemoCamSetMode(1);
         }
         break;
     case 13:
-        s1 = func_8001EAD0(PL->unk12);
-        d = func_8001EB64(PL->unk12);
+        s1 = mathSinTbl13(PL->unk12);
+        d = mathCosTbl13(PL->unk12);
         pl = PL;
-        if (func_801084C4(pl->unk4, pl->unk8 + 15.0, pl->unkC, pl->unk4 - s1 * 75.0, pl->unk8 + 25.0, pl->unkC - d * 75.0) != 0) {
-            ex = D_801BBBF0->unk380;
-            ey = D_801BBBF0->unk384;
-            ez = D_801BBBF0->unk388;
+        if (colLineTestCamera(pl->unk4, pl->unk8 + 15.0, pl->unkC, pl->unk4 - s1 * 75.0, pl->unk8 + 25.0, pl->unkC - d * 75.0) != 0) {
+            ex = gGameWork->unk380;
+            ey = gGameWork->unk384;
+            ez = gGameWork->unk388;
             pl = PL;
             tx = pl->unk4;
             ty = pl->unk8 + 15.0;
             tz = pl->unkC;
         } else {
-            d = func_8001EAD0(PL->unk12);
+            d = mathSinTbl13(PL->unk12);
             ex = (pl = PL, pl->unk4 - d * 75.0);
             ey = pl->unk8 + 25.0;
-            d = func_8001EB64(pl->unk12);
+            d = mathCosTbl13(pl->unk12);
             ez = (pl = PL, pl->unkC - d * 75.0);
             tx = pl->unk4;
             ty = pl->unk8 + 15.0;
             tz = pl->unkC;
         }
-        if (func_8011AAF4(D_801E24A0, 0x1D3, arg0, 2, 1, 1.5f, ex, ey, ez, 0.36f, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
-            func_801BF1A0(0);
+        if (camera_changeEX(D_801E24A0, 0x1D3, arg0, 2, 1, 1.5f, ex, ey, ez, 0.36f, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
+            playerDemoCamSetMode(0);
         }
         break;
     case 14:
@@ -510,7 +510,7 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
             D_801E4012__b = i;
             } while (D_801E0974[i].x != 0.0f);
         }
-        func_801BF1A0(0xF);
+        playerDemoCamSetMode(0xF);
         break;
     case 15:
         i = D_801E4012;
@@ -545,14 +545,14 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
                 D_801E401C = 1.0f;
                 D_801E4018 = 1.0f;
             }
-            if (func_8011AAF4(D_801E24E4, 0x1FD, arg0, 0, (s32)cam, D_801E4018, ex, ey, ez, D_801E401C, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
+            if (camera_changeEX(D_801E24E4, 0x1FD, arg0, 0, (s32)cam, D_801E4018, ex, ey, ez, D_801E401C, tx, ty, tz, 0.0f, 35.0f, -1, -1) == 0) {
                 i = D_801E4012 + 1;
                 D_801E4013 = 0;
                 B_801E4012 = i;
             }
         } else {
-            if (func_8011AAF4(D_801E2528, 0x204, arg0, 2, 1, 1.0f, (cam = CM)->unk30, cam->unk34 - 20.0f, cam->unk38, 1.0f, cam->unk3C, cam->unk40, cam->unk44, 0.0f, 35.0f, -1, -1) == 0) {
-                func_801BF1A0(0);
+            if (camera_changeEX(D_801E2528, 0x204, arg0, 2, 1, 1.0f, (cam = CM)->unk30, cam->unk34 - 20.0f, cam->unk38, 1.0f, cam->unk3C, cam->unk40, cam->unk44, 0.0f, 35.0f, -1, -1) == 0) {
+                playerDemoCamSetMode(0);
             }
         }
         break;

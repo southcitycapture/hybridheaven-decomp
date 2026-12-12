@@ -9,13 +9,13 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+extern struct obj165RequestNextRoom_Struct gGameWork;
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 extern void gobjSetMidProc(void *, void (*)(void));
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8015115C(void *, void *);
-extern s32 func_801512CC(void *, f32, f32, f32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionModelPlay(void *, void *);
+extern s32 motionModelSetPos(void *, f32, f32, f32);
 struct obj165CamLine5C4_Arg1 {
     u8 pad[0x14];
     u8 *unk14;
@@ -95,7 +95,7 @@ c16:
 c17:
     obj165SpriteOnceSpawn(0.0f, 11.0f, -13.0f, 0.2f);
 done:
-    func_8011AAF4(D_80247D48, 0x596, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 58.5f, 0, (s32) arg0->unkA0);
+    camera_changeEX(D_80247D48, 0x596, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 58.5f, 0, (s32) arg0->unkA0);
     F(0x1E8) = F(0x1E8) + (-0.15833333333333333);
     F(0x1EC) = F(0x1EC) + 0.525;
     F(0x1F0) = F(0x1F0) + 0.8333333333333331;
@@ -111,8 +111,8 @@ done:
         F(0x1F4) = (-1.39999998f);
         F(0x1F8) = 9.30000019f;
         F(0x1FC) = (-117.199997f);
-        func_801512CC(D_80248800, 0, 0, -110.0f);
-        func_8015115C(D_80248800, D_80246864);
+        motionModelSetPos(D_80248800, 0, 0, -110.0f);
+        motionModelPlay(D_80248800, D_80246864);
         arg0->unk3C = 0;
         arg0->unk90 = 0;
         arg0->unkA0 = 759.0f;

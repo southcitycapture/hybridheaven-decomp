@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern void gobjSetMidProc(void *, s32);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 randInt(s32);
 
 
@@ -66,8 +66,8 @@ typedef struct obj152Main_Struct1 {
     obj152Main_Struct2 *unk30;
 } obj152Main_Struct1;
 extern void sndPlay(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 extern u8 D_8017AC58[];
 extern void obj152Burn();
 extern s32 D_80133A24(s32);
@@ -80,18 +80,18 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
   u16 a;
   if (((arg0->unk38->unk14 >> 16) == 0) || (D_80133A24(arg0->unk38->unk14 >> 16) != 0))
   {
-    sp88.v = *((obj152Main_StructA *) D_80164F40);
+    sp88.v = *((obj152Main_StructA *) gSdataModelDobjDesc);
     sp88.v.unk4 = 0x80000300;
     for (i = 0; i < 14; i++)
     {
-      func_80005F6C(arg0, &sp88.v);
+      dobjCreateWrapper(arg0, &sp88.v);
     }
 
     gobjCollectDobjs(arg0);
     for (i = 0; i < 14; i++)
     {
-      func_8012C89C(arg0, i, 0x4B2, 0);
-      func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, i);
+      objSetDobjKindModel(arg0, i, 0x4B2, 0);
+      objTexAnimStart(arg0, 0x4B2, 1, 1.0f, 1, i);
       arg1[i]->unk30->unk24 = 0x60300;
       arg1[i]->unk30->unk30 = ((s32) D_8017AC58) | 0x40000000;
       arg1[i]->unk30->unk48 = 0xFF;
@@ -116,9 +116,9 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
       arg1[i]->unk30->unk1C = f;
       arg1[i]->unk30->unk18 = f;
       a = randInt(0x2000);
-      arg1[i]->unk30->unk4 = (func_8001EAD0(a) * 10.0f) + (((f32) arg0->unk38->unk6) / 10.0);
+      arg1[i]->unk30->unk4 = (mathSinTbl13(a) * 10.0f) + (((f32) arg0->unk38->unk6) / 10.0);
       arg1[i]->unk30->unk8 = (((f32) arg0->unk38->unk8) / 10.0) + 8.0;
-      arg1[i]->unk30->unkC = (func_8001EB64(a) * 10.0f) + (((f32) arg0->unk38->unkA) / 10.0);
+      arg1[i]->unk30->unkC = (mathCosTbl13(a) * 10.0f) + (((f32) arg0->unk38->unkA) / 10.0);
     }
 
     for (i = 6; i != 14; i++)
@@ -128,9 +128,9 @@ void obj152Main(obj152Main_Struct0 *arg0, obj152Main_Struct1 **arg1)
       arg1[i]->unk30->unk1C = f;
       arg1[i]->unk30->unk18 = f;
       a = randInt(0x2000);
-      arg1[i]->unk30->unk4 = (func_8001EAD0(a) * 15.0f) + (((f32) arg0->unk38->unk6) / 10.0);
+      arg1[i]->unk30->unk4 = (mathSinTbl13(a) * 15.0f) + (((f32) arg0->unk38->unk6) / 10.0);
       arg1[i]->unk30->unk8 = (((f32) arg0->unk38->unk8) / 10.0) + 3.0;
-      arg1[i]->unk30->unkC = (func_8001EB64(a) * 15.0f) + (((f32) arg0->unk38->unkA) / 10.0);
+      arg1[i]->unk30->unkC = (mathCosTbl13(a) * 15.0f) + (((f32) arg0->unk38->unkA) / 10.0);
     }
 
     arg0->unk3C = 0;

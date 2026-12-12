@@ -32,8 +32,8 @@ struct itemObjKind36Model_StructA {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern u8 D_80164F40[];
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017AD28[];
 extern f32 D_802195E8;
 
@@ -42,9 +42,9 @@ void itemObjKind36Model(struct itemObjKind36Model_StructA *arg0, struct itemObjK
     struct itemObjKind36Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        dobjCreate(arg0, D_80164F40);
+        dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x218, 1);
+        objSetDobjKindModel(arg0, 0, 0x218, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;

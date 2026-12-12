@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 struct battleFighterSetFactor308_Struct {
@@ -27,15 +27,15 @@ void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *self) {
     s16 n;
     u8 *p = (u8 *)self - 0x44C;
 
-    if (p == D_801BBBF0) {
+    if (p == gGameWork) {
         a = (void *)D_801BC3D8;
     } else {
         a = (void *)D_801BC03C;
     }
-    if (p == D_801BBBF0) {
-        o = *(void **)(D_801BBBF0 + 0x444);
+    if (p == gGameWork) {
+        o = *(void **)(gGameWork + 0x444);
     } else {
-        o = *(void **)(D_801BBBF0 + 0x448);
+        o = *(void **)(gGameWork + 0x448);
     }
     n = ((self->unk92 + self->unk94 + self->unk90 + (self->unk30 == 2)) != 0) ? self->unk8C
         : (s16)(((self->unk8A - a->unk92 - a->unk94 - a->unk90 - (a->unk30 == 2)) != 0) ? (u16)a->unk8C : a->unk8A);

@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80146088(void *, void *, s8 *);
+extern void dobjCreateCount(void *, void *, s8 *);
 
 
 struct battleVsRetryMenuAddFrame_Struct { u16 *unk0; s32 *unk4; };
@@ -46,5 +46,5 @@ void battleVsRetryMenuAddFrame(arg0, arg1, arg2, arg3, arg4)
     l.s52 = 0;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
-    func_80146088(arg0, D_80389BB4, arg4);
+    dobjCreateCount(arg0, D_80389BB4, arg4);
 }

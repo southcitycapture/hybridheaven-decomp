@@ -21,7 +21,7 @@ typedef struct cam_free_init1_StructL {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void gobjSetMidProc(s32, void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 D_80163820[];
 extern u8 D_80163830[];
 extern s16 D_801637C8;
@@ -31,33 +31,33 @@ void cam_free_init1(u8 *arg0, cam_free_init1_StructB *arg1)
   dobjCreate((s32) arg0, D_80163820);
   dobjCreate((s32) arg0, D_80163830);
   gobjCollectDobjs((s32) arg0);
-  ((cam_free_init1_StructL *) D_801BBBF0)->s54 = (s32) arg0;
-  if ((!((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) D_801BBBF0)->sE8)->p2C)->f3C) && (!((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) D_801BBBF0)->sE8)->p2C)->f3C))
+  ((cam_free_init1_StructL *) gGameWork)->s54 = (s32) arg0;
+  if ((!((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f3C) && (!((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f3C))
   {
   }
-  ((cam_free_init1_StructL *) D_801BBBF0)->sE4 = (s32) arg0;
-  ((cam_free_init1_StructL *) D_801BBBF0)->sE8 = *((cam_free_init1_StructK **) (arg0 + 0x24));
+  ((cam_free_init1_StructL *) gGameWork)->sE4 = (s32) arg0;
+  ((cam_free_init1_StructL *) gGameWork)->sE8 = *((cam_free_init1_StructK **) (arg0 + 0x24));
   arg1->p4->b22 = 0;
   camSetSlotInstant(0);
   D_801637C8 = 0;
-  func_8012C89C((s32) arg0, 1, 0xCA, 1);
+  objSetDobjKindModel((s32) arg0, 1, 0xCA, 1);
   arg1->p4->p30->f20 = (0.005f);
   t = arg1->p4->p30->f20;
   arg1->p4->p30->f1C = t;
   arg1->p4->p30->f18 = t;
-  arg1->p4->p30->f4 = ((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) D_801BBBF0)->sE8)->p2C)->f3C;
-  arg1->p4->p30->f8 = ((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) D_801BBBF0)->sE8)->p2C)->f40;
-  arg1->p4->p30->fC = ((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) D_801BBBF0)->sE8)->p2C)->f44;
-  ((cam_free_init1_StructL *) D_801BBBF0)->sE8->p2C->f24 = ((cam_free_init1_StructL *) D_801BBBF0)->f29C;
-  ((cam_free_init1_StructL *) D_801BBBF0)->sE8->p2C->f28 = ((cam_free_init1_StructL *) D_801BBBF0)->f2A0;
-  if (((cam_free_init1_StructL *) D_801BBBF0)->b2B5 == 1)
+  arg1->p4->p30->f4 = ((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f3C;
+  arg1->p4->p30->f8 = ((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f40;
+  arg1->p4->p30->fC = ((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f44;
+  ((cam_free_init1_StructL *) gGameWork)->sE8->p2C->f24 = ((cam_free_init1_StructL *) gGameWork)->f29C;
+  ((cam_free_init1_StructL *) gGameWork)->sE8->p2C->f28 = ((cam_free_init1_StructL *) gGameWork)->f2A0;
+  if (((cam_free_init1_StructL *) gGameWork)->b2B5 == 1)
   {
     camFreeAnglesFromView();
     camChangeFinishInstant();
     gobjSetMidProc((s32) arg0, cam_free_main);
     return;
   }
-  if (((cam_free_init1_StructL *) D_801BBBF0)->b2B5 == 2)
+  if (((cam_free_init1_StructL *) gGameWork)->b2B5 == 2)
   {
     camMoveSmoothOrFinish((s32) arg0, camFreeSmoothSwitch, cam_free_main);
     return;

@@ -34,12 +34,12 @@ void battleShotHitReact(s32 arg0, s32 arg1) {
     battleShotHitReact_Entry *var_a1;
     battleShotHitReact_Obj *var_v1;
 
-    if (arg0 != ((battleShotHitReact_Globals *) D_801BBBF0)->unkDC) {
-        var_a1 = (battleShotHitReact_Entry *) ((battleShotHitReact_Globals *) D_801BBBF0)->unkDC;
+    if (arg0 != ((battleShotHitReact_Globals *) gGameWork)->unkDC) {
+        var_a1 = (battleShotHitReact_Entry *) ((battleShotHitReact_Globals *) gGameWork)->unkDC;
     } else {
-        var_a1 = (battleShotHitReact_Entry *) ((battleShotHitReact_Globals *) D_801BBBF0)->unkEC;
+        var_a1 = (battleShotHitReact_Entry *) ((battleShotHitReact_Globals *) gGameWork)->unkEC;
     }
-    if (arg0 == ((battleShotHitReact_Globals *) D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleShotHitReact_Globals *) gGameWork)->unkDC) {
         var_v1 = (battleShotHitReact_Obj *) D_801BC03C;
     } else {
         var_v1 = (battleShotHitReact_Obj *) D_801BC3D8;
@@ -47,7 +47,7 @@ void battleShotHitReact(s32 arg0, s32 arg1) {
     {
         battleShotHitReact_Obj *var_a0;
 
-        if (arg0 != ((battleShotHitReact_Globals *) D_801BBBF0)->unkDC) {
+        if (arg0 != ((battleShotHitReact_Globals *) gGameWork)->unkDC) {
             var_a0 = (battleShotHitReact_Obj *) D_801BC03C;
         } else {
             var_a0 = (battleShotHitReact_Obj *) D_801BC3D8;

@@ -26,7 +26,7 @@ struct obj022GlowBInit_A {
     u8 pad34[0x72 - 0x34];
     u16 unk72;
 };
-extern s32 func_80126B14(void *, void *, u16, s32);
+extern s32 objStructStartSelfSet(void *, void *, u16, s32);
 extern u8 D_80216F98[];
 struct obj022GlowBIdle_Struct;
 void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1);
@@ -34,13 +34,13 @@ void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1);
 void obj022GlowBInit(struct obj022GlowBInit_A *arg0, struct obj022GlowBInit_A **arg1) {
     struct obj120Init_Local sp20;
 
-    sp20 = D_80164F40;
-    if (func_80126B14(arg0, func_80126EAC, arg0->unk72, 0x227) != 0) {
-        func_8001F74C(arg0);
+    sp20 = gSdataModelDobjDesc;
+    if (objStructStartSelfSet(arg0, objCommonDestruct, arg0->unk72, 0x227) != 0) {
+        gobjSetPausable(arg0);
         sp20.unk4 = 0x800002FF;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C((s32)arg0, 0, 0x227, 2);
+        objSetDobjKindModel((s32)arg0, 0, 0x227, 2);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80216F98 | 0x40000000;
         (*arg1)->unk30->unk4 = ((struct obj022GlowBInit_A *)D_802170B0)->unk24->unk30->unk4;

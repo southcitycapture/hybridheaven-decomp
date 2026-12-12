@@ -10,8 +10,8 @@ extern s32 D_801DAAC0;
 extern s32 D_801DAAC4;
 extern u8 D_801E0A48[];
 extern u8 D_801E0B38[];
-extern u8 D_801BD980[];
-extern u8 D_801BEB00[];
+extern u8 gModels[];
+extern u8 gModelsUsed[];
 
 s32 demoTask4Cleanup(void) {
     s32 i;
@@ -46,8 +46,8 @@ s32 demoTask4Cleanup(void) {
     demoMotionBindReset();
     demoBlinkReset();
     for (k = 0; k < 20; k++) {
-        D_801BEB00[k] = 0;
-        func_800279F0(D_801BD980 + k * 0xE0, 0xE0);
+        gModelsUsed[k] = 0;
+        func_800279F0(gModels + k * 0xE0, 0xE0);
     }
     return 1;
 }

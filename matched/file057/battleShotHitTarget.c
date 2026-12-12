@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
@@ -63,8 +63,8 @@ typedef struct battleShotHitTarget_V1 {
     u8 pad2DA[0x392 - 0x2DA];
     u8 unk392;
 } battleShotHitTarget_V1;
-#define G8 ((battleShotHitTarget_Globals *)D_801BBBF0)
-extern s32 func_8001EF38(f32, f32, void *);
+#define G8 ((battleShotHitTarget_Globals *)gGameWork)
+extern s32 mathAtan2Tbl13(f32, f32, void *);
 extern void battleSetKnockback(void *, void *, battleShotHitTarget_Copy, s32);
 extern u8 D_801BCC25[];
 void battleShotHitTarget(battleShotHitTarget_Arg *arg0);
@@ -90,7 +90,7 @@ void battleShotHitTarget(battleShotHitTarget_Arg *arg0) {
     G8->unk1038 = arg0->unk80 - arg0->unk6C;
     G8->unk103C = arg0->unk84 - arg0->unk70;
     G8->unk1040 = arg0->unk88 - arg0->unk74;
-    a1->unk320 = ((s16)((ang[1] -func_8001EF38(G8->unk1038, G8->unk1040, D_801BBBF0)) + 0x400) & 0x1FFF) / 2048;
+    a1->unk320 = ((s16)((ang[1] -mathAtan2Tbl13(G8->unk1038, G8->unk1040, gGameWork)) + 0x400) & 0x1FFF) / 2048;
     if (v1->unk2D8 == 0xC || (v1->unk2D8 == 0x13 && v1->unk2D9 < 5)) {
         battleSetKnockback(s0, a1, *(battleShotHitTarget_Copy *)(D_801BCC25 + 3), 10);
         a1->unk368 = a1->unk368 * 3.0f;

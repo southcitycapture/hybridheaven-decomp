@@ -33,10 +33,10 @@ struct obj162Init_Arg {
 struct obj162Init_Vec { s32 a, b, c, d; };
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8000C3B0(void *);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
 extern u8 obj162Main[];
-extern struct obj162Init_Vec D_80164F40;
+extern struct obj162Init_Vec gSdataModelDobjDesc;
 extern s32 D_801BBCCC;
 
 void obj162Init(struct obj162Init_Arg *arg0, struct obj162Init_Obj **arg1) {
@@ -44,13 +44,13 @@ void obj162Init(struct obj162Init_Arg *arg0, struct obj162Init_Obj **arg1) {
     f32 t;
 
     if (D_801BBCCC != 0) {
-        sp28 = D_80164F40;
+        sp28 = gSdataModelDobjDesc;
         sp28.b = 0x80000600;
         dobjCreate(arg0, &sp28);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x294, 2);
+        objSetDobjKindModel(arg0, 0, 0x294, 2);
         (*arg1)->unk30->unk24 |= 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
         (*arg1)->unk30->unk20 = 1.0f;
         t = (*arg1)->unk30->unk20;
         (*arg1)->unk30->unk1C = t;
@@ -60,12 +60,12 @@ void obj162Init(struct obj162Init_Arg *arg0, struct obj162Init_Obj **arg1) {
         (*arg1)->unk30->unkC = 0.0f;
         (*arg1)->unk30->unk12 = 0;
         (*arg1)->unk30->unk24 |= 0x400;
-        (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-        (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
+        (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+        (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
         arg0->unk94 = 0.0f;
-        func_801FBB30(&D_801BBBF0);
+        hudHpHide(&gGameWork);
         sndPlay(0x1AD);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj162Main);

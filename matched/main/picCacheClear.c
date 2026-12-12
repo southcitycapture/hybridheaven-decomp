@@ -1,4 +1,4 @@
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 #include "context.h"
 typedef struct picCacheNew_StructEntry {
     s16 value;

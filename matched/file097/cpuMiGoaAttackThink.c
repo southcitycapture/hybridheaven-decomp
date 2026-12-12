@@ -2,7 +2,7 @@
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_8022DA7C();
+extern s32 battleFighterFacingInArc();
 struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
     s32 unkC;
@@ -40,7 +40,7 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
     var_v1 = (D_801BBCCC == arg0->unkC) ? D_801BC03C : D_801BC3D8;
     var_a3 = (D_801BBCCC == arg0->unkC) ? D_801BC3D8 : D_801BC03C;
     temp_a1 = arg0->unkC;
-    if (func_8022DA7C(temp_a1, arg0->unkC) != 0) {
+    if (battleFighterFacingInArc(temp_a1, arg0->unkC) != 0) {
         var_v1[0x2D8] = 0x13;
         switch (randInt(3)) {
         case 0:

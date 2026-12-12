@@ -1,6 +1,6 @@
 #ifndef GG
-float func_8001EAD0(short);
-float func_8001EB64(short);
+float mathSinTbl13(short);
+float mathCosTbl13(short);
 #endif
 #include "context.h"
 
@@ -43,8 +43,8 @@ typedef struct doorOpenSlide_Struct_Speed {
     u8 pad[16];
 } doorOpenSlide_Struct_Speed;
 extern doorOpenSlide_Struct_Speed D_80182954[];
-#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)gDoorKindTable + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)gGameWork)
 
 s32 doorOpenSlide(doorOpenSlide_Struct *arg0, s32 arg1) {
     u8 state;
@@ -57,8 +57,8 @@ s32 doorOpenSlide(doorOpenSlide_Struct *arg0, s32 arg1) {
     if (state == 3) goto state3;
     return 1;
     state1: {
-        arg0->unk24->unk30->unk4 += (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
-        arg0->unk24->unk30->unkC -= (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
+        arg0->unk24->unk30->unk4 += (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
+        arg0->unk24->unk30->unkC -= (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
         entry = &DTI(arg0->unk90);
         sum = (f64)arg0->unk94 + (f64)entry->speed;
         arg0->unk94 = sum;
@@ -90,8 +90,8 @@ s32 doorOpenSlide(doorOpenSlide_Struct *arg0, s32 arg1) {
     }
     goto done;
     state3: {
-        arg0->unk24->unk30->unk4 -= (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg0->unk24->unk30->unkC += (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
+        arg0->unk24->unk30->unk4 -= (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg0->unk24->unk30->unkC += (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
         entry = &DTI(arg0->unk90);
         sum = (f64)arg0->unk94 + (f64)entry->speed;
         arg0->unk94 = sum;

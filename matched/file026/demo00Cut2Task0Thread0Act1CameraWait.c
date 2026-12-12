@@ -21,9 +21,9 @@ s32 demo00Cut2Task0Thread0Act1CameraWait(s32 arg0, s32 arg1)
   }
   if (demoTimeElapsed(0x81B320) != 0)
   {
-    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)D_801BBBF0.unkE8->unk2C)->unk30 += -0.013888889f;
-    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)D_801BBBF0.unkE8->unk2C)->unk34 += -0.0055555557f;
-    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)D_801BBBF0.unkE8->unk2C)->unk38 += 0.20444444f;
+    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)gGameWork.unkE8->unk2C)->unk30 += -0.013888889f;
+    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)gGameWork.unkE8->unk2C)->unk34 += -0.0055555557f;
+    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)gGameWork.unkE8->unk2C)->unk38 += 0.20444444f;
   }
   return 1;
 }

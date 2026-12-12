@@ -37,9 +37,9 @@ typedef struct battleHitCheckStrike_G {
     u8 unk1030;
 } battleHitCheckStrike_G;
 
-#define G8022B66C ((battleHitCheckStrike_G *)D_801BBBF0)
+#define G8022B66C ((battleHitCheckStrike_G *)gGameWork)
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern f32 battleGetHitTiming(void *);
@@ -59,7 +59,7 @@ s32 battleHitCheckStrike(s32 arg0) {
         a3 = (battleHitCheckStrike_Struct *)D_801BC3D8;
     }
     base = (u8 *)a3 - 0x44C;
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         a1 = (battleHitCheckStrike_Struct *)D_801BC3D8;
     } else {
         a1 = (battleHitCheckStrike_Struct *)D_801BC03C;
@@ -71,7 +71,7 @@ s32 battleHitCheckStrike(s32 arg0) {
     }
     flag = 0;
     if (a3->unk2E8 == 2) {
-        if (base == D_801BBBF0) {
+        if (base == gGameWork) {
             base = (u8 *)G8022B66C->unkDC;
         } else {
             base = (u8 *)G8022B66C->unkEC;

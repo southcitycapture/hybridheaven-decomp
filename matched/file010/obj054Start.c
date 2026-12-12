@@ -14,7 +14,7 @@ struct obj054Start_Struct {
 
 extern s32 gobjCountFreeChecked(void);
 extern void gobjDestroy();
-extern void func_8001F74C(void *);
+extern void gobjSetPausable(void *);
 extern void obj054Run();
 extern u8 D_80217150[];
 
@@ -24,7 +24,7 @@ void obj054Start(struct obj054Start_Struct *arg0, s32 arg1)
         gobjDestroy(arg0);
         return;
     }
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     if (((u8 **) D_80217434)[arg0->unk91] != 0) {
         arg0->unkB0 = ((u8 **) D_80217434)[arg0->unk91][D_801BBC0D];
     }

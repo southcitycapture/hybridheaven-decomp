@@ -1,6 +1,6 @@
 #include "context.h"
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 
 struct obj064PlayerAct5C_Struct {
     u8 pad[0x3C];
@@ -15,14 +15,14 @@ struct obj064PlayerAct5C_Local {
     u8 pad[0x10];
 };
 
-extern void func_801339D0(s32);
+extern void evtFlagClear(s32);
 extern void obj064Cue();
 
 void obj064PlayerAct5C(struct obj064PlayerAct5C_Struct *arg0, void *arg1) {
     struct obj064PlayerAct5C_Local sp18;
 
-    if (func_80133A24(0x77) != 0) {
-        func_801339D0(0x77);
+    if (evtFlagTest(0x77) != 0) {
+        evtFlagClear(0x77);
         sp18.a = 0x1100;
         sp18.b = 0x01900016;
         sp18.d = 0x14;

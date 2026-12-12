@@ -43,32 +43,32 @@ typedef struct cpuOrtegaAttackThink_StructG {
     u8 unk1031;
 } cpuOrtegaAttackThink_StructG;
 
-extern cpuOrtegaAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58(void *, void *);
-extern void func_8022B3E0();
+extern cpuOrtegaAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged(void *, void *);
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038D9A8[];
 
 void cpuOrtegaAttackThink(cpuOrtegaAttackThink_StructArg *arg0, s32 arg1) {
     cpuOrtegaAttackThink_StructA1 *var_a1;
     cpuOrtegaAttackThink_StructA3 *var_a3;
 
-    var_a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuOrtegaAttackThink_StructA1 *)&D_801BC03C : (cpuOrtegaAttackThink_StructA1 *)&D_801BC3D8;
-    var_a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuOrtegaAttackThink_StructA3 *)&D_801BC3D8 : (cpuOrtegaAttackThink_StructA3 *)&D_801BC03C;
+    var_a1 = (gGameWork.unkDC == arg0->unkC) ? (cpuOrtegaAttackThink_StructA1 *)&D_801BC03C : (cpuOrtegaAttackThink_StructA1 *)&D_801BC3D8;
+    var_a3 = (gGameWork.unkDC == arg0->unkC) ? (cpuOrtegaAttackThink_StructA3 *)&D_801BC3D8 : (cpuOrtegaAttackThink_StructA3 *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuOrtegaChooseAttack((void *)arg0, (void *)var_a1, (void *)var_a3);
         arg0->unkA8 = 0;
         return;
     }
-    if ((var_a1->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((var_a1->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D9A8;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a1) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1) != 0) {
         arg0->unk91 = 0;
         cpuOrtegaChooseAttack((void *)arg0, (void *)var_a1, (void *)var_a3);
         return;

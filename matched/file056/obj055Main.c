@@ -16,10 +16,10 @@ struct obj055Main_Inner {
     u32 unk10;
 };
 
-extern s32 func_80126968(void);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern void func_8012E5B0(void *, s32);
-extern void func_8012E6BC(void *, s32);
+extern s32 sndBgmSave(void);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern void humanoidPre(void *, s32);
+extern void humanoidAft(void *, s32);
 extern void obj055Place();
 
 void obj055Main(struct obj055Main_Struct *arg0, s32 arg1) {
@@ -29,13 +29,13 @@ void obj055Main(struct obj055Main_Struct *arg0, s32 arg1) {
     temp_v1 = arg0->unk38;
     temp_v0 = temp_v1->unk10 >> 0x18;
     if (temp_v0 == 0 || temp_v0 == 1 || temp_v0 == 2 || temp_v0 == 3) {
-        arg0->unk18 = func_8012E5B0;
-        arg0->unk20 = func_8012E6BC;
+        arg0->unk18 = humanoidPre;
+        arg0->unk20 = humanoidAft;
         if ((temp_v1->unk10 >> 0x18) == 2) {
-            func_8013B570(arg0, temp_v1->unk2, 2, 3, obj055Place);
-            func_80126968();
+            modelCreate(arg0, temp_v1->unk2, 2, 3, obj055Place);
+            sndBgmSave();
             return;
         }
-        func_8013B570(arg0, temp_v1->unk2, 2, 4, obj055Place);
+        modelCreate(arg0, temp_v1->unk2, 2, 4, obj055Place);
     }
 }

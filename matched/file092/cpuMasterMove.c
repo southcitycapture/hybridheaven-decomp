@@ -1,5 +1,5 @@
 #include "common.h"
-extern struct cpuMasterAttackThink_StructG D_801BBBF0;
+extern struct cpuMasterAttackThink_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -21,13 +21,13 @@ struct cpuMasterMove_StructQ { s16 unk0, unk2; u16 unk4; s16 unk6, unk8; };
 struct cpuMasterMove_StructPosition { u8 pad[0x2C]; f32 *coords; };
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s16 battleAngleToOpponent(void *);
-extern s32 func_80228D90(void *);
-extern s32 func_802291FC(void *, void *, void *, s32);
-#define G ((struct cpuMasterMove_StructG *)&D_801BBBF0)
+extern s32 battleCpuFacingOpponent(void *);
+extern s32 battleCpuMashRInGrab(void *, void *, void *, s32);
+#define G ((struct cpuMasterMove_StructG *)&gGameWork)
 #define P16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 void cpuMasterMove(struct cpuMasterMove_StructA *arg0, s32 arg1) {
     s16 sp4E;
@@ -49,7 +49,7 @@ void cpuMasterMove(struct cpuMasterMove_StructA *arg0, s32 arg1) {
         if ((G->unk1031 >= 7) && (G->unk1031 != 0xF)) {
             P16(arg0, 0x98) = 0; arg0->unk95 = arg0->unk99; arg0->unk92 = arg0->unk99;
         }
-        if ((G->unk1031 == 5) && !(*(u16 *)(sp40 + 0x30) & 7) && (func_802291FC(arg0, sp40, sp48, 0xA) == 0)) {
+        if ((G->unk1031 == 5) && !(*(u16 *)(sp40 + 0x30) & 7) && (battleCpuMashRInGrab(arg0, sp40, sp48, 0xA) == 0)) {
             if (((f64)G->unkB90 < 15.0) && (arg0->unk95 == 0)) {
                 sp40[0x390] = 1;
                 sp40[0x33] = sp40[0x33] & 0xFFE7;
@@ -62,23 +62,23 @@ void cpuMasterMove(struct cpuMasterMove_StructA *arg0, s32 arg1) {
             if (arg0->unk92 == 0) {
                 state.p[0x390] = 0;
                 if ((G->unkB90 < 40.0f) && (state.p[0x390] != 1)) {
-                    sp2C = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
-                    if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF)) * 40.0f)) != 0) {
-                        sp2C = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF));
-                        if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF)) * 40.0f)) == 0) {
+                    sp2C = mathCosTbl13((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
+                    if (colLineTest(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (mathSinTbl13((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF)) * 40.0f)) != 0) {
+                        sp2C = mathCosTbl13((s16)((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF));
+                        if (colLineTest(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (mathSinTbl13((s16)((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF)) * 40.0f)) == 0) {
                             sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x400) & 0x1FFF;
                         }
-                        sp2C = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF));
-                        if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF)) * 40.0f)) == 0) {
+                        sp2C = mathCosTbl13((s16)((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF));
+                        if (colLineTest(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (mathSinTbl13((s16)((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF)) * 40.0f)) == 0) {
                             sp4E = (s16)((battleAngleToOpponent(arg0) + sp4C) - 0x400) & 0x1FFF;
                         }
                     } else {
                         sp32 = battleAngleToOpponent(arg0);
-                        sp4E = (s16)((func_8001EAD0((s16)(arg0->unk9C << 8)) * 1024.0f) + (f32)(sp32 + 0x1000) + (f32)sp4C) & 0x1FFF;
+                        sp4E = (s16)((mathSinTbl13((s16)(arg0->unk9C << 8)) * 1024.0f) + (f32)(sp32 + 0x1000) + (f32)sp4C) & 0x1FFF;
                     }
                     sp48->unk2 = 0x2000;
-                    sp48->unk6 = (s16)(s32)(-func_8001EB64(sp4E) * 40.0f);
-                    sp48->unk8 = (s16)(s32)(func_8001EAD0(sp4E) * 40.0f);
+                    sp48->unk6 = (s16)(s32)(-mathCosTbl13(sp4E) * 40.0f);
+                    sp48->unk8 = (s16)(s32)(mathSinTbl13(sp4E) * 40.0f);
                     if ((((*(u32 *)(sp40 + 0x30) << 27) >> 30) == 2) && (sp40[0x390] == 5) && (arg0->unk90 == 0)) { arg0->unk92 = 2; }
                 } else if (state.p[0x390] != 1) {
                     if (arg0->unk90 == 0) { arg0->unk92 = 1; return; }
@@ -95,7 +95,7 @@ void cpuMasterMove(struct cpuMasterMove_StructA *arg0, s32 arg1) {
                 if ((P16(sp40, 6) >= 0x64) && (arg0->unk90 == 0)) { arg0->unk90 = 0; arg0->unk92 = 3; return; }
                 if ((((*(u32 *)(sp40 + 0x30) << 27) >> 30) == 0) && (sp40[0x390] == 0)) { arg0->unk92 = 0; return; }
                 if (arg0->unk90 != 0) { arg0->unk90 = arg0->unk90 - 1; }
-            } else if ((state.st == 3) && (func_80228D90(arg0) != 0) && (((*(u32 *)(sp40 + 0x30) << 27) >> 30) == 2)) {
+            } else if ((state.st == 3) && (battleCpuFacingOpponent(arg0) != 0) && (((*(u32 *)(sp40 + 0x30) << 27) >> 30) == 2)) {
                 sp48->unk4 = 0x8000;
                 arg0->unk90 = 0x78;
                 arg0->unk91 = 0;

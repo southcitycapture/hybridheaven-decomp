@@ -2,20 +2,20 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void battleCpuClearPad();
-extern void func_8022B394();
-extern void func_8022B4A4();
+extern void battleCpuMoveCountFrames();
+extern void battleCpuThinkAft();
 extern void cpuBeastIceMoveInit();
 extern void cpuBeastIceAttackThinkInit();
-u32 D_8038D7F0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastIceMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastIceAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D7F0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastIceMoveInit, (u32)battleCpuMoveCountFrames, 0, (u32)&D_80000000, 0, (u32)cpuBeastIceAttackThinkInit, (u32)battleCpuThinkAft, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80229500(u8 *);
+extern void battleCpuMoveReset(u8 *);
 extern void cpuBeastIceMove();
 
 void cpuBeastIceMoveInit(s32 arg0, s32 arg1) {
-    func_80229500(arg0);
+    battleCpuMoveReset(arg0);
     gobjSetMidProc(arg0, &cpuBeastIceMove);
 }
 
@@ -72,26 +72,26 @@ struct cpuBeastIceMove_G {
     u8 unk1031;
 };
 struct cpuBeastIceAttackThink_StructGlobal;
-extern struct cpuBeastIceAttackThink_StructGlobal D_801BBBF0;
+extern struct cpuBeastIceAttackThink_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-#define D_801BBBF0 (((struct cpuBeastIceMove_G *)&D_801BBBF0)[0])
+#define gGameWork (((struct cpuBeastIceMove_G *)&gGameWork)[0])
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent(void *, void *);
-extern s32 func_80228D90();
-extern void func_80228FD0(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 #define ISP1 (dc == ((struct cpuBeastIceMove_Obj0 *)arg0->unkC2)->unkC)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef ISP1
-#define D_801BBBF0 D_801BBBF0__cpuBeastIceMove
-#define func_802292D0 func_802292D0__cpuBeastIceMove
+#define gGameWork gGameWork__cpuBeastIceMove
+#define battleCpuPadHoldTechButtons battleCpuPadHoldTechButtons__cpuBeastIceMove
 #define cpuBeastIceAttackThink_StructGlobal cpuBeastIceAttackThink_StructGlobal__cpuBeastIceMove
 struct cpuBeastIceAttackThink_StructGlobal {
     u8 pad0[0xDC];
@@ -155,9 +155,9 @@ struct cpuBeastIceMove_StructG {
     u8 unk1031;
 };
 struct cpuBeastIceAttackThink_StructGlobal;
-extern struct cpuBeastIceAttackThink_StructGlobal D_801BBBF0;
-#define D_801BBBF0 (((struct cpuBeastIceMove_StructG *)&D_801BBBF0)[0])
-extern void func_802292D0(void *, void *);
+extern struct cpuBeastIceAttackThink_StructGlobal gGameWork;
+#define gGameWork (((struct cpuBeastIceMove_StructG *)&gGameWork)[0])
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 #define ISP1 (dc == ((struct cpuBeastIceMove_StructObj0 *)arg0->unkC2)->unkC)
 
@@ -169,12 +169,12 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
     struct cpuBeastIceMove_StructPl *a1;
     struct cpuBeastIceMove_StructPl *v1;
 
-    sp34 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    dc = D_801BBBF0.unkDC;
+    sp34 = (s16)(0x2800 - gGameWork.unk232) & 0x1FFF;
+    dc = gGameWork.unkDC;
     sp30 = ISP1 ? (void *)D_801BBC8C : (void *)D_801BBCAC;
     a1 = ISP1 ? (void *)D_801BC03C : (void *)D_801BC3D8;
     v1 = (dc != ((struct cpuBeastIceMove_StructObj0 *)arg0->unkC2)->unkC) ? (void *)D_801BC03C : (void *)D_801BC3D8;
-    if ((arg0->unk91 == 1) && (D_801BBBF0.unk1031 == 7)) {
+    if ((arg0->unk91 == 1) && (gGameWork.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
     if (a1->f21 == 0) {
@@ -183,25 +183,25 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
     if (a1->f25 == 1) {
         return;
     }
-    if ((D_801BBBF0.unk1031 >= 7) && (D_801BBBF0.unk1031 != 0xF)) {
+    if ((gGameWork.unk1031 >= 7) && (gGameWork.unk1031 != 0xF)) {
         arg0->unk92 = arg0->unk95 = 0;
     }
-    if (D_801BBBF0.unk1031 != 5) {
+    if (gGameWork.unk1031 != 5) {
         return;
     }
     if (a1->f16 != 0) {
         return;
     }
-    if (func_80229260(arg0, a1, sp30, 0xA) != 0) {
+    if (battleCpuMashRWhenGrabbed(arg0, a1, sp30, 0xA) != 0) {
         return;
     }
-    if ((D_801BBBF0.unkB90 < 20.0) || (arg0->unk95 == 1)) {
+    if ((gGameWork.unkB90 < 20.0) || (arg0->unk95 == 1)) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
             arg0->unk92 = 1;
             return;
         }
-        if (D_801BBBF0.unkB90 > 25.0) {
+        if (gGameWork.unkB90 > 25.0) {
             arg0->unk95 = 0;
             arg0->unk92 = 0;
             return;
@@ -216,7 +216,7 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
             }
             if (arg0->unk92 == 1) {
                 if (a1->unk6 >= 0x46) {
-                    func_802292D0(sp30, a1);
+                    battleCpuPadHoldTechButtons(sp30, a1);
                     arg0->unk91 = 1;
                     arg0->unk92 = 2;
                 }
@@ -229,14 +229,14 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
                 }
             } else if (arg0->unk92 == 3) {
                 if (a1->unk6 >= 0x64) {
-                    if (func_80228D90(arg0, a1) != 0) {
+                    if (battleCpuFacingOpponent(arg0, a1) != 0) {
                         a1->f8 = 0;
                         sp30->unk4 = 0x8000;
                         arg0->unk91 = 0;
                         return;
                     }
                 }
-                func_80228FD0(arg0, sp30, 4);
+                battleCpuStickSideways(arg0, sp30, 4);
             }
         }
     } else {
@@ -247,7 +247,7 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
             a1->f8 = 0;
         }
         if ((arg0->unk98 == 0) && (a1->unk6 >= 0x64)) {
-            if ((func_80228D90(arg0, a1) != 0) && (D_801BBBF0.unkB90 < 40.0f) && (D_801BBBF0.unkB90 > 25.0f) && (v1->unk396 == 0)) {
+            if ((battleCpuFacingOpponent(arg0, a1) != 0) && (gGameWork.unkB90 < 40.0f) && (gGameWork.unkB90 > 25.0f) && (v1->unk396 == 0)) {
                 a1->f8 = 0;
                 sp30->unk4 = 0x8000;
                 arg0->unk98 = 0x32;
@@ -259,23 +259,23 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
         }
         if ((arg0->unk9C & 0x7F) < 0x3F) {
             ang = battleAngleToOpponent(arg0, a1) + sp34;
-            sp30->unk6 = -func_8001EB64(ang) * 80.0f;
-            sp30->unk8 = func_8001EAD0(ang) * 80.0f;
+            sp30->unk6 = -mathCosTbl13(ang) * 80.0f;
+            sp30->unk8 = mathSinTbl13(ang) * 80.0f;
         }
     }
 }
 #undef ISP1
-#undef D_801BBBF0
-#undef D_801BBBF0
-#undef func_802292D0
+#undef gGameWork
+#undef gGameWork
+#undef battleCpuPadHoldTechButtons
 #undef cpuBeastIceAttackThink_StructGlobal
-#define D_801BBBF0 (((struct cpuBeastIceMove_G *)&D_801BBBF0)[0])
+#define gGameWork (((struct cpuBeastIceMove_G *)&gGameWork)[0])
 #define ISP1 (dc == ((struct cpuBeastIceMove_Obj0 *)arg0->unkC2)->unkC)
 #undef ISP1
-#undef D_801BBBF0
+#undef gGameWork
 
 #define D_8038D45C D_8038D45C__cpuBeastIceChooseAttack
-#define func_802294BC func_802294BC__cpuBeastIceChooseAttack
+#define battleCpuPickCommand8Tech battleCpuPickCommand8Tech__cpuBeastIceChooseAttack
 #define battleCpuPickTechnique battleCpuPickTechnique__cpuBeastIceChooseAttack
 #define battleRand battleRand__cpuBeastIceChooseAttack
 #define cpuBeastIceChooseAttack cpuBeastIceChooseAttack_decl
@@ -299,7 +299,7 @@ struct cpuBeastIceChooseAttack_StructOther {
     u8 pad34[0x396 - 0x34];
     u8 unk396;
 };
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern s32 battleRand(s32);
 extern void battleCpuPickTechnique(void *, void *, s32);
 
@@ -313,7 +313,7 @@ void cpuBeastIceChooseAttack(void *arg0, void *arg1, void *arg2) {
         state->unk2D8 = 0x13;
         state->unk2D9 = 6;
     } else if (((u32)(other->unk30 << 11) >> 30) != 0) {
-        func_802294BC(state);
+        battleCpuPickCommand8Tech(state);
         OBJ->unk9A |= 8;
     } else if (battleRand(2) == 0) {
         state->unk2D8 = 0;
@@ -330,7 +330,7 @@ extern void D_8038D45C(void *, void *, void *);
 #define cpuBeastIceChooseAttack D_8038D45C
 #undef OBJ
 #undef D_8038D45C
-#undef func_802294BC
+#undef battleCpuPickCommand8Tech
 #undef battleCpuPickTechnique
 #undef battleRand
 
@@ -405,11 +405,11 @@ struct cpuBeastIceAttackThink_StructGlobal {
     u8 unk1031;
 };
 
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 
 #undef cpuBeastIceChooseAttack
-#define D_801BBBF0 D_801BBBF0__cpuBeastIceAttackThink
+#define gGameWork gGameWork__cpuBeastIceAttackThink
 #define D_801BC03C D_801BC03C__cpuBeastIceAttackThink
 #define D_801BC3D8 D_801BC3D8__cpuBeastIceAttackThink
 #define gobjSetMidProc gobjSetMidProc__cpuBeastIceAttackThink
@@ -454,7 +454,7 @@ struct cpuBeastIceAttackThink_StructGlobal {
 };
 extern void gobjSetMidProc(void *, s32);
 extern void cpuBeastIceChooseAttack();
-extern struct cpuBeastIceAttackThink_StructGlobal D_801BBBF0;
+extern struct cpuBeastIceAttackThink_StructGlobal gGameWork;
 extern struct cpuBeastIceAttackThink_StructB D_801BC03C;
 extern struct cpuBeastIceAttackThink_StructA D_801BC3D8;
 
@@ -465,62 +465,62 @@ void cpuBeastIceAttackThink(struct cpuBeastIceAttackThink_StructObj *arg0, void 
     s16 temp_v0_2;
     u32 temp_v0_3;
 
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         var_a1 = (struct cpuBeastIceAttackThink_StructA *) &D_801BC03C;
     } else {
         var_a1 = &D_801BC3D8;
     }
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         var_a2 = &D_801BC3D8;
     } else {
         var_a2 = (struct cpuBeastIceAttackThink_StructB *) &D_801BC03C;
     }
     if (arg0->unkA8 == 2) {
-        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &D_801BBBF0);
+        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &gGameWork);
         arg0->unkA8 = 0;
         return;
     }
-    if ((var_a1->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((var_a1->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = cpuBeastIceAttackThink;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
-        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &D_801BBBF0);
+        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &gGameWork);
         return;
     }
-    if (D_801BBBF0.unkB90 > 25.0f) {
+    if (gGameWork.unkB90 > 25.0f) {
         temp_v0 = arg0->unk9A;
         if ((temp_v0 == 0) && (var_a2->unk396 == 0)) {
             arg0->unk9A = (s16) (temp_v0 | 0x100);
-            cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &D_801BBBF0);
+            cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &gGameWork);
             return;
         }
     }
-    if (D_801BBBF0.unkB90 <= 20.0f) {
+    if (gGameWork.unkB90 <= 20.0f) {
         temp_v0_2 = arg0->unk9A;
         if (temp_v0_2 & 0x100) {
             arg0->unk9A = (s16) (temp_v0_2 ^ 0x100);
-            cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &D_801BBBF0);
+            cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &gGameWork);
             return;
         }
     }
     temp_v0_3 = (u32) (var_a2->unk30 << 0xB) >> 0x1E;
     if ((temp_v0_3 != 0) && !(arg0->unk9A & 8)) {
-        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &D_801BBBF0);
+        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &gGameWork);
         return;
     }
     if ((temp_v0_3 == 0) && (arg0->unk9A & 8)) {
-        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &D_801BBBF0);
+        cpuBeastIceChooseAttack(arg0, var_a1, var_a2, &gGameWork);
         arg0->unk9A = (s16) (arg0->unk9A ^ 8);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef gobjSetMidProc
@@ -542,14 +542,14 @@ struct cpuBeastIceChooseDefense_Arg1 {
     s16 unk6;
 };
 
-void func_8022A834();
+void battleCpuPickEvadeDir();
 
 void cpuBeastIceChooseDefense(struct cpuBeastIceChooseDefense_Arg0 *arg0, struct cpuBeastIceChooseDefense_Arg1 *arg1) {
     if (arg1->unk6 >= 0x64) {
         arg0->unkA5 = 2;
         return;
     }
-    func_8022A834();
+    battleCpuPickEvadeDir();
 }
 
 

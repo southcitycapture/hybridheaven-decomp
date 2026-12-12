@@ -9,8 +9,8 @@ struct obj182Start_Struct1 {
 };
 void obj182Start(struct obj182Start_Struct1 *arg0, s32 arg1);
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 
 void obj182Main(void *arg0, s32 arg1) {
-    func_8013B570(arg0, 0x50, 2, 3, obj182Start);
+    modelCreate(arg0, 0x50, 2, 3, obj182Start);
 }

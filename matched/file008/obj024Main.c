@@ -18,28 +18,28 @@ typedef struct obj024Main_StructModel {
 typedef struct obj024Main_StructHolder { u8 pad[0x22]; u8 unk22; u8 pad23[0xD]; obj024Main_StructModel *unk30; } obj024Main_StructHolder;
 struct obj024Main_StructAnimData { u8 pad[12]; s32 unkC; };
 typedef struct obj024Main_StructAnim { u16 *unk0; struct obj024Main_StructAnimData *unk4; } obj024Main_StructAnim;
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_3000210[];
 extern u8 D_8017AE98[];
 extern obj024Main_StructAnim *gKindTable[];
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *, s32);
-extern void func_8012C784(void *, s32, s32);
-extern s32 func_8000C3B0(void *);
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
 extern s32 resSegToAddr(u16, s32);
 
 #define INIT_ANIM() \
-        func_80005F6C(arg0, D_80164F40); \
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc); \
         gobjCollectDobjs(arg0); \
-        func_8012C784(arg0, 0, 2); \
+        objSetDobjOwnKindModel(arg0, 0, 2); \
         (*arg1)->unk30->unk24 = 0x13; \
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1); \
-        (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32]; \
-        (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33]; \
-        (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34]; \
-        (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35]; \
-        func_8012636C(arg0, 0); \
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1); \
+        (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32]; \
+        (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33]; \
+        (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34]; \
+        (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35]; \
+        objSetDobjFromPlacement(arg0, 0); \
         arg0->unk2C |= 0xC00; \
         anim = gKindTable[arg0->unk36]; \
         arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC); \
@@ -55,7 +55,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
     obj024Main_StructAnim *anim;
     switch (arg0->unk38->unk10 >> 24) {
     case 0:
-        func_80005F6C(arg0, D_80164F40);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         *(s16 *)arg0->unk24->p30 = 0x73;
         ((obj024Main_StructModel *)arg0->unk24->p30)->unk28 = D_3000210;
@@ -65,7 +65,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk1C = f;
         (*arg1)->unk30->unk18 = f;
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         (*arg1)->unk22 = 0;
         gobjSetMidProc(arg0, obj024TriggerMain);
         return;
@@ -74,16 +74,16 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         gobjSetMidProc(arg0, obj024ViewZoneMain);
         return;
     case 1:
-        func_80005F6C(arg0, D_80164F40);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C784(arg0, 0, 2);
+        objSetDobjOwnKindModel(arg0, 0, 2);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-        (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
-        func_8012636C(arg0, 0);
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+        (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
+        objSetDobjFromPlacement(arg0, 0);
         arg0->unk2C |= 0xC00;
         anim = gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC);
@@ -96,25 +96,25 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         gobjSetMidProc(arg0, obj024PanelWait);
         return;
     case 2:
-        func_80005F6C(arg0, D_80164F40);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         *(s16 *)arg0->unk24->p30 = 0x73;
         ((obj024Main_StructModel *)arg0->unk24->p30)->unk28 = D_3000210;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         (*arg1)->unk22 = 0;
         gobjSetMidProc(arg0, obj024SignWait);
         return;
     case 3:
-        func_80005F6C(arg0, D_80164F40);
+        dobjCreateWrapper(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012C784(arg0, 0, 2);
+        objSetDobjOwnKindModel(arg0, 0, 2);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-        (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
-        func_8012636C(arg0, 0);
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+        (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
+        objSetDobjFromPlacement(arg0, 0);
         arg0->unk2C |= 0xC00;
         anim = gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC);

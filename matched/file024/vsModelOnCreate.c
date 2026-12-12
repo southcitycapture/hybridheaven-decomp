@@ -72,16 +72,16 @@ void vsModelOnCreate(vsModelOnCreate_Struct *arg0, s32 arg1) {
     arg0->unk94 = arg0->unk98;
     arg0->unk9A = arg0->unk98;
     t = sp2C->unk50 - 18.0f;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk34 = 6.0f + t;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk40 = 16.0f + t;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk34 = 6.0f + t;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk40 = 16.0f + t;
     if (D_801CFDAC[arg0->unk90] == 0xFA) {
         v = 2.0f;
     } else {
         v = 0.0f;
     }
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk44 = v;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk38 = 25.0f + v;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk44 = v;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk38 = 25.0f + v;
+    gGameWork.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
     {
         extern void gobjSetMidProc();
         gobjSetMidProc(arg0, vsModelMain);

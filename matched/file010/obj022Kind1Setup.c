@@ -1,6 +1,6 @@
 #include "common.h"
-extern s32 func_80010550();
-extern s32 func_8013A1B4();
+extern s32 motionPlay();
+extern s32 humanoidSetNodesMotion();
 extern void (*D_80216D10[])(void *, s32);
 void obj022FlagSet(s32 arg0);
 typedef struct obj022Kind1Sub1WaitContact_Struct {
@@ -84,7 +84,7 @@ void obj022Kind1Setup(struct obj022Kind1Setup_StructArg *arg0, s32 arg1) {
         arg0->unkB0 = (void *)obj022Kind1Sub2Wait;
         break;
     }
-    func_8013A1B4(arg1, D_80216EC4, 0x1FFFFF);
-    func_80010550(arg1, sub);
+    humanoidSetNodesMotion(arg1, D_80216EC4, 0x1FFFFF);
+    motionPlay(arg1, sub);
     obj022FlagSet(0);
 }

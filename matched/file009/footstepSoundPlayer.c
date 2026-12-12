@@ -5,7 +5,7 @@ typedef struct footstepSoundOther_Struct {
     u8 pad1[0x35B - 6];
     u8 unk35B;
 } footstepSoundOther_Struct;
-extern footstepSoundOther_Struct D_801BBBF0;
+extern footstepSoundOther_Struct gGameWork;
 
 
 typedef struct footstepSoundPlayer_Struct {
@@ -19,7 +19,7 @@ typedef struct footstepSoundPlayer_StructG {
     u8 unk35B;
 } footstepSoundPlayer_StructG;
 
-#define G801DCCB0 ((footstepSoundPlayer_StructG *)&D_801BBBF0)
+#define G801DCCB0 ((footstepSoundPlayer_StructG *)&gGameWork)
 
 extern u8 D_801E15E0[];
 extern u8 D_801E16A0[];
@@ -52,7 +52,7 @@ c1:
 c2:
     *scale = 0.75f;
 c3:
-    r = D_801DCC50(tmp.v, a1, (u16 *)&D_801BBBF0, scale);
+    r = D_801DCC50(tmp.v, a1, (u16 *)&gGameWork, scale);
     if (r >= 4) {
         *(u16 *)a1 = tmp.v;
     } else {

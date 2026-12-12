@@ -7,25 +7,25 @@ struct func_80242D80_Struct {
     u16 unk4;
 };
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern void sndPlay(s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern s32 roomIsTransitionActive(void);
 extern u16 D_80089358;
 extern struct func_80242D80_Struct D_80089474;
-extern struct func_80242D80_Struct D_801BBBF0;
+extern struct func_80242D80_Struct gGameWork;
 extern u8 D_8024917C[];
 extern u8 D_80249188[];
 
 void func_80242D80(void) {
     if (D_80089358 & 0x10) {
-        func_8001B204(0x13, 0x18, 0xD0, D_8024917C);
+        msgPrintf(0x13, 0x18, 0xD0, D_8024917C);
     } else {
-        func_8001B204(0x13, 0, 0, D_80249188);
+        msgPrintf(0x13, 0, 0, D_80249188);
     }
     if ((roomIsTransitionActive() == 0) && (D_80089474.unk4 & 0xF000)) {
-        D_801BBBF0.unk4 = 0x73;
-        func_8012FE50(2, D_801BBBF0.unk4, 1, 1, 2);
+        gGameWork.unk4 = 0x73;
+        roomRequestChange(2, gGameWork.unk4, 1, 1, 2);
         sndPlay(0xA);
     }
 }
@@ -134,7 +134,7 @@ const u8 D_802491F0[0x240] =
     "A\262\241\244\267 \272\307\275\252\267\350\304\352\n";
 
 #define gTechTable gTechTable__cpuPadInit
-#define D_801BBBF0 D_801BBBF0__cpuPadInit
+#define gGameWork gGameWork__cpuPadInit
 #define D_80248480 D_80248480__cpuPadInit
 #define D_80248F20 D_80248F20__cpuPadInit
 #define gobjSetMidProc gobjSetMidProc__cpuPadInit
@@ -154,7 +154,7 @@ struct func_80242D80_Struct {
     u8 pad[4];
     u16 unk4;
 };
-extern struct func_80242D80_Struct D_801BBBF0;
+extern struct func_80242D80_Struct gGameWork;
 extern void gobjSetMidProc(void *, s32);
 struct cpuPadClear_Struct {
     u8 pad0[0x34];
@@ -261,7 +261,7 @@ void cpuPadInit(struct cpuPadInit_Struct *arg0, u8 arg1)
     if (!((u16) (a1->unk30 & 4))) {
         goto finish;
     }
-        if ((u32) &D_801BBBF0 + 0x44C == (u32) a1) {
+        if ((u32) &gGameWork + 0x44C == (u32) a1) {
             p = D_801BC3D8;
         } else {
             p = D_801BC03C;
@@ -312,7 +312,7 @@ finish:
     gobjSetMidProc((s32) arg0, (void *) cpuPadDispatch);
 }
 #undef gTechTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80248480
 #undef D_80248F20
 #undef gobjSetMidProc
@@ -327,7 +327,7 @@ finish:
 #undef cpuPadEnd
 
 #define gobjSetMidProc gobjSetMidProc__cpuPadDispatch
-#define func_802242D0 func_802242D0__cpuPadDispatch
+#define battleFighterFacingOpponent battleFighterFacingOpponent__cpuPadDispatch
 #define cpuPadWaitTopMenu cpuPadWaitTopMenu__cpuPadDispatch
 #define cpuPadWaitTopMenu_S2C cpuPadWaitTopMenu_S2C__cpuPadDispatch
 #define cpuPadWaitTopMenu_S34 cpuPadWaitTopMenu_S34__cpuPadDispatch
@@ -398,7 +398,7 @@ struct cpuPadDispatch_Struct {
     u8 pad40[2];
     u8 unk42;
 };
-extern s32 func_802242D0(s32);
+extern s32 battleFighterFacingOpponent(s32);
 extern void cpuPadStick(arg0, arg1);
 
 void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
@@ -424,7 +424,7 @@ void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
             gobjSetMidProc((s32)arg0, (void *)cpuPadWaitTopMenu);
             return;
         default:
-            if (func_802242D0(arg0->unkC) != 0) {
+            if (battleFighterFacingOpponent(arg0->unkC) != 0) {
                 gobjSetMidProc((s32)arg0, (void *)cpuPadOpenList);
                 return;
             }
@@ -434,7 +434,7 @@ void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
     }
 }
 #undef gobjSetMidProc
-#undef func_802242D0
+#undef battleFighterFacingOpponent
 #undef cpuPadWaitTopMenu
 #undef cpuPadWaitTopMenu_S2C
 #undef cpuPadWaitTopMenu_S34
@@ -446,7 +446,7 @@ void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
 #undef cpuPadPressB
 #undef cpuPadPressB_Struct
 
-#define D_801BBBF0 D_801BBBF0__cpuPadStick
+#define gGameWork gGameWork__cpuPadStick
 #define gobjSetMidProc gobjSetMidProc__cpuPadStick
 #define func_80242D80_Struct func_80242D80_Struct__cpuPadStick
 #define cpuPadPressAWait cpuPadPressAWait__cpuPadStick
@@ -457,7 +457,7 @@ struct func_80242D80_Struct {
     u8 pad[4];
     u16 unk4;
 };
-extern struct func_80242D80_Struct D_801BBBF0;
+extern struct func_80242D80_Struct gGameWork;
 extern void gobjSetMidProc(void *, s32);
 struct cpuPadPressAWait_Struct {
     u8 pad0[0x34];
@@ -512,7 +512,7 @@ u16 arg1;
     output = arg0->unk34;
     arg1 = arg0->unk3C;
     state = arg0->unk38;
-    if (state == (struct cpuPadStick_StructState *)((u8 *)&D_801BBBF0 + 0x44C)) {
+    if (state == (struct cpuPadStick_StructState *)((u8 *)&gGameWork + 0x44C)) {
         other = (struct cpuPadStick_StructOther *)D_801BC3D8;
     } else {
         other = (struct cpuPadStick_StructOther *)D_801BC03C;
@@ -556,7 +556,7 @@ u16 arg1;
       }
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef func_80242D80_Struct
 #undef cpuPadPressAWait
@@ -1009,7 +1009,7 @@ struct cpuPadOpenList_Struct {
     u8 pad38[0xA];
     u8 unk42;
 };
-extern void func_8022696C();
+extern void battleCmdOpenHook();
 #define cpuPadPickMenu cpuPadPickMenu__decl544
 extern u8 cpuPadPickMenu[];
 
@@ -1020,7 +1020,7 @@ void cpuPadOpenList(struct cpuPadOpenList_Struct *arg0, s32 arg1) {
     u8 *c = &arg0->unk42;
 
     if (s->unk1C !=(void *)battleCmdTopMenu) {
-        func_8022696C();
+        battleCmdOpenHook();
         return;
     }
     *c += 1;

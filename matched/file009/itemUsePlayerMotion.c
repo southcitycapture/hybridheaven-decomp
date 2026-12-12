@@ -17,7 +17,7 @@ struct itemUsePlayerMotion_Global {
 };
 
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_801DB6B8(s32, s32, u8);
+extern s32 motionSeqStepFighter(s32, s32, u8);
 extern void itemUsePlayerEnd();
 extern u8 D_801BCC25;
 extern u8 D_801E4070[];
@@ -28,7 +28,7 @@ void itemUsePlayerMotion(struct itemUsePlayerMotion_Outer *arg0, s32 arg1) {
 
     temp_v0 = arg0->unk5C;
     if (D_801BCC25 == 1) {
-        func_801DB6B8(arg0, arg1, 0);
+        motionSeqStepFighter(arg0, arg1, 0);
         if (temp_v0->unk7C == D_801E4070 && temp_v0->unk80 == 0) {
             D_801E4080->unk4C = D_801E4080->unk4C | 0x8000;
             D_801BCC25 = 0;

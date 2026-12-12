@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 struct battleGroundTechApproachSide_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -21,7 +21,7 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80387AE0;
@@ -36,7 +36,7 @@ typedef struct battleCounterAttackPlay_Cur {
 extern battleCounterAttackPlay_Cur *D_8038CC64;
 extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern void gobjCollectDobjs(void *);
-extern u16 func_80011590(u16);
+extern u16 motionScaleFrames(u16);
 typedef struct battleCounterAttackPlay_Tgt {
     u8 pad0[0x1C];
     void *unk1C;
@@ -44,11 +44,11 @@ typedef struct battleCounterAttackPlay_Tgt {
     u8 pad22[0x80 - 0x22];
     u16 unk80;
 } battleCounterAttackPlay_Tgt;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 func_801DB6B8(s32, s32, s32);
-extern void func_802237B0(void *, s32);
-extern s32 func_802254F8(s32, u16, u8);
-extern void func_802264D0(s32, s32);
+extern void battleFighterSetCamFollow(void *, s32);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
+extern void battleFighterPlaySound(s32, s32);
 extern s32 battleHitQuadrant();
 extern void battleStrikeReturn(s32, s32);
 extern s32 battleHitHeightLevel();
@@ -109,37 +109,37 @@ void battleCounterAttackPlay(s32 arg0, s32 arg1) {
     battleCounterAttackPlay_StructState *var_s0;
     s32 var_v1;
 
-    if (arg0 != (s32)D_801BBBF0.unkDC) {
-        sp50 = (s32)D_801BBBF0.unkDC;
+    if (arg0 != (s32)gGameWork.unkDC) {
+        sp50 = (s32)gGameWork.unkDC;
     } else {
-        sp50 = (s32)D_801BBBF0.unkEC;
+        sp50 = (s32)gGameWork.unkEC;
     }
     sp4C = ((battleCounterAttackPlay_StructObj *)arg0)->unk5C;
-    if (arg0 == (s32)D_801BBBF0.unkDC) {
+    if (arg0 == (s32)gGameWork.unkDC) {
         var_s0 = (battleCounterAttackPlay_StructState *)D_801BC03C;
     } else {
         var_s0 = (battleCounterAttackPlay_StructState *)D_801BC3D8;
     }
-    if (arg0 != (s32)D_801BBBF0.unkDC) {
+    if (arg0 != (s32)gGameWork.unkDC) {
         sp44 = (battleCounterAttackPlay_StructState *)D_801BC03C;
     } else {
         sp44 = (battleCounterAttackPlay_StructState *)D_801BC3D8;
     }
-    func_802237B0((void *)arg0, 1);
+    battleFighterSetCamFollow((void *)arg0, 1);
     if (sp4C->unk80 == 0) {
         current = D_8038CC64;
         if ((s32)*current->unk8 == ((s32 *)sp4C)[7]) {
-            if (sp4C->unk20 == func_80011590(current->unk2)) {
-                func_8013A334(&sp34, arg1, sp4C, D_8038CC64->unk1);
+            if (sp4C->unk20 == motionScaleFrames(current->unk2)) {
+                humanoidGetNodePos(&sp34, arg1, sp4C, D_8038CC64->unk1);
                 sp44->unk320 = battleHitQuadrant(arg0, arg1, sp34);
                 sp44->unk2FA = 1;
                 battleHitPatternEffect(sp50, var_s0->unk314, 2);
-                func_802264D0(arg0, 0x3B4);
-                func_802254F8(arg0, 5, 7);
-                func_802254F8(sp50, 0xA, 6);
+                battleFighterPlaySound(arg0, 0x3B4);
+                battleFighterRumblePlay(arg0, 5, 7);
+                battleFighterRumblePlay(sp50, 0xA, 6);
                 sp44->unk2F8 = 0;
                 gobjCollectDobjs((void *)sp50);
-                sp44->unk321 = battleHitHeightLevel(sp50, D_8008DA88, sp34);
+                sp44->unk321 = battleHitHeightLevel(sp50, gProcDobjs, sp34);
                 gobjCollectDobjs((void *)arg0);
                 D_80387AE0 = 0;
                 gobjSetMidProc(sp50, battleCounterAttackHitDelay);
@@ -147,7 +147,7 @@ void battleCounterAttackPlay(s32 arg0, s32 arg1) {
         }
     }
     animationIndex = D_8038CC64->unk1;
-    func_8013A334(&var_s0->unk314, arg1, sp4C, animationIndex);
+    humanoidGetNodePos(&var_s0->unk314, arg1, sp4C, animationIndex);
     if (func_801DB6B8(arg0, arg1, 0) != 0) {
         var_s0->b10 = 0;
         sp44->b10 = 1;

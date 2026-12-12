@@ -4,7 +4,7 @@ extern u8 D_800892B0[];
 extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void sndPlay(s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void vsStageSelectGo();
 extern void D_800058DC(void *, void *);
 extern s32 D_8001B204(s32, s32, s32, void *, ...);
@@ -37,14 +37,14 @@ void vsStageSelectMain(vsStageSelectMain_Arg0 *arg0, s32 arg1) {
         }
         var_a2 = 1;
     } else if (temp_a3 & 0x8000) {
-        func_80020744(0x104);
+        sndPlay2(0x104);
         arg0->unk3C = 0x14;
         sndPlay(7);
         D_800058DC(arg0, vsStageSelectGo);
         return;
     }
     if (var_a2 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         D_801CCB04(D_801CFDA0, 0x229, D_801CD0E4[D_801CFDC0]);
         D_800058DC(arg0, vsStageSelectSwap);
     }

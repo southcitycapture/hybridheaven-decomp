@@ -12,7 +12,7 @@ s32 demo00Cut2Task7Thread0Act1(s32 arg0, s32 arg1) {
     if (D_801FD45C >= 5) {
         sp20 = 0;
         sp24 = D_801FD458 % 23;
-        if (func_801302CC() != 0) {
+        if (gfxIsHiResVariant1() != 0) {
             sp20 = -0x14;
         }
         demoCopyBytes(D_801FD460, D_801FB6E0, sp24 + 1);

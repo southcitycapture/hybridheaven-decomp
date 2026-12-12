@@ -13,7 +13,7 @@ struct cpuGoldfishManChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuGoldfishManChooseDefense(struct cpuGoldfishManChooseDefense_StructA *arg0, struct cpuGoldfishManChooseDefense_StructB *arg1)
 {
@@ -43,7 +43,7 @@ void cpuGoldfishManChooseDefense(struct cpuGoldfishManChooseDefense_StructA *arg
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

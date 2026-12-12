@@ -46,7 +46,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjDestroy();
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 battleShotHitFxCreate(s32, u8);
 extern void battleShotHitTarget();
@@ -92,8 +92,8 @@ void battleBreathSpread(battleBreathSpread_Struct *arg0, s32 arg1) {
             sp94 = sp9C->unk4 - arg0->unk6C;
             sp90 = sp9C->unkC - arg0->unk74;
             if ((((sp94 * sp94) + (sp90 * sp90)) < ((sp8C * sp8C) + (sp88 * sp88) + fa)))
-            if ((ABS(ANGD(func_8001EF38(sp94, sp90), func_8001EF38(sp8C, sp88))) <
-                    ABS(ANG1(func_8001EF38(arg0->unk44, func_8002FC20((sp8C * sp8C) + (sp88 * sp88))))))) {
+            if ((ABS(ANGD(mathAtan2Tbl13(sp94, sp90), mathAtan2Tbl13(sp8C, sp88))) <
+                    ABS(ANG1(mathAtan2Tbl13(arg0->unk44, func_8002FC20((sp8C * sp8C) + (sp88 * sp88))))))) {
                 battleShotHitFxCreate(arg0->unkC, arg0->unk40);
                 hit = 1;
                 spA4[0x2FA] = hit;

@@ -21,7 +21,7 @@ void titleSoundMenuMain(s32 arg0, s32 arg1) {
             gTitleSubCursor += 1;
         }
     }
-    func_8001B204(0, 0x7D0, (s16)(gTitleSubCursor * 0xA + 0x8A), D_801CEEB0);
+    msgPrintf(0, 0x7D0, (s16)(gTitleSubCursor * 0xA + 0x8A), D_801CEEB0);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, D_801C56B8);
     }
@@ -32,14 +32,14 @@ void titleSoundMenuMain(s32 arg0, s32 arg1) {
         if (1) goto c2;
 c0:
         sndPlay(5);
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEEBC, 2);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEEC8, 6);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEEBC, 2);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEEC8, 6);
         D_801BBF0A[0x32] = 0;
         goto end;
 c1:
         sndPlay(6);
-        func_8001B204(1, 0x7D0, 0x8A, D_801CEED4, 6);
-        func_8001B204(2, 0x7D0, 0x94, D_801CEEE0, 2);
+        msgPrintf(1, 0x7D0, 0x8A, D_801CEED4, 6);
+        msgPrintf(2, 0x7D0, 0x94, D_801CEEE0, 2);
         D_801BBF0A[0x32] = 1;
         goto end;
 c2:

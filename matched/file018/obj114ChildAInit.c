@@ -92,12 +92,12 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     s32 c;
     obj114ChildAInit_StructEnt *e;
 
-    arg0->unk35 = D_801BBBF0.unk104;
-    D_801BBBF0.unk104 = D_801BBBF0.unk104 + 1;
-    func_8001F74C();
+    arg0->unk35 = gGameWork.unk104;
+    gGameWork.unk104 = gGameWork.unk104 + 1;
+    gobjSetPausable();
     i = 0;
     for (i = 0; i != 0xB; ) {
-        if (func_80005F6C(arg0, D_80164F40) == 0) {
+        if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
             gobjDestroy(arg0);
             D_8025C728[arg0->unk90].unk0 = 0;
             return;
@@ -105,8 +105,8 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
         i++;
     }
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 1, 3, 2);
-    func_8012CF8C(arg0, (s32)arg1->unk4->unk30 + 0x40, 0x3D0, 0);
+    objSetDobjKindModel(arg0, 1, 3, 2);
+    kindGetSegAddr(arg0, (s32)arg1->unk4->unk30 + 0x40, 0x3D0, 0);
     arg1->unk4->unk30->unk24 = 0x100;
     arg1->unk4->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
     D_800062F8(arg1->unk4, 0x80000A00);

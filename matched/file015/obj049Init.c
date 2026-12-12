@@ -5,27 +5,27 @@ typedef struct { obj049Init_S2 *unk0; obj049Init_S2 *unk4; obj049Init_S2 *unk8; 
 typedef struct { u8 pad[0x74]; s32 w74; f32 f78; f32 f7C; f32 f80; s16 h84; s16 h86; s16 h88; } obj049Init_S0;
 typedef struct { s32 a; s32 b; s32 c; s32 d; } obj049Init_V;
 typedef struct { u8 pad[0xBA2]; u8 bBA2; u8 pad2[0xF32 - 0xBA3]; u8 bF32; u8 bF33; u8 bF34; u8 bF35; } obj049Init_G;
-extern obj049Init_V D_80164F40;
+extern obj049Init_V gSdataModelDobjDesc;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012C97C(s32, s32);
-extern s32 func_8000C3B0(void *);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetAddr(s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void *, s32);
-s32 func_80133A24(s32);
+extern s32 objStructStart(void *, void *);
+extern void objCommonDestruct(void *, s32);
+s32 evtFlagTest(s32);
 struct obj049CamLine169_Arg;
 void obj049CamLine169(struct obj049CamLine169_Arg *arg0, s32 arg1);
 extern void obj049Idle(s32, s32);
 struct obj060WaitPlayer_StructBBF0;
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 
 void obj049Init(obj049Init_S0 *arg0, obj049Init_S1 *arg1) {
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        if (func_80133A24(0x70) == 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        if (evtFlagTest(0x70) == 0) {
             obj049Init_V sp;
-            sp = D_80164F40;
+            sp = gSdataModelDobjDesc;
             sp.b = 0x80000C00;
             dobjCreate(arg0, &sp);
             dobjCreate(arg0, &sp);
@@ -37,9 +37,9 @@ void obj049Init(obj049Init_S0 *arg0, obj049Init_S1 *arg1) {
             arg1->unk0->unk30->h10 = 0;
             arg1->unk0->unk30->h12 = 0;
             arg1->unk0->unk30->h14 = 0;
-            func_8012C89C(arg0, 1, 0x28A, 7);
+            objSetDobjKindModel(arg0, 1, 0x28A, 7);
             arg1->unk4->unk30->w24 = 0x13;
-            arg1->unk4->unk30->w30 = func_8000C3B0(arg1->unk4);
+            arg1->unk4->unk30->w30 = dobjFlagsToDisplayList(arg1->unk4);
             arg1->unk4->unk30->f20 = 1.0f;
             arg1->unk4->unk30->f18 = arg1->unk4->unk30->f1C = arg1->unk4->unk30->f20;
             arg1->unk4->unk30->f4 = 100.0f;
@@ -47,13 +47,13 @@ void obj049Init(obj049Init_S0 *arg0, obj049Init_S1 *arg1) {
             arg1->unk4->unk30->fC = -230.0f;
             arg1->unk4->unk30->h12 = 0;
             arg1->unk4->unk30->w24 |= 0x400;
-            arg1->unk4->unk30->b4C = ((obj049Init_G *)&D_801BBBF0)->bF32;
-            arg1->unk4->unk30->b4D = ((obj049Init_G *)&D_801BBBF0)->bF33;
-            arg1->unk4->unk30->b4E = ((obj049Init_G *)&D_801BBBF0)->bF34;
-            arg1->unk4->unk30->b4F = ((obj049Init_G *)&D_801BBBF0)->bF35;
-            func_8012C89C(arg0, 2, 0x28A, 7);
+            arg1->unk4->unk30->b4C = ((obj049Init_G *)&gGameWork)->bF32;
+            arg1->unk4->unk30->b4D = ((obj049Init_G *)&gGameWork)->bF33;
+            arg1->unk4->unk30->b4E = ((obj049Init_G *)&gGameWork)->bF34;
+            arg1->unk4->unk30->b4F = ((obj049Init_G *)&gGameWork)->bF35;
+            objSetDobjKindModel(arg0, 2, 0x28A, 7);
             arg1->unk8->unk30->w24 = 0x13;
-            arg1->unk8->unk30->w30 = func_8000C3B0(arg1->unk8);
+            arg1->unk8->unk30->w30 = dobjFlagsToDisplayList(arg1->unk8);
             arg1->unk8->unk30->f20 = 1.0f;
             arg1->unk8->unk30->f18 = arg1->unk8->unk30->f1C = arg1->unk8->unk30->f20;
             arg1->unk8->unk30->f4 = 100.0f;
@@ -61,18 +61,18 @@ void obj049Init(obj049Init_S0 *arg0, obj049Init_S1 *arg1) {
             arg1->unk8->unk30->fC = -290.0f;
             arg1->unk8->unk30->h12 = 0;
             arg1->unk8->unk30->w24 |= 0x400;
-            arg1->unk8->unk30->b4C = ((obj049Init_G *)&D_801BBBF0)->bF32;
-            arg1->unk8->unk30->b4D = ((obj049Init_G *)&D_801BBBF0)->bF33;
-            arg1->unk8->unk30->b4E = ((obj049Init_G *)&D_801BBBF0)->bF34;
-            arg1->unk8->unk30->b4F = ((obj049Init_G *)&D_801BBBF0)->bF35;
-            arg0->w74 = func_8012C97C(0x28A, 8);
+            arg1->unk8->unk30->b4C = ((obj049Init_G *)&gGameWork)->bF32;
+            arg1->unk8->unk30->b4D = ((obj049Init_G *)&gGameWork)->bF33;
+            arg1->unk8->unk30->b4E = ((obj049Init_G *)&gGameWork)->bF34;
+            arg1->unk8->unk30->b4F = ((obj049Init_G *)&gGameWork)->bF35;
+            arg0->w74 = kindGetAddr(0x28A, 8);
             arg0->f78 = 0.0f;
             arg0->f7C = 0.0f;
             arg0->f80 = 0.0f;
             arg0->h84 = 0;
             arg0->h86 = 0;
             arg0->h88 = 0;
-            ((obj049Init_G *)&D_801BBBF0)->bBA2 = 1;
+            ((obj049Init_G *)&gGameWork)->bBA2 = 1;
             gobjSetMidProc(arg0, obj049CamLine169);
             return;
         }

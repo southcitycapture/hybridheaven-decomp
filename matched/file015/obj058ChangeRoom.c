@@ -25,24 +25,24 @@ typedef struct obj058ChangeRoom_StructArg {
 } obj058ChangeRoom_StructArg;
 
 extern obj058ChangeRoom_StructNode *D_801BBCD0;
-extern s16 func_801FD284(s16, s32, f32);
+extern s16 mathAngleLerp(s16, s32, f32);
 extern void sndPlay(s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 
 void obj058ChangeRoom(obj058ChangeRoom_StructArg *arg0, s32 arg1) {
     s32 count;
 
     count = arg0->unk3C++;
-    ((obj058ChangeRoom_StructGlobal *)&D_801BBBF0)->unkE0->unk2C->unk12 =
-        func_801FD284(D_801BBCD0->unk2C->unk12, 0x1C00, 0.1f);
+    ((obj058ChangeRoom_StructGlobal *)&gGameWork)->unkE0->unk2C->unk12 =
+        mathAngleLerp(D_801BBCD0->unk2C->unk12, 0x1C00, 0.1f);
     if (count == 0x28) {
-        ((obj058ChangeRoom_StructGlobal *)&D_801BBBF0)->unk434 = 4;
+        ((obj058ChangeRoom_StructGlobal *)&gGameWork)->unk434 = 4;
         sndPlay(8);
     }
     if (count == 0x46) {
-        ((obj058ChangeRoom_StructGlobal *)&D_801BBBF0)->unk4 = 0x16;
-        func_8012FE50(0x1E,
-            ((obj058ChangeRoom_StructGlobal *)&D_801BBBF0)->unk4,
+        ((obj058ChangeRoom_StructGlobal *)&gGameWork)->unk4 = 0x16;
+        roomRequestChange(0x1E,
+            ((obj058ChangeRoom_StructGlobal *)&gGameWork)->unk4,
             6, 1, 0);
     }
 }

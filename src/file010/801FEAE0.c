@@ -2,7 +2,7 @@
 
 #define D_80172570 D_80172570__hudHpPopupDigit
 #define gSpriteDobjDesc gSpriteDobjDesc__hudHpPopupDigit
-#define func_80146088 func_80146088__hudHpPopupDigit
+#define dobjCreateCount dobjCreateCount__hudHpPopupDigit
 
 
 typedef struct hudHpPopupDigit_Struct {
@@ -28,14 +28,14 @@ typedef struct hudHpPopupDigit_StructDesc {
 } hudHpPopupDigit_StructDesc;
 extern hudHpPopupDigit_StructData *D_80172570;
 extern hudHpPopupDigit_StructDesc gSpriteDobjDesc;
-extern s32 func_80146088(void *, hudHpPopupDigit_StructDesc *, s8 *);
+extern s32 dobjCreateCount(void *, hudHpPopupDigit_StructDesc *, s8 *);
 
 #undef D_80172570
 #undef gSpriteDobjDesc
-#undef func_80146088
+#undef dobjCreateCount
 #define D_80172570 D_80172570__hudHpPopupDigit_e9f301c7
 #define gSpriteDobjDesc gSpriteDobjDesc__hudHpPopupDigit_e9f301c7
-#define func_80146088 func_80146088__hudHpPopupDigit_e9f301c7
+#define dobjCreateCount dobjCreateCount__hudHpPopupDigit_e9f301c7
 #define hudHpPopupDigit_Struct hudHpPopupDigit_Struct__hudHpPopupDigit_e9f301c7
 #define hudHpPopupDigit_StructData hudHpPopupDigit_StructData__hudHpPopupDigit_e9f301c7
 #define hudHpPopupDigit_StructDesc hudHpPopupDigit_StructDesc__hudHpPopupDigit_e9f301c7
@@ -66,7 +66,7 @@ typedef struct hudHpPopupDigit_StructDesc {
 } hudHpPopupDigit_StructDesc;
 extern hudHpPopupDigit_StructData *D_80172570;
 extern hudHpPopupDigit_StructDesc gSpriteDobjDesc;
-extern s32 func_80146088(void *, hudHpPopupDigit_StructDesc *, s8 *);
+extern s32 dobjCreateCount(void *, hudHpPopupDigit_StructDesc *, s8 *);
 
 s32 hudHpPopupDigit(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     void *arg0;
@@ -118,20 +118,20 @@ s32 hudHpPopupDigit(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     sp24.unk2E = arg1 * 12;
     sp24.unk2C = 0;
     gSpriteDobjDesc.unkC = &sp24;
-    return func_80146088(arg0, &gSpriteDobjDesc, arg5);
+    return dobjCreateCount(arg0, &gSpriteDobjDesc, arg5);
 }
 #undef D_80172570
 #undef gSpriteDobjDesc
-#undef func_80146088
+#undef dobjCreateCount
 #undef hudHpPopupDigit_Struct
 #undef hudHpPopupDigit_StructData
 #undef hudHpPopupDigit_StructDesc
 #define D_80172570 D_80172570__hudHpPopupDigit
 #define gSpriteDobjDesc gSpriteDobjDesc__hudHpPopupDigit
-#define func_80146088 func_80146088__hudHpPopupDigit
+#define dobjCreateCount dobjCreateCount__hudHpPopupDigit
 #undef D_80172570
 #undef gSpriteDobjDesc
-#undef func_80146088
+#undef dobjCreateCount
 
 #define gobjCollectDobjs gobjCollectDobjs__hudHpPopupDigits
 #define hudHpPopupDigit hudHpPopupDigit__hudHpPopupDigits

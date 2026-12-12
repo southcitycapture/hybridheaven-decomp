@@ -18,14 +18,14 @@ extern s32 D_8038D850;
 extern demo09Cut0Task2Thread0Act1_Model **D_8038D854;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 
 s32 demo09Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     demo09Cut0Task2Thread0Act1_Config config = D_801E8460;
 
     dobjCreate(D_8038D850, &config);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0x43E, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0x43E, 0);
     (*D_8038D854)->transform->x = 0.0f;
     (*D_8038D854)->transform->y = 0.0f;
     (*D_8038D854)->transform->z = 0.0f;

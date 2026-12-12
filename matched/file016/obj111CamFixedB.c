@@ -15,7 +15,7 @@ void obj111CamFixedB(s32 arg0, s32 arg1) {
     if (func_801C3D20((-395.0f), 75.0f, 20.0f) != 0) {
         gobjSetMidProc((void *) arg0, obj111CamFollowFlagBE);
     }
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         func_801BF1B0(1);
         gobjSetMidProc((void *) arg0, (void *) obj111Idle);
     }

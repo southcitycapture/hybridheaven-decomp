@@ -31,7 +31,7 @@ typedef struct itemGetPopupInit_StructA {
 extern itemGetPopupInit_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
 extern s32 itemObjGetKind(s32);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxGetStyle(u16);
 typedef struct playerItemReach_S1 {
@@ -65,9 +65,9 @@ typedef struct playerItemTake_StructVec {
     s32 unk4;
     s32 unk8;
 } playerItemTake_StructVec;
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_8013A28C(s32, playerItemTake_StructVec);
+extern void humanoidSetBodyMotion(s32, playerItemTake_StructVec);
 extern s32 itemAddCount(u8, s32, s32);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
@@ -111,7 +111,7 @@ void playerItemTake(s32 arg0, s32 arg1) {
         if ((sp67 & 0xFF) != 0) {
             icon = (s32)itemCreateModelById(arg0, sp67, 225.0f, 80.0f, 0.0f, 1);
             D_8038A900 = icon;
-            func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp34);
+            itemObjGetPos(*(u16 *)(D_801BBE22 + 0x12), sp34);
             elevation_mode = itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12));
             if (!(elevation_mode & 0xFF)) {
                 D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp34[0], sp34[1] + 5.0f, *(s32 *)&sp34[2], &sp58, &sp54);
@@ -152,14 +152,14 @@ void playerItemTake(s32 arg0, s32 arg1) {
             D_8001B204(0xF, 0x7D0, 0xB0, D_803894C8, 4, 0, alternate_item_name);
             itemObjRemove(*(u16 *)(D_801BBE22 + 0x12), 0);
             if (sp67 == 0x26) {
-                func_80133980(0x272);
+                evtFlagSet(0x272);
             }
         }
     }
     if (sp6C->unk1C == 0x0168003C) {
-        func_8013A28C(arg1, D_80388988);
+        humanoidSetBodyMotion(arg1, D_80388988);
     } else {
-        func_8013A28C(arg1, D_803889A0);
+        humanoidSetBodyMotion(arg1, D_803889A0);
     }
     gobjSetMidProc(arg0, playerItemShowIcon);
 }

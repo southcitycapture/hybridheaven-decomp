@@ -47,13 +47,13 @@ typedef struct baseInitFromStart_Struct2 {
     u8 unk4300;
 } baseInitFromStart_Struct2;
 
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 #define H (*(baseInitFromStart_Struct2 *)&D_800892B0)
 
 struct baseInitFromSelect_Struct;
 struct baseWaitFadeIn_Struct;
 extern struct baseInitFromSelect_Struct D_800892B0;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 extern s32 D_8008D5D4;
 extern u8 D_8038F800[];
 extern u8 func_801BF1A0[];
@@ -63,13 +63,13 @@ extern s32 gobjCreate(void *);
 extern void resClearTable(void);
 extern s32 resAllocTop(s32);
 extern void heapInit(void *, s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 gBaseLoadStageDesc[];
 extern s32 mainHasExpansionPak();
 extern void joyResetRepeatAll();
 extern void heapMemClear(void *, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_8012FFCC(s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern void doorSetCodeKeyLevel(s32);
 extern void flagAClearAll();
 extern void flagBClearAll();
 extern void evtFlagClearAll();
@@ -79,13 +79,13 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unk20 = 0;
     heapMemClear(&G, 0x1158);
     if (H.unk1C4 == 0) {
-        func_8012FE50(0x24, 0x76, 1, 1, 0);
+        roomRequestChange(0x24, 0x76, 1, 1, 0);
     } else if (H.unk4300 != 0) {
-        func_8012FE50(7, 0x104, 0, 0, 0);
+        roomRequestChange(7, 0x104, 0, 0, 0);
     } else if (mainHasExpansionPak() != 0) {
-        func_8012FE50(0x21, 0x77, 1, 1, 0);
+        roomRequestChange(0x21, 0x77, 1, 1, 0);
     } else {
-        func_8012FE50(0x11, 0x73, 1, 0, 0);
+        roomRequestChange(0x11, 0x73, 1, 0, 0);
     }
     H.unk429C = 0;
     H.unk42A0 = 0;
@@ -94,7 +94,7 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unk166 = 0;
     G.unk17E = 0;
     G.unk3A2 = 0;
-    func_80020744(1);
+    sndPlay2(1);
     H.unkA6 = 0;
     joyResetRepeatAll();
     G.unk2 = 1;
@@ -122,7 +122,7 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     fileLoadAtHeapTop(0x37);
     itemObjClearSaved();
     G.unkEF2 = 0;
-    func_8012FFCC(0);
+    doorSetCodeKeyLevel(0);
     G.unk17A = 0;
     D_8008D5D4 = gobjCreate(gBaseLoadStageDesc);
 }

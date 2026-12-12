@@ -20,13 +20,13 @@ struct battleFighterTurnToOpponent_Struct {
     s32 unk8;
 };
 extern struct battleFighterTurnToOpponent_Struct D_80225664(s32, s32);
-extern s32 func_80010550(s32, s32);
-extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
-extern void func_8013A28C();
-extern void func_802237B0(s32, s32);
-extern void func_80224E00(s32, s16);
+extern s32 motionPlay(s32, s32);
+extern s32 motionBlendToAll(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
+extern void humanoidSetBodyMotion();
+extern void battleFighterSetCamFollow(s32, s32);
+extern void battleFighterRotateHitBox(s32, s16);
 
-extern struct battleFighterTurnToOpponent_Struct func_802256E4();
+extern struct battleFighterTurnToOpponent_Struct battleFighterMotionRequestIdx();
 
 struct battleFighterZMoveIdle_StructRot {
     u8 pad[0x12];
@@ -56,9 +56,9 @@ struct battleFighterZMoveIdle_StructState {
     u32 mode : 2;
     u32 rest : 21;
 };
-extern void func_800111E0();
+extern void motionSetLoop();
 extern s32 motionClearReverse(s32 *, u16 *);
-extern void *func_80225664(void *, s32, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 
 void battleFighterZMoveIdle(s32 arg0, s32 arg1)
 {
@@ -85,8 +85,8 @@ void battleFighterZMoveIdle(s32 arg0, s32 arg1)
     dest = &cmd->cmd;
     if (0x19100AA == dest->unk0) {
         ((u8 *)state)[0x32] &= ~0xE0;
-        func_800111E0(arg1, &dest->flags, 0x19100AA, arg0);
-        func_80010550(arg1, (s32)cmd);
+        motionSetLoop(arg1, &dest->flags, 0x19100AA, arg0);
+        motionPlay(arg1, (s32)cmd);
         return;
     }
     value = D_80225664(arg0, 0x19100AA);
@@ -96,11 +96,11 @@ void battleFighterZMoveIdle(s32 arg0, s32 arg1)
     case 7:
     case 8:
     case 9: {
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         ((u8 *)state)[0x31] &= ~0x60;
-        if (func_80010550(arg1, (s32)cmd)) {
+        if (motionPlay(arg1, (s32)cmd)) {
             motionClearReverse(arg1, &dest->flags);
-            value = func_802256E4(arg0, 1);
+            value = battleFighterMotionRequestIdx(arg0, 1);
             valueStorage.fields.flags = dest->flags;
             if (code == 7) {
                 if (valueStorage.fields.flags & 0x10) angle = 0x800;
@@ -114,24 +114,24 @@ void battleFighterZMoveIdle(s32 arg0, s32 arg1)
             }
             rot->angle += angle;
             rot->angle &= 0x1FFF;
-            func_80224E00(arg0, angle);
+            battleFighterRotateHitBox(arg0, angle);
             *(struct battleFighterTurnToOpponent_Struct *)dest = value;
-            func_8013A28C(arg1, value);
-            func_80010550(arg1, (s32)cmd);
+            humanoidSetBodyMotion(arg1, value);
+            motionPlay(arg1, (s32)cmd);
             return;
         }
         return;
     }
     case 1:
-        func_802237B0(arg0, 0);
-        func_80011140(arg1, (s32)cmd, value, 2);
+        battleFighterSetCamFollow(arg0, 0);
+        motionBlendToAll(arg1, (s32)cmd, value, 2);
         ((u8 *)state)[0x32] = (((u8 *)state)[0x32] & ~0xE0) | 0x20;
         break;
     case 4:
     case 5:
     case 6:
-        func_802237B0(arg0, 1);
-        if (func_80010550(arg1, (s32)cmd)) {
+        battleFighterSetCamFollow(arg0, 1);
+        if (motionPlay(arg1, (s32)cmd)) {
             turn = 0;
             if (code == 6) {
                 turn = 0x1000;
@@ -145,8 +145,8 @@ void battleFighterZMoveIdle(s32 arg0, s32 arg1)
             }
             (*(struct battleFighterZMoveIdle_StructObj **)arg1)->rot->angle += turn;
             (*(struct battleFighterZMoveIdle_StructObj **)arg1)->rot->angle &= 0x1FFF;
-            func_8013A28C(arg1, func_802256E4(arg0, 0, turn));
-            func_80010550(arg1, (s32)cmd);
+            humanoidSetBodyMotion(arg1, battleFighterMotionRequestIdx(arg0, 0, turn));
+            motionPlay(arg1, (s32)cmd);
             return;
         }
         break;
@@ -154,6 +154,6 @@ void battleFighterZMoveIdle(s32 arg0, s32 arg1)
     case 0x1C:
     case 0xFF:
     default:
-        func_80011140(arg1, (s32)cmd, value, 5);
+        motionBlendToAll(arg1, (s32)cmd, value, 5);
     }
 }

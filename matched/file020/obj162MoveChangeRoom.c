@@ -6,11 +6,11 @@ typedef struct obj161ChangeRoom_Struct {
     u8 pad6[0x434 - 6];
     u8 unk434;
 } obj161ChangeRoom_Struct;
-extern struct obj161ChangeRoom_Struct D_801BBBF0;
+extern struct obj161ChangeRoom_Struct gGameWork;
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
-extern s32 func_8012FE50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_80133980(s32);
+extern s32 roomRequestChange(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void evtFlagSet(s32);
 struct obj162MoveChangeRoom_Struct {
     u8 pad[0x8];
     f32 unk8;
@@ -42,10 +42,10 @@ void obj162MoveChangeRoom(struct obj162MoveChangeRoom_Struct3 *arg0, struct obj1
         sndPlay(0x666);
         sndPlay(0x1AB);
         sndPlay(0xA);
-        func_80133980(0x1A0);
-        *(u16 *)((u8 *)&D_801BBBF0 + 6) = 0x21;
-        D_801BBBF0.unk4 = 0x50;
-        func_8012FE50(0x10, D_801BBBF0.unk4, 1, 1, 2);
+        evtFlagSet(0x1A0);
+        *(u16 *)((u8 *)&gGameWork + 6) = 0x21;
+        gGameWork.unk4 = 0x50;
+        roomRequestChange(0x10, gGameWork.unk4, 1, 1, 2);
         gobjSetMidProc(arg0, obj162Idle);
         return;
     }

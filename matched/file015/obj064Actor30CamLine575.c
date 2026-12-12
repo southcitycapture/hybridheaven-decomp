@@ -1,10 +1,10 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
-#define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
+extern u8 gGameWork[];
+#define GF(i) (*(f32 *)((u8 *)&gGameWork + 0x1E8 + 4 * (i)))
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80133980(s32);
-extern void func_8013A1B4();
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void evtFlagSet(s32);
+extern void humanoidSetNodesMotion();
 typedef struct obj064Actor30Place_Vec {
     s32 x;
     s32 y;
@@ -63,7 +63,7 @@ void obj064Actor30CamLine575(obj064Actor30CamLine575_Struct *arg0, obj064Actor30
         (*arg1)->unk2C->unkC = 450.399994f;
     }
     if (v == 20) {
-        func_80133980(0x77);
+        evtFlagSet(0x77);
     }
     if (v >= 30) {
         obj064Actor30Effects((struct obj064Actor30Effects_Struct *)arg0);
@@ -75,7 +75,7 @@ void obj064Actor30CamLine575(obj064Actor30CamLine575_Struct *arg0, obj064Actor30
         GF(3) = (-194.300003f);
         GF(4) = (-99.0999985f);
         GF(5) = 449.899994f;
-        func_8011AAF4(D_80259D7C, 0x575, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80259D7C, 0x575, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
     }
     if (v == 100) {
         GF(0) = (-180.600006f);
@@ -84,8 +84,8 @@ void obj064Actor30CamLine575(obj064Actor30CamLine575_Struct *arg0, obj064Actor30
         GF(3) = (-197.300003f);
         GF(4) = -111.5f;
         GF(5) = 450.0f;
-        func_8011AAF4(D_80259DBC, 0x582, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
-        func_8013A1B4(arg1, D_80254B3C, 0xFFFFFF);
+        camera_changeEX(D_80259DBC, 0x582, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
+        humanoidSetNodesMotion(arg1, D_80254B3C, 0xFFFFFF);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj064Actor30CamLine5B0);
     }

@@ -1,6 +1,6 @@
 #include "common.h"
 #ifndef ARG0_80235394
-void func_80020744(s32);
+void sndPlay2(s32);
 #endif
 typedef struct battleCmdSlideWindow_Struct {
     u8 pad0[0xA2];

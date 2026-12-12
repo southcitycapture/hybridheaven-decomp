@@ -27,7 +27,7 @@ struct obj082LightsReset_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 typedef struct obj082CamLine214_StructCam {
     u8 pad0[0x4];
     f32 unk4;
@@ -40,7 +40,7 @@ typedef struct obj082CamLine214_StructCamOwner {
     u8 pad0[0x2C];
     obj082CamLine214_StructCam *unk2C;
 } obj082CamLine214_StructCamOwner;
-#define CAM (((obj082CamLine214_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
+#define CAM (((obj082CamLine214_StructCamOwner **)((u8 *)&gGameWork + 0xE0))[0]->unk2C)
 extern void gobjSetMidProc(void *, void *);
 struct obj082CamLine34C_SB { u8 pad[8]; f32 f8; };
 struct obj082CamLine34C_SA { u8 pad[0x30]; struct obj082CamLine34C_SB *p30; };
@@ -76,27 +76,27 @@ void obj082RiseToStop(struct obj082RiseToStop_StructSelf *arg0, struct obj082Ris
     var_fv0 = (*arg1)->unk30->unk8;
     if ((-405.0f) <= var_fv0) {
         arg0->unk94 = 3.52999997f;
-        D_801BBBF0.unkF20 = 0x1E;
-        D_801BBBF0.unkF21 = 0x1E;
-        D_801BBBF0.unkF22 = 0x1E;
-        D_801BBBF0.unkF23 = 0x96;
-        D_801BBBF0.unkF24 = 0x96;
-        D_801BBBF0.unkF25 = 0xFF;
-        D_801BBBF0.unkF26 = 0x74;
-        D_801BBBF0.unkF27 = 0x7D;
-        D_801BBBF0.unkF28 = 0x57;
-        D_801BBBF0.unkF29 = 0;
-        D_801BBBF0.unkF2A = 0x32;
-        D_801BBBF0.unkF2B = 0x32;
-        *(s8 *)&D_801BBBF0.unkF2C = -0x32;
-        *(s8 *)&D_801BBBF0.unkF2D = 0x7D;
-        D_801BBBF0.unkF2E = -0x46;
-        D_801BBBF0.unkF32 = 0;
-        D_801BBBF0.unkF33 = 0;
-        D_801BBBF0.unkF34 = 0;
-        D_801BBBF0.unkF35 = 0xB9;
-        D_801BBBF0.unk29C = 5.0f;
-        D_801BBBF0.unk2A0 = 1535.0f;
+        gGameWork.unkF20 = 0x1E;
+        gGameWork.unkF21 = 0x1E;
+        gGameWork.unkF22 = 0x1E;
+        gGameWork.unkF23 = 0x96;
+        gGameWork.unkF24 = 0x96;
+        gGameWork.unkF25 = 0xFF;
+        gGameWork.unkF26 = 0x74;
+        gGameWork.unkF27 = 0x7D;
+        gGameWork.unkF28 = 0x57;
+        gGameWork.unkF29 = 0;
+        gGameWork.unkF2A = 0x32;
+        gGameWork.unkF2B = 0x32;
+        *(s8 *)&gGameWork.unkF2C = -0x32;
+        *(s8 *)&gGameWork.unkF2D = 0x7D;
+        gGameWork.unkF2E = -0x46;
+        gGameWork.unkF32 = 0;
+        gGameWork.unkF33 = 0;
+        gGameWork.unkF34 = 0;
+        gGameWork.unkF35 = 0xB9;
+        gGameWork.unk29C = 5.0f;
+        gGameWork.unk2A0 = 1535.0f;
         gobjSetMidProc(arg0, obj082CamLine34C);
         var_fv0 = (*arg1)->unk30->unk8;
     }

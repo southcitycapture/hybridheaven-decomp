@@ -38,8 +38,8 @@ s32 doorWalkPlayerThrough(f32 arg0, f32 arg1) {
     s.unk14 = 1.0f;
     if (D_801C2F0C(2, &s) != 0) {
         func_801C3C3C(0);
-        ((doorWalkPlayerThrough_Struct_G *)D_801BBBF0)->unkDC->unk2C &= ~0x40;
-        ((doorWalkPlayerThrough_Struct_G *)D_801BBBF0)->unkDC->unk44 = 0.0f;
+        ((doorWalkPlayerThrough_Struct_G *)gGameWork)->unkDC->unk2C &= ~0x40;
+        ((doorWalkPlayerThrough_Struct_G *)gGameWork)->unkDC->unk44 = 0.0f;
         return 1;
     }
     return 0;

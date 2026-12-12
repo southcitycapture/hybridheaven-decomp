@@ -20,7 +20,7 @@ typedef struct obj064Actor30Place_Vec {
     s32 z;
 } obj064Actor30Place_Vec;
 
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 extern obj064Actor30Place_Vec D_80254AB8;
 extern void obj064Actor30Message1();
 
@@ -29,6 +29,6 @@ void obj064Actor30Place(void *arg0, obj064Actor30Place_Outer **arg1) {
     (*arg1)->unk2C->unk8 = -130.0f;
     (*arg1)->unk2C->unkC = 406.0f;
     (*arg1)->unk2C->unk12 = 0x800;
-    func_8013A1B4((void **)arg1, D_80254AB8, 0xFFFFFF);
+    humanoidSetNodesMotion((void **)arg1, D_80254AB8, 0xFFFFFF);
     gobjSetMidProc(arg0, (void *)obj064Actor30Message1);
 }

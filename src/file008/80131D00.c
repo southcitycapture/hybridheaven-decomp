@@ -7,8 +7,8 @@ struct obj009Main_Struct {
 };
 
 extern void gobjReplace(void *a0, void *a1);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern u16 D_80089474[];
 extern u8 gBootLogoDesc[];
 extern const u8 D_8018D6E0[];
@@ -27,13 +27,13 @@ struct obj009Main_Struct {
 void obj009Main(struct obj009Main_Struct *arg0, s32 arg1) {
 
     if ((D_801BBC20 >> 4) & 1) {
-        func_8001B204(0, 0x8C, 0x50, D_8018D6E0);
+        msgPrintf(0, 0x8C, 0x50, D_8018D6E0);
     } else {
-        func_8001B204(0, 0x8C, 0x50, D_8018D6E8);
+        msgPrintf(0, 0x8C, 0x50, D_8018D6E8);
     }
     if (D_80089474[2] & 0xF000) {
         D_801BBBF4 = 0x73;
-        func_8012FE50(2, 0x73, 2, 2, 0);
+        roomRequestChange(2, 0x73, 2, 2, 0);
     }
     if ((s32) arg0->unk3C >= 0x1771) {
         gobjReplace(arg0, gBootLogoDesc);
@@ -42,19 +42,19 @@ void obj009Main(struct obj009Main_Struct *arg0, s32 arg1) {
 }
 #undef obj009Main_Struct
 
-#define D_80164F40 D_80164F40__obj011Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj011Init
 #define D_80178C94 D_80178C94__obj011Init
 #define D_8017AE58 D_8017AE58__obj011Init
 #define D_8017B2A0 D_8017B2A0__obj011Init
 #define D_8018D754 D_8018D754__obj011Init
 #define D_8018D758 D_8018D758__obj011Init
 #define D_8018D75C D_8018D75C__obj011Init
-#define D_801BBBF0 D_801BBBF0__obj011Init
+#define gGameWork gGameWork__obj011Init
 #define D_801BBD54 D_801BBD54__obj011Init
 #define gobjSetMidProc gobjSetMidProc__obj011Init
 #define dobjCreate dobjCreate__obj011Init
 #define gobjCollectDobjs gobjCollectDobjs__obj011Init
-#define func_8012C89C func_8012C89C__obj011Init
+#define objSetDobjKindModel objSetDobjKindModel__obj011Init
 #define obj011StartSlide obj011StartSlide__obj011Init
 #define wipeProcNop wipeProcNop__obj011Init
 extern s8 D_801BBD54;
@@ -97,38 +97,38 @@ typedef struct obj011Init_StructGlobal {
 } obj011Init_StructGlobal;
 extern s32 dobjCreate(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern u8 D_80164F40[];
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80178C94[];
 extern u8 D_8017AE58[];
 extern u8 D_8017B2A0[];
 extern f32 D_8018D754;
 extern f32 D_8018D758;
 extern f32 D_8018D75C;
-extern obj011Init_StructGlobal D_801BBBF0;
+extern obj011Init_StructGlobal gGameWork;
 
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_80178C94
 #undef D_8017AE58
 #undef D_8017B2A0
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBD54
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8012C89C
+#undef objSetDobjKindModel
 #undef obj011StartSlide
 #undef wipeProcNop
-#define D_80164F40 D_80164F40__obj011Init_2cb3a84f
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj011Init_2cb3a84f
 #define D_80178C94 D_80178C94__obj011Init_2cb3a84f
 #define D_8017AE58 D_8017AE58__obj011Init_2cb3a84f
 #define D_8017B2A0 D_8017B2A0__obj011Init_2cb3a84f
-#define D_801BBBF0 D_801BBBF0__obj011Init_2cb3a84f
+#define gGameWork gGameWork__obj011Init_2cb3a84f
 #define D_801BBD54 D_801BBD54__obj011Init_2cb3a84f
 #define gobjSetMidProc gobjSetMidProc__obj011Init_2cb3a84f
 #define dobjCreate dobjCreate__obj011Init_2cb3a84f
 #define gobjCollectDobjs gobjCollectDobjs__obj011Init_2cb3a84f
-#define func_8012C89C func_8012C89C__obj011Init_2cb3a84f
+#define objSetDobjKindModel objSetDobjKindModel__obj011Init_2cb3a84f
 #define obj011Init_Struct obj011Init_Struct__obj011Init_2cb3a84f
 #define obj011Init_Struct24 obj011Init_Struct24__obj011Init_2cb3a84f
 #define obj011Init_Struct30 obj011Init_Struct30__obj011Init_2cb3a84f
@@ -175,25 +175,25 @@ typedef struct obj011Init_StructGlobal {
 } obj011Init_StructGlobal;
 extern s32 dobjCreate(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern u8 D_80164F40[];
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_80178C94[];
 extern u8 D_8017AE58[];
 extern u8 D_8017B2A0[];
-extern obj011Init_StructGlobal D_801BBBF0;
+extern obj011Init_StructGlobal gGameWork;
 
 void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
     s16 temp_v0;
     obj011Init_Struct30 *temp;
     f32 scale;
 
-    D_801BBBF0.unk168 = 1;
+    gGameWork.unk168 = 1;
     if (arg0->unk98 == 4) {
-        dobjCreate(D_801BBBF0.unk54, D_80178C94);
+        dobjCreate(gGameWork.unk54, D_80178C94);
         gobjSetMidProc((s32)arg0, (void (*)(void))wipeProcNop);
         return;
     }
-    if (dobjCreate(arg0, D_80164F40) != 0) {
+    if (dobjCreate(arg0, gSdataModelDobjDesc) != 0) {
         gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 1;
         D_801BBD54 = 1;
@@ -220,7 +220,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk18 = scale;
             (*arg1)->unk30->unk1C = scale;
             (*arg1)->unk30->unk20 = scale;
-            func_8012C89C(arg0, 0, 5, 0);
+            objSetDobjKindModel(arg0, 0, 5, 0);
             (*arg1)->unk30->unk30 = (u32)D_8017B2A0 | 0x40000000;
             (*arg1)->unk24 = 0x80000000;
             temp = (*arg1)->unk30;
@@ -236,7 +236,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk24 = 0x80000100;
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
-            func_8012C89C(arg0, 0, 5, 2);
+            objSetDobjKindModel(arg0, 0, 5, 2);
             gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
@@ -249,7 +249,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk18 = scale;
             (*arg1)->unk30->unk1C = scale;
             (*arg1)->unk30->unk20 = scale;
-            func_8012C89C(arg0, 0, 5, 1);
+            objSetDobjKindModel(arg0, 0, 5, 1);
             (*arg1)->unk24 = 0x80000000;
             (*arg1)->unk30->unk30 = (u32)D_8017B2A0 | 0x40000000;
             temp = (*arg1)->unk30;
@@ -265,7 +265,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk24 = 0x80000100;
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
-            func_8012C89C(arg0, 0, 5, 3);
+            objSetDobjKindModel(arg0, 0, 5, 3);
             gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)-arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
@@ -275,47 +275,47 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
     }
 end:;
 }
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_80178C94
 #undef D_8017AE58
 #undef D_8017B2A0
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBD54
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8012C89C
+#undef objSetDobjKindModel
 #undef obj011Init_Struct
 #undef obj011Init_Struct24
 #undef obj011Init_Struct30
 #undef obj011Init_StructGlobal
 #undef obj011StartSlide
 #undef wipeProcNop
-#define D_80164F40 D_80164F40__obj011Init
+#define gSdataModelDobjDesc gSdataModelDobjDesc__obj011Init
 #define D_80178C94 D_80178C94__obj011Init
 #define D_8017AE58 D_8017AE58__obj011Init
 #define D_8017B2A0 D_8017B2A0__obj011Init
-#define D_801BBBF0 D_801BBBF0__obj011Init
+#define gGameWork gGameWork__obj011Init
 #define D_801BBD54 D_801BBD54__obj011Init
 #define gobjSetMidProc gobjSetMidProc__obj011Init
 #define dobjCreate dobjCreate__obj011Init
 #define gobjCollectDobjs gobjCollectDobjs__obj011Init
-#define func_8012C89C func_8012C89C__obj011Init
+#define objSetDobjKindModel objSetDobjKindModel__obj011Init
 #define obj011StartSlide obj011StartSlide__obj011Init
 #define wipeProcNop wipeProcNop__obj011Init
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_80178C94
 #undef D_8017AE58
 #undef D_8017B2A0
 #undef D_8018D754
 #undef D_8018D758
 #undef D_8018D75C
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBD54
 #undef gobjSetMidProc
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8012C89C
+#undef objSetDobjKindModel
 #undef obj011StartSlide
 #undef wipeProcNop
 
@@ -443,18 +443,18 @@ void wipeProcNop(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define D_80164F40 D_80164F40__wipeFadeInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__wipeFadeInit
 #define D_8038F800 D_8038F800__wipeFadeInit
 #define D_80400000 D_80400000__wipeFadeInit
 #define mainIsHiRes mainIsHiRes__wipeFadeInit
 #define dobjCreate dobjCreate__wipeFadeInit
 #define gobjCollectDobjs gobjCollectDobjs__wipeFadeInit
-#define func_8001F430 func_8001F430__wipeFadeInit
+#define heapMallocClear heapMallocClear__wipeFadeInit
 #define camera_create camera_create__wipeFadeInit
 #define wipeProcNop wipeProcNop__wipeFadeInit
 #define wipeFadeWaitFrameBuffer wipeFadeWaitFrameBuffer__wipeFadeInit
 #define wipeFadeStart wipeFadeStart__wipeFadeInit
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern s32 dobjCreate(void *, void *);
 extern s32 gobjCollectDobjs(void *);
 void wipeProcNop(s32 arg0, s32 arg1);
@@ -490,7 +490,7 @@ typedef struct wipeFadeInit_Struct {
     wipeFadeInit_Gfx *unk98;
 } wipeFadeInit_Struct;
 extern s32 mainIsHiRes(void);
-extern wipeFadeInit_Gfx *func_8001F430(s32);
+extern wipeFadeInit_Gfx *heapMallocClear(s32);
 extern s32 camera_create(u16);
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
@@ -513,16 +513,16 @@ void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
     D_801BBD54 = one;
     switch ((u32)arg0->unk90) {
     case 0:
-        if (dobjCreate(arg0, D_80164F40) == 0) {
+        if (dobjCreate(arg0, gSdataModelDobjDesc) == 0) {
             return;
         }
         gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 4;
         arg0->unk2C |= 0x20;
         if (mainIsHiRes() != 0) {
-            gfx = func_8001F430(0x4000);
+            gfx = heapMallocClear(0x4000);
         } else {
-            gfx = func_8001F430(0x1000);
+            gfx = heapMallocClear(0x1000);
         }
         arg0->unk98 = gfx;
         (*arg1)->unk30->unk28 = gfx;
@@ -571,13 +571,13 @@ void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
     }
 }
 #undef GFX
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_8038F800
 #undef D_80400000
 #undef mainIsHiRes
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8001F430
+#undef heapMallocClear
 #undef camera_create
 #undef wipeProcNop
 #undef wipeFadeWaitFrameBuffer
@@ -711,7 +711,7 @@ void wipeFadeFreeGfx(wipeFadeFreeGfx_Struct *arg0, s32 arg1) {
     }
 }
 
-#define D_80164F40 D_80164F40__wipeStripsInit
+#define gSdataModelDobjDesc gSdataModelDobjDesc__wipeStripsInit
 #define D_80178CA4 D_80178CA4__wipeStripsInit
 #define D_80178CE0 D_80178CE0__wipeStripsInit
 #define D_80178D48 D_80178D48__wipeStripsInit
@@ -721,13 +721,13 @@ void wipeFadeFreeGfx(wipeFadeFreeGfx_Struct *arg0, s32 arg1) {
 #define mainIsHiRes mainIsHiRes__wipeStripsInit
 #define dobjCreate dobjCreate__wipeStripsInit
 #define gobjCollectDobjs gobjCollectDobjs__wipeStripsInit
-#define func_8001F430 func_8001F430__wipeStripsInit
+#define heapMallocClear heapMallocClear__wipeStripsInit
 #define wipeFadeInit_Gfx wipeFadeInit_Gfx__wipeStripsInit
 #define wipeStripsStart wipeStripsStart__wipeStripsInit
 #define wipeStripsWaitFrameBuffer wipeStripsWaitFrameBuffer__wipeStripsInit
 #define wipeStripsProcNop wipeStripsProcNop__wipeStripsInit
 #define GFX(a, b) { wipeFadeInit_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8038F800[];
 extern u8 D_80400000[];
 typedef struct wipeFadeInit_Gfx {
@@ -738,7 +738,7 @@ typedef struct wipeFadeInit_Gfx {
 extern s32 mainIsHiRes(void);
 extern s32 dobjCreate(void *, void *);
 extern s32 gobjCollectDobjs(void *);
-extern wipeFadeInit_Gfx *func_8001F430(s32);
+extern wipeFadeInit_Gfx *heapMallocClear(s32);
 void wipeStripsStart(s32 arg0, s32 arg1);
 void wipeStripsWaitFrameBuffer(void *arg0, s32 arg1);
 void wipeStripsProcNop(s32 arg0, s32 arg1);
@@ -806,15 +806,15 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
     case 0:
         arg0->unk2C |= 0x20;
         for (i = 0; i <= arg0->unk91; i++) {
-            if (dobjCreate(arg0, D_80164F40) == 0) {
+            if (dobjCreate(arg0, gSdataModelDobjDesc) == 0) {
                 return;
             }
         }
         gobjCollectDobjs(arg0);
         if (mainIsHiRes() != 0) {
-            gfx = func_8001F430(0x2000);
+            gfx = heapMallocClear(0x2000);
         } else {
-            gfx = func_8001F430(0x1000);
+            gfx = heapMallocClear(0x1000);
         }
         arg0->unk98 = gfx;
         for (i = 0; i <= arg0->unk91; i++) {
@@ -855,7 +855,7 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
     }
 }
 #undef GFX
-#undef D_80164F40
+#undef gSdataModelDobjDesc
 #undef D_80178CA4
 #undef D_80178CE0
 #undef D_80178D48
@@ -865,7 +865,7 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
 #undef mainIsHiRes
 #undef dobjCreate
 #undef gobjCollectDobjs
-#undef func_8001F430
+#undef heapMallocClear
 #undef wipeFadeInit_Gfx
 #undef wipeStripsStart
 #undef wipeStripsWaitFrameBuffer
@@ -928,8 +928,8 @@ typedef struct wipeStripsMain_Struct {
     s16 unk96;
 } wipeStripsMain_Struct;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void wipeStripsMain(wipeStripsMain_Struct *arg0, wipeStripsMain_StructC **arg1) {
     f64 d;
@@ -949,17 +949,17 @@ void wipeStripsMain(wipeStripsMain_Struct *arg0, wipeStripsMain_StructC **arg1) 
             (*p)->unk30->unk4B = arg0->unk94 * 2;
             d = (f64)(a / 38);
             t = (s32)(d + d);
-            r = func_8001EAD0(t);
+            r = mathSinTbl13(t);
             (*p)->unk30->unk4 = (f64)(*p)->unk30->unk4 + (f64)r;
-            r = func_8001EB64(t);
+            r = mathCosTbl13(t);
             (*p)->unk30->unk8 = (f64)(*p)->unk30->unk8 + (f64)r;
             k = (s32)(d * 1.5);
             (*p)->unk30->unkC = (*p)->unk30->unkC + 1.0f;
-            r = func_8001EAD0(k) * 56.0f;
+            r = mathSinTbl13(k) * 56.0f;
             (*p)->unk30->unk10 = (f64)(*p)->unk30->unk10 + (f64)r;
-            r = func_8001EB64(k) * 56.0f;
+            r = mathCosTbl13(k) * 56.0f;
             (*p)->unk30->unk12 = (f64)(*p)->unk30->unk12 + (f64)r;
-            r = func_8001EB64(k) * 56.0f;
+            r = mathCosTbl13(k) * 56.0f;
             (*p)->unk30->unk14 = (f64)(*p)->unk30->unk14 + (f64)r;
             i++;
             p++;

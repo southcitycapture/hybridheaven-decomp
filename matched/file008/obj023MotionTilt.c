@@ -26,11 +26,11 @@ typedef struct obj023MotionTilt_StructObj {
     s32 unk5C;
 } obj023MotionTilt_StructObj;
 
-extern u16 func_80010550();
+extern u16 motionPlay();
 
 void obj023MotionTilt(obj023MotionTilt_StructObj *arg0, s32 arg1) {
     s32 temp = arg0->unk5C;
-    func_80010550(arg1, temp, arg0, arg1);
+    motionPlay(arg1, temp, arg0, arg1);
     arg0->unk24->unk2C->unk10 = (s16)((u32)arg0->unk38->unk14 >> 16);
     arg0->unk24->unk2C->unk14 = (s16)(arg0->unk38->unk14 & 0xFFFF);
 }

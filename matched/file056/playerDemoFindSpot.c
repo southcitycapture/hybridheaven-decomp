@@ -13,8 +13,8 @@ extern playerDemoFindSpot_Struct D_80388B1C[];
 extern f32 D_8038A940;
 extern f32 D_8038A948;
 
-extern u16 D_801BBBF0__playerDemoFindSpot[];
-#define G_ID (D_801BBBF0__playerDemoFindSpot[2])
+extern u16 gGameWork__playerDemoFindSpot[];
+#define G_ID (gGameWork__playerDemoFindSpot[2])
 
 s32 playerDemoFindSpot(f32 arg0, f32 arg1, u8 arg2) {
     u8 i;

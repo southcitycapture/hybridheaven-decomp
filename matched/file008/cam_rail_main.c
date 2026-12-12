@@ -43,16 +43,16 @@ typedef struct cam_rail_main_StructG {
     cam_rail_main_StructO *o1048;
 } cam_rail_main_StructG;
 
-#define G_80115734 ((cam_rail_main_StructG *)D_801BBBF0)
+#define G_80115734 ((cam_rail_main_StructG *)gGameWork)
 
 extern u8 D_80115734[];
 extern f32 D_80163B9C;
 extern f32 D_80163BA0;
 extern f32 D_80163BA4;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, s32, s32);
 extern void camGetViewAngles(s16 *, s16 *);
 extern void camGetRoll(s16 *);
@@ -110,9 +110,9 @@ void cam_rail_main(s32 arg0, s32 arg1) {
     G_80115734->oE8->p2C->f3C = (G_80115734->oE0->p2C->f4 + var_ft5) * 0.5;
     G_80115734->oE8->p2C->f40 = G_80115734->oE0->p2C->f8 + 17.0f;
     G_80115734->oE8->p2C->f44 = (G_80115734->oE0->p2C->fC + var_ft4) * 0.5;
-    sp46 = func_8001EF38(G_80115734->oE0->p2C->fC - G_80115734->oE8->p2C->f38, G_80115734->oE0->p2C->f4 - G_80115734->oE8->p2C->f30);
+    sp46 = mathAtan2Tbl13(G_80115734->oE0->p2C->fC - G_80115734->oE8->p2C->f38, G_80115734->oE0->p2C->f4 - G_80115734->oE8->p2C->f30);
 #define v1 G_80115734->oE8->p2C
-    d = sp46 - func_8001EF38(v1->f44 - v1->f38, v1->f3C - v1->f30);
+    d = sp46 - mathAtan2Tbl13(v1->f44 - v1->f38, v1->f3C - v1->f30);
     if (d & 0x1000) {
         a1 = (d & 0x1FFF) - 0x2000;
     } else {
@@ -126,11 +126,11 @@ void cam_rail_main(s32 arg0, s32 arg1) {
     if (a0b > 0x180) {
         sp3C = func_8002FC20((v1->f30 - v1->f3C) * (v1->f30 - v1->f3C) + (v1->f38 - v1->f44) * (v1->f38 - v1->f44), a1, sp46);
         if (a1 < 0) {
-            G_80115734->oE8->p2C->f3C = func_8001EB64(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f30;
-            G_80115734->oE8->p2C->f44 = func_8001EAD0(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f38;
+            G_80115734->oE8->p2C->f3C = mathCosTbl13(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f30;
+            G_80115734->oE8->p2C->f44 = mathSinTbl13(sp46 + 0x180) * sp3C + G_80115734->oE8->p2C->f38;
         } else {
-            G_80115734->oE8->p2C->f3C = func_8001EB64(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f30;
-            G_80115734->oE8->p2C->f44 = func_8001EAD0(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f38;
+            G_80115734->oE8->p2C->f3C = mathCosTbl13(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f30;
+            G_80115734->oE8->p2C->f44 = mathSinTbl13(sp46 - 0x180) * sp3C + G_80115734->oE8->p2C->f38;
         }
     }
     camUpdateControlYaw(D_80163B9C, D_80163BA4);

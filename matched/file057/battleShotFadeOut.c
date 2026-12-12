@@ -20,7 +20,7 @@ typedef struct battleShotFadeOut_Struct {
 
 extern s32 gobjCollectDobjs(void *);
 extern void battleShotMissPos(f32 *, void *, void *, s32, f32, f32);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 
 void battleShotFadeOut(battleShotFadeOut_Struct *arg0, s32 arg1) {
     f32 sp2C[3];
@@ -35,7 +35,7 @@ void battleShotFadeOut(battleShotFadeOut_Struct *arg0, s32 arg1) {
     }
     if (!arg0->unk7C) {
         gobjCollectDobjs(arg0->unk90);
-        battleShotMissPos(sp2C, arg0->unk90, D_8008DA88, arg0->unk6C, arg0->unk70, arg0->unk74);
+        battleShotMissPos(sp2C, arg0->unk90, gProcDobjs, arg0->unk6C, arg0->unk70, arg0->unk74);
         gobjCollectDobjs(arg0);
         arg0->unk80 = sp2C[0];
         arg0->unk84 = sp2C[1];

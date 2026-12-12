@@ -8,7 +8,7 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A6;
     u8 unk3A7;
 };
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern struct obj165RequestNextRoom_Struct gGameWork;
 typedef struct obj165CamLine7D2_StructCamera {
     u8 pad[0x1E8];
     f32 unk1E8;
@@ -18,13 +18,13 @@ typedef struct obj165CamLine7D2_StructCamera {
     f32 unk1F8;
     f32 unk1FC;
 } obj165CamLine7D2_StructCamera;
-#define CAMERA ((obj165CamLine7D2_StructCamera *)&D_801BBBF0)
+#define CAMERA ((obj165CamLine7D2_StructCamera *)&gGameWork)
 extern u8 D_802468A0[];
 extern s32 D_80248800;
 extern void gobjSetMidProc(void *, void (*)(void));
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8015115C(void *, void *);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionModelPlay(void *, void *);
 typedef struct obj165CamLine6DC_Inner {
     u8 pad0[4];
     f32 unk4;
@@ -86,7 +86,7 @@ void obj165CamLine83C(struct obj165CamLine83C_Obj *arg0, obj165CamLine6DC_Args *
             break;
         }
     }
-    func_8011AAF4(&D_80248090, 0x83C, arg0, 0, 1, 0.0f, CAMERA->unk1E8, CAMERA->unk1EC, CAMERA->unk1F0, 0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC, 0.0f, 29.5f, -1, -1);
+    camera_changeEX(&D_80248090, 0x83C, arg0, 0, 1, 0.0f, CAMERA->unk1E8, CAMERA->unk1EC, CAMERA->unk1F0, 0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC, 0.0f, 29.5f, -1, -1);
     CAMERA->unk1E8 = (f32)((f64) CAMERA->unk1E8 + -0.018333333333333333);
     CAMERA->unk1EC = (f32)((f64) CAMERA->unk1EC + 0.1);
     CAMERA->unk1F0 = (f32)((f64) CAMERA->unk1F0 + 0.35833333333333334);
@@ -102,7 +102,7 @@ void obj165CamLine83C(struct obj165CamLine83C_Obj *arg0, obj165CamLine6DC_Args *
         CAMERA->unk1F4 = 5.9f;
         CAMERA->unk1F8 = 18.4f;
         CAMERA->unk1FC = -140.6f;
-        func_8015115C(D_80248800, D_802468A0);
+        motionModelPlay(D_80248800, D_802468A0);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void)) obj165FadeChangeRoom);
     }

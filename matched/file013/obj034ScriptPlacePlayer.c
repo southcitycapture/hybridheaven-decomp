@@ -19,9 +19,9 @@ typedef struct obj034ScriptPlacePlayer_StructC {
     u16 unkB9A;
 } obj034ScriptPlacePlayer_StructC;
 
-extern obj034ScriptPlacePlayer_StructC D_801BBBF0;
+extern obj034ScriptPlacePlayer_StructC gGameWork;
 void obj034ScriptPlacePlayer(void) {
-    D_801BBBF0.unkE0->unk2C->unk4 = (537.0f);
-    D_801BBBF0.unkE0->unk2C->unkC = -328.0f;
-    D_801BBBF0.unkB9A = 0;
+    gGameWork.unkE0->unk2C->unk4 = (537.0f);
+    gGameWork.unkE0->unk2C->unkC = -328.0f;
+    gGameWork.unkB9A = 0;
 }

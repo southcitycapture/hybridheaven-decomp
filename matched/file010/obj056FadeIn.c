@@ -25,17 +25,17 @@ struct obj056FadeIn_Obj {
     u8 pad2[4];
     s16 unkB0;
 };
-extern s32 func_80126E88(s32);
-extern f32 func_8001EAD0();
-extern u8 func_80126A0C();
+extern s32 fileRelease(s32);
+extern f32 mathSinTbl13();
+extern u8 fileLoadThrottled();
 
 void obj056FadeIn(struct obj056FadeIn_Obj *arg0, struct obj056FadeIn_Mid **arg1) {
     if (arg0->unkB0 == 0x34) {
-        func_80126E88(0x127);
-        func_80126E88(0x125);
+        fileRelease(0x127);
+        fileRelease(0x125);
     }
     if ((arg0->unkB0 >= 0x35) && (arg0->unkAA == 0)) {
-        arg0->unkAA = func_80126A0C(arg0, 0x128, 0);
+        arg0->unkAA = fileLoadThrottled(arg0, 0x128, 0);
     }
     if (arg0->unkB0 == 0x32) {
         sndPlay(0x82);
@@ -45,5 +45,5 @@ void obj056FadeIn(struct obj056FadeIn_Obj *arg0, struct obj056FadeIn_Mid **arg1)
         gobjSetMidProc(arg0, obj056AddLetters);
         return;
     }
-    arg1[arg0->unkAB + 1]->unk30->unkB = (u32)(func_8001EAD0((s16)((arg0->unkB0++ << 6) / 4)) * 255.0f);
+    arg1[arg0->unkAB + 1]->unk30->unkB = (u32)(mathSinTbl13((s16)((arg0->unkB0++ << 6) / 4)) * 255.0f);
 }

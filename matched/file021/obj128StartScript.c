@@ -29,7 +29,7 @@ typedef struct obj128StartScript_StructGlobal {
     u8 pad6[0x1100 - 0x10D4];
     obj128StartScript_StructObj *unk1100;
 } obj128StartScript_StructGlobal;
-extern obj128StartScript_StructObj *func_8012C4D0(void *, obj128StartScript_StructArgs, s32);
+extern obj128StartScript_StructObj *objCreate(void *, obj128StartScript_StructArgs, s32);
 extern obj128StartScript_StructObj *gobjCreateChild(s32, void *);
 extern u8 D_8024823C[];
 extern obj128StartScript_StructArgs D_8024F230;
@@ -38,16 +38,16 @@ extern u8 D_8024F258[];
 
 void obj128StartScript(obj128StartScript_StructObj *arg0, s32 arg1) {
     obj128StartScript_StructObj *temp;
-    #define G ((obj128StartScript_StructGlobal *)&D_801BBBF0)
-    func_8001F74C();
-    func_80203830((s32)arg0, D_8024823C);
+    #define G ((obj128StartScript_StructGlobal *)&gGameWork)
+    gobjSetPausable();
+    kugutuScriptInit((s32)arg0, D_8024823C);
     G->unk1088 = arg0;
     G->unk10A0 = G->unk40;
-    temp = func_8012C4D0(arg0, D_8024F230, 3);
+    temp = objCreate(arg0, D_8024F230, 3);
     G->unk10B8 = temp;
     G->unk10B8->unk35 = G->unk104;
     G->unk104++;
-    temp = func_8012C4D0(arg0, D_8024F244, 3);
+    temp = objCreate(arg0, D_8024F244, 3);
     G->unk10D0 = temp;
     G->unk10D0->unk90 = arg0->unk72;
     G->unk10D0->unk35 = G->unk104;

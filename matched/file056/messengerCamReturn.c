@@ -1,12 +1,12 @@
 #include "common.h"
 #define ZP(a, b) ZP2(a, b)
 #define ZP2(a, b) a##_##b
-#define zB_77 D_801BBBF0_ctx77
-#define zB_79 D_801BBBF0_ctx77
-#define zB_87 D_801BBBF0
-extern u8 D_801BBBF0[];
+#define zB_77 gGameWork_ctx77
+#define zB_79 gGameWork_ctx77
+#define zB_87 gGameWork
+extern u8 gGameWork[];
 extern f32 func_8002FC20(f32);
-extern void func_8011AAF4(u8 *, s32, void *, void *, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void camera_changeEX(u8 *, s32, void *, void *, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 
 typedef struct messengerCamReturn_Pos {
@@ -42,7 +42,7 @@ typedef struct messengerCamReturn_Glob {
 
 extern messengerCamReturn_Mid *D_801BBCD0;
 extern u8 D_80388FE0[];
-#define GL ((messengerCamReturn_Glob *)D_801BBBF0)
+#define GL ((messengerCamReturn_Glob *)gGameWork)
 
 void messengerCamReturn(messengerCamReturn_Arg *arg0, s32 arg1) {
     f32 x1, y1, z1;
@@ -58,5 +58,5 @@ void messengerCamReturn(messengerCamReturn_Arg *arg0, s32 arg1) {
     x2 = GL->unkE8->pos->unk3C;
     y2 = GL->unkE0->pos->y + 15.0;
     z2 = GL->unkE8->pos->unk44;
-    func_8011AAF4(D_80388FE0, 0x1A2, arg0, (void *)2, 1, 1.0f, x1, y1, z1, 1.0f, x2, y2, z2, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80388FE0, 0x1A2, arg0, (void *)2, 1, 1.0f, x1, y1, z1, 1.0f, x2, y2, z2, 0.0f, 35.0f, -1, -1);
 }

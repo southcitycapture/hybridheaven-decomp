@@ -10,9 +10,9 @@ typedef struct playerMoveJog_Outer {
 } playerMoveJog_Outer;
 extern playerMoveJog_Outer *D_801BBCD0;
 extern f32 D_8021AFB0;
-extern void func_800111E0(s32, void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern void motionSetLoop(s32, void *);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -20,7 +20,7 @@ typedef struct playerMoveJog_Sub {
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -48,17 +48,17 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
         if ((f64)v->unk8 != 1.0) {
             v->unk8 = 1.0f;
         }
-        func_8013A28C(id, *v);
+        humanoidSetBodyMotion(id, *v);
         obj->unk2C |= 0x60;
         obj->unk2C &= ~0x80;
-        func_800111E0(id, &v->unk6);
+        motionSetLoop(id, &v->unk6);
         sq = obj->unk48 * obj->unk48 + obj->unk40 * obj->unk40;
         len = func_8002FC20(sq);
         fs = (D_8021AFB0 - 1.0) / 6.0;
         fs = len + (fs - len) * 0.0625;
-        dx = func_8001EAD0(D_801BBCD0->unk2C->unk12);
+        dx = mathSinTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk40 = dx * fs;
-        dz = func_8001EB64(D_801BBCD0->unk2C->unk12);
+        dz = mathCosTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk48 = dz * fs;
         return;
     }
@@ -66,15 +66,15 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
         v->unk0 = 0x01680040;
         v->unk4 = 0;
         v->unk6 = 0x1000;
-        func_8013A28C(id, *v);
+        humanoidSetBodyMotion(id, *v);
         obj->unk2C &= ~0x80;
         sq = obj->unk48 * obj->unk48 + obj->unk40 * obj->unk40;
         len = func_8002FC20(sq);
         fs = (D_8021AFB0 - 1.0) / 6.0;
         fs = len + (fs - len) * 0.0625;
-        dx = func_8001EAD0(D_801BBCD0->unk2C->unk12);
+        dx = mathSinTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk40 = dx * fs;
-        dz = func_8001EB64(D_801BBCD0->unk2C->unk12);
+        dz = mathCosTbl13(D_801BBCD0->unk2C->unk12);
         obj->unk48 = dz * fs;
     }
 }

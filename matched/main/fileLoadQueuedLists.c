@@ -6,10 +6,10 @@ typedef struct fileLoadQueuedLists_Struct {
 } fileLoadQueuedLists_Struct;
 
 s32 fileLoadAtHeapTop(s32, s32);
-s32 func_800045E8(s32, s32);
+s32 fileLoadAlloc(s32, s32);
 extern s32 fileFillTextures(u16, s32);
 s32 resCount();
-s32 func_80017014(s32);
+s32 resGetFile(s32);
 
 extern s8 D_8008946D;
 
@@ -31,7 +31,7 @@ void fileLoadQueuedLists(void) {
         if (temp_v0 != NULL) {
             var_s1 = temp_v0;
 loop_2:
-            if (func_80017014(resCount()) == 0) {
+            if (resGetFile(resCount()) == 0) {
                 temp_s0 = var_s1->unk0 & 0x0FFFFFFF;
                 temp_s2 = temp_s0 & 0xFFFF;
                 if (resFindFile((u16) temp_s2) != -1) {
@@ -50,7 +50,7 @@ loop_2:
                     var_v0 = fileLoadAtHeapTop(temp_s0, temp_a1);
                     goto join;
 zero_case:
-                    var_v0 = func_800045E8(temp_s0, temp_a1);
+                    var_v0 = fileLoadAlloc(temp_s0, temp_a1);
                     goto join;
 other_case:
                     var_v0 = fileLoadAt(temp_s0, temp_a1);

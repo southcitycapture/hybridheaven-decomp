@@ -13,7 +13,7 @@ struct obj075WaitFlag138_Struct {
 extern void obj075WaitFlag138B();
 
 void obj075WaitFlag138(s32 arg0, struct obj075WaitFlag138_Struct *arg1) {
-    if (func_80133A24(0x138) != 0) {
+    if (evtFlagTest(0x138) != 0) {
         arg1->unk4->unk22 = 0;
         gobjSetMidProc(arg0, obj075WaitFlag138B);
     }

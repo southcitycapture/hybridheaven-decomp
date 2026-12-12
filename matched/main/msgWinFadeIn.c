@@ -11,7 +11,7 @@ typedef struct msgWinFadeIn_Struct {
 } msgWinFadeIn_Struct;
 
 void msgWinFadeIn(s32 arg0, s32 arg1) {
-    extern void func_8001A804();
+    extern void winSet();
     s16 temp_t1;
     s16 temp_v1_2;
     s32 temp_a0;
@@ -33,11 +33,11 @@ void msgWinFadeIn(s32 arg0, s32 arg1) {
         temp_v0->unk1E = temp_v0->unk1E + (temp_a0 / 10);
         temp_t1 = temp_v0->unk1C;
         if ((temp_t1 >= temp_v1) || (temp_v1_2 = temp_v0->unk1E, temp_v1_2 >= temp_a0)) {
-            func_8001A804(index & 0xFF, "wa fa", temp_a2, temp_a3);
+            winSet(index & 0xFF, "wa fa", temp_a2, temp_a3);
             gobjSetMidProc(arg0, msgMain);
             return;
         }
-        func_8001A804(index & 0xFF, "wa fa", temp_t1 >> 4, temp_v1_2 >> 4);
+        winSet(index & 0xFF, "wa fa", temp_t1 >> 4, temp_v1_2 >> 4);
         return;
     case 1:
         gobjSetMidProc(arg0, msgMain);

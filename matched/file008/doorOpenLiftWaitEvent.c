@@ -39,12 +39,12 @@ s32 doorOpenLiftWaitEvent(doorOpenLiftWaitEvent_Struct *arg0, s32 arg1) {
 state1:
     {
         data = arg0->unk24->unk30;
-        data->unk8 += (f64)((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        entry = &((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90];
+        data->unk8 += (f64)((doorOpenLiftWaitEvent_Struct_Table *)gDoorKindTable)[arg0->unk90].unk8;
+        entry = &((doorOpenLiftWaitEvent_Struct_Table *)gDoorKindTable)[arg0->unk90];
         value = (f64)arg0->unk94 + (f64)entry->unk8;
         arg0->unk94 = value;
         if (value >= (f32)(u32)entry->unk6) {
-            if (doorWalkPlayerThrough(((doorOpenLiftWaitEvent_Struct_G *)D_801BBBF0)->unk198, ((doorOpenLiftWaitEvent_Struct_G *)D_801BBBF0)->unk1A0)) {
+            if (doorWalkPlayerThrough(((doorOpenLiftWaitEvent_Struct_G *)gGameWork)->unk198, ((doorOpenLiftWaitEvent_Struct_G *)gGameWork)->unk1A0)) {
                 arg0->unk93 = 2;
                 arg0->unk94 = 0.0f;
             }
@@ -76,8 +76,8 @@ state2:
 state3:
     {
         data = arg0->unk24->unk30;
-        data->unk8 -= (f64)((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        entry = &((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90];
+        data->unk8 -= (f64)((doorOpenLiftWaitEvent_Struct_Table *)gDoorKindTable)[arg0->unk90].unk8;
+        entry = &((doorOpenLiftWaitEvent_Struct_Table *)gDoorKindTable)[arg0->unk90];
         value = (f64)arg0->unk94 + (f64)entry->unk8;
         arg0->unk94 = value;
         if (value >= (f32)(u32)entry->unk6) {

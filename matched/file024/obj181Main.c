@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s16 D_80037750;
 extern u16 D_80089474[];
 extern const u8 D_801CFB44[];
@@ -27,8 +27,8 @@ void obj181Main(void *arg0, s32 arg1) {
     if (D_80089474[2] & 0xB000) {
         if (ST < 4) {
             ST = 4;
-            func_8011AAF4(D_801CFB44, 0xC1, arg0, 0, 2, 0.0f, 15.0f, 226.0f, 860.0f, 0.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
-            func_8001B204(0xF, 0x7D0, 0xB4, D_801CFB80, 0xFF, 4, 1);
+            camera_changeEX(D_801CFB44, 0xC1, arg0, 0, 2, 0.0f, 15.0f, 226.0f, 860.0f, 0.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
+            msgPrintf(0xF, 0x7D0, 0xB4, D_801CFB80, 0xFF, 4, 1);
         } else {
             D_80037750 = 1;
             return;
@@ -48,10 +48,10 @@ void obj181Main(void *arg0, s32 arg1) {
     if (k != 4) return;
     goto c4;
 c1:
-    func_8011AAF4(D_801CFBD4, 0xDC, arg0, 0, 1, 10.0f, 0.0f, 120.0f, 50.0f, 10.0f, 0.0f, 95.0f, -200.0f, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_801CFBD4, 0xDC, arg0, 0, 1, 10.0f, 0.0f, 120.0f, 50.0f, 10.0f, 0.0f, 95.0f, -200.0f, 0.0f, 35.0f, -1, -1);
     return;
 c2:
-    if (func_8011AAF4(D_801CFC10, 0xE2, arg0, 0, 2, 10.0f, 15.0f, 226.0f, 860.0f, 4294967296.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1) == 0) {
+    if (camera_changeEX(D_801CFC10, 0xE2, arg0, 0, 2, 10.0f, 15.0f, 226.0f, 860.0f, 4294967296.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1) == 0) {
         ST = 3;
     }
     return;
@@ -62,9 +62,9 @@ c3:
     } else {
         ST = 4;
     }
-    func_8001B204(0xF, 0x7D0, 0xB4, D_801CFC4C, v, 4, 1);
+    msgPrintf(0xF, 0x7D0, 0xB4, D_801CFC4C, v, 4, 1);
 c4:
-    func_8011AAF4(D_801CFC80, 0xEE, arg0, 0, 1, 10.0f, 15.0f, 226.0f, 860.0f, 10.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_801CFC80, 0xEE, arg0, 0, 1, 10.0f, 15.0f, 226.0f, 860.0f, 10.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
     p = ((void **)((u8 *)((void **)arg0)[9]))[12];
     p->unk12 += 0x20;
     p = ((void **)((void **)arg0)[9])[12];

@@ -15,7 +15,7 @@ typedef struct {
     camFree2AnglesFromView_Struct1 *unk2C;
 } camFree2AnglesFromView_Struct0;
 
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern s16 D_80163A10;
 extern s16 D_80163A14;
@@ -34,11 +34,11 @@ void camFree2AnglesFromView(void) {
     b = p->unk40 - p->unk34;
     c = p->unk44 - p->unk38;
     r = func_8002FC20(a * a + c * c, a);
-    D_80163A10 = func_8001EF38(c, a) & 0x1FFF;
-    if (func_8001EF38(b, r) & 0x1000) {
-        D_80163A14 = (func_8001EF38(b, r) & 0x1FFF) - 0x2000;
+    D_80163A10 = mathAtan2Tbl13(c, a) & 0x1FFF;
+    if (mathAtan2Tbl13(b, r) & 0x1000) {
+        D_80163A14 = (mathAtan2Tbl13(b, r) & 0x1FFF) - 0x2000;
     } else {
-        D_80163A14 = func_8001EF38(b, r) & 0x1FFF;
+        D_80163A14 = mathAtan2Tbl13(b, r) & 0x1FFF;
     }
     D_80163A1C = r;
 }

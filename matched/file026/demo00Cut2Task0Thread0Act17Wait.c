@@ -24,11 +24,11 @@ case0:
         D_801FB394 = 1;
         return 0x11;
     }
-    temp = D_801BBBF0.unkE8->unk2C;
+    temp = gGameWork.unkE8->unk2C;
     temp->unk30 = temp->unk30 + (-0.46666667f);
-    temp = D_801BBBF0.unkE8->unk2C;
+    temp = gGameWork.unkE8->unk2C;
     temp->unk34 = temp->unk34 + (-0.5285714f);
-    temp = D_801BBBF0.unkE8->unk2C;
+    temp = gGameWork.unkE8->unk2C;
     temp->unk38 = temp->unk38 + (-0.6857143f);
     goto ret11;
 case1:

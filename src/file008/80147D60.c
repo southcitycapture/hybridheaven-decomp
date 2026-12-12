@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 func_8001B204(s32, s32, s32, void *);
+extern s32 msgPrintf(s32, s32, s32, void *);
 extern u8 D_8018F9A0[];
 
 void msgClearLines(u8 arg0) {
@@ -12,7 +12,7 @@ void msgClearLines(u8 arg0) {
     var_s0 = 0;
     if (temp_s1 > 0) {
         do {
-            func_8001B204(var_s0 & 0xFF, 0, 0, "");
+            msgPrintf(var_s0 & 0xFF, 0, 0, "");
             var_s0 = (var_s0 + 1) & 0xFF;
         } while (var_s0 < temp_s1);
     }
@@ -28,7 +28,7 @@ void msgClearLinesFrom(u8 arg0) {
     i = arg0 & 0xFF;
     if (arg0 < 0x1C) {
         do {
-            func_8001B204(i & 0xFF, 0, 0, D_8018F9A4);
+            msgPrintf(i & 0xFF, 0, 0, D_8018F9A4);
             i = (i + 1) & 0xFF;
         } while (i < 0x1C);
     }
@@ -405,7 +405,7 @@ s32 itemMenuSlotHasItem(itemMenuSlotHasItem_Struct *arg0) {
 }
 
 extern u8 gItemTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 gItemMenuPageDobjs;
 
 extern u8 itemGetCount(u8, s32);
@@ -456,7 +456,7 @@ void itemMenuBuildPage(void *arg0, s32 arg1) {
         for (j = 0; j < 4; j++) {
             p->unk90 = D_80148124(j, i);
             r = itemGetCount(((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].pad0[1],
-                              (u8)((sp64 == (itemMenuBuildPage_Blk *)D_801BBBF0) ? 0 : 1));
+                              (u8)((sp64 == (itemMenuBuildPage_Blk *)gGameWork) ? 0 : 1));
             t4 = gobjCollectDobjs(p);
             itemMenuCreateIcon(p, ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk2,
                           ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk4,
@@ -568,7 +568,7 @@ void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0) {
     s16 h;
 
     cur = arg0->unk98;
-    if (cur == (void *)((itemMenuCreatePreview_Blk *)D_801BBBF0 + 1)) {
+    if (cur == (void *)((itemMenuCreatePreview_Blk *)gGameWork + 1)) {
         var_v0 = 0;
     } else {
         var_v0 = 1;
@@ -668,7 +668,7 @@ s32 itemIsInstantInBattle(u8 arg0) {
 }
 
 
-extern u8 func_802242D0(void *);
+extern u8 battleFighterFacingOpponent(void *);
 
 typedef struct itemMenuCanUse_StructB {
     u8 pad[0x5C];
@@ -703,18 +703,18 @@ s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0) {
     if (gameIsMode11() != 0) {
         return 0;
     }
-    if (func_80126944() == 1) {
-        if (*(u8 *)(D_801BBBF0 + 0x1030) == 0) {
-            a0 = *(void **)(D_801BBBF0 + 0xDC);
+    if (battleIsActive() == 1) {
+        if (*(u8 *)(gGameWork + 0x1030) == 0) {
+            a0 = *(void **)(gGameWork + 0xDC);
         } else {
-            a0 = *(void **)(D_801BBBF0 + 0xEC);
+            a0 = *(void **)(gGameWork + 0xEC);
         }
-        sp1F = func_802242D0(a0);
+        sp1F = battleFighterFacingOpponent(a0);
         if ((itemTargetsOther(sp1E) != 0) || (itemIsInstantInBattle(sp1E) != 0)) {
-            if (sp20 == (s32)D_801BBBF0 + 0x44C) {
-                v = (*(itemMenuCanUse_StructB **)(D_801BBBF0 + 0xDC))->unk5C;
+            if (sp20 == (s32)gGameWork + 0x44C) {
+                v = (*(itemMenuCanUse_StructB **)(gGameWork + 0xDC))->unk5C;
             } else {
-                v = (*(itemMenuCanUse_StructB **)(D_801BBBF0 + 0xEC))->unk5C;
+                v = (*(itemMenuCanUse_StructB **)(gGameWork + 0xEC))->unk5C;
             }
             if (v[0x9C] == 2) {
                 return 0;
@@ -780,24 +780,24 @@ typedef struct itemMenuShowInfo_Struct {
 void itemMenuShowInfo(itemMenuShowInfo_Struct *arg0) {
     s32 v;
     u8 sp2B;
-extern s32 func_8001B204();
+extern s32 msgPrintf();
 
     v = (s32)arg0->unk98;
-    if (v == (s32)D_801BBBF0 + 0x44C) {
+    if (v == (s32)gGameWork + 0x44C) {
         v = 0;
     } else {
         v = 1;
     }
     sp2B = itemGetCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], v & 0xFF);
     if (sp2B != 0 && itemMenuSlotHasItem((itemMenuSlotHasItem_Struct *)arg0) != 0) {
-        func_8001B204(3, 0xA2, 0x94, D_8018F9C0, 0, itemGetName(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
-        func_8001B204(4, 0xFA, 0xA3, D_8018F9C8, 0);
-        func_8001B204(5, 0x104, 0xA3, D_8018F9CC, 1, sp2B);
+        msgPrintf(3, 0xA2, 0x94, D_8018F9C0, 0, itemGetName(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
+        msgPrintf(4, 0xFA, 0xA3, D_8018F9C8, 0);
+        msgPrintf(5, 0x104, 0xA3, D_8018F9CC, 1, sp2B);
         if ((gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6] & (v = 0, arg0->unk92)) && itemMenuCanUse((itemMenuCanUse_Struct *)arg0) != 0) {
-            func_8001B204(6, 0xEB, 0xB9, D_8018F9D4, 0, 0);
+            msgPrintf(6, 0xEB, 0xB9, D_8018F9D4, 0, 0);
             return;
         }
-        func_8001B204(6, 0xCF, 0xB9, D_8018F9E0, 0, 1);
+        msgPrintf(6, 0xCF, 0xB9, D_8018F9E0, 0, 1);
         return;
     }
     msgClearLinesFrom(3);
@@ -836,7 +836,7 @@ void itemMenuSetCursorPos(s8 arg0, s8 arg1) {
     temp_v0->unk2 = (s16) ((arg1 << 5) + 0x2C);
 }
 
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 extern s16 D_80181DA4[];
 typedef struct itemMenuBlinkCursor_Struct { u8 pad[0xB]; u8 unkB; } itemMenuBlinkCursor_Struct;
 typedef struct itemMenuBlinkCursor_Outer { u8 pad[0x30]; itemMenuBlinkCursor_Struct *unk30; } itemMenuBlinkCursor_Outer;
@@ -864,7 +864,7 @@ void itemMenuBlinkCursor(void)
   u32 r;
   sp1C = ((itemMenuBlinkCursor_Outer *) gItemMenuCursor)->unk30;
   i = 0;
-  r = (u32) (((func_8001EAD0(D_80181DA4[i]) + 1.0f) * 255.0f) / 2);
+  r = (u32) (((mathSinTbl13(D_80181DA4[i]) + 1.0f) * 255.0f) / 2);
   sp1C->unkB = r;
   D_80181DA4[i] += 0x200;
 }
@@ -920,18 +920,18 @@ typedef struct itemMenuCheckPageTurn_Struct {
     itemMenuCheckPageTurn_StructInner *unkA4;
 } itemMenuCheckPageTurn_Struct;
 
-extern void func_80020744();
+extern void sndPlay2();
 extern void dobjListDestroy(s32);
 extern s32 gItemMenuPageTabs;
 
-#define func_80020744 func_80020744__itemMenuCheckPageTurn
+#define sndPlay2 sndPlay2__itemMenuCheckPageTurn
 #define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuCheckPageTurn
 #define itemMenuBuildPage itemMenuBuildPage__itemMenuCheckPageTurn
 #define itemMenuShowPageTabs itemMenuShowPageTabs__itemMenuCheckPageTurn
 #define itemMenuShowPageTabs_Struct itemMenuShowPageTabs_Struct__itemMenuCheckPageTurn
 #define itemMenuCheckPageTurn_Struct itemMenuCheckPageTurn_Struct__itemMenuCheckPageTurn
 #define itemMenuCheckPageTurn_StructInner itemMenuCheckPageTurn_StructInner__itemMenuCheckPageTurn
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
@@ -969,7 +969,7 @@ s32 itemMenuCheckPageTurn(itemMenuCheckPageTurn_Struct *arg0, s32 arg1)
     result = new_var;
     new_var2 = arg0->unkA4;
     if ((new_var2->unk4 & 0x10) || (new_var2->unk4 & 0x2000)) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         dobjListDestroy(gItemMenuPageDobjs);
         arg0->unk91++;
         arg0->unk91 %= arg0->unk93;
@@ -979,7 +979,7 @@ s32 itemMenuCheckPageTurn(itemMenuCheckPageTurn_Struct *arg0, s32 arg1)
     itemMenuShowPageTabs((itemMenuSlotHasItem_Struct *)arg0, (itemMenuShowPageTabs_Struct *)gItemMenuPageTabs, (u8)arg0->unk93);
     return result;
 }
-#undef func_80020744
+#undef sndPlay2
 #undef itemMenuSlotHasItem_Struct
 #undef itemMenuBuildPage
 #undef itemMenuShowPageTabs
@@ -1011,13 +1011,13 @@ void itemMenuWrapCursor(itemMenuWrapCursor_Struct *arg0) {
 
 typedef struct gobjGetJointPos_V { s32 a, b, c; } gobjGetJointPos_V;
 typedef struct gobjGetJointPos_S { u8 pad[0x5C]; s32 unk5C; } gobjGetJointPos_S;
-extern gobjGetJointPos_V *func_8013A334();
-extern u8 D_8008DA88[];
+extern gobjGetJointPos_V *humanoidGetNodePos();
+extern u8 gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 gobjGetJointPos_V gobjGetJointPos(gobjGetJointPos_S *arg0, u16 arg1) {
     gobjGetJointPos_V r;
     gobjCollectDobjs(arg0);
-    func_8013A334(&r, D_8008DA88, arg0->unk5C, arg1);
+    humanoidGetNodePos(&r, gProcDobjs, arg0->unk5C, arg1);
     return r;
 }
 
@@ -1049,8 +1049,8 @@ s32 itemMenuIsUnloaded(void) {
 
 typedef struct itemMenuLoadModels_Struct { u16 v[14]; } itemMenuLoadModels_Struct;
 extern itemMenuLoadModels_Struct gItemModelKindList;
-extern s32 func_80126944(void);
-extern s32 func_80126A0C(s32, u16, s32);                   /* extern */
+extern s32 battleIsActive(void);
+extern s32 fileLoadThrottled(s32, u16, s32);                   /* extern */
 
 s32 itemMenuLoadModels(void *arg0) {
     itemMenuLoadModels_Struct sp;
@@ -1060,17 +1060,17 @@ s32 itemMenuLoadModels(void *arg0) {
 
     sp = gItemModelKindList;
     n = 0xE;
-    if (func_80126944() == 1) {
+    if (battleIsActive() == 1) {
         n = 0xB;
     }
     for (i = 0; i < n; i++) {
-        t = D_801BBBF0[0x1036];
+        t = gGameWork[0x1036];
         if (t == i) {
-            D_801BBBF0[0x1036] += func_80126A0C((s32)arg0, sp.v[t], 0);
+            gGameWork[0x1036] += fileLoadThrottled((s32)arg0, sp.v[t], 0);
         }
     }
-    if (D_801BBBF0[0x1036] >= n) {
-        D_801BBBF0[0x1036] = 0;
+    if (gGameWork[0x1036] >= n) {
+        gGameWork[0x1036] = 0;
         itemMenuSetLoaded(1);
         return 1;
     }
@@ -1097,10 +1097,10 @@ void itemMenuSetProcDelayed(itemMenuSetProcDelayed_Struct *arg0, s32 arg1, u8 ar
 }
 
 
-extern s32 func_80126E88(s32);
+extern s32 fileRelease(s32);
 
 s32 pauseReleaseBg(void) {
-    if (func_80126E88(0x113) != 0) {
+    if (fileRelease(0x113) != 0) {
         return 1;
     }
     return 0;
@@ -1113,21 +1113,21 @@ s32 itemMenuReleaseModels(void) {
     u8 sp26;
 
     sp26 = 0xB;
-    sum = func_80126E88(0x114);
-    sum += func_80126E88(0x115);
-    sum += func_80126E88(0x116);
-    sum += func_80126E88(0x117);
-    sum += func_80126E88(0x118);
-    sum += func_80126E88(0x119);
-    sum += func_80126E88(0x11A);
-    sum += func_80126E88(0x11B);
-    sum += func_80126E88(0x11C);
-    sum += func_80126E88(0x11D);
-    sum += func_80126E88(0x121);
-    if (func_80126944() != 1) {
-        sum += func_80126E88(0x11E);
-        sum += func_80126E88(0x11F);
-        sum += func_80126E88(0x120);
+    sum = fileRelease(0x114);
+    sum += fileRelease(0x115);
+    sum += fileRelease(0x116);
+    sum += fileRelease(0x117);
+    sum += fileRelease(0x118);
+    sum += fileRelease(0x119);
+    sum += fileRelease(0x11A);
+    sum += fileRelease(0x11B);
+    sum += fileRelease(0x11C);
+    sum += fileRelease(0x11D);
+    sum += fileRelease(0x121);
+    if (battleIsActive() != 1) {
+        sum += fileRelease(0x11E);
+        sum += fileRelease(0x11F);
+        sum += fileRelease(0x120);
         sp26 = 0xE;
     }
     itemMenuSetLoaded(0);
@@ -1140,7 +1140,7 @@ s32 itemMenuReleaseModels(void) {
 
 
 s32 pauseReleaseRightPage(void) {
-    if (func_80126E88(0x122) != 0) {
+    if (fileRelease(0x122) != 0) {
         return 1;
     }
     return 0;
@@ -1149,7 +1149,7 @@ s32 pauseReleaseRightPage(void) {
 
 
 s32 pauseReleaseLeftPage(void) {
-    if (func_80126E88(0x123) != 0) {
+    if (fileRelease(0x123) != 0) {
         return 1;
     }
     return 0;
@@ -1158,7 +1158,7 @@ s32 pauseReleaseLeftPage(void) {
 
 
 s32 pauseReleaseDownPage(void) {
-    if (func_80126E88(0x124) != 0) {
+    if (fileRelease(0x124) != 0) {
         return 1;
     }
     return 0;
@@ -1172,23 +1172,23 @@ s32 itemMenuReleaseBattleKinds(void) {
     s32 var_s0;
     s32 var_v1;
 
-    var_s0 = func_80126E88(0x125) & 0xFF;
-    var_s0 += func_80126E88(0x127);
+    var_s0 = fileRelease(0x125) & 0xFF;
+    var_s0 += fileRelease(0x127);
     var_s0 &= 0xFF;
     if (D_801BBC1C == 0xA) {
-        var_s0 += func_80126E88(0x111);
+        var_s0 += fileRelease(0x111);
         var_s0 &= 0xFF;
-        var_s0 += func_80126E88(0x110);
+        var_s0 += fileRelease(0x110);
         var_s0 &= 0xFF;
         var_v1 = 4;
     } else if (gameFlag1ASet() != 0) {
-        var_s0 += func_80126E88(0x10F);
+        var_s0 += fileRelease(0x10F);
         var_s0 &= 0xFF;
-        var_s0 += func_80126E88(0x110);
+        var_s0 += fileRelease(0x110);
         var_s0 &= 0xFF;
         var_v1 = 4;
     } else {
-        var_s0 += func_80126E88(0x10F);
+        var_s0 += fileRelease(0x10F);
         var_s0 &= 0xFF;
         var_v1 = 3;
     }
@@ -1238,7 +1238,7 @@ typedef struct itemLoadModel_Struct {
 } itemLoadModel_Struct;
 
 s32 itemLoadModel(itemLoadModel_Struct arg0) {
-    if (func_80126A0C(0, (u16)itemGetModelKind(arg0.w0 & 0xFF), 0) == 0) {
+    if (fileLoadThrottled(0, (u16)itemGetModelKind(arg0.w0 & 0xFF), 0) == 0) {
         return 0;
     }
     return 1;
@@ -1249,9 +1249,9 @@ s32 itemLoadModel(itemLoadModel_Struct arg0) {
 extern s8 D_80181C28[];
 
 void itemMenuApplyLightDir(void) {
-    D_801BBBF0[0xF2F] = -D_80181C28[0x10];
-    D_801BBBF0[0xF30] = D_80181C28[0x11];
-    D_801BBBF0[0xF31] = D_80181C28[0x12];
+    gGameWork[0xF2F] = -D_80181C28[0x10];
+    gGameWork[0xF30] = D_80181C28[0x11];
+    gGameWork[0xF31] = D_80181C28[0x12];
 }
 
 
@@ -1359,7 +1359,7 @@ typedef struct itemHighlightCreate_Ret {
 
 extern itemHighlightCreate_Five gItemHighlightDesc;
 extern struct itemHighlightDestroy_Struct *D_801BED2C;
-extern itemHighlightCreate_Ret *func_8012C4D0(s32, itemHighlightCreate_Five, s32);
+extern itemHighlightCreate_Ret *objCreate(s32, itemHighlightCreate_Five, s32);
 extern s32 itemCreateModelById(void *, u8, f32, f32, f32, s32);
 
 extern s32 gobjCollectDobjs(void *);
@@ -1372,8 +1372,8 @@ void itemHighlightCreate(s32 arg0, struct itemMenuSpinPreview_Outer *arg1, u8 ar
     unk8 = arg1->unk30->unk8;
     unkC = arg1->unk30->unkC;
     if (arg1 != NULL) {
-        *(s16 *)(D_801BBBF0 + 0x168) = 2;
-        D_801BED2C = (struct itemHighlightDestroy_Struct *)func_8012C4D0(*(s32 *)(D_801BBBF0 + 0x3C), gItemHighlightDesc, 8);
+        *(s16 *)(gGameWork + 0x168) = 2;
+        D_801BED2C = (struct itemHighlightDestroy_Struct *)objCreate(*(s32 *)(gGameWork + 0x3C), gItemHighlightDesc, 8);
         ((itemHighlightCreate_Ret *)D_801BED2C)->unk90 = arg2;
         gItemPreviewHiDobj = itemCreateModelById(D_801BED2C, arg2, unk4, unk8, unkC, 2);
         gItemPreviewDobj = (s32)arg1;
@@ -1424,7 +1424,7 @@ extern s32 D_801492C8();
 
 void itemHighlightRelease(itemHighlightRelease_Struct *arg0, s32 arg1) {
     if (--arg0->unk3C == 0) {
-        func_80126E88(D_801492C8(arg0->unk90, arg0) & 0xFFFF);
+        fileRelease(D_801492C8(arg0->unk90, arg0) & 0xFFFF);
         gobjDestroy((s32)arg0);
     }
 }
@@ -1450,7 +1450,7 @@ struct pauseMenuInit_Struct {
 };
 
 extern s32 gameIsMode11();
-extern void func_801FBB30();
+extern void hudHpHide();
 extern s32 camera_create(u16);
 extern s32 dobjCreateFillRect(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
 extern s32 gobjCollectDobjs();
@@ -1463,12 +1463,12 @@ void pauseMenuInit(struct pauseMenuInit_Struct *arg0, s32 *arg1) {
     u8 sp47;
 
     sp47 = 0;
-    if (func_80126A0C((s32)arg0, 0x113, 0) != 0) {
+    if (fileLoadThrottled((s32)arg0, 0x113, 0) != 0) {
         D_801BCC25 = 3;
         if (gameIsMode11() == 0) {
-            func_801FBB30();
+            hudHpHide();
         }
-        func_80020744(3);
+        sndPlay2(3);
         camera_create(0x200);
         camera_create(0x10);
         camera_create(0x800);
@@ -1539,11 +1539,11 @@ void pauseMenuBuild(itemMenuSlotHasItem_Struct *arg0, pauseMenuUpdateHighlight_S
     }
     gPauseMenuLabels = arg1[buf[2]];
     dobjCreateSprite(arg0, (s8 *)buf, 4, 0x95, 0xA1, 0x10, 0x10, 0, 0, 0xFF, 0x20E, 5);
-    func_8001B204(2, 0x7D0, 0xA0, D_8018FAD8);
-    func_8001B204(0, 0x7D0, 0xD0, D_8018FAE8);
+    msgPrintf(2, 0x7D0, 0xA0, D_8018FAD8);
+    msgPrintf(0, 0x7D0, 0xD0, D_8018FAE8);
     {
-        extern s32 func_8001B204();
-        func_8001B204(1, 0x7D0, 0xD0, D_8018FB00, 1);
+        extern s32 msgPrintf();
+        msgPrintf(1, 0x7D0, 0xD0, D_8018FB00, 1);
     }
     arg0->unk94 = 1;
     pauseMenuUpdateHighlight((u8 *)arg0);
@@ -1603,14 +1603,14 @@ void pauseMenuSelect(pauseMenuSelect_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk94 != 0) {
         if (arg0->unkA2 ^ old) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         pauseMenuUpdateHighlight((u8 *)arg0);
     }
     f = in->unk4;
     if ((f & 0x8000) && arg0->unk94 != 0) {
         msgClearLinesFrom(2);
-        func_80020744(0x104);
+        sndPlay2(0x104);
         dobjListDestroy((s32)gPauseMenuFrames);
         if (arg0->unkA2 == 0) goto c0;
         if (arg0->unkA2 == 1) goto c1;
@@ -1703,7 +1703,7 @@ void itemMenuInit(itemMenuInit_Obj *arg0, pauseMenuUpdateHighlight_Struct **arg1
         dobjCreateSprite(arg0, &sp4F, 0x66, 0x4C, 0x1E, 8, 8, 0, 0, 0xFF, 0x209, 6);
         gobjSetLastDobjColors(arg0, 0x1A, 3);
         dobjCreateSprite(arg0, &sp4F, 0x26, 0x57, 0x1E, 0x10, 8, 0, 0, 0xFF, 0x21C, 7);
-        func_8001B204(2, 0x69, 0x19, D_8018FB1C);
+        msgPrintf(2, 0x69, 0x19, D_8018FB1C);
         dobjCreateFillRect(arg0, &sp4F, 0xA0, 0x8F, 0x84, 0x3D, 2, 0, 0, 0, 0x50);
         D_801BBD58 = 2;
         itemMenuApplyLightDir();
@@ -1720,7 +1720,7 @@ void itemMenuInit(itemMenuInit_Obj *arg0, pauseMenuUpdateHighlight_Struct **arg1
 #define D_801BBCCC D_801BBCCC__itemMenuMain
 #define D_801BCAE0 D_801BCAE0__itemMenuMain
 #define gPauseMenuFrames gPauseMenuFrames__itemMenuMain
-#define func_8001F75C func_8001F75C__itemMenuMain
+#define gobjClearPausable gobjClearPausable__itemMenuMain
 #define itemAddCount itemAddCount__itemMenuMain
 #define msgClearLines msgClearLines__itemMenuMain
 #define msgClearLinesFrom msgClearLinesFrom__itemMenuMain
@@ -1750,7 +1750,7 @@ void itemMenuInit(itemMenuInit_Obj *arg0, pauseMenuUpdateHighlight_Struct **arg1
 #define pauseMenuBuild pauseMenuBuild__itemMenuMain
 #define itemMenuUseStart itemMenuUseStart__itemMenuMain
 #define pauseMenuClose pauseMenuClose__itemMenuMain
-#define func_801FBB20 func_801FBB20__itemMenuMain
+#define hudHpShow hudHpShow__itemMenuMain
 #define battleItemSetEffective battleItemSetEffective__itemMenuMain
 #define battleCmdDimmerClose battleCmdDimmerClose__itemMenuMain
 #define itemUse itemUse__itemMenuMain
@@ -1831,7 +1831,7 @@ void itemMenuApplyLightDir(void);
 void pauseMenuBuild(itemMenuSlotHasItem_Struct *arg0, pauseMenuUpdateHighlight_Struct **arg1);
 void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1);
 void pauseMenuClose(s32 arg0, s32 arg1);
-extern void func_801FBB20();
+extern void hudHpShow();
 extern s32 battleCmdDimmerClose(void);
 
 #undef itemMenuMain
@@ -1867,7 +1867,7 @@ typedef struct itemMenuMain_Struct {
     u8 pad9C[8];
     itemMenuMain_StructInput *unkA4;
 } itemMenuMain_Struct;
-extern void func_8001F75C(void *);
+extern void gobjClearPausable(void *);
 extern void battleItemSetEffective(void *);
 extern s32 itemAddCount(u8, s8, u8);
 extern void itemUse(void *, u8);
@@ -1876,7 +1876,7 @@ extern u16 D_801BCAE0;
 #undef D_801BBCCC
 #undef D_801BCAE0
 #undef gPauseMenuFrames
-#undef func_8001F75C
+#undef gobjClearPausable
 #undef itemAddCount
 #undef msgClearLines
 #undef msgClearLinesFrom
@@ -1906,14 +1906,14 @@ extern u16 D_801BCAE0;
 #undef pauseMenuBuild
 #undef itemMenuUseStart
 #undef pauseMenuClose
-#undef func_801FBB20
+#undef hudHpShow
 #undef battleItemSetEffective
 #undef battleCmdDimmerClose
 #undef itemUse
 #define D_801BBCCC D_801BBCCC__itemMenuMain_982b32ae
 #define D_801BCAE0 D_801BCAE0__itemMenuMain_982b32ae
 #define gPauseMenuFrames gPauseMenuFrames__itemMenuMain_982b32ae
-#define func_8001F75C func_8001F75C__itemMenuMain_982b32ae
+#define gobjClearPausable gobjClearPausable__itemMenuMain_982b32ae
 #define itemAddCount itemAddCount__itemMenuMain_982b32ae
 #define msgClearLines msgClearLines__itemMenuMain_982b32ae
 #define msgClearLinesFrom msgClearLinesFrom__itemMenuMain_982b32ae
@@ -1949,7 +1949,7 @@ extern u16 D_801BCAE0;
 #define itemMenuMain_StructRecord itemMenuMain_StructRecord__itemMenuMain_982b32ae
 #define itemMenuUseStart itemMenuUseStart__itemMenuMain_982b32ae
 #define pauseMenuClose pauseMenuClose__itemMenuMain_982b32ae
-#define func_801FBB20 func_801FBB20__itemMenuMain_982b32ae
+#define hudHpShow hudHpShow__itemMenuMain_982b32ae
 #define battleItemSetEffective battleItemSetEffective__itemMenuMain_982b32ae
 #define battleCmdDimmerClose battleCmdDimmerClose__itemMenuMain_982b32ae
 #define itemUse itemUse__itemMenuMain_982b32ae
@@ -2039,7 +2039,7 @@ void itemMenuApplyLightDir(void);
 extern void pauseMenuBuild();
 void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1);
 extern void pauseMenuClose();
-extern void func_801FBB20();
+extern void hudHpShow();
 extern s32 battleCmdDimmerClose(void);
 
 
@@ -2077,7 +2077,7 @@ typedef struct itemMenuMain_Struct {
     u8 pad9C[8];
     itemMenuMain_StructInput *unkA4;
 } itemMenuMain_Struct;
-extern void func_8001F75C(void *);
+extern void gobjClearPausable(void *);
 extern void battleItemSetEffective(void *);
 extern s32 itemAddCount(u8, s8, u8);
 extern void itemUse(void *, u8);
@@ -2105,7 +2105,7 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
     itemMenuBlinkCursor();
     itemMenuSpinPreview((void *)arg0, 0x80);
     if (var_a2 || var_a3) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         arg0->unk95 += var_a2;
         arg0->unk96 += var_a3;
         itemMenuWrapCursor((void *)arg0);
@@ -2126,25 +2126,25 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
     temp_v0 = sp2C->unk4;
     if (temp_v0 & 0x4000) {
         msgClearLinesFrom(2);
-        if (func_80126944() == 0) {
+        if (battleIsActive() == 0) {
             dobjListDestroy((s32)gPauseMenuFrames);
             itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuBuild, 2, 0);
             return;
         }
-        if (func_80126944() == 1) {
+        if (battleIsActive() == 1) {
             battleCmdDimmerClose();
             itemMenuClear((s32)arg0);
-            func_801FBB20();
+            hudHpShow();
             itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuClose, 2, 0);
         }
     } else {
-        if ((temp_v0 & 0x1000) && (func_80126944() == 0)) {
+        if ((temp_v0 & 0x1000) && (battleIsActive() == 0)) {
             itemMenuClear((s32)arg0);
             itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuClose, 2, 1);
             return;
         }
         m = sp2C->unk4;
-        if (sp28 == D_801BBBF0 + 0x44C) sp23 = 0;
+        if (sp28 == gGameWork + 0x44C) sp23 = 0;
         else sp23 = 1;
         if (m & 0x8000) {
             s32 k;
@@ -2152,22 +2152,22 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
             k = sp23;
             p = (itemMenuMain_StructRecord *)&gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6];
             if ((arg0->unk92 & p->mask) && itemGetCount(p->kind, k) && itemMenuSlotHasItem((void *)arg0) && itemMenuCanUse((void *)arg0)) {
-                func_8001F75C(D_801BBCCC);
+                gobjClearPausable(D_801BBCCC);
                 sp28[0x2D9] = D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6];
                 battleItemSetEffective(sp28);
                 itemAddCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], -1, sp23);
-                if (func_80126944() == 0) {
+                if (battleIsActive() == 0) {
                     itemUse(D_801BBCCC, D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]);
-                } else if (func_80126944() == 1) {
+                } else if (battleIsActive() == 1) {
                     arg0->unkC->unkAB = 1;
                     arg0->unkC->unkAA = arg0->unk91;
-                    D_801BCAE0 = *(u16 *)(D_801BBBF0 + 0xEF0) & 0xFFEF;
+                    D_801BCAE0 = *(u16 *)(gGameWork + 0xEF0) & 0xFFEF;
                 }
                 msgClearLines(0x1C);
                 D_801BCC25 = 2;
-                func_801FBB20();
-                func_80020744(4);
-                func_80020744(0x104);
+                hudHpShow();
+                sndPlay2(4);
+                sndPlay2(0x104);
                 gobjSetMidProc(arg0, itemMenuUseStart);
             }
         }
@@ -2176,7 +2176,7 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
 #undef D_801BBCCC
 #undef D_801BCAE0
 #undef gPauseMenuFrames
-#undef func_8001F75C
+#undef gobjClearPausable
 #undef itemAddCount
 #undef msgClearLines
 #undef msgClearLinesFrom
@@ -2212,14 +2212,14 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
 #undef itemMenuMain_StructRecord
 #undef itemMenuUseStart
 #undef pauseMenuClose
-#undef func_801FBB20
+#undef hudHpShow
 #undef battleItemSetEffective
 #undef battleCmdDimmerClose
 #undef itemUse
 #define D_801BBCCC D_801BBCCC__itemMenuMain
 #define D_801BCAE0 D_801BCAE0__itemMenuMain
 #define gPauseMenuFrames gPauseMenuFrames__itemMenuMain
-#define func_8001F75C func_8001F75C__itemMenuMain
+#define gobjClearPausable gobjClearPausable__itemMenuMain
 #define itemAddCount itemAddCount__itemMenuMain
 #define msgClearLines msgClearLines__itemMenuMain
 #define msgClearLinesFrom msgClearLinesFrom__itemMenuMain
@@ -2249,14 +2249,14 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
 #define pauseMenuBuild pauseMenuBuild__itemMenuMain
 #define itemMenuUseStart itemMenuUseStart__itemMenuMain
 #define pauseMenuClose pauseMenuClose__itemMenuMain
-#define func_801FBB20 func_801FBB20__itemMenuMain
+#define hudHpShow hudHpShow__itemMenuMain
 #define battleItemSetEffective battleItemSetEffective__itemMenuMain
 #define battleCmdDimmerClose battleCmdDimmerClose__itemMenuMain
 #define itemUse itemUse__itemMenuMain
 #undef D_801BBCCC
 #undef D_801BCAE0
 #undef gPauseMenuFrames
-#undef func_8001F75C
+#undef gobjClearPausable
 #undef itemAddCount
 #undef msgClearLines
 #undef msgClearLinesFrom
@@ -2286,7 +2286,7 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
 #undef pauseMenuBuild
 #undef itemMenuUseStart
 #undef pauseMenuClose
-#undef func_801FBB20
+#undef hudHpShow
 #undef battleItemSetEffective
 #undef battleCmdDimmerClose
 #undef itemUse
@@ -2319,7 +2319,7 @@ void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1) {
         } while (node != NULL);
     }
     savedValue = value;
-    if (func_80126944() == 1 && itemIsInstantInBattle(savedValue) != 0) {
+    if (battleIsActive() == 1 && itemIsInstantInBattle(savedValue) != 0) {
         gobjDestroyDobjs((s32)arg0);
         itemMenuSetProcDelayed(arg0, itemMenuUseEnd, 2, 0);
         return;
@@ -2464,10 +2464,10 @@ void itemMenuUseFly(s32 arg0, s32 arg1) {
     sp54 = 160.0f;
     sp50 = 120.0f;
     sp30 = ((itemMenuCreatePreview_Struct *)arg0)->unk98;
-    mode = func_80126944();
+    mode = battleIsActive();
     if (mode == 0) {
         sp34 = gobjGetJointPos(D_801BBCCC, 3);
-    } else if (func_80126944() == 1) {
+    } else if (battleIsActive() == 1) {
         if (D_801BCC20 != 0) {
             if (itemTargetsOther(sp30[0x2D9]) != 0) {
                 sp34 = gobjGetJointPos(D_801BBCCC, 3);
@@ -2509,7 +2509,7 @@ void itemMenuUseFly(s32 arg0, s32 arg1) {
         if ((ft5 < 0.0f ? -ft5 : ft5) < 1.0f) {
             dobjListDestroy((s32)gPauseMenuFrames);
             D_801BCC25 = 1;
-            if (func_80126944() == 0) {
+            if (battleIsActive() == 0) {
                 joyResetRepeat(0);
             }
             itemMenuSetProcDelayed((itemMenuSetProcDelayed_Struct *)arg0, (s32)itemMenuUseEnd, 2, 1);
@@ -2587,24 +2587,24 @@ struct pauseMenuClose_Struct {
 };
 
 extern void gobjDestroy(s32);
-extern void func_8001F6FC(void);
-extern void func_801FBB20();
+extern void gobjPauseOff(void);
+extern void hudHpShow();
 
 void pauseMenuClose(s32 arg0, s32 arg1) {
     struct pauseMenuClose_Struct *dev;
 
     msgClearLines(0x1C);
-    dev = (struct pauseMenuClose_Struct *) D_801BBBF0;
+    dev = (struct pauseMenuClose_Struct *) gGameWork;
     dev->unk1035 = 0;
     dev->unkEF0 &= 0xFFEF;
-    if (func_80126944() == 0) {
+    if (battleIsActive() == 0) {
         joyResetRepeat(0);
     }
     D_801BBD58 = 0;
-    func_8001F6FC();
-    func_80020744(4);
+    gobjPauseOff();
+    sndPlay2(4);
     if (gameIsMode11() == 0) {
-        func_801FBB20();
+        hudHpShow();
     }
     gobjDestroy(arg0);
 }
@@ -2622,13 +2622,13 @@ typedef struct itemMenuUseEnd_Struct {
 extern s32 battleCmdDimmerClose(void);
 
 void itemMenuUseEnd(s32 arg0, s32 arg1) {
-    if (((itemMenuUseEnd_Struct *) D_801BBBF0)->unk1035 == 0) {
-        if (func_80126944() == 1) {
+    if (((itemMenuUseEnd_Struct *) gGameWork)->unk1035 == 0) {
+        if (battleIsActive() == 1) {
             battleCmdDimmerClose();
         }
-        ((itemMenuUseEnd_Struct *) D_801BBBF0)->unk168 = 0;
-        ((itemMenuUseEnd_Struct *) D_801BBBF0)->unkEF0 = ((itemMenuUseEnd_Struct *) D_801BBBF0)->unkEF0 & 0xFFEF;
-        func_8001F6FC();
+        ((itemMenuUseEnd_Struct *) gGameWork)->unk168 = 0;
+        ((itemMenuUseEnd_Struct *) gGameWork)->unkEF0 = ((itemMenuUseEnd_Struct *) gGameWork)->unkEF0 & 0xFFEF;
+        gobjPauseOff();
         gobjDestroy(arg0);
     }
 }

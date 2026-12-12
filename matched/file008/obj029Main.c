@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern u16 D_801BBC1C;
-extern void *func_8013B570(void *, u16, s32, s32, s32);
+extern void *modelCreate(void *, u16, s32, s32, s32);
 
 void obj029Main(u8 *arg0, s32 arg1) {
     s32 var_v0;
@@ -16,5 +16,5 @@ void obj029Main(u8 *arg0, s32 arg1) {
     } else {
         var_v0 = 3;
     }
-    func_8013B570(arg0, *(u16 *)(arg0 + 0x36), 2, var_v0 & 0xFF, 0);
+    modelCreate(arg0, *(u16 *)(arg0 + 0x36), 2, var_v0 & 0xFF, 0);
 }

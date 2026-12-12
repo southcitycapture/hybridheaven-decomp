@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, s32);
-extern void func_8001B204();
+extern void msgPrintf();
 void battleResultAddSprite(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7);
 typedef struct battleStatResultNext_Struct {
     u8 pad0[0xA9];
@@ -48,7 +48,7 @@ void battleStatResultShowRow(battleStatResultShowRow_Struct *arg0, s32 arg1) {
         sp52 = battleGetStatLevelShown(arg0->unkA9);
         arg1 = battleGetStatValue(arg0->unkA9);
         w = arg0->unkA9;
-        func_8001B204(w, 0x75, (s16)(w * 14 + 0x64), D_8038CAE0, 1, 2, sp52, 0, 0, sp58[w], 1, 2, arg1);
+        msgPrintf(w, 0x75, (s16)(w * 14 + 0x64), D_8038CAE0, 1, 2, sp52, 0, 0, sp58[w], 1, 2, arg1);
         p = D_80005670(arg0, D_80389B64);
         p->unkA9 = arg0->unkA9 + 3;
         p->unkB0 = 2;
@@ -57,7 +57,7 @@ void battleStatResultShowRow(battleStatResultShowRow_Struct *arg0, s32 arg1) {
         sp52 = battleGetStatLevelShown(arg0->unkA9);
         arg1 = battleGetStatValue(arg0->unkA9);
         w = arg0->unkA9;
-        func_8001B204(w, 0x75, (s16)(w * 14 + 0x64), D_8038CB00, 1, 0, sp52, 0, arg1);
+        msgPrintf(w, 0x75, (s16)(w * 14 + 0x64), D_8038CB00, 1, 0, sp52, 0, arg1);
     }
     arg0->unkB0 = 0xA;
     gobjSetMidProc(arg0, battleStatResultNext);

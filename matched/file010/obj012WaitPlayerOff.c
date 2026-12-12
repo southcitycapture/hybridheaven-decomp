@@ -5,8 +5,8 @@ struct obj012WaitPlayerOff_B { u8 pad0[0x30]; struct obj012WaitPlayerOff_S *u30;
 struct obj012WaitPlayerOff_O { u8 pad0[0x24]; struct obj012WaitPlayerOff_B *u24; u8 pad28[0x10]; struct obj012WaitPlayerOff_A *u38; u8 pad3C_[0x64]; f32 unkA0; f32 unkA4; };
 struct obj012WaitPlayerOff_G { u8 pad0[0x24]; s32 u24; u8 u28; u8 pad29[0xB7]; struct { u8 pad[0x2C]; struct obj012WaitPlayerOff_S *u2C; } *uE0; };
 struct liftMoveAttached_Base;
-extern struct liftMoveAttached_Base D_801BBBF0;
-#define G ((struct obj012WaitPlayerOff_G *)&D_801BBBF0)
+extern struct liftMoveAttached_Base gGameWork;
+#define G ((struct obj012WaitPlayerOff_G *)&gGameWork)
 extern u8 obj012Main[];
 extern void gobjSetMidProc(s32, void *);
 void obj012WaitPlayerOff(struct obj012WaitPlayerOff_O *arg0, s32 arg1) {

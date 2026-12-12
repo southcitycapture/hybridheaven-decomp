@@ -18,7 +18,7 @@ struct obj019Part1Rise_Self {
 };
 
 extern void obj019Part0Rise();
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
 void obj019Part1Rise(struct obj019Part1Rise_Self *arg0, struct obj019Part1Rise_Struct0 *arg1) {
@@ -28,7 +28,7 @@ void obj019Part1Rise(struct obj019Part1Rise_Self *arg0, struct obj019Part1Rise_S
     p->unk8 = (f32)((f64)p->unk8 + 0.5);
     if (arg0->unk90--) {
     } else {
-        func_80020744(0x1C0);
+        sndPlay2(0x1C0);
         arg0->unk90 = 0x64;
         arg1->unk0->unk30->unk8 = 1.0f;
         gobjSetMidProc(arg0, obj019Part0Rise);

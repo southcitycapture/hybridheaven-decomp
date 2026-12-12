@@ -1,20 +1,20 @@
 #include "context.h"
 extern f32 func_8002FC20(f32, f32);
-typedef struct func_8012AE54_StructVec {
+typedef struct objIsFartherXZ_StructVec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
-} func_8012AE54_StructVec;
-typedef struct func_8012AE54_StructObj {
+} objIsFartherXZ_StructVec;
+typedef struct objIsFartherXZ_StructObj {
     u8 pad0[0x2C];
-    func_8012AE54_StructVec *unk2C;
-    func_8012AE54_StructVec *unk30;
-} func_8012AE54_StructObj;
+    objIsFartherXZ_StructVec *unk2C;
+    objIsFartherXZ_StructVec *unk30;
+} objIsFartherXZ_StructObj;
 
 typedef struct objSetVelToPointXZ_StructArg {
     u8 pad0[0x24];
-    func_8012AE54_StructObj *unk24;
+    objIsFartherXZ_StructObj *unk24;
     u8 pad1[0x18];
     f32 unk40;
     u8 pad2[4];

@@ -2,12 +2,12 @@
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 extern void gobjSetMidProc(void *arg0, s32 arg1);
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
-void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+} efSpawn_StructA;
+void *efSpawnColorFade(efSpawn_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -30,7 +30,7 @@ typedef struct efKind04Main_Slot {
 } efKind04Main_Slot;
 typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
-    func_801CE1C8_StructA *unkC;
+    efSpawn_StructA *unkC;
     u8 pad10[0x3C];
     u16 unk4C;
     u16 unk4E;
@@ -77,7 +77,7 @@ void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1) {
                 D_801CD728(arg0, o, s);
                 o->unk18 = o->unk1C = o->unk20 = arg0->unk60 * s;
                 if (t == arg0->unk90) {
-                    func_801CE330((func_801CE1C8_StructA *)arg0, 6, arg0->unk6C, o->unk8, arg0->unk74, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 8, 0x18, fs2, 9);
+                    efSpawnColorFade((efSpawn_StructA *)arg0, 6, arg0->unk6C, o->unk8, arg0->unk74, arg0->unk78, arg0->unk79, arg0->unk7A, 0x80, arg0->unk78, arg0->unk79, arg0->unk7A, 0, 8, 0x18, fs2, 9);
                 }
             }
         } while (++i < arg0->unk94);

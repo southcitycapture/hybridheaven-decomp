@@ -32,12 +32,12 @@ extern f32 D_8021B030;
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
-extern s32 func_801FA2E0();
+extern s32 encounterBannerShow();
 extern s32 randInt(s32);
 extern void obj022ContactCamMove();
 
 #define VEC ((obj022VecDiff_Struct *)&D_8021B028)
-#define GLOBAL ((obj022ContactCamLook_StructGlobal *)&D_801BBBF0)
+#define GLOBAL ((obj022ContactCamLook_StructGlobal *)&gGameWork)
 #define PLAYER ((obj022ContactCamLook_StructMid *)D_801BBCD0)
 
 void obj022ContactCamLook(obj022ContactCamLook_StructArg *arg0, s32 arg1) {
@@ -54,7 +54,7 @@ void obj022ContactCamLook(obj022ContactCamLook_StructArg *arg0, s32 arg1) {
         if (flag != 0) {
             encounterBannerShowKind(flag);
         } else {
-            func_801FA2E0(flag);
+            encounterBannerShow(flag);
         }
         obj022VecDiff(VEC, PLAYER->pos->x, PLAYER->pos->y, PLAYER->pos->z, arg0->mid->pos->x, arg0->mid->pos->y, arg0->mid->pos->z);
         plVecSetLength(&D_8021B028, 8.0f);
@@ -64,7 +64,7 @@ void obj022ContactCamLook(obj022ContactCamLook_StructArg *arg0, s32 arg1) {
         VEC->unk0 += GLOBAL->obj->pos->x;
         VEC->unk4 += GLOBAL->obj->pos->y + 5.0;
         VEC->unk8 += GLOBAL->obj->pos->z;
-        if (func_8010843C(GLOBAL->other->pos->a, GLOBAL->other->pos->b, GLOBAL->other->pos->c, VEC->unk0, VEC->unk4, VEC->unk8)) {
+        if (colLineTest(GLOBAL->other->pos->a, GLOBAL->other->pos->b, GLOBAL->other->pos->c, VEC->unk0, VEC->unk4, VEC->unk8)) {
             dir = -dir;
             mathRotVecEuler(0, dir * 0x71C, 0, &sp58.unk0, &sp58.unk4, &sp58.unk8);
             VEC->unk0 = sp58.unk0 += PLAYER->pos->x;

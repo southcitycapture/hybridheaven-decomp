@@ -10,7 +10,7 @@ typedef struct battleComboFindMatch_Struct {
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
 extern u8 gTechTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 #define DPRINT(args) ((void)(args))
 typedef struct battleComboCanUse_Struct {
@@ -60,14 +60,14 @@ c5:
         if (1) goto done;
     } else {
         owner = (u8 *)arg0 - 0x44C;
-        if (owner == D_801BBBF0) {
+        if (owner == gGameWork) {
             k = arg1 * 7;
             count = ((u8 *)gCustomCombosP1)[k - 14];
         } else {
             k = arg1 * 7;
             count = ((u8 *)gCustomCombosP2)[k - 14];
         }
-        if (owner == D_801BBBF0) {
+        if (owner == gGameWork) {
             ptr = k - 13 + (u8 *)gCustomCombosP1;
             if (1) goto done;
         } else {

@@ -1,8 +1,8 @@
 #include "common.h"
 
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 #define M(o) (((f32 *)arg0)[(o) / 4])
 
@@ -10,12 +10,12 @@ void mathMtxFFromPosRotScale(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s
     f32 sx, cx, sy, cy, sz, cz;
     f32 t2;
 
-    sx = func_8001EAD0(arg4);
-    cx = func_8001EB64(arg4);
-    sy = func_8001EAD0(arg5);
-    cy = func_8001EB64(arg5);
-    sz = func_8001EAD0(arg6);
-    cz = func_8001EB64(arg6);
+    sx = mathSinTbl13(arg4);
+    cx = mathCosTbl13(arg4);
+    sy = mathSinTbl13(arg5);
+    cy = mathCosTbl13(arg5);
+    sz = mathSinTbl13(arg6);
+    cz = mathCosTbl13(arg6);
     M(0x0) = cy * cz;
     M(0x4) = cy * sz;
     M(0x8) = -sy;
@@ -193,7 +193,7 @@ void mathMtxLToF(s32 arg0, void *arg1) {
     }
 }
 
-s32 func_8001EF38(f32, f32);
+s32 mathAtan2Tbl13(f32, f32);
 extern void *D_80089460;
 
 struct dobjBillboardFaceCamera_StructA {
@@ -265,9 +265,9 @@ void dobjBillboardFaceCamera(struct dobjBillboardFaceCamera_StructB *arg0)
     }
     sp24 = ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk3C - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk30;
     sp20 = ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk44 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk38;
-    angle = func_8001EF38(sp24, sp20);
+    angle = mathAtan2Tbl13(sp24, sp20);
     sp1C->unk12 = (angle + 0x1000) & 0x1FFF;
-    sp1C->unk10 = func_8001EF38(((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk40 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk34, func_8002FC20((sp24 * sp24) + (sp20 * sp20), sp20));
+    sp1C->unk10 = mathAtan2Tbl13(((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk40 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk34, func_8002FC20((sp24 * sp24) + (sp20 * sp20), sp20));
 }
 #undef dobjBillboardFaceCamera_StructA
 #undef dobjBillboardFaceCamera_StructB
@@ -317,13 +317,13 @@ void dobjBillboardYaw(dobjBillboardYaw_Struct *arg0)
   }
   temp_v0_2 = ((dobjBillboardYaw_StructB *) D_80089460)->unk2C;
   sp1C = var_v1;
-  ((dobjBillboardYaw_Struct *) sp1C)->unk12 = (s16) ((((short) func_8001EF38(temp_v0_2->unk3C - temp_v0_2->unk30, temp_v0_2->unk44 - temp_v0_2->unk38)) + 0x1000) & 0x1FFF);
+  ((dobjBillboardYaw_Struct *) sp1C)->unk12 = (s16) ((((short) mathAtan2Tbl13(temp_v0_2->unk3C - temp_v0_2->unk30, temp_v0_2->unk44 - temp_v0_2->unk38)) + 0x1000) & 0x1FFF);
   ((dobjBillboardYaw_Struct *) sp1C)->unk10 = 0;
 }
 
-#define func_8000C3B0 func_8000C3B0__dobjModelInit
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__dobjModelInit
 
-extern void *func_8000C3B0();
+extern void *dobjFlagsToDisplayList();
 
 struct dobjModelInit_C {
     s32 a, b, c;
@@ -399,24 +399,24 @@ struct dobjModelInit_B {
     struct dobjModelInit_E unk3C;
 };
 
-#undef func_8000C3B0
+#undef dobjFlagsToDisplayList
 #define dobjModelInit_A dobjModelInit_A__dobjModelInit_1c8117d5
 #define dobjModelInit_B dobjModelInit_B__dobjModelInit_1c8117d5
 #define dobjModelInit_C dobjModelInit_C__dobjModelInit_1c8117d5
 #define dobjModelInit_D dobjModelInit_D__dobjModelInit_1c8117d5
 #define dobjModelInit_E dobjModelInit_E__dobjModelInit_1c8117d5
-#define func_8000C3B0 func_8000C3B0__dobjModelInit_1c8117d5
-#define func_8000C3B0_Struct func_8000C3B0_Struct__dobjModelInit_1c8117d5
-#define func_8000C3B0_Sub func_8000C3B0_Sub__dobjModelInit_1c8117d5
-extern void *func_8000C3B0();
-struct func_8000C3B0_Sub {
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__dobjModelInit_1c8117d5
+#define dobjFlagsToDisplayList_Struct dobjFlagsToDisplayList_Struct__dobjModelInit_1c8117d5
+#define dobjFlagsToDisplayList_Sub dobjFlagsToDisplayList_Sub__dobjModelInit_1c8117d5
+extern void *dobjFlagsToDisplayList();
+struct dobjFlagsToDisplayList_Sub {
     u8 pad[0x24];
     u32 unk24;
 };
-struct func_8000C3B0_Struct {
+struct dobjFlagsToDisplayList_Struct {
     u8 pad[0x2C];
-    struct func_8000C3B0_Sub *unk2C;
-    struct func_8000C3B0_Sub *unk30;
+    struct dobjFlagsToDisplayList_Sub *unk2C;
+    struct dobjFlagsToDisplayList_Sub *unk30;
 };
 
 
@@ -461,7 +461,7 @@ void dobjModelInit(struct dobjModelInit_A *arg0, struct dobjModelInit_B *arg1) {
     v->unk24 = arg1->unk14;
     v->unk0 = arg1->unk18;
     v->unk28 = arg1->unk1C;
-    v->unk30 = func_8000C3B0((struct func_8000C3B0_Struct *)arg0);
+    v->unk30 = dobjFlagsToDisplayList((struct dobjFlagsToDisplayList_Struct *)arg0);
     v->unk34 = 0;
     v->unk3A = 0;
     v->unk2C = arg1->unk20;
@@ -503,13 +503,13 @@ void dobjModelInit(struct dobjModelInit_A *arg0, struct dobjModelInit_B *arg1) {
 #undef dobjModelInit_C
 #undef dobjModelInit_D
 #undef dobjModelInit_E
-#undef func_8000C3B0
-#undef func_8000C3B0_Struct
-#undef func_8000C3B0_Sub
-#define func_8000C3B0 func_8000C3B0__dobjModelInit
-#undef func_8000C3B0
+#undef dobjFlagsToDisplayList
+#undef dobjFlagsToDisplayList_Struct
+#undef dobjFlagsToDisplayList_Sub
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__dobjModelInit
+#undef dobjFlagsToDisplayList
 
-#define func_8000C3B0 func_8000C3B0__dobjModelSmallInit
+#define dobjFlagsToDisplayList dobjFlagsToDisplayList__dobjModelSmallInit
 
 struct dobjModelSmallInit_A {
     u8 pad0[0x22];
@@ -564,7 +564,7 @@ struct dobjModelSmallInit_C {
     f32 unk34;
     f32 unk38;
 };
-extern void *func_8000C3B0();
+extern void *dobjFlagsToDisplayList();
 
 void dobjModelSmallInit(struct dobjModelSmallInit_A *arg0, struct dobjModelSmallInit_C *arg1)
 {
@@ -583,7 +583,7 @@ void dobjModelSmallInit(struct dobjModelSmallInit_A *arg0, struct dobjModelSmall
   v->unk0 = arg1->unk18;
   v->unk2C = arg1->unk20;
   v->unk28 = arg1->unk1C;
-  v->unk30 = func_8000C3B0();
+  v->unk30 = dobjFlagsToDisplayList();
   v->unk34 = 0;
   v->unk3A = 0;
   if (arg1->unk34 != z)
@@ -615,7 +615,7 @@ void dobjModelSmallInit(struct dobjModelSmallInit_A *arg0, struct dobjModelSmall
   v->unk4A = 0;
   v->unk4B = 0xFF;
 }
-#undef func_8000C3B0
+#undef dobjFlagsToDisplayList
 
 
 extern s32 heapMalloc(u32);
@@ -999,18 +999,18 @@ extern u8 D_8017B330[];
 extern u8 D_8017B388[];
 extern u8 D_8017B4A0[];
 
-struct func_8000C3B0_Sub {
+struct dobjFlagsToDisplayList_Sub {
     u8 pad[0x24];
     u32 unk24;
 };
-struct func_8000C3B0_Struct {
+struct dobjFlagsToDisplayList_Struct {
     u8 pad[0x2C];
-    struct func_8000C3B0_Sub *unk2C;
-    struct func_8000C3B0_Sub *unk30;
+    struct dobjFlagsToDisplayList_Sub *unk2C;
+    struct dobjFlagsToDisplayList_Sub *unk30;
 };
 
-void *func_8000C3B0(struct func_8000C3B0_Struct *arg0) {
-    struct func_8000C3B0_Sub *s;
+void *dobjFlagsToDisplayList(struct dobjFlagsToDisplayList_Struct *arg0) {
+    struct dobjFlagsToDisplayList_Sub *s;
     u32 f;
 
     if (arg0->unk2C != NULL) {

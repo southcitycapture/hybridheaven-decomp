@@ -18,29 +18,29 @@ void obj035BlendMotion13(struct obj035BlendMotion13_StructObj *arg0, s32 arg1)
 {
   struct obj035Motion3_Child *sp2C;
   u16 new_var;
- sp2C = arg0->unk5C; if (func_8012CE9C(arg1, sp2C, *((struct obj035Think_Table *) (&D_802484C4)), 10) == 0) {
-    func_80010550(arg1, sp2C);
+ sp2C = arg0->unk5C; if (objMotionStep(arg1, sp2C, *((struct obj035Think_Table *) (&D_802484C4)), 10) == 0) {
+    motionPlay(arg1, sp2C);
     new_var = (*arg0).unkA2--;
     if (new_var == 0)
     {
       arg0->unkA2++;
       if ((arg0->unk38->unk10 >> 24) != 3)
       {
-        if (func_8012A564(arg0, 180.0f) != 0)
+        if (objPlayerWithinXZ(arg0, 180.0f) != 0)
         {
           return;
         }
       }
       else
-        if (func_8012A564(arg0, 100.0f) != 0)
+        if (objPlayerWithinXZ(arg0, 100.0f) != 0)
       {
         return;
       }
-      if (0, func_801268F4(0) != 0)
+      if (0, camRequestOperation1(0) != 0)
       {
         sp2C += 0;
         sp2C->unk78 = 1;
-        func_801FBB30();
+        hudHpHide();
         gobjSetMidProc(arg0, obj035CamLine43B);
       }
     }

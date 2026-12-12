@@ -14,14 +14,14 @@ typedef struct playerResumeEnd_Table {
 extern playerResumeEnd_Table D_80216B90;
 extern playerResumeEnd_Table D_80216B9C;
 extern playerResumeEnd_Table D_80216BA8;
-extern void func_800111E0(s32, void *);
+extern void motionSetLoop(s32, void *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveWalk_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -37,7 +37,7 @@ extern u8 D_8021AFC2;
 extern playerResumeEnd_Table D_80216BE4;
 extern s32 randInt(s32);
 extern void D_80011198(s32, void *);
-extern s32 func_80011140__playerMoveIdle(s32, void *, playerResumeEnd_Table, s32);
+extern s32 motionBlendToAll__playerMoveIdle(s32, void *, playerResumeEnd_Table, s32);
 
 typedef struct playerMoveIdle_StructState {
     s32 id;
@@ -48,7 +48,7 @@ typedef struct playerMoveIdle_StructState {
 
 #define ARG2 (*arg2Ref)
 #define STATE ((playerMoveIdle_StructState *)((u8 *)ARG2 + 0x1C))
-#define PLAY() func_8013A28C(arg1, *(playerMoveJog_Sub *)state)
+#define PLAY() humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)state)
 #define MOVE(table, time) D_80011140(arg1, ARG2, *(playerMoveWalk_Table *)&(table), time)
 #define FLAGS actor->unk2C
 #define X actor->unk40
@@ -92,11 +92,11 @@ u16 arg3;
             X = 0.0f;
             Z = 0.0f;
         } else if (D_8021AFC2 != 0) {
-            if (func_80011140__playerMoveIdle(arg1, ARG2, D_80216BE4, 10)) {
+            if (motionBlendToAll__playerMoveIdle(arg1, ARG2, D_80216BE4, 10)) {
                 D_8021AFC2 = 0;
             }
         } else {
-            func_800111E0(arg1, &state->flags);
+            motionSetLoop(arg1, &state->flags);
             FLAGS |= 0x80;
             X = 0.0f;
             Z = 0.0f;

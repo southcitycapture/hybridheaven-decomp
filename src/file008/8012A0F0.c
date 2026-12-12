@@ -69,12 +69,12 @@ fxSpawn_StructObj *fxSpawn(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u32
 #undef objCreateSdata
 #undef objSetScale
 
-#define D_801BBCD0 D_801BBCD0__func_8012A564
-#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A564
-#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A564
-#define func_8012AE54_StructArg func_8012AE54_StructArg__func_8012A564
-#define func_8012AE54_StructObj func_8012AE54_StructObj__func_8012A564
-#define func_8012AE54_StructVec func_8012AE54_StructVec__func_8012A564
+#define D_801BBCD0 D_801BBCD0__objPlayerWithinXZ
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__objPlayerWithinXZ
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__objPlayerWithinXZ
+#define objIsFartherXZ_StructArg objIsFartherXZ_StructArg__objPlayerWithinXZ
+#define objIsFartherXZ_StructObj objIsFartherXZ_StructObj__objPlayerWithinXZ
+#define objIsFartherXZ_StructVec objIsFartherXZ_StructVec__objPlayerWithinXZ
 struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
@@ -86,35 +86,35 @@ struct objAngleToPlayer_Obj {
     struct objAngleToPlayer_Vec *vec;
 };
 extern struct objAngleToPlayer_Obj *D_801BBCD0;
-typedef struct func_8012AE54_StructVec {
+typedef struct objIsFartherXZ_StructVec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
-} func_8012AE54_StructVec;
-typedef struct func_8012AE54_StructObj {
+} objIsFartherXZ_StructVec;
+typedef struct objIsFartherXZ_StructObj {
     u8 pad0[0x2C];
-    func_8012AE54_StructVec *unk2C;
-    func_8012AE54_StructVec *unk30;
-} func_8012AE54_StructObj;
-typedef struct func_8012AE54_StructArg {
+    objIsFartherXZ_StructVec *unk2C;
+    objIsFartherXZ_StructVec *unk30;
+} objIsFartherXZ_StructObj;
+typedef struct objIsFartherXZ_StructArg {
     u8 pad0[0x24];
-    func_8012AE54_StructObj *unk24;
-} func_8012AE54_StructArg;
+    objIsFartherXZ_StructObj *unk24;
+} objIsFartherXZ_StructArg;
 
 
 #undef D_801BBCD0
 #undef objAngleToPlayer_Obj
 #undef objAngleToPlayer_Vec
-#undef func_8012AE54_StructArg
-#undef func_8012AE54_StructObj
-#undef func_8012AE54_StructVec
-#define D_801BBCD0 D_801BBCD0__func_8012A564_3d4a9eb5
-#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A564_3d4a9eb5
-#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A564_3d4a9eb5
-#define func_8012AE54_StructArg func_8012AE54_StructArg__func_8012A564_3d4a9eb5
-#define func_8012AE54_StructObj func_8012AE54_StructObj__func_8012A564_3d4a9eb5
-#define func_8012AE54_StructVec func_8012AE54_StructVec__func_8012A564_3d4a9eb5
+#undef objIsFartherXZ_StructArg
+#undef objIsFartherXZ_StructObj
+#undef objIsFartherXZ_StructVec
+#define D_801BBCD0 D_801BBCD0__objPlayerWithinXZ_3d4a9eb5
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__objPlayerWithinXZ_3d4a9eb5
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__objPlayerWithinXZ_3d4a9eb5
+#define objIsFartherXZ_StructArg objIsFartherXZ_StructArg__objPlayerWithinXZ_3d4a9eb5
+#define objIsFartherXZ_StructObj objIsFartherXZ_StructObj__objPlayerWithinXZ_3d4a9eb5
+#define objIsFartherXZ_StructVec objIsFartherXZ_StructVec__objPlayerWithinXZ_3d4a9eb5
 struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
@@ -126,26 +126,26 @@ struct objAngleToPlayer_Obj {
     struct objAngleToPlayer_Vec *vec;
 };
 extern struct objAngleToPlayer_Obj *D_801BBCD0;
-typedef struct func_8012AE54_StructVec {
+typedef struct objIsFartherXZ_StructVec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
-} func_8012AE54_StructVec;
-typedef struct func_8012AE54_StructObj {
+} objIsFartherXZ_StructVec;
+typedef struct objIsFartherXZ_StructObj {
     u8 pad0[0x2C];
-    func_8012AE54_StructVec *unk2C;
-    func_8012AE54_StructVec *unk30;
-} func_8012AE54_StructObj;
-typedef struct func_8012AE54_StructArg {
+    objIsFartherXZ_StructVec *unk2C;
+    objIsFartherXZ_StructVec *unk30;
+} objIsFartherXZ_StructObj;
+typedef struct objIsFartherXZ_StructArg {
     u8 pad0[0x24];
-    func_8012AE54_StructObj *unk24;
-} func_8012AE54_StructArg;
+    objIsFartherXZ_StructObj *unk24;
+} objIsFartherXZ_StructArg;
 
 
-s32 func_8012A564(func_8012AE54_StructArg *arg0, f32 arg1) {
-    func_8012AE54_StructObj *obj;
-    func_8012AE54_StructVec *v;
+s32 objPlayerWithinXZ(objIsFartherXZ_StructArg *arg0, f32 arg1) {
+    objIsFartherXZ_StructObj *obj;
+    objIsFartherXZ_StructVec *v;
     f32 d;
 
     obj = arg0->unk24;
@@ -171,25 +171,25 @@ s32 func_8012A564(func_8012AE54_StructArg *arg0, f32 arg1) {
 #undef D_801BBCD0
 #undef objAngleToPlayer_Obj
 #undef objAngleToPlayer_Vec
-#undef func_8012AE54_StructArg
-#undef func_8012AE54_StructObj
-#undef func_8012AE54_StructVec
-#define D_801BBCD0 D_801BBCD0__func_8012A564
-#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A564
-#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A564
-#define func_8012AE54_StructArg func_8012AE54_StructArg__func_8012A564
-#define func_8012AE54_StructObj func_8012AE54_StructObj__func_8012A564
-#define func_8012AE54_StructVec func_8012AE54_StructVec__func_8012A564
+#undef objIsFartherXZ_StructArg
+#undef objIsFartherXZ_StructObj
+#undef objIsFartherXZ_StructVec
+#define D_801BBCD0 D_801BBCD0__objPlayerWithinXZ
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__objPlayerWithinXZ
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__objPlayerWithinXZ
+#define objIsFartherXZ_StructArg objIsFartherXZ_StructArg__objPlayerWithinXZ
+#define objIsFartherXZ_StructObj objIsFartherXZ_StructObj__objPlayerWithinXZ
+#define objIsFartherXZ_StructVec objIsFartherXZ_StructVec__objPlayerWithinXZ
 #undef D_801BBCD0
 #undef objAngleToPlayer_Obj
 #undef objAngleToPlayer_Vec
-#undef func_8012AE54_StructArg
-#undef func_8012AE54_StructObj
-#undef func_8012AE54_StructVec
+#undef objIsFartherXZ_StructArg
+#undef objIsFartherXZ_StructObj
+#undef objIsFartherXZ_StructVec
 
-#define D_801BBCD0 D_801BBCD0__func_8012A630
-#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A630
-#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A630
+#define D_801BBCD0 D_801BBCD0__objIsPlayerNear
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__objIsPlayerNear
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__objIsPlayerNear
 struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
@@ -201,35 +201,35 @@ struct objAngleToPlayer_Obj {
     struct objAngleToPlayer_Vec *vec;
 };
 
-typedef struct func_8012A630_StructVec {
+typedef struct objIsPlayerNear_StructVec {
     u8 pad[4];
     f32 x, y, z;
-} func_8012A630_StructVec;
+} objIsPlayerNear_StructVec;
 
-typedef struct func_8012A630_StructObj {
+typedef struct objIsPlayerNear_StructObj {
     u8 pad[0x2C];
-    func_8012A630_StructVec *a, *b;
-} func_8012A630_StructObj;
+    objIsPlayerNear_StructVec *a, *b;
+} objIsPlayerNear_StructObj;
 
-typedef struct func_8012A630_StructArg {
+typedef struct objIsPlayerNear_StructArg {
     u8 pad[0x24];
-    func_8012A630_StructObj *obj;
-} func_8012A630_StructArg;
+    objIsPlayerNear_StructObj *obj;
+} objIsPlayerNear_StructArg;
 
 extern struct objAngleToPlayer_Obj *D_801BBCD0;
 
-s32 func_8012A630(arg0, arg1)
-    func_8012A630_StructArg *arg0;
+s32 objIsPlayerNear(arg0, arg1)
+    objIsPlayerNear_StructArg *arg0;
     s32 arg1;
 {
     f32 d;
-    func_8012A630_StructObj *obj;
-    func_8012A630_StructVec *a, *b;
+    objIsPlayerNear_StructObj *obj;
+    objIsPlayerNear_StructVec *a, *b;
 
     obj = arg0->obj;
     a = obj->a;
     if (a != NULL) {
-        b = ((func_8012A630_StructObj *)D_801BBCD0)->a;
+        b = ((objIsPlayerNear_StructObj *)D_801BBCD0)->a;
         d = (a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y) + (a->z - b->z) * (a->z - b->z);
         if (d < *(f32 *)&arg1 * *(f32 *)&arg1) {
             return 1;
@@ -237,7 +237,7 @@ s32 func_8012A630(arg0, arg1)
         return 0;
     }
     a = obj->b;
-    b = ((func_8012A630_StructObj *)D_801BBCD0)->a;
+    b = ((objIsPlayerNear_StructObj *)D_801BBCD0)->a;
     d = (a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y) + (a->z - b->z) * (a->z - b->z);
     if (d < *(f32 *)&arg1 * *(f32 *)&arg1) {
         return 1;
@@ -267,7 +267,7 @@ struct objAngleToPlayer_Arg {
 };
 
 extern struct objAngleToPlayer_Obj *D_801BBCD0;
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 
 void objAngleToPlayer(struct objAngleToPlayer_Arg *arg0) {
     struct objAngleToPlayer_Vec *a;
@@ -275,7 +275,7 @@ void objAngleToPlayer(struct objAngleToPlayer_Arg *arg0) {
 
     a = D_801BBCD0->vec;
     b = arg0->obj->vec;
-    func_8001EF38(a->x - b->x, a->y - b->y);
+    mathAtan2Tbl13(a->x - b->x, a->y - b->y);
 }
 
 
@@ -320,58 +320,58 @@ s32 objTurnToAngle(objTurnToAngle_Arg *arg0, s16 arg1, s16 arg2) {
     return 0;
 }
 
-#define B_8001EF38 B_8001EF38__func_8012A7F4
+#define B_8001EF38 B_8001EF38__objTurnToPoint
 extern s32 B_8001EF38(f32, f32);
 
 
-typedef struct func_8012A7F4_StructVec {
+typedef struct objTurnToPoint_StructVec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
     u8 pad2[2];
     s16 angle;
-} func_8012A7F4_StructVec;
+} objTurnToPoint_StructVec;
 
-typedef struct func_8012A7F4_StructObj {
+typedef struct objTurnToPoint_StructObj {
     u8 pad0[0x2C];
-    func_8012A7F4_StructVec *unk2C;
-    func_8012A7F4_StructVec *unk30;
-} func_8012A7F4_StructObj;
+    objTurnToPoint_StructVec *unk2C;
+    objTurnToPoint_StructVec *unk30;
+} objTurnToPoint_StructObj;
 
-typedef struct func_8012A7F4_StructArg {
+typedef struct objTurnToPoint_StructArg {
     u8 pad0[0x24];
-    func_8012A7F4_StructObj *unk24;
-} func_8012A7F4_StructArg;
+    objTurnToPoint_StructObj *unk24;
+} objTurnToPoint_StructArg;
 
-#define func_8001EF38 func_8001EF38__func_8012A7F4_9662f657
-#define func_8012A7F4_StructArg func_8012A7F4_StructArg__func_8012A7F4_9662f657
-#define func_8012A7F4_StructObj func_8012A7F4_StructObj__func_8012A7F4_9662f657
-#define func_8012A7F4_StructVec func_8012A7F4_StructVec__func_8012A7F4_9662f657
+#define mathAtan2Tbl13 mathAtan2Tbl13__objTurnToPoint_9662f657
+#define objTurnToPoint_StructArg objTurnToPoint_StructArg__objTurnToPoint_9662f657
+#define objTurnToPoint_StructObj objTurnToPoint_StructObj__objTurnToPoint_9662f657
+#define objTurnToPoint_StructVec objTurnToPoint_StructVec__objTurnToPoint_9662f657
 
-s16 func_8001EF38(f32, f32);
+s16 mathAtan2Tbl13(f32, f32);
 
-typedef struct func_8012A7F4_StructVec {
+typedef struct objTurnToPoint_StructVec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 z;
     u8 pad2[2];
     s16 angle;
-} func_8012A7F4_StructVec;
+} objTurnToPoint_StructVec;
 
-typedef struct func_8012A7F4_StructObj {
+typedef struct objTurnToPoint_StructObj {
     u8 pad0[0x2C];
-    func_8012A7F4_StructVec *unk2C;
-    func_8012A7F4_StructVec *unk30;
-} func_8012A7F4_StructObj;
+    objTurnToPoint_StructVec *unk2C;
+    objTurnToPoint_StructVec *unk30;
+} objTurnToPoint_StructObj;
 
-typedef struct func_8012A7F4_StructArg {
+typedef struct objTurnToPoint_StructArg {
     u8 pad0[0x24];
-    func_8012A7F4_StructObj *unk24;
-} func_8012A7F4_StructArg;
+    objTurnToPoint_StructObj *unk24;
+} objTurnToPoint_StructArg;
 
-s32 func_8012A7F4(func_8012A7F4_StructArg *arg0, f32 x, f32 z, s16 speed) {
+s32 objTurnToPoint(objTurnToPoint_StructArg *arg0, f32 x, f32 z, s16 speed) {
     f32 *px;
     f32 *pz;
     s16 target;
@@ -389,7 +389,7 @@ s32 func_8012A7F4(func_8012A7F4_StructArg *arg0, f32 x, f32 z, s16 speed) {
         pz = &arg0->unk24->unk30->z;
         angle = &arg0->unk24->unk30->angle;
     }
-    target = func_8001EF38(x - *px, z - *pz);
+    target = mathAtan2Tbl13(x - *px, z - *pz);
     step = speed;
     diff = target - *angle;
     if (diff & 0x1000) {
@@ -411,37 +411,37 @@ s32 func_8012A7F4(func_8012A7F4_StructArg *arg0, f32 x, f32 z, s16 speed) {
     *angle &= 0x1FFF;
     return 2;
 }
-#undef func_8001EF38
-#undef func_8012A7F4_StructArg
-#undef func_8012A7F4_StructObj
-#undef func_8012A7F4_StructVec
+#undef mathAtan2Tbl13
+#undef objTurnToPoint_StructArg
+#undef objTurnToPoint_StructObj
+#undef objTurnToPoint_StructVec
 #undef O
 #undef angle
 #undef B_8001EF38
 
 
-#define func_8012A7F4 func_8012A7F4__decl352
-extern s32 func_8012A7F4(s32, s32, s32, s16);
+#define objTurnToPoint objTurnToPoint__decl352
+extern s32 objTurnToPoint(s32, s32, s32, s16);
 
-s32 func_8012A94C(s32 arg0, s16 arg1) {
+s32 objTurnToPlayer(s32 arg0, s16 arg1) {
     struct objAngleToPlayer_Vec *temp_v0;
 
     temp_v0 = D_801BBCD0->vec;
-    return func_8012A7F4(arg0, *(s32 *)&temp_v0->x, *(s32 *)&temp_v0->y, arg1);
+    return objTurnToPoint(arg0, *(s32 *)&temp_v0->x, *(s32 *)&temp_v0->y, arg1);
 }
-#undef func_8012A7F4
+#undef objTurnToPoint
 
 
 
-struct func_8012A988_B { u8 pad0[4]; f32 x; u8 pad1[4]; f32 z; u8 pad2[2]; s16 unk12; };
-struct func_8012A988_M { u8 pad[0x2C]; struct func_8012A988_B *b; };
+struct objTurnToPointOffset_B { u8 pad0[4]; f32 x; u8 pad1[4]; f32 z; u8 pad2[2]; s16 unk12; };
+struct objTurnToPointOffset_M { u8 pad[0x2C]; struct objTurnToPointOffset_B *b; };
 extern s32 B_8001EF38(f32, f32);
-struct func_8012A988_A { u8 pad[0x24]; struct func_8012A988_M *m; };
+struct objTurnToPointOffset_A { u8 pad[0x24]; struct objTurnToPointOffset_M *m; };
 
-s32 func_8012A988(struct func_8012A988_A *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
+s32 objTurnToPointOffset(struct objTurnToPointOffset_A *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     s16 v0;
     s16 a0;
-    struct func_8012A988_B *b;
+    struct objTurnToPointOffset_B *b;
 
     b = arg0->m->b;
     v0 = (B_8001EF38(arg1 - b->x, arg2 - b->z) + arg4) & 0x1FFF;
@@ -468,25 +468,25 @@ s32 func_8012A988(struct func_8012A988_A *arg0, f32 arg1, f32 arg2, s16 arg3, s1
     return 2;
 }
 
-#define func_8002FC20 func_8002FC20__func_8012AAE8
+#define func_8002FC20 func_8002FC20__objSetVelToPoint
 extern f32 func_8002FC20(f32, f32);
 
 
-typedef struct func_8012AAE8_Struct {
+typedef struct objSetVelToPoint_Struct {
     u8 pad0[0x24];
-    struct func_8012AAE8_Obj *obj;
+    struct objSetVelToPoint_Obj *obj;
     u8 pad28[0x18];
     f32 v40;
     f32 v44;
     f32 v48;
-} func_8012AAE8_Struct;
-typedef struct func_8012AAE8_Obj {
+} objSetVelToPoint_Struct;
+typedef struct objSetVelToPoint_Obj {
     u8 pad0[0x2C];
     f32 *a;
     f32 *b;
-} func_8012AAE8_Obj;
+} objSetVelToPoint_Obj;
 
-s32 func_8012AAE8(func_8012AAE8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+s32 objSetVelToPoint(objSetVelToPoint_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     f32 *x, *y, *z;
     f32 d, curx, cury, curz;
 
@@ -522,21 +522,21 @@ s32 func_8012AAE8(func_8012AAE8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
 #undef func_8002FC20
 
 extern f32 func_8002FC20(f32, f32);
-typedef struct func_8012AE54_StructVec {
+typedef struct objIsFartherXZ_StructVec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
-} func_8012AE54_StructVec;
-typedef struct func_8012AE54_StructObj {
+} objIsFartherXZ_StructVec;
+typedef struct objIsFartherXZ_StructObj {
     u8 pad0[0x2C];
-    func_8012AE54_StructVec *unk2C;
-    func_8012AE54_StructVec *unk30;
-} func_8012AE54_StructObj;
+    objIsFartherXZ_StructVec *unk2C;
+    objIsFartherXZ_StructVec *unk30;
+} objIsFartherXZ_StructObj;
 
 typedef struct objSetVelToPointXZ_StructArg {
     u8 pad0[0x24];
-    func_8012AE54_StructObj *unk24;
+    objIsFartherXZ_StructObj *unk24;
     u8 pad1[0x18];
     f32 unk40;
     u8 pad2[4];
@@ -581,13 +581,13 @@ s32 objSetVelToPointXZ(objSetVelToPointXZ_StructArg *arg0, f32 arg1, f32 arg2, f
 
 
 
-typedef struct func_8012AE54_StructArg {
+typedef struct objIsFartherXZ_StructArg {
     u8 pad0[0x24];
-    func_8012AE54_StructObj *unk24;
-} func_8012AE54_StructArg;
+    objIsFartherXZ_StructObj *unk24;
+} objIsFartherXZ_StructArg;
 
-s32 func_8012AE54(func_8012AE54_StructArg *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    func_8012AE54_StructObj *temp_v1;
+s32 objIsFartherXZ(objIsFartherXZ_StructArg *arg0, f32 arg1, f32 arg2, f32 arg3) {
+    objIsFartherXZ_StructObj *temp_v1;
     f32 *var_a0;
     f32 *var_a1;
     f32 temp_fv0;
@@ -610,25 +610,25 @@ s32 func_8012AE54(func_8012AE54_StructArg *arg0, f32 arg1, f32 arg2, f32 arg3) {
     return 0;
 }
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-typedef struct func_8012AEE0_Struct { u8 pad0[0x12]; s16 unk12; } func_8012AEE0_Struct;
-typedef struct func_8012AEE0_Obj { u8 pad0[0x2C]; func_8012AEE0_Struct *unk2C; func_8012AEE0_Struct *unk30; } func_8012AEE0_Obj;
-typedef struct func_8012AEE0_Arg { u8 pad0[0x24]; func_8012AEE0_Obj *unk24; u8 pad1[0x18]; f32 unk40; u8 pad2[4]; f32 unk48; } func_8012AEE0_Arg;
-void func_8012AEE0(func_8012AEE0_Arg *arg0, f32 arg1) {
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+typedef struct objSetVelFromYaw_Struct { u8 pad0[0x12]; s16 unk12; } objSetVelFromYaw_Struct;
+typedef struct objSetVelFromYaw_Obj { u8 pad0[0x2C]; objSetVelFromYaw_Struct *unk2C; objSetVelFromYaw_Struct *unk30; } objSetVelFromYaw_Obj;
+typedef struct objSetVelFromYaw_Arg { u8 pad0[0x24]; objSetVelFromYaw_Obj *unk24; u8 pad1[0x18]; f32 unk40; u8 pad2[4]; f32 unk48; } objSetVelFromYaw_Arg;
+void objSetVelFromYaw(objSetVelFromYaw_Arg *arg0, f32 arg1) {
     f32 v;
     if (arg0->unk24->unk2C != NULL) {
         v = arg0->unk24->unk2C->unk12;
     } else {
         v = arg0->unk24->unk30->unk12;
     }
-    arg0->unk40 = (f64)(func_8001EAD0((s16)v) * arg1);
-    arg0->unk48 = (f64)(func_8001EB64((s16)v) * arg1);
+    arg0->unk40 = (f64)(mathSinTbl13((s16)v) * arg1);
+    arg0->unk48 = (f64)(mathCosTbl13((s16)v) * arg1);
 }
 
-#define D_801BBCD0 D_801BBCD0__func_8012AF88
-#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012AF88
-#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012AF88
+#define D_801BBCD0 D_801BBCD0__plIsInFrontOf
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__plIsInFrontOf
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__plIsInFrontOf
 struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
@@ -660,7 +660,7 @@ typedef struct T_D_801BBCD0_p0 { /* size >= 0x30 */
 #define WRAP(v) (((v) & 0x1000) ? (((v) & 0x1FFF) - 0x2000) : ((v) & 0x1FFF))
 #define ABS(v) ((v) < 0 ? -(v) : (v))
 
-s32 func_8012AF88(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
+s32 plIsInFrontOf(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
     s16 d;
     s16 a;
 
@@ -903,23 +903,23 @@ void colObjSavePos(colObjSavePos_Arg *arg0) {
 }
 
 
-extern s32 func_8010854C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestEnemy(f32, f32, f32, f32, f32, f32);
 
-#define func_8010854C func_8010854C__colSegmentHit
-extern s32 func_8010854C(f32, f32, f32, f32, f32, f32);
+#define colLineTestEnemy colLineTestEnemy__colSegmentHit
+extern s32 colLineTestEnemy(f32, f32, f32, f32, f32, f32);
 
 s32 colSegmentHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    if (func_8010854C(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
+    if (colLineTestEnemy(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
     return 0;
 }
-#undef func_8010854C
+#undef colLineTestEnemy
 
 
 #define D_8012B81C D_8012B81C__colObjResolve
 #define gColProbeTable gColProbeTable__colObjResolve
-#define D_801BBBF0 D_801BBBF0__colObjResolve
+#define gGameWork gGameWork__colObjResolve
 #define colObjCalcProbes_StructArg colObjCalcProbes_StructArg__colObjResolve
 #define colObjCalcProbes_StructEntry colObjCalcProbes_StructEntry__colObjResolve
 #define colObjCalcProbes_StructObj colObjCalcProbes_StructObj__colObjResolve
@@ -928,7 +928,7 @@ typedef struct colObjCalcProbes_StructEntry {
     u16 flag, index;
 } colObjCalcProbes_StructEntry;
 extern colObjCalcProbes_StructEntry gColProbeTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct colObjCalcProbes_StructVec {
     u8 pad[4];
     f32 x, y, z;
@@ -965,7 +965,7 @@ typedef struct colObjResolve_StructData {
     u32 o30, o34, o38;
     s32 o3C;
 } colObjResolve_StructData;
-#define B (*(colObjResolve_StructData *)D_801BBBF0)
+#define B (*(colObjResolve_StructData *)gGameWork)
 s32 colObjResolve(colObjCalcProbes_StructArg *arg0)
 {
     f32 *coords[7];
@@ -1056,13 +1056,13 @@ s32 colObjResolve(colObjCalcProbes_StructArg *arg0)
 #undef pz
 #undef D_8012B81C
 #undef gColProbeTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef colObjCalcProbes_StructArg
 #undef colObjCalcProbes_StructEntry
 #undef colObjCalcProbes_StructObj
 #undef colObjCalcProbes_StructVec
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct colObjUpdate_Struct {
     u8 pad0[0x24];
@@ -1122,24 +1122,24 @@ void colObjUpdate(colObjUpdate_Struct *arg0) {
         arg0->unk30 &= ~0xD8;
         r = colObjResolve();
         v = r;
-        arg0->unk58 = *(s32 *)(D_801BBBF0 + 0xD2C);
+        arg0->unk58 = *(s32 *)(gGameWork + 0xD2C);
         if (r != 0) {
             if (v & 0x21F) {
                 arg0->unk30 |= 4;
                 arg0->unk44 = 0.0f;
             }
             if (v & 0x1E0) {
-                if (*(s32 *)(D_801BBBF0 + 0xD3C) != 0x21) {
+                if (*(s32 *)(gGameWork + 0xD3C) != 0x21) {
                     arg0->unk30 |= 8;
                 } else {
                     arg0->unk30 |= 0x80;
                 }
             }
             if (v & 0x20) {
-                y = ((u16)D_8001EF38((f32)(u32)-*(s32 *)(D_801BBBF0 + 0xD38), (f32)*(u32 *)(D_801BBBF0 + 0xD30), D_801BBBF0) + 0x1800);
+                y = ((u16)D_8001EF38((f32)(u32)-*(s32 *)(gGameWork + 0xD38), (f32)*(u32 *)(gGameWork + 0xD30), gGameWork) + 0x1800);
                 a = (arg0->unk24->unk2C->unk12 - (s16)y - 0x1000) & 0x1FFF;
                 if (a < 0x400 || (a >= 0x1C01 && a < 0x1FFF)) {
-                    if (*(s32 *)(D_801BBBF0 + 0xD3C) != 0x21) {
+                    if (*(s32 *)(gGameWork + 0xD3C) != 0x21) {
                         arg0->unk30 |= 0x10;
                     } else {
                         arg0->unk30 |= 0x40;
@@ -1155,7 +1155,7 @@ void colObjUpdate(colObjUpdate_Struct *arg0) {
 #undef colObjUpdate_Struct
 
 
-s32 func_8010843C(f32, f32, s32, s32, f32, f32);
+s32 colLineTest(f32, f32, s32, s32, f32, f32);
 
 void colSnapToGround(f32 arg0, f32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5) {
     s32 *p2;
@@ -1167,10 +1167,10 @@ void colSnapToGround(f32 arg0, f32 arg1, s32 arg2, void *arg3, void *arg4, void 
     p4 = arg4;
     p5 = arg5;
     p3 = arg3;
-    if (func_8010843C(arg0, arg1, *p2, *(s32 *)p3, *p4, *p5) == 1) {
-        *p3 = *(f32 *)(D_801BBBF0 + 0x374);
-        *p4 = *(f32 *)(D_801BBBF0 + 0x378);
-        *p5 = *(f32 *)(D_801BBBF0 + 0x37C);
+    if (colLineTest(arg0, arg1, *p2, *(s32 *)p3, *p4, *p5) == 1) {
+        *p3 = *(f32 *)(gGameWork + 0x374);
+        *p4 = *(f32 *)(gGameWork + 0x378);
+        *p5 = *(f32 *)(gGameWork + 0x37C);
     }
 }
 
@@ -1203,7 +1203,7 @@ void objDropToGround(objDropToGround_Outer *arg0) {
 }
 
 
-typedef struct func_8012C228_StructData {
+typedef struct objAttachKindData_StructData {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1211,16 +1211,16 @@ typedef struct func_8012C228_StructData {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8012C228_StructData;
+} objAttachKindData_StructData;
 
-typedef struct func_8012C228_StructSub {
+typedef struct objAttachKindData_StructSub {
     u8 pad0[0x30];
-    func_8012C228_StructData *unk30;
-} func_8012C228_StructSub;
+    objAttachKindData_StructData *unk30;
+} objAttachKindData_StructSub;
 
-typedef struct func_8012C228_StructArg {
+typedef struct objAttachKindData_StructArg {
     u8 pad0[0x24];
-    func_8012C228_StructSub *unk24;
+    objAttachKindData_StructSub *unk24;
     u8 pad1[0x4];
     s32 unk2C;
     u8 pad2[0x44];
@@ -1231,18 +1231,18 @@ typedef struct func_8012C228_StructArg {
     s16 unk84;
     s16 unk86;
     s16 unk88;
-} func_8012C228_StructArg;
+} objAttachKindData_StructArg;
 
-typedef struct func_8012C228_StructEntry {
+typedef struct objAttachKindData_StructEntry {
     u16 *unk0;
     s32 *unk4;
-} func_8012C228_StructEntry;
+} objAttachKindData_StructEntry;
 
-extern func_8012C228_StructEntry *gKindTable[];
+extern objAttachKindData_StructEntry *gKindTable[];
 extern s32 resSegToAddr();
 
-void func_8012C228(func_8012C228_StructArg *arg0, s32 arg1, s32 arg2) {
-    func_8012C228_StructEntry *temp_v0;
+void objAttachKindData(objAttachKindData_StructArg *arg0, s32 arg1, s32 arg2) {
+    objAttachKindData_StructEntry *temp_v0;
 
     arg0->unk2C |= 0x800;
     temp_v0 = gKindTable[arg1];
@@ -1256,7 +1256,7 @@ void func_8012C228(func_8012C228_StructArg *arg0, s32 arg1, s32 arg2) {
 }
 
 
-typedef struct func_8012C2DC_StructInner {
+typedef struct roomDobjSetFogColor_StructInner {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[0x8];
@@ -1266,26 +1266,26 @@ typedef struct func_8012C2DC_StructInner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8012C2DC_StructInner;
+} roomDobjSetFogColor_StructInner;
 
-typedef struct func_8012C2DC_StructOuter {
+typedef struct roomDobjSetFogColor_StructOuter {
     u8 pad0[0x30];
-    func_8012C2DC_StructInner *unk30;
-} func_8012C2DC_StructOuter;
+    roomDobjSetFogColor_StructInner *unk30;
+} roomDobjSetFogColor_StructOuter;
 
-extern void *D_8008DA88[];
+extern void *gProcDobjs[];
 extern u8 D_8017AF38[];
 
-void func_8012C2DC(s32 arg0) {
-    func_8012C2DC_StructOuter **temp_v0;
+void roomDobjSetFogColor(s32 arg0) {
+    roomDobjSetFogColor_StructOuter **temp_v0;
 
-    temp_v0 = (func_8012C2DC_StructOuter **) &D_8008DA88[arg0];
+    temp_v0 = (roomDobjSetFogColor_StructOuter **) &gProcDobjs[arg0];
     (*temp_v0)->unk30->unk24 = (*temp_v0)->unk30->unk24 | 0x400;
     (*temp_v0)->unk30->unk30 = D_8017AF38;
-    (*temp_v0)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*temp_v0)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*temp_v0)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*temp_v0)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*temp_v0)->unk30->unk4C = gGameWork[0xF32];
+    (*temp_v0)->unk30->unk4D = gGameWork[0xF33];
+    (*temp_v0)->unk30->unk4E = gGameWork[0xF34];
+    (*temp_v0)->unk30->unk4F = gGameWork[0xF35];
 }
 
 

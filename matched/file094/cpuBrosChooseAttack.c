@@ -24,7 +24,7 @@ struct cpuBrosChooseAttack_B {
     u8 unk2D8;
     u8 unk2D9;
 };
-extern void func_80229404(void *);
+extern void battleCpuPickTechByFacing(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand();
 
@@ -68,7 +68,7 @@ s32 cpuBrosChooseAttack(struct cpuBrosChooseAttack_A *arg0, struct cpuBrosChoose
             }
             arg0->unk9A |= 0x100;
         } else if (((arg2[0x30 / 4] << 11) >> 30) != 0) {
-            func_80229404(arg1);
+            battleCpuPickTechByFacing(arg1);
             arg0->unk9A |= 8;
         } else if ((arg1->unk38 >> 31) != 0) {
             arg1->unk2D8 = 2;

@@ -18,7 +18,7 @@ struct objAngleToPlayer_Arg {
 };
 
 extern struct objAngleToPlayer_Obj *D_801BBCD0;
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 
 void objAngleToPlayer(struct objAngleToPlayer_Arg *arg0) {
     struct objAngleToPlayer_Vec *a;
@@ -26,5 +26,5 @@ void objAngleToPlayer(struct objAngleToPlayer_Arg *arg0) {
 
     a = D_801BBCD0->vec;
     b = arg0->obj->vec;
-    func_8001EF38(a->x - b->x, a->y - b->y);
+    mathAtan2Tbl13(a->x - b->x, a->y - b->y);
 }

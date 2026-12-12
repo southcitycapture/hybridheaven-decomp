@@ -1,6 +1,6 @@
 #include "common.h"
 typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
-extern titleIntroPartsInit_V D_80164F40;
+extern titleIntroPartsInit_V gSdataModelDobjDesc;
 extern u16 mainIsHiRes();
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -18,7 +18,7 @@ typedef struct titleTilesInit_StructOuter {
     titleTilesInit_StructInner *unk30;
 } titleTilesInit_StructOuter;
 extern s32 camera_create(u16);
-extern void *func_8001F430(s32);
+extern void *heapMallocClear(s32);
 extern u32 resSegToAddr(s32, s32);
 extern s32 D_801CC858[][5];
 extern s32 D_80005E44(s32, void *);
@@ -32,13 +32,13 @@ void titleTilesInit(s32 arg0, titleTilesInit_StructOuter **arg1) {
     titleTilesInit_StructGfx *p;
 
     camera_create(0x80);
-    if (D_80005E44(arg0, &D_80164F40) != 0) {
+    if (D_80005E44(arg0, &gSdataModelDobjDesc) != 0) {
         s32 i;
         s32 j;
 
         gobjCollectDobjs((void *)arg0);
         (*arg1)->unk28 = 0x80;
-        p = func_8001F430(0x1000);
+        p = heapMallocClear(0x1000);
         (*arg1)->unk30->unk28 = p;
         (*arg1)->unk30->unk0 = 0;
         (*arg1)->unk24 = 0x80000600;

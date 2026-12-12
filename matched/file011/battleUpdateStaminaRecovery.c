@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -49,15 +49,15 @@ void battleUpdateStaminaRecovery(battleUpdateStaminaRecovery_Struct *arg0) {
     u32 w;
 
     base = (u8 *)arg0 - 0x44C;
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         other = (battleUpdateStaminaRecovery_Struct *)D_801BC3D8;
     } else {
         other = (battleUpdateStaminaRecovery_Struct *)D_801BC03C;
     }
-    if (base == D_801BBBF0) {
-        obj = ((battleUpdateStaminaRecovery_StructG *)D_801BBBF0)->unkDC;
+    if (base == gGameWork) {
+        obj = ((battleUpdateStaminaRecovery_StructG *)gGameWork)->unkDC;
     } else {
-        obj = ((battleUpdateStaminaRecovery_StructG *)D_801BBBF0)->unkEC;
+        obj = ((battleUpdateStaminaRecovery_StructG *)gGameWork)->unkEC;
     }
     if (arg0->unkA6 & 0x80) {
         div = 1;
@@ -77,7 +77,7 @@ void battleUpdateStaminaRecovery(battleUpdateStaminaRecovery_Struct *arg0) {
         goto block_25;
     }
     if (((u32)arg0->unk32 >> 13) == 4 &&
-        ((obj->unk36 != 0xF5 && obj->unk36 != 0xF6) || ((battleUpdateStaminaRecovery_StructG *)D_801BBBF0)->unk2C == 10)) {
+        ((obj->unk36 != 0xF5 && obj->unk36 != 0xF6) || ((battleUpdateStaminaRecovery_StructG *)gGameWork)->unk2C == 10)) {
         if (arg0->unk2C++ % 10 == 9) {
             arg0->unk60 = 0xFFFF;
         } else {
@@ -97,7 +97,7 @@ block_25:
         arg0->unk68 = 0;
         return;
     }
-    if (((battleUpdateStaminaRecovery_StructG *)D_801BBBF0)->unk30 % div == 0) {
+    if (((battleUpdateStaminaRecovery_StructG *)gGameWork)->unk30 % div == 0) {
         arg0->unk68 += arg0->unk64 % 10;
         arg0->unk60 = arg0->unk64 / 10 + arg0->unk68 / 10;
         if (arg0->unk68 >= 10) {

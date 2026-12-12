@@ -3,7 +3,7 @@ extern u16 D_801BBBF4;
 extern void itemObjInit();
 
 void titleContinueEnter(s32 arg0, s32 arg1) {
-    func_8012FE50(0x18, D_801BBBF4, 6, 1, 2);
+    roomRequestChange(0x18, D_801BBBF4, 6, 1, 2);
     itemObjInit();
     if (D_801CC8BC != 0) {
         gobjDestroy(D_801CC8BC);

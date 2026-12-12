@@ -2,7 +2,7 @@
 #ifndef G
 extern int resFileAddr(unsigned short);
 #endif
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
     u16 unk30;
@@ -18,7 +18,7 @@ typedef struct camShakeUpdate_Struct {
     f32 unk1148;
     f32 unk114C;
 } camShakeUpdate_Struct;
-#define G ((camShakeUpdate_Struct *)D_801BBBF0)
+#define G ((camShakeUpdate_Struct *)gGameWork)
 
 
 typedef struct objGetLayerParent_StructNode {
@@ -40,36 +40,36 @@ s32 objGetLayerParent(s32 arg0, u8 arg1)
 
     switch (arg1) {
     case 0:
-        arg0 = *(s32 *)(D_801BBBF0 + 0x40);
+        arg0 = *(s32 *)(gGameWork + 0x40);
         break;
     case 3:
-        arg0 = *(s32 *)(D_801BBBF0 + 0x44);
+        arg0 = *(s32 *)(gGameWork + 0x44);
         break;
     case 1:
-        arg0 = *(s32 *)(D_801BBBF0 + 0x4C);
+        arg0 = *(s32 *)(gGameWork + 0x4C);
         break;
     case 2:
-        arg0 = *(s32 *)(D_801BBBF0 + 0x50);
+        arg0 = *(s32 *)(gGameWork + 0x50);
         break;
     case 4:
-        limit = *(s32 *)(D_801BBBF0 + 0x22C);
-        arg0 = *(s32 *)(D_801BBBF0 + 0x44);
+        limit = *(s32 *)(gGameWork + 0x22C);
+        arg0 = *(s32 *)(gGameWork + 0x44);
         break;
     case 7:
         limit = 48;
-        arg0 = *(s32 *)(D_801BBBF0 + 0x50);
+        arg0 = *(s32 *)(gGameWork + 0x50);
         break;
     case 5:
         return arg0;
     case 6:
         limit = 30;
-        arg0 = *(s32 *)(D_801BBBF0 + 0x44);
+        arg0 = *(s32 *)(gGameWork + 0x44);
         break;
     case 8:
-        arg0 = *(s32 *)(D_801BBBF0 + 0x3C);
+        arg0 = *(s32 *)(gGameWork + 0x3C);
         break;
     default:
-        return *(s32 *)(D_801BBBF0 + 0x3C);
+        return *(s32 *)(gGameWork + 0x3C);
     }
     if (arg0 != 0) {
         node = ((objGetLayerParent_StructList *)arg0)->head;

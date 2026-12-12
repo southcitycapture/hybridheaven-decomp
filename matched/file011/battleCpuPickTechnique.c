@@ -1,17 +1,17 @@
 #include "common.h"
-typedef struct func_8022B4A4_StructBase {
+typedef struct battleCpuThinkAft_StructBase {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8022B4A4_StructBase;
-extern struct func_8022B4A4_StructBase D_801BBBF0;
-typedef struct func_8022B4A4_StructEntry {
+} battleCpuThinkAft_StructBase;
+extern struct battleCpuThinkAft_StructBase gGameWork;
+typedef struct battleCpuThinkAft_StructEntry {
     u8 pad0[0x30];
     u32 unk30;
-} func_8022B4A4_StructEntry;
-extern struct func_8022B4A4_StructEntry D_801BC03C;
-extern struct func_8022B4A4_StructEntry D_801BC3D8;
+} battleCpuThinkAft_StructEntry;
+extern struct battleCpuThinkAft_StructEntry D_801BC03C;
+extern struct battleCpuThinkAft_StructEntry D_801BC3D8;
 extern s32 battleRand();
 
 
@@ -50,7 +50,7 @@ void battleCpuPickTechnique(s16 *arg0, battleCpuPickTechnique_Struct *arg1, u8 a
     u8 bad;
     s32 idx;
 
-    stats = (arg1 == (battleCpuPickTechnique_Struct *)((u8 *)&D_801BBBF0 + 0x44c)) ? (s16 *)&D_801BC3D8 : (s16 *)&D_801BC03C;
+    stats = (arg1 == (battleCpuPickTechnique_Struct *)((u8 *)&gGameWork + 0x44c)) ? (s16 *)&D_801BC3D8 : (s16 *)&D_801BC03C;
     count = 0;
     bad = 0;
     if (arg1->state == 2 && arg1->flag && arg1->flag2) {

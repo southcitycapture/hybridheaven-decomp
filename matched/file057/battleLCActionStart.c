@@ -15,7 +15,7 @@ typedef struct battleLCActionStart_Struct {
     battleLCActionStart_StructA *unk68;
 } battleLCActionStart_Struct;
 
-extern void func_80011198();
+extern void motionResetBlend();
 void battleLCActionStart(battleLCActionStart_Struct *arg0, s32 arg1) {
     s32 sp24;
     battleLCActionStart_StructA *temp_a3;
@@ -51,6 +51,6 @@ void battleLCActionStart(battleLCActionStart_Struct *arg0, s32 arg1) {
     } else {
         var_v0[0x32] = (var_v0[0x32] & 0xFF) | 0xC;
     }
-    func_80011198((void *)arg1, sp24, arg0, (s32)temp_a3);
+    motionResetBlend((void *)arg1, sp24, arg0, (s32)temp_a3);
     gobjSetMidProc(arg0, battleLCActionBlend);
 }

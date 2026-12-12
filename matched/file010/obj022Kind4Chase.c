@@ -28,7 +28,7 @@ void obj022Kind4Chase(struct obj022Kind4Stand_Struct *arg0, s32 arg1) {
         if (D_8012CE9C(arg1, (s32)sp2C, D_8021AFF8, 10) == 0) {
             v = (obj022Kind4Chase_Struct2 *)D_801BBCD0->unk2C;
             obj022TurnToward(arg0, arg0->unk90, v->unk4, v->unkC);
-            func_80010550(arg1, sp2C);
+            motionPlay(arg1, sp2C);
         }
     }
 }

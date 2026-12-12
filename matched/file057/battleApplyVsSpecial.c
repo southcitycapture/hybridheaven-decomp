@@ -1,11 +1,11 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_802176F0[];
 extern u8 D_803896DC[];
 extern void *gobjCreateChild(void *, void *);
-extern void func_8023011C(u16, void *);
+extern void battleSetHitReaction(u16, void *);
 u16 battleItemDamage(u8 *arg0, u16 arg1, u8 arg2, f32 arg3);
 struct battleItemStun_Struct {
     u8 pad[0x30];
@@ -44,7 +44,7 @@ void battleApplyVsSpecial(void *arg0, u8 *arg1) {
     f32 factor;
 extern void func_803796C8();
 
-    if (D_801BBBF0 == arg1 - 0x44C) {
+    if (gGameWork == arg1 - 0x44C) {
         enemy = (struct battleApplyVsSpecial_Struct *)D_801BC3D8;
     } else {
         enemy = (struct battleApplyVsSpecial_Struct *)D_801BC03C;
@@ -77,11 +77,11 @@ extern void func_803796C8();
     enemy->deltaHP = battleItemDamage(arg1, ((struct battleApplyVsSpecial_Struct *)arg1)->unk4E * 0.6, v, factor);
     out = (struct battleApplyVsSpecial_Struct *)gobjCreateChild(arg0, D_802176F0);
     out->amount = enemy->damage = enemy->deltaHP;
-    if (D_801BBBF0 == arg1 - 0x44C) {
+    if (gGameWork == arg1 - 0x44C) {
         out->side = 1;
     } else {
         out->side = 0;
     }
     out->kind = 0;
-    func_8023011C(out->amount, enemy);
+    battleSetHitReaction(out->amount, enemy);
 }

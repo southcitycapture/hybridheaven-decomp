@@ -11,7 +11,7 @@ extern struct obj022CheckContact_Node *D_801BBCD0;
 extern void (*D_80216D10[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
 
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 void obj022Kind1PlayMotion(u8 *arg0, s32 arg1);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
@@ -44,7 +44,7 @@ void obj022Kind1TurnToPlayer(obj022Kind1TurnToPlayer_Obj *arg0, s32 arg1) {
     s32 hit;
 
     t = arg0->unk5C;
-    func_8013A334(sp60, arg1, t, 6);
+    humanoidGetNodePos(sp60, arg1, t, 6);
     if (arg0->unk91 == 0) {
         if (arg0->unk92 > 0) {
             arg0->unk92 = arg0->unk92 - 1;

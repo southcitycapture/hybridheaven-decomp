@@ -34,26 +34,26 @@ struct fxPoolType6Init_StructA {
     u8 pad1[0x8];
     u8 unkA8;
 };
-extern struct fxPoolType6Init_Struct16 D_80164F40;
+extern struct fxPoolType6Init_Struct16 gSdataModelDobjDesc;
 extern u8 D_80175C58[];
 extern f64 D_80389AD8;
 extern f64 D_80389AE0;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(void *, s32, s32, f32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objTexAnimStartRoot(void *, s32, s32, f32, s32);
 
 extern s32 randInt(s32);
 void fxPoolType6Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Init_StructOut **arg1) {
     struct fxPoolType6Init_Struct16 sp30;
     f32 t;
 
-    sp30 = D_80164F40;
+    sp30 = gSdataModelDobjDesc;
     sp30.b = 0x80000300;
     dobjCreate(arg0, &sp30);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D814(arg0, 0x4B1, 0, 1.0f, 1);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    objTexAnimStartRoot(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

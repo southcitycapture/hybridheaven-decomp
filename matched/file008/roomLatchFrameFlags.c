@@ -1,11 +1,11 @@
 #include "context.h"
 struct roomResetFrameFlags_Struct;
-extern struct roomResetFrameFlags_Struct D_801BBBF0;
+extern struct roomResetFrameFlags_Struct gGameWork;
 
 void roomLatchFrameFlags(void) {
     s32 base;
 
-    base = (s32)&D_801BBBF0;
+    base = (s32)&gGameWork;
     if (*(u8 *)(base + 0x181) != 0) {
         *(u8 *)(base + 0x182) = 1;
     } else {

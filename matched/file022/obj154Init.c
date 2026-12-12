@@ -1,6 +1,6 @@
 #include "context.h"
 void obj154Main(u64 arg0);
-extern s32 func_801268F4(s32);
+extern s32 camRequestOperation1(s32);
 
 typedef struct obj154Init_StructInner {
     u8 pad0[0x22];
@@ -26,12 +26,12 @@ typedef struct obj154Init_StructGlob {
     s32 unk1100;
 } obj154Init_StructGlob;
 
-extern void *func_801505AC(s32);
+extern void *doorGetByIndex(s32);
 extern u8 D_8024FDC0[];
 extern f32 D_80252568;
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern s32 func_80203830(void *, s32);
+extern s32 kugutuScriptInit(void *, s32);
 void obj154Init(s32 arg0, s32 arg1) {
     obj130ScriptRun_StructVec *v;
     obj154Init_StructRet *r;
@@ -39,17 +39,17 @@ void obj154Init(s32 arg0, s32 arg1) {
     f32 dy;
     f32 dz;
 
-    if (((obj154Init_StructGlob *)&D_801BBBF0)->unkDC->unk63 != 0) {
-        v = ((obj154Init_StructGlob *)&D_801BBBF0)->unkE0->unk2C;
+    if (((obj154Init_StructGlob *)&gGameWork)->unkDC->unk63 != 0) {
+        v = ((obj154Init_StructGlob *)&gGameWork)->unkE0->unk2C;
         dy = 193.0f - v->unk4;
         dx = (-619.0f) - v->unk8;
         dz = -25.0f - v->unkC;
         if (!((dy * dy + dx * dx + dz * dz) > 900.0f)) {
-            func_801268F4(0);
-            func_80203830(arg0, D_8024FDC0);
-            ((obj154Init_StructGlob *)&D_801BBBF0)->unk1100 = arg0;
-            ((obj154Init_StructGlob *)&D_801BBBF0)->unk10A0 = (s32) ((obj154Init_StructGlob *)&D_801BBBF0)->unk40;
-            r = func_801505AC(0);
+            camRequestOperation1(0);
+            kugutuScriptInit(arg0, D_8024FDC0);
+            ((obj154Init_StructGlob *)&gGameWork)->unk1100 = arg0;
+            ((obj154Init_StructGlob *)&gGameWork)->unk10A0 = (s32) ((obj154Init_StructGlob *)&gGameWork)->unk40;
+            r = doorGetByIndex(0);
             r->unk24->unk22 = 0;
             r->unk74 = 0;
             gobjSetMidProc(arg0, &obj154Main);

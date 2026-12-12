@@ -1,9 +1,9 @@
 #include "common.h"
 extern void gobjSetMidProc();
 extern void sndPlay(s32);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 extern s32 func_801C2F0C(u16, void *);
-typedef struct func_8024F4F0_Inner {
+typedef struct obj076Init_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -28,23 +28,23 @@ typedef struct func_8024F4F0_Inner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8024F4F0_Inner;
-typedef struct func_8024F4F0_Node {
+} obj076Init_Inner;
+typedef struct obj076Init_Node {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_8024F4F0_Inner *unk30;
-} func_8024F4F0_Node;
-typedef struct func_8024F4F0_Args {
-    func_8024F4F0_Node *unk0;
-    func_8024F4F0_Node *unk4;
-    func_8024F4F0_Node *unk8;
-    func_8024F4F0_Node *unkC;
-    func_8024F4F0_Node *unk10;
-    func_8024F4F0_Node *unk14;
-    func_8024F4F0_Node *unk18;
-    func_8024F4F0_Node *unk1C;
-} func_8024F4F0_Args;
+    obj076Init_Inner *unk30;
+} obj076Init_Node;
+typedef struct obj076Init_Args {
+    obj076Init_Node *unk0;
+    obj076Init_Node *unk4;
+    obj076Init_Node *unk8;
+    obj076Init_Node *unkC;
+    obj076Init_Node *unk10;
+    obj076Init_Node *unk14;
+    obj076Init_Node *unk18;
+    obj076Init_Node *unk1C;
+} obj076Init_Args;
 typedef struct obj076PartsAnimate_StructA {
     u8 pad[0x90];
     u16 unk90;
@@ -85,8 +85,8 @@ typedef struct obj076PlayerActs_Struct2 {
 } obj076PlayerActs_Struct2;
 
 extern u8 D_802592E0[];
-extern u8 func_80250F04[];
-void obj076PlayerActs(obj076PlayerActs_Struct *a0, func_8024F4F0_Args *arg1) {
+extern u8 obj076PlayerAct5Orbit[];
+void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
     obj076PlayerActs_Struct2 sp38;
     s32 sp34;
     obj076PlayerActs_Struct *arg0;
@@ -109,10 +109,10 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, func_8024F4F0_Args *arg1) {
         arg1->unkC->unk22 = 0;
         arg1->unk0->unk30->unk30 = (u32)D_802592E0 | 0x40000000;
         sndPlay(0x18A);
-        sp24 = func_80133A24(0x135) == 0;
-        sp28 = func_80133A24(0x134) == 0;
-        sp2C = func_80133A24(0x133) == 0;
-        arg0->unk99 = (((4 - (func_80133A24(0x136) == 0)) - sp2C) - sp28) - sp24;
+        sp24 = evtFlagTest(0x135) == 0;
+        sp28 = evtFlagTest(0x134) == 0;
+        sp2C = evtFlagTest(0x133) == 0;
+        arg0->unk99 = (((4 - (evtFlagTest(0x136) == 0)) - sp2C) - sp28) - sp24;
         if (arg0->unk99 == 1) goto L1;
         if (arg0->unk99 == 2) goto L2;
         if (arg0->unk99 == 3) goto L3;
@@ -135,6 +135,6 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, func_8024F4F0_Args *arg1) {
         sp38.a.ordered = 0x1100; sp38.b.ordered = 0x01B80032; sp38.c = 10.0f;
         func_801C2F0C(4, (s32)&sp38);
     end:
-        gobjSetMidProc(arg0, func_80250F04);
+        gobjSetMidProc(arg0, obj076PlayerAct5Orbit);
     }
 }

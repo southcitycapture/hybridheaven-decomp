@@ -49,31 +49,31 @@ typedef struct {
     void *unkB0;
 } cpuMuscleManAttackThink_A;
 
-extern cpuMuscleManAttackThink_G D_801BBBF0;
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
+extern cpuMuscleManAttackThink_G gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern u8 battleCpuThinkCommitAtMain[];
 
 void cpuMuscleManAttackThink(cpuMuscleManAttackThink_A *arg0, s32 arg1) {
     cpuMuscleManAttackThink_P *p;
     cpuMuscleManAttackThink_P *q;
 
-    p = (cpuMuscleManAttackThink_P *)(D_801BBBF0.unkDC == arg0->unkC ? D_801BC03C : D_801BC3D8);
-    q = (cpuMuscleManAttackThink_P *)(D_801BBBF0.unkDC == arg0->unkC ? D_801BC3D8 : D_801BC03C);
+    p = (cpuMuscleManAttackThink_P *)(gGameWork.unkDC == arg0->unkC ? D_801BC03C : D_801BC3D8);
+    q = (cpuMuscleManAttackThink_P *)(gGameWork.unkDC == arg0->unkC ? D_801BC3D8 : D_801BC03C);
     if (arg0->unkA8 == 2) {
         cpuMuscleManChooseAttack((u8 *)arg0, (u8 *)p, (u8 *)q);
         arg0->unkA8 = 0;
         return;
     }
-    if ((p->u30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((p->u30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038D7DC;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, p, &D_801BBBF0, q) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, p, &gGameWork, q) != 0) {
         arg0->unk91 = 0;
         cpuMuscleManChooseAttack((u8 *)arg0, (u8 *)p, (u8 *)q);
         return;

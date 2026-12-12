@@ -2,7 +2,7 @@
 
 extern s32 D_801DA250[];
 extern void gobjDestroy();
-extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+extern void kindGetSegAddr(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 typedef struct demo00Sprite168Create_Struct {
     u8 pad[0x90];
     u8 unk90;
@@ -26,7 +26,7 @@ void demo00Sprite168Main(demo00Sprite168Create_Struct *arg0, struct demo00Sprite
     s32 index;
 
     index = (s32)(((f32)(u32)arg0->unk9C / (f32)(u32)arg0->unkA0) * 7.99900007f);
-    func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0xA8, D_801DA250[index]);
+    kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, 0xA8, D_801DA250[index]);
     arg0->unk9C++;
     if (arg0->unkA0 < arg0->unk9C) {
         gobjDestroy(arg0);

@@ -1,12 +1,12 @@
 #include "common.h"
 
 extern u8 D_80175C58[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjDestroy();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 randInt(s32);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 
 
 struct fxPoolType9Step_StructIn {
@@ -51,21 +51,21 @@ void fxPoolType9Step(struct fxPoolType9Step_StructA *arg0, struct fxPoolType9Ste
     s32 random;
     f32 sine;
 
-    (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
-    (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
-    (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
-    (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
+    (*arg1)->unk30->unk48 = gGameWork[0x204];
+    (*arg1)->unk30->unk49 = gGameWork[0x205];
+    (*arg1)->unk30->unk4A = gGameWork[0x206];
+    (*arg1)->unk30->unk4C = gGameWork[0x208];
+    (*arg1)->unk30->unk4D = gGameWork[0x209];
+    (*arg1)->unk30->unk4E = gGameWork[0x20A];
     if (!(arg0->unkA6++ & 0xF)) {
         random = randInt(0x2000);
         angle = random;
-        sine = func_8001EAD0((s16)angle);
-        cosine = func_8001EB64((s16)angle);
+        sine = mathSinTbl13((s16)angle);
+        cosine = mathCosTbl13((s16)angle);
         D_80380F94((f32)(2.0 * sine + arg0->unk94), arg0->unk98,
                    (f32)(2.0 * cosine + arg0->unk9C), 0.0f, 0.3f, 0.0f, 5);
     }
-    if (func_80133A24(0x131) == 0) {
+    if (evtFlagTest(0x131) == 0) {
         (*arg1)->unk30->unk4B += 8;
         if ((*arg1)->unk30->unk4B >= 0xAD) {
             (*arg1)->unk30->unk4B = 0xB4;
@@ -90,7 +90,7 @@ void fxPoolType9Step(struct fxPoolType9Step_StructA *arg0, struct fxPoolType9Ste
         }
         break;
     case 2:
-        if (func_80133A24(0x131) != 0) {
+        if (evtFlagTest(0x131) != 0) {
             (*arg1)->unk30->unk4B -= 2;
             if ((*arg1)->unk30->unk4B < 2) {
                 gobjDestroy(arg0);

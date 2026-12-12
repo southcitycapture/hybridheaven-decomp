@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 struct battleGroundTechApproachSide_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -20,15 +20,15 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern void gobjCollectDobjs(void *);
-extern u16 func_80011590(u16);
+extern u16 motionScaleFrames(u16);
 extern void humanoidSetHandModels(s32, s32, s32);
 extern u8 battleFighterEndAction[];
-extern void func_802237B0(void *, s32);
+extern void battleFighterSetCamFollow(void *, s32);
 extern void battleStrikeClearHitNodes(void *, s32);
 extern void battleGetUpStart(void *, s32);
 typedef struct battleDownAttackFindRecord_Entry {
@@ -60,8 +60,8 @@ typedef struct battleDownAttackPlay_Struct {
     u8 pad2F8[8]; u16 unk300, unk302; u8 pad304[0x10]; Vec unk314; u8 pad320[12]; u8 unk32C;
     u8 pad32D[0x374-0x32D]; s8 unk374; u8 pad375[0x392-0x375]; u8 unk392;
 } State;
-extern void func_802264D0(s32, u16);
-extern u16 func_802254F8(void *, s16, s32);
+extern void battleFighterPlaySound(s32, u16);
+extern u16 battleFighterRumblePlay(void *, s16, s32);
 extern void battleStrikeOnHitStub(s32);
 extern void battleLandingThud(void *, s32, u8);
 extern s32 modelPlayVoiceResetExtra(void *, void *, s32);
@@ -81,18 +81,18 @@ void battleDownAttackPlay(struct battleGroundTechApproachSide_Obj1 *arg0, void *
     f32 sp44;
     u16 a3;
     Vec sp34;
-    if (arg0 == D_801BBBF0.unkDC) sp6C = D_801BBBF0.unkEC;
-    else sp6C = D_801BBBF0.unkDC;
+    if (arg0 == gGameWork.unkDC) sp6C = gGameWork.unkEC;
+    else sp6C = gGameWork.unkDC;
     sp68 = ((Arg *)arg0)->obj;
-    if (arg0 == D_801BBBF0.unkDC) s0 = (State *)D_801BC03C;
+    if (arg0 == gGameWork.unkDC) s0 = (State *)D_801BC03C;
     else s0 = (State *)D_801BC3D8;
-    sp58 = (State *)(arg0 != D_801BBBF0.unkDC ? D_801BC03C : D_801BC3D8);
-    func_802237B0(arg0, 1);
+    sp58 = (State *)(arg0 != gGameWork.unkDC ? D_801BC03C : D_801BC3D8);
+    battleFighterSetCamFollow(arg0, 1);
     sp54 = (Info *)battleDownAttackFindRecord((battleDownAttackFindRecord_Struct *)s0);
     sp44 = s0->unk1C;
     if ((f64)sp44 == 0.0) sp44 = s0->unk10;
     if (sp68->unk80 == 0 && *sp54->id == (sp2C = &sp68->anim)->id) {
-        start = func_80011590((u32)((f32)sp54->unk4 * sp2C->speed) & 0xFFFF);
+        start = motionScaleFrames((u32)((f32)sp54->unk4 * sp2C->speed) & 0xFFFF);
         if ((start & 0xFFFFFFFFU) == sp2C->frame) {
             s0->unk2DE = 1;
             s0->unk2E8 = 0;
@@ -106,7 +106,7 @@ void battleDownAttackPlay(struct battleGroundTechApproachSide_Obj1 *arg0, void *
             }
             if (a3 != 0) modelPlayVoiceResetExtra(arg0,arg1,a3 & 0xFFFF);
         } else {
-            end = func_80011590((u32)((f32)sp54->unk6 * sp2C->speed) & 0xFFFF);
+            end = motionScaleFrames((u32)((f32)sp54->unk6 * sp2C->speed) & 0xFFFF);
             if ((end & 0xFFFFFFFFU) == sp2C->frame) {
                 s0->unk2DE = 0;
                 humanoidSetHandModels((s32)arg0,(s32)arg1,0);
@@ -115,15 +115,15 @@ void battleDownAttackPlay(struct battleGroundTechApproachSide_Obj1 *arg0, void *
                     s0->unk2EC = 1.0f;
                     s0->unk2F4 = 0.0f;
                     if (s0->unk2D9 == 0x40) battleLandingThud(arg0,(s32)arg1,1);
-                    else if (s0->unk2D9 == 0x3E) func_802264D0(arg0,0x281);
-                    else func_802264D0(arg0,0x3B6);
+                    else if (s0->unk2D9 == 0x3E) battleFighterPlaySound(arg0,0x281);
+                    else battleFighterPlaySound(arg0,0x3B6);
                     sp68->unk7C->unk8 = 0;
                     s0->unk374 = 0;
                     gobjCollectDobjs(sp6C);
                     flag_pointer = (u8 *)sp58 + 0x30;
                     *((u8 *)((u32)sp58 & 0xFFFFFFFFU) + 0x30) &= 0xFFFE;
                     *flag_pointer &= 0x7F;
-                    battleGetUpStart(sp6C,(s32)D_8008DA88);
+                    battleGetUpStart(sp6C,(s32)gProcDobjs);
                     gobjCollectDobjs(arg0);
                 }
             }
@@ -132,14 +132,14 @@ void battleDownAttackPlay(struct battleGroundTechApproachSide_Obj1 *arg0, void *
     if (s0->unk2E8 >= 2 && s0->unk32C == 0) {
         s0->unk32C = 1;
         s0->unk2DE = 0;
-        func_802254F8(arg0,s0->unk2D9 == 0x40 ? 0xF : 8,4);
+        battleFighterRumblePlay(arg0,s0->unk2D9 == 0x40 ? 0xF : 8,4);
         battleStrikeOnHitStub(arg0);
         if (*(s32 *)sp54->id == ((s32 *)sp68)[7]) {
             s0->unk2F4 = 1.0f;
             battleDownAttackHitPos((s32)&sp34.x,(s32)arg0,(s32)arg1);
             battleHitPatternEffect(sp6C,sp34,3);
-            func_802264D0(arg0,0x3B5);
-            func_802254F8(sp6C,s0->unk2D9 == 0x40 ? 0x1E : 0xF,5);
+            battleFighterPlaySound(arg0,0x3B5);
+            battleFighterRumblePlay(sp6C,s0->unk2D9 == 0x40 ? 0x1E : 0xF,5);
             if (sp68->unk9C == 1 || sp68->unk9C == 2) sp68->unk9C = 3;
             s0->unk374--;
             if (s0->unk374 < 0) {
@@ -149,9 +149,9 @@ void battleDownAttackPlay(struct battleGroundTechApproachSide_Obj1 *arg0, void *
                 battleStrikeClearHitNodes(arg0,(s32)arg1);
             }
             gobjCollectDobjs(sp6C);
-            if (((sp58->flags << 1) >> 30) != 0 || s0->unk374 < 0) modelPlayVoiceResetExtra(sp6C,D_8008DA88,5);
-            else modelPlayVoiceResetExtra(sp6C,D_8008DA88,2);
-            battleDownAttackTakeHit((s32)sp6C,(struct battleGroundTechApproachSide_Obj2 **)D_8008DA88);
+            if (((sp58->flags << 1) >> 30) != 0 || s0->unk374 < 0) modelPlayVoiceResetExtra(sp6C,gProcDobjs,5);
+            else modelPlayVoiceResetExtra(sp6C,gProcDobjs,2);
+            battleDownAttackTakeHit((s32)sp6C,(struct battleGroundTechApproachSide_Obj2 **)gProcDobjs);
             gobjCollectDobjs(arg0);
         }
     }

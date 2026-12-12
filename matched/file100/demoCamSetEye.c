@@ -18,7 +18,7 @@ struct demoCamSetEye_StructG {
 };
 
 void demoCamSetEye(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk30 = arg0;
-    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk34 = arg1;
-    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk38 = arg2;
+    ((struct demoCamSetEye_StructG *) &gGameWork)->unkE8->unk2C->unk30 = arg0;
+    ((struct demoCamSetEye_StructG *) &gGameWork)->unkE8->unk2C->unk34 = arg1;
+    ((struct demoCamSetEye_StructG *) &gGameWork)->unkE8->unk2C->unk38 = arg2;
 }

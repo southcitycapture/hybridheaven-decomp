@@ -21,7 +21,7 @@ struct cpuBellowsManMove_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuBellowsManMove_StructG D_801BBBF0;
+extern struct cpuBellowsManMove_StructG gGameWork;
 extern void gobjSetMidProc(void *, void *);
 extern s32 battleRand(s32);
 struct cpuBellowsManMove_StructQ {
@@ -56,14 +56,14 @@ void cpuBellowsManMoveInit(struct cpuBellowsManMoveInit_Struct *arg0, s32 arg1) 
     struct cpuBellowsManMove_StructO *t;
     u8 *v1;
 
-    t = D_801BBBF0.unkDC;
+    t = gGameWork.unkDC;
     v1 = (u8 *)arg0->unkC->unkC;
     if ((u8 *)t == v1) {
         v1 = (u8 *)t->unk5C;
     } else {
-        v1 = (u8 *)D_801BBBF0.unkEC->unk5C;
+        v1 = (u8 *)gGameWork.unkEC->unk5C;
     }
-    D_80229500(arg0, &D_801BBBF0);
+    D_80229500(arg0, &gGameWork);
     v1[0x9C] = 1;
     arg0->unk96 = battleRand(8) << 10;
     gobjSetMidProc(arg0, cpuBellowsManMove);

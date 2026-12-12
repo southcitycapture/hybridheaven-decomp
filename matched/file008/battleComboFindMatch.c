@@ -8,7 +8,7 @@ typedef struct battleComboFindMatch_Struct {
 extern battleComboFindMatch_Struct gMatchCombos[];
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2) {
     u8 count = 0;
@@ -17,7 +17,7 @@ u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2) {
     u8 j;
     u8 value;
 
-    if (arg0 == D_801BBBF0 + 0x44C) {
+    if (arg0 == gGameWork + 0x44C) {
         data = gCustomCombosP1[arg2].data;
     } else {
         data = gCustomCombosP2[arg2].data;

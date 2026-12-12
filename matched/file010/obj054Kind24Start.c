@@ -5,12 +5,12 @@ struct obj054Kind15Start_Local {
     s32 unk8;
     s32 unkC;
 };
-extern struct obj054Kind15Start_Local D_80164F40;
+extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 extern u8 D_8017AF90[];
 extern u8 D_80217B60[];
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012C97C(s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetAddr(s32, s32);
 
 
 struct obj054Kind24Start_StructInner {
@@ -70,7 +70,7 @@ extern s32 D_80006214(void *);
 void obj054Kind24Start(struct obj054Kind24Start_StructArg0 *arg0, struct obj054Kind24Start_StructArg1 *arg1) {
     struct obj054Kind15Start_Local local;
 
-    local = D_80164F40;
+    local = gSdataModelDobjDesc;
     local.unk4 = 0x80000900;
     dobjCreate(arg0, &local);
     if (!(arg0->unkAC & 0x10)) {
@@ -91,8 +91,8 @@ void obj054Kind24Start(struct obj054Kind24Start_StructArg0 *arg0, struct obj054K
     arg1->o[0]->unk30->unk4E = B_801BBBF0[0xF34];
     arg1->o[0]->unk30->unk4F = B_801BBBF0[0xF35];
     if (!(arg0->unkAC & 0x10)) {
-        func_8012C89C(arg0, 0, 0xDE, 0);
-        func_8012C89C(arg0, 1, 0xDE, 1);
+        objSetDobjKindModel(arg0, 0, 0xDE, 0);
+        objSetDobjKindModel(arg0, 1, 0xDE, 1);
         arg1->o[1]->unk30->unk24 |= 0x100;
         arg1->o[1]->unk30->unk30 = (s32)D_80217B60 | 0x40000000;
         arg1->o[1]->unk30->unk10 = arg0->unkA0;
@@ -105,10 +105,10 @@ void obj054Kind24Start(struct obj054Kind24Start_StructArg0 *arg0, struct obj054K
         arg1->o[1]->unk30->unk49 = 0;
         arg1->o[1]->unk30->unk4A = 0;
         arg1->o[1]->unk30->unk4B = 0xFF;
-        arg0->unk74 = func_8012C97C(0xDE, 2);
+        arg0->unk74 = kindGetAddr(0xDE, 2);
     } else {
-        func_8012C89C(arg0, 0, 0xDB, 0);
-        arg0->unk74 = func_8012C97C(0xDB, 1);
+        objSetDobjKindModel(arg0, 0, 0xDB, 0);
+        arg0->unk74 = kindGetAddr(0xDB, 1);
     }
     arg0->unk3C = 0;
     arg0->unk92 = 0;

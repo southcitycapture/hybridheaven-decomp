@@ -26,7 +26,7 @@ void efKind36Main(efKind36Main_Struct0 *arg0, efKind36Main_Struct1 **arg1) {
     s32 c;
     efKind36Main_Struct2 *o;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     i = 0;
     if (arg0->unk94 > 0) do {
         o = arg1[i]->unk30;

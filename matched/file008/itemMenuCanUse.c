@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 itemTargetsOther(u8);
-extern u8 func_802242D0(void *);
+extern u8 battleFighterFacingOpponent(void *);
 
 typedef struct itemMenuCanUse_StructB {
     u8 pad[0x5C];
@@ -36,18 +36,18 @@ s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0) {
     if (gameIsMode11() != 0) {
         return 0;
     }
-    if (func_80126944() == 1) {
-        if (*(u8 *)(D_801BBBF0 + 0x1030) == 0) {
-            a0 = *(void **)(D_801BBBF0 + 0xDC);
+    if (battleIsActive() == 1) {
+        if (*(u8 *)(gGameWork + 0x1030) == 0) {
+            a0 = *(void **)(gGameWork + 0xDC);
         } else {
-            a0 = *(void **)(D_801BBBF0 + 0xEC);
+            a0 = *(void **)(gGameWork + 0xEC);
         }
-        sp1F = func_802242D0(a0);
+        sp1F = battleFighterFacingOpponent(a0);
         if ((itemTargetsOther(sp1E) != 0) || (itemIsInstantInBattle(sp1E) != 0)) {
-            if (sp20 == (s32)D_801BBBF0 + 0x44C) {
-                v = (*(itemMenuCanUse_StructB **)(D_801BBBF0 + 0xDC))->unk5C;
+            if (sp20 == (s32)gGameWork + 0x44C) {
+                v = (*(itemMenuCanUse_StructB **)(gGameWork + 0xDC))->unk5C;
             } else {
-                v = (*(itemMenuCanUse_StructB **)(D_801BBBF0 + 0xEC))->unk5C;
+                v = (*(itemMenuCanUse_StructB **)(gGameWork + 0xEC))->unk5C;
             }
             if (v[0x9C] == 2) {
                 return 0;

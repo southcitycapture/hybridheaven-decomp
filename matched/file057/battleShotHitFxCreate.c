@@ -26,7 +26,7 @@ typedef struct battleShotHitFxCreate_StructG {
     s32 unkEC;
 } battleShotHitFxCreate_StructG;
 
-extern battleShotHitFxCreate_StructG D_801BBBF0;
+extern battleShotHitFxCreate_StructG gGameWork;
 extern u8 D_8038557C[];
 
 extern void *gobjCreateChild();
@@ -39,14 +39,14 @@ void *battleShotHitFxCreate(s32 arg0, u8 arg1)
   s32 unkDC;
   void *temp_v0;
   void *var_a0;
-  unkDC = D_801BBBF0.unkDC;
+  unkDC = gGameWork.unkDC;
   if (arg0 != unkDC)
   {
     sp24 = unkDC;
   }
   else
   {
- sp24 = D_801BBBF0.unkEC; } if (arg0 == unkDC) { var_a2 = D_801BC03C; } else { var_a2 = D_801BC3D8; } sp1F = ((u8 *) var_a2)[0x2D9]; temp_v0 = gobjCreateChild(sp24, &D_8038557C, var_a2, (void *) arg0); D_8038CC14 = (s32) temp_v0; var_a0 = temp_v0; if (temp_v0 != 0) { ((battleShotHitFxCreate_Struct *) temp_v0)->unk30 = sp1F; ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk40 = arg1; 
+ sp24 = gGameWork.unkEC; } if (arg0 == unkDC) { var_a2 = D_801BC03C; } else { var_a2 = D_801BC3D8; } sp1F = ((u8 *) var_a2)[0x2D9]; temp_v0 = gobjCreateChild(sp24, &D_8038557C, var_a2, (void *) arg0); D_8038CC14 = (s32) temp_v0; var_a0 = temp_v0; if (temp_v0 != 0) { ((battleShotHitFxCreate_Struct *) temp_v0)->unk30 = sp1F; ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk40 = arg1; 
     (*((battleShotHitFxCreate_Struct *) D_8038CC14)).unk7C = ((u8 *) var_a2)[0x2DA];
     ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk8C = sp24;
     ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk90 = (s32) arg0;

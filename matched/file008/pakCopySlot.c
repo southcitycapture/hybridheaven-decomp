@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 u8 contPakWriteSave(u8, s32, s32, s32, s32);
-s32 func_8001F430(s32);
+s32 heapMallocClear(s32);
 extern s32 heapFree(s32);
 u8 pakReadDir(u8 arg0, s32 arg1);
 
@@ -23,7 +23,7 @@ u8 pakCopySlot(arg0, arg1, arg2, arg3)
     pakCopySlot_Struct *p;
 
     r = 0;
-    sp20 = func_8001F430(0xD00);
+    sp20 = heapMallocClear(0xD00);
     if (arg0 == 1) goto a1;
     if (arg0 != 2) goto b0;
     if (1) goto a2;

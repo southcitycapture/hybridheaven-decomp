@@ -3,7 +3,7 @@ extern s32 pakLoadSlotByPort(arg0, arg1);
 extern u16 D_80089474[];
 extern u16 D_801BBF42;
 extern void joyResetRepeat(s32);
-extern void func_80017990(void *);
+extern void msgStartIfIdle(void *);
 void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2);
 s32 pakSelectedSlotEmpty(void);
 s32 pakLoadSelectedSlot(void);
@@ -88,28 +88,28 @@ void pakDirClear(void *arg0) {
 }
 
 
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern u8 D_80180280[];
 
 void pakPromptConnect(void) {
-    func_800179B0(D_80180280);
+    msgStart(D_80180280);
 }
 
 
-s32 func_800178E8();                                /* extern */
+s32 msgIsDone();                                /* extern */
 
 s32 pakMsgIdle(void) {
-    if (func_800178E8() != 0) {
+    if (msgIsDone() != 0) {
         return 1;
     }
     return 0;
 }
 
-#define func_800179B0 func_800179B0__pakLoadMenuInit
+#define msgStart msgStart__pakLoadMenuInit
 #define pakDirClear pakDirClear__pakLoadMenuInit
 
 extern void joySetRepeat(u32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800179B0(void *p);
+extern void msgStart(void *p);
 extern void pakDirClear(void *p);
 extern void pakLoadMenuDrawFrame(void);
 extern void pakDrawDirectory(s32 a0, s32 a1, void *p);
@@ -130,11 +130,11 @@ void pakLoadMenuInit(void) {
     gPakCursorLeft = 0;
     pakDirClear(gPakDir1);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_800179B0(D_80180458);
+    msgStart(D_80180458);
     pakLoadMenuDrawFrame();
     pakDrawDirectory(0, 0xFF, D_801BEB84);
 }
-#undef func_800179B0
+#undef msgStart
 #undef pakDirClear
 
 #define D_80089474 D_80089474__pakLoadMenuUpdate
@@ -144,7 +144,7 @@ void pakLoadMenuInit(void) {
 #define D_8018071C D_8018071C__pakLoadMenuUpdate
 #define D_801BBF42 D_801BBF42__pakLoadMenuUpdate
 #define joyResetRepeat joyResetRepeat__pakLoadMenuUpdate
-#define func_80017990 func_80017990__pakLoadMenuUpdate
+#define msgStartIfIdle msgStartIfIdle__pakLoadMenuUpdate
 #define pakCursorMoveLeft pakCursorMoveLeft__pakLoadMenuUpdate
 #define pakSelectedSlotEmpty pakSelectedSlotEmpty__pakLoadMenuUpdate
 #define pakLoadSelectedSlot pakLoadSelectedSlot__pakLoadMenuUpdate
@@ -155,7 +155,7 @@ void pakLoadMenuInit(void) {
 extern u16 D_80089474[];
 extern u16 D_801BBF42;
 extern void joyResetRepeat(s32);
-extern void func_80017990(void *);
+extern void msgStartIfIdle(void *);
 void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2);
 s32 pakSelectedSlotEmpty(void);
 s32 pakLoadSelectedSlot(void);
@@ -175,7 +175,7 @@ extern u8 D_801BEB84[];
 extern s8 D_801BEBCC;
 extern s8 D_801BEC03;
 extern s8 D_801BEC04;
-s32 func_800178E8();                                /* extern */
+s32 msgIsDone();                                /* extern */
 extern void pakDrawDirectory(s32 a0, s32 a1, void *p);
 
 
@@ -183,7 +183,7 @@ extern void pakDrawDirectory(s32 a0, s32 a1, void *p);
 s32 pakLoadMenuUpdate(void)
 {
 
-    if (func_800178E8() == 0) return 0;
+    if (msgIsDone() == 0) return 0;
     if (*(u8 *)&D_801BEC03 == 1U) {
         pakSlotUnhighlightAll();
         if (pakScrollStep() != 0) D_801BEC03 = 0;
@@ -203,10 +203,10 @@ s32 pakLoadMenuUpdate(void)
     case 2:
         if (D_80089474[2] & 0xB000) {
             if (pakSelectedSlotEmpty() != 0) {
-                func_80017990(D_80180668);
+                msgStartIfIdle(D_80180668);
             } else {
                 D_801BEBCC = 3;
-                func_80017990(D_80180598);
+                msgStartIfIdle(D_80180598);
             }
         }
         pakCursorMoveLeft(0, 4, (s32)D_801BEB84);
@@ -219,10 +219,10 @@ s32 pakLoadMenuUpdate(void)
     case 4:
         if (pakLoadSelectedSlot() == 0) {
             D_801BEBCC = 5;
-            func_80017990(D_801806E4);
+            msgStartIfIdle(D_801806E4);
         } else {
             D_801BEBCC = 1;
-            func_80017990(D_8018071C);
+            msgStartIfIdle(D_8018071C);
         }
         return 0;
     case 5:
@@ -239,7 +239,7 @@ s32 pakLoadMenuUpdate(void)
 #undef D_8018071C
 #undef D_801BBF42
 #undef joyResetRepeat
-#undef func_80017990
+#undef msgStartIfIdle
 #undef pakCursorMoveLeft
 #undef pakSelectedSlotEmpty
 #undef pakLoadSelectedSlot
@@ -263,10 +263,10 @@ s32 pakSelectedArea(void) {
 
 extern void pakSaveMenuDrawFrame(void);
 extern u8 D_8018079C[];
-extern s8 D_801BBBF0;
+extern s8 gGameWork;
 
 void pakSaveMenuInit(void) {
-    D_801BBBF0 = 0;
+    gGameWork = 0;
     D_801BEBCC = 0;
     D_801BEC03 = 0;
     gPakSelected = 1;
@@ -274,7 +274,7 @@ void pakSaveMenuInit(void) {
     gPakCursorLeft = 0;
     pakDirClear(gPakDir1);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_800179B0(D_8018079C);
+    msgStart(D_8018079C);
     pakSaveMenuDrawFrame();
     pakDrawDirectory(0, 0xFF, D_801BEB84);
 }
@@ -286,7 +286,7 @@ void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2);
 s32 pakReadDirByPort(u8 arg0, u8 *arg1);
 extern void joyResetRepeat(s32);
 extern void contPakRumbleInit(s32);
-extern void func_80017990(void *);
+extern void msgStartIfIdle(void *);
 extern s32 pakSaveSelectedSlot(void);
 extern void pakSlotHighlight(u8, u8);
 extern void pakSlotUnhighlightAll(void);
@@ -299,7 +299,7 @@ extern u16 D_801BBF42;
 
 s32 pakSaveMenuUpdate(void) {
     s32 state;
-    if (func_800178E8() == 0) return 0;
+    if (msgIsDone() == 0) return 0;
     if (*(u8 *)&D_801BEC03 == 1) {
         pakSlotUnhighlightAll();
         if (pakScrollStep() != 0) D_801BEC03 = 0;
@@ -320,7 +320,7 @@ state0:
     goto done;
 state1:
     if (D_80089474[2] & 0xB000) {
-        func_80017990(D_801808E8);
+        msgStartIfIdle(D_801808E8);
         D_801BEBCC = 2;
     }
     pakCursorMoveLeft(0, 4, (s32)D_801BEB84);
@@ -328,8 +328,8 @@ state1:
     return 0;
 state2:
     if (D_801BBF42 == 0) {
-        if (pakSaveSelectedSlot() == 0) func_80017990(D_801809CC);
-        else func_80017990(D_80180A04);
+        if (pakSaveSelectedSlot() == 0) msgStartIfIdle(D_801809CC);
+        else msgStartIfIdle(D_80180A04);
     }
     D_801BEBCC = 3;
     goto done;
@@ -358,7 +358,7 @@ typedef struct pakBattlePrintMsg_Struct30 {
     s32 unk15C;
 } pakBattlePrintMsg_Struct30;
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern pakBattlePrintMsg_Struct190 D_801812F0;
 extern pakBattlePrintMsg_Struct30 gPakBattleMsgs;
 extern const u8 D_8018ED1C[];
@@ -372,10 +372,10 @@ void pakBattlePrintMsg(u8 arg0, u8 arg1) {
 
     sp190 = D_801812F0;
     sp30 = gPakBattleMsgs;
-    func_8001B204(((u8 *) &sp190)[arg0 * 12], ((u8 *) &sp190)[arg0 * 12 + 1], ((u8 *) &sp190)[arg0 * 12 + 2], D_8018ED1C, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[0]);
-    func_8001B204(((u8 *) &sp190)[arg0 * 12 + 3], ((u8 *) &sp190)[arg0 * 12 + 4], ((u8 *) &sp190)[arg0 * 12 + 5], D_8018ED24, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[1]);
-    func_8001B204(((u8 *) &sp190)[arg0 * 12 + 6], ((u8 *) &sp190)[arg0 * 12 + 7], ((u8 *) &sp190)[arg0 * 12 + 8], D_8018ED2C, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[2]);
-    func_8001B204(((u8 *) &sp190)[arg0 * 12 + 9], ((u8 *) &sp190)[arg0 * 12 + 10], ((u8 *) &sp190)[arg0 * 12 + 11], D_8018ED34, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[3]);
+    msgPrintf(((u8 *) &sp190)[arg0 * 12], ((u8 *) &sp190)[arg0 * 12 + 1], ((u8 *) &sp190)[arg0 * 12 + 2], D_8018ED1C, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[0]);
+    msgPrintf(((u8 *) &sp190)[arg0 * 12 + 3], ((u8 *) &sp190)[arg0 * 12 + 4], ((u8 *) &sp190)[arg0 * 12 + 5], D_8018ED24, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[1]);
+    msgPrintf(((u8 *) &sp190)[arg0 * 12 + 6], ((u8 *) &sp190)[arg0 * 12 + 7], ((u8 *) &sp190)[arg0 * 12 + 8], D_8018ED2C, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[2]);
+    msgPrintf(((u8 *) &sp190)[arg0 * 12 + 9], ((u8 *) &sp190)[arg0 * 12 + 10], ((u8 *) &sp190)[arg0 * 12 + 11], D_8018ED34, 4, ((s32 *) ((u8 *) &sp30 + arg1 * 16))[3]);
 }
 
 
@@ -384,34 +384,34 @@ extern const u8 D_8018ED44[];
 
 void pakBattleDrawCursor(u8 arg0, u8 arg1) {
     if (arg0 == 0) {
-        func_8001B204(0xF, 0x22, (s16) ((arg1 * 0xD) + 0xA7), D_8018ED3C, 4);
+        msgPrintf(0xF, 0x22, (s16) ((arg1 * 0xD) + 0xA7), D_8018ED3C, 4);
         return;
     }
-    func_8001B204(0x13, 0xA8, (s16) ((arg1 * 0xD) + 0xA7), D_8018ED44, 4);
+    msgPrintf(0x13, 0xA8, (s16) ((arg1 * 0xD) + 0xA7), D_8018ED44, 4);
 }
 
-#define func_8001B204 func_8001B204__pakBattleClearCursor
+#define msgPrintf msgPrintf__pakBattleClearCursor
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern const u8 D_8018ED4C[];
 extern const u8 D_8018ED50[];
 
 void pakBattleClearCursor(u8 arg0) {
     if (!arg0) {
-        func_8001B204(0xF, 0, 0, D_8018ED4C);
+        msgPrintf(0xF, 0, 0, D_8018ED4C);
         return;
     }
-    func_8001B204(0x13, 0, 0, D_8018ED50);
+    msgPrintf(0x13, 0, 0, D_8018ED50);
 }
-#undef func_8001B204
+#undef msgPrintf
 
 #define D_801BEBCC D_801BEBCC__pakBattleLoadInit
 #define D_801BEC03 D_801BEC03__pakBattleLoadInit
 #define D_801BEC04 D_801BEC04__pakBattleLoadInit
 #define gPakCursorLeft gPakCursorLeft__pakBattleLoadInit
-#define func_800179B0 func_800179B0__pakBattleLoadInit
+#define msgStart msgStart__pakBattleLoadInit
 
-extern void func_800179B0(void *p);
+extern void msgStart(void *p);
 extern void pakBattleLoadDrawFrame(void);
 extern u8 D_801812A0[];
 extern u8 D_801BEBCC;
@@ -434,14 +434,14 @@ void pakBattleLoadInit(void) {
     gPakCursorLeft = 0;
     joySetRepeat(0x0C000C0C, 10, 2, 0);
     joySetRepeat(0x0C000C0C, 10, 2, 1);
-    func_800179B0(D_801812A0);
+    msgStart(D_801812A0);
     pakBattleLoadDrawFrame();
 }
 #undef D_801BEBCC
 #undef D_801BEC03
 #undef D_801BEC04
 #undef gPakCursorLeft
-#undef func_800179B0
+#undef msgStart
 
 
 #define D_800692B0 D_800692B0__pakBattleLoadUpdate
@@ -519,7 +519,7 @@ s32 pakBattleLoadUpdate(void)
     states = D_80181468;
     values = D_80181470;
     choices = D_80181478;
-    if (!func_800178E8()) return 0;
+    if (!msgIsDone()) return 0;
     if ((u8)D_801BEC03 == 1) {
         pakSlotUnhighlight(0);
         if (pakScrollStep()) D_801BEC03 = 0;
@@ -553,7 +553,7 @@ s32 pakBattleLoadUpdate(void)
             break;
         case 1: if (PRESS) D_801BEBCC = 2; break;
         case 2: joyResetRepeat(0); joyResetRepeat(1); D_801BEBCC = 3; break;
-        case 3: func_80017990(D_801812D8); D_801BEBCC = 4; break;
+        case 3: msgStartIfIdle(D_801812D8); D_801BEBCC = 4; break;
         case 4: return 2;
         START(10, 1, 1)
         case 11:
@@ -715,7 +715,7 @@ s32 pakBattleLoadUpdate(void)
     if (D_801BEBCD == 254 && (u8)D_801BEBCC == 254) {
         pakBattlePrintMsg(0, 0); *(u8 *)&D_801BEBCC = 255;
         pakBattlePrintMsg(1, 0); D_801BEBCD = 255;
-        func_80017990(D_801812D8);
+        msgStartIfIdle(D_801812D8);
     }
     return 0;
 }
@@ -783,15 +783,15 @@ void pakSaveMenuInitAlt(void) {
     gPakCursorLeft = 0;
     pakDirClear(gPakDir1);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_800179B0(D_80180458);
+    msgStart(D_80180458);
     pakSaveMenuDrawFrame();
     pakDrawDirectory(0, 0xFF, D_801BEB84);
 }
 
-#define func_800179B0 func_800179B0__pakTitleLoadInit
+#define msgStart msgStart__pakTitleLoadInit
 #define pakDirClear pakDirClear__pakTitleLoadInit
 
-extern void func_800179B0(void *p);
+extern void msgStart(void *p);
 extern void pakDirClear(void *p);
 extern u8 D_801804F8[];
 
@@ -803,11 +803,11 @@ void pakTitleLoadInit(void) {
     gPakCursorLeft = 0;
     pakDirClear(gPakDir1);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_800179B0(D_801804F8);
+    msgStart(D_801804F8);
     pakLoadMenuDrawFrame();
     pakDrawDirectory(0, 0xFF, D_801BEB84);
 }
-#undef func_800179B0
+#undef msgStart
 #undef pakDirClear
 
 #define D_80180598 D_80180598__pakTitleLoadUpdate
@@ -837,7 +837,7 @@ extern u8 D_8018071C[];
 
 s32 pakTitleLoadUpdate(void)
 {
-    if (func_800178E8() == 0) {
+    if (msgIsDone() == 0) {
         return 0;
     }
     if (D_801BEC03 == 1) {
@@ -866,10 +866,10 @@ s32 pakTitleLoadUpdate(void)
     case 2:
         if (D_80089474[2] & 0xB000) {
             if (pakSelectedSlotEmpty() != 0) {
-                func_80017990(D_80180668);
+                msgStartIfIdle(D_80180668);
             } else {
                 D_801BEBCC = 3;
-                func_80017990(D_80180598);
+                msgStartIfIdle(D_80180598);
             }
         }
         pakCursorMoveLeft(0, 4, (s32)D_801BEB84);
@@ -886,10 +886,10 @@ s32 pakTitleLoadUpdate(void)
     case 4:
         if (pakLoadSelectedSlot() == 0) {
             D_801BEBCC = 5;
-            func_80017990(D_801806E4);
+            msgStartIfIdle(D_801806E4);
         } else {
             D_801BEBCC = 1;
-            func_80017990(D_8018071C);
+            msgStartIfIdle(D_8018071C);
         }
         return 0;
     case 5:
@@ -931,7 +931,7 @@ void pakEditMenuInit(void) {
     D_801BEBFF = 0;
     D_801BEBD8[4] = 3;
     D_801BEBD8[12] = 4;
-    func_800179B0(D_80180B38);
+    msgStart(D_80180B38);
     pakDrawDirectory(0, 0xFF, D_801BEBDC);
     pakDrawDirectory(1, 0xFF, D_801BEBDC);
     pakEditMenuDrawFrame();
@@ -969,7 +969,7 @@ void pakEditMenuInit(void) {
 #define D_801BBF44 D_801BBF44__pakEditMenuUpdate
 #define D_801BEBAC D_801BEBAC__pakEditMenuUpdate
 #define D_801BEBFE D_801BEBFE__pakEditMenuUpdate
-#define func_8001A804 func_8001A804__pakEditMenuUpdate
+#define winSet winSet__pakEditMenuUpdate
 #define pakCursorMoveLeft pakCursorMoveLeft__pakEditMenuUpdate
 #define pakCursorMoveRight pakCursorMoveRight__pakEditMenuUpdate
 #define pakReadDirByPort pakReadDirByPort__pakEditMenuUpdate
@@ -988,7 +988,7 @@ extern void pakRedrawSlots(s32 a0, s32 a1, void *a2);
 #define D_801BEC04 (*(u8 *)&D_801BEC04)
 #define gPakCursorLeft (*(u8 *)&gPakCursorLeft)
 extern void pakSlotUnhighlight(s32);
-extern void func_8001A804(u8, u8 *, ...);
+extern void winSet(u8, u8 *, ...);
 extern s32 D_8014168C(u8, u8, u8, u8);
 extern u16 D_80089494;
 extern u16 D_801BBF44;
@@ -1017,7 +1017,7 @@ extern const u8 D_8018EEE4[];
 
 s32 pakEditMenuUpdate(void)
 {
-    if (func_800178E8() == 0) {
+    if (msgIsDone() == 0) {
         return 0;
     }
     if ((u8)D_801BEC03 == 1) {
@@ -1041,9 +1041,9 @@ s32 pakEditMenuUpdate(void)
         D_801BEC00 = 0;
         gPakCursorRight = 0;
         if (D_80089494 == 1) {
-            func_80017990(D_80180BA8);
+            msgStartIfIdle(D_80180BA8);
         } else {
-            func_80017990(D_80180B54);
+            msgStartIfIdle(D_80180B54);
         }
         D_801BEBCC = 1;
         break;
@@ -1054,7 +1054,7 @@ s32 pakEditMenuUpdate(void)
         default:
             return 0;
         case 0:
-            func_80017990(D_80181214);
+            msgStartIfIdle(D_80181214);
             D_801BEBCC = 9;
             break;
         case 1:
@@ -1070,8 +1070,8 @@ s32 pakEditMenuUpdate(void)
         case 3:
             pakDrawDirectory(0, 0, D_801BEBDC);
             pakDrawDirectory(1, 0, D_801BEBDC);
-            func_80017990(D_80180DD8);
-            func_8001A804(9, D_8018ED54, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+            msgStartIfIdle(D_80180DD8);
+            winSet(9, D_8018ED54, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
             D_801BEBCC = 2;
             break;
         }
@@ -1079,8 +1079,8 @@ s32 pakEditMenuUpdate(void)
     case 2:
         if (D_80089474[2] & 0xB000) {
             gPakSelected = (u8)gPakCursorLeft;
-            func_80017990(D_80180E80);
-            func_8001A804(9, D_8018ED7C, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+            msgStartIfIdle(D_80180E80);
+            winSet(9, D_8018ED7C, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
             D_801BEBCC = 3;
         }
         pakCursorMoveLeft(0, 2, (s32)D_801BEBDC);
@@ -1101,26 +1101,26 @@ s32 pakEditMenuUpdate(void)
         gPakCursorRight = 0;
         pakDrawDirectory(0, 0, D_801812E8[(u8)gPakSelected]);
         pakDrawDirectory(1, 0, D_801812E8[D_801BEBFE]);
-        func_80017990(D_80180F28);
-        func_8001A804(9, D_8018EDA4, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+        msgStartIfIdle(D_80180F28);
+        winSet(9, D_8018EDA4, 0xA6, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
         if (gPakSelected == 0 && D_801BEBFE == 0) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EDCC, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EDCC, 1, 0, 1, 0);
         }
         if (gPakSelected == 0 && D_801BEBFE == 1) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EE08, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EE08, 1, 0, 1, 0);
         }
         if (gPakSelected == 1 && D_801BEBFE == 0) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EE44, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EE44, 1, 0, 1, 0);
         }
         if (gPakSelected == 1 && D_801BEBFE == 1) {
-            func_8001B204(0xB, 0x26, 0x30, D_8018EE80, 1, 0, 1, 0);
+            msgPrintf(0xB, 0x26, 0x30, D_8018EE80, 1, 0, 1, 0);
         }
         D_801BEBCC = 5;
         break;
     case 5:
         if (D_80089474[2] & 0xB000) {
-            func_80017990(D_80180F94);
-            func_8001A804(9, D_8018EEBC, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
+            msgStartIfIdle(D_80180F94);
+            winSet(9, D_8018EEBC, 0x20, 0x42, 0x7A, 0x5C, 0, 0, 0, 0, 0x80, 0, 0, 0, 0);
             D_801BEBCC = 6;
         }
         pakCursorMoveLeft(0, 4, (s32)D_801812E8[(u8)gPakSelected]);
@@ -1128,8 +1128,8 @@ s32 pakEditMenuUpdate(void)
         return 0;
     case 6:
         if (D_80089474[2] & 0xB000) {
-            func_80017990(D_80181010);
-            func_8001A804(9, D_8018EEE4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            msgStartIfIdle(D_80181010);
+            winSet(9, D_8018EEE4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             D_801BEBCC = 7;
         }
         pakCursorMoveRight(0, 4, (s32)D_801812E8[D_801BEBFE]);
@@ -1140,12 +1140,12 @@ s32 pakEditMenuUpdate(void)
             if (D_8014168C((u8)(gPakSelected + 1), (u8)(D_801BEBFE + 1), (u8)gPakCursorLeft, gPakCursorRight) == 0 &&
                 pakReadDirByPort(D_801BEBFE + 1, D_801812E8[D_801BEBFE]) == 0) {
                 pakRedrawSlots(1, 1, D_801812E8[D_801BEBFE] + (gPakCursorRight - D_801BEC00) * 8);
-                func_80017990(D_801810D4);
+                msgStartIfIdle(D_801810D4);
             } else {
-                func_80017990(D_8018110C);
+                msgStartIfIdle(D_8018110C);
             }
         } else {
-            func_80017990(D_80181150);
+            msgStartIfIdle(D_80181150);
         }
         D_801BEBCC = 8;
         break;
@@ -1192,7 +1192,7 @@ s32 pakEditMenuUpdate(void)
 #undef D_801BBF44
 #undef D_801BEBAC
 #undef D_801BEBFE
-#undef func_8001A804
+#undef winSet
 #undef pakCursorMoveLeft
 #undef pakCursorMoveRight
 #undef pakReadDirByPort
@@ -1341,7 +1341,7 @@ typedef struct pakSaveSelectedSlot_StructG {
     u8 unk1D;
 } pakSaveSelectedSlot_StructG;
 
-#define G ((pakSaveSelectedSlot_StructG *)&D_801BBBF0)
+#define G ((pakSaveSelectedSlot_StructG *)&gGameWork)
 #define P1 ((pakSaveSelectedSlot_StructData *)(gPakDir1 + (u8)gPakCursorLeft * 8))
 #define P2 ((pakSaveSelectedSlot_StructData *)(gPakDir2 + (u8)gPakCursorLeft * 8))
 
@@ -1379,7 +1379,7 @@ s32 pakSaveSelectedSlot(void) {
         if (v == 0) {
             P2->unk4 = 1;
             P2->unk5 = 1;
-            if (*(u8 *)&D_801BBBF0 == 0) {
+            if (*(u8 *)&gGameWork == 0) {
                 P2->unk6 = roomGetAreaRoomCode() >> 8;
             } else {
                 P2->unk6 = 0xFF;
@@ -1507,12 +1507,12 @@ l3:
 #define D_801BEC30 D_801BEC30__pakCopySlot
 #define contPakReadSave contPakReadSave__pakCopySlot
 #define contPakWriteSave contPakWriteSave__pakCopySlot
-#define func_8001F430 func_8001F430__pakCopySlot
+#define heapMallocClear heapMallocClear__pakCopySlot
 #define heapFree heapFree__pakCopySlot
 #define pakReadDir pakReadDir__pakCopySlot
 extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 u8 contPakWriteSave(u8, s32, s32, s32, s32);
-s32 func_8001F430(s32);
+s32 heapMallocClear(s32);
 extern s32 heapFree(s32);
 u8 pakReadDir(u8 arg0, s32 arg1);
 
@@ -1534,7 +1534,7 @@ u8 pakCopySlot(arg0, arg1, arg2, arg3)
     pakCopySlot_Struct *p;
 
     r = 0;
-    sp20 = func_8001F430(0xD00);
+    sp20 = heapMallocClear(0xD00);
     if (arg0 == 1) goto a1;
     if (arg0 != 2) goto b0;
     if (1) goto a2;
@@ -1586,7 +1586,7 @@ end:
 #undef D_801BEC30
 #undef contPakReadSave
 #undef contPakWriteSave
-#undef func_8001F430
+#undef heapMallocClear
 #undef heapFree
 #undef pakReadDir
 
@@ -1833,7 +1833,7 @@ s32 pakSlotUnpack(s32 arg0) {
                 sp2C[i++] = *p++;
             } while (i < count);
         }
-#define STATE ((pakSlotUnpack_Struct *)&D_801BBBF0)
+#define STATE ((pakSlotUnpack_Struct *)&gGameWork)
         STATE->unk2 = (p[0] << 8) + p[1];
         STATE->unk4 = (p[2] << 8) + p[3];
         p += 0x1C;
@@ -1866,12 +1866,12 @@ s32 pakSlotUnpack(s32 arg0) {
 
 #define gFileLoaderBusy gFileLoaderBusy__pakSlotPack
 #define D_8014B8DC D_8014B8DC__pakSlotPack
-#define func_80126968 func_80126968__pakSlotPack
+#define sndBgmSave sndBgmSave__pakSlotPack
 #define pakSaveSelectedSlot_StructG pakSaveSelectedSlot_StructG__pakSlotPack
 #define savePackPlayerData savePackPlayerData__pakSlotPack
 #define itemObjGetSaveData itemObjGetSaveData__pakSlotPack
 #define itemObjGetSaveSize itemObjGetSaveSize__pakSlotPack
-#define G ((pakSaveSelectedSlot_StructG *)&D_801BBBF0)
+#define G ((pakSaveSelectedSlot_StructG *)&gGameWork)
 extern u8 gFileLoaderBusy[];
 typedef struct pakSaveSelectedSlot_StructG {
     u8 unk0;
@@ -1881,7 +1881,7 @@ typedef struct pakSaveSelectedSlot_StructG {
     u8 padC[0x11];
     u8 unk1D;
 } pakSaveSelectedSlot_StructG;
-#define G ((pakSaveSelectedSlot_StructG *)&D_801BBBF0)
+#define G ((pakSaveSelectedSlot_StructG *)&gGameWork)
 extern u8 *itemObjGetSaveData(void);
 extern s32 itemObjGetSaveSize(void);
 
@@ -1910,11 +1910,11 @@ typedef struct pakSlotPack_Struct {
     u8 unk39D;
 } pakSlotPack_Struct;
 extern void savePackPlayerData(u8 **);
-extern s32 func_80126968();
+extern s32 sndBgmSave();
 extern void D_8014B8DC(u8 *);
 
 #undef G
-#define G (*(pakSlotPack_Struct *)&D_801BBBF0)
+#define G (*(pakSlotPack_Struct *)&gGameWork)
 #define W (arg0[k++])
 
 #define arg0 ((u8 *)arg)
@@ -1942,7 +1942,7 @@ void pakSlotPack(s32 arg) {
     for (i = 0; i < n; i++) {
         arg0[k++] = buf[i];
     }
-    func_80126968(arg0 + k, n);
+    sndBgmSave(arg0 + k, n);
     W = G.unk2 >> 8;
     W = G.unk2 & 0xFF;
     W = G.unk4 >> 8;
@@ -1982,7 +1982,7 @@ void pakSlotPack(s32 arg) {
 #undef arg0
 #undef gFileLoaderBusy
 #undef D_8014B8DC
-#undef func_80126968
+#undef sndBgmSave
 #undef pakSaveSelectedSlot_StructG
 #undef savePackPlayerData
 #undef itemObjGetSaveData
@@ -2021,7 +2021,7 @@ s32 contPakFindSave(u8, s32, u8 *);
 u8 contPakCreateSave(u8, s32, s32);
 extern s32 contPakDeleteEntry(u8, u8);
 u8 contPakWriteSave(u8, s32, s32, s32, s32);
-s32 func_8001F430(s32);
+s32 heapMallocClear(s32);
 extern s32 heapFree(s32);
 void pakHeaderInitBlank(s32);
 
@@ -2039,7 +2039,7 @@ u8 pakCreateFile(u8 arg0) {
     initialResult = contPakCreateSave(arg0, 0, 0x3500);
     sp2B = initialResult;
     if ((initialResult == 0) || (initialResult == 0xC)) {
-        sp24 = func_8001F430(0x100);
+        sp24 = heapMallocClear(0x100);
         pakHeaderInitBlank(sp24);
         sp2B = contPakWriteSave(arg0, 0, 0, 0x100, sp24);
         if ((sp2B != 0) && (contPakFindSave(arg0, 0, &sp2A) == 0)) {
@@ -2051,11 +2051,11 @@ u8 pakCreateFile(u8 arg0) {
 }
 #undef pakHeaderInitBlank
 
-#define func_8001F430 func_8001F430__pakReadDir
+#define heapMallocClear heapMallocClear__pakReadDir
 #define heapFree heapFree__pakReadDir
 #define pakHeaderParse pakHeaderParse__pakReadDir
 
-extern s32 func_8001F430(s32 size);
+extern s32 heapMallocClear(s32 size);
 extern s32 heapFree(s32);
 extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 pakHeaderParse(s32 a0, s32 a1);
@@ -2065,7 +2065,7 @@ u8 pakReadDir(u8 arg0, s32 arg1) {
     s32 sp20;
     s32 temp;
 
-    sp20 = func_8001F430(0x100);
+    sp20 = heapMallocClear(0x100);
     temp = contPakReadSave(arg0, 0, 0, 0x100, sp20);
     var = temp;
     if (temp == 0) {
@@ -2074,7 +2074,7 @@ u8 pakReadDir(u8 arg0, s32 arg1) {
     heapFree(sp20);
     return var;
 }
-#undef func_8001F430
+#undef heapMallocClear
 #undef heapFree
 #undef pakHeaderParse
 
@@ -2094,7 +2094,7 @@ u8 pakWriteDir(arg0, arg1)
     v = contPakProbe(arg0);
     r = v;
     if (v == 0) {
-        sp20 = func_8001F430(0x100);
+        sp20 = heapMallocClear(0x100);
         pakHeaderBuild(arg1, sp20);
         r = contPakWriteSave(arg0, 0, 0, 0x100, sp20);
         heapFree(sp20);
@@ -2111,7 +2111,7 @@ u8 pakLoadSlot(u8 arg0, u8 arg1) {
     s32 sp20;
     s32 temp_v0;
 
-    sp20 = func_8001F430(0xD00);
+    sp20 = heapMallocClear(0xD00);
     temp_v0 = contPakReadSave(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
     var_v1 = temp_v0;
     if (temp_v0 == 0) {
@@ -2129,7 +2129,7 @@ u8 pakSaveSlot(u8 arg0, u8 arg1) {
     s32 sp20;
     u8 temp_v0;
 
-    sp20 = func_8001F430(0xD00);
+    sp20 = heapMallocClear(0xD00);
     pakSlotPack(sp20);
     temp_v0 = contPakWriteSave(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
     sp27 = temp_v0;
@@ -2137,11 +2137,11 @@ u8 pakSaveSlot(u8 arg0, u8 arg1) {
     return sp27;
 }
 
-#define func_8001F430 func_8001F430__pakLoadBattleSlot
+#define heapMallocClear heapMallocClear__pakLoadBattleSlot
 #define heapFree heapFree__pakLoadBattleSlot
 #define pakBattleSlotUnpack pakBattleSlotUnpack__pakLoadBattleSlot
 
-extern s32 func_8001F430(s32 size);
+extern s32 heapMallocClear(s32 size);
 extern s32 heapFree(s32);
 extern s32 pakBattleSlotUnpack(u8 arg0, s32 arg1);
 
@@ -2150,7 +2150,7 @@ u8 pakLoadBattleSlot(u8 arg0, u8 arg1, u8 arg2) {
     s32 sp20;
     s32 ret;
 
-    sp20 = func_8001F430(0xD00);
+    sp20 = heapMallocClear(0xD00);
     ret = contPakReadSave(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
     sp27 = ret;
     if (ret == 0) {
@@ -2159,7 +2159,7 @@ u8 pakLoadBattleSlot(u8 arg0, u8 arg1, u8 arg2) {
     heapFree(sp20);
     return sp27;
 }
-#undef func_8001F430
+#undef heapMallocClear
 #undef heapFree
 #undef pakBattleSlotUnpack
 

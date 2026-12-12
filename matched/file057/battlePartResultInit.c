@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_80006214(void *);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 typedef struct battlePartResultShowAttackUps_StructGlobal {
     u8 pad0[0x21];
     u8 unk21;
@@ -86,9 +86,9 @@ void battlePartResultInit(struct battlePartResultInit_Struct *arg0, s32 arg1) {
     battlePartResultAddFigurePiece(arg0, 0xF2, 0x9C, 7, &sp77);
     arg0->unkAB = D_80006214(arg0);
     for (i = 7; i < 0x1F; i = (i + 1) & 0xFF) {
-        ((struct battlePartResultInit_StructEntry **)D_8008DA88)[i]->unk30->unk8 /= 4;
-        ((struct battlePartResultInit_StructEntry **)D_8008DA88)[i]->unk30->unk9 /= 4;
-        ((struct battlePartResultInit_StructEntry **)D_8008DA88)[i]->unk30->unkA /= 4;
+        ((struct battlePartResultInit_StructEntry **)gProcDobjs)[i]->unk30->unk8 /= 4;
+        ((struct battlePartResultInit_StructEntry **)gProcDobjs)[i]->unk30->unk9 /= 4;
+        ((struct battlePartResultInit_StructEntry **)gProcDobjs)[i]->unk30->unkA /= 4;
     }
     arg0->unkA9 = 0;
     arg0->unk9C = 0;

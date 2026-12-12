@@ -15,5 +15,5 @@ void battleStatusPopupAddSprite(void *arg0, u8 arg1, s16 arg2, s16 arg3, s32 arg
     data.unk2E = 0;
     data.unk2C = 0;
     gSpriteDobjDesc.unkC = &data.unk0;
-    func_80146088(arg0, &gSpriteDobjDesc, arg4);
+    dobjCreateCount(arg0, &gSpriteDobjDesc, arg4);
 }

@@ -4,7 +4,7 @@ typedef struct battleShotHitFxIceLinger_Struct {
     u16 unk3E;
 } battleShotHitFxIceLinger_Struct;
 void battleShotHitFxIceLinger(battleShotHitFxIceLinger_Struct *arg0, s32 arg1);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 extern f32 D_8038A078;
 extern f32 D_8038A07C;
 extern void battleShotHitFxIce();
@@ -22,7 +22,7 @@ void battleShotHitFxIceWait(battleShotHitFxIceWait_StructA *arg0, s32 arg1)
     sndPlay(0x106);
     arg0->unk3E = 0;
     ((battleShotHitFxIceWait_Struct *) D_8038CC14)->unk31 = 2;
-    func_802254F8(arg0, 5, 7);
+    battleFighterRumblePlay(arg0, 5, 7);
     gobjSetMidProc(arg0, battleShotHitFxIce);
     return;
   }

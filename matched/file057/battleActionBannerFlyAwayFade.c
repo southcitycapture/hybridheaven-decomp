@@ -32,11 +32,11 @@ struct battleActionBannerFlyAwayFade_Glob {
 void battleActionBannerFlyAwayFade(struct battleActionBannerFlyAwayFade_Obj *arg0, s32 arg1) {
     arg0->unkB0 = arg0->unkB0 - 1;
     if (arg0->unkB0 < 0) {
-        func_8001B204(0xE, 0, 0x64, "");
+        msgPrintf(0xE, 0, 0x64, "");
         arg0->unkC[0xAE] = 1;
         gobjDestroy(arg0);
         return;
     }
-    func_8001B204(0xE, (s16) (((struct battleActionBannerFlyAwayFade_Glob *) &D_8008DA88)->unk4->unk30->unk0 + 0x468), (s16) ((((struct battleActionBannerFlyAwayFade_Glob *) &D_8008DA88)->unk4->unk30->unk2 - arg0->unk9B) + 3), "%a%m%s", (s32) (arg0->unkB0 * 0xFF) / 8, arg0->unk99, func_8037D320(arg0, (arg0->unk90 ^ 1) & 0xFF));
-    ((struct battleActionBannerFlyAwayFade_Glob *) &D_8008DA88)->unk4->unk30->unkB = (s8) ((s32) (arg0->unkB0 * 0xFF) / 8);
+    msgPrintf(0xE, (s16) (((struct battleActionBannerFlyAwayFade_Glob *) &gProcDobjs)->unk4->unk30->unk0 + 0x468), (s16) ((((struct battleActionBannerFlyAwayFade_Glob *) &gProcDobjs)->unk4->unk30->unk2 - arg0->unk9B) + 3), "%a%m%s", (s32) (arg0->unkB0 * 0xFF) / 8, arg0->unk99, battleActionBannerText(arg0, (arg0->unk90 ^ 1) & 0xFF));
+    ((struct battleActionBannerFlyAwayFade_Glob *) &gProcDobjs)->unk4->unk30->unkB = (s8) ((s32) (arg0->unkB0 * 0xFF) / 8);
 }

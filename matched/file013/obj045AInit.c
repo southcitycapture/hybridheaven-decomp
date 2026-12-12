@@ -30,7 +30,7 @@ typedef struct obj045AInit_Struct {
 } obj045AInit_Struct;
 
 extern void obj045Walk();
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_80246C64[];
 
@@ -48,6 +48,6 @@ void obj045AInit(obj045AInit_Struct *arg0, s32 arg1) {
     temp_v1 = arg0->unk5C;
     arg0->unk9C = (s32)(temp_v0->unk4 + temp_v0->unkC);
     temp_v1->unk78 = 1;
-    func_8013A1B4(arg1, *(obj045AInit_StructD *)D_80246C64, 0x1FFFFF);
+    humanoidSetNodesMotion(arg1, *(obj045AInit_StructD *)D_80246C64, 0x1FFFFF);
     gobjSetMidProc(arg0, obj045Walk);
 }

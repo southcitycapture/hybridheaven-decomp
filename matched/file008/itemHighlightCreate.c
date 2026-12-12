@@ -15,7 +15,7 @@ typedef struct itemHighlightCreate_Ret {
 
 extern itemHighlightCreate_Five gItemHighlightDesc;
 extern struct itemHighlightDestroy_Struct *D_801BED2C;
-extern itemHighlightCreate_Ret *func_8012C4D0(s32, itemHighlightCreate_Five, s32);
+extern itemHighlightCreate_Ret *objCreate(s32, itemHighlightCreate_Five, s32);
 extern s32 itemCreateModelById(void *, u8, f32, f32, f32, s32);
 
 extern s32 gobjCollectDobjs(void *);
@@ -28,8 +28,8 @@ void itemHighlightCreate(s32 arg0, struct itemMenuSpinPreview_Outer *arg1, u8 ar
     unk8 = arg1->unk30->unk8;
     unkC = arg1->unk30->unkC;
     if (arg1 != NULL) {
-        *(s16 *)(D_801BBBF0 + 0x168) = 2;
-        D_801BED2C = (struct itemHighlightDestroy_Struct *)func_8012C4D0(*(s32 *)(D_801BBBF0 + 0x3C), gItemHighlightDesc, 8);
+        *(s16 *)(gGameWork + 0x168) = 2;
+        D_801BED2C = (struct itemHighlightDestroy_Struct *)objCreate(*(s32 *)(gGameWork + 0x3C), gItemHighlightDesc, 8);
         ((itemHighlightCreate_Ret *)D_801BED2C)->unk90 = arg2;
         gItemPreviewHiDobj = itemCreateModelById(D_801BED2C, arg2, unk4, unk8, unkC, 2);
         gItemPreviewDobj = (s32)arg1;

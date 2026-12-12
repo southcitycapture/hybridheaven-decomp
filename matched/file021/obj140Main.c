@@ -30,10 +30,10 @@ struct obj140Main_X {
 };
 extern s32 D_80257150;
 struct obj139WaitFlag1A2_Struct;
-extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
-extern void func_8012636C(void *, s32);
-extern void func_8012C784(void *, s32, u32);
-extern void func_80020744(s32);
+extern struct obj139WaitFlag1A2_Struct gGameWork;
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objSetDobjOwnKindModel(void *, s32, u32);
+extern void sndPlay2(s32);
 void obj140WaitStart(void *arg0, s32 arg1);
 void obj140SegIdle(void *arg0, s32 arg1);
 
@@ -42,19 +42,19 @@ void obj140Main(struct obj140Main_Arg0 *arg0, struct obj140Main_X **arg1) {
     struct obj140Main_Y *y;
     f32 f;
 
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
+    objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
     D_80257150 = 0;
     (*arg1)->unk30->unk30 = D_8017AF38;
     (*arg1)->unk30->unk24 = 0x400;
-    (*arg1)->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-    (*arg1)->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-    (*arg1)->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
-    (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
-    func_8012C784(arg0, 0, (arg0->unk38->unk10 >> 8) & 0xFF);
-    func_8012D918(arg0, 0x500, 0, 0, 0);
+    (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+    (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+    (*arg1)->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
+    (*arg1)->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
+    objSetDobjOwnKindModel(arg0, 0, (arg0->unk38->unk10 >> 8) & 0xFF);
+    dobjSetSegFromKind(arg0, 0x500, 0, 0, 0);
     (*arg1)->unk30->unk20 = 1.0f;
     y = (*arg1)->unk30;
     f = y->unk20;

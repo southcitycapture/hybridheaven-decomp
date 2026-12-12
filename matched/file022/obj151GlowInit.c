@@ -42,12 +42,12 @@ typedef struct obj151GlowInit_StructActor {
     f32 unk90, unk94, unk98;
 } obj151GlowInit_StructActor;
 
-extern obj151GlowInit_StructConfig D_80164F40;
+extern obj151GlowInit_StructConfig gSdataModelDobjDesc;
 extern u8 D_802503C8[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(obj151GlowInit_StructActor *, s32, s32, s32);
-extern void func_8012D8C8(obj151GlowInit_StructActor *, s32, u32, f32, u16, s32);
+extern void objSetDobjKindModel(obj151GlowInit_StructActor *, s32, s32, s32);
+extern void objTexAnimStart(obj151GlowInit_StructActor *, s32, u32, f32, u16, s32);
 extern void gobjSetMidProc(obj151GlowInit_StructActor *, void (*)(struct obj151GlowFade_Struct *, struct obj151GlowFade_Outer **));
 
 void obj151GlowInit(obj151GlowInit_StructActor *arg0, void *arg1) {
@@ -57,7 +57,7 @@ void obj151GlowInit(obj151GlowInit_StructActor *arg0, void *arg1) {
     obj151GlowInit_StructOuter **cur;
     s32 i;
 
-    config = D_80164F40;
+    config = gSdataModelDobjDesc;
     config.unk4 = 0x80000300;
     i = 0;
     do {
@@ -66,8 +66,8 @@ void obj151GlowInit(obj151GlowInit_StructActor *arg0, void *arg1) {
     } while (i <= 0);
     gobjCollectDobjs(arg0);
     for (i = 0, cur = items; i <= 0; i = (s32)((i | 0U) + 1), cur++) {
-        func_8012C89C(arg0, i, 0x4B2, 0);
-        func_8012D8C8(arg0, 0x4B2, 1U, 1.0f, (u8)1, i);
+        objSetDobjKindModel(arg0, i, 0x4B2, 0);
+        objTexAnimStart(arg0, 0x4B2, 1U, 1.0f, (u8)1, i);
         (*cur)->unk30->unk24 = 0x60300;
         (*cur)->unk30->unk30 = (s32) D_802503C8 | 0x40000000;
         (*cur)->unk30->unk48 = 0xFF;

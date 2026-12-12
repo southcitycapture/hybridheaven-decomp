@@ -14,10 +14,10 @@ struct obj044MovePlayer_StructBBBF0 {
     u8 pad0[0xE0];
     struct obj044MovePlayer_StructObj1 *unkE0;
 };
-extern struct obj044MovePlayer_StructBBBF0 D_801BBBF0;
+extern struct obj044MovePlayer_StructBBBF0 gGameWork;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 
 struct obj044Init_StructGlobal {
     u8 pad0[0xE0];
@@ -55,29 +55,29 @@ struct obj044Init_StructA {
     struct obj044Init_StructB *unk30;
 };
 
-extern s32 func_8000C3B0(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void obj044Main();
 
 void obj044Init(s32 arg0, struct obj044Init_StructA **arg1) {
     f32 temp_fv0;
     struct obj044Init_StructB *temp_v1;
 
-    if (((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkE0 != 0) {
-        dobjCreate((void *)arg0, &D_80164F40);
+    if (((struct obj044Init_StructGlobal *)&gGameWork)->unkE0 != 0) {
+        dobjCreate((void *)arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs((void *)arg0);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = ((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkF32;
-        (*arg1)->unk30->unk4D = ((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkF33;
-        (*arg1)->unk30->unk4E = ((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkF34;
-        (*arg1)->unk30->unk4F = ((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkF35;
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = ((struct obj044Init_StructGlobal *)&gGameWork)->unkF32;
+        (*arg1)->unk30->unk4D = ((struct obj044Init_StructGlobal *)&gGameWork)->unkF33;
+        (*arg1)->unk30->unk4E = ((struct obj044Init_StructGlobal *)&gGameWork)->unkF34;
+        (*arg1)->unk30->unk4F = ((struct obj044Init_StructGlobal *)&gGameWork)->unkF35;
         (*arg1)->unk30->unk20 = 1.0f;
         temp_v1 = (*arg1)->unk30;
         temp_fv0 = temp_v1->unk20;
         temp_v1->unk1C = temp_fv0;
         (*arg1)->unk30->unk18 = temp_fv0;
-        func_8012C89C(arg0, 0, 0x23A, 2);
+        objSetDobjKindModel(arg0, 0, 0x23A, 2);
         (*arg1)->unk30->unk4 = 35.0f;
         (*arg1)->unk30->unk8 = 5.0f;
         (*arg1)->unk30->unkC = 310.0f;

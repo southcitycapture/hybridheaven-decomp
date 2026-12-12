@@ -867,7 +867,7 @@ struct demo07Cut0Task2Thread0Act1_StructP {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern s32 func_8038D850;
 extern struct demo07Cut0Task2Thread0Act1_StructP *func_8038D854;
@@ -876,7 +876,7 @@ extern u8 D_8017AE98[];
 s32 demo07Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x43A, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x43A, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -994,13 +994,13 @@ typedef struct demo07Cut0Task3Thread0Act1_Outer {
 
 extern s32 D_8038D8CC;
 extern demo07Cut0Task3Thread0Act1_Outer **D_8038D8D0;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801DA0E8[];
 
 s32 demo07Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x43A, 2);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x43A, 2);
     (*D_8038D8D0)->unk30->unk4 = 0.0f;
     (*D_8038D8D0)->unk30->unk8 = 0.0f;
     (*D_8038D8D0)->unk30->unkC = 65.0f;
@@ -1009,10 +1009,10 @@ s32 demo07Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     (*D_8038D8D0)->unk30->unk1C = 1.0f;
     (*D_8038D8D0)->unk30->unk20 = 1.0f;
     (*D_8038D8D0)->unk30->unk24 = 0x400;
-    (*D_8038D8D0)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*D_8038D8D0)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*D_8038D8D0)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*D_8038D8D0)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*D_8038D8D0)->unk30->unk4C = gGameWork[0xF32];
+    (*D_8038D8D0)->unk30->unk4D = gGameWork[0xF33];
+    (*D_8038D8D0)->unk30->unk4E = gGameWork[0xF34];
+    (*D_8038D8D0)->unk30->unk4F = gGameWork[0xF35];
     (*D_8038D8D0)->unk30->unk30 = (s32)D_801DA0E8 | 0x40000000;
     return 2;
 }
@@ -4711,7 +4711,7 @@ struct demo07Cut1Task2Thread0Act1_StructP {
 s32 demo07Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x43A, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x43A, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -4810,7 +4810,7 @@ typedef struct demo07Cut1Task3Thread0Act1_Outer {
 s32 demo07Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x43A, 2);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x43A, 2);
     (*D_8038D8D0)->unk30->unk4 = 0.0f;
     (*D_8038D8D0)->unk30->unk8 = 0.0f;
     (*D_8038D8D0)->unk30->unkC = 65.0f;
@@ -4819,10 +4819,10 @@ s32 demo07Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     (*D_8038D8D0)->unk30->unk1C = 1.0f;
     (*D_8038D8D0)->unk30->unk20 = 1.0f;
     (*D_8038D8D0)->unk30->unk24 = 0x400;
-    (*D_8038D8D0)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*D_8038D8D0)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*D_8038D8D0)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*D_8038D8D0)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*D_8038D8D0)->unk30->unk4C = gGameWork[0xF32];
+    (*D_8038D8D0)->unk30->unk4D = gGameWork[0xF33];
+    (*D_8038D8D0)->unk30->unk4E = gGameWork[0xF34];
+    (*D_8038D8D0)->unk30->unk4F = gGameWork[0xF35];
     (*D_8038D8D0)->unk30->unk30 = (s32)D_801DA0E8 | 0x40000000;
     return 2;
 }

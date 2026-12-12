@@ -19,8 +19,8 @@ extern void gobjSetMidProc(void *, void *);
 void obj035WaitBattleSlotFree(struct obj035WaitBattleSlotFree_Obj *arg0, s32 arg1);
 
 extern u8 D_801BBFAC[];
-extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
+extern s32 camera_changeEX(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 extern const u8 D_8024A6E4[];
 
@@ -39,8 +39,8 @@ void obj035CamLine43B(struct obj035CamLine43B_StructObj *arg0, s32 arg1) {
     void *temp;
 
     temp = arg0->unk5C;
-    func_8013A334(sp5C, arg1, temp, 6);
-    if (!(func_8011AAF4(&D_8024A6E4, 0x43B, arg0, 0, effect_flags, 8.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4294967296.0f, sp5C[0], sp5C[1], sp5C[2], 0.0f, 35.0f, -1, -1) & 0xFF)) {
+    humanoidGetNodePos(sp5C, arg1, temp, 6);
+    if (!(camera_changeEX(&D_8024A6E4, 0x43B, arg0, 0, effect_flags, 8.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4294967296.0f, sp5C[0], sp5C[1], sp5C[2], 0.0f, 35.0f, -1, -1) & 0xFF)) {
         D_801BBFAC[0x78] = 1;
         gobjSetMidProc(arg0, (void *) obj035WaitBattleSlotFree);
     }

@@ -24,7 +24,7 @@ extern u8 gEntryDoor;
 extern u8 D_801BBF97;
 extern s32 roomGetSpawnLatch(void);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
-extern s32 func_8012FE50(s32, u16, u8, s32, s32);
+extern s32 roomRequestChange(s32, u16, u8, s32, s32);
 
 void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
     s32 flag;
@@ -45,13 +45,13 @@ void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
         flag = 1;
     }
     if (flag && roomGetSpawnLatch() == 0) {
-        table = &D_8018294C[arg0->unk90];
+        table = &gDoorKindTable[arg0->unk90];
         sound = *(u16 *)table->pad12;
         if (sound != 0) {
             pos = arg0->pos;
             sndPlayAtRange((f32)pos->x / 10.0, (f32)pos->y / 10.0,
                          (f32)pos->z / 10.0, 500.0f, sound);
-            table = &D_8018294C[arg0->unk90];
+            table = &gDoorKindTable[arg0->unk90];
         }
         arg0->unk94 = 0.0f;
         callback2 = gDoorSetupProcs[table->unk4];
@@ -71,7 +71,7 @@ void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
                 action = 16;
                 enabled = 0;
             }
-            func_8012FE50(action, D_801BBBF4, mode, 1, enabled);
+            roomRequestChange(action, D_801BBBF4, mode, 1, enabled);
             gEntryDoor = arg0->unkA5;
             D_801BBF97 = arg0->unk92;
         }

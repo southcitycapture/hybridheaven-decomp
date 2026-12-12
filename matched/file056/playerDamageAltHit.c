@@ -2,15 +2,15 @@
 extern s16 D_80388A68;
 void gobjSetMidProc(void *, void *);
 typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
-extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern u16 motionBlendToAll(s32, s32, playerDamageGetUpEnd_Struct, s32);
 typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } playerDamageKnockback_StructE;
-extern void func_8013A28C(s32, playerDamageKnockback_StructE);
-extern s32 func_801518D4(u8, u8, s32);
+extern void humanoidSetBodyMotion(s32, playerDamageKnockback_StructE);
+extern s32 rumblePlay(u8, u8, s32);
 typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
     playerDamageKnockback_StructE e;
@@ -57,18 +57,18 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
 
     p = arg0->unk5C;
     if ((f64)(u32)gPlayerParams[0] * 0.05 < (f64)D_80388A68) {
-        func_801518D4(0, 7, 6);
+        rumblePlay(0, 7, 6);
         if (0 < (u32)D_8038A93D) {
-            func_80011140(arg1, (s32)p, D_80388A2C, 15);
+            motionBlendToAll(arg1, (s32)p, D_80388A2C, 15);
         } else {
-            func_80011140(arg1, (s32)p, D_80388A20, 15);
+            motionBlendToAll(arg1, (s32)p, D_80388A20, 15);
         }
     } else {
-        func_801518D4(0, 3, 5);
+        rumblePlay(0, 3, 5);
         if (0 < (u32)D_8038A93D) {
-            func_80011140(arg1, (s32)p, D_80388A2C, 5);
+            motionBlendToAll(arg1, (s32)p, D_80388A2C, 5);
         } else {
-            func_80011140(arg1, (s32)p, D_80388A20, 5);
+            motionBlendToAll(arg1, (s32)p, D_80388A20, 5);
         }
     }
     eLocal = (playerDamageAltHit_StructEntry *)p;
@@ -93,7 +93,7 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
         }
         eLocal->h4 = 0;
         eLocal->w8 = 8.0f;
-        func_8013A28C(arg1, *(playerDamageKnockback_StructE *)eLocal);
+        humanoidSetBodyMotion(arg1, *(playerDamageKnockback_StructE *)eLocal);
         gPlayerParams[1] = 0;
         gobjSetMidProc(arg0, playerDamageAltDie);
     }

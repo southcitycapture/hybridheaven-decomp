@@ -11,9 +11,9 @@ struct obj054Kind06Step_StructPlayer {
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s16 D_80217CAC;
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt();
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
 struct obj054Kind01Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
@@ -63,13 +63,13 @@ s32 obj054Kind07Step(struct obj054Kind07Step_StructActor *arg0, struct obj054Kin
             func_801C3B94(0);
             arg0->unkAC |= 1;
             COUNT = 0xEF;
-            func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 15.0f,
+            obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 15.0f,
                 (u16)((u16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF), 3.0f, 0.4f, 0xF);
         }
         if (arg0->unk92-- == 0) {
             random.x = randInt(0x190);
             random.z = randInt(0x190);
-            func_80129FB8((f32)(((f64)(random.x - 0xC8) / 100.0) + arg0->unk94),
+            fxSpawnParticle((f32)(((f64)(random.x - 0xC8) / 100.0) + arg0->unk94),
                 arg0->unk98 + 5.0f,
                 (f32)(((f64)(random.z - 0xC8) / 100.0) + arg0->unk9C),
                 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0, 0xA0, -6, 0.07f, 0x12, 0);

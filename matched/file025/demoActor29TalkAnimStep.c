@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801DAC84;
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 
 extern u64 demoTimeGetMicros();
 extern f64 func_80034C24();
@@ -19,16 +19,16 @@ void demoActor29TalkAnimStep(void *arg0) {
         goto c1;
     c0:
         if (D_801DAC84 != 0) {
-            func_8012D844(arg0, 0x28, 4);
+            objSetSeg9FromKind(arg0, 0x28, 4);
         } else {
-            func_8012D844(arg0, 0x28, 0);
+            objSetSeg9FromKind(arg0, 0x28, 0);
         }
         goto end;
     c1:
         if (D_801DAC84 != 0) {
-            func_8012D844(arg0, 0x28, 5);
+            objSetSeg9FromKind(arg0, 0x28, 5);
         } else {
-            func_8012D844(arg0, 0x28, 2);
+            objSetSeg9FromKind(arg0, 0x28, 2);
         }
     end:
         D_801E11E8++;

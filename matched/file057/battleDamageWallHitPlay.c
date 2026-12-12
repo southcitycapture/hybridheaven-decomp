@@ -6,7 +6,7 @@ struct battleStrikeGuardedHit_StructGlobal {
     u8 padE0[0xC];
     s32 unkEC;
 };
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_803864A0[];
@@ -18,15 +18,15 @@ typedef struct battleDamageMotionPlay_G {
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 } battleDamageMotionPlay_G;
-#define GG ((battleDamageMotionPlay_G *)&D_801BBBF0)
+#define GG ((battleDamageMotionPlay_G *)&gGameWork)
 extern void gobjSetMidProc(s32, void *);
-extern u16 func_80011590(s32);
+extern u16 motionScaleFrames(s32);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
 extern u16 func_801DFE28(s32);
 extern u8 battleFighterDownWaitEnd[];
-extern void func_80224E00(s32, s16);
-extern void func_80225540(s32 arg0);
-extern void func_80226710(void *, s32, f32);
+extern void battleFighterRotateHitBox(s32, s16);
+extern void battleFighterRumbleStop(s32 arg0);
+extern void battlePlaySoundAtObj(void *, s32, f32);
 extern void battleStrikeReturn();
 typedef struct battleDamageWallHitPlay_Struct {
     u8 pad0[2];
@@ -88,7 +88,7 @@ void battleDamageWallHitPlay(s32 arg0, void **arg1)
     battleDamageWallHitPlay_StructSub *p;
     battleDamageWallHitPlay_StructObj **po = &obj;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s = (battleDamageWallHitPlay_Struct *) (&D_801BC03C);
     } else {
         s = (battleDamageWallHitPlay_Struct *) (&D_801BC3D8);
@@ -109,24 +109,24 @@ void battleDamageWallHitPlay(s32 arg0, void **arg1)
     animationId = p->unk0;
     if ((animationId == 0x0190006B) || (animationId == 0x0190006C)) {
         soundFrame = (u16) (p->unk8 * 9.0f);
-        if (func_80011590(soundFrame) == p->unk4) {
-            func_80226710(arg0, (u16) ((func_801DFE28(arg0) == 1) ? (0x30D) : (0x30C)), 1.0f);
+        if (motionScaleFrames(soundFrame) == p->unk4) {
+            battlePlaySoundAtObj(arg0, (u16) ((func_801DFE28(arg0) == 1) ? (0x30D) : (0x30C)), 1.0f);
         }
     }
     if ((p->unk0 == 0x0190006E &&
-         ((effectFrame7 = (u16) (p->unk8 * 7.0f), func_80011590(effectFrame7) == p->unk4) ||
-          (effectFrame21 = (u16) (p->unk8 * 21.0f), func_80011590(effectFrame21) == p->unk4))) ||
+         ((effectFrame7 = (u16) (p->unk8 * 7.0f), motionScaleFrames(effectFrame7) == p->unk4) ||
+          (effectFrame21 = (u16) (p->unk8 * 21.0f), motionScaleFrames(effectFrame21) == p->unk4))) ||
         (p->unk0 == 0x0190006C &&
-         (effectFrame30 = (u16) (p->unk8 * 30.0f), func_80011590(effectFrame30) == p->unk4))) {
+         (effectFrame30 = (u16) (p->unk8 * 30.0f), motionScaleFrames(effectFrame30) == p->unk4))) {
         battleLandingThud(arg0, (s32) arg1, 0);
     }
     if (((*po)->unk80 == 2) && (((void *) D_803864A0) == (*po)->unk7C)) {
         a1 = (s->b9 == 3) ? (0x800) : (0x1800);
         inner->unk12 += a1;
-        func_80224E00(arg0, a1);
+        battleFighterRotateHitBox(arg0, a1);
     }
     if (func_801DB6B8(arg0, (s32) arg1, 0) != 0) {
-        func_80225540(arg0);
+        battleFighterRumbleStop(arg0);
         p = (battleDamageWallHitPlay_StructSub *) ((battleDamageWallHitPlay_StructWord *) s)->word;
         if ((((u32) p << 1) >> 30) || (s->unk2 <= 0)) {
             gobjSetMidProc(arg0, battleFighterDownWaitEnd);

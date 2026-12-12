@@ -1,8 +1,8 @@
 #include "context.h"
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 struct debugObjMoveByPad_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };
 extern struct debugObjMoveByPad_G D_800892B0;
 extern u8 D_801E3B00[];
@@ -45,22 +45,22 @@ void debugObjMoveByPad(void) {
         P->unk12 -= 1;
     }
     if (BTN & 1) {
-        P->unk4 += func_8001EAD0(P->unk12);
-        P->unkC -= func_8001EB64(P->unk12);
+        P->unk4 += mathSinTbl13(P->unk12);
+        P->unkC -= mathCosTbl13(P->unk12);
     }
     if (BTN & 2) {
-        P->unk4 -= func_8001EAD0(P->unk12);
-        P->unkC += func_8001EB64(P->unk12);
+        P->unk4 -= mathSinTbl13(P->unk12);
+        P->unkC += mathCosTbl13(P->unk12);
     }
     if (BTN & 8) {
-        P->unk4 += func_8001EAD0(P->unk12);
-        P->unkC += func_8001EB64(P->unk12);
+        P->unk4 += mathSinTbl13(P->unk12);
+        P->unkC += mathCosTbl13(P->unk12);
     }
     if (BTN & 4) {
-        P->unk4 -= func_8001EAD0(P->unk12);
-        P->unkC -= func_8001EB64(P->unk12);
+        P->unk4 -= mathSinTbl13(P->unk12);
+        P->unkC -= mathCosTbl13(P->unk12);
     }
-    func_8001B204(0x14, 0x64, 0x64, D_801E3B00, P->unk12);
-    func_8001B204(0x15, 0x64, 0x6C, D_801E3B0C, (s32)P->unk4);
-    func_8001B204(0x16, 0x64, 0x74, D_801E3B18, (s32)P->unkC);
+    msgPrintf(0x14, 0x64, 0x64, D_801E3B00, P->unk12);
+    msgPrintf(0x15, 0x64, 0x6C, D_801E3B0C, (s32)P->unk4);
+    msgPrintf(0x16, 0x64, 0x74, D_801E3B18, (s32)P->unkC);
 }

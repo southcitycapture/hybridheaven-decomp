@@ -16,7 +16,7 @@ void titleCreatureMenuMain(s32 arg0, s32 arg1) {
     if ((titleStickPressed() & 0x400) && (gTitleSubCursor == 0)) {
         gTitleSubCursor = 1;
     }
-    func_8001B204(1, 0x7D0, (s16) (gTitleSubCursor * 10 + 0x94), D_801CEE68);
+    msgPrintf(1, 0x7D0, (s16) (gTitleSubCursor * 10 + 0x94), D_801CEE68);
     if (titlePadPressed() & 0x4000) {
         gobjSetMidProc(arg0, titleMenuRedraw);
     }

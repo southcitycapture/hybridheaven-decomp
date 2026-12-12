@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s16 D_801BBBF6;
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 
 typedef struct obj070ChildDChangeRoom_Struct2 {
     u8 pad0[0x10];
@@ -29,5 +29,5 @@ void obj070ChildDChangeRoom(obj070ChildDChangeRoom_Struct0 *arg0, obj070ChildDCh
         return;
     }
     D_801BBBF6 = 0x400;
-    func_8012FE50(0x1E, 0x38, 6, 1, 1);
+    roomRequestChange(0x1E, 0x38, 6, 1, 1);
 }

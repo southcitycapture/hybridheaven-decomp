@@ -99,11 +99,11 @@ void dobjSetPaletteColors(dobjSetPaletteColor_StructA *arg0, u8 arg1, u8 arg2) {
 }
 
 
-extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern dobjSetPaletteColor_StructA *gProcDobjs[];
 extern s32 D_80006214(void *);
 
 void gobjSetLastDobjColors(void *arg0, u8 arg1, u8 arg2) {
-    dobjSetPaletteColors(D_8008DA88[(u8)(D_80006214(arg0) - 1)], arg1, arg2);
+    dobjSetPaletteColors(gProcDobjs[(u8)(D_80006214(arg0) - 1)], arg1, arg2);
 }
 
 
@@ -192,7 +192,7 @@ s16 dobjPulseColors(dobjPulseColors_StructArg *arg0, s16 arg1, u8 arg2, u8 arg3,
 }
 #undef D_8001EAD0
 
-#define func_8001EAD0 func_8001EAD0__dobjPulseAlpha
+#define mathSinTbl13 mathSinTbl13__dobjPulseAlpha
 
 
 typedef struct dobjPulseAlpha_StructObj {
@@ -207,14 +207,14 @@ typedef struct dobjPulseAlpha_Struct {
     u8 pad1[4];
     dobjPulseAlpha_StructObj *unk30;
 } dobjPulseAlpha_Struct;
-extern f32 func_8001EAD0();
+extern f32 mathSinTbl13();
 
 s16 dobjPulseAlpha(dobjPulseAlpha_Struct *arg0, s16 arg1, s32 arg2)
 {
   f32 new_var;
   gDobjPulsePhase[arg2 & 0xFF] += arg1;
   gDobjPulsePhase[arg2 & 0xFF] &= 0x1FFF;
-  new_var = (f32) ((((f64) func_8001EAD0(gDobjPulsePhase[arg2 & 0xFF], arg1, arg2 & 0xFF, arg0)) + 1.0) * 0.5);
+  new_var = (f32) ((((f64) mathSinTbl13(gDobjPulsePhase[arg2 & 0xFF], arg1, arg2 & 0xFF, arg0)) + 1.0) * 0.5);
   if (arg0->unk2A == 0xC)
   {
     arg0->unk30->unk4B = (u32) (255.0f * new_var);
@@ -226,12 +226,12 @@ s16 dobjPulseAlpha(dobjPulseAlpha_Struct *arg0, s16 arg1, s32 arg2)
   }
   return gDobjPulsePhase[arg2 & 0xFF];
 }
-#undef func_8001EAD0
+#undef mathSinTbl13
 
 
 extern s32 D_80005E44(void *, void *);
 
-s32 func_80146088(arg0, arg1, arg2)
+s32 dobjCreateCount(arg0, arg1, arg2)
     void *arg0;
     void *arg1;
     u8 *arg2;
@@ -347,7 +347,7 @@ typedef struct dobjCreateFillRect_Global {
 
 
 #define gSpriteDobjDesc gSpriteDobjDesc__dobjCreateFillRect
-#define func_80146088 func_80146088__dobjCreateFillRect
+#define dobjCreateCount dobjCreateCount__dobjCreateFillRect
 #define dobjCreateFillRect_Global dobjCreateFillRect_Global__dobjCreateFillRect
 #define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateFillRect
 
@@ -377,7 +377,7 @@ typedef struct dobjCreateFillRect_Global {
 } dobjCreateFillRect_Global;
 
 extern dobjCreateFillRect_Global gSpriteDobjDesc;
-extern s32 func_80146088();
+extern s32 dobjCreateCount();
 
 s32 dobjCreateFillRect(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
     dobjCreateFillRect_Struct sp1C;
@@ -393,10 +393,10 @@ s32 dobjCreateFillRect(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg
     sp1C.unkC = arg7 & 2;
     sp1C.unkE = 0;
     gSpriteDobjDesc.unkC = &sp1C;
-    return func_80146088(arg1, &gSpriteDobjDesc, arg2, arg4);
+    return dobjCreateCount(arg1, &gSpriteDobjDesc, arg2, arg4);
 }
 #undef gSpriteDobjDesc
-#undef func_80146088
+#undef dobjCreateCount
 #undef dobjCreateFillRect_Global
 #undef dobjCreateFillRect_Struct
 
@@ -804,7 +804,7 @@ void hudSetNumber(hudSetNumber_StructA **arg0, u16 arg1, u16 arg2) {
 
 
 
-#define D_8008DA88 D_8008DA88__hudGaugeCreateDial
+#define gProcDobjs gProcDobjs__hudGaugeCreateDial
 #define D_80172510 D_80172510__hudGaugeCreateDial
 #define D_801816C0 D_801816C0__hudGaugeCreateDial
 #define D_80181720 D_80181720__hudGaugeCreateDial
@@ -820,7 +820,7 @@ typedef struct dobjSetPaletteColor_StructA {
     u8 pad1[4];
     void *unk30;
 } dobjSetPaletteColor_StructA;
-extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern dobjSetPaletteColor_StructA *gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 
 
@@ -855,7 +855,7 @@ extern const f32 D_8018F990[];
 extern f32 D_8018F994;
 extern f32 D_8018F998;
 
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80172510
 #undef D_801816C0
 #undef D_80181720
@@ -865,7 +865,7 @@ extern f32 D_8018F998;
 #undef D_8018F998
 #undef gobjCollectDobjs
 #undef dobjSetPaletteColor_StructA
-#define D_8008DA88 D_8008DA88__hudGaugeCreateDial_c30fe157
+#define gProcDobjs gProcDobjs__hudGaugeCreateDial_c30fe157
 #define D_80172510 D_80172510__hudGaugeCreateDial_c30fe157
 #define D_801816C0 D_801816C0__hudGaugeCreateDial_c30fe157
 #define D_80181720 D_80181720__hudGaugeCreateDial_c30fe157
@@ -884,7 +884,7 @@ typedef struct dobjSetPaletteColor_StructA {
     u8 pad1[4];
     void *unk30;
 } dobjSetPaletteColor_StructA;
-extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern dobjSetPaletteColor_StructA *gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 
 
@@ -927,7 +927,7 @@ extern const f32 D_8018F990[];
 extern f32 D_8018F994;
 extern f32 D_8018F998;
 
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80172510
 #undef D_801816C0
 #undef D_80181720
@@ -938,7 +938,7 @@ extern f32 D_8018F998;
 #undef hudGaugeCreateDial_StructData
 #undef hudGaugeCreateDial_StructHeader
 #undef hudGaugeCreateDial_StructObj
-#define D_8008DA88 D_8008DA88__hudGaugeCreateDial_ef64a404
+#define gProcDobjs gProcDobjs__hudGaugeCreateDial_ef64a404
 #define D_80172510 D_80172510__hudGaugeCreateDial_ef64a404
 #define D_801816C0 D_801816C0__hudGaugeCreateDial_ef64a404
 #define D_80181720 D_80181720__hudGaugeCreateDial_ef64a404
@@ -956,7 +956,7 @@ typedef struct dobjSetPaletteColor_StructA {
     u8 pad1[4];
     void *unk30;
 } dobjSetPaletteColor_StructA;
-extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern dobjSetPaletteColor_StructA *gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 
 
@@ -1047,17 +1047,17 @@ u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg
         green = 0x60;
         blue = 0xFF;
         textureAddress = (s32)D_801816C0 | 0x40000000;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->ptr = textureAddress;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r = red;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g = green;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b = blue;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r2 = red / 2;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g2 = green / 2;
-        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b2 = blue / 2;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->ptr = textureAddress;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->r = red;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->g = green;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->b = blue;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->r2 = red / 2;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->g2 = green / 2;
+        ((hudGaugeCreateDial_StructObj *)gProcDobjs[*arg2 - 1]->unk30)->b2 = blue / 2;
     }
     return result;
 }
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80172510
 #undef D_801816C0
 #undef D_80181720
@@ -1069,7 +1069,7 @@ u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg
 #undef hudGaugeCreateDial_StructHeader
 #undef hudGaugeCreateDial_StructObj
 #undef hudGaugeCreateDial_StructRequest
-#define D_8008DA88 D_8008DA88__hudGaugeCreateDial_c30fe157
+#define gProcDobjs gProcDobjs__hudGaugeCreateDial_c30fe157
 #define D_80172510 D_80172510__hudGaugeCreateDial_c30fe157
 #define D_801816C0 D_801816C0__hudGaugeCreateDial_c30fe157
 #define D_80181720 D_80181720__hudGaugeCreateDial_c30fe157
@@ -1080,7 +1080,7 @@ u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg
 #define hudGaugeCreateDial_StructData hudGaugeCreateDial_StructData__hudGaugeCreateDial_c30fe157
 #define hudGaugeCreateDial_StructHeader hudGaugeCreateDial_StructHeader__hudGaugeCreateDial_c30fe157
 #define hudGaugeCreateDial_StructObj hudGaugeCreateDial_StructObj__hudGaugeCreateDial_c30fe157
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80172510
 #undef D_801816C0
 #undef D_80181720
@@ -1093,7 +1093,7 @@ u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg
 #undef hudGaugeCreateDial_StructData
 #undef hudGaugeCreateDial_StructHeader
 #undef hudGaugeCreateDial_StructObj
-#define D_8008DA88 D_8008DA88__hudGaugeCreateDial
+#define gProcDobjs gProcDobjs__hudGaugeCreateDial
 #define D_80172510 D_80172510__hudGaugeCreateDial
 #define D_801816C0 D_801816C0__hudGaugeCreateDial
 #define D_80181720 D_80181720__hudGaugeCreateDial
@@ -1103,7 +1103,7 @@ u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg
 #define D_8018F998 D_8018F998__hudGaugeCreateDial
 #define gobjCollectDobjs gobjCollectDobjs__hudGaugeCreateDial
 #define dobjSetPaletteColor_StructA dobjSetPaletteColor_StructA__hudGaugeCreateDial
-#undef D_8008DA88
+#undef gProcDobjs
 #undef D_80172510
 #undef D_801816C0
 #undef D_80181720
@@ -1147,26 +1147,26 @@ void hudGaugeSetAlarmOn(s32 arg0) {
 }
 
 
-extern void func_80020744(s32 arg0);
+extern void sndPlay2(s32 arg0);
 
 void hudGaugeStopAlarm(void) {
-    func_80020744(0x648);
+    sndPlay2(0x648);
     hudGaugeSetAlarmMute(1);
 }
 
 extern u16 D_801BBC1C;
 
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 
 void hudGaugeUpdateAlarm(u8 arg0) {
-    if (gHudGaugeAlarmMute != 1 && (D_801BBC1C == 4 || D_801BBC1C == 5) && func_80126944() == 1) {
+    if (gHudGaugeAlarmMute != 1 && (D_801BBC1C == 4 || D_801BBC1C == 5) && battleIsActive() == 1) {
         if (arg0 == 1 && gHudGaugeAlarmOn == 0) {
-            func_80020744(0x57C);
+            sndPlay2(0x57C);
             hudGaugeSetAlarmOn(1);
             return;
         }
         if (arg0 == 0 && gHudGaugeAlarmOn == 1) {
-            func_80020744(0x648);
+            sndPlay2(0x648);
             hudGaugeSetAlarmOn(0);
         }
     }
@@ -1210,7 +1210,7 @@ void hudGaugeSetColor(s16 arg0, hudGaugeSetColor_Struct *arg1) {
 #define gHudGaugeDialVtx1 gHudGaugeDialVtx1__hudGaugeSetDial
 #define D_80181A94 D_80181A94__hudGaugeSetDial
 #define D_80181A98 D_80181A98__hudGaugeSetDial
-#define func_8001EB64 func_8001EB64__hudGaugeSetDial
+#define mathCosTbl13 mathCosTbl13__hudGaugeSetDial
 typedef struct T_D_80181A98 { /* size >= 0x8 */
     /* 0x000 */ s32 unk0; /* 1 use */
     /* 0x004 */ s32 unk4; /* 1 use */
@@ -1235,7 +1235,7 @@ typedef struct {
 } hudGaugeSetDial_Struct;
 
 extern f32 D_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathCosTbl13(s16);
 extern hudGaugeSetDial_Struct gHudGaugeDialVtx0[];
 extern hudGaugeSetDial_Struct gHudGaugeDialVtx1[];
 extern hudGaugeSetDial_Struct4 D_80181A94;
@@ -1270,7 +1270,7 @@ void hudGaugeSetDial(s16 ang, s8 arg1) {
             if (ang < 0) {
                 ang = -1;
             }
-            s = D_8001EAD0(ang), c = func_8001EB64(ang);
+            s = D_8001EAD0(ang), c = mathCosTbl13(ang);
             switch (i) {
             case 0:
                 r = s / c;
@@ -1319,7 +1319,7 @@ void hudGaugeSetDial(s16 ang, s8 arg1) {
 #undef gHudGaugeDialVtx1
 #undef D_80181A94
 #undef D_80181A98
-#undef func_8001EB64
+#undef mathCosTbl13
 
 
 struct dobjArraySetVisible_Obj {
@@ -1619,7 +1619,7 @@ struct gobjRestoreDobjDls_Top {
     struct gobjRestoreDobjDls_Flags *unk5C;
 };
 
-s32 func_8000C3B0(void *);                          /* extern */
+s32 dobjFlagsToDisplayList(void *);                          /* extern */
 #define gobjSetDobjsRGBA gobjSetDobjsRGBA__decl831
 extern void gobjSetDobjsRGBA(void *, u8, u8, u8, u8);
 
@@ -1667,9 +1667,9 @@ void gobjRestoreDobjDls(struct gobjRestoreDobjDls_StructTop *arg0)
             if (values[index] >= 0) {
                 obj->sub->unk24 = gDobjSavedFlags[index];
                 if (1 == index) {
-                    obj->sub->unk30 = func_8000C3B0(obj) | 0x40000000;
+                    obj->sub->unk30 = dobjFlagsToDisplayList(obj) | 0x40000000;
                 } else {
-                    obj->sub->unk30 = func_8000C3B0(obj);
+                    obj->sub->unk30 = dobjFlagsToDisplayList(obj);
                 }
             }
             obj = obj->next;
@@ -1743,11 +1743,11 @@ s32 gameIsBattleMode(void) {
     return 0;
 }
 
-#define func_8002FC20 func_8002FC20__func_801475C8
+#define func_8002FC20 func_8002FC20__plVecNormalize
 extern f32 func_8002FC20(f32);
 
 
-s32 func_801475C8(Vec3f *arg0) {
+s32 plVecNormalize(Vec3f *arg0) {
     f32 v;
 
     v = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;
@@ -1791,16 +1791,16 @@ void plVecAdd(f32 *arg0, f32 *arg1, f32 *arg2) {
 }
 
 
-#define func_801475C8 func_801475C8__decl1134
-s32 func_801475C8(void *);
+#define plVecNormalize plVecNormalize__decl1134
+s32 plVecNormalize(void *);
 
 void plVecSetLength(void *arg0, f32 arg1) {
-    func_801475C8(arg0);
+    plVecNormalize(arg0);
     ((f32 *) arg0)[0] = ((f32 *) arg0)[0] * arg1;
     ((f32 *) arg0)[1] = ((f32 *) arg0)[1] * arg1;
     ((f32 *) arg0)[2] = ((f32 *) arg0)[2] * arg1;
 }
-#undef func_801475C8
+#undef plVecNormalize
 
 
 typedef struct plVecScale_Struct {
@@ -1987,14 +1987,14 @@ struct lightObjCreate_Obj {
     s32 unk90;
 };
 
-void *func_8012C4D0(s32, struct lightObjCreate_Struct, s32);
+void *objCreate(s32, struct lightObjCreate_Struct, s32);
 extern struct lightObjCreate_Struct gLightObjDesc;
 extern s32 D_801BBC2C;
 
 s32 lightObjCreate(s32 arg0) {
     struct lightObjCreate_Obj *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, gLightObjDesc, 3);
+    temp_v0 = objCreate(D_801BBC2C, gLightObjDesc, 3);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = arg0;
         temp_v0->unk10 = 1;
@@ -2130,7 +2130,7 @@ extern void gobjSetMidProc(void *a0, void *a1);
 extern void *dobjCreate(s32, void *);
 #define gobjCollectDobjs gobjCollectDobjs__decl1024
 extern s32 gobjCollectDobjs(void *);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_801815F0[];
 extern void lightObjIdle(s32 arg0, s32 arg1);
 
@@ -2159,7 +2159,7 @@ struct lightObjInit_Arg1 {
 void lightObjInit(struct lightObjInit_Arg0 *arg0, struct lightObjInit_Arg1 *arg1) {
     struct lightObjInit_Struct sp20;
 
-    sp20 = *(struct lightObjInit_Struct *) D_80164F40;
+    sp20 = *(struct lightObjInit_Struct *) gSdataModelDobjDesc;
     sp20.unk4 = arg0->unk90 + 1;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);

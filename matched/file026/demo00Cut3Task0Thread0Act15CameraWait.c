@@ -13,8 +13,8 @@ s32 demo00Cut3Task0Thread0Act15CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-9.10000038f), 9.60000038f, 7.6f);
         return 0x10;
     }
-    D_801BBBF0.unkE8->unk2C->unk30 = D_801BBBF0.unkE8->unk2C->unk30 + (-0.0740740746f);
-    D_801BBBF0.unkE8->unk2C->unk34 = D_801BBBF0.unkE8->unk2C->unk34 + 0.0296296291f;
-    D_801BBBF0.unkE8->unk2C->unk38 = D_801BBBF0.unkE8->unk2C->unk38 + 0.0496296287f;
+    gGameWork.unkE8->unk2C->unk30 = gGameWork.unkE8->unk2C->unk30 + (-0.0740740746f);
+    gGameWork.unkE8->unk2C->unk34 = gGameWork.unkE8->unk2C->unk34 + 0.0296296291f;
+    gGameWork.unkE8->unk2C->unk38 = gGameWork.unkE8->unk2C->unk38 + 0.0496296287f;
     return 0xF;
 }

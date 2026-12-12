@@ -5,14 +5,14 @@ typedef struct playerResumeEnd_Table {
     s32 unk8;
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B90;
-extern u16 func_80011140(s32, s32, playerResumeEnd_Table, s32);
+extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 } playerMoveJog_Sub;
-extern void func_8013A28C(s32, playerMoveJog_Sub);
+extern void humanoidSetBodyMotion(s32, playerMoveJog_Sub);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -60,13 +60,13 @@ l7:
         }
         s->unk4 = 0;
         s->unk6 = 0;
-        func_8013A28C(arg1, *(playerMoveJog_Sub *)s);
+        humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)s);
         D_80216C0C = 0;
     }
     return;
 l21:
     if (a3 != 0) {
-        func_80011140(arg1, data, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
+        motionBlendToAll(arg1, data, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
         arg0->unk2C |= 0x80;
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
@@ -78,7 +78,7 @@ lelse:
     s->unk0 = 0x1680007;
     s->unk4 = 0;
     s->unk6 = 0;
-    func_8013A28C(arg1, *(playerMoveJog_Sub *)s);
+    humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)s);
     arg0->unk40 = 0.0f;
     arg0->unk2C |= 0x80;
     arg0->unk48 = 0.0f;

@@ -48,7 +48,7 @@ extern void obj022VoiceIfVisible();
 extern s32 D_8012CE9C(s32, s32, obj022Kind4Chase_Struct3, s32);
 extern void D_801F474C(void *, s32, f32, f32);
 extern void obj022WanderTarget();
-extern s32 func_80010550();
+extern s32 motionPlay();
 
 void obj022Kind4Approach(struct obj022Kind4Approach_Struct *arg0, s32 arg1) {
     struct obj022EncounterStart_StructB *sp2C;
@@ -84,6 +84,6 @@ void obj022Kind4Approach(struct obj022Kind4Approach_Struct *arg0, s32 arg1) {
             D_801F474C(arg0, arg0->unk90, arg0->unk94, arg0->unk96);
             arg0->unk9D = 0;
         }
-        func_80010550(arg1, sp2C);
+        motionPlay(arg1, sp2C);
     }
 }

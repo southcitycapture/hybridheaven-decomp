@@ -10,19 +10,19 @@ void battleCountPartUse(void) {
     u32 v;
     s32 f;
 
-    f = D_801BBBF0[0x1030];
+    f = gGameWork[0x1030];
     p = (f == 0) ? D_8017DCA8 : D_8017DCB6;
     if (f == 0) {
-        v = (*(u8 **)(D_801BBBF0 + 0x720))[0xB];
+        v = (*(u8 **)(gGameWork + 0x720))[0xB];
     } else {
-        v = D_801BBBF0[0x73C];
+        v = gGameWork[0x73C];
     }
-    if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB) {
-        if (f == 0 && (D_801BBBF0[0x725] == 0x3E || D_801BBBF0[0x725] == 0x3F || D_801BBBF0[0x725] == 0x52 || D_801BBBF0[0x725] == 0x54 || D_801BBBF0[0x725] == 0x55) && ((*(u32 *)(D_801BBBF0 + 0x47C) << 9) >> 30) == 3) {
+    if (*(u16 *)(gGameWork + 0x2C) != 0xA && *(u16 *)(gGameWork + 0x2C) != 0xB) {
+        if (f == 0 && (gGameWork[0x725] == 0x3E || gGameWork[0x725] == 0x3F || gGameWork[0x725] == 0x52 || gGameWork[0x725] == 0x54 || gGameWork[0x725] == 0x55) && ((*(u32 *)(gGameWork + 0x47C) << 9) >> 30) == 3) {
             v = (v * 2) & 0xFF;
         }
         i = 0;
-        if (f == 0 && D_801BBBF0[0x725] == 0x53 && ((*(u32 *)(D_801BBBF0 + 0x47C) << 9) >> 30) == 3) {
+        if (f == 0 && gGameWork[0x725] == 0x53 && ((*(u32 *)(gGameWork + 0x47C) << 9) >> 30) == 3) {
             v = (v >> 1) & 0xFF;
         }
         f = v;

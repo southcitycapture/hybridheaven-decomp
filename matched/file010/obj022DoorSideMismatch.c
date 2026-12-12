@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 extern s32 doorGetPassingIndex();
 extern s32 doorGetPassingSide();
 extern s32 doorGetSideLevel(s32, u16);
@@ -22,7 +22,7 @@ s32 obj022DoorSideMismatch(struct obj022DoorSideMismatch_Struct *arg0) {
     u16 flags;
 
     sub = arg0->unk38;
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         value = doorGetPassingSide();
         mask = doorGetSideLevel(doorGetPassingIndex() & 0xFFFF, value);
         flags = sub->unk1E;

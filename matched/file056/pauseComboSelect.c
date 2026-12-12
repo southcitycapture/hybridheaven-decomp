@@ -47,16 +47,16 @@ void pauseComboSelect(struct pauseComboSelect_Obj *arg0, s32 arg1) {
         dobjListDestroy(D_8038A9B0);
         msgClearLinesFrom(2);
         D_8038A9B8 = (void *)pauseTechCursorCreate((s32)arg0, 0x78, 0x28);
-        func_8001B204(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, gPauseComboNames[arg0->unk97]);
+        msgPrintf(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, gPauseComboNames[arg0->unk97]);
         if (arg0->unk97 < 2) {
             arg0->unk91 = 2;
             pauseComboDrawPreset(arg0, arg1);
-            func_80020744(0x104);
+            sndPlay2(0x104);
             gobjSetMidProc(arg0, pauseComboShowPreset);
             return;
         }
         pauseComboDrawCustom(arg0, arg1);
-        func_80020744(0x104);
+        sndPlay2(0x104);
         gobjSetMidProc(arg0, pauseComboShowCustom);
         return;
     }
@@ -75,7 +75,7 @@ void pauseComboSelect(struct pauseComboSelect_Obj *arg0, s32 arg1) {
     }
 end:
     if (sp != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     arg0->unk97 = arg0->unk97 + sp;
     pauseComboHighlight((void *)arg0);

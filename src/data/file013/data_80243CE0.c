@@ -4,13 +4,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern void func_8012E584();
-extern void func_8012E5B0();
-extern void func_8012E654();
-extern void func_8012E6BC();
 extern void func_802408F0();
 extern void func_80242D00();
 extern void func_80242D50();
+extern void humanoidAft();
+extern void humanoidPre();
 extern void obj018Init();
 extern void obj019ChildInit();
 extern void obj020Init();
@@ -19,6 +17,8 @@ extern void obj034Main();
 extern void obj034ScriptPlacePlayer();
 extern void obj045Main();
 extern void obj124Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern u32 D_80244034[];
 extern u32 D_802445E8[];
 extern u32 D_80244964[];
@@ -614,20 +614,20 @@ u32 D_80245AD0[0xA6] = {
 };
 
 u32 D_80245D68[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj018Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj018Init,
+    (u32)objCommonAft,
 };
 
 u32 D_80245D7C[0xA] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj020Init,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_802408F0, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj020Init,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)func_802408F0, (u32)objCommonAft,
 };
 
 u32 D_80245DA4[0xC] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj019ChildInit,
-    (u32)func_8012E654, 0x00000000, 0x00000000, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E5B0, (u32)obj033Init, (u32)func_8012E6BC,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj019ChildInit,
+    (u32)objCommonAft, 0x00000000, 0x00000000, 0x00000000,
+    (u32)D_80000000, (u32)humanoidPre, (u32)obj033Init, (u32)humanoidAft,
 };
 
 u32 D_80245DD4[0x3] = {
@@ -648,7 +648,7 @@ u32 D_80245DF8[0x3] = {
 
 u32 D_80245E04[0x8] = {
     0x0191002B, 0x00000000, 0x3F800000, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E5B0, (u32)obj034Main, (u32)func_8012E6BC,
+    (u32)D_80000000, (u32)humanoidPre, (u32)obj034Main, (u32)humanoidAft,
 };
 
 u32 D_80245E24[0x3] = {
@@ -897,8 +897,8 @@ u32 D_80245E78[0x37B] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E5B0, (u32)obj045Main, 0x00000000, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)obj124Init, 0x00000000,
+    (u32)humanoidPre, (u32)obj045Main, 0x00000000, 0x00000000,
+    (u32)D_80000000, (u32)objCommonPre, (u32)obj124Init, 0x00000000,
     0x01910022, 0x00000000, 0x3F800000,
 };
 

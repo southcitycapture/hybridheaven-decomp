@@ -4,8 +4,8 @@ extern s32 randInt(s32);
 s32 efSetupDobjs(void *arg0, s8 *a1);
 
 extern void efKind06Main();
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 void efKind06Init(u8 *arg0, s32 *arg1) {
     f32 *s0;
@@ -20,8 +20,8 @@ void efKind06Init(u8 *arg0, s32 *arg1) {
         for (i = 0; i < arg0[0x94]; i++) {
             temp_s2 = (s16)((i << 13) / arg0[0x94] + temp_s3) & 0x1FFF;
             s0 = (f32 *)*(s32 *)(arg1[i] + 0x30);
-            s0[1] += 6.5 * func_8001EB64(temp_s2);
-            s0[3] += 6.5 * func_8001EAD0(temp_s2);
+            s0[1] += 6.5 * mathCosTbl13(temp_s2);
+            s0[3] += 6.5 * mathSinTbl13(temp_s2);
         }
         gobjSetMidProc(arg0, (s32)efKind06Main);
     }

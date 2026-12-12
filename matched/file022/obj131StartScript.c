@@ -11,22 +11,22 @@ typedef struct obj131StartScript_Struct {
     s32 unk1104;
 } obj131StartScript_Struct;
 
-extern void func_8001F74C();
-extern s32 func_80203830(void *, s32);
+extern void gobjSetPausable();
+extern s32 kugutuScriptInit(void *, s32);
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern void obj131ScriptBegin();
-extern obj131StartScript_Struct D_801BBBF0;
+extern obj131StartScript_Struct gGameWork;
 extern u8 D_8024BCD8[];
 
 void obj131StartScript(u32 arg0, u32 arg1)
 {
   if (1)
   {
-    func_8001F74C();
+    gobjSetPausable();
   }
-  func_80203830(arg0, D_8024BCD8);
-  D_801BBBF0.unk1088 = arg0;
-  D_801BBBF0.unk1104 = arg0;
-  D_801BBBF0.unk10A0 = D_801BBBF0.unk40;
+  kugutuScriptInit(arg0, D_8024BCD8);
+  gGameWork.unk1088 = arg0;
+  gGameWork.unk1104 = arg0;
+  gGameWork.unk10A0 = gGameWork.unk40;
   gobjSetMidProc(arg0, obj131ScriptBegin);
 }

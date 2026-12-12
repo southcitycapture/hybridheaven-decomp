@@ -21,7 +21,7 @@ extern void battleShotItemFire();
 extern u8 D_80385630[];
 extern u8 D_80385640[];
 
-extern u16 func_80224F5C(void *, void *);
+extern u16 battleFighterFaceOpponentStep(void *, void *);
 void battleShotItemAim(battleShotItemAim_Obj *arg0, s32 arg1) {
     battleShotItemAim_Inner *temp_a3;
     u8 *var_t0;
@@ -39,7 +39,7 @@ void battleShotItemAim(battleShotItemAim_Obj *arg0, s32 arg1) {
         var_v1 = D_801BC3D8;
     }
     *(var_t0 + 0x392) = 0;
-    if (func_80224F5C((s32)arg0, arg1) == 0) {
+    if (battleFighterFaceOpponentStep((s32)arg0, arg1) == 0) {
         humanoidSetHandModels(arg0, arg1, 2, temp_a3);
         if (var_v1[0x2D8] != 0xD || var_v1[0x2F1] != 0) {
             if (arg0->unk36 == 0x31) {

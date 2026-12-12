@@ -752,6 +752,35 @@ deferred rows, 22 earlier script-made names corrected.
   file016 `func_80242278`, `func_80246A20`, `func_80246F20`; file018 `func_80241D7C`, `func_802444D4`,
   `func_802454BC`, `func_80247C4C`, `func_80247FA0`, `func_80248930`, `func_80248D08`; file024 `func_801C5DA4`.
 
+## 6o. Round 2 (branch `names-r2`): the deferred rows (2026-12-12)
+
+Of the 324 deferred rows, 306 are applied and 18 stay deferred; the `cosf` row is dropped (libultra's name stays
+`func_80032720` for now: `libultra_syms.ld` defines `cosf` from guPerspectiveF's relocation, and a second definition
+breaks the shift link's one-definition test).
+
+- 279 rows waited only for other engineers' files (and Fable's soft-hit snippets): applied as they were, 3,734 files.
+- 9 rows named from one other segment (file008, file011) take a USERS list (`file015+file008`, `file100+file011`, ...);
+  4 rows whose outside reference is gone, and file014's obj035Init (file012 names it only in comments), apply as they are.
+- **Overlap rows** (`rename.py`): file056 and file057 have slots of their own but overlap in RAM, and the cutscene
+  overlays load over part of file010, so `func_8037797C`, `func_8037D320`, `func_80200AA0`, `func_80201130`,
+  `func_801E4AA0`, `func_801E4CCC` and `func_801F3A18` are functions of two segments. `load()` marks a row whose
+  (old name, address) has rows in other segments too (`overlap`), and `scoped()` treats it like a shared-slot row:
+  it renames its own segment's files and its USERS (file057's battleGainAttackPartExp: `file057+file011`).
+  `overlay_graph.json`'s file011 -> file057 edge was renamed by hand.
+- **Hand-written symbol_addrs.txt lines**: file057's `battleSpecialShotElement` (size 0x5C, a jump-table tail
+  follows) and `battleShotSetColors` (size 0x10C) are now named in their hand lines, and `named_block` leaves a name
+  out of the generated block when a hand line outside it defines it (`block_names` counts those lines as given).
+  The three other hand lines (`func_80241D7C`, `func_80021D48`, `func_801E45D4`) keep their address names: splat then
+  names data words by the block's name, which `data_to_c` needs.
+
+**Still deferred (18):** 13 shared addresses (`func_802408F0` (11 rows), the first function of 12 area overlays, and
+`func_801BF1A0`, of file024 and file025: file008's descriptor table, file011, file010, file056 and main refer to
+each address once for all of them, so one address name stays until those references are split per overlay);
+4 file008 bss labels (gRoomLights, gMsgSpeaker, gMsgChoice, gPakMenuState: need a bss symbol_addrs entry);
+`gJoy` (an interior label of D_800892B0).
+
+`func_` left in the tree: 95 (the empty stubs of 6l-6n, the 13 shared addresses, `cosf`).
+
 ## 7. Estimate for the whole game
 
 Counts: 15,938 functions (7,522 unique shapes, 2.4 MB of code), about 12,900 distinct `func_` names and 17,500 distinct

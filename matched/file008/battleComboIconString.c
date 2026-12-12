@@ -5,7 +5,7 @@ typedef struct battleComboFindMatch_Struct {
 } battleComboFindMatch_Struct;
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 u8 *battleTechIconChar(s32 arg0);
 
 
@@ -15,7 +15,7 @@ u8 *battleComboIconString(u8 arg0, u8 *arg1) {
     u8 *p;
     u8 i;
 
-    if (arg1 == D_801BBBF0 + 0x44C) {
+    if (arg1 == gGameWork + 0x44C) {
         p = (u8 *)&gCustomCombosP1[arg0];
     } else {
         p = (u8 *)&gCustomCombosP2[arg0];

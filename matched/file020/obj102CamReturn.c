@@ -16,10 +16,10 @@ typedef struct obj109Main_Struct_Holder {
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
 extern obj109Main_Struct_Holder *D_801BBCD8;
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80133980(s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void evtFlagSet(s32);
 typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
@@ -27,7 +27,7 @@ typedef struct obj102PlayerAct5Sound_Struct {
     s16 d;
 } obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
-extern void func_801FBB20(void);
+extern void hudHpShow(void);
 typedef struct obj102CamReturn_Struct {
     u8 pad[0x74];
     s32 unk74;
@@ -64,14 +64,14 @@ void obj102CamReturn(obj102CamReturn_Struct *arg0, s32 arg1) {
     s32 hit;
     f32 s;
 
-    s = func_8001EAD0(CAM->unk12);
-    hit = func_801C3DC8(arg0, (f32) ((f64) CAM->unk4 - ((f64) s * 40.0)), CAM->unk8 + 20.0f, (f32) ((f64) CAM->unkC - ((f64) func_8001EB64(CAM->unk12) * 40.0)), CAM->unk4, CAM->unk8 + 17.0f, CAM->unkC, 0.200000003f, 35.0f);
+    s = mathSinTbl13(CAM->unk12);
+    hit = func_801C3DC8(arg0, (f32) ((f64) CAM->unk4 - ((f64) s * 40.0)), CAM->unk8 + 20.0f, (f32) ((f64) CAM->unkC - ((f64) mathCosTbl13(CAM->unk12) * 40.0)), CAM->unk4, CAM->unk8 + 17.0f, CAM->unkC, 0.200000003f, 35.0f);
     if (hit == 0) {
-        func_8011AAF4(D_80246914, 0x239, arg0, 2, 1, 0.0f, CAM2->unk30, CAM2->unk34, CAM2->unk38, 0.0f, CAM2->unk3C, CAM2->unk40, CAM2->unk44, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80246914, 0x239, arg0, 2, 1, 0.0f, CAM2->unk30, CAM2->unk34, CAM2->unk38, 0.0f, CAM2->unk3C, CAM2->unk40, CAM2->unk44, 0.0f, 35.0f, -1, -1);
         arg0->unk74 = 0;
         func_801C2F0C(1, 0);
-        func_801FBB20();
-        func_80133980(0x16E);
+        hudHpShow();
+        evtFlagSet(0x16E);
         gobjSetMidProc(arg0, (void *)obj102Idle);
     }
 }

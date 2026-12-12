@@ -17,7 +17,7 @@ struct obj149Init_Struct {
 };
 
 void obj149Init(struct obj149Init_Struct *arg0, s32 arg1) {
-    if (func_80133A24((u32) arg0->unk38->unk10 >> 16) != 0) {
+    if (evtFlagTest((u32) arg0->unk38->unk10 >> 16) != 0) {
         switch (arg0->unk38->unk10 & 0xFFFF) {
         case 0:
             arg0->unk94 = 843.0f;

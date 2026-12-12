@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s8 D_8021B0F0;
 extern s8 D_8021B0F1;
 extern f32 D_8021B0F4;
@@ -24,7 +24,7 @@ extern s16 D_8021B132;
 extern f32 D_8021B134;
 extern f32 D_8021B138;
 
-struct func_80203830_Struct {
+struct kugutuScriptInit_Struct {
     u8 pad0[0x94];
     s32 unk94;
     u8 unk98;
@@ -36,10 +36,10 @@ struct func_80203830_Struct {
     s32 unkA0;
 };
 
-#define func_80203830_Struct func_80203830_Struct__func_80203830
+#define kugutuScriptInit_Struct kugutuScriptInit_Struct__kugutuScriptInit
 
 
-struct func_80203830_Struct {
+struct kugutuScriptInit_Struct {
     u8 pad0[0x94];
     s32 unk94;
     u8 unk98;
@@ -51,11 +51,11 @@ struct func_80203830_Struct {
     s32 unkA0;
 };
 
-s32 func_80203830(void *arg0, s32 arg1)
+s32 kugutuScriptInit(void *arg0, s32 arg1)
 {
   s32 var_v0;
   u8 *temp_a0;
-  struct func_80203830_Struct *s = arg0;
+  struct kugutuScriptInit_Struct *s = arg0;
   s->unk94 = arg1;
   s->unk98 = 0;
   s->unk9C = 0;
@@ -76,8 +76,8 @@ s32 func_80203830(void *arg0, s32 arg1)
   D_8021B134 = 0.0f;
   s->unkA0 = 0;
   s->unk9B = 0;
-  *((s16 *) (D_801BBBF0 + 0x354)) = 0;
- var_v0 = 0; do { temp_a0 = D_801BBBF0 + (var_v0 * 0x18); 
+  *((s16 *) (gGameWork + 0x354)) = 0;
+ var_v0 = 0; do { temp_a0 = gGameWork + (var_v0 * 0x18); 
     var_v0 = (var_v0 + 1) & 0xFF;
     *((s8 *) (temp_a0 + 0x1090)) = 0;
     *((s32 *) (temp_a0 + 0x1088)) = 0;
@@ -86,17 +86,17 @@ s32 func_80203830(void *arg0, s32 arg1)
   while (var_v0 < 5);
   return 1;
 }
-#undef func_80203830_Struct
+#undef kugutuScriptInit_Struct
 
 
 
-s32 func_8020394C(void) {
+s32 kugutuActorsReady(void) {
     s32 i;
     u8 *elem;
     u8 *obj;
 
     for (i = 0; i < 5; i = (i + 1) & 0xFF) {
-        elem = D_801BBBF0 + i * 0x18;
+        elem = gGameWork + i * 0x18;
         obj = *(u8 **) (elem + 0x1088);
         if (obj != NULL) {
             if (obj[0x63] == 0) {
@@ -108,52 +108,52 @@ s32 func_8020394C(void) {
     return 1;
 }
 
-#define D_80089354 D_80089354__func_802039B0
-#define D_80089474 D_80089474__func_802039B0
-#define D_802196FC D_802196FC__func_802039B0
-#define D_80219E6C D_80219E6C__func_802039B0
-#define D_80219ED8 D_80219ED8__func_802039B0
-#define D_80219F44 D_80219F44__func_802039B0
-#define D_80219FB4 D_80219FB4__func_802039B0
-#define D_8021A030 D_8021A030__func_802039B0
-#define D_8021A0A8 D_8021A0A8__func_802039B0
-#define D_8021A11C D_8021A11C__func_802039B0
-#define D_8021A1B0 D_8021A1B0__func_802039B0
-#define D_8021A21C D_8021A21C__func_802039B0
-#define D_8021A284 D_8021A284__func_802039B0
-#define D_8021B0F2 D_8021B0F2__func_802039B0
-#define D_8021B11C D_8021B11C__func_802039B0
-#define D_8021B13C D_8021B13C__func_802039B0
-#define D_8021B140 D_8021B140__func_802039B0
-#define D_8021B144 D_8021B144__func_802039B0
-#define gobjCollectDobjs gobjCollectDobjs__func_802039B0
-#define func_8000E634 func_8000E634__func_802039B0
-#define func_80010550 func_80010550__func_802039B0
-#define func_800178E8 func_800178E8__func_802039B0
-#define func_80017910 func_80017910__func_802039B0
-#define func_800179B0 func_800179B0__func_802039B0
-#define func_80020744 func_80020744__func_802039B0
-#define func_800208C4 func_800208C4__func_802039B0
-#define func_8011AAF4 func_8011AAF4__func_802039B0
-#define func_801268CC func_801268CC__func_802039B0
-#define func_801268F4 func_801268F4__func_802039B0
-#define func_801270C0 func_801270C0__func_802039B0
-#define func_80127430 func_80127430__func_802039B0
-#define func_80129FB8 func_80129FB8__func_802039B0
-#define func_8012C4D0 func_8012C4D0__func_802039B0
-#define func_8012CE9C func_8012CE9C__func_802039B0
-#define func_801300B0 func_801300B0__func_802039B0
-#define func_80133980 func_80133980__func_802039B0
-#define func_801339D0 func_801339D0__func_802039B0
-#define func_80133A24 func_80133A24__func_802039B0
-#define func_8013A2E0 func_8013A2E0__func_802039B0
-#define func_801C4A5C func_801C4A5C__func_802039B0
-#define func_801FA2E0 func_801FA2E0__func_802039B0
-#define func_801FBB20 func_801FBB20__func_802039B0
-#define func_801FBB30 func_801FBB30__func_802039B0
+#define D_80089354 D_80089354__kugutuScriptRun
+#define D_80089474 D_80089474__kugutuScriptRun
+#define D_802196FC D_802196FC__kugutuScriptRun
+#define D_80219E6C D_80219E6C__kugutuScriptRun
+#define D_80219ED8 D_80219ED8__kugutuScriptRun
+#define D_80219F44 D_80219F44__kugutuScriptRun
+#define D_80219FB4 D_80219FB4__kugutuScriptRun
+#define D_8021A030 D_8021A030__kugutuScriptRun
+#define D_8021A0A8 D_8021A0A8__kugutuScriptRun
+#define D_8021A11C D_8021A11C__kugutuScriptRun
+#define D_8021A1B0 D_8021A1B0__kugutuScriptRun
+#define D_8021A21C D_8021A21C__kugutuScriptRun
+#define D_8021A284 D_8021A284__kugutuScriptRun
+#define D_8021B0F2 D_8021B0F2__kugutuScriptRun
+#define D_8021B11C D_8021B11C__kugutuScriptRun
+#define D_8021B13C D_8021B13C__kugutuScriptRun
+#define D_8021B140 D_8021B140__kugutuScriptRun
+#define D_8021B144 D_8021B144__kugutuScriptRun
+#define gobjCollectDobjs gobjCollectDobjs__kugutuScriptRun
+#define motionGetLength motionGetLength__kugutuScriptRun
+#define motionPlay motionPlay__kugutuScriptRun
+#define msgIsDone msgIsDone__kugutuScriptRun
+#define msgKeyPressed msgKeyPressed__kugutuScriptRun
+#define msgStart msgStart__kugutuScriptRun
+#define sndPlay2 sndPlay2__kugutuScriptRun
+#define sndPlayMusic sndPlayMusic__kugutuScriptRun
+#define camera_changeEX camera_changeEX__kugutuScriptRun
+#define roomQueueStateMask roomQueueStateMask__kugutuScriptRun
+#define camRequestOperation1 camRequestOperation1__kugutuScriptRun
+#define battleStartFromField battleStartFromField__kugutuScriptRun
+#define sndPlayPositional sndPlayPositional__kugutuScriptRun
+#define fxSpawnParticle fxSpawnParticle__kugutuScriptRun
+#define objCreate objCreate__kugutuScriptRun
+#define objMotionStep objMotionStep__kugutuScriptRun
+#define camShakeStart camShakeStart__kugutuScriptRun
+#define evtFlagSet evtFlagSet__kugutuScriptRun
+#define evtFlagClear evtFlagClear__kugutuScriptRun
+#define evtFlagTest evtFlagTest__kugutuScriptRun
+#define humanoidSetAllMotion humanoidSetAllMotion__kugutuScriptRun
+#define func_801C4A5C func_801C4A5C__kugutuScriptRun
+#define encounterBannerShow encounterBannerShow__kugutuScriptRun
+#define hudHpShow hudHpShow__kugutuScriptRun
+#define hudHpHide hudHpHide__kugutuScriptRun
 
 
-typedef struct func_802039B0_StructPos {
+typedef struct kugutuScriptRun_StructPos {
     u8 pad0[0x4];
     f32 x, y, z;
     u8 pad10[0x2];
@@ -162,45 +162,45 @@ typedef struct func_802039B0_StructPos {
     f32 unk1C;
     u8 pad20[0x10];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_802039B0_StructPos;
+} kugutuScriptRun_StructPos;
 
-typedef struct func_802039B0_StructObj24 {
+typedef struct kugutuScriptRun_StructObj24 {
     u8 pad[0x2C];
-    func_802039B0_StructPos *pos;
-} func_802039B0_StructObj24;
+    kugutuScriptRun_StructPos *pos;
+} kugutuScriptRun_StructObj24;
 
-typedef struct func_802039B0_StructObj {
+typedef struct kugutuScriptRun_StructObj {
     u8 pad[0x24];
-    func_802039B0_StructObj24 *sub;
+    kugutuScriptRun_StructObj24 *sub;
     u8 pad28[0x4];
     s32 flags;
     u8 pad30[0x48];
     u16 unk78;
-} func_802039B0_StructObj;
+} kugutuScriptRun_StructObj;
 
-typedef struct func_802039B0_StructVec {
+typedef struct kugutuScriptRun_StructVec {
     s32 x, y, z;
-} func_802039B0_StructVec;
+} kugutuScriptRun_StructVec;
 
-typedef struct func_802039B0_StructTok {
+typedef struct kugutuScriptRun_StructTok {
     s32 v;
     s32 w[4];
-} func_802039B0_StructTok;
+} kugutuScriptRun_StructTok;
 
-typedef struct func_802039B0_StructEntry {
-    func_802039B0_StructObj *obj;
-    func_802039B0_StructObj *data;
+typedef struct kugutuScriptRun_StructEntry {
+    kugutuScriptRun_StructObj *obj;
+    kugutuScriptRun_StructObj *data;
     u8 state;
     u8 active;
     u8 pad[2];
-    func_802039B0_StructVec *vec;
+    kugutuScriptRun_StructVec *vec;
     f32 speed;
     s32 angle;
-} func_802039B0_StructEntry;
+} kugutuScriptRun_StructEntry;
 
-typedef struct func_802039B0_StructGlob {
+typedef struct kugutuScriptRun_StructGlob {
     u8 pad0[0xE8];
-    func_802039B0_StructObj24 *camera;
+    kugutuScriptRun_StructObj24 *camera;
     u8 padEC[0x18E - 0xEC];
     u16 unk18E;
     u16 unk190;
@@ -214,31 +214,31 @@ typedef struct func_802039B0_StructGlob {
     u8 pad35A[0x438 - 0x35A];
     f32 unk438, unk43C, unk440;
     u8 pad444[0x104C - 0x444];
-    func_802039B0_StructVec pts[5];
-    func_802039B0_StructEntry entries[5];
+    kugutuScriptRun_StructVec pts[5];
+    kugutuScriptRun_StructEntry entries[5];
     u8 pad1100[0x112C - 0x1100];
     s32 unk112C;
-} func_802039B0_StructGlob;
+} kugutuScriptRun_StructGlob;
 
-typedef struct func_802039B0_StructArg {
+typedef struct kugutuScriptRun_StructArg {
     u8 pad[0x90];
     u8 timer0;
     u8 timer1;
     u16 id;
-    func_802039B0_StructTok *script;
+    kugutuScriptRun_StructTok *script;
     u8 state;
     u8 unk99;
     u8 unk9A;
     u8 count;
     s16 timer;
     u8 pad2[2];
-    func_802039B0_StructTok *previous;
-} func_802039B0_StructArg;
+    kugutuScriptRun_StructTok *previous;
+} kugutuScriptRun_StructArg;
 
-typedef struct func_802039B0_StructRet {
+typedef struct kugutuScriptRun_StructRet {
     u8 pad[0x90];
     f32 unk90;
-} func_802039B0_StructRet;
+} kugutuScriptRun_StructRet;
 
 extern s8 D_8021B0F2;
 extern s32 D_8021B11C;
@@ -259,48 +259,48 @@ extern const char D_8021A1B0[];
 extern const char D_8021A21C[];
 extern const char D_8021A284[];
 extern void gobjCollectDobjs(void *);
-extern s32 func_8000E634(s32);
-extern u8 func_80010550(func_802039B0_StructObj24 **, void *);
-extern s32 func_800178E8(void);
-extern s32 func_80017910(void);
-extern void func_800179B0(s32);
-extern void func_80020744(u16);
-extern void func_800208C4(u16);
-extern u8 func_8011AAF4(char *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801268CC(u16);
-extern s32 func_801268F4(s32);
-extern s32 func_801270C0(func_802039B0_StructObj *);
-extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern func_802039B0_StructRet *func_8012C4D0(s32, func_802039B0_StructTok, s32);
-extern s32 func_8012CE9C(func_802039B0_StructObj24 **, void *, func_802039B0_StructVec, u32);
-extern void func_801300B0(f32, s32, s32, f32, f32);
-extern void func_80133980(u16);
-extern void func_801339D0(u16);
-extern s32 func_80133A24(s32);
-extern void func_8013A2E0(func_802039B0_StructObj24 **, func_802039B0_StructVec);
-extern void func_801C4A5C(func_802039B0_StructObj *, s32);
-extern s32 func_801FA2E0(void);
-extern void func_801FBB20(void);
-extern void func_801FBB30(void);
+extern s32 motionGetLength(s32);
+extern u8 motionPlay(kugutuScriptRun_StructObj24 **, void *);
+extern s32 msgIsDone(void);
+extern s32 msgKeyPressed(void);
+extern void msgStart(s32);
+extern void sndPlay2(u16);
+extern void sndPlayMusic(u16);
+extern u8 camera_changeEX(char *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 roomQueueStateMask(u16);
+extern s32 camRequestOperation1(s32);
+extern s32 battleStartFromField(kugutuScriptRun_StructObj *);
+extern s32 sndPlayPositional(f32, f32, f32, u16, f32, f32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern kugutuScriptRun_StructRet *objCreate(s32, kugutuScriptRun_StructTok, s32);
+extern s32 objMotionStep(kugutuScriptRun_StructObj24 **, void *, kugutuScriptRun_StructVec, u32);
+extern void camShakeStart(f32, s32, s32, f32, f32);
+extern void evtFlagSet(u16);
+extern void evtFlagClear(u16);
+extern s32 evtFlagTest(s32);
+extern void humanoidSetAllMotion(kugutuScriptRun_StructObj24 **, kugutuScriptRun_StructVec);
+extern void func_801C4A5C(kugutuScriptRun_StructObj *, s32);
+extern s32 encounterBannerShow(void);
+extern void hudHpShow(void);
+extern void hudHpHide(void);
 
-#define G ((func_802039B0_StructGlob *)D_801BBBF0)
+#define G ((kugutuScriptRun_StructGlob *)gGameWork)
 #define F0 (*(u8 *)&D_8021B0F0)
 #define F1 (*(u8 *)&D_8021B0F1)
 #define IDX(n) ((u8)s[n].v)
 #define PT(n) (**(s32 **)&(n))
 
-s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg1)
+s32 kugutuScriptRun(kugutuScriptRun_StructArg *arg0, kugutuScriptRun_StructObj24 **arg1)
 {
-    func_802039B0_StructObj24 **obj;
+    kugutuScriptRun_StructObj24 **obj;
     s32 st;
-    func_802039B0_StructRet *ret;
-    func_802039B0_StructVec *va;
+    kugutuScriptRun_StructRet *ret;
+    kugutuScriptRun_StructVec *va;
     void (*fn0)(void);
     s32 (*fn1)(void);
     u16 mode;
     u8 i;
-    func_802039B0_StructTok *s;
+    kugutuScriptRun_StructTok *s;
     s32 t;
 
     if (arg0->script == arg0->previous) {
@@ -322,7 +322,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             if (st == 1U) {
                 if (G->entries[i].speed != 0.0f) {
                     do {
-                        if (func_8012CE9C(arg1, G->entries[i].data, *G->entries[i].vec, G->entries[i].speed) == 0) {
+                        if (objMotionStep(arg1, G->entries[i].data, *G->entries[i].vec, G->entries[i].speed) == 0) {
                             G->entries[i].state = 2;
                         }
                     } while (0);
@@ -330,12 +330,12 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
                     G->unk440 = 0.0f;
                     G->unk43C = G->unk440;
                     G->unk438 = G->unk43C;
-                    func_8013A2E0(obj, *G->entries[i].vec);
+                    humanoidSetAllMotion(obj, *G->entries[i].vec);
                     G->entries[i].state = 2;
                 }
             }
             if (G->entries[i].state == 2) {
-                G->entries[i].active = func_80010550(obj, G->entries[i].data);
+                G->entries[i].active = motionPlay(obj, G->entries[i].data);
                 if (G->entries[i].active == 0) {
                     (*obj)->pos->angle += G->entries[i].angle;
                 }
@@ -344,7 +344,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
     }
     gobjCollectDobjs(arg0);
     if (F0 != 0) {
-        F1 = func_8011AAF4(D_802196FC, 0xF2, arg0, 0, 2,
+        F1 = camera_changeEX(D_802196FC, 0xF2, arg0, 0, 2,
             PT(D_8021B118) / 1000.0f,
             PT(D_8021B100) / 1000.0f,
             PT(D_8021B104) / 1000.0f,
@@ -362,26 +362,26 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
     }
     if (arg0->timer0 != 0) {
         if (--arg0->timer0 == 0) {
-            func_80133980(arg0->id);
+            evtFlagSet(arg0->id);
         }
     }
     if (arg0->timer1 != 0) {
         if (--arg0->timer1 == 0) {
-            func_801339D0(arg0->id);
+            evtFlagClear(arg0->id);
         }
     }
     t = D_8021B120;
     if (t != 0) {
         D_8021B120 = t - 1;
         if (D_8021B120 == 0) {
-            func_80020744(D_8021B130);
+            sndPlay2(D_8021B130);
         }
     }
     t = D_8021B122;
     if (t != 0) {
         D_8021B122--;
         if (D_8021B122 == 0) {
-            func_80127430(D_8021B124, D_8021B128, D_8021B12C,
+            sndPlayPositional(D_8021B124, D_8021B128, D_8021B12C,
                 D_8021B132, D_8021B138, D_8021B134);
         }
     }
@@ -412,7 +412,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340005:
-            func_800179B0(s[1].v);
+            msgStart(s[1].v);
             s += 2;
             arg0->script = s;
             break;
@@ -425,7 +425,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             {
                 u32 one = ((u32)G->entries[i].state >= 0U); G->unk354 = one; G->entries[i].state = one; G->entries[i].data->unk78 = one;
             }
-            G->entries[i].vec = (func_802039B0_StructVec *)s[1].v;
+            G->entries[i].vec = (kugutuScriptRun_StructVec *)s[1].v;
             G->entries[i].speed = s[2].v / 1000.0f;
             G->entries[i].angle = 0;
             s += 4;
@@ -438,7 +438,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
                 G->entries[i].state = st;
                 G->entries[i].data->unk78 = st;
                 G->unk354 = 0;
-                G->entries[i].vec = (func_802039B0_StructVec *)s[1].v;
+                G->entries[i].vec = (kugutuScriptRun_StructVec *)s[1].v;
                 G->entries[i].speed = s[2].v / 1000.0f;
                 G->entries[i].angle = 0;
                 s += 4;
@@ -458,9 +458,9 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
                 G->entries[i].state = one;
                 G->entries[i].data->unk78 = one;
             }
-            G->entries[i].vec = (func_802039B0_StructVec *)s[1].v;
+            G->entries[i].vec = (kugutuScriptRun_StructVec *)s[1].v;
             G->entries[i].speed = s[2].v / 1000.0f;
-            G->entries[i].angle = s[3].v / func_8000E634((s32)G->entries[i].vec);
+            G->entries[i].angle = s[3].v / motionGetLength((s32)G->entries[i].vec);
             s += 5;
             arg0->script = s;
             G->entries[i].active = 0;
@@ -471,9 +471,9 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
                 G->entries[i].state = st;
                 G->entries[i].data->unk78 = st;
                 G->unk354 = 0;
-                G->entries[i].vec = (func_802039B0_StructVec *)s[1].v;
+                G->entries[i].vec = (kugutuScriptRun_StructVec *)s[1].v;
                 G->entries[i].speed = s[2].v / 1000.0f;
-                G->entries[i].angle = s[3].v / func_8000E634((s32)G->entries[i].vec);
+                G->entries[i].angle = s[3].v / motionGetLength((s32)G->entries[i].vec);
                 s += 5;
                 arg0->script = s;
                 G->entries[i].active = 0;
@@ -488,16 +488,16 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             return 0;
         case 0x12340009:
-            func_801FA2E0();
+            encounterBannerShow();
             s += 1;
             arg0->script = s;
             return 0;
         case 0x12340011:
-            if (func_801270C0(G->entries[i = IDX(1)].obj) == 0) {
+            if (battleStartFromField(G->entries[i = IDX(1)].obj) == 0) {
                 return 0;
             }
-            func_801268CC(s[2].v);
-            func_80020744(7);
+            roomQueueStateMask(s[2].v);
+            sndPlay2(7);
             s += 3;
             arg0->script = s;
             return 0;
@@ -536,14 +536,14 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340012:
-            if (func_80017910() == 0) {
+            if (msgKeyPressed() == 0) {
                 return 0;
             }
             s += 1;
             arg0->script = s;
             return 0;
         case 0x12340026:
-            func_801300B0(s[1].v / 1000.0f, s[2].v, s[3].v, s[4].v / 1000.0f, s[5].v / 1000.0f);
+            camShakeStart(s[1].v / 1000.0f, s[2].v, s[3].v, s[4].v / 1000.0f, s[5].v / 1000.0f);
             s += 6;
             arg0->script = s;
             return 0;
@@ -553,14 +553,14 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             return 0;
         case 0x12340013:
-            if (func_800178E8() == 0) {
+            if (msgIsDone() == 0) {
                 return 0;
             }
             s += 1;
             arg0->script = s;
             return 0;
         case 0x12340019:
-            if (func_801268F4(0) == 0) {
+            if (camRequestOperation1(0) == 0) {
                 return 0;
             }
             s += 1;
@@ -595,13 +595,13 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x1234001D:
-            va = (func_802039B0_StructVec *)s[1].v;
+            va = (kugutuScriptRun_StructVec *)s[1].v;
             *(f32 *)va = s[2].v / 1000.0f;
             s += 2;
             arg0->script = s;
             break;
         case 0x1234001C:
-            va = (func_802039B0_StructVec *)s[1].v;
+            va = (kugutuScriptRun_StructVec *)s[1].v;
             *(s32 *)va = s[2].v;
             s += 2;
             arg0->script = s;
@@ -651,7 +651,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340020:
-            if (func_80133A24(s[1].v) == 0) {
+            if (evtFlagTest(s[1].v) == 0) {
                 return 0;
             }
             s += 2;
@@ -661,7 +661,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->timer0 = s[2].v;
             arg0->id = s[1].v;
             if (arg0->timer0 == 0) {
-                func_80133980(arg0->id);
+                evtFlagSet(arg0->id);
             }
             s += 3;
             arg0->script = s;
@@ -670,7 +670,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->timer1 = s[2].v;
             arg0->id = s[1].v;
             if (arg0->timer1 == 0) {
-                func_801339D0(arg0->id);
+                evtFlagClear(arg0->id);
             }
             s += 3;
             arg0->script = s;
@@ -683,7 +683,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340028:
-            func_8011AAF4(D_80219E6C, 0x2AF, arg0, 0, 2, 0.0f,
+            camera_changeEX(D_80219E6C, 0x2AF, arg0, 0, 2, 0.0f,
                 G->camera->pos->unk30, G->camera->pos->unk34, G->camera->pos->unk38, 0.0f,
                 G->camera->pos->unk3C, G->camera->pos->unk40, G->camera->pos->unk44, 0.0f,
                 G->camera->pos->unk1C, 0, D_8021B0FC);
@@ -692,7 +692,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             return 0;
         case 0x12340024:
             F0 = 0;
-            func_8011AAF4(D_80219ED8, 0x2BF, arg0, 0, 1, 5.0f,
+            camera_changeEX(D_80219ED8, 0x2BF, arg0, 0, 1, 5.0f,
                 s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f, 4294967296.0f,
                 s[4].v / 1000.0f, s[5].v / 1000.0f, s[6].v / 1000.0f, 0.0f,
                 s[7].v / 1000.0f, 0, 0);
@@ -701,7 +701,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             return 0;
         case 0x12340025:
             F0 = 0;
-            func_8011AAF4(D_80219F44, 0x2CD, arg0, 0, 1, 5.0f,
+            camera_changeEX(D_80219F44, 0x2CD, arg0, 0, 1, 5.0f,
                 s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f, 4294967296.0f,
                 s[4].v / 1000.0f, s[5].v / 1000.0f, s[6].v / 1000.0f, 0.0f,
                 s[7].v / 1000.0f, 0, 0);
@@ -710,7 +710,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             break;
         case 0x12340023:
             F0 = 0;
-            func_8011AAF4(D_80219FB4, 0x2DD, arg0, 0, 1, 5.0f,
+            camera_changeEX(D_80219FB4, 0x2DD, arg0, 0, 1, 5.0f,
                 s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f, 4294967296.0f,
                 s[4].v / 1000.0f, s[5].v / 1000.0f, s[6].v / 1000.0f, 0.0f,
                 s[7].v / 1000.0f, 0, s[8].v);
@@ -727,7 +727,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             D_8021B114 = (s32)&s[6];
             D_8021B118 = (s32)&s[7];
             D_8021B11C = (s32)&s[8];
-            func_8011AAF4(D_8021A030, 0x2F8, arg0, 0, 2, s[7].v / 1000.0f,
+            camera_changeEX(D_8021A030, 0x2F8, arg0, 0, 2, s[7].v / 1000.0f,
                 s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f, 4294967296.0f,
                 s[4].v / 1000.0f, s[5].v / 1000.0f, s[6].v / 1000.0f, D_8021B0F4,
                 s[8].v / 1000.0f, D_8021B0F8, D_8021B0FC);
@@ -736,7 +736,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             return 0;
         case 0x1234002B:
             F0 = 0;
-            func_8011AAF4(D_8021A0A8, 0x307, arg0, 0, 1, 5.0f,
+            camera_changeEX(D_8021A0A8, 0x307, arg0, 0, 1, 5.0f,
                 G->camera->pos->unk30, G->camera->pos->unk34, G->camera->pos->unk38, 4294967296.0f,
                 s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f, 0.0f,
                 s[4].v / 1000.0f, 0, 0);
@@ -753,7 +753,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             D_8021B114 = (s32)&s[3];
             D_8021B118 = (s32)&s[4];
             D_8021B11C = (s32)&s[5];
-            func_8011AAF4(D_8021A11C, 0x31F, arg0, 0, 2, s[4].v / 1000.0f,
+            camera_changeEX(D_8021A11C, 0x31F, arg0, 0, 2, s[4].v / 1000.0f,
                 G->camera->pos->unk30, G->camera->pos->unk34, G->camera->pos->unk38, 4294967296.0f,
                 s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f, D_8021B0F4,
                 s[5].v / 1000.0f, D_8021B0F8, D_8021B0FC);
@@ -769,7 +769,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             break;
         case 0x1234002E:
             F0 = 0;
-            func_8011AAF4(D_8021A1B0, 0x33B, arg0, 0, 1, 5.0f,
+            camera_changeEX(D_8021A1B0, 0x33B, arg0, 0, 1, 5.0f,
                 G->pts[s[1].v].x / 1000.0f, G->pts[s[1].v].y / 1000.0f, G->pts[s[1].v].z / 1000.0f, 4294967296.0f,
                 G->pts[s[2].v].x / 1000.0f, G->pts[s[2].v].y / 1000.0f, G->pts[s[2].v].z / 1000.0f, 0.0f,
                 s[3].v / 1000.0f, 0, 0);
@@ -786,7 +786,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             D_8021B114 = (s32)&G->pts[s[2].v].z;
             D_8021B118 = (s32)&s[3];
             D_8021B11C = (s32)&s[4];
-            func_8011AAF4(D_8021A21C, 0x35A, arg0, 0, 2, s[3].v / 1000.0f,
+            camera_changeEX(D_8021A21C, 0x35A, arg0, 0, 2, s[3].v / 1000.0f,
                 G->pts[(u32)s[1].v].x / 1000.0f, G->pts[(u32)s[1].v].y / 1000.0f, G->pts[(u32)s[1].v].z / 1000.0f, 4294967296.0f,
                 G->pts[(u32)s[2].v].x / 1000.0f, G->pts[(u32)s[2].v].y / 1000.0f, G->pts[(u32)s[2].v].z / 1000.0f, D_8021B0F4,
                 s[4].v / 1000.0f, D_8021B0F8, D_8021B0FC);
@@ -795,7 +795,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             return 0;
         case 0x12340030:
             F0 = 0;
-            func_8011AAF4(D_8021A284, 0x365, arg0, 2, 1, 10.0f,
+            camera_changeEX(D_8021A284, 0x365, arg0, 2, 1, 10.0f,
                 G->camera->pos->unk30, G->camera->pos->unk34, G->camera->pos->unk38, 4294967296.0f,
                 G->camera->pos->unk3C, G->camera->pos->unk40, G->camera->pos->unk44, 0.0f,
                 35.0f, 0, 0);
@@ -812,13 +812,13 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340032:
-            func_800208C4(s[1].v);
+            sndPlayMusic(s[1].v);
             s += 2;
             arg0->script = s;
             break;
         case 0x12340033:
             if (s[2].v == 0) {
-                func_80020744(s[1].v);
+                sndPlay2(s[1].v);
             } else {
                 D_8021B130 = s[1].v;
                 D_8021B120 = s[2].v;
@@ -854,7 +854,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340037:
-            ret = func_8012C4D0(s[1].v, s[2], s[3].v);
+            ret = objCreate(s[1].v, s[2], s[3].v);
             if (ret != NULL) {
                 ret->unk90 = s[4].v;
             }
@@ -876,12 +876,12 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x1234003A:
-            func_801FBB20();
+            hudHpShow();
             s += 1;
             arg0->script = s;
             break;
         case 0x1234003B:
-            func_801FBB30();
+            hudHpHide();
             s += 1;
             arg0->script = s;
             break;
@@ -891,7 +891,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x1234003C:
-            func_80129FB8(s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f,
+            fxSpawnParticle(s[1].v / 1000.0f, s[2].v / 1000.0f, s[3].v / 1000.0f,
                 s[4].v / 1000.0f, s[5].v / 1000.0f, s[6].v / 1000.0f, s[7].v / 1000.0f,
                 s[8].v, s[9].v, s[10].v, s[11].v, s[12].v, s[13].v, s[14].v, s[15].v,
                 s[16].v / 1000.0f, s[17].v, s[18].v);
@@ -930,30 +930,30 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
 #undef D_8021B140
 #undef D_8021B144
 #undef gobjCollectDobjs
-#undef func_8000E634
-#undef func_80010550
-#undef func_800178E8
-#undef func_80017910
-#undef func_800179B0
-#undef func_80020744
-#undef func_800208C4
-#undef func_8011AAF4
-#undef func_801268CC
-#undef func_801268F4
-#undef func_801270C0
-#undef func_80127430
-#undef func_80129FB8
-#undef func_8012C4D0
-#undef func_8012CE9C
-#undef func_801300B0
-#undef func_80133980
-#undef func_801339D0
-#undef func_80133A24
-#undef func_8013A2E0
+#undef motionGetLength
+#undef motionPlay
+#undef msgIsDone
+#undef msgKeyPressed
+#undef msgStart
+#undef sndPlay2
+#undef sndPlayMusic
+#undef camera_changeEX
+#undef roomQueueStateMask
+#undef camRequestOperation1
+#undef battleStartFromField
+#undef sndPlayPositional
+#undef fxSpawnParticle
+#undef objCreate
+#undef objMotionStep
+#undef camShakeStart
+#undef evtFlagSet
+#undef evtFlagClear
+#undef evtFlagTest
+#undef humanoidSetAllMotion
 #undef func_801C4A5C
-#undef func_801FA2E0
-#undef func_801FBB20
-#undef func_801FBB30
+#undef encounterBannerShow
+#undef hudHpShow
+#undef hudHpHide
 
 
 

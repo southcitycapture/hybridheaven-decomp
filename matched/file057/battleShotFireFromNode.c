@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 s32 battleShotElement(void *arg0);
 
 typedef struct battleShotFireFromNode_StructTmp {
@@ -29,6 +29,6 @@ void battleShotFireFromNode(void *arg0, s32 arg1, u16 arg2) {
     } else {
         sp30 = D_801BC3D8;
     }
-    func_8013A334(&sp24, arg1, sp34, arg2);
+    humanoidGetNodePos(&sp24, arg1, sp34, arg2);
     battleShotCreate(arg0, arg1, sp24, battleShotElement(sp30));
 }

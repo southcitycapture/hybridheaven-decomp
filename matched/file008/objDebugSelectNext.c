@@ -15,22 +15,22 @@ void objDebugSelectNext(s32 arg0) {
     s32 temp_s1;
     s32 temp_v0;
 
-    temp_v0 = ((objDebugSelectNext_Struct *) D_801BBBF0)->unk108;
+    temp_v0 = ((objDebugSelectNext_Struct *) gGameWork)->unk108;
     temp_s1 = temp_v0;
     do {
-        ((objDebugSelectNext_Struct *) D_801BBBF0)->unk108 = temp_v0 + arg0;
-        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) D_801BBBF0)->unk40) != 0) {
+        ((objDebugSelectNext_Struct *) gGameWork)->unk108 = temp_v0 + arg0;
+        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) gGameWork)->unk40) != 0) {
             break;
         }
-        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) D_801BBBF0)->unk44) != 0) {
+        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) gGameWork)->unk44) != 0) {
             break;
         }
-        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) D_801BBBF0)->unk4C) != 0) {
+        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) gGameWork)->unk4C) != 0) {
             break;
         }
-        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) D_801BBBF0)->unk50) != 0) {
+        if (objTreeHasDebugId(((objDebugSelectNext_Struct *) gGameWork)->unk50) != 0) {
             break;
         }
-        temp_v0 = ((objDebugSelectNext_Struct *) D_801BBBF0)->unk108;
+        temp_v0 = ((objDebugSelectNext_Struct *) gGameWork)->unk108;
     } while (temp_v0 != temp_s1);
 }

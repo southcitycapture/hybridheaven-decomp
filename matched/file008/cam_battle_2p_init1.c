@@ -52,7 +52,7 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
-extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern cam_battle_2p_init1_StructA gGameWork;
 extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1);
 extern void cam_battle_2p_main();
@@ -68,29 +68,29 @@ void cam_battle_2p_init1(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
     s16 sp56;
 
     dobjCreate(arg0, D_80163C78);
-    D_801BBBF0.unk54 = arg0;
-    D_801BBBF0.unkE4 = D_801BBBF0.unk54;
-    D_801BBBF0.unkE8 = D_801BBBF0.unkE4->p24;
-    if ((D_801BBBF0.unkE0 != NULL) && (D_801BBBF0.unkF0 != 0) && (D_801BBBF0.unkF5 != 0)) {
-        D_801BBB5C = D_801BBBF0.unkE0->p2C->x;
-        D_801BBB60 = D_801BBBF0.unkE0->p2C->y;
-        D_801BBB64 = D_801BBBF0.unkE0->p2C->z;
-        D_801BBB68 = (*D_801BBBF0.unk448)->p24->p2C->x;
-        D_801BBB6C = (*D_801BBBF0.unk448)->p24->p2C->y;
-        D_801BBB70 = (*D_801BBBF0.unk448)->p24->p2C->z;
+    gGameWork.unk54 = arg0;
+    gGameWork.unkE4 = gGameWork.unk54;
+    gGameWork.unkE8 = gGameWork.unkE4->p24;
+    if ((gGameWork.unkE0 != NULL) && (gGameWork.unkF0 != 0) && (gGameWork.unkF5 != 0)) {
+        D_801BBB5C = gGameWork.unkE0->p2C->x;
+        D_801BBB60 = gGameWork.unkE0->p2C->y;
+        D_801BBB64 = gGameWork.unkE0->p2C->z;
+        D_801BBB68 = (*gGameWork.unk448)->p24->p2C->x;
+        D_801BBB6C = (*gGameWork.unk448)->p24->p2C->y;
+        D_801BBB70 = (*gGameWork.unk448)->p24->p2C->z;
     } else {
         camBattleGetPlayerStart(&D_801BBB5C, &D_801BBB60, &D_801BBB64, &sp56);
         camBattleGetEnemyStart(&D_801BBB68, &D_801BBB6C, &D_801BBB70, &sp56);
     }
-    camBattleFrameFighters(D_801BBB5C, D_801BBB60, D_801BBB64, D_801BBB68, D_801BBB6C, D_801BBB70, &D_801BBBF0.unkE8->p2C->f30, &D_801BBBF0.unkE8->p2C->f34, &D_801BBBF0.unkE8->p2C->f38, &D_801BBBF0.unkE8->p2C->f3C, &D_801BBBF0.unkE8->p2C->f40, &D_801BBBF0.unkE8->p2C->f44, D_801BBB40);
-    D_80163C20 = D_801BBBF0.unkE8->p2C->f3C;
-    D_80163C24 = D_801BBBF0.unkE8->p2C->f40;
-    D_80163C28 = D_801BBBF0.unkE8->p2C->f44;
+    camBattleFrameFighters(D_801BBB5C, D_801BBB60, D_801BBB64, D_801BBB68, D_801BBB6C, D_801BBB70, &gGameWork.unkE8->p2C->f30, &gGameWork.unkE8->p2C->f34, &gGameWork.unkE8->p2C->f38, &gGameWork.unkE8->p2C->f3C, &gGameWork.unkE8->p2C->f40, &gGameWork.unkE8->p2C->f44, D_801BBB40);
+    D_80163C20 = gGameWork.unkE8->p2C->f3C;
+    D_80163C24 = gGameWork.unkE8->p2C->f40;
+    D_80163C28 = gGameWork.unkE8->p2C->f44;
     camChangeFinishInstant();
-    D_801BBBF0.unk299 = 0;
-    D_801BBBF0.unkE8->p2C->f24 = D_801BBBF0.unk29C;
-    D_801BBBF0.unkE8->p2C->f28 = D_801BBBF0.unk2A0;
-    if (D_801BBBF0.unk1031 == 0) {
+    gGameWork.unk299 = 0;
+    gGameWork.unkE8->p2C->f24 = gGameWork.unk29C;
+    gGameWork.unkE8->p2C->f28 = gGameWork.unk2A0;
+    if (gGameWork.unk1031 == 0) {
         gobjSetMidProc(arg0, cam_battle_2p_init2);
         return;
     }

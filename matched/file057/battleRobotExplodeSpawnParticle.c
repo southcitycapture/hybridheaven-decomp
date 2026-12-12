@@ -42,14 +42,14 @@ typedef struct battleRobotExplodeSpawnParticle_StructA {
 typedef struct battleRobotExplodeSpawnParticle_StructE {
     u8 pad[2]; u16 unk2; unsigned unk4 : 16; unsigned unk6 : 16; u16 unk8, unkA, unkC; u8 padE[2]; s32 unk10, unk14, unk18;
 } battleRobotExplodeSpawnParticle_StructE;
-extern battleRobotExplodeSpawnParticle_StructA *func_8012C4D0(s32, battleRobotExplodeSpawnParticle_StructV, s32);
-extern void func_8001F74C(void *);
-extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012CF8C(void *, s32 *, u16, u16);
+extern battleRobotExplodeSpawnParticle_StructA *objCreate(s32, battleRobotExplodeSpawnParticle_StructV, s32);
+extern void gobjSetPausable(void *);
+extern void objSetDobjKindModel(void *, s32, u16, u16);
+extern void kindGetSegAddr(void *, s32 *, u16, u16);
 typedef enum { RESOURCE_NONE = 0 } ResourceID;
-extern void func_8012D814(void *, ResourceID, u16, f32, s32);
+extern void objTexAnimStartRoot(void *, ResourceID, u16, f32, s32);
 extern battleRobotExplodeSpawnParticle_StructV D_803897F4;
-extern battleRobotExplodeSpawnParticle_StructQ D_80164F40;
+extern battleRobotExplodeSpawnParticle_StructQ gSdataModelDobjDesc;
 extern battleRobotExplodeSpawnParticle_StructE gParticleTypes[];
 extern s32 D_801BBC2C;
 
@@ -58,7 +58,7 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     battleRobotExplodeSpawnParticle_StructQ sp3C;
     battleRobotExplodeSpawnParticle_StructE *s1;
 
-    s0 = func_8012C4D0(D_801BBC2C, D_803897F4, 4);
+    s0 = objCreate(D_801BBC2C, D_803897F4, 4);
     if (s0 != NULL) {
         s0->unk40 = arg3;
         s0->unk44 = arg4;
@@ -69,7 +69,7 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
         s0->unk90 = arg16;
         s0->unk3C = 0;
         s0->unk2C |= 0x60;
-        sp3C = D_80164F40;
+        sp3C = gSdataModelDobjDesc;
         s1 = &gParticleTypes[arg16];
         sp3C.w[1] = s1->unk10;
         dobjCreate(s0, &sp3C);
@@ -87,20 +87,20 @@ s32 battleRobotExplodeSpawnParticle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 
         s0->unk24->unk30->unk4C = arg10;
         s0->unk24->unk30->unk4D = arg11;
         s0->unk24->unk30->unk4E = arg12;
-        func_8012C89C(s0, 0, s1->unk2, s1->unk4);
+        objSetDobjKindModel(s0, 0, s1->unk2, s1->unk4);
         if (s1->unk6 != RESOURCE_NONE) {
             if (arg17 & 1) {
-                func_8012D814(s0, s1->unk6, s1->unk8, 1.0f, 1);
+                objTexAnimStartRoot(s0, s1->unk6, s1->unk8, 1.0f, 1);
             } else {
-                func_8012D814(s0, s1->unk6, s1->unk8, 1.0f, 0);
+                objTexAnimStartRoot(s0, s1->unk6, s1->unk8, 1.0f, 0);
             }
         }
         if (s1->unkA != 0) {
-            func_8012CF8C(s0, &s0->unk24->unk30->unk40, s1->unkA, s1->unkC);
+            kindGetSegAddr(s0, &s0->unk24->unk30->unk40, s1->unkA, s1->unkC);
         }
         s0->unk24->unk30->unk24 = s1->unk14;
         s0->unk24->unk30->unk30 = s1->unk18 | 0x40000000;
-        func_8001F74C(s0);
+        gobjSetPausable(s0);
         return 1;
     }
     return 0;

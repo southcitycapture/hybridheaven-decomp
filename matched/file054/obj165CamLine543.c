@@ -22,7 +22,7 @@ extern f32 D_80248480;
 extern f32 D_80248484;
 extern f32 D_80248488;
 extern u8 obj165CamLine596[];
-#define FF(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define FF(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine543(obj165CamLine543_Struct_A0 *arg0, obj165CamLine543_Struct_A1 *arg1) {
     s32 t;
@@ -31,7 +31,7 @@ void obj165CamLine543(obj165CamLine543_Struct_A0 *arg0, obj165CamLine543_Struct_
     t = arg0->unk3C++;
     arg1->unk14->unk30->unk8 = arg1->unk14->unk30->unk8 + arg0->unk94;
     arg0->unk94 = (f32) ((f64) arg0->unk94 - 0.0388);
-    func_8011AAF4(D_80247D0C, 0x543, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 58.5f, -1, -1);
+    camera_changeEX(D_80247D0C, 0x543, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 58.5f, -1, -1);
     if (!(t % 2)) {
         v = 0.05;
     } else {

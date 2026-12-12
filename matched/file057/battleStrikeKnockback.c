@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void battleGetStrikeLimbPos();
@@ -19,17 +19,17 @@ void battleStrikeKnockback(s32 arg0, s32 arg1, u8 arg2) {
 
     input.entity = arg0;
     input.joint = arg1;
-    if (arg0 != ((battleStrikeKnockback_StructBase *)&D_801BBBF0)->unkDC) {
-        sp44 = ((battleStrikeKnockback_StructBase *)&D_801BBBF0)->unkDC;
+    if (arg0 != ((battleStrikeKnockback_StructBase *)&gGameWork)->unkDC) {
+        sp44 = ((battleStrikeKnockback_StructBase *)&gGameWork)->unkDC;
     } else {
-        sp44 = ((battleStrikeKnockback_StructBase *)&D_801BBBF0)->unkEC;
+        sp44 = ((battleStrikeKnockback_StructBase *)&gGameWork)->unkEC;
     }
-    if (arg0 == ((battleStrikeKnockback_StructBase *)&D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleStrikeKnockback_StructBase *)&gGameWork)->unkDC) {
         sp40 = (u8 *)&D_801BC03C;
     } else {
         sp40 = (u8 *)&D_801BC3D8;
     }
-    if (arg0 != ((battleStrikeKnockback_StructBase *)&D_801BBBF0)->unkDC) {
+    if (arg0 != ((battleStrikeKnockback_StructBase *)&gGameWork)->unkDC) {
         sp3C = &D_801BC03C;
     } else {
         sp3C = &D_801BC3D8;

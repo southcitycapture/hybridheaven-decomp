@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -31,9 +31,9 @@ typedef struct battleHitQuadrant_Table {
     f32 unk318;
     f32 unk31C;
 } battleHitQuadrant_Table;
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 
-#define G8C ((battleHitQuadrant_Globals *) D_801BBBF0)
+#define G8C ((battleHitQuadrant_Globals *) gGameWork)
 
 s32 battleHitQuadrant(battleHitQuadrant_Obj *arg0, s32 arg1, Vec3f v) {
     battleHitQuadrant_Table *tbl;
@@ -56,7 +56,7 @@ s32 battleHitQuadrant(battleHitQuadrant_Obj *arg0, s32 arg1, Vec3f v) {
     G8C->unk103C = v.y - tbl->unk318;
     G8C->unk1040 = v.z - tbl->unk31C;
     if (G8C->unk1038 * G8C->unk1038 + G8C->unk1040 * G8C->unk1040 != 0.0f) {
-        ret = ((s16) (ang - func_8001EF38(G8C->unk1038, G8C->unk1040) + 0x400) & 0x1FFF) / 2048 & 0xFF;
+        ret = ((s16) (ang - mathAtan2Tbl13(G8C->unk1038, G8C->unk1040) + 0x400) & 0x1FFF) / 2048 & 0xFF;
     } else {
         ret = 2;
     }

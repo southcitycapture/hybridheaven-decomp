@@ -29,8 +29,8 @@ void obj022Kind1Sub2LeapStart(struct obj022Kind1Sub2LeapStart_Obj *arg0, s32 arg
         obj022SetFlags60B00(arg0);
         arg0->unk3E = 2;
         arg0->unk44 = 2.0f;
-        arg0->unk48 = func_8001EB64(arg0->unk24->unk2C->unk12) * -1.0f;
-        arg0->unk40 = func_8001EAD0(arg0->unk24->unk2C->unk12) * -1.0f;
+        arg0->unk48 = mathCosTbl13(arg0->unk24->unk2C->unk12) * -1.0f;
+        arg0->unk40 = mathSinTbl13(arg0->unk24->unk2C->unk12) * -1.0f;
         gobjSetMidProc(arg0, (s32)obj022Kind1Sub2Leap);
     }
 }

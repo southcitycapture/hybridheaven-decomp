@@ -27,8 +27,8 @@ s32 battleFighterStartKnockOut(s32 arg0, s32 arg1) {
         if (s->unk9C == 1 || s->unk9C == 2) {
             s->unk9C = 3;
         }
-        func_802237B0(arg0, 1);
-        func_800113D0(arg1, &s->unk22, s);
+        battleFighterSetCamFollow(arg0, 1);
+        motionClearHold(arg1, &s->unk22, s);
         humanoidSetNode22To24Motion(arg0, arg1, 0);
         modelPlayVoiceResetExtra(arg0, arg1, 2);
         if (A->unk36 == 0x11D) {

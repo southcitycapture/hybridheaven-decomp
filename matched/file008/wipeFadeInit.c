@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern s8 D_801BBD54;
 extern void gobjSetMidProc(s32, void (*)(void));
 extern s32 dobjCreate(void *, void *);
@@ -37,7 +37,7 @@ typedef struct wipeFadeInit_Struct {
     wipeFadeInit_Gfx *unk98;
 } wipeFadeInit_Struct;
 extern s32 mainIsHiRes(void);
-extern wipeFadeInit_Gfx *func_8001F430(s32);
+extern wipeFadeInit_Gfx *heapMallocClear(s32);
 extern s32 camera_create(u16);
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
@@ -60,16 +60,16 @@ void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
     D_801BBD54 = one;
     switch ((u32)arg0->unk90) {
     case 0:
-        if (dobjCreate(arg0, D_80164F40) == 0) {
+        if (dobjCreate(arg0, gSdataModelDobjDesc) == 0) {
             return;
         }
         gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 4;
         arg0->unk2C |= 0x20;
         if (mainIsHiRes() != 0) {
-            gfx = func_8001F430(0x4000);
+            gfx = heapMallocClear(0x4000);
         } else {
-            gfx = func_8001F430(0x1000);
+            gfx = heapMallocClear(0x1000);
         }
         arg0->unk98 = gfx;
         (*arg1)->unk30->unk28 = gfx;

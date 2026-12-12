@@ -1,12 +1,12 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
-typedef struct func_8024D030_Inner {
+typedef struct obj075Init_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -31,24 +31,24 @@ typedef struct func_8024D030_Inner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8024D030_Inner;
-typedef struct func_8024D030_Node {
+} obj075Init_Inner;
+typedef struct obj075Init_Node {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_8024D030_Inner *unk30;
-} func_8024D030_Node;
-typedef struct func_8024D030_Args {
-    func_8024D030_Node *unk0;
-    func_8024D030_Node *unk4;
-    func_8024D030_Node *unk8;
-    func_8024D030_Node *unkC;
-    func_8024D030_Node *unk10;
-    func_8024D030_Node *unk14;
-    func_8024D030_Node *unk18;
-    func_8024D030_Node *unk1C;
-} func_8024D030_Args;
-typedef struct func_8024D030_Ctx {
+    obj075Init_Inner *unk30;
+} obj075Init_Node;
+typedef struct obj075Init_Args {
+    obj075Init_Node *unk0;
+    obj075Init_Node *unk4;
+    obj075Init_Node *unk8;
+    obj075Init_Node *unkC;
+    obj075Init_Node *unk10;
+    obj075Init_Node *unk14;
+    obj075Init_Node *unk18;
+    obj075Init_Node *unk1C;
+} obj075Init_Args;
+typedef struct obj075Init_Ctx {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -56,7 +56,7 @@ typedef struct func_8024D030_Ctx {
     u8 pad78[0x18];
     u16 unk90;
     u16 unk92;
-} func_8024D030_Ctx;
+} obj075Init_Ctx;
 typedef struct obj075PlayerAct1_Struct {
     u8 pad[0x74];
     s32 unk74;
@@ -139,17 +139,17 @@ typedef struct obj075PlayerAct5_StructEffect {
 
 typedef struct obj075PlayerAct5_StructEntity {
     u8 pad0[0x24];
-    func_8024D030_Node *unk24;
+    obj075Init_Node *unk24;
     u8 pad28[0x4C];
     s32 unk74;
 } obj075PlayerAct5_StructEntity;
 extern s32 func_801C3044();
-extern obj075PlayerAct5_StructEntity *func_801505AC(s32);
-extern s32 func_80126880(u16);
+extern obj075PlayerAct5_StructEntity *doorGetByIndex(s32);
+extern s32 roomBroadcastSignal(u16);
 extern const u8 D_8025D1BC[];
-#define EAG ((obj075PlayerAct5_StructGlobal *)D_801BBBF0)
+#define EAG ((obj075PlayerAct5_StructGlobal *)gGameWork)
 
-void obj075PlayerAct5(obj075PlayerAct5_StructArg *arg0, func_8024D030_Args *arg1) {
+void obj075PlayerAct5(obj075PlayerAct5_StructArg *arg0, obj075Init_Args *arg1) {
     f32 angle;
     u32 alpha;
     obj075PlayerAct5_StructEntity *entity;
@@ -158,7 +158,7 @@ void obj075PlayerAct5(obj075PlayerAct5_StructArg *arg0, func_8024D030_Args *arg1
 
     frame = arg0->unk3C;
     arg0->unk3C++;
-    obj075PartsAnimate((func_8024D030_Ctx *)arg0, arg1);
+    obj075PartsAnimate((obj075Init_Ctx *)arg0, arg1);
     if (func_801C3044() == 0) {
         switch (arg0->unk99) {
         case 1:
@@ -178,13 +178,13 @@ void obj075PlayerAct5(obj075PlayerAct5_StructArg *arg0, func_8024D030_Args *arg1
         }
     }
     angle = (f32)(s32)(u16)((u16)(arg0->unk3C * 45 + EAG->unkE0->unk2C->unk12) & 0x1FFF);
-    EAG->unk1E8 = (f64)EAG->unkE0->unk2C->unk4 - (f64)func_8001EAD0((s16)angle) * 15.0;
+    EAG->unk1E8 = (f64)EAG->unkE0->unk2C->unk4 - (f64)mathSinTbl13((s16)angle) * 15.0;
     EAG->unk1EC = EAG->unkE0->unk2C->unk8;
-    EAG->unk1F0 = EAG->unkE0->unk2C->unkC - (f64)func_8001EB64((s16)angle) * 15.0;
+    EAG->unk1F0 = EAG->unkE0->unk2C->unkC - (f64)mathCosTbl13((s16)angle) * 15.0;
     EAG->unk1F4 = EAG->unkE0->unk2C->unk4;
     EAG->unk1F8 = EAG->unkE0->unk2C->unk8 + 20.0f;
     EAG->unk1FC = EAG->unkE0->unk2C->unkC;
-    func_8011AAF4(D_8025D1BC, 0x455, arg0, 0, 1, 0.0f, EAG->unk1E8, EAG->unk1EC, EAG->unk1F0, 0.0f, EAG->unk1F4, EAG->unk1F8, EAG->unk1FC, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_8025D1BC, 0x455, arg0, 0, 1, 0.0f, EAG->unk1E8, EAG->unk1EC, EAG->unk1F0, 0.0f, EAG->unk1F4, EAG->unk1F8, EAG->unk1FC, 0.0f, 35.0f, -1, -1);
     func_801C42DC(EAG->unkF36, EAG->unkF37, EAG->unkF38, EAG->unkF39, EAG->unkF3A, EAG->unkF3B, EAG->unkF3C, EAG->unkF3D, EAG->unkF3E, EAG->unkF3F, EAG->unkF40, EAG->unkF41, EAG->unkF42, EAG->unkF43, EAG->unkF44, EAG->unkF45, EAG->unkF46, EAG->unkF47, EAG->unkF48, EAG->unk2A4, EAG->unk2A8, 2, 6.0f);
     if (frame < 90) {
         alpha = (u32)(255.0f - (f32)frame * (2.8444445f));
@@ -199,13 +199,13 @@ void obj075PlayerAct5(obj075PlayerAct5_StructArg *arg0, func_8024D030_Args *arg1
         arg1->unkC->unk22 = 0;
         arg1->unk14->unk22 = 0;
         arg1->unk4->unk22 = 1;
-        entity = func_801505AC(7);
+        entity = doorGetByIndex(7);
         entity->unk24->unk22 = 0;
         entity->unk74 = 0;
-        entity = func_801505AC(8);
+        entity = doorGetByIndex(8);
         entity->unk24->unk22 = 0;
         entity->unk74 = 0;
-        func_80126880(4);
+        roomBroadcastSignal(4);
         arg0->unk2C &= ~0x800;
         gobjSetMidProc(arg0, obj075PlayerAct1);
     }

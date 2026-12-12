@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 (*D_802171F0[])();
-s32 func_801FDB3C(s32 arg0);
+s32 playerShotRemove(s32 arg0);
 
 
 struct playerShotMove_Struct {
@@ -33,6 +33,6 @@ void playerShotMove(struct playerShotMove_Struct *arg0, s32 arg1) {
     arg0->unk98 += d[1];
     arg0->unkA0 = arg0->unkA0 + arg0->unk9C;
     if ((arg0->unkA0 >= 150.0f) || (temp_fv0 = arg0->unk90, temp_fv1 = arg0->unk94, temp_ft4 = arg0->unk98, (colLineTestPlayer(temp_fv0 - (temp_ft5 * two), temp_fv1 - (d[2] * two), temp_ft4 - (d[1] * two), temp_fv0 - temp_ft5, temp_fv1 - d[2], temp_ft4 - d[1]) != 0))) {
-        func_801FDB3C((s32)arg0);
+        playerShotRemove((s32)arg0);
     }
 }

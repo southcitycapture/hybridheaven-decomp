@@ -4,10 +4,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern void func_8012E584();
-extern void func_8012E654();
 extern void func_802408F0();
 extern void obj173Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern u32 D_80240AD0[];
 extern u32 D_80240BE4[];
 extern u32 D_80240F54[];
@@ -562,9 +562,9 @@ u32 D_8024288C[0x5D] = {
     0xA3F9A3EF, 0xA3F5A1A1, 0xA3F4A3E8, 0xA3E5A1A1,
     0xA3E2A3E5, 0xA3F3A3F4, 0xA1A5FA00, 0x00000000,
     0xF000FD00, 0xFFFFFFFF, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_802408F0, (u32)func_8012E654, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj173Init, (u32)func_8012E654, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)func_802408F0, (u32)objCommonAft, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj173Init, (u32)objCommonAft, 0x00000000, 0x00000000,
     0x00000000,
 };

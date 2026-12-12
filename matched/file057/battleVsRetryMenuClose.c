@@ -19,18 +19,18 @@ struct battleVsRetryMenuClose_Parent {
 void battleVsRetryMenuClose(struct battleVsRetryMenuClose_Struct *arg0, s32 arg1) {
     s16 temp_v0;
     struct battleVsRetryMenuClose_Child *temp_v0_2;
-    extern void func_80126E88();
+    extern void fileRelease();
 
     temp_v0 = arg0->unkB0;
     arg0->unkB0 = temp_v0 - 1;
     if (temp_v0 < 0) {
         temp_v0_2 = ((struct battleVsRetryMenuClose_Parent *) arg0)->unkC;
         temp_v0_2->unkA4 = temp_v0_2->unkA4 | 0x80;
-        func_8001B204(0xA, 0, 0, "");
-        func_8001B204(0xB, 0, 0, "");
-        func_8001B204(0xC, 0, 0, "");
-        func_8001B204(0xD, 0, 0, "");
-        func_80126E88(0x12F);
+        msgPrintf(0xA, 0, 0, "");
+        msgPrintf(0xB, 0, 0, "");
+        msgPrintf(0xC, 0, 0, "");
+        msgPrintf(0xD, 0, 0, "");
+        fileRelease(0x12F);
         joyResetRepeatAll();
         gobjDestroy(arg0);
     }

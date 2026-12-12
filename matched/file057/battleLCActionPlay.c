@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
-extern s32 func_80224AC4();
+extern s32 battleFighterRotateToOpponent();
 extern void battleFighterEndAction();
 
 typedef struct battleLCActionPlay_Obj {
@@ -25,7 +25,7 @@ void battleLCActionPlay(void *arg0, s32 arg1) {
     battleLCActionPlay_Entry *var_v1;
 
     sp1C = ((battleLCActionPlay_Obj *) arg0)->unk5C;
-    if (arg0 == *(void **) &D_801BBBF0[0xDC]) {
+    if (arg0 == *(void **) &gGameWork[0xDC]) {
         var_v1 = (battleLCActionPlay_Entry *) D_801BC03C;
     } else {
         var_v1 = (battleLCActionPlay_Entry *) D_801BC3D8;
@@ -34,17 +34,17 @@ void battleLCActionPlay(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (((s32) D_801BBBF0[0x1031] >= 0xA) && (D_801BBBF0[0x1031] != 0xF)) {
+    if (((s32) gGameWork[0x1031] >= 0xA) && (gGameWork[0x1031] != 0xF)) {
         battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
-    if (D_801BBBF0[0x1031] != 0xF) {
-        func_80224AC4(arg0, 0);
+    if (gGameWork[0x1031] != 0xF) {
+        battleFighterRotateToOpponent(arg0, 0);
         if ((*(u16 *) var_v1->unk30 & 7) == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        if (func_80010550(arg1, sp1C) != 0) {
+        if (motionPlay(arg1, sp1C) != 0) {
             var_v1->unk30[2] = (u8) (var_v1->unk30[2] & 0xFF1F);
             gobjSetMidProc(arg0, (void *) battleFighterEndAction);
         }

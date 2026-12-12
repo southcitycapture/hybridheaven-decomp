@@ -28,8 +28,8 @@ extern f32 D_8038A0A4;
 extern f32 D_8038A0A8;
 extern f32 D_8038A0AC;
 extern f32 D_8038A0B0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f64 D_80389ED8;
 extern f64 D_8038A088;
 extern f64 D_8038A090;
@@ -39,15 +39,15 @@ extern s32 D_801DB6B8(void *, void *, s32);
 extern s32 D_8035A3D8();
 extern s32 D_8038CC14;
 extern s32 randInt();
-extern s32 func_80224AC4();
+extern s32 battleFighterRotateToOpponent();
 #define battleShotItemElement battleShotItemElement__decl
 extern s32 battleShotItemElement();
-extern s32 func_8035A3D8(u8, void *);
+extern s32 battleSpecialShotElement(u8, void *);
 extern s32 battleShotElement(void *arg0);
 extern s8 D_801BCC25;
-extern u16 func_80011590(s32);
-extern u8 D_8008DA88[];
-extern u8 D_801BBBF0[];
+extern u16 motionScaleFrames(s32);
+extern u8 gProcDobjs[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC21;
@@ -71,11 +71,11 @@ extern void D_801CE330(void *, s32, f32, s32, f32, s32, s32, s32, s32, s32, s32,
 extern void gobjDestroy();
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 gobjCollectDobjs(void *);
-extern void func_80011198(void *, void *);
-extern s32 func_800113D0(s32 *, u16 *);
+extern void motionResetBlend(void *, void *);
+extern s32 motionClearHold(s32 *, u16 *);
 extern void sndPlay(s32 arg0);
-extern void func_80127014();
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void objCommonHumanDestruct();
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void humanoidSetHandModels();
 extern void modelPlayVoiceResetExtra(void *, void *, s32);
 extern void func_801CBE04(void *arg0, void *arg1);
@@ -83,7 +83,7 @@ extern void func_801CBE90(void *, void *);
 extern void func_801CE1C8(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 extern void func_801CE330(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern s32 func_801DB6B8(s32, s32, u8);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 extern void battleItemFxWaitEnd();
 extern void battleItemFxBoosterEnd();
 extern void battleItemFxRingEraserMiss();
@@ -103,8 +103,8 @@ extern void battleBlinkLightMain();
 extern void battleShotMissPos(f32 *, void *, void *, s32, f32, f32);
 extern void battleShotFireFromNode(void *arg0, s32 arg1, u16 arg2);
 extern void battleShotFireBetweenNodes(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#define func_8035A938 func_8035A938__decl
-extern void func_8035A938();
+#define battleShotSetColors battleShotSetColors__decl
+extern void battleShotSetColors();
 extern void battleShotFly();
 #define battleShotHitFxCreate battleShotHitFxCreate__decl
 extern void *battleShotHitFxCreate(s32, u8);
@@ -251,10 +251,10 @@ void battleItemFxStart(battleItemFxStart_Arg *arg0, s32 arg1) {
     u8 *sp34;
 
     sp30 = arg0->unkC->unk24->unk2C;
-    sp34 = (arg0->unkC != ((battleItemFxStart_G *) D_801BBBF0)->unkDC) ? D_801BC03C : D_801BC3D8;
+    sp34 = (arg0->unkC != ((battleItemFxStart_G *) gGameWork)->unkDC) ? D_801BC03C : D_801BC3D8;
     sp2C = arg0->unkC->unk5C;
     D_8038CC10->unk4C = 0;
-    if (((battleItemFxStart_G *) D_801BBBF0)->unk1035 == 1) {
+    if (((battleItemFxStart_G *) gGameWork)->unk1035 == 1) {
         arg0->unk6C = sp30->unk4;
         arg0->unk70 = sp30->unk8;
         arg0->unk74 = sp30->unkC;
@@ -570,7 +570,7 @@ typedef struct battleItemFxRingEraser_Out {
     f32 unkC;
 } battleItemFxRingEraser_Out;
 
-extern void func_80223B2C(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
+extern void battleFighterCalcEllipse(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
 extern void battleItemFxRingEraserMiss();
 struct battleItemFxRingEraserHitEnd_Struct;
 void battleItemFxRingEraserHitEnd(struct battleItemFxRingEraserHitEnd_Struct *arg0, s32 arg1);
@@ -578,7 +578,7 @@ void battleItemFxRingEraserHitEnd(struct battleItemFxRingEraserHitEnd_Struct *ar
 #undef battleItemFxRingEraserHitEnd
 #undef battleItemFxRingEraserMiss
 #define D_8038CC10 D_8038CC10__battleItemFxRingEraser_3a3463ca
-#define func_80223B2C func_80223B2C__battleItemFxRingEraser_3a3463ca
+#define battleFighterCalcEllipse battleFighterCalcEllipse__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRestorer_StructA battleItemFxRestorer_StructA__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRingEraser_Arg battleItemFxRingEraser_Arg__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRingEraser_Flags battleItemFxRingEraser_Flags__battleItemFxRingEraser_3a3463ca
@@ -649,11 +649,11 @@ typedef struct battleItemFxRingEraser_Out {
     f32 unk8;
     f32 unkC;
 } battleItemFxRingEraser_Out;
-extern void func_80223B2C(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
+extern void battleFighterCalcEllipse(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
 extern void battleItemFxRingEraserMiss();
 
 #undef D_8038CC10
-#undef func_80223B2C
+#undef battleFighterCalcEllipse
 #undef battleItemFxRestorer_StructA
 #undef battleItemFxRingEraser_Arg
 #undef battleItemFxRingEraser_Holder
@@ -664,7 +664,7 @@ extern void battleItemFxRingEraserMiss();
 #undef battleItemFxRingEraserMiss
 #define D_8038CC10 D_8038CC10__battleItemFxRingEraser_4706f2db
 #define func_801CE1C8 func_801CE1C8__battleItemFxRingEraser_4706f2db
-#define func_80223B2C func_80223B2C__battleItemFxRingEraser_4706f2db
+#define battleFighterCalcEllipse battleFighterCalcEllipse__battleItemFxRingEraser_4706f2db
 #define battleItemFxStart_Arg battleItemFxStart_Arg__battleItemFxRingEraser_4706f2db
 #define battleItemFxStart_Holder battleItemFxStart_Holder__battleItemFxRingEraser_4706f2db
 #define battleItemFxStart_Mid battleItemFxStart_Mid__battleItemFxRingEraser_4706f2db
@@ -789,7 +789,7 @@ typedef struct battleItemFxRingEraser_StructOut {
     s32 unk0, unk4;
     f32 unk8, unkC;
 } battleItemFxRingEraser_StructOut;
-extern void func_80223B2C(s32, battleItemFxRingEraser_StructOut *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
+extern void battleFighterCalcEllipse(s32, battleItemFxRingEraser_StructOut *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
 extern void *func_801CE1C8(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, f32, f32, f32, u8);
 
 void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
@@ -806,7 +806,7 @@ void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
     } else {
         fl = (battleShotItemFire_StructFlags *)D_801BC3D8;
     }
-    func_80223B2C(arg0->unkC, &bounds, obj->unkC8, obj->unkD4);
+    battleFighterCalcEllipse(arg0->unkC, &bounds, obj->unkC8, obj->unkD4);
     m = bounds.unkC < bounds.unk8 ? bounds.unk8 : bounds.unkC;
     m = m * 0.06;
     m = m + 1.0;
@@ -835,7 +835,7 @@ void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
 }
 #undef D_8038CC10
 #undef func_801CE1C8
-#undef func_80223B2C
+#undef battleFighterCalcEllipse
 #undef battleItemFxStart_Arg
 #undef battleItemFxStart_Holder
 #undef battleItemFxStart_Mid
@@ -852,7 +852,7 @@ void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
 #undef battleItemFxRingEraserMiss_StructArg
 #undef battleShotItemFire_StructFlags
 #define D_8038CC10 D_8038CC10__battleItemFxRingEraser_3a3463ca
-#define func_80223B2C func_80223B2C__battleItemFxRingEraser_3a3463ca
+#define battleFighterCalcEllipse battleFighterCalcEllipse__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRestorer_StructA battleItemFxRestorer_StructA__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRingEraser_Arg battleItemFxRingEraser_Arg__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRingEraser_Holder battleItemFxRingEraser_Holder__battleItemFxRingEraser_3a3463ca
@@ -862,7 +862,7 @@ void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
 #define battleItemFxRingEraserHitEnd_Struct battleItemFxRingEraserHitEnd_Struct__battleItemFxRingEraser_3a3463ca
 #define battleItemFxRingEraserMiss battleItemFxRingEraserMiss__battleItemFxRingEraser_3a3463ca
 #undef D_8038CC10
-#undef func_80223B2C
+#undef battleFighterCalcEllipse
 #undef battleItemFxRestorer_StructA
 #undef battleItemFxRingEraser_Arg
 #undef battleItemFxRingEraser_Flags
@@ -926,8 +926,8 @@ void battleItemFxRingEraserMiss(battleItemFxRingEraserMiss_StructArg *arg0, s32 
     z = 0.0f;
     if ((s32)(u16)D_8038CC10->unk4C >= 3) {
         if (arg0->kind == 0x11D) {
-            x = func_8001EB64(arg0->angle);
-            z = func_8001EAD0(arg0->angle);
+            x = mathCosTbl13(arg0->angle);
+            z = mathSinTbl13(arg0->angle);
         }
         D_801CE330(arg0, 0xC, arg0->x + x, arg0->y, arg0->z + z,
             0x30, 0x80, 0xA0, 0xFF, 0x30, 0x80, 0xA0, 0, 0x14, 0x14,
@@ -999,7 +999,7 @@ void battleItemFxDrainer(battleItemFxDrainer_StructD *arg0, s32 arg1) {
     battleItemFxDrainer_StructD *p;
 
     o = ((battleItemFxDrainer_StructA *)arg0)->unkC;
-    func_80223B2C((s32)o, &sp, o->unk5C->a, o->unk5C->b);
+    battleFighterCalcEllipse((s32)o, &sp, o->unk5C->a, o->unk5C->b);
     if (sp.unkC < sp.unk8) {
         v = sp.unk8;
     } else {
@@ -1153,13 +1153,13 @@ void battleItemUseStart(void *arg0)
     battleShotElement_Struct *state;
     u8 type;
 
-    if (arg0 != ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC) {
-        other = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC;
+    if (arg0 != ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC) {
+        other = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC;
     } else {
-        other = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkEC;
+        other = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkEC;
     }
 
-    if (arg0 == ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC) {
         state = (battleShotElement_Struct *) D_801BC03C;
     } else {
         state = (battleShotElement_Struct *) D_801BC3D8;
@@ -1327,7 +1327,7 @@ extern u8 D_801E0D10[];
 extern u8 D_801E0D68[];
 
 void battleItemUseSelf(battleItemSaveMotion_StructOuter *arg0, void *arg1) {
-extern void func_80011198();
+extern void motionResetBlend();
     battleItemUseOnOpponent_Inner *inner = (battleItemUseOnOpponent_Inner *)arg0->unk5C;
     battleItemUseOnOpponent_Out4070 *out;
     func_801CBE04(arg0, arg1);
@@ -1339,9 +1339,9 @@ extern void func_80011198();
         out->unkC = inner->unk20;
         out->unk6 = inner->unk1C;
         out->unk8 = 0;
-        func_80011198(arg1, (s32)inner);
+        motionResetBlend(arg1, (s32)inner);
         if (inner->unk22 & 1) {
-            func_800113D0(arg1, &inner->unk22);
+            motionClearHold(arg1, &inner->unk22);
         }
         switch (D_8038CC10->unk30) {
         case 13:
@@ -1447,7 +1447,7 @@ void battleItemUseSelfEnd(battleItemUseSelfEnd_StructArg *arg0, void *arg1) {
     var_v0->unk30.high = 0;
     battleItemRestoreMotion(arg0, arg1);
     func_801CBE90(arg0, arg1);
-    func_800113D0(arg1, sp24 + 0x22);
+    motionClearHold(arg1, sp24 + 0x22);
     gobjSetMidProc(arg0, var_v0->unk324);
 }
 
@@ -1521,15 +1521,15 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
   battleItemUseOnOpponent_Out4070 *out;
   u32 temp_v0;
   long temp_v0_2;
-  extern void func_80011198();
-  dc = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC;
+  extern void motionResetBlend();
+  dc = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC;
   if (arg0 != dc)
   {
     sp2C = dc;
   }
   else
   {
-    sp2C = ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkEC;
+    sp2C = ((battleItemUseOnOpponent_Globals *) gGameWork)->unkEC;
   }
   new_var = 3;
   temp_s0 = sp2C->unk5C;
@@ -1542,7 +1542,7 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
     sp24 = (battleItemUseOnOpponent_Sp24 *) D_801BC3D8;
   }
   gobjCollectDobjs(sp2C);
-  func_801CBE04(sp2C, D_8008DA88);
+  func_801CBE04(sp2C, gProcDobjs);
   gobjCollectDobjs(arg0);
   hdr = (battleItemUseOnOpponent_Hdr *) D_8038CC10;
   if (hdr->unk4C != 0)
@@ -1559,11 +1559,11 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
     out->unk6 = temp_s0->unk1C;
     out->unk8 = 0;
     gobjCollectDobjs(sp2C);
-    battleItemSaveMotion((battleItemSaveMotion_StructOuter *) sp2C, (s32) D_8008DA88);
-    func_80011198(D_8008DA88, temp_s0);
+    battleItemSaveMotion((battleItemSaveMotion_StructOuter *) sp2C, (s32) gProcDobjs);
+    motionResetBlend(gProcDobjs, temp_s0);
     if (temp_s0->unk22 & 1)
     {
-      func_800113D0(D_8008DA88, &temp_s0->unk22);
+      motionClearHold(gProcDobjs, &temp_s0->unk22);
     }
     if (((sp2C->unk36 == 0x11D) && (sp24->unk390 != 2)) && (((sp24->unk30 << 0x1B) >> 0x1E) == 0))
     {
@@ -1638,19 +1638,19 @@ void battleItemRingEraserReact(battleItemRingEraserReact_Struct *arg0, s32 arg1)
     battleItemRingEraserReact_Struct *temp_v1;
     s32 temp_a2;
 
-    if ((void *)arg0 == ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkDC) {
+    if ((void *)arg0 == ((battleItemRingEraserReact_Globals *)gGameWork)->unkDC) {
         var_a3 = D_801BC03C;
     } else {
         var_a3 = D_801BC3D8;
     }
-    if ((void *)arg0 != ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkDC) {
-        var_a0 = ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkDC;
+    if ((void *)arg0 != ((battleItemRingEraserReact_Globals *)gGameWork)->unkDC) {
+        var_a0 = ((battleItemRingEraserReact_Globals *)gGameWork)->unkDC;
     } else {
-        var_a0 = ((battleItemRingEraserReact_Globals *)D_801BBBF0)->unkEC;
+        var_a0 = ((battleItemRingEraserReact_Globals *)gGameWork)->unkEC;
     }
     temp_v1 = var_a0->unk5C;
     gobjCollectDobjs(var_a0);
-    if (D_801DB6B8(var_a0, D_8008DA88, 0) != 0) {
+    if (D_801DB6B8(var_a0, gProcDobjs, 0) != 0) {
         temp_a2 = ((battleItemRingEraserReact_D_8038CC10 *)D_8038CC10)->unk4C;
         if (temp_a2 >= 2) {
             if (var_a3[0x2DA] != 0) {
@@ -1698,7 +1698,7 @@ typedef struct battleItemRingEraserSucceed_StructGlobals {
     u8 unk1035;
 } battleItemRingEraserSucceed_StructGlobals;
 
-#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)D_801BBBF0)
+#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)gGameWork)
 
 #undef GL_
 #undef battleItemUseOnOpponentEnd
@@ -1709,7 +1709,7 @@ typedef struct battleItemRingEraserSucceed_StructGlobals {
 #define battleItemRingEraserSucceed_StructGlobals battleItemRingEraserSucceed_StructGlobals__battleItemRingEraserSucceed_eee811ef
 #define battleItemRingEraserSucceed_StructObj battleItemRingEraserSucceed_StructObj__battleItemRingEraserSucceed_eee811ef
 #define battleItemUseOnOpponentEnd battleItemUseOnOpponentEnd__battleItemRingEraserSucceed_eee811ef
-#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)D_801BBBF0)
+#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)gGameWork)
 typedef struct battleItemFxRestorer_StructA {
     u8 pad0[0x30];
     u8 unk30;
@@ -1738,7 +1738,7 @@ typedef struct battleItemRingEraserSucceed_StructGlobals {
     u8 unk1035;
 } battleItemRingEraserSucceed_StructGlobals;
 
-#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)D_801BBBF0)
+#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)gGameWork)
 
 typedef struct battleItemRingEraserSucceed_Fighter {
     u8 pad0[0x324];
@@ -1772,7 +1772,7 @@ void battleItemRingEraserSucceed(void *arg0, s32 arg1) {
 #undef battleItemRingEraserSucceed_StructGlobals
 #undef battleItemRingEraserSucceed_StructObj
 #undef battleItemUseOnOpponentEnd
-#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)D_801BBBF0)
+#define GL_ ((battleItemRingEraserSucceed_StructGlobals *)gGameWork)
 #define battleItemUseOnOpponentEnd battleItemUseOnOpponentEnd__battleItemRingEraserSucceed
 #define battleItemRingEraserVanish battleItemRingEraserVanish__battleItemRingEraserSucceed
 #undef battleItemUseOnOpponentEnd
@@ -1851,29 +1851,29 @@ void battleItemRingEraserFail(void *arg0, s32 arg1) {
     void *var_s0;
     void *temp_v1;
 
-    if (arg0 != ((battleItemRingEraserFail_Base *)D_801BBBF0)->unkDC) {
-        var_s0 = ((battleItemRingEraserFail_Base *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleItemRingEraserFail_Base *)gGameWork)->unkDC) {
+        var_s0 = ((battleItemRingEraserFail_Base *)gGameWork)->unkDC;
     } else {
-        var_s0 = ((battleItemRingEraserFail_Base *)D_801BBBF0)->unkEC;
+        var_s0 = ((battleItemRingEraserFail_Base *)gGameWork)->unkEC;
     }
     temp_v1 = ((battleItemRingEraserFail_Obj *)var_s0)->unk5C;
     gobjCollectDobjs(var_s0);
     if (((battleItemRingEraserFail_Obj *)temp_v1)->unk80 == 0) {
         if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == 0) {
-            modelPlayVoiceResetExtra(var_s0, D_8008DA88, 0);
+            modelPlayVoiceResetExtra(var_s0, gProcDobjs, 0);
         } else if (((battleItemRingEraserFail_Obj *)temp_v1)->unk7C == (s32)D_80385590) {
-            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == func_80011590(3)) {
+            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == motionScaleFrames(3)) {
                 ((battleItemRingEraserFail_Hw *)D_8038CC10)->unk4C++;
             }
         } else {
-            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == func_80011590(0x27)) {
+            if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == motionScaleFrames(0x27)) {
                 ((battleItemRingEraserFail_Hw *)D_8038CC10)->unk4C++;
             }
         }
     }
-    func_801DB6B8(var_s0, (s32)D_8008DA88, 0);
+    func_801DB6B8(var_s0, (s32)gProcDobjs, 0);
     if (((battleItemRingEraserFail_Obj *)temp_v1)->unk7C == (s32)D_801E4070 && ((battleItemRingEraserFail_Obj *)temp_v1)->unk80 == 0) {
-        battleItemRestoreMotion(var_s0, D_8008DA88);
+        battleItemRestoreMotion(var_s0, gProcDobjs);
         gobjSetMidProc(arg0, battleItemUseWaitFx);
     }
     gobjCollectDobjs(arg0);
@@ -1942,13 +1942,13 @@ void battleItemUseOnOpponentEnd(void *arg0, s32 arg1) {
     u8 *inner;
     battleItemUseOnOpponentEnd_StructState *state;
 
-    if (arg0 != ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkDC) {
-        other = ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleItemUseOnOpponent_Globals *)gGameWork)->unkDC) {
+        other = ((battleItemUseOnOpponent_Globals *)gGameWork)->unkDC;
     } else {
-        other = ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkEC;
+        other = ((battleItemUseOnOpponent_Globals *)gGameWork)->unkEC;
     }
     inner = other->unk5C;
-    if (arg0 == ((battleItemUseOnOpponent_Globals *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleItemUseOnOpponent_Globals *)gGameWork)->unkDC) {
         state = (battleItemUseOnOpponentEnd_StructState *)D_801BC03C;
     } else {
         state = (battleItemUseOnOpponentEnd_StructState *)D_801BC3D8;
@@ -1961,8 +1961,8 @@ void battleItemUseOnOpponentEnd(void *arg0, s32 arg1) {
     state->f30.b.bit15 = 0;
     sp2C = other;
     gobjCollectDobjs(other);
-    func_801CBE90(sp2C, D_8008DA88);
-    func_800113D0(D_8008DA88, inner + 0x22);
+    func_801CBE90(sp2C, gProcDobjs);
+    motionClearHold(gProcDobjs, inner + 0x22);
     gobjCollectDobjs(arg0);
     gobjSetMidProc(arg0, state->ptr324);
 }
@@ -1973,7 +1973,7 @@ extern void gobjSetMidProc(s32, void *);
 
 void battleItemRingEraserVanish(s32 arg1, s32 arg2) {
     if (D_801BCC21 == 14) {
-        gobjSetMidProc(arg1, func_80127014);
+        gobjSetMidProc(arg1, objCommonHumanDestruct);
     }
 }
 #undef gobjSetMidProc
@@ -2079,7 +2079,7 @@ extern void battleBlinkLightEnd();
 u8 func_801CD500(u8, u8, f32);
 
 #define ABS_(x) (((x) < 0) ? -(x) : (x))
-#define G_ ((battleBlinkLightMain_StructGlobal *) D_801BBBF0)
+#define G_ ((battleBlinkLightMain_StructGlobal *) gGameWork)
 
 void battleBlinkLightMain(battleBlinkLightMain_StructArg *arg0, s32 arg1) {
     battleBlinkLightMain_StructFlags *var_v1;
@@ -2205,7 +2205,7 @@ s32 battleShotItemElement(u8 arg0) {
 
 
 
-s32 func_8035A3D8(u8 arg0, void *arg1) {
+s32 battleSpecialShotElement(u8 arg0, void *arg1) {
     s32 code;
     if (arg1 == NULL) {
         code = arg0;
@@ -2248,7 +2248,7 @@ s32 battleShotElement(void *arg0) {
         return battleShotItemElement(s->unk2D9, arg0);
     }
     if (s->unk2D8 == 0x13) {
-        return func_8035A3D8(s->unk2D9, arg0);
+        return battleSpecialShotElement(s->unk2D9, arg0);
     }
     return 0;
 }
@@ -2299,7 +2299,7 @@ Vec3f battleShotMissPos(battleShotMissPos_Obj *arg1, s32 arg2, f32 arg3, f32 arg
     f32 k;
 
     t = arg1->unk5C;
-    func_8013A334(&pos, arg2, t, 1);
+    humanoidGetNodePos(&pos, arg2, t, 1);
     dx = pos.x - arg3;
     dz = pos.z - arg5;
     d = func_8002FC20(dx * dx + dz * dz);
@@ -2334,7 +2334,7 @@ Vec3f battleShotMissPos(battleShotMissPos_Obj *arg1, s32 arg2, f32 arg3, f32 arg
 
 #undef battleShotMissPos
 #undef battleShotCreate
-#define D_801BBBF0 D_801BBBF0__battleShotCreate
+#define gGameWork gGameWork__battleShotCreate
 #define D_80385554 D_80385554__battleShotCreate
 #define D_8038CC10 D_8038CC10__battleShotCreate
 #define gobjCreateChild gobjCreateChild__battleShotCreate
@@ -2365,17 +2365,17 @@ typedef struct battleShotCreate_G {
     u8 pad1[0xEC - 0xE0];
     battleShotCreate_Struct *unkEC;
 } battleShotCreate_G;
-extern battleShotCreate_G D_801BBBF0;
+extern battleShotCreate_G gGameWork;
 extern u8 D_80385554[];
 extern battleShotCreate_Struct *D_8038CC10;
 extern void *gobjCreateChild(void *, void *);
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80385554
 #undef D_8038CC10
 #undef gobjCreateChild
 #undef battleShotMissPos
-#define D_801BBBF0 D_801BBBF0__battleShotCreate_eacef46a
+#define gGameWork gGameWork__battleShotCreate_eacef46a
 #define D_80385554 D_80385554__battleShotCreate_eacef46a
 #define D_8038CC10 D_8038CC10__battleShotCreate_eacef46a
 #define gobjCreateChild gobjCreateChild__battleShotCreate_eacef46a
@@ -2412,7 +2412,7 @@ typedef struct battleShotCreate_G {
     u8 pad1[0xEC - 0xE0];
     battleShotCreate_Struct *unkEC;
 } battleShotCreate_G;
-extern battleShotCreate_G D_801BBBF0;
+extern battleShotCreate_G gGameWork;
 extern u8 D_80385554[];
 extern battleShotCreate_Struct *D_8038CC10;
 extern void *gobjCreateChild(void *, void *);
@@ -2423,13 +2423,13 @@ void *battleShotCreate(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
     s32 sp4C;
     struct { Vec3f v; s32 w[2]; } sp38;
 
-    if (arg0 != D_801BBBF0.unkDC) {
-        s2 = D_801BBBF0.unkDC;
+    if (arg0 != gGameWork.unkDC) {
+        s2 = gGameWork.unkDC;
     } else {
-        s2 = D_801BBBF0.unkEC;
+        s2 = gGameWork.unkEC;
     }
     sp4C = s2->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s1 = D_801BC03C;
     } else {
         s1 = D_801BC3D8;
@@ -2442,9 +2442,9 @@ void *battleShotCreate(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
         D_8038CC10->unk74 = v.z;
         gobjCollectDobjs(s2);
         if (s1[0x2DA] != 0) {
-            func_8013A334(&sp38.v,(s32)D_8008DA88, sp4C, 0x1A);
+            humanoidGetNodePos(&sp38.v,(s32)gProcDobjs, sp4C, 0x1A);
         } else {
-            sp38.v = battleShotMissPos((void *)s2, (s32)D_8008DA88, v.x, v.y, v.z);
+            sp38.v = battleShotMissPos((void *)s2, (s32)gProcDobjs, v.x, v.y, v.z);
         }
         gobjCollectDobjs(arg0);
         D_8038CC10->unk80 = sp38.v.x;
@@ -2458,7 +2458,7 @@ void *battleShotCreate(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
     }
     return D_8038CC10;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80385554
 #undef D_8038CC10
 #undef gobjCreateChild
@@ -2466,12 +2466,12 @@ void *battleShotCreate(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
 #undef battleShotMissPos_Obj
 #undef battleShotCreate_G
 #undef battleShotCreate_Struct
-#define D_801BBBF0 D_801BBBF0__battleShotCreate
+#define gGameWork gGameWork__battleShotCreate
 #define D_80385554 D_80385554__battleShotCreate
 #define D_8038CC10 D_8038CC10__battleShotCreate
 #define gobjCreateChild gobjCreateChild__battleShotCreate
 #define battleShotMissPos battleShotMissPos__battleShotCreate
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80385554
 #undef D_8038CC10
 #undef gobjCreateChild
@@ -2505,7 +2505,7 @@ void battleShotFireFromNode(void *arg0, s32 arg1, u16 arg2) {
     } else {
         sp30 = D_801BC3D8;
     }
-    func_8013A334(&sp24, arg1, sp34, arg2);
+    humanoidGetNodePos(&sp24, arg1, sp34, arg2);
     battleShotCreate(arg0, arg1, sp24, battleShotElement(sp30));
 }
 #undef battleShotElement
@@ -2567,19 +2567,19 @@ void battleShotFireNodes6And32(s32 arg0, s32 arg1) {
 #undef battleShotFireBetweenNodes
 
 
-#undef func_8035A938
+#undef battleShotSetColors
 
 
-typedef struct func_8035A938_Struct {
+typedef struct battleShotSetColors_Struct {
     u8 pad[0x34];
     u8 unk34, unk35, unk36, unk37;
     u8 unk38, unk39, unk3A, unk3B;
     u8 pad2[4];
     u8 unk40;
-} func_8035A938_Struct;
+} battleShotSetColors_Struct;
 
 
-void func_8035A938(func_8035A938_Struct *arg0) {
+void battleShotSetColors(battleShotSetColors_Struct *arg0) {
     switch (arg0->unk40) {
     case 1:
         arg0->unk34 = 0xFF;
@@ -2633,7 +2633,7 @@ void func_8035A938(func_8035A938_Struct *arg0) {
         break;
     }
 }
-#define func_8035A938 func_8035A938__decl
+#define battleShotSetColors battleShotSetColors__decl
 
 
 
@@ -2674,7 +2674,7 @@ extern void battleShotFly();
 
 void battleShotInit(battleShotInit_Struct *arg0, s32 arg1) {
     arg0->unk4C = 0;
-    func_8035A938();
+    battleShotSetColors();
     if (arg0->unkC->unk36 != 0x148) {
         func_801CE4D4(arg0, 0xD, arg0->unk6C, arg0->unk70, arg0->unk74, (s32) arg0->unk34, (s32) arg0->unk35, (s32) arg0->unk36, 0xFF, 0, (s32) arg0->unk38, (s32) arg0->unk39, (s32) arg0->unk3A, 0xFF, 0, 1, 0x18, (0.10000000149011612f), 5);
     }
@@ -2849,7 +2849,7 @@ void battleShotFadeOut(battleShotFadeOut_Struct *arg0, s32 arg1) {
     }
     if (!arg0->unk7C) {
         gobjCollectDobjs(arg0->unk90);
-        battleShotMissPos(sp2C, arg0->unk90, D_8008DA88, arg0->unk6C, arg0->unk70, arg0->unk74);
+        battleShotMissPos(sp2C, arg0->unk90, gProcDobjs, arg0->unk6C, arg0->unk70, arg0->unk74);
         gobjCollectDobjs(arg0);
         arg0->unk80 = sp2C[0];
         arg0->unk84 = sp2C[1];
@@ -2858,7 +2858,7 @@ void battleShotFadeOut(battleShotFadeOut_Struct *arg0, s32 arg1) {
 }
 
 #undef battleShotHitFxCreate
-#define D_801BBBF0 D_801BBBF0__battleShotHitFxCreate
+#define gGameWork gGameWork__battleShotHitFxCreate
 
 typedef struct battleShotHitFxCreate_Struct {
     u8 pad0[0x30];
@@ -2886,13 +2886,13 @@ typedef struct battleShotHitFxCreate_StructG {
     s32 unkEC;
 } battleShotHitFxCreate_StructG;
 
-extern battleShotHitFxCreate_StructG D_801BBBF0;
+extern battleShotHitFxCreate_StructG gGameWork;
 extern u8 D_8038557C[];
 
 extern void *gobjCreateChild();
 
-#undef D_801BBBF0
-#define D_801BBBF0 D_801BBBF0__battleShotHitFxCreate_a62590e2
+#undef gGameWork
+#define gGameWork gGameWork__battleShotHitFxCreate_a62590e2
 #define battleShotHitFxCreate_Struct battleShotHitFxCreate_Struct__battleShotHitFxCreate_a62590e2
 #define battleShotHitFxCreate_StructG battleShotHitFxCreate_StructG__battleShotHitFxCreate_a62590e2
 
@@ -2922,7 +2922,7 @@ typedef struct battleShotHitFxCreate_StructG {
     s32 unkEC;
 } battleShotHitFxCreate_StructG;
 
-extern battleShotHitFxCreate_StructG D_801BBBF0;
+extern battleShotHitFxCreate_StructG gGameWork;
 
 
 void *battleShotHitFxCreate(s32 arg0, u8 arg1)
@@ -2933,14 +2933,14 @@ void *battleShotHitFxCreate(s32 arg0, u8 arg1)
   s32 unkDC;
   void *temp_v0;
   void *var_a0;
-  unkDC = D_801BBBF0.unkDC;
+  unkDC = gGameWork.unkDC;
   if (arg0 != unkDC)
   {
     sp24 = unkDC;
   }
   else
   {
- sp24 = D_801BBBF0.unkEC; } if (arg0 == unkDC) { var_a2 = D_801BC03C; } else { var_a2 = D_801BC3D8; } sp1F = ((u8 *) var_a2)[0x2D9]; temp_v0 = gobjCreateChild(sp24, &D_8038557C, var_a2, (void *) arg0); D_8038CC14 = (s32) temp_v0; var_a0 = temp_v0; if (temp_v0 != 0) { ((battleShotHitFxCreate_Struct *) temp_v0)->unk30 = sp1F; ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk40 = arg1;
+ sp24 = gGameWork.unkEC; } if (arg0 == unkDC) { var_a2 = D_801BC03C; } else { var_a2 = D_801BC3D8; } sp1F = ((u8 *) var_a2)[0x2D9]; temp_v0 = gobjCreateChild(sp24, &D_8038557C, var_a2, (void *) arg0); D_8038CC14 = (s32) temp_v0; var_a0 = temp_v0; if (temp_v0 != 0) { ((battleShotHitFxCreate_Struct *) temp_v0)->unk30 = sp1F; ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk40 = arg1;
     (*((battleShotHitFxCreate_Struct *) D_8038CC14)).unk7C = ((u8 *) var_a2)[0x2DA];
     ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk8C = sp24;
     ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk90 = (s32) arg0;
@@ -2953,11 +2953,11 @@ void *battleShotHitFxCreate(s32 arg0, u8 arg1)
   }
   return var_a0;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef battleShotHitFxCreate_Struct
 #undef battleShotHitFxCreate_StructG
-#define D_801BBBF0 D_801BBBF0__battleShotHitFxCreate
-#undef D_801BBBF0
+#define gGameWork gGameWork__battleShotHitFxCreate
+#undef gGameWork
 #define battleShotHitFxCreate battleShotHitFxCreate__decl
 
 
@@ -3170,7 +3170,7 @@ void battleShotHitFxFlame(struct battleShotHitFxFlame_S0 *arg0, s32 arg1) {
     if (((u8 *)D_8038CC14)[0x31] == 1) {
         sndPlay(0x105);
         arg0->f3E = 1;
-        func_802254F8(arg0, 0x32, 2);
+        battleFighterRumblePlay(arg0, 0x32, 2);
         ((u8 *)D_8038CC14)[0x31] = 2;
     }
     if (arg0->f3E == 0) {
@@ -3365,7 +3365,7 @@ void battleShotHitFxIceWait(battleShotHitFxIceWait_StructA *arg0, s32 arg1)
     sndPlay(0x106);
     arg0->unk3E = 0;
     ((battleShotHitFxIceWait_Struct *) D_8038CC14)->unk31 = 2;
-    func_802254F8(arg0, 5, 7);
+    battleFighterRumblePlay(arg0, 5, 7);
     gobjSetMidProc(arg0, battleShotHitFxIce);
     return;
   }
@@ -3472,7 +3472,7 @@ void battleShotHitFxPoison(battleShotHitFxPoison_Arg *arg0, s32 arg1) {
         sndPlay(0x107);
         arg0->unk3E = 1;
         ((battleShotHitFxPoison_Glob *)D_8038CC14)->unk31 = 2;
-        func_802254F8(arg0, 0x32, 0);
+        battleFighterRumblePlay(arg0, 0x32, 0);
     }
     if (arg0->unk3E == 0) {
         func_801CE4D4(arg0, 0x23, temp->unk4, temp->unk8, temp->unkC, 0xA0, 0x40, 0xFF, 0xFF, 0x80, 0x80, 0xA0, 0xC0, 0xFF, 0x20, 0x18, 0x32, 0.100000001f, 1);
@@ -3573,7 +3573,7 @@ void battleShotHitFxHurricane(battleShotHitFxHurricane_Arg *arg0, s32 arg1) {
 
     h = arg0->unkC;
     sp9C = h->unk24->p;
-    func_80223B2C((s32)h, (battleItemFxRingEraser_Out *)&sp88, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->a, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->b);
+    battleFighterCalcEllipse((s32)h, (battleItemFxRingEraser_Out *)&sp88, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->a, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->b);
     big = sp88.unkC < sp88.unk8 ? sp88.unk8 : sp88.unkC;
     big = (f32)((f64)big * 0.0018);
     if ((f64)big < 0.01) {
@@ -3585,7 +3585,7 @@ void battleShotHitFxHurricane(battleShotHitFxHurricane_Arg *arg0, s32 arg1) {
     func_801CE1C8(arg0, 0x28, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xC0, 0xFF, 0xFF, 0xFF, 0, 0x4D, 0x73, 0xA5, 0xFF, 0x4D, 0x73, 0xA5, 0, 6, 0x3C, big, 0.00999999978f, big, 0.0f, 4);
     func_801CE4D4(arg0, 0x2A, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x4D, 0x73, 0xA5, 0xFF, 0, 3, 0x32, 0.00999999978f, 5);
     func_801CE1C8(arg0, 0x29, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 2, 0x28, 0.0500000007f, 0.0500000007f, 0.0500000007f, 0.0f, 5);
-    func_802254F8(arg0, 0x3C, 4);
+    battleFighterRumblePlay(arg0, 0x3C, 4);
     arg0->unk3E = 0;
     gobjSetMidProc(arg0, battleShotHitFxHurricaneWait);
 }
@@ -3643,7 +3643,7 @@ void battleShotHitFxIon(battleShotHitFxIon_O *arg0, s32 arg1) {
     s = arg0->p->p->p;
     if (arg0->f3E == 0) {
         func_801CE4D4(arg0, 0x2B, s->f4, s->f8, s->fC, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0, 0xFF, 0, 0xC, 0x19, (0.07000000029802322f), 1);
-        func_802254F8(arg0, 0x19, 7);
+        battleFighterRumblePlay(arg0, 0x19, 7);
         arg0->f3C++;
     }
     if (arg0->f3E == 0xF) {
@@ -3764,7 +3764,7 @@ void battleShotItemStart(battleShotItemStart_StructArg *arg0, void *arg1) {
     } else {
         flags = (battleShotItemStart_StructFlags *)D_801BC3D8;
     }
-    func_80224AC4(arg0, 0);
+    battleFighterRotateToOpponent(arg0, 0);
     D_801BCC25 = 0;
     flags->low31 = 0;
     flags->high30 = 1;
@@ -3773,11 +3773,11 @@ void battleShotItemStart(battleShotItemStart_StructArg *arg0, void *arg1) {
     D_8038CC10 = NULL;
     D_8038CC14 = 0;
     {
-        extern void func_80011198();
-        func_80011198(arg1, inner);
+        extern void motionResetBlend();
+        motionResetBlend(arg1, inner);
     }
     if (inner->unk22 & 1) {
-        func_800113D0(arg1, &inner->unk22);
+        motionClearHold(arg1, &inner->unk22);
     }
     gobjSetMidProc(arg0, (void *)battleShotItemAim);
 }
@@ -3804,7 +3804,7 @@ typedef struct battleShotItemAim_Obj {
 } battleShotItemAim_Obj;
 extern void battleShotItemFire();
 
-extern u16 func_80224F5C(void *, void *);
+extern u16 battleFighterFaceOpponentStep(void *, void *);
 void battleShotItemAim(battleShotItemAim_Obj *arg0, s32 arg1) {
     battleShotItemAim_Inner *temp_a3;
     u8 *var_t0;
@@ -3822,7 +3822,7 @@ void battleShotItemAim(battleShotItemAim_Obj *arg0, s32 arg1) {
         var_v1 = D_801BC3D8;
     }
     *(var_t0 + 0x392) = 0;
-    if (func_80224F5C((s32)arg0, arg1) == 0) {
+    if (battleFighterFaceOpponentStep((s32)arg0, arg1) == 0) {
         humanoidSetHandModels(arg0, arg1, 2, temp_a3);
         if (var_v1[0x2D8] != 0xD || var_v1[0x2F1] != 0) {
             if (arg0->unk36 == 0x31) {
@@ -3912,7 +3912,7 @@ void battleShotItemFire(battleShotItemFire_StructObj *arg0, s32 arg1) {
     battleShotItemFire_StructSub *a1;
 
     t0 = arg0->unk5C;
-    if (arg0 == ((battleItemUseOnOpponent_Globals *) D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleItemUseOnOpponent_Globals *) gGameWork)->unkDC) {
         v1 = (battleShotItemFire_StructFlags *) D_801BC03C;
     } else {
         v1 = (battleShotItemFire_StructFlags *) D_801BC3D8;
@@ -3921,14 +3921,14 @@ void battleShotItemFire(battleShotItemFire_StructObj *arg0, s32 arg1) {
     v1->unk392 = 0;
     a1 = &t0->sub;
     if (((t0->sub.w == 0x0190000A) || (a1->w == 0x019100AF)) && (t0->unk80 == 0)) {
-        if (a1->id == func_80011590((u16) (u32) (a1->f * 3.0f))) {
+        if (a1->id == motionScaleFrames((u16) (u32) (a1->f * 3.0f))) {
             if (v1->unk32D & 1) {
                 var = 0x3A7;
             } else {
                 var = 0x3A6;
             }
             sndPlay((u16) var);
-            func_802254F8(arg0, 5, 7);
+            battleFighterRumblePlay(arg0, 5, 7);
             v1->unk32D = (u8) (v1->unk32D + 1);
             battleShotFireFromNode29((s32) arg0, arg1);
         }

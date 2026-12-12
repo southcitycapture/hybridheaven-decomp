@@ -7,14 +7,14 @@ typedef struct shadowMain_StructI { u8 p[0x24]; shadowMain_StructN *node; u8 q[0
 typedef struct shadowMain_StructA { u8 p[0xC]; shadowMain_StructI *inner; u8 q[0x80]; f32 height; u8 r[0xC]; f32 x,z; } shadowMain_StructA;
 typedef struct shadowMain_StructG { u8 p[0xDC]; shadowMain_StructI *actor; u8 q[0x27C]; f32 vec[3]; u8 r[0x1C]; f32 height; } shadowMain_StructG;
 typedef struct shadowMain_StructO { u8 p[4]; shadowMain_StructN *node; } shadowMain_StructO;
-extern u8 D_801BBBF0[];
-#define global ((shadowMain_StructG *)D_801BBBF0)
-extern shadowMain_StructO D_8008DA88;
+extern u8 gGameWork[];
+#define global ((shadowMain_StructG *)gGameWork)
+extern shadowMain_StructO gProcDobjs;
 extern s32 gobjCollectDobjs(void *);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_80126944();
-extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 battleIsActive();
+extern s32 colLineTest(f32,f32,f32,f32,f32,f32);
 extern s32 mathVecNormalize(f32 *);
 extern void mathEulerOnNormal(u16 *,f32 *,s32,s32,s32);
 void shadowMain(shadowMain_StructA *arg0, shadowMain_StructN **arg1) {
@@ -43,9 +43,9 @@ void shadowMain(shadowMain_StructA *arg0, shadowMain_StructN **arg1) {
     if ((u32)global >= 0 && (u32)arg0->inner >= 0 && node != NULL && arg0->inner->flag != 0) {
         if (node->flag == 0) (*arg1)->flag=0;
         else (*arg1)->flag=1;
-        if (arg0->inner != global->actor || func_80126944() == 1) {
+        if (arg0->inner != global->actor || battleIsActive() == 1) {
             angle1=arg0->inner->node->pos->ry;
-            sin1=func_8001EAD0(angle1); c=func_8001EB64(angle1);
+            sin1=mathSinTbl13(angle1); c=mathCosTbl13(angle1);
             dx=(bounds->x0-bounds->x1)/4.5;
             dz=(bounds->z0-bounds->z1)/4.5;
             midx=(bounds->x0+bounds->x1)*0.5; midz=(bounds->z0+bounds->z1)*0.5;
@@ -62,7 +62,7 @@ void shadowMain(shadowMain_StructA *arg0, shadowMain_StructN **arg1) {
             else arg0->z=dz;
         } else {
             angle2=arg0->inner->node->pos->ry;
-            sin2=func_8001EAD0(angle2); c=func_8001EB64(angle2);
+            sin2=mathSinTbl13(angle2); c=mathCosTbl13(angle2);
             dx=(bounds->x0-bounds->x1)/4.5;
             dz=(bounds->z0-bounds->z1)/4.5;
             midx2=(bounds->x0+bounds->x1)*0.5; midz2=(bounds->z0+bounds->z1)*0.5;
@@ -75,7 +75,7 @@ void shadowMain(shadowMain_StructA *arg0, shadowMain_StructN **arg1) {
         }
         if (arg0->inner == global->actor) distance=100.0f;
         else distance=40.0f;
-        hit=func_8010843C(px,py+2.0,pz,px,py-distance,pz);
+        hit=colLineTest(px,py+2.0,pz,px,py-distance,pz);
         if (hit) {
             distance=py-global->height;
             if ((*arg1)->flag != 0) {
@@ -99,10 +99,10 @@ void shadowMain(shadowMain_StructA *arg0, shadowMain_StructN **arg1) {
             (*arg1)->out->rx=(s32)((angles[0]+0x10E)/0.0439453125);
             (*arg1)->out->ry=(s32)((f64)(u32)angles[1]/0.0439453125);
             (*arg1)->out->rz=(s32)((f64)(u32)angles[2]/0.0439453125);
-            mode=func_80126944();
+            mode=battleIsActive();
             if (mode==1 && bounds->flag != 0) {
                 gobjCollectDobjs(arg0->inner);
-                alpha=(D_8008DA88.node->pos->alpha*0xC0)/255;
+                alpha=(gProcDobjs.node->pos->alpha*0xC0)/255;
                 gobjCollectDobjs(arg0);
                 (*arg1)->out->alpha=alpha; return;
             }

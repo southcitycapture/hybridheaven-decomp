@@ -39,7 +39,7 @@ void obj022Kind4WatchChase(obj022Kind4WatchChase_Struct *arg0, s32 arg1) {
             }
             v = (obj022Kind4Chase_Struct2 *)D_801BBCD0->unk2C;
             obj022TurnToward(arg0, (s16)(arg0->unk90 * 2), v->unk4, v->unkC);
-            func_80010550(arg1, sp2C);
+            motionPlay(arg1, sp2C);
         }
     }
 }

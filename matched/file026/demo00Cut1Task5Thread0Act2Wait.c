@@ -45,7 +45,7 @@ extern u8 D_801DABE8[];
 extern u8 D_801DAC10[];
 extern demo00Cut1Task5Thread0Act2Wait_Struct4 D_80171CF0;
 extern s32 mainIsHiRes(void);
-extern s32 func_801302CC(void);
+extern s32 gfxIsHiResVariant1(void);
 extern u32 resSegToAddr(s32, s32);
 
 #define GP (*(demo00Cut1Task5Thread0Act2Wait_Gfx **)D_801DABE8)
@@ -88,7 +88,7 @@ s32 demo00Cut1Task5Thread0Act2Wait(s32 arg0, s32 arg1) {
         { demo00Cut1Task5Thread0Act2Wait_Gfx *_g = GP++; _g->w0 = 0xDF000000; _g->w1 = 0; }
         return 3;
     }
-    flag = func_801302CC();
+    flag = gfxIsHiResVariant1();
     id = *D_80171CF0.unk290->unk0;
     t = mainIsHiRes();
     ox = -105;

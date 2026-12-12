@@ -10,7 +10,7 @@ s32 demo00Cut0Task0Thread0Act0Camera(s32 arg0, s32 arg1) {
 }
 
 s32 demoTimeElapsed(u64 time);
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 {
     u8 pad[0x30];
     f32 unk30;
@@ -43,17 +43,17 @@ s32 demo00Cut0Task0Thread0Act1CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x01312D00) != 0) {
         return 2;
     }
-    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     temp_v1->unk30 = temp_v1->unk30 + (-0.004f);
-    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     temp_v1->unk34 = temp_v1->unk34 + 0.089666665f;
-    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     temp_v1->unk38 = temp_v1->unk38 + 0.818f;
-    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     temp_v1->unk3C = temp_v1->unk3C + 0.029666666f;
-    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     temp_v1->unk40 = temp_v1->unk40 + 0.005f;
-    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     temp_v1->unk44 = temp_v1->unk44 + 0.339f;
     return 1;
 }
@@ -139,13 +139,13 @@ struct demo00Cut0Task3Thread0Act1_Struct0 {
 };
 
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(s32 a, s32 b, s32 c, s32 d);
+extern void objSetDobjKindModel(s32 a, s32 b, s32 c, s32 d);
 extern u8 func_8038D830[];
 
 s32 demo00Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D8B8[5], func_8038D830 + 0x5C);
     gobjCollectDobjs(func_8038D8B8[5]);
-    func_8012C89C(func_8038D8B8[5], 0, 0xA1, 0);
+    objSetDobjKindModel(func_8038D8B8[5], 0, 0xA1, 0);
     ((struct demo00Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)->unk0->unk30->unk4 = 0.0f;
     ((struct demo00Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)->unk0->unk30->unk8 = 0.0f;
     ((struct demo00Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)->unk0->unk30->unkC = 0.0f;
@@ -233,11 +233,11 @@ s32 demo00Cut0Task7Thread0Act0Wait(s32 arg0, s32 arg1) {
 #define D_801FAF80 D_801FAF80__demo00Cut0Task7Thread0Act1
 #define D_801FD488 D_801FD488__demo00Cut0Task7Thread0Act1
 #define D_8038CAF4 D_8038CAF4__demo00Cut0Task7Thread0Act1
-#define func_8001B204 func_8001B204__demo00Cut0Task7Thread0Act1
-#define func_801302CC func_801302CC__demo00Cut0Task7Thread0Act1
+#define msgPrintf msgPrintf__demo00Cut0Task7Thread0Act1
+#define gfxIsHiResVariant1 gfxIsHiResVariant1__demo00Cut0Task7Thread0Act1
 #define demoSoundPlay demoSoundPlay__demo00Cut0Task7Thread0Act1
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern s32 func_801302CC(void);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
+extern s32 gfxIsHiResVariant1(void);
 extern s32 demoSoundPlay(s32 arg0);
 
 
@@ -256,7 +256,7 @@ s32 demo00Cut0Task7Thread0Act1(s32 arg0, s32 arg1)
     sp24 = 0;
     temp_s0 = D_801FD47C / 16;
     sp28 = D_801FD47C % 16;
-    if (func_801302CC() != 0)
+    if (gfxIsHiResVariant1() != 0)
     {
       sp24 = -0x14;
     }
@@ -264,15 +264,15 @@ s32 demo00Cut0Task7Thread0Act1(s32 arg0, s32 arg1)
     {
       D_8038CAF4(D_801FD488, D_801FAF7C, sp28 + 1);
       (D_801FD488 + sp28)[1] = 0;
-      func_8001B204(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
+      msgPrintf(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
     }
     else
     {
       D_8038CAF4(D_801FD488, D_801FAF7C, 0x10);
-      func_8001B204(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
+      msgPrintf(0, 0x64, (s16) (sp24 + 0xAA), D_801FD488);
       D_8038CAF4(D_801FD488, D_801FAF80, sp28 + 1);
       (D_801FD488 + sp28)[1] = 0;
-      func_8001B204(1, 0x64, (s16) (sp24 + 0xBA), D_801FD488);
+      msgPrintf(1, 0x64, (s16) (sp24 + 0xBA), D_801FD488);
     }
     if (((u16) *(D_801FD488 + sp28) != 0x20) && ((u16) *(D_801FD488 + sp28) != 0))
     {
@@ -292,18 +292,18 @@ s32 demo00Cut0Task7Thread0Act1(s32 arg0, s32 arg1)
 #undef D_801FAF80
 #undef D_801FD488
 #undef D_8038CAF4
-#undef func_8001B204
-#undef func_801302CC
+#undef msgPrintf
+#undef gfxIsHiResVariant1
 #undef demoSoundPlay
 
 
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern u8 D_801FBBD0[];
 extern u8 D_801FBBD4[];
 
 s32 demo00Cut0Task7Thread0Act2(s32 arg0, s32 arg1) {
-    func_8001B204(0, 0, 0, D_801FBBD0);
-    func_8001B204(1, 0, 0, D_801FBBD4);
+    msgPrintf(0, 0, 0, D_801FBBD0);
+    msgPrintf(1, 0, 0, D_801FBBD4);
     return 2;
 }
 
@@ -394,17 +394,17 @@ s32 demo00Cut1Task0Thread0Act2Wait(s32 arg0, s32 arg1) {
     demoLightSetDir(0, 0, 0, 0x7F);
     if (demoTimeElapsed(0x01769A70) != 0) {
         struct demo00Cut0Task0Thread0Act1CameraWait_Struct *p;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk30 += (-0.038444445f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk34 += 0.0125222225f;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk38 += (-0.0202f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk3C += (-0.001988889f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk40 += 0.008955556f;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk44 += 0.00083333335f;
         if (demoTimeElapsed(0x01D9C910) != 0) {
             return 3;
@@ -414,7 +414,7 @@ s32 demo00Cut1Task0Thread0Act2Wait(s32 arg0, s32 arg1) {
 }
 
 
-extern u8 *D_8008DA88[];
+extern u8 *gProcDobjs[];
 
 
 s32 demo00Cut1Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
@@ -423,7 +423,7 @@ s32 demo00Cut1Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-18.6f), 12.8f, 0.16);
         demoSoundPlay(0x694);
         gobjCollectDobjs(func_8038D8B8[5]);
-        D_8008DA88[6][0x22] = 0;
+        gProcDobjs[6][0x22] = 0;
         D_8038C158();
         return 4;
     }
@@ -460,9 +460,9 @@ s32 demo00Cut1Task0Thread0Act6CameraWait(s32 arg0, s32 arg1) {
             return 7;
         }
         delta = (-0.009259259f);
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk34 = p->unk34 + delta;
-        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+        p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
         p->unk40 = p->unk40 + delta;
         return 6;
     }
@@ -565,7 +565,7 @@ typedef struct {
     demo00Cut1Task0Thread0Act11CameraWait_Struct2 *unkE8;
 } demo00Cut1Task0Thread0Act11CameraWait_Struct1;
 
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -594,7 +594,7 @@ typedef struct {
 
 #undef N
 #undef S
-#define D_801BBBF0 D_801BBBF0__demo00Cut1Task0Thread0Act11CameraWait
+#define gGameWork gGameWork__demo00Cut1Task0Thread0Act11CameraWait
 #define D_801DAB14 D_801DAB14__demo00Cut1Task0Thread0Act11CameraWait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct1 demo00Cut1Task0Thread0Act11CameraWait_Struct1__demo00Cut1Task0Thread0Act11CameraWait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct2 demo00Cut1Task0Thread0Act11CameraWait_Struct2__demo00Cut1Task0Thread0Act11CameraWait
@@ -665,9 +665,9 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
 
 
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct1;
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 #define LERP(from, to, t) ((t) * ((to) - (from)) + (from))
 
 typedef struct {
@@ -792,7 +792,7 @@ s32 demo00Cut1Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
 #undef S
 #undef LERP
 #undef N
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801DAB14
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct2
@@ -809,7 +809,7 @@ s32 demo00Cut1Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
 #undef demo00Cut2Task4Thread0Act3Wait_Struct2
 #undef demo00Cut2Task4Thread0Act3Wait_Struct3
 #define N (*(demo00Cut1Task0Thread0Act11CameraWait_Struct4 **)&D_801DAB14)
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 
 
 extern s32 D_801CC470(s32, s32, s32, s32, f32);
@@ -960,7 +960,7 @@ s32 demo00Cut1Task2Thread0Act0(s32 arg0, s32 arg1) {
 }
 
 #define dobjCreate dobjCreate__demo00Cut1Task2Thread0Act1
-#define func_8012C89C func_8012C89C__demo00Cut1Task2Thread0Act1
+#define objSetDobjKindModel objSetDobjKindModel__demo00Cut1Task2Thread0Act1
 
 struct demo00Cut1Task2Thread0Act1_StructR {
     u8 pad0[4];
@@ -987,7 +987,7 @@ struct demo00Cut1Task2Thread0Act1_StructP {
 };
 
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern s32 func_8038D850;
 extern struct demo00Cut1Task2Thread0Act1_StructP *func_8038D854;
 extern u8 D_8017AE98[];
@@ -995,7 +995,7 @@ extern u8 D_8017AE98[];
 s32 demo00Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x259, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x259, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -1007,7 +1007,7 @@ s32 demo00Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 #undef dobjCreate
-#undef func_8012C89C
+#undef objSetDobjKindModel
 
 
 s32 demo00Cut1Task2Thread0Act2Hold(s32 arg0, s32 arg1) {
@@ -1073,7 +1073,7 @@ s32 demo00Cut1Task3Thread0Act0(s32 arg0, s32 arg1) {
 #define D_8038D88C D_8038D88C__demo00Cut1Task3Thread0Act1
 #define D_8038D8CC D_8038D8CC__demo00Cut1Task3Thread0Act1
 #define D_8038D8D0 D_8038D8D0__demo00Cut1Task3Thread0Act1
-#define func_8012CF8C func_8012CF8C__demo00Cut1Task3Thread0Act1
+#define kindGetSegAddr kindGetSegAddr__demo00Cut1Task3Thread0Act1
 #define demo00Cut3Task3Thread3Act4Wait_Struct1 demo00Cut3Task3Thread3Act4Wait_Struct1__demo00Cut1Task3Thread0Act1
 #define demo00Cut3Task3Thread3Act4Wait_Struct2 demo00Cut3Task3Thread3Act4Wait_Struct2__demo00Cut1Task3Thread0Act1
 #define demo00Cut3Task3Thread3Act4Wait_Struct3 demo00Cut3Task3Thread3Act4Wait_Struct3__demo00Cut1Task3Thread0Act1
@@ -1135,7 +1135,7 @@ struct demo00Cut1Task3Thread0Act1_StructRoot {
 #undef D_8038D8D0
 #undef FUNC_801E3B30_LEAF
 #undef FUNC_801E3B30_ROOT
-#undef func_8012CF8C
+#undef kindGetSegAddr
 #undef demo00Cut3Task3Thread3Act4Wait_Struct1
 #undef demo00Cut3Task3Thread3Act4Wait_Struct2
 #undef demo00Cut3Task3Thread3Act4Wait_Struct3
@@ -1144,7 +1144,7 @@ struct demo00Cut1Task3Thread0Act1_StructRoot {
 #define D_8038D88C D_8038D88C__demo00Cut1Task3Thread0Act1_80ffe3e7
 #define D_8038D8CC D_8038D8CC__demo00Cut1Task3Thread0Act1_80ffe3e7
 #define D_8038D8D0 D_8038D8D0__demo00Cut1Task3Thread0Act1_80ffe3e7
-#define func_8012CF8C func_8012CF8C__demo00Cut1Task3Thread0Act1_80ffe3e7
+#define kindGetSegAddr kindGetSegAddr__demo00Cut1Task3Thread0Act1_80ffe3e7
 #define demo00Cut1Task3Thread0Act1_StructLeaf demo00Cut1Task3Thread0Act1_StructLeaf__demo00Cut1Task3Thread0Act1_80ffe3e7
 #define demo00Cut1Task3Thread0Act1_StructNode demo00Cut1Task3Thread0Act1_StructNode__demo00Cut1Task3Thread0Act1_80ffe3e7
 #define demo00Cut1Task3Thread0Act1_StructRoot demo00Cut1Task3Thread0Act1_StructRoot__demo00Cut1Task3Thread0Act1_80ffe3e7
@@ -1170,7 +1170,7 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
     demo00Cut3Task3Thread3Act4Wait_Struct2 *unkC;
 } demo00Cut3Task3Thread3Act4Wait_Struct1;
 extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
-extern void func_8012CF8C(s32, s32, s32, s32);
+extern void kindGetSegAddr(s32, s32, s32, s32);
 
 
 extern u8 D_801FB068[];
@@ -1213,15 +1213,15 @@ s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     }
     dobjCreate(D_8038D8CC, func_8038D830 + 0x6C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0xA3, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x25A, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x25C, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x25D, 0);
-    func_8012C89C(D_8038D8CC, 4, 0x25E, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x25F, 0);
-    func_8012C89C(D_8038D8CC, 6, 0xA4, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0xA3, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x25A, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x25C, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x25D, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x25E, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x25F, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0xA4, 0);
     do {
-        func_8012CF8C(D_8038D8CC, (s32)((u8 *)FUNC_801E3B30_LEAF(1) + 0x40), 0x25B, 1);
+        kindGetSegAddr(D_8038D8CC, (s32)((u8 *)FUNC_801E3B30_LEAF(1) + 0x40), 0x25B, 1);
     } while (0);
 
     FUNC_801E3B30_LEAF(0)->unk4 = 4096.0f;
@@ -1281,7 +1281,7 @@ s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
 #undef D_8038D88C
 #undef D_8038D8CC
 #undef D_8038D8D0
-#undef func_8012CF8C
+#undef kindGetSegAddr
 #undef demo00Cut1Task3Thread0Act1_StructLeaf
 #undef demo00Cut1Task3Thread0Act1_StructNode
 #undef demo00Cut1Task3Thread0Act1_StructRoot
@@ -1295,7 +1295,7 @@ s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
 #define D_8038D8D0 D_8038D8D0__demo00Cut1Task3Thread0Act1
 #define FUNC_801E3B30_LEAF(i) (FUNC_801E3B30_ROOT->items[i]->unk30)
 #define FUNC_801E3B30_ROOT ((struct demo00Cut1Task3Thread0Act1_StructRoot *)D_8038D8D0)
-#define func_8012CF8C func_8012CF8C__demo00Cut1Task3Thread0Act1
+#define kindGetSegAddr kindGetSegAddr__demo00Cut1Task3Thread0Act1
 #define demo00Cut3Task3Thread3Act4Wait_Struct1 demo00Cut3Task3Thread3Act4Wait_Struct1__demo00Cut1Task3Thread0Act1
 #define demo00Cut3Task3Thread3Act4Wait_Struct2 demo00Cut3Task3Thread3Act4Wait_Struct2__demo00Cut1Task3Thread0Act1
 #define demo00Cut3Task3Thread3Act4Wait_Struct3 demo00Cut3Task3Thread3Act4Wait_Struct3__demo00Cut1Task3Thread0Act1
@@ -1306,7 +1306,7 @@ s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
 #undef D_8038D88C
 #undef D_8038D8CC
 #undef D_8038D8D0
-#undef func_8012CF8C
+#undef kindGetSegAddr
 #undef demo00Cut3Task3Thread3Act4Wait_Struct1
 #undef demo00Cut3Task3Thread3Act4Wait_Struct2
 #undef demo00Cut3Task3Thread3Act4Wait_Struct3
@@ -1340,31 +1340,31 @@ s32 demo00Cut1Task3Thread1Act0(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_8012CF8C(s32, s32, s32, s32);
+extern void kindGetSegAddr(s32, s32, s32, s32);
 
 s32 demo00Cut1Task3Thread1Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x08EC8BBF) != 0) {
         return 2;
     }
-    func_8012CF8C(func_8038D8B8[5], ((s32 *)((s32 *)D_8038D8D0)[1])[12] + 0x40, 0x25B, 1);
+    kindGetSegAddr(func_8038D8B8[5], ((s32 *)((s32 *)D_8038D8D0)[1])[12] + 0x40, 0x25B, 1);
     return 1;
 }
 
-#define func_8012CF8C func_8012CF8C__demo00Cut1Task3Thread1Act2Wait
+#define kindGetSegAddr kindGetSegAddr__demo00Cut1Task3Thread1Act2Wait
 #define func_8038D8B8 func_8038D8B8__demo00Cut1Task3Thread1Act2Wait
 
-extern s32 func_8012CF8C(s32, s32, s32, s32);
+extern s32 kindGetSegAddr(s32, s32, s32, s32);
 extern s32 func_8038D8B8;
 
 s32 demo00Cut1Task3Thread1Act2Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x094B267FULL) != 0) {
         return 3;
     }
-    func_8012CF8C(*(s32 *)((u8 *)&func_8038D8B8 + 0x14),
+    kindGetSegAddr(*(s32 *)((u8 *)&func_8038D8B8 + 0x14),
                   *(s32 *)((u8 *)(((s32 *)D_8038D8D0)[1]) + 0x30) + 0x40, 0x25B, 0);
     return 2;
 }
-#undef func_8012CF8C
+#undef kindGetSegAddr
 #undef func_8038D8B8
 
 
@@ -2268,7 +2268,7 @@ extern s16 D_8008934C;
 extern u8 D_801DAC10[];
 extern demo00Cut1Task5Thread0Act2Wait_Struct4 D_80171CF0;
 extern s32 mainIsHiRes(void);
-extern s32 func_801302CC(void);
+extern s32 gfxIsHiResVariant1(void);
 extern u32 resSegToAddr(s32, s32);
 
 #define GP (*(demo00Cut1Task5Thread0Act2Wait_Gfx **)D_801DABE8)
@@ -2310,7 +2310,7 @@ s32 demo00Cut1Task5Thread0Act2Wait(s32 arg0, s32 arg1) {
         { demo00Cut1Task5Thread0Act2Wait_Gfx *_g = GP++; _g->w0 = 0xDF000000; _g->w1 = 0; }
         return 3;
     }
-    flag = func_801302CC();
+    flag = gfxIsHiResVariant1();
     id = *D_80171CF0.unk290->unk0;
     t = mainIsHiRes();
     ox = -105;
@@ -3018,9 +3018,9 @@ s32 demo00Cut2Task0Thread0Act1CameraWait(s32 arg0, s32 arg1)
   }
   if (demoTimeElapsed(0x81B320) != 0)
   {
-    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)D_801BBBF0.unkE8->unk2C)->unk30 += -0.013888889f;
-    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)D_801BBBF0.unkE8->unk2C)->unk34 += -0.0055555557f;
-    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)D_801BBBF0.unkE8->unk2C)->unk38 += 0.20444444f;
+    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)gGameWork.unkE8->unk2C)->unk30 += -0.013888889f;
+    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)gGameWork.unkE8->unk2C)->unk34 += -0.0055555557f;
+    ((struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 *)gGameWork.unkE8->unk2C)->unk38 += 0.20444444f;
   }
   return 1;
 }
@@ -3044,17 +3044,17 @@ s32 demo00Cut2Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         return 2;
     }
     delta = 0.02f;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk30 += (-0.015833333f);
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk34 += delta;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk38 += (-0.042916667f);
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk3C += 0.0020833334f;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk40 += delta;
-    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut2Task0Thread0Act2CameraWait_StructLeaf *)gGameWork.unkE8->unk2C;
     p->unk44 += 0.004166667f;
     return 2;
 }
@@ -3066,18 +3066,18 @@ s32 demo00Cut2Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88(74.0f, 15.5f, -11.4f);
         return 4;
     }
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 += (-0.5283333f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 += 0.011666667f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 += (-0.12f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C += (-0.0025f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 += 0.061666667f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 += (-0.02f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 += (-0.5283333f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 += 0.011666667f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 += (-0.12f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C += (-0.0025f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 += 0.061666667f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 += (-0.02f);
     return 3;
 }
 
 
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act4CameraWait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act4CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act4CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act4CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act4CameraWait
@@ -3095,7 +3095,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 
 
 
@@ -3103,14 +3103,14 @@ struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
 };
-#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C)
+#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)gGameWork.unkE8->unk2C)
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef LEAF
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act4CameraWait_633d5796
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act4CameraWait_633d5796
 #define demo00Cut2Task0Thread0Act4CameraWait_StructLeaf demo00Cut2Task0Thread0Act4CameraWait_StructLeaf__demo00Cut2Task0Thread0Act4CameraWait_633d5796
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act4CameraWait_633d5796
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act4CameraWait_633d5796
@@ -3129,7 +3129,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 
 
 
@@ -3137,7 +3137,7 @@ struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
 };
-#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C)
+#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut2Task0Thread0Act4CameraWait(s32 arg0, s32 arg1) {
     f64 t;
@@ -3169,18 +3169,18 @@ s32 demo00Cut2Task0Thread0Act4CameraWait(s32 arg0, s32 arg1) {
     return 4;
 }
 #undef LEAF
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut2Task0Thread0Act4CameraWait_StructLeaf
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act4CameraWait
-#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)D_801BBBF0.unkE8->unk2C)
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act4CameraWait
+#define LEAF ((struct demo00Cut2Task0Thread0Act4CameraWait_StructLeaf *)gGameWork.unkE8->unk2C)
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act4CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act4CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act4CameraWait
 #undef LEAF
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
@@ -3198,20 +3198,20 @@ s32 demo00Cut2Task0Thread0Act5CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-196.4f), 14.4f, -5.6f);
         return 6;
     }
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x30) = *(f32 *)(temp_v1 + 0x30) + (-0.22083333f);
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x34) = *(f32 *)(temp_v1 + 0x34) + (-0.034166668f);
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x38) = *(f32 *)(temp_v1 + 0x38) + (-0.0075f);
     return 5;
 }
 
 
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 #undef P
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act6Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act6Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act6Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act6Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act6Wait
@@ -3230,7 +3230,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3242,7 +3242,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 };
 
 
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 #define LERP(t, a, b) ((t) * ((b) - (a)) + (a))
 
 s32 demo00Cut2Task0Thread0Act6Wait(s32 arg0, s32 arg1) {
@@ -3284,12 +3284,12 @@ s32 demo00Cut2Task0Thread0Act6Wait(s32 arg0, s32 arg1) {
 }
 #undef P
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 
 struct demo00Cut2Task0Thread0Act7CameraWait_Struct3 {
@@ -3305,7 +3305,7 @@ struct demo00Cut2Task0Thread0Act7CameraWait_Struct1 {
     struct demo00Cut2Task0Thread0Act7CameraWait_Struct2 *q;
 };
 
-#define GG ((struct demo00Cut2Task0Thread0Act7CameraWait_Struct1 *)&D_801BBBF0)
+#define GG ((struct demo00Cut2Task0Thread0Act7CameraWait_Struct1 *)&gGameWork)
 
 s32 demo00Cut2Task0Thread0Act7CameraWait(s32 arg0, s32 arg1) {
     f64 t;
@@ -3354,12 +3354,12 @@ s32 demo00Cut2Task0Thread0Act9CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88(-197.0f, 16.8f, -5.8f);
         return 0xA;
     }
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 += (-0.011666667f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 += 0.11f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 += 0.004166667f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C += (-0.010833333f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 += 0.10916667f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 += 0.0033333334f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 += (-0.011666667f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 += 0.11f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 += 0.004166667f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C += (-0.010833333f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 += 0.10916667f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 += 0.0033333334f;
     return 9;
 }
 
@@ -3373,11 +3373,11 @@ s32 demo00Cut2Task0Thread0Act10CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-196.9f), 12.4f, -5.7f);
         return 0xB;
     }
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x30) = *(f32 *)(temp_v1 + 0x30) + (-0.12166667f);
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x34) = *(f32 *)(temp_v1 + 0x34) + 0.02f;
-    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
+    temp_v1 = *(u8 **)(*(u8 **)((u8 *)&gGameWork + 0xE8) + 0x2C);
     *(f32 *)(temp_v1 + 0x38) = *(f32 *)(temp_v1 + 0x38) + (-0.008333334f);
     return 0xA;
 }
@@ -3398,9 +3398,9 @@ s32 demo00Cut2Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-195.8f), 14.3f, -5.0f);
         return 0xC;
     }
-    D_801BBBF0.unkE8->unk2C->unk30 = D_801BBBF0.unkE8->unk2C->unk30 + 0.0016666667f;
-    D_801BBBF0.unkE8->unk2C->unk34 = D_801BBBF0.unkE8->unk2C->unk34 + (-0.024166666f);
-    D_801BBBF0.unkE8->unk2C->unk38 = D_801BBBF0.unkE8->unk2C->unk38 + 0.083333336f;
+    gGameWork.unkE8->unk2C->unk30 = gGameWork.unkE8->unk2C->unk30 + 0.0016666667f;
+    gGameWork.unkE8->unk2C->unk34 = gGameWork.unkE8->unk2C->unk34 + (-0.024166666f);
+    gGameWork.unkE8->unk2C->unk38 = gGameWork.unkE8->unk2C->unk38 + 0.083333336f;
     return 0xB;
 }
 #undef D_8038BD88
@@ -3417,11 +3417,11 @@ s32 demo00Cut2Task0Thread0Act12CameraWait(s32 arg0, s32 arg1) {
         D_8038C158();
         return 0xD;
     }
-    s = D_801BBBF0.unkE8->unk2C;
+    s = gGameWork.unkE8->unk2C;
     s->unk30 = s->unk30 + 0.09375f;
-    s = D_801BBBF0.unkE8->unk2C;
+    s = gGameWork.unkE8->unk2C;
     s->unk34 = s->unk34 + 0.0025f;
-    s = D_801BBBF0.unkE8->unk2C;
+    s = gGameWork.unkE8->unk2C;
     s->unk38 = s->unk38 + 0.099999994f;
     return 0xC;
 }
@@ -3591,7 +3591,7 @@ s32 demo00Cut2Task0Thread0Act16CameraWait(s32 arg0, s32 arg1) {
         D_801FB394 = 0;
         return 0x11;
     }
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
     P->unk30 += (-0.022666667f);
     P->unk34 += (-0.0026666666f);
     P->unk38 += 0.148f;
@@ -3620,11 +3620,11 @@ case0:
         D_801FB394 = 1;
         return 0x11;
     }
-    temp = D_801BBBF0.unkE8->unk2C;
+    temp = gGameWork.unkE8->unk2C;
     temp->unk30 = temp->unk30 + (-0.46666667f);
-    temp = D_801BBBF0.unkE8->unk2C;
+    temp = gGameWork.unkE8->unk2C;
     temp->unk34 = temp->unk34 + (-0.5285714f);
-    temp = D_801BBBF0.unkE8->unk2C;
+    temp = gGameWork.unkE8->unk2C;
     temp->unk38 = temp->unk38 + (-0.6857143f);
     goto ret11;
 case1:
@@ -3645,7 +3645,7 @@ s32 demo00Cut2Task0Thread0Act18CameraWait(s32 arg0, s32 arg1) {
     return 0x12;
 }
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act19Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act19Wait
@@ -3664,7 +3664,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3677,12 +3677,12 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 
 
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act19Wait_0171d6c1
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act19Wait_0171d6c1
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act19Wait_0171d6c1
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act19Wait_0171d6c1
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act19Wait_0171d6c1
@@ -3701,7 +3701,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3722,26 +3722,26 @@ s32 demo00Cut2Task0Thread0Act19Wait(s32 arg0, s32 arg1) {
         return 0x14;
     }
     t = (f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 91.91666674613951) / (93.91666674613951 - 91.91666674613951);
-    D_801BBBF0.unkE8->unk2C->unk30 = LERP(t, -164.8, -164.0);
-    D_801BBBF0.unkE8->unk2C->unk34 = LERP(t, 11.8, 12.0);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = LERP(t, -3.7, -4.8);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = LERP(t, -148.3, -148.3);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = LERP(t, 15.6, 15.6);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = LERP(t, -7.1, -7.1);
+    gGameWork.unkE8->unk2C->unk30 = LERP(t, -164.8, -164.0);
+    gGameWork.unkE8->unk2C->unk34 = LERP(t, 11.8, 12.0);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = LERP(t, -3.7, -4.8);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = LERP(t, -148.3, -148.3);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = LERP(t, 15.6, 15.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = LERP(t, -7.1, -7.1);
     return 0x13;
 }
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act19Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act19Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act19Wait
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
@@ -3757,25 +3757,25 @@ s32 demo00Cut2Task0Thread0Act20Wait(s32 arg0, s32 arg1) {
     }
     r = demoTimeGetMicros();
     t = (f64) (f32) ((func_80034C24(r) / 1000000.0) - 93.91666674613951) / (95.91666674613951 - 93.91666674613951);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (f32) ((t * 7.300000000000011) + (-206.4));
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (f32) ((t * (-7.200000000000003)) + 41.0);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (f32) ((t * (-15.6)) + 14.0);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (f32) ((t * -0.5) + (-168.8));
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (f32) ((t * (-0.4)) + 0.9);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (f32) ((t * (-0.2999999999999998)) + (-4.3));
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = (f32) ((t * 7.300000000000011) + (-206.4));
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = (f32) ((t * (-7.200000000000003)) + 41.0);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = (f32) ((t * (-15.6)) + 14.0);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = (f32) ((t * -0.5) + (-168.8));
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = (f32) ((t * (-0.4)) + 0.9);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = (f32) ((t * (-0.2999999999999998)) + (-4.3));
     return 0x14;
 }
 
 
 #undef S
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct1 demo00Cut1Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct2 demo00Cut1Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct3 demo00Cut1Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 {
     u8 pad[0x30];
     f32 unk30;
@@ -3790,7 +3790,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 typedef struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3808,10 +3808,10 @@ typedef struct {
     u8 pad[0xE8];
     demo00Cut1Task0Thread0Act11CameraWait_Struct2 *unkE8;
 } demo00Cut1Task0Thread0Act11CameraWait_Struct1;
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef S
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct2
@@ -3819,14 +3819,14 @@ typedef struct {
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait_dd8cef41
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct1 demo00Cut1Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct2 demo00Cut1Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct3 demo00Cut1Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_dd8cef41
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 {
     u8 pad[0x30];
     f32 unk30;
@@ -3841,7 +3841,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 typedef struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3859,8 +3859,8 @@ typedef struct {
     u8 pad[0xE8];
     demo00Cut1Task0Thread0Act11CameraWait_Struct2 *unkE8;
 } demo00Cut1Task0Thread0Act11CameraWait_Struct1;
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
-#undef D_801BBBF0
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
+#undef gGameWork
 #undef S
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct2
@@ -3868,14 +3868,14 @@ typedef struct {
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait_e463cc35
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct1 demo00Cut1Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct2 demo00Cut1Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct3 demo00Cut1Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_e463cc35
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 {
     u8 pad[0x30];
     f32 unk30;
@@ -3890,7 +3890,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 typedef struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3908,12 +3908,12 @@ typedef struct {
     u8 pad[0xE8];
     demo00Cut1Task0Thread0Act11CameraWait_Struct2 *unkE8;
 } demo00Cut1Task0Thread0Act11CameraWait_Struct1;
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
-#undef D_801BBBF0
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
+#undef gGameWork
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait_714a3a6a
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait_714a3a6a
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act21Wait_714a3a6a
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_714a3a6a
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_714a3a6a
@@ -3932,7 +3932,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -3946,7 +3946,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 
 /* camera move: eye glides from one point to the next, the look-at point stays where it is */
 #define FUNC_801E8D6C_LERP(t, from, to) ((t) * ((to) - (from)) + (from))
-#define FUNC_801E8D6C_CAM ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FUNC_801E8D6C_CAM ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 s32 demo00Cut2Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
     f64 a;
     u64 t;
@@ -3966,25 +3966,25 @@ s32 demo00Cut2Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
 }
 #undef FUNC_801E8D6C_LERP
 #undef FUNC_801E8D6C_CAM
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait_e463cc35
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_e463cc35
 #undef S
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct3
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait_dd8cef41
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait_dd8cef41
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct1 demo00Cut1Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct2 demo00Cut1Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct3 demo00Cut1Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_dd8cef41
@@ -3992,15 +3992,15 @@ s32 demo00Cut2Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait_dd8cef41
 #undef S
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct3
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act21Wait
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act21Wait
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct1 demo00Cut1Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct2 demo00Cut1Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut1Task0Thread0Act11CameraWait_Struct3 demo00Cut1Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait
@@ -4008,14 +4008,14 @@ s32 demo00Cut2Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act21Wait
 #undef S
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut1Task0Thread0Act11CameraWait_Struct3
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 
 
 extern s32 demoTaskSignalTake(s32);
@@ -4029,12 +4029,12 @@ s32 demo00Cut2Task0Thread0Act22Wait(s32 arg0, s32 arg1) {
     }
     r = demoTimeGetMicros();
     t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 97.91666674613951) / 2;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (t * 15.299999999999983) + (-199.1);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (t * (-10.499999999999996)) + 33.8;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (t * (-15.500000000000002)) + (-1.6);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (t * (-0.6999999999999886)) + (-169.3);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (t * -0.5) + 0.5;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (t * (-0.3000000000000007)) + (-4.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = (t * 15.299999999999983) + (-199.1);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = (t * (-10.499999999999996)) + 33.8;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = (t * (-15.500000000000002)) + (-1.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = (t * (-0.6999999999999886)) + (-169.3);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = (t * -0.5) + 0.5;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = (t * (-0.3000000000000007)) + (-4.6);
     return 0x16;
 }
 
@@ -4045,7 +4045,7 @@ struct demo00Cut2Task0Thread0Act23Wait_Struct2 {
 };
 
 #undef P
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act23Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act23Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act23Wait
@@ -4065,7 +4065,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -4083,7 +4083,7 @@ struct demo00Cut2Task0Thread0Act23Wait_Struct2 {
 };
 
 #define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
-#define P ((struct demo00Cut2Task0Thread0Act23Wait_Struct2 *)D_801BBBF0.unkE8)->unk2C
+#define P ((struct demo00Cut2Task0Thread0Act23Wait_Struct2 *)gGameWork.unkE8)->unk2C
 
 s32 demo00Cut2Task0Thread0Act23Wait(s32 arg0, s32 arg1) {
     f64 t;
@@ -4104,23 +4104,23 @@ s32 demo00Cut2Task0Thread0Act23Wait(s32 arg0, s32 arg1) {
 }
 #undef LERP
 #undef P
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
 #undef demo00Cut2Task0Thread0Act23Wait_Struct2
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 #define demoTimeGetMicros demoTimeGetMicros__demo00Cut2Task0Thread0Act24Wait
 
 extern u64 demoTimeGetMicros(void);
 
-#define DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 #undef DEST
 #undef demoTimeGetMicros
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act24Wait_d83f7ac1
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act24Wait_d83f7ac1
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act24Wait_d83f7ac1
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act24Wait_d83f7ac1
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act24Wait_d83f7ac1
@@ -4139,7 +4139,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -4152,7 +4152,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 
 
 #define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
-#define DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut2Task0Thread0Act24Wait(s32 arg0, s32 arg1) {
     f64 t;
@@ -4171,23 +4171,23 @@ s32 demo00Cut2Task0Thread0Act24Wait(s32 arg0, s32 arg1) {
 }
 #undef LERP
 #undef DEST
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 #define demoTimeGetMicros demoTimeGetMicros__demo00Cut2Task0Thread0Act24Wait
 #undef demoTimeGetMicros
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act25Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act25Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act25Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act25Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act25Wait
 #define demo00Cut3Task0Thread0Act2CameraWait_S1 demo00Cut3Task0Thread0Act2CameraWait_S1__demo00Cut2Task0Thread0Act25Wait
 #define demo00Cut3Task0Thread0Act2CameraWait_S2 demo00Cut3Task0Thread0Act2CameraWait_S2__demo00Cut2Task0Thread0Act25Wait
 #define demo00Cut3Task0Thread0Act2CameraWait_S3 demo00Cut3Task0Thread0Act2CameraWait_S3__demo00Cut2Task0Thread0Act25Wait
-#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&D_801BBBF0)
+#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&gGameWork)
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 {
     u8 pad[0x30];
     f32 unk30;
@@ -4202,7 +4202,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut3Task0Thread0Act2CameraWait_S3 {
     u8 pad[0x30];
     f32 unk30;
@@ -4220,7 +4220,7 @@ struct demo00Cut3Task0Thread0Act2CameraWait_S1 {
     u8 pad[0xE8];
     struct demo00Cut3Task0Thread0Act2CameraWait_S2 *unkE8;
 };
-#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&D_801BBBF0)
+#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&gGameWork)
 
 
 struct demo00Cut2Task0Thread0Act25Wait_S3 {
@@ -4235,7 +4235,7 @@ struct demo00Cut2Task0Thread0Act25Wait_S1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act25Wait_S2 *p;
 };
-#define G ((struct demo00Cut2Task0Thread0Act25Wait_S1 *)&D_801BBBF0)
+#define G ((struct demo00Cut2Task0Thread0Act25Wait_S1 *)&gGameWork)
 
 s32 demo00Cut2Task0Thread0Act25Wait(s32 arg0, s32 arg1) {
     f64 t;
@@ -4253,7 +4253,7 @@ s32 demo00Cut2Task0Thread0Act25Wait(s32 arg0, s32 arg1) {
     return 0x19;
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
@@ -4262,7 +4262,7 @@ s32 demo00Cut2Task0Thread0Act25Wait(s32 arg0, s32 arg1) {
 #undef demo00Cut3Task0Thread0Act2CameraWait_S3
 
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act26Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act26Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act26Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act26Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act26Wait
@@ -4281,7 +4281,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -4304,16 +4304,16 @@ s32 demo00Cut2Task0Thread0Act26Wait(s32 arg0, s32 arg1) {
     }
     r = demoTimeGetMicros();
     t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 105.91666674613951) / 3.0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = LERP(t, -175.3, -174.9);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = LERP(t, 16.2, 17.6);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = LERP(t, -6.6, -6.6);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = LERP(t, -160.5, -159.8);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = LERP(t, 12.5, 15.4);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = LERP(t, -6.0, -6.1);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = LERP(t, -175.3, -174.9);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = LERP(t, 16.2, 17.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = LERP(t, -6.6, -6.6);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = LERP(t, -160.5, -159.8);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = LERP(t, 12.5, 15.4);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = LERP(t, -6.0, -6.1);
     return 0x1A;
 }
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
@@ -4324,10 +4324,10 @@ struct demo00Cut2Task0Thread0Act27Wait_StructB { u8 pad[0x30]; f32 f[6]; };
 struct demo00Cut2Task0Thread0Act27Wait_StructA { u8 pad[0x2C]; struct demo00Cut2Task0Thread0Act27Wait_StructB *p; };
 struct demo00Cut2Task0Thread0Act27Wait_StructG { u8 pad[0xE8]; struct demo00Cut2Task0Thread0Act27Wait_StructA *a; };
 
-#define G ((struct demo00Cut2Task0Thread0Act27Wait_StructG *)&D_801BBBF0)
+#define G ((struct demo00Cut2Task0Thread0Act27Wait_StructG *)&gGameWork)
 
 #undef G
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act27Wait
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act27Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act27Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act27Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut2Task0Thread0Act27Wait
@@ -4348,13 +4348,13 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 
 
 struct demo00Cut2Task0Thread0Act27Wait_StructB { u8 pad[0x30]; f32 f[6]; };
 struct demo00Cut2Task0Thread0Act27Wait_StructA { u8 pad[0x2C]; struct demo00Cut2Task0Thread0Act27Wait_StructB *p; };
 struct demo00Cut2Task0Thread0Act27Wait_StructG { u8 pad[0xE8]; struct demo00Cut2Task0Thread0Act27Wait_StructA *a; };
-#define G ((struct demo00Cut2Task0Thread0Act27Wait_StructG *)&D_801BBBF0)
+#define G ((struct demo00Cut2Task0Thread0Act27Wait_StructG *)&gGameWork)
 #define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
 
 s32 demo00Cut2Task0Thread0Act27Wait(s32 arg0, s32 arg1) {
@@ -4376,14 +4376,14 @@ s32 demo00Cut2Task0Thread0Act27Wait(s32 arg0, s32 arg1) {
 }
 #undef G
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
 #undef demo00Cut2Task0Thread0Act27Wait_StructA
 #undef demo00Cut2Task0Thread0Act27Wait_StructB
 #undef demo00Cut2Task0Thread0Act27Wait_StructG
-#define G ((struct demo00Cut2Task0Thread0Act27Wait_StructG *)&D_801BBBF0)
+#define G ((struct demo00Cut2Task0Thread0Act27Wait_StructG *)&gGameWork)
 
 
 s32 demo00Cut2Task0Thread0Act28CameraWait(s32 arg0, s32 arg1) {
@@ -4397,7 +4397,7 @@ s32 demo00Cut2Task0Thread0Act28CameraWait(s32 arg0, s32 arg1) {
 }
 
 
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 
 #undef P
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act29Wait
@@ -4420,7 +4420,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     f32 unk44;
 };
 
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 
 #undef P
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
@@ -4448,11 +4448,11 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     f32 unk44;
 };
 
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 
 #undef P
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
-#define D_801BBBF0 D_801BBBF0__demo00Cut2Task0Thread0Act29Wait_7a04d41d
+#define gGameWork gGameWork__demo00Cut2Task0Thread0Act29Wait_7a04d41d
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act29Wait_7a04d41d
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut2Task0Thread0Act29Wait_7a04d41d
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut2Task0Thread0Act29Wait_7a04d41d
@@ -4471,7 +4471,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -4483,7 +4483,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 };
 
 
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 #define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
 
 s32 demo00Cut2Task0Thread0Act29Wait(s32 arg0, s32 arg1) {
@@ -4505,12 +4505,12 @@ s32 demo00Cut2Task0Thread0Act29Wait(s32 arg0, s32 arg1) {
 }
 #undef P
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act29Wait_4d00668a
 #undef P
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
@@ -4518,7 +4518,7 @@ s32 demo00Cut2Task0Thread0Act29Wait(s32 arg0, s32 arg1) {
 #undef demo00Cut3Task4Thread0Act18Wait_S1
 #undef demo00Cut3Task4Thread0Act18Wait_S2
 #undef demo00Cut3Task4Thread0Act18Wait_S3
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut2Task0Thread0Act29Wait
 #define demo00Cut3Task4Thread0Act18Wait_S0 demo00Cut3Task4Thread0Act18Wait_S0__demo00Cut2Task0Thread0Act29Wait
 #define demo00Cut3Task4Thread0Act18Wait_S1 demo00Cut3Task4Thread0Act18Wait_S1__demo00Cut2Task0Thread0Act29Wait
@@ -4530,7 +4530,7 @@ s32 demo00Cut2Task0Thread0Act29Wait(s32 arg0, s32 arg1) {
 #undef demo00Cut3Task4Thread0Act18Wait_S1
 #undef demo00Cut3Task4Thread0Act18Wait_S2
 #undef demo00Cut3Task4Thread0Act18Wait_S3
-#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define P (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 
 
 s32 demo00Cut2Task0Thread0Act30CameraWait(s32 arg0, s32 arg1) {
@@ -4553,13 +4553,13 @@ s32 demo00Cut2Task0Thread0Act31Wait(s32 arg0, s32 arg1) {
     }
     t = demoTimeGetMicros();
     k = (f64)(f32)(func_80034C24(t) / 1000000.0 - 121.21666674613951) / 3.0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = k * -11.0 + (-182.3);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = k * -11.0 + (-182.3);
     fa0 = k * (-0.5999999999999996) + 14.5;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = fa0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = k * (-3.6999999999999993) + -11.5;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = k * 0.30000000000001137 + (-154.3);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = fa0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = k * (-0.7999999999999998) + -4.0;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = fa0;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = k * (-3.6999999999999993) + -11.5;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = k * 0.30000000000001137 + (-154.3);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = fa0;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = k * (-0.7999999999999998) + -4.0;
     return 0x1F;
 }
 
@@ -4820,7 +4820,7 @@ s32 demo00Cut2Task2Thread0Act0(s32 arg0, s32 arg1) {
 }
 
 #define dobjCreate dobjCreate__demo00Cut2Task2Thread0Act1
-#define func_8012C89C func_8012C89C__demo00Cut2Task2Thread0Act1
+#define objSetDobjKindModel objSetDobjKindModel__demo00Cut2Task2Thread0Act1
 #define func_8038D854 func_8038D854__demo00Cut2Task2Thread0Act1
 
 struct demo00Cut2Task2Thread0Act1_StructR {
@@ -4848,13 +4848,13 @@ struct demo00Cut2Task2Thread0Act1_StructP {
 };
 
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern struct demo00Cut2Task2Thread0Act1_StructP *func_8038D854;
 
 s32 demo00Cut2Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x260, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x260, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -4866,7 +4866,7 @@ s32 demo00Cut2Task2Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 #undef dobjCreate
-#undef func_8012C89C
+#undef objSetDobjKindModel
 #undef func_8038D854
 
 
@@ -4934,7 +4934,7 @@ s32 demo00Cut2Task3Thread0Act1(s32 arg0, s32 arg1) {
     }
     gobjCollectDobjs(D_8038D8CC);
     for (i = 0; i != 5; i++) {
-        func_8012C89C(D_8038D8CC, i, 0xA6, 0);
+        objSetDobjKindModel(D_8038D8CC, i, 0xA6, 0);
     }
     x = 374.0f;
     for (arg1 = 0; arg1 < 5; arg1++) {
@@ -7416,7 +7416,7 @@ s32 demo00Cut2Task7Thread0Act1(s32 arg0, s32 arg1) {
     if (D_801FD45C >= 5) {
         sp20 = 0;
         sp24 = D_801FD458 % 23;
-        if (func_801302CC() != 0) {
+        if (gfxIsHiResVariant1() != 0) {
             sp20 = -0x14;
         }
         demoCopyBytes(D_801FD460, D_801FB6E0, sp24 + 1);
@@ -7439,8 +7439,8 @@ extern u8 D_801FBC40[];
 extern u8 D_801FBC44[];
 
 s32 demo00Cut2Task7Thread0Act2(s32 arg0, s32 arg1) {
-    func_8001B204(0, 0, 0, D_801FBC40);
-    func_8001B204(1, 0, 0, D_801FBC44);
+    msgPrintf(0, 0, 0, D_801FBC40);
+    msgPrintf(1, 0, 0, D_801FBC44);
     return 3;
 }
 
@@ -7931,7 +7931,7 @@ s32 demo00Cut2Task8Thread0Act31Hold(s32 arg0, s32 arg1) {
 
 
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act0CameraWait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act0CameraWait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act0CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act0CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act0CameraWait
@@ -7950,7 +7950,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -7973,12 +7973,12 @@ s32 demo00Cut3Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
     }
     if (demoTimeElapsed(0x2F4D60) != 0) {
         t = (f64)(f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 3.1) / (6.1 - 3.1);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = LERP(t, 19.7, 16.1);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = LERP(t, 4.2, 5.0);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = LERP(t, 8.2, -6.5);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = LERP(t, -3.4, -3.4);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = LERP(t, 14.4, 14.4);
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = LERP(t, 1.9, 1.9);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = LERP(t, 19.7, 16.1);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = LERP(t, 4.2, 5.0);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = LERP(t, 8.2, -6.5);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = LERP(t, -3.4, -3.4);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = LERP(t, 14.4, 14.4);
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = LERP(t, 1.9, 1.9);
         return 0;
     }
     if (demoTimeElapsed(0x2DC6C0) != 0) {
@@ -7991,7 +7991,7 @@ s32 demo00Cut3Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
     return 0;
 }
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
@@ -8007,12 +8007,12 @@ s32 demo00Cut3Task0Thread0Act1Wait(s32 arg0, s32 arg1) {
     }
     r = demoTimeGetMicros();
     t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 6.1) / 3.0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (f32)(t * 3.5999999999999996 + 7.0);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (f32)(t * 11.599999999999994 + 37.7);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (f32)(t * (-0.7000000000000001) + (-0.9));
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (f32)(t * (-1.7000000000000002) + (-4.3));
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (f32)(t * 0.9000000000000004 + 14.9);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (f32)(t * 0.6000000000000001 + 2.0);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = (f32)(t * 3.5999999999999996 + 7.0);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = (f32)(t * 11.599999999999994 + 37.7);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = (f32)(t * (-0.7000000000000001) + (-0.9));
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = (f32)(t * (-1.7000000000000002) + (-4.3));
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = (f32)(t * 0.9000000000000004 + 14.9);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = (f32)(t * 0.6000000000000001 + 2.0);
     return 1;
 }
 
@@ -8034,7 +8034,7 @@ struct demo00Cut3Task0Thread0Act2CameraWait_S1 {
     u8 pad[0xE8];
     struct demo00Cut3Task0Thread0Act2CameraWait_S2 *unkE8;
 };
-#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&D_801BBBF0)
+#define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&gGameWork)
 
 s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
     f64 a;
@@ -8132,7 +8132,7 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
 }
 
 #undef P
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act3CameraWait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act3CameraWait
 #define D_801DAB14 D_801DAB14__demo00Cut3Task0Thread0Act3CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act3CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act3CameraWait
@@ -8161,7 +8161,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut2Task4Thread0Act3Wait_Struct3 {
     u8 pad0[4];
     f32 unk4;
@@ -8192,7 +8192,7 @@ struct demo00Cut3Task4Thread0Act18Wait_S0 { u8 pad[8]; struct demo00Cut3Task4Thr
 
 
 struct demo00Cut3Task0Thread0Act3CameraWait_Struct { u8 pad[0x30]; f32 f[6]; };
-#define Q ((struct demo00Cut3Task0Thread0Act3CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define Q ((struct demo00Cut3Task0Thread0Act3CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut3Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
     f64 t;
@@ -8237,7 +8237,7 @@ s32 demo00Cut3Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
 }
 #undef P
 #undef Q
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801DAB14
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
@@ -8262,17 +8262,17 @@ s32 demo00Cut3Task0Thread0Act4Wait(s32 arg0, s32 arg1) {
     r = demoTimeGetMicros();
     one = 1.0;
     t = (f64)(f32)(func_80034C24(r) / 1000000.0 - 16.099999999999998) / one;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = t * (-18.900000000000002) + 25.6;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = t * (-3.2) + 7.5;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = t * -2.0 + -5.5;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = t * (-0.3999999999999986) + -20.0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = t * (-1.8999999999999995) + 8.6;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = t * (-1.7000000000000002) + 2.1;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = t * (-18.900000000000002) + 25.6;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = t * (-3.2) + 7.5;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = t * -2.0 + -5.5;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = t * (-0.3999999999999986) + -20.0;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = t * (-1.8999999999999995) + 8.6;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = t * (-1.7000000000000002) + 2.1;
     return 4;
 }
 
 
-#define DEST1994 ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define DEST1994 ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut3Task0Thread0Act5Wait(s32 arg0, s32 arg1) {
     f64 temp_fa0;
@@ -8293,7 +8293,7 @@ s32 demo00Cut3Task0Thread0Act5Wait(s32 arg0, s32 arg1) {
 }
 
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act6Wait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act6Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act6Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act6Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act6Wait
@@ -8312,7 +8312,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -8332,15 +8332,15 @@ s32 demo00Cut3Task0Thread0Act6Wait(s32 arg0, s32 arg1) {
     }
     r = demoTimeGetMicros();
     t = (f64) (f32) ((func_80034C24(r) / 1000000.0) - 20.099999999999998) / 3.0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (t * (-10.7)) + 14.9;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (t * 8.7) + 3.0f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (t * (-6.199999999999999)) + (-4.9);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (t * (-0.09999999999999964)) + (-12.9);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (t * (5.7 - 4.7)) + 4.7;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (t * (-0.6)) + 1.5;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = (t * (-10.7)) + 14.9;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = (t * 8.7) + 3.0f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = (t * (-6.199999999999999)) + (-4.9);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = (t * (-0.09999999999999964)) + (-12.9);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = (t * (5.7 - 4.7)) + 4.7;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = (t * (-0.6)) + 1.5;
     return 6;
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
@@ -8359,12 +8359,12 @@ s32 demo00Cut3Task0Thread0Act7CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x01681B7F) != 0) {
         r = demoTimeGetMicros();
         t = (f32)(func_80034C24(r) / 1000000.0 - 23.599999999999998) / 1.5;
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = t * (-3.200000000000001) + 11.4;
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = t * 2.200000000000003 + 32.3;
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = t * (-13.4) + 7.0;
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = t * 0.7999999999999998 + 1.6;
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = t * -0.5 + 13.2;
-        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = t * 0.10000000000000009 + -1.5;
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = t * (-3.200000000000001) + 11.4;
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = t * 2.200000000000003 + 32.3;
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = t * (-13.4) + 7.0;
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = t * 0.7999999999999998 + 1.6;
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = t * -0.5 + 13.2;
+        ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = t * 0.10000000000000009 + -1.5;
         return 7;
     }
     demoCamSetEye((-26.7999992f), 5.0f, -6.2f);
@@ -8392,7 +8392,7 @@ struct demo00Cut3Task0Thread0Act8CameraWait_Struct1 {
 };
 
 s32 demo00Cut3Task0Thread0Act8CameraWait(s32 arg0, s32 arg1) {
-    u32 base = (u32)&D_801BBBF0;
+    u32 base = (u32)&gGameWork;
     struct demo00Cut3Task0Thread0Act8CameraWait_Struct1 *p;
 
     if (demoTimeElapsed(0x01BC07DF) != 0) {
@@ -8417,12 +8417,12 @@ s32 demo00Cut3Task0Thread0Act9CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-7.19999981f), 25.7999992f, 1.0f);
         return 0xA;
     }
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 += 0.216666669f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 += 0.288333327f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 += 0.333333343f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C += (-0.0149999997f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 += 0.24666667f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 += 0.00499999989f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 += 0.216666669f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 += 0.288333327f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 += 0.333333343f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C += (-0.0149999997f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 += 0.24666667f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 += 0.00499999989f;
     return 9;
 }
 
@@ -8434,17 +8434,17 @@ s32 demo00Cut3Task0Thread0Act10CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88(42.5f, (-4.19999981f), -24.3f);
         return 0xB;
     }
-    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
     p->unk30 = p->unk30;
-    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
     p->unk34 = p->unk34 + 1.11333334f;
-    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
     p->unk38 = p->unk38 + (-0.0766666681f);
-    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
     p->unk3C = p->unk3C + (-0.26222223f);
-    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
     p->unk40 = p->unk40 + 0.0855555534f;
-    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;
+    p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C;
     p->unk44 = p->unk44 + 0.115555555f;
     return 0xA;
 }
@@ -8498,17 +8498,17 @@ s32 demo00Cut3Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
     }
     {
         struct demo00Cut3Task0Thread0Act11CameraWait_Cam *c;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[0] += 0.0512499996f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[1] += 1.68208337f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[2] += 0.0212500002f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[3] += 0.00208333344f;
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[4] += (-0.00249999994f);
-        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)D_801BBBF0.unkE8->unk2C;
+        c = (struct demo00Cut3Task0Thread0Act11CameraWait_Cam *)gGameWork.unkE8->unk2C;
         c->f[5] += (-0.000833333354f);
     }
     return 0xB;
@@ -8682,12 +8682,12 @@ s32 demo00Cut3Task0Thread0Act14CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88(-3.0f, 8.60000038f, 2.1f);
         return 0xF;
     }
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 += 0.00307692308f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 += (-0.00256410264f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 += 0.0220512822f;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C += (-0.000512820494f);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 += 0.00307692308f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 += (-0.00256410264f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 += 0.0220512822f;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C += (-0.000512820494f);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44;
     return 0xE;
 }
 
@@ -8698,9 +8698,9 @@ s32 demo00Cut3Task0Thread0Act15CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-9.10000038f), 9.60000038f, 7.6f);
         return 0x10;
     }
-    D_801BBBF0.unkE8->unk2C->unk30 = D_801BBBF0.unkE8->unk2C->unk30 + (-0.0740740746f);
-    D_801BBBF0.unkE8->unk2C->unk34 = D_801BBBF0.unkE8->unk2C->unk34 + 0.0296296291f;
-    D_801BBBF0.unkE8->unk2C->unk38 = D_801BBBF0.unkE8->unk2C->unk38 + 0.0496296287f;
+    gGameWork.unkE8->unk2C->unk30 = gGameWork.unkE8->unk2C->unk30 + (-0.0740740746f);
+    gGameWork.unkE8->unk2C->unk34 = gGameWork.unkE8->unk2C->unk34 + 0.0296296291f;
+    gGameWork.unkE8->unk2C->unk38 = gGameWork.unkE8->unk2C->unk38 + 0.0496296287f;
     return 0xF;
 }
 
@@ -8708,7 +8708,7 @@ s32 demo00Cut3Task0Thread0Act15CameraWait(s32 arg0, s32 arg1) {
 struct demo00Cut3Task0Thread0Act16CameraWait_Struct2 { u8 pad[0x2C]; struct demo00Cut3Task0Thread0Act16CameraWait_Struct3 *unk2C; };
 struct demo00Cut3Task0Thread0Act16CameraWait_Struct3 { u8 pad[0x30]; f32 f[6]; };
 struct demo00Cut3Task0Thread0Act16CameraWait_Struct1 { u8 pad[0xE8]; struct demo00Cut3Task0Thread0Act16CameraWait_Struct2 *unkE8; };
-#define Q ((struct demo00Cut3Task0Thread0Act16CameraWait_Struct1 *)&D_801BBBF0)
+#define Q ((struct demo00Cut3Task0Thread0Act16CameraWait_Struct1 *)&gGameWork)
 
 s32 demo00Cut3Task0Thread0Act16CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0422738A) != 0) {
@@ -8734,7 +8734,7 @@ s32 demo00Cut3Task0Thread0Act17CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88(21.5f, (-16.8999996f), -16.8f);
         return 0x12;
     }
-    p = &D_801BBBF0;
+    p = &gGameWork;
     p->unkE8->unk2C->unk30 = p->unkE8->unk2C->unk30 + (-0.0457142889f);
     p->unkE8->unk2C->unk34 = p->unkE8->unk2C->unk34 + (-0.337142855f);
     p->unkE8->unk2C->unk38 = p->unkE8->unk2C->unk38 + 0.0257142857f;
@@ -8742,7 +8742,7 @@ s32 demo00Cut3Task0Thread0Act17CameraWait(s32 arg0, s32 arg1) {
 }
 
 
-#define PP(o) (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define PP(o) (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 
 s32 demo00Cut3Task0Thread0Act18CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x452C555)) {
@@ -8773,14 +8773,14 @@ s32 demo00Cut3Task0Thread0Act19Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x049F1095) != 0) {
         return 0x14;
     }
-    D_801BBBF0.unkE8->unk2C->unk30 += 0.148888886f;
-    D_801BBBF0.unkE8->unk2C->unk34 += (-8.66111088f);
-    D_801BBBF0.unkE8->unk2C->unk38 += (-0.134444445f);
+    gGameWork.unkE8->unk2C->unk30 += 0.148888886f;
+    gGameWork.unkE8->unk2C->unk34 += (-8.66111088f);
+    gGameWork.unkE8->unk2C->unk38 += (-0.134444445f);
     return 0x13;
 }
 
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act20Wait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act20Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act20Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act20Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act20Wait
@@ -8799,7 +8799,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -8823,32 +8823,32 @@ s32 demo00Cut3Task0Thread0Act20Wait(s32 arg0, s32 arg1) {
     }
     temp_ret = demoTimeGetMicros();
     t = (f64) (f32) ((func_80034C24(temp_ret) / 1000000.0) - 77.53333327770233) / 4.599999904632568;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (f32) LERP(-31.0, -51.2, t);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (f32) LERP(19.1, 17.9, t);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk30 = (f32) LERP(-31.0, -51.2, t);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk34 = (f32) LERP(19.1, 17.9, t);
     temp_fa0 = (f32) LERP(15.3, 14.0, t);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = temp_fa0;
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (f32) LERP(-14.9, -14.9, t);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (f32) LERP(19.0, 17.6, t);
-    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = temp_fa0;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk38 = temp_fa0;
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk3C = (f32) LERP(-14.9, -14.9, t);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk40 = (f32) LERP(19.0, 17.6, t);
+    ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)->unk44 = temp_fa0;
     return 0x14;
 }
 #undef LERP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
 
 
-#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 #undef FP
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act21Wait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act21Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act21Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut3Task0Thread0Act21Wait
-#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct3 {
     u8 pad[0x30];
     f32 unk30;
@@ -8863,7 +8863,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -8874,7 +8874,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     f32 unk44;
 };
 
-#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut3Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
     f64 t;
@@ -8894,14 +8894,14 @@ s32 demo00Cut3Task0Thread0Act21Wait(s32 arg0, s32 arg1) {
     return 0x15;
 }
 #undef FP
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FP ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act22CameraWait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act22CameraWait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act22CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act22CameraWait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act22CameraWait
@@ -8920,7 +8920,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -8932,7 +8932,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 };
 
 
-#define FUNC_801F35A8_DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *) D_801BBBF0.unkE8->unk2C)
+#define FUNC_801F35A8_DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *) gGameWork.unkE8->unk2C)
 
 s32 demo00Cut3Task0Thread0Act22CameraWait(s32 arg0, s32 arg1) {
     f32 t;
@@ -8962,14 +8962,14 @@ s32 demo00Cut3Task0Thread0Act22CameraWait(s32 arg0, s32 arg1) {
     return 0x16;
 }
 #undef FUNC_801F35A8_DEST
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
 
 
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act23Wait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act23Wait
@@ -8988,7 +8988,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -8999,12 +8999,12 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     f32 unk44;
 };
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act23Wait_10eaf67e
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act23Wait_10eaf67e
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act23Wait_10eaf67e
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act23Wait_10eaf67e
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act23Wait_10eaf67e
@@ -9023,7 +9023,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
     f32 unk30;
@@ -9035,7 +9035,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 };
 
 #define FUNC_801F38C4_LERP(from, to, t) ((t) * ((to) - (from)) + (from))
-#define FUNC_801F38C4_DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define FUNC_801F38C4_DEST ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut3Task0Thread0Act23Wait(s32 arg0, s32 arg1) {
     f64 t;
@@ -9054,17 +9054,17 @@ s32 demo00Cut3Task0Thread0Act23Wait(s32 arg0, s32 arg1) {
 }
 #undef FUNC_801F38C4_LERP
 #undef FUNC_801F38C4_DEST
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct3
-#define D_801BBBF0 D_801BBBF0__demo00Cut3Task0Thread0Act23Wait
+#define gGameWork gGameWork__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut0Task0Thread0Act1CameraWait_Struct demo00Cut0Task0Thread0Act1CameraWait_Struct__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct1 demo00Cut2Task0Thread0Act11CameraWait_Struct1__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct2 demo00Cut2Task0Thread0Act11CameraWait_Struct2__demo00Cut3Task0Thread0Act23Wait
 #define demo00Cut2Task0Thread0Act11CameraWait_Struct3 demo00Cut2Task0Thread0Act11CameraWait_Struct3__demo00Cut3Task0Thread0Act23Wait
-#undef D_801BBBF0
+#undef gGameWork
 #undef demo00Cut0Task0Thread0Act1CameraWait_Struct
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct1
 #undef demo00Cut2Task0Thread0Act11CameraWait_Struct2
@@ -9475,16 +9475,16 @@ s32 demo00Cut3Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_8038D88C);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x263, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x264, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x266, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x267, 0);
-    func_8012C89C(D_8038D8CC, 4, 0x268, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x269, 0);
-    func_8012C89C(D_8038D8CC, 6, 0x84, 0);
-    func_8012C89C(D_8038D8CC, 7, 0x84, 2);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x264, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x266, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x267, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x268, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x269, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x84, 0);
+    objSetDobjKindModel(D_8038D8CC, 7, 0x84, 2);
     for (i = 0; i != 12; i++) {
-        func_8012C89C(D_8038D8CC, i + 8, 0x265, 0);
+        objSetDobjKindModel(D_8038D8CC, i + 8, 0x265, 0);
     }
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;

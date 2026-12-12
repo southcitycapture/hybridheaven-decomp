@@ -26,7 +26,7 @@ typedef struct hudHpPopupDigit_StructDesc {
 } hudHpPopupDigit_StructDesc;
 extern hudHpPopupDigit_StructData *D_80172570;
 extern hudHpPopupDigit_StructDesc gSpriteDobjDesc;
-extern s32 func_80146088(void *, hudHpPopupDigit_StructDesc *, s8 *);
+extern s32 dobjCreateCount(void *, hudHpPopupDigit_StructDesc *, s8 *);
 
 s32 hudHpPopupDigit(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     void *arg0;
@@ -78,5 +78,5 @@ s32 hudHpPopupDigit(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     sp24.unk2E = arg1 * 12;
     sp24.unk2C = 0;
     gSpriteDobjDesc.unkC = &sp24;
-    return func_80146088(arg0, &gSpriteDobjDesc, arg5);
+    return dobjCreateCount(arg0, &gSpriteDobjDesc, arg5);
 }

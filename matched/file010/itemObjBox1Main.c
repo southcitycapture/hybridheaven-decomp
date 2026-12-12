@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_8021793C[])();
 extern void sndPlay();
-extern s32 func_8012C97C(s32, s32);
+extern s32 kindGetAddr(s32, s32);
 
 
 extern f64 D_80219648;
@@ -45,7 +45,7 @@ void itemObjBox1Main(struct itemObjBox1Main_Struct *arg0, struct itemObjBox1Main
     m->unk8 = fv;
     if ((arg0->unk94 + 8.0f) <= fv) {
       arg0->unk9E = 2;
-      arg0->unk74 = func_8012C97C(0xCD, 6);
+      arg0->unk74 = kindGetAddr(0xCD, 6);
       *arg0->unkA4 |= 8;
       *arg0->unkA4 &= 0xFFFB;
     }
@@ -60,7 +60,7 @@ void itemObjBox1Main(struct itemObjBox1Main_Struct *arg0, struct itemObjBox1Main
     if (fv <= arg0->unk94) {
       arg1->unk4->unk30->unk8 = arg0->unk94;
       arg0->unk9E = 0;
-      arg0->unk74 = func_8012C97C(0xCD, 5);
+      arg0->unk74 = kindGetAddr(0xCD, 5);
       *arg0->unkA4 &= 0xFFF3;
     }
     break;

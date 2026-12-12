@@ -1,6 +1,6 @@
 /* starting point: obj094Init (file016), whose assembly is 96% the same as this function's */
 #include "context.h"
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
 struct obj096Init_Obj {
@@ -53,12 +53,12 @@ struct obj096Init_Ent {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *arg0, s32 arg1);
+extern void objSetDobjFromPlacement(void *arg0, s32 arg1);
 extern void dobjSetPriority(void *arg0, u32 arg1);
-extern s32 func_8000C3B0(void *arg0);
-extern void func_8012C89C(void *arg0, s32 arg1, u32 arg2, s32 arg3);
+extern s32 dobjFlagsToDisplayList(void *arg0);
+extern void objSetDobjKindModel(void *arg0, s32 arg1, u32 arg2, s32 arg3);
 extern s32 resSegToAddr(u16 arg0, s32 arg1);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern void obj096Main();
 extern void obj096ResetState();
 
@@ -67,19 +67,19 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
     s32 var_v0;
     s8 var_s0;
 
-    if (*(s32 *)((u8 *)&D_801BBBF0 + 0xE0) != 0) {
+    if (*(s32 *)((u8 *)&gGameWork + 0xE0) != 0) {
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            dobjCreate(arg0, D_80164F40);
+            dobjCreate(arg0, gSdataModelDobjDesc);
         }
         gobjCollectDobjs(arg0);
         arg0->unk2C = arg0->unk2C | 0xC20;
-        func_8012636C(arg0, 0);
+        objSetDobjFromPlacement(arg0, 0);
         arg1[1]->unk30->unk4 = (f32) ((f64) arg1[0]->unk30->unk4 + 60.0);
         arg1[1]->unk30->unk8 = arg1[0]->unk30->unk8;
         arg1[1]->unk30->unkC = (f32) ((f64) arg1[0]->unk30->unkC + 30.0);
         arg1[1]->unk30->unk12 = arg1[0]->unk30->unk12;
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            func_8012C89C(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
+            objSetDobjKindModel(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
         }
         temp_v0 = (struct obj096Init_Ent *) gKindTable[arg0->unk36];
         arg0->unk74 = resSegToAddr(*temp_v0->unk0, temp_v0->unk4->unk8);
@@ -88,12 +88,12 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
         }
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
             arg1[var_s0]->unk30->unk24 = 0x13;
-            var_v0 = func_8000C3B0(arg1[0]);
+            var_v0 = dobjFlagsToDisplayList(arg1[0]);
             arg1[var_s0]->unk30->unk30 = var_v0;
-            arg1[var_s0]->unk30->unk4C = *((u8 *)&D_801BBBF0 + 0xF32);
-            arg1[var_s0]->unk30->unk4D = *((u8 *)&D_801BBBF0 + 0xF33);
-            arg1[var_s0]->unk30->unk4E = *((u8 *)&D_801BBBF0 + 0xF34);
-            arg1[var_s0]->unk30->unk4F = *((u8 *)&D_801BBBF0 + 0xF35);
+            arg1[var_s0]->unk30->unk4C = *((u8 *)&gGameWork + 0xF32);
+            arg1[var_s0]->unk30->unk4D = *((u8 *)&gGameWork + 0xF33);
+            arg1[var_s0]->unk30->unk4E = *((u8 *)&gGameWork + 0xF34);
+            arg1[var_s0]->unk30->unk4F = *((u8 *)&gGameWork + 0xF35);
         }
         D_8024F518 = 0;
         obj096ResetState();

@@ -34,7 +34,7 @@ typedef struct obj165CamLine6DC_Obj {
 } obj165CamLine6DC_Obj;
 
 void obj165SpriteLoopSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-extern s32 func_80130264(void);
+extern s32 gfxIsHiRes(void);
 extern void humanoidSetHandModels(s32, void *, s32);
 extern void obj165CamLine72A();
 extern u8 D_80246888[];
@@ -53,23 +53,23 @@ extern f32 D_802486B0;
 extern f32 D_802486B4;
 extern f32 D_802486B8;
 
-#define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+#define F(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 
 void obj165CamLine6DC(obj165CamLine6DC_Obj *arg0, obj165CamLine6DC_Args *arg1) {
     s32 cnt;
     f64 d;
-    extern s32 func_800178E8();
+    extern s32 msgIsDone();
 
     cnt = arg0->unk3C;
     arg0->unk3C++;
     if (arg0->unk3C > 0x1000) {
         arg0->unk3C -= 0x100;
     }
-    if (func_80151790(D_80248800) == 0) {
+    if (motionModelIsBusy(D_80248800) == 0) {
         arg0->unk90 = 1;
-        func_8015115C(D_80248800, D_80246888);
+        motionModelPlay(D_80248800, D_80246888);
     }
-    func_8011AAF4(D_80247EB0, 0x6DC, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247EB0, 0x6DC, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     if (cnt < 0x1E) {
         F(0x1E8) = F(0x1E8) + (-0.2133333333333333);
         F(0x1EC) = (f64) F(0x1EC);
@@ -84,16 +84,16 @@ void obj165CamLine6DC(obj165CamLine6DC_Obj *arg0, obj165CamLine6DC_Args *arg1) {
         d = (-0.05);
     }
     F(0x1EC) = F(0x1EC) + d;
-    if (func_800178E8(cnt) != 0 && arg0->unk90 != 0) {
+    if (msgIsDone(cnt) != 0 && arg0->unk90 != 0) {
         F(0x1E8) = 4.0f;
         F(0x1EC) = (-6.5999999f);
         F(0x1F0) = (-61.4000015f);
         F(0x1F4) = (-1.60000002f);
         F(0x1F8) = 23.7999992f;
         F(0x1FC) = 48.2000008f;
-        func_801512CC(D_80248804, -5.0f, 0.0f, 53.0f);
-        func_8015115C(D_80248804, D_802468C4);
-        if (func_80130264() == 0) {
+        motionModelSetPos(D_80248804, -5.0f, 0.0f, 53.0f);
+        motionModelPlay(D_80248804, D_802468C4);
+        if (gfxIsHiRes() == 0) {
             obj165SpriteLoopSpawn(3.0f, 19.0f, 85.0f, 0.4f);
             obj165SpriteLoopSpawn(-18.0f, 21.0f, 86.0f, 0.4f);
             obj165SpriteLoopSpawn(1.0f, 31.0f, 88.0f, 0.4f);

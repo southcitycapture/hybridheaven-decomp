@@ -48,13 +48,13 @@ typedef struct baseInitFromStart_Struct2 {
     u8 unk4300;
 } baseInitFromStart_Struct2;
 
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 #define H (*(baseInitFromStart_Struct2 *)&D_800892B0)
 
 struct baseInitFromSelect_Struct;
 struct baseWaitFadeIn_Struct;
 extern struct baseInitFromSelect_Struct D_800892B0;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 extern s32 D_8008D5D4;
 extern u8 D_8038F800[];
 extern u8 func_801BF1A0[];
@@ -64,13 +64,13 @@ extern s32 gobjCreate(void *);
 extern void resClearTable(void);
 extern s32 resAllocTop(s32);
 extern void heapInit(void *, s32);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 gBaseLoadStageDesc[];
 extern s32 mainHasExpansionPak();
 extern void joyResetRepeatAll();
 extern void heapMemClear(void *, s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_8012FFCC(s32);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
+extern void doorSetCodeKeyLevel(s32);
 extern void flagAClearAll();
 extern void flagBClearAll();
 extern void evtFlagClearAll();
@@ -80,13 +80,13 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unk20 = 0;
     heapMemClear(&G, 0x1158);
     if (H.unk1C4 == 0) {
-        func_8012FE50(0x24, 0x76, 1, 1, 0);
+        roomRequestChange(0x24, 0x76, 1, 1, 0);
     } else if (H.unk4300 != 0) {
-        func_8012FE50(7, 0x104, 0, 0, 0);
+        roomRequestChange(7, 0x104, 0, 0, 0);
     } else if (mainHasExpansionPak() != 0) {
-        func_8012FE50(0x21, 0x77, 1, 1, 0);
+        roomRequestChange(0x21, 0x77, 1, 1, 0);
     } else {
-        func_8012FE50(0x11, 0x73, 1, 0, 0);
+        roomRequestChange(0x11, 0x73, 1, 0, 0);
     }
     H.unk429C = 0;
     H.unk42A0 = 0;
@@ -95,7 +95,7 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unk166 = 0;
     G.unk17E = 0;
     G.unk3A2 = 0;
-    func_80020744(1);
+    sndPlay2(1);
     H.unkA6 = 0;
     joyResetRepeatAll();
     G.unk2 = 1;
@@ -123,7 +123,7 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     fileLoadAtHeapTop(0x37);
     itemObjClearSaved();
     G.unkEF2 = 0;
-    func_8012FFCC(0);
+    doorSetCodeKeyLevel(0);
     G.unk17A = 0;
     D_8008D5D4 = gobjCreate(gBaseLoadStageDesc);
 }
@@ -178,37 +178,37 @@ extern void levelSelectProc(void);
 void baseSelectSetup(s32 arg0, s32 arg1) {
     s8 var_v0;
 
-    D_801BBBF0.unk17E = 2;
+    gGameWork.unk17E = 2;
     for (var_v0 = 0; var_v0 < 0x10; var_v0++) {
-        *(s32 *)((u8 *)&D_801BBBF0 + 0x258 + var_v0 * 4) = 0;
+        *(s32 *)((u8 *)&gGameWork + 0x258 + var_v0 * 4) = 0;
     }
-    *(s16 *)((u8 *)&D_801BBBF0 + 0x6) = 0;
-    *(s8 *)((u8 *)&D_801BBBF0 + 0x2AD) = 1;
-    *(s8 *)((u8 *)&D_801BBBF0 + 0x2AE) = -1;
-    *(s16 *)((u8 *)&D_801BBBF0 + 0x36) = 0;
+    *(s16 *)((u8 *)&gGameWork + 0x6) = 0;
+    *(s8 *)((u8 *)&gGameWork + 0x2AD) = 1;
+    *(s8 *)((u8 *)&gGameWork + 0x2AE) = -1;
+    *(s16 *)((u8 *)&gGameWork + 0x36) = 0;
     gobjCreateChild(arg0, gCamChangeDesc);
     gobjCreateChild(arg0, D_80044434);
     gobjCreateChild(arg0, D_800447F0);
     gobjCreateChild(arg0, D_80044220);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
-    func_80020744(1);
+    sndPlay2(1);
     gobjSetMidProc(arg0, levelSelectProc);
 }
 
-#define D_80089354 D_80089354__func_80123934
-#define gOverlayLoadPtr gOverlayLoadPtr__func_80123934
-#define gBaseInitStageDesc gBaseInitStageDesc__func_80123934
-#define D_801BBBF0 D_801BBBF0__func_80123934
-#define resFreeTop resFreeTop__func_80123934
-#define fadeEndHoldNow fadeEndHoldNow__func_80123934
-#define osWritebackDCache osWritebackDCache__func_80123934
-#define osInvalICache osInvalICache__func_80123934
-#define osInvalDCache osInvalDCache__func_80123934
-#define baseWaitFadeIn_Struct baseWaitFadeIn_Struct__func_80123934
-#define roomLoadStageOverlays roomLoadStageOverlays__func_80123934
-#define roomLoadStageExtraFile roomLoadStageExtraFile__func_80123934
-#define func_8012FF4C func_8012FF4C__func_80123934
-#define itemBoxTableAddArea itemBoxTableAddArea__func_80123934
+#define D_80089354 D_80089354__baseLoadStage
+#define gOverlayLoadPtr gOverlayLoadPtr__baseLoadStage
+#define gBaseInitStageDesc gBaseInitStageDesc__baseLoadStage
+#define gGameWork gGameWork__baseLoadStage
+#define resFreeTop resFreeTop__baseLoadStage
+#define fadeEndHoldNow fadeEndHoldNow__baseLoadStage
+#define osWritebackDCache osWritebackDCache__baseLoadStage
+#define osInvalICache osInvalICache__baseLoadStage
+#define osInvalDCache osInvalDCache__baseLoadStage
+#define baseWaitFadeIn_Struct baseWaitFadeIn_Struct__baseLoadStage
+#define roomLoadStageOverlays roomLoadStageOverlays__baseLoadStage
+#define roomLoadStageExtraFile roomLoadStageExtraFile__baseLoadStage
+#define roomGetEntryKind roomGetEntryKind__baseLoadStage
+#define itemBoxTableAddArea itemBoxTableAddArea__baseLoadStage
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -218,11 +218,11 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
-extern s32 func_8012FF4C(void);
+extern struct baseWaitFadeIn_Struct gGameWork;
+extern s32 roomGetEntryKind(void);
 
 
-typedef struct func_80123934_Struct {
+typedef struct baseLoadStage_Struct {
     u8 pad0[2];
     u16 unk2;
     u16 unk4;
@@ -230,7 +230,7 @@ typedef struct func_80123934_Struct {
     s32 unk20;
     u8 pad24[0x112C];
     s32 unk1150;
-} func_80123934_Struct;
+} baseLoadStage_Struct;
 extern void osWritebackDCache(void *, s32);
 extern void osInvalDCache(void *, s32);
 extern void osInvalICache(void *, s32);
@@ -243,11 +243,11 @@ extern u8 *gOverlayLoadPtr;
 extern s16 D_80089354;
 extern u8 gBaseInitStageDesc[];
 
-#define S (*(func_80123934_Struct *)&D_801BBBF0)
+#define S (*(baseLoadStage_Struct *)&gGameWork)
 
-void func_80123934(s32 arg0, s32 arg1)
+void baseLoadStage(s32 arg0, s32 arg1)
 {
-extern s32 func_8012FF4C();
+extern s32 roomGetEntryKind();
 
     D_801BBD6E = 3;
     resClearTable();
@@ -271,7 +271,7 @@ extern s32 func_8012FF4C();
     case 21: case 22: case 23: case 25: case 26: case 27:
         break;
     }
-    if (func_8012FF4C() != 24) {
+    if (roomGetEntryKind() != 24) {
         switch (S.unk4) {
         case 0x0:
             S.unk2 = 1;
@@ -338,7 +338,7 @@ extern s32 func_8012FF4C();
             break;
         }
     }
-    func_8012FF4C();
+    roomGetEntryKind();
     resFreeTop();
     roomLoadStageExtraFile();
     initobj(150, 500, 400, 250, 300);
@@ -348,7 +348,7 @@ extern s32 func_8012FF4C();
 #undef D_80089354
 #undef gOverlayLoadPtr
 #undef gBaseInitStageDesc
-#undef D_801BBBF0
+#undef gGameWork
 #undef resFreeTop
 #undef fadeEndHoldNow
 #undef osWritebackDCache
@@ -357,7 +357,7 @@ extern s32 func_8012FF4C();
 #undef baseWaitFadeIn_Struct
 #undef roomLoadStageOverlays
 #undef roomLoadStageExtraFile
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemBoxTableAddArea
 
 #undef G
@@ -370,7 +370,7 @@ extern s32 func_8012FF4C();
 #define D_8018BB14 D_8018BB14__baseInitStage
 #define D_8018BB18 D_8018BB18__baseInitStage
 #define D_8018BB1C D_8018BB1C__baseInitStage
-#define D_801BBBF0 D_801BBBF0__baseInitStage
+#define gGameWork gGameWork__baseInitStage
 #define D_801BBBF6 D_801BBBF6__baseInitStage
 #define D_801BBC18 D_801BBC18__baseInitStage
 #define D_801BBC30 D_801BBC30__baseInitStage
@@ -387,7 +387,7 @@ extern s32 func_8012FF4C();
 #define D_801BCD4C D_801BCD4C__baseInitStage
 #define D_801BCD50 D_801BCD50__baseInitStage
 #define resRefFreeAll resRefFreeAll__baseInitStage
-#define func_8001F6FC func_8001F6FC__baseInitStage
+#define gobjPauseOff gobjPauseOff__baseInitStage
 #define func_8002FC20 func_8002FC20__baseInitStage
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage
@@ -396,10 +396,10 @@ extern s32 func_8012FF4C();
 #define fileStreamBegin fileStreamBegin__baseInitStage
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage
 #define fxResetStateBytes fxResetStateBytes__baseInitStage
-#define func_8012FF4C func_8012FF4C__baseInitStage
+#define roomGetEntryKind roomGetEntryKind__baseInitStage
 #define itemObjInit itemObjInit__baseInitStage
 #define demoJoyInit demoJoyInit__baseInitStage
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 typedef struct baseInitFromSelect_Struct {
     u8 pad[0x92];
     s16 unk92;
@@ -417,7 +417,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct baseInitFromStart_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -447,15 +447,15 @@ typedef struct baseInitFromStart_Struct {
     u8 pad3A4[0xB4E];
     s16 unkEF2;
 } baseInitFromStart_Struct;
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 extern f32 func_8002FC20(f32);
 extern s32 resRefFreeAll(void);
-extern void func_8001F6FC();
+extern void gobjPauseOff();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
 extern void fxResetStateBytes();
-extern u8 func_8012FF4C(void);
+extern u8 roomGetEntryKind(void);
 extern void itemObjInit();
 extern void demoJoyInit();
 extern void baseCreateStageTasks();
@@ -486,7 +486,7 @@ extern void *D_801BCD48;
 extern void *D_801BCD4C;
 extern void *D_801BCD50;
 
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 typedef struct baseInitStage_StructA {
     u8 pad[0xF50];
     u8 r32[2][32];
@@ -499,7 +499,7 @@ typedef struct baseInitStage_StructL {
     u8 pad2[0x18];
     f32 b[6][16];
 } baseInitStage_StructL;
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
 typedef struct baseInitStage_StructM {
     u8 pad[0x258];
     s32 c[16];
@@ -514,14 +514,14 @@ typedef struct baseInitStage_StructM {
     u8 pad320[0x3BC - 0x320];
     s32 k[30];
 } baseInitStage_StructM;
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #undef G
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 
 #undef D_800892B0
 #undef D_80176090
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -542,7 +542,7 @@ typedef struct baseInitStage_StructM {
 #undef L
 #undef M
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -551,13 +551,13 @@ typedef struct baseInitStage_StructM {
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
 #define D_800892B0 D_800892B0__baseInitStage_b5f1fb44
 #define D_80176090 D_80176090__baseInitStage_b5f1fb44
 #define gBattleModeRecord gBattleModeRecord__baseInitStage_b5f1fb44
-#define D_801BBBF0 D_801BBBF0__baseInitStage_b5f1fb44
+#define gGameWork gGameWork__baseInitStage_b5f1fb44
 #define D_801BBBF6 D_801BBBF6__baseInitStage_b5f1fb44
 #define D_801BBC18 D_801BBC18__baseInitStage_b5f1fb44
 #define D_801BBC30 D_801BBC30__baseInitStage_b5f1fb44
@@ -574,7 +574,7 @@ typedef struct baseInitStage_StructM {
 #define D_801BCD4C D_801BCD4C__baseInitStage_b5f1fb44
 #define D_801BCD50 D_801BCD50__baseInitStage_b5f1fb44
 #define resRefFreeAll resRefFreeAll__baseInitStage_b5f1fb44
-#define func_8001F6FC func_8001F6FC__baseInitStage_b5f1fb44
+#define gobjPauseOff gobjPauseOff__baseInitStage_b5f1fb44
 #define func_8002FC20 func_8002FC20__baseInitStage_b5f1fb44
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_b5f1fb44
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage_b5f1fb44
@@ -587,10 +587,10 @@ typedef struct baseInitStage_StructM {
 #define fileStreamBegin fileStreamBegin__baseInitStage_b5f1fb44
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_b5f1fb44
 #define fxResetStateBytes fxResetStateBytes__baseInitStage_b5f1fb44
-#define func_8012FF4C func_8012FF4C__baseInitStage_b5f1fb44
+#define roomGetEntryKind roomGetEntryKind__baseInitStage_b5f1fb44
 #define itemObjInit itemObjInit__baseInitStage_b5f1fb44
 #define demoJoyInit demoJoyInit__baseInitStage_b5f1fb44
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 typedef struct baseInitFromSelect_Struct {
     u8 pad[0x92];
     s16 unk92;
@@ -608,7 +608,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct baseInitFromStart_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -638,15 +638,15 @@ typedef struct baseInitFromStart_Struct {
     u8 pad3A4[0xB4E];
     s16 unkEF2;
 } baseInitFromStart_Struct;
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 extern f32 func_8002FC20(f32);
 extern s32 resRefFreeAll(void);
-extern void func_8001F6FC();
+extern void gobjPauseOff();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
 extern void fxResetStateBytes();
-extern u8 func_8012FF4C(void);
+extern u8 roomGetEntryKind(void);
 extern void itemObjInit();
 extern void demoJoyInit();
 extern void baseCreateStageTasks();
@@ -671,7 +671,7 @@ extern void *D_801BCD48;
 extern void *D_801BCD4C;
 extern void *D_801BCD50;
 
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 typedef struct baseInitStage_StructA {
     u8 pad[0xF50];
     u8 r32[2][32];
@@ -684,7 +684,7 @@ typedef struct baseInitStage_StructL {
     u8 pad2[0x18];
     f32 b[6][16];
 } baseInitStage_StructL;
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
 typedef struct baseInitStage_StructM {
     u8 pad[0x258];
     s32 c[16];
@@ -699,14 +699,14 @@ typedef struct baseInitStage_StructM {
     u8 pad320[0x3BC - 0x320];
     s32 k[30];
 } baseInitStage_StructM;
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #undef G
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 
 #undef D_800892B0
 #undef D_80176090
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -727,7 +727,7 @@ typedef struct baseInitStage_StructM {
 #undef L
 #undef M
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -740,13 +740,13 @@ typedef struct baseInitStage_StructM {
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
 #define D_800892B0 D_800892B0__baseInitStage_6120cf0f
 #define D_80176090 D_80176090__baseInitStage_6120cf0f
 #define gBattleModeRecord gBattleModeRecord__baseInitStage_6120cf0f
-#define D_801BBBF0 D_801BBBF0__baseInitStage_6120cf0f
+#define gGameWork gGameWork__baseInitStage_6120cf0f
 #define D_801BBBF6 D_801BBBF6__baseInitStage_6120cf0f
 #define D_801BBC18 D_801BBC18__baseInitStage_6120cf0f
 #define D_801BBC30 D_801BBC30__baseInitStage_6120cf0f
@@ -763,7 +763,7 @@ typedef struct baseInitStage_StructM {
 #define D_801BCD4C D_801BCD4C__baseInitStage_6120cf0f
 #define D_801BCD50 D_801BCD50__baseInitStage_6120cf0f
 #define resRefFreeAll resRefFreeAll__baseInitStage_6120cf0f
-#define func_8001F6FC func_8001F6FC__baseInitStage_6120cf0f
+#define gobjPauseOff gobjPauseOff__baseInitStage_6120cf0f
 #define func_8002FC20 func_8002FC20__baseInitStage_6120cf0f
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_6120cf0f
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage_6120cf0f
@@ -776,10 +776,10 @@ typedef struct baseInitStage_StructM {
 #define fileStreamBegin fileStreamBegin__baseInitStage_6120cf0f
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_6120cf0f
 #define fxResetStateBytes fxResetStateBytes__baseInitStage_6120cf0f
-#define func_8012FF4C func_8012FF4C__baseInitStage_6120cf0f
+#define roomGetEntryKind roomGetEntryKind__baseInitStage_6120cf0f
 #define itemObjInit itemObjInit__baseInitStage_6120cf0f
 #define demoJoyInit demoJoyInit__baseInitStage_6120cf0f
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 typedef struct baseInitFromSelect_Struct {
     u8 pad[0x92];
     s16 unk92;
@@ -797,7 +797,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct baseInitFromStart_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -827,15 +827,15 @@ typedef struct baseInitFromStart_Struct {
     u8 pad3A4[0xB4E];
     s16 unkEF2;
 } baseInitFromStart_Struct;
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 extern f32 func_8002FC20(f32);
 extern s32 resRefFreeAll(void);
-extern void func_8001F6FC();
+extern void gobjPauseOff();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
 extern void fxResetStateBytes();
-extern u8 func_8012FF4C(void);
+extern u8 roomGetEntryKind(void);
 extern void itemObjInit();
 extern void demoJoyInit();
 extern void baseCreateStageTasks();
@@ -860,7 +860,7 @@ extern void *D_801BCD48;
 extern void *D_801BCD4C;
 extern void *D_801BCD50;
 
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 typedef struct baseInitStage_StructA {
     u8 pad[0xF50];
     u8 r32[2][32];
@@ -873,7 +873,7 @@ typedef struct baseInitStage_StructL {
     u8 pad2[0x18];
     f32 b[6][16];
 } baseInitStage_StructL;
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
 typedef struct baseInitStage_StructM {
     u8 pad[0x258];
     s32 c[16];
@@ -888,14 +888,14 @@ typedef struct baseInitStage_StructM {
     u8 pad320[0x3BC - 0x320];
     s32 k[30];
 } baseInitStage_StructM;
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #undef G
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 
 #undef D_800892B0
 #undef D_80176090
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -916,7 +916,7 @@ typedef struct baseInitStage_StructM {
 #undef L
 #undef M
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -929,13 +929,13 @@ typedef struct baseInitStage_StructM {
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
 #define D_800892B0 D_800892B0__baseInitStage_3aafdcc8
 #define D_80176090 D_80176090__baseInitStage_3aafdcc8
 #define gBattleModeRecord gBattleModeRecord__baseInitStage_3aafdcc8
-#define D_801BBBF0 D_801BBBF0__baseInitStage_3aafdcc8
+#define gGameWork gGameWork__baseInitStage_3aafdcc8
 #define D_801BBBF6 D_801BBBF6__baseInitStage_3aafdcc8
 #define D_801BBC18 D_801BBC18__baseInitStage_3aafdcc8
 #define D_801BBC30 D_801BBC30__baseInitStage_3aafdcc8
@@ -952,7 +952,7 @@ typedef struct baseInitStage_StructM {
 #define D_801BCD4C D_801BCD4C__baseInitStage_3aafdcc8
 #define D_801BCD50 D_801BCD50__baseInitStage_3aafdcc8
 #define resRefFreeAll resRefFreeAll__baseInitStage_3aafdcc8
-#define func_8001F6FC func_8001F6FC__baseInitStage_3aafdcc8
+#define gobjPauseOff gobjPauseOff__baseInitStage_3aafdcc8
 #define func_8002FC20 func_8002FC20__baseInitStage_3aafdcc8
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_3aafdcc8
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage_3aafdcc8
@@ -965,10 +965,10 @@ typedef struct baseInitStage_StructM {
 #define fileStreamBegin fileStreamBegin__baseInitStage_3aafdcc8
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_3aafdcc8
 #define fxResetStateBytes fxResetStateBytes__baseInitStage_3aafdcc8
-#define func_8012FF4C func_8012FF4C__baseInitStage_3aafdcc8
+#define roomGetEntryKind roomGetEntryKind__baseInitStage_3aafdcc8
 #define itemObjInit itemObjInit__baseInitStage_3aafdcc8
 #define demoJoyInit demoJoyInit__baseInitStage_3aafdcc8
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 typedef struct baseInitFromSelect_Struct {
     u8 pad[0x92];
     s16 unk92;
@@ -986,7 +986,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct baseInitFromStart_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -1016,15 +1016,15 @@ typedef struct baseInitFromStart_Struct {
     u8 pad3A4[0xB4E];
     s16 unkEF2;
 } baseInitFromStart_Struct;
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 extern f32 func_8002FC20(f32);
 extern s32 resRefFreeAll(void);
-extern void func_8001F6FC();
+extern void gobjPauseOff();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
 extern void fxResetStateBytes();
-extern s32 func_8012FF4C(void *);
+extern s32 roomGetEntryKind(void *);
 extern void itemObjInit();
 extern void demoJoyInit();
 extern void baseCreateStageTasks();
@@ -1049,7 +1049,7 @@ extern void *D_801BCD48;
 extern void *D_801BCD4C;
 extern void *D_801BCD50;
 
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 typedef struct baseInitStage_StructA {
     u8 pad[0xF50];
     u8 r32[2][32];
@@ -1062,7 +1062,7 @@ typedef struct baseInitStage_StructL {
     u8 pad2[0x18];
     f32 b[6][16];
 } baseInitStage_StructL;
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
 typedef struct baseInitStage_StructM {
     u8 pad[0x258];
     s32 c[16];
@@ -1077,7 +1077,7 @@ typedef struct baseInitStage_StructM {
     u8 pad320[0x3BC - 0x320];
     s32 k[30];
 } baseInitStage_StructM;
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #undef G
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 
@@ -1103,7 +1103,7 @@ void baseInitStage(s32 arg0, s32 arg1) {
     D_801BBC8C = D_80176090;
     D_801BBC6C = D_80176090;
     D_801BBCAC = D_80176090;
-    if (func_8012FF4C(&D_800892B0) != 0x18) {
+    if (roomGetEntryKind(&D_800892B0) != 0x18) {
         F(f32, 0x198) = 0.0f;
         F(f32, 0x19C) = 0.0f;
         F(f32, 0x1A0) = 0.0f;
@@ -1152,9 +1152,9 @@ void baseInitStage(s32 arg0, s32 arg1) {
     F(s8, 0xF2D) = (s32)((25.0f / func_8002FC20((1694.0f))) * 100.0f);
     F(s8, 0xF2E) = (s32)((-30.0f / func_8002FC20((1694.0f))) * 100.0f);
     F(u8, 0x164) = 0;
-    D_801BCD48 = ((baseInitStage_StructA *)&D_801BBBF0)->r32[G(s16, 0x9C)];
-    D_801BCD4C = ((baseInitStage_StructA *)&D_801BBBF0)->r16[G(s16, 0x9C)];
-    D_801BCD50 = ((baseInitStage_StructA *)&D_801BBBF0)->r64[G(s16, 0x9C)];
+    D_801BCD48 = ((baseInitStage_StructA *)&gGameWork)->r32[G(s16, 0x9C)];
+    D_801BCD4C = ((baseInitStage_StructA *)&gGameWork)->r16[G(s16, 0x9C)];
+    D_801BCD50 = ((baseInitStage_StructA *)&gGameWork)->r64[G(s16, 0x9C)];
     F(u8, 0xF32) = 0;
     F(u8, 0xF33) = 0;
     F(u8, 0xF34) = 0;
@@ -1283,9 +1283,9 @@ loop3:
     F(s16, 0x1B0) = 0;
     i = 0;
 loop5:
-    ((baseInitStage_StructM *)((s32 *)&D_801BBBF0 + i))->k[0] = 0;
+    ((baseInitStage_StructM *)((s32 *)&gGameWork + i))->k[0] = 0;
     i++;
-    if ((s32 *)&D_801BBBF0 + i < (s32 *)&D_801BBBF0 + 30) goto loop5;
+    if ((s32 *)&gGameWork + i < (s32 *)&gGameWork + 30) goto loop5;
     F(s32, 0x1AC) = 0;
     itemObjInit();
     fxResetStateBytes();
@@ -1294,7 +1294,7 @@ loop5:
     D_801BBE04 = 0;
     D_801BBE08 = 0;
     demoJoyInit();
-    func_8001F6FC();
+    gobjPauseOff();
     resRefFreeAll();
     roomResetFrameFlags();
     F(s16, 0x18C) = 0;
@@ -1322,7 +1322,7 @@ done:
 #undef D_800892B0
 #undef D_80176090
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -1339,7 +1339,7 @@ done:
 #undef D_801BCD4C
 #undef D_801BCD50
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -1352,13 +1352,13 @@ done:
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
 #define D_800892B0 D_800892B0__baseInitStage_6120cf0f
 #define D_80176090 D_80176090__baseInitStage_6120cf0f
 #define gBattleModeRecord gBattleModeRecord__baseInitStage_6120cf0f
-#define D_801BBBF0 D_801BBBF0__baseInitStage_6120cf0f
+#define gGameWork gGameWork__baseInitStage_6120cf0f
 #define D_801BBBF6 D_801BBBF6__baseInitStage_6120cf0f
 #define D_801BBC18 D_801BBC18__baseInitStage_6120cf0f
 #define D_801BBC30 D_801BBC30__baseInitStage_6120cf0f
@@ -1374,12 +1374,12 @@ done:
 #define D_801BCD48 D_801BCD48__baseInitStage_6120cf0f
 #define D_801BCD4C D_801BCD4C__baseInitStage_6120cf0f
 #define D_801BCD50 D_801BCD50__baseInitStage_6120cf0f
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #define resRefFreeAll resRefFreeAll__baseInitStage_6120cf0f
-#define func_8001F6FC func_8001F6FC__baseInitStage_6120cf0f
+#define gobjPauseOff gobjPauseOff__baseInitStage_6120cf0f
 #define func_8002FC20 func_8002FC20__baseInitStage_6120cf0f
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_6120cf0f
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage_6120cf0f
@@ -1392,7 +1392,7 @@ done:
 #define fileStreamBegin fileStreamBegin__baseInitStage_6120cf0f
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_6120cf0f
 #define fxResetStateBytes fxResetStateBytes__baseInitStage_6120cf0f
-#define func_8012FF4C func_8012FF4C__baseInitStage_6120cf0f
+#define roomGetEntryKind roomGetEntryKind__baseInitStage_6120cf0f
 #define itemObjInit itemObjInit__baseInitStage_6120cf0f
 #define demoJoyInit demoJoyInit__baseInitStage_6120cf0f
 #undef F
@@ -1401,7 +1401,7 @@ done:
 #undef D_800892B0
 #undef D_80176090
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -1418,7 +1418,7 @@ done:
 #undef D_801BCD4C
 #undef D_801BCD50
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -1431,13 +1431,13 @@ done:
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
 #define D_800892B0 D_800892B0__baseInitStage_b5f1fb44
 #define D_80176090 D_80176090__baseInitStage_b5f1fb44
 #define gBattleModeRecord gBattleModeRecord__baseInitStage_b5f1fb44
-#define D_801BBBF0 D_801BBBF0__baseInitStage_b5f1fb44
+#define gGameWork gGameWork__baseInitStage_b5f1fb44
 #define D_801BBBF6 D_801BBBF6__baseInitStage_b5f1fb44
 #define D_801BBC18 D_801BBC18__baseInitStage_b5f1fb44
 #define D_801BBC30 D_801BBC30__baseInitStage_b5f1fb44
@@ -1453,12 +1453,12 @@ done:
 #define D_801BCD48 D_801BCD48__baseInitStage_b5f1fb44
 #define D_801BCD4C D_801BCD4C__baseInitStage_b5f1fb44
 #define D_801BCD50 D_801BCD50__baseInitStage_b5f1fb44
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #define resRefFreeAll resRefFreeAll__baseInitStage_b5f1fb44
-#define func_8001F6FC func_8001F6FC__baseInitStage_b5f1fb44
+#define gobjPauseOff gobjPauseOff__baseInitStage_b5f1fb44
 #define func_8002FC20 func_8002FC20__baseInitStage_b5f1fb44
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_b5f1fb44
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage_b5f1fb44
@@ -1471,7 +1471,7 @@ done:
 #define fileStreamBegin fileStreamBegin__baseInitStage_b5f1fb44
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_b5f1fb44
 #define fxResetStateBytes fxResetStateBytes__baseInitStage_b5f1fb44
-#define func_8012FF4C func_8012FF4C__baseInitStage_b5f1fb44
+#define roomGetEntryKind roomGetEntryKind__baseInitStage_b5f1fb44
 #define itemObjInit itemObjInit__baseInitStage_b5f1fb44
 #define demoJoyInit demoJoyInit__baseInitStage_b5f1fb44
 #undef F
@@ -1480,7 +1480,7 @@ done:
 #undef D_800892B0
 #undef D_80176090
 #undef gBattleModeRecord
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -1497,7 +1497,7 @@ done:
 #undef D_801BCD4C
 #undef D_801BCD50
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -1510,13 +1510,13 @@ done:
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
 #define D_800892B0 D_800892B0__baseInitStage
 #define D_80176090 D_80176090__baseInitStage
 #define gBattleModeRecord gBattleModeRecord__baseInitStage
-#define D_801BBBF0 D_801BBBF0__baseInitStage
+#define gGameWork gGameWork__baseInitStage
 #define D_801BBBF6 D_801BBBF6__baseInitStage
 #define D_801BBC18 D_801BBC18__baseInitStage
 #define D_801BBC30 D_801BBC30__baseInitStage
@@ -1532,12 +1532,12 @@ done:
 #define D_801BCD48 D_801BCD48__baseInitStage
 #define D_801BCD4C D_801BCD4C__baseInitStage
 #define D_801BCD50 D_801BCD50__baseInitStage
-#define F(T, o) (*(T *)((u8 *)&D_801BBBF0 + (o)))
+#define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
-#define L ((baseInitStage_StructL *)&D_801BBBF0)
-#define M ((baseInitStage_StructM *)&D_801BBBF0)
+#define L ((baseInitStage_StructL *)&gGameWork)
+#define M ((baseInitStage_StructM *)&gGameWork)
 #define resRefFreeAll resRefFreeAll__baseInitStage
-#define func_8001F6FC func_8001F6FC__baseInitStage
+#define gobjPauseOff gobjPauseOff__baseInitStage
 #define func_8002FC20 func_8002FC20__baseInitStage
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseInitStage
@@ -1546,7 +1546,7 @@ done:
 #define fileStreamBegin fileStreamBegin__baseInitStage
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage
 #define fxResetStateBytes fxResetStateBytes__baseInitStage
-#define func_8012FF4C func_8012FF4C__baseInitStage
+#define roomGetEntryKind roomGetEntryKind__baseInitStage
 #define itemObjInit itemObjInit__baseInitStage
 #define demoJoyInit demoJoyInit__baseInitStage
 #undef F
@@ -1561,7 +1561,7 @@ done:
 #undef D_8018BB14
 #undef D_8018BB18
 #undef D_8018BB1C
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBBF6
 #undef D_801BBC18
 #undef D_801BBC30
@@ -1578,7 +1578,7 @@ done:
 #undef D_801BCD4C
 #undef D_801BCD50
 #undef resRefFreeAll
-#undef func_8001F6FC
+#undef gobjPauseOff
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
 #undef baseInitFromSelect_Struct
@@ -1587,10 +1587,10 @@ done:
 #undef fileStreamBegin
 #undef roomResetFrameFlags
 #undef fxResetStateBytes
-#undef func_8012FF4C
+#undef roomGetEntryKind
 #undef itemObjInit
 #undef demoJoyInit
-#define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
+#define G (*(baseInitFromStart_Struct *)&gGameWork)
 
 
 
@@ -1604,21 +1604,21 @@ done:
 #define D_8017DD8C D_8017DD8C__baseCreateStageTasks
 #define D_8017DD8E D_8017DD8E__baseCreateStageTasks
 #define gRumbleMgrDesc gRumbleMgrDesc__baseCreateStageTasks
-#define D_801BBBF0 D_801BBBF0__baseCreateStageTasks
+#define gGameWork gGameWork__baseCreateStageTasks
 #define D_801E0B38 D_801E0B38__baseCreateStageTasks
 #define D_802170F8 D_802170F8__baseCreateStageTasks
 #define D_80217138 D_80217138__baseCreateStageTasks
 #define D_8023C250 D_8023C250__baseCreateStageTasks
-#define T_D_801BBBF0 T_D_801BBBF0__baseCreateStageTasks
-#define func_80123934_Struct func_80123934_Struct__baseCreateStageTasks
+#define T_gGameWork T_gGameWork__baseCreateStageTasks
+#define baseLoadStage_Struct baseLoadStage_Struct__baseCreateStageTasks
 #define baseSetPlayerTask baseSetPlayerTask__baseCreateStageTasks
 #define baseWaitFadeIn_Struct baseWaitFadeIn_Struct__baseCreateStageTasks
 #define roomRunScript roomRunScript__baseCreateStageTasks
 #define roomSpawnPlacements roomSpawnPlacements__baseCreateStageTasks
-#define func_80126820 func_80126820__baseCreateStageTasks
-#define func_8013B130 func_8013B130__baseCreateStageTasks
+#define roomRequestGroupSpawn roomRequestGroupSpawn__baseCreateStageTasks
+#define modelsReset modelsReset__baseCreateStageTasks
 #define demoJoyLoadData demoJoyLoadData__baseCreateStageTasks
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x17F];
     /* 0x17F */ u8 unk17F; /* 7 uses */
     /* 0x180 */ u8 pad180[0x226];
@@ -1629,8 +1629,8 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields 
     /* 0x3B0 */ f32 unk3B0; /* 4 uses */
     /* 0x3B4 */ f32 unk3B4; /* 2 uses */
     /* 0x3B8 */ u8 pad3B8[0xD9C];
-} T_D_801BBBF0;
-#define S ((T_D_801BBBF0 *)&D_801BBBF0)
+} T_gGameWork;
+#define S ((T_gGameWork *)&gGameWork)
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -1640,8 +1640,8 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
-typedef struct func_80123934_Struct {
+extern struct baseWaitFadeIn_Struct gGameWork;
+typedef struct baseLoadStage_Struct {
     u8 pad0[2];
     u16 unk2;
     u16 unk4;
@@ -1649,8 +1649,8 @@ typedef struct func_80123934_Struct {
     s32 unk20;
     u8 pad24[0x112C];
     s32 unk1150;
-} func_80123934_Struct;
-#define S (*(func_80123934_Struct *)&D_801BBBF0)
+} baseLoadStage_Struct;
+#define S (*(baseLoadStage_Struct *)&gGameWork)
 
 
 typedef struct baseCreateStageTasks_Struct {
@@ -1675,14 +1675,14 @@ typedef struct baseCreateStageTasks_Struct {
     u8 x2B5;
 } baseCreateStageTasks_Struct;
 #undef S
-#define S (*(baseCreateStageTasks_Struct *)&D_801BBBF0)
+#define S (*(baseCreateStageTasks_Struct *)&gGameWork)
 #define HALF(p) (*(u16 *)((u8 *)(p) + 0x36))
 extern s32 roomRunScript(u16, u16);
 extern s32 demoJoyLoadData(void);
 extern void roomSpawnPlacements(u16, u16);
-extern s32 func_80126820(u16);
+extern s32 roomRequestGroupSpawn(u16);
 extern void baseSetPlayerTask(s32, s32);
-extern void func_8013B130(void);
+extern void modelsReset(void);
 extern u8 gRoomLightDesc[];
 extern u8 gRoomMarkerDesc[];
 extern u8 gRoomMarkerPosDescs[];
@@ -1699,7 +1699,7 @@ extern u16 D_8017DD8C;
 extern u16 D_8017DD8E;
 #define CREATE(x) gobjCreateChild(arg0,x)
 #define COMMON() CREATE(D_80044434); CREATE(D_800447F0); CREATE(D_80044220)
-#define FINISH() roomSpawnPlacements(S.x4,S.x2); func_80126820(S.x6); gobjSetMidProc(arg0,baseSetPlayerTask)
+#define FINISH() roomSpawnPlacements(S.x4,S.x2); roomRequestGroupSpawn(S.x6); gobjSetMidProc(arg0,baseSetPlayerTask)
 
 void baseCreateStageTasks(s32 arg0, s32 arg1) {
     u16 v;
@@ -1725,7 +1725,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 4:
-            func_8013B130();
+            modelsReset();
             S.x3C = arg0;
             if (!S.x298) {
                 v = 1;
@@ -1745,7 +1745,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(D_80044090); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 5: case 11:
-            func_8013B130();
+            modelsReset();
             S.x3C = arg0;
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
@@ -1760,7 +1760,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 10:
-            func_8013B130(); S.x3C = arg0;
+            modelsReset(); S.x3C = arg0;
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
             S.x2AD = 1;
@@ -1779,7 +1779,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 15:
-            func_8013B130(); S.x3C = arg0;
+            modelsReset(); S.x3C = arg0;
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
             CREATE(D_802170F8);
@@ -1814,25 +1814,25 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
 #undef D_8017DD8C
 #undef D_8017DD8E
 #undef gRumbleMgrDesc
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801E0B38
 #undef D_802170F8
 #undef D_80217138
 #undef D_8023C250
-#undef T_D_801BBBF0
-#undef func_80123934_Struct
+#undef T_gGameWork
+#undef baseLoadStage_Struct
 #undef baseSetPlayerTask
 #undef baseWaitFadeIn_Struct
 #undef roomRunScript
 #undef roomSpawnPlacements
-#undef func_80126820
-#undef func_8013B130
+#undef roomRequestGroupSpawn
+#undef modelsReset
 #undef demoJoyLoadData
 
 #define B_801BBBF0 B_801BBBF0__baseSetPlayerTask
 #define D_80089358 D_80089358__baseSetPlayerTask
-#define D_801BBBF0 D_801BBBF0__baseSetPlayerTask
-#define T_D_801BBBF0 T_D_801BBBF0__baseSetPlayerTask
+#define gGameWork gGameWork__baseSetPlayerTask
+#define T_gGameWork T_gGameWork__baseSetPlayerTask
 #define baseWaitFadeIn baseWaitFadeIn__baseSetPlayerTask
 #define baseWaitFadeIn_Struct baseWaitFadeIn_Struct__baseSetPlayerTask
 #define baseMain baseMain__baseSetPlayerTask
@@ -1840,7 +1840,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
 #define itemObjRestoreRoom itemObjRestoreRoom__baseSetPlayerTask
 #define demoGetNextMode demoGetNextMode__baseSetPlayerTask
 #define demoSetMode demoSetMode__baseSetPlayerTask
-#define S (*(func_80123934_Struct *)&D_801BBBF0)
+#define S (*(baseLoadStage_Struct *)&gGameWork)
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -1850,7 +1850,7 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
     /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
@@ -1861,7 +1861,7 @@ typedef struct T_cam_fix_init1_a0 { /* size >= 0xB4; compacted: the 1 of 45 fiel
     /* 0x024 */ struct T_dobjListFadeAlpha_a0 *unk24; /* 23 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_cam_fix_init1_a0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 14 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x1D];
     /* 0x01D */ u8 unk1D; /* 13 uses */
     /* 0x01E */ u8 pad1E[0xC];
@@ -1887,13 +1887,13 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields
     /* 0x183 */ u8 pad183[0xD6D];
     /* 0xEF0 */ u16 unkEF0; /* 297 uses */
     /* 0xEF2 */ u8 padEF2[0x262];
-} T_D_801BBBF0;
+} T_gGameWork;
 void baseWaitFadeIn(s32 arg0, s32 arg1);
 extern void baseMain();
 
 
 extern u8 B_801BBBF0[];
-#define S ((T_D_801BBBF0 *)B_801BBBF0)
+#define S ((T_gGameWork *)B_801BBBF0)
 extern u8 demoGetNextMode();
 extern void demoSetMode(u8, s32);
 extern void itemObjRestoreRoom();
@@ -1919,7 +1919,7 @@ void baseSetPlayerTask(s32 arg0, s32 arg1) {
             }
             itemObjRestoreRoom();
 #undef S
-#define S ((T_D_801BBBF0 *)&D_801BBBF0)
+#define S ((T_gGameWork *)&gGameWork)
             S->unkE4 = S->unk54;
             S->unkE8 = S->unkE4->unk24;
             if (roomStartEntryFade(arg0) != 0) {
@@ -1934,8 +1934,8 @@ void baseSetPlayerTask(s32 arg0, s32 arg1) {
 }
 #undef B_801BBBF0
 #undef D_80089358
-#undef D_801BBBF0
-#undef T_D_801BBBF0
+#undef gGameWork
+#undef T_gGameWork
 #undef baseWaitFadeIn
 #undef baseWaitFadeIn_Struct
 #undef baseMain
@@ -1950,10 +1950,10 @@ void baseSetPlayerTask(s32 arg0, s32 arg1) {
 extern void baseMain();
 
 void baseWaitFadeIn(s32 arg0, s32 arg1) {
-    D_801BBBF0.unk17E = 7;
-    if (D_801BBBF0.unk164 == 0) {
-        D_801BBBF0.unk168 = 0;
-        D_801BBBF0.unk17D = 0;
+    gGameWork.unk17E = 7;
+    if (gGameWork.unk164 == 0) {
+        gGameWork.unk168 = 0;
+        gGameWork.unk17D = 0;
         gobjSetMidProc(arg0, baseMain);
     }
 }
@@ -1969,13 +1969,13 @@ void baseStageChange(s32);
 void baseStageChangeWait(s32 arg0, s32 arg1);
 
 void baseMain(s32 arg0, s32 arg1) {
-    D_801BBBF0.unk17E = 8;
-    if (*(u16 *)((u8 *)&D_801BBBF0 + 0x2C) != 0x10) {
+    gGameWork.unk17E = 8;
+    if (*(u16 *)((u8 *)&gGameWork + 0x2C) != 0x10) {
         roomFrameDebugHud();
     }
     camShakeUpdate();
     randInt(D_801BBC20 + 0x4D2);
-    if (D_801BBBF0.unk17D != 0) {
+    if (gGameWork.unk17D != 0) {
         if (roomStartExitFade(arg0) != 0) {
             gobjSetMidProc(arg0, (void *)baseStageChangeWait);
             return;
@@ -2000,14 +2000,14 @@ void baseStageChangeWait(s32 arg0, s32 arg1) {
 #define D_800892B0 D_800892B0__baseStageChange
 #define gBootLogoDesc gBootLogoDesc__baseStageChange
 #define gBaseInitStageDesc gBaseInitStageDesc__baseStageChange
-#define D_801BBBF0 D_801BBBF0__baseStageChange
+#define gGameWork gGameWork__baseStageChange
 #define contPakRumbleStop contPakRumbleStop__baseStageChange
 #define gobjDestroy gobjDestroy__baseStageChange
 #define gobjReplace gobjReplace__baseStageChange
 #define baseInitFromStart baseInitFromStart__baseStageChange
 #define baseInitFromSelect baseInitFromSelect__baseStageChange
 #define baseInitFromSelect_Struct baseInitFromSelect_Struct__baseStageChange
-#define func_80123934 func_80123934__baseStageChange
+#define baseLoadStage baseLoadStage__baseStageChange
 #define baseInitStage baseInitStage__baseStageChange
 #define baseWaitFadeIn_Struct baseWaitFadeIn_Struct__baseStageChange
 #define itemObjSaveRoom itemObjSaveRoom__baseStageChange
@@ -2028,14 +2028,14 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
+extern struct baseWaitFadeIn_Struct gGameWork;
 typedef struct T_D_800892B0 { /* size >= 0x4304; compacted: the 2 of 83 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xA4];
     /* 0x0A4 */ s16 unkA4; /* 15 uses */
     /* 0x0A6 */ s16 unkA6; /* 7 uses */
     /* 0x0A8 */ u8 padA8[0x425C];
 } T_D_800892B0;
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x17F];
     /* 0x17F */ u8 unk17F; /* 7 uses */
     /* 0x180 */ u8 pad180[0x226];
@@ -2046,7 +2046,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields 
     /* 0x3B0 */ f32 unk3B0; /* 4 uses */
     /* 0x3B4 */ f32 unk3B4; /* 2 uses */
     /* 0x3B8 */ u8 pad3B8[0xD9C];
-} T_D_801BBBF0;
+} T_gGameWork;
 void baseInitFromStart(s32 arg0, s32 arg1);
 void baseInitFromSelect(s32 arg0, s32 arg1);
 void baseInitStage(s32 arg0, s32 arg1);
@@ -2054,11 +2054,11 @@ extern void itemObjSaveRoom(void);
 extern s32 contPakRumbleStop(u8);
 extern void gobjDestroy(s32);
 extern void gobjReplace(s32, void *);
-extern void func_80123934(s32, s32);
+extern void baseLoadStage(s32, s32);
 extern u8 gBaseInitStageDesc[];
 extern u8 gBootLogoDesc[];
 
-#define P ((T_D_801BBBF0 *)&D_801BBBF0)
+#define P ((T_gGameWork *)&gGameWork)
 #define Q ((T_D_800892B0 *)&D_800892B0)
 
 void baseStageChange(s32 arg0)
@@ -2088,7 +2088,7 @@ void baseStageChange(s32 arg0)
         gobjSetMidProc(arg0, baseInitFromStart);
         break;
     case 0:
-        gobjSetMidProc(arg0, func_80123934);
+        gobjSetMidProc(arg0, baseLoadStage);
         break;
     case 3:
         Q->unkA6 = 0;
@@ -2110,14 +2110,14 @@ void baseStageChange(s32 arg0)
 #undef D_800892B0
 #undef gBootLogoDesc
 #undef gBaseInitStageDesc
-#undef D_801BBBF0
+#undef gGameWork
 #undef contPakRumbleStop
 #undef gobjDestroy
 #undef gobjReplace
 #undef baseInitFromStart
 #undef baseInitFromSelect
 #undef baseInitFromSelect_Struct
-#undef func_80123934
+#undef baseLoadStage
 #undef baseInitStage
 #undef baseWaitFadeIn_Struct
 #undef itemObjSaveRoom
@@ -2128,7 +2128,7 @@ void baseStageChange(s32 arg0)
 
 
 
-/* hh-owned-pool func_80123934 8018B970 8018BB08 */
+/* hh-owned-pool baseLoadStage 8018B970 8018BB08 */
 /* hh-owned-pool baseInitStage 8018BB08 8018BB20 */
 /* hh-owned-pool baseStageChange 8018BBD4 8018BBF0 */
 

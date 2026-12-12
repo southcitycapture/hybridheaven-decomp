@@ -3,7 +3,7 @@ extern s32 D_8038CC14;
 void gobjSetMidProc(void *arg0, void *arg1);
 void sndPlay(s32 arg0);
 extern void func_801CE4D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, f32 arg17, s32 arg18);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 struct battleShotHitFxEnd_Struct {
     u8 pad[0x4C];
     u16 unk4C;
@@ -47,7 +47,7 @@ void battleShotHitFxPoison(battleShotHitFxPoison_Arg *arg0, s32 arg1) {
         sndPlay(0x107);
         arg0->unk3E = 1;
         ((battleShotHitFxPoison_Glob *)D_8038CC14)->unk31 = 2;
-        func_802254F8(arg0, 0x32, 0);
+        battleFighterRumblePlay(arg0, 0x32, 0);
     }
     if (arg0->unk3E == 0) {
         func_801CE4D4(arg0, 0x23, temp->unk4, temp->unk8, temp->unkC, 0xA0, 0x40, 0xFF, 0xFF, 0x80, 0x80, 0xA0, 0xC0, 0xFF, 0x20, 0x18, 0x32, 0.100000001f, 1);

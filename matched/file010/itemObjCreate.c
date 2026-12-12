@@ -8,7 +8,7 @@ typedef struct itemObjDestroy_Struct {
     s32 unkC;
     s32 unk10;
 } itemObjDestroy_Struct;
-extern void *func_8012C4D0(s32, itemObjDestroy_Struct, s32);
+extern void *objCreate(s32, itemObjDestroy_Struct, s32);
 extern s32 D_801BBC2C;
 
 extern itemObjDestroy_Struct D_80217710;
@@ -37,7 +37,7 @@ struct itemObjCreate_Struct *itemObjCreate(f32 arg0, f32 arg1, f32 arg2, s16 arg
 {
     struct itemObjCreate_Struct *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_80217710, 7);
+    temp_v0 = objCreate(D_801BBC2C, D_80217710, 7);
     if (temp_v0 != NULL) {
         temp_v0->unk9E = 0;
         temp_v0->unk90 = arg0;

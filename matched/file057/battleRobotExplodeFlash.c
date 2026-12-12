@@ -45,7 +45,7 @@ typedef struct battleRobotExplodeFlash_StructE {
 
 extern s32 randInt();
 extern battleRobotExplodeFlash_StructO *dobjCreate();
-extern void func_80020744();
+extern void sndPlay2();
 extern void gobjGetJointPos(f32 *, s32, u16);
 extern battleRobotExplodeFlash_StructD D_8038CF70;
 extern u8 D_803897E0[];
@@ -75,7 +75,7 @@ void battleRobotExplodeFlash(battleRobotExplodeFlash_StructP *arg0, s32 arg1) {
     c = randInt(0x100) & 0xFF;
     battleRobotExplodeSetColor((void *)arg0, a, b, c, randInt(0x100));
     if (arg0->unk90++ >= 0xB) {
-        (*(battleRobotExplodeFlash_StructO **)D_8008DA88)->unk22 = 0;
+        (*(battleRobotExplodeFlash_StructO **)gProcDobjs)->unk22 = 0;
         gobjCollectDobjs((void *)D_8038CFB0);
         i = 1;
         while (i < arg0->unk94) {
@@ -83,13 +83,13 @@ void battleRobotExplodeFlash(battleRobotExplodeFlash_StructP *arg0, s32 arg1) {
             } else {
                 v = gobjCreateChild(arg0, D_803897E0);
                 D_8038CF70.unk14 = 0x301;
-                D_8038CF70.unk18 = *(u16 *)((battleRobotExplodeFlash_StructO *)D_8008DA88[i])->unk2C;
-                D_8038CF70.unk1C = ((battleRobotExplodeFlash_StructE *)((battleRobotExplodeFlash_StructO *)D_8008DA88[i])->unk2C)->unk28;
+                D_8038CF70.unk18 = *(u16 *)((battleRobotExplodeFlash_StructO *)gProcDobjs[i])->unk2C;
+                D_8038CF70.unk1C = ((battleRobotExplodeFlash_StructE *)((battleRobotExplodeFlash_StructO *)gProcDobjs[i])->unk2C)->unk28;
                 o = dobjCreate(v, D_80389808);
                 o->unk24 = 0x80000900;
-                o->unk2C->unk18 = ((battleRobotExplodeFlash_StructO *)D_8008DA88[0])->unk2C->unk18;
-                o->unk2C->unk1C = ((battleRobotExplodeFlash_StructO *)D_8008DA88[0])->unk2C->unk1C;
-                o->unk2C->unk20 = ((battleRobotExplodeFlash_StructO *)D_8008DA88[0])->unk2C->unk20;
+                o->unk2C->unk18 = ((battleRobotExplodeFlash_StructO *)gProcDobjs[0])->unk2C->unk18;
+                o->unk2C->unk1C = ((battleRobotExplodeFlash_StructO *)gProcDobjs[0])->unk2C->unk1C;
+                o->unk2C->unk20 = ((battleRobotExplodeFlash_StructO *)gProcDobjs[0])->unk2C->unk20;
                 o->unk2C->unk30 = (u32)D_80389880 | 0x40000000;
                 gobjGetJointPos(sp5C, D_8038CFB0, i);
                 o->unk2C->unk4 = sp5C[0];
@@ -98,7 +98,7 @@ void battleRobotExplodeFlash(battleRobotExplodeFlash_StructP *arg0, s32 arg1) {
             }
             i = (u8)(i + 1);
         }
-        func_80020744(0x139);
+        sndPlay2(0x139);
         gobjSetMidProc(arg0, battleRobotExplodeSparks);
     }
 }

@@ -31,19 +31,19 @@ typedef struct obj101ChildInit_StructO {
 } obj101ChildInit_StructO;
 typedef struct obj101ChildInit_StructN { u8 pad[0x30]; obj101ChildInit_StructO *unk30; } obj101ChildInit_StructN;
 typedef struct obj101ChildInit_StructA { u8 pad[0x90]; f32 unk90; f32 unk94; f32 unk98; } obj101ChildInit_StructA;
-extern void func_8012CF8C(void *, s32, s32, s32);
-extern s32 func_801302CC();
+extern void kindGetSegAddr(void *, s32, s32, s32);
+extern s32 gfxIsHiResVariant1();
 extern u8 D_80254C18[];
 extern f32 D_8025A250;
 extern f32 D_8025A254;
 void obj101ChildInit(obj101ChildInit_StructA *arg0, obj101ChildInit_StructN **arg1) {
     obj064WaitFlag79_StructV sp20;
-    sp20 = D_80164F40;
+    sp20 = gSdataModelDobjDesc;
     sp20.w[1] = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 5);
-    func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x28C, 2);
+    objSetDobjKindModel(arg0, 0, 3, 5);
+    kindGetSegAddr(arg0, (s32)(*arg1)->unk30 + 0x40, 0x28C, 2);
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80254C18 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -58,7 +58,7 @@ void obj101ChildInit(obj101ChildInit_StructA *arg0, obj101ChildInit_StructN **ar
     (*arg1)->unk30->unk4E = 0x80;
     (*arg1)->unk30->unk1C = 0.219999999f;
     (*arg1)->unk30->unk20 = 0.219999999f;
-    if (func_801302CC() == 0) {
+    if (gfxIsHiResVariant1() == 0) {
         (*arg1)->unk30->unk18 = 0.219999999f;
     } else {
         (*arg1)->unk30->unk18 = 0.25f;

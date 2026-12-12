@@ -21,7 +21,7 @@ extern u16 playerProbeTestAll(void *);
 struct playerProbeCollide_StructP { s32 a, b; };
 extern struct playerProbeCollide_StructP D_801E0B78;
 extern f64 D_801E2ED8;
-#define G ((struct playerProbeCollide_StructG *)&D_801BBBF0)
+#define G ((struct playerProbeCollide_StructG *)&gGameWork)
 
 void playerProbeCollide(struct playerProbeCollide_StructA *arg0) {
     Vec3f sp60[2];

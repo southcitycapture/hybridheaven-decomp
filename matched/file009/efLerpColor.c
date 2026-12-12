@@ -1,5 +1,5 @@
 #include "context.h"
-u8 func_801CD500(u8, u8, f32);
+u8 efLerpU8(u8, u8, f32);
 
 typedef struct efLerpColor_StructIn {
     u8 pad0[0x78];
@@ -23,8 +23,8 @@ typedef struct efLerpColor_StructOut {
 
 
 void efLerpColor(efLerpColor_StructIn *arg0, efLerpColor_StructOut *arg1, f32 arg2) {
-    arg1->unk48 = func_801CD500(arg0->unk78, arg0->unk7C, arg2);
-    arg1->unk49 = func_801CD500(arg0->unk79, arg0->unk7D, arg2);
-    arg1->unk4A = func_801CD500(arg0->unk7A, arg0->unk7E, arg2);
-    arg1->unk4B = func_801CD500(arg0->unk7B, arg0->unk7F, arg2);
+    arg1->unk48 = efLerpU8(arg0->unk78, arg0->unk7C, arg2);
+    arg1->unk49 = efLerpU8(arg0->unk79, arg0->unk7D, arg2);
+    arg1->unk4A = efLerpU8(arg0->unk7A, arg0->unk7E, arg2);
+    arg1->unk4B = efLerpU8(arg0->unk7B, arg0->unk7F, arg2);
 }

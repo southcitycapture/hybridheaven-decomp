@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(void *arg0, s32 arg1);
-void func_801CD878(void *arg0, void **arg1);
+void efFadeColorsByAge(void *arg0, void **arg1);
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -52,8 +52,8 @@ void efKind50Main(efKind50Main_Struct *arg0, efKind50Main_StructObj **arg1) {
 
     if (D_801BCC21 != 6) {
         {
-extern void func_801CD878();
-            func_801CD878();
+extern void efFadeColorsByAge();
+            efFadeColorsByAge();
         }
         q = (f32)((f64)(f32)((f64)arg0->unk92 + 1.0) / ((f64)arg0->unk90 + 1.0));
         i = 0;

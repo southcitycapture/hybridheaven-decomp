@@ -17,7 +17,7 @@ typedef struct battleGrappleAvoidWall_Tmp {
     s32 c;
 } battleGrappleAvoidWall_Tmp;
 
-extern void *func_80225664(void *, s32, s32);
+extern void *battleFighterMotionRequest(void *, s32, s32);
 extern void D_8013A28C(s32, battleGrappleAvoidWall_Tmp);
 extern u8 battleGrappleWallProbe(s32, battleGrappleAvoidWall_Struct *);
 
@@ -29,12 +29,12 @@ void battleGrappleAvoidWall(void *arg0, void *arg1) {
     u8 r;
     battleGrappleAvoidWall_Tmp tmp;
 
-    if ((s32)arg0 != *(s32 *)(D_801BBBF0 + 0xDC)) {
-        other = *(s32 *)(D_801BBBF0 + 0xDC);
+    if ((s32)arg0 != *(s32 *)(gGameWork + 0xDC)) {
+        other = *(s32 *)(gGameWork + 0xDC);
     } else {
-        other = *(s32 *)(D_801BBBF0 + 0xEC);
+        other = *(s32 *)(gGameWork + 0xEC);
     }
-    if ((s32)arg0 == *(s32 *)(D_801BBBF0 + 0xDC)) {
+    if ((s32)arg0 == *(s32 *)(gGameWork + 0xDC)) {
         s = (battleGrappleAvoidWall_Struct *)&D_801BC03C;
     } else {
         s = (battleGrappleAvoidWall_Struct *)&D_801BC3D8;
@@ -71,12 +71,12 @@ void battleGrappleAvoidWall(void *arg0, void *arg1) {
         lo = 0x01900086;
         hi = 0x01900087;
     }
-    func_80225664(&tmp, (s32)arg0, lo);
+    battleFighterMotionRequest(&tmp, (s32)arg0, lo);
     D_8013A28C((s32)arg1, tmp);
     gobjSetMidProc((s32)arg0, battleGrappleMoveWaitStep);
     gobjCollectDobjs(other);
-    func_80225664(&tmp, other, hi);
-    D_8013A28C((s32)D_8008DA88, tmp);
+    battleFighterMotionRequest(&tmp, other, hi);
+    D_8013A28C((s32)gProcDobjs, tmp);
     gobjCollectDobjs(arg0);
     gobjSetMidProc(other, battleGrappleMovePartnerWait);
 }

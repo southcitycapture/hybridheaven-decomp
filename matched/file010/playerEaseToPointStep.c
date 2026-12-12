@@ -1,7 +1,7 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern u8 gGameWork[];
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 
 
@@ -21,7 +21,7 @@ typedef struct playerEaseToPointStep_Struct_Global {
     u8 pad[0xE0];
     playerEaseToPointStep_Struct_C *unkE0;
 } playerEaseToPointStep_Struct_Global;
-#define OBJ (((playerEaseToPointStep_Struct_Global *)&D_801BBBF0)->unkE0->unk2C)
+#define OBJ (((playerEaseToPointStep_Struct_Global *)&gGameWork)->unkE0->unk2C)
 
 void playerEaseToPointStep(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     f32 x;
@@ -32,9 +32,9 @@ void playerEaseToPointStep(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
     s16 v;
     s16 h;
 
-    sn = func_8001EAD0(arg4);
+    sn = mathSinTbl13(arg4);
     x = arg0 - sn * arg3;
-    cs = func_8001EB64(arg4);
+    cs = mathCosTbl13(arg4);
     z = arg2 - cs * arg3;
     OBJ->unk4 = OBJ->unk4 + (x - OBJ->unk4) * 0.25;
     OBJ->unkC = OBJ->unkC + (z - OBJ->unkC) * 0.25;

@@ -58,14 +58,14 @@ struct battleFighterStartLookAround_Dev {
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
 };
-#define DEV_8021DC6C (*(struct battleFighterStartLookAround_Dev *)&D_801BBBF0)
+#define DEV_8021DC6C (*(struct battleFighterStartLookAround_Dev *)&gGameWork)
 extern s32 D_802256E4(struct battleFighterStartLookAround_Vec *, s32, s32);
 extern s32 D_80011140(s32, s32, struct battleFighterStartLookAround_Vec, s32);
 struct battleFighterQuickStep_Struct;
 struct battleFighterStartCommand11_Struct;
 extern struct battleFighterQuickStep_Struct D_801BC03C;
 extern struct battleFighterQuickStep_Struct D_801BC3D8;
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 extern void battleFighterLookAround();
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 void battleFighterStartBattleEnd(s32 arg0, s32 arg1);

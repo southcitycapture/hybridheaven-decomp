@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjDestroy();
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
 
 extern f32 D_80389DC0;
@@ -30,9 +30,9 @@ void fxPoolType33Step(struct fxPoolType33Step_Struct *arg0, s32 arg1)
     {
       x = randInt(0xC8);
       y = randInt(0xC8);
-      func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) (x - 0x64)) / 100.0), (f32) (((f64) (y - 0x32)) / 100.0), (f32) (-(((f64) (randInt(0xC8) - 0x64)) / 100.0)), -0.0199999996f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xDC, -0xE, 0.00499999989f, 0x15, 0);
+      fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) (x - 0x64)) / 100.0), (f32) (((f64) (y - 0x32)) / 100.0), (f32) (-(((f64) (randInt(0xC8) - 0x64)) / 100.0)), -0.0199999996f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xDC, -0xE, 0.00499999989f, 0x15, 0);
     }
-    func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0x78, -4, 0.0399999991f, 0, 0);
+    fxSpawnParticle(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0x78, -4, 0.0399999991f, 0, 0);
     gobjDestroy(arg0);
   }
 }

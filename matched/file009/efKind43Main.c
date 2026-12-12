@@ -2,8 +2,8 @@
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 extern void gobjSetMidProc(void *arg0, s32 arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 randInt(s32);
 extern void dobjTexAnimStep(void *, s32);
 typedef struct efDestroyDobjs_Struct {
@@ -67,8 +67,8 @@ void efKind43Main(efKind43Main_StructA *arg0, efKind43Main_StructB **arg1) {
                 s = arg1[i]->unk30;
                 if (s->unk3B == 7 && s->unk3C == 1) {
                     r = randInt(0x2000);
-                    s->unk4 = func_8001EAD0(r) * 5.0 + arg0->unk6C;
-                    s->unkC = func_8001EB64(r) * 5.0 + arg0->unk74;
+                    s->unk4 = mathSinTbl13(r) * 5.0 + arg0->unk6C;
+                    s->unkC = mathCosTbl13(r) * 5.0 + arg0->unk74;
                     s->unk8 = s->unk8 + (f64)(u32)arg0->unk94;
                 }
                 k = (f64)(u32)s->unk3B * 0.125;

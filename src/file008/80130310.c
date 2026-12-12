@@ -10,8 +10,8 @@ extern f32 D_801773A4[];
 extern f32 D_801783A0[];
 extern f32 D_801783A4[];
 extern f32 mathAtan2Rad(f32, f32);
-extern f32 func_8001EAD0(s16);                             /* extern */
-extern f32 func_8001EB64(s16);                             /* extern */
+extern f32 mathSinTbl13(s16);                             /* extern */
+extern f32 mathCosTbl13(s16);                             /* extern */
 extern f32 func_8002FC20(f32);
 extern f32 mathSinCosU16(s32, f32 *);                      /* extern */
 #define mathSinCos mathSinCos__decl

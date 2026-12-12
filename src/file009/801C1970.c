@@ -24,7 +24,7 @@ const u8 D_801E2620[0xB8] =
     "\265\336\244\313\315\275\304\352\312\321\271\271\n\000\000\000"
     "\314\334\305\252\303\317\305\376\303\345\n";
 
-#define D_801BBBF0 D_801BBBF0__playerScriptDispatch
+#define gGameWork gGameWork__playerScriptDispatch
 #define gobjSetMidProc gobjSetMidProc__playerScriptDispatch
 #define playerRequestDispatch playerRequestDispatch__playerScriptDispatch
 #define playerRequest1Stand_Obj playerRequest1Stand_Obj__playerScriptDispatch
@@ -33,10 +33,10 @@ const u8 D_801E2620[0xB8] =
 #define playerRequest5Walk_StructGlobal playerRequest5Walk_StructGlobal__playerScriptDispatch
 #define playerActDispatch playerActDispatch__playerScriptDispatch
 #define playerEventDispatch playerEventDispatch__playerScriptDispatch
-#define func_801E5010 func_801E5010__playerScriptDispatch
+#define playerMoveMain playerMoveMain__playerScriptDispatch
 #define obj096PlayerScriptStart obj096PlayerScriptStart__playerScriptDispatch
-#define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define G ((playerRequest5Walk_StructGlobal *)gGameWork)
+extern u8 gGameWork[];
 typedef struct playerRequest1Run_StructDC {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -64,7 +64,7 @@ typedef struct playerRequest5Walk_StructGlobal {
     u8 pad8[4];
     u16 unkF0C;
 } playerRequest5Walk_StructGlobal;
-#define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
+#define G ((playerRequest5Walk_StructGlobal *)gGameWork)
 extern void gobjSetMidProc(void *a, void *b);
 struct playerRequest1Stand_Sub {
     u8 pad[0x78];
@@ -81,7 +81,7 @@ struct playerRequest1Stand_Obj {
     struct playerRequest1Stand_Sub *unk5C;
 };
 void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1);
-extern void func_801E5010();
+extern void playerMoveMain();
 extern void obj096PlayerScriptStart();
 extern void playerActDispatch();
 extern void playerEventDispatch();
@@ -101,7 +101,7 @@ void playerScriptDispatch(void *arg0, s32 arg1)
             gobjSetMidProc(arg0, playerRequestDispatch);
             break;
         case 2:
-            D_801BBBF0[0x230] = 0;
+            gGameWork[0x230] = 0;
             gobjSetMidProc(arg0, playerActDispatch);
             break;
         case 3:
@@ -110,11 +110,11 @@ void playerScriptDispatch(void *arg0, s32 arg1)
         }
     } else {
         G->unk18E = 0;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequestDispatch
 #undef playerRequest1Stand_Obj
@@ -123,10 +123,10 @@ void playerScriptDispatch(void *arg0, s32 arg1)
 #undef playerRequest5Walk_StructGlobal
 #undef playerActDispatch
 #undef playerEventDispatch
-#undef func_801E5010
+#undef playerMoveMain
 #undef obj096PlayerScriptStart
 
-#define D_801BBBF0 D_801BBBF0__playerRequestDispatch
+#define gGameWork gGameWork__playerRequestDispatch
 #define gobjSetMidProc gobjSetMidProc__playerRequestDispatch
 #define playerRequest1Stand playerRequest1Stand__playerRequestDispatch
 #define playerRequest7Stand playerRequest7Stand__playerRequestDispatch
@@ -135,7 +135,7 @@ void playerScriptDispatch(void *arg0, s32 arg1)
 #define playerRequest2Init playerRequest2Init__playerRequestDispatch
 #define playerRequest5Init playerRequest5Init__playerRequestDispatch
 #define playerRequest6Move playerRequest6Move__playerRequestDispatch
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *a, void *b);
 struct playerRequest1Stand_Sub {
     u8 pad[0x78];
@@ -181,7 +181,7 @@ struct playerRequestDispatch_StructGlobal {
     u16 mode;
 };
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequest1Stand
 #undef playerRequest7Stand
@@ -190,7 +190,7 @@ struct playerRequestDispatch_StructGlobal {
 #undef playerRequest2Init
 #undef playerRequest5Init
 #undef playerRequest6Move
-#define D_801BBBF0 D_801BBBF0__playerRequestDispatch_23b117b8
+#define gGameWork gGameWork__playerRequestDispatch_23b117b8
 #define gobjSetMidProc gobjSetMidProc__playerRequestDispatch_23b117b8
 #define playerRequestDispatch_StructGlobal playerRequestDispatch_StructGlobal__playerRequestDispatch_23b117b8
 #define playerRequest1Stand playerRequest1Stand__playerRequestDispatch_23b117b8
@@ -204,7 +204,7 @@ struct playerRequestDispatch_StructGlobal {
 #define playerRequest2Init playerRequest2Init__playerRequestDispatch_23b117b8
 #define playerRequest5Init playerRequest5Init__playerRequestDispatch_23b117b8
 #define playerRequest6Move playerRequest6Move__playerRequestDispatch_23b117b8
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *a, void *b);
 struct playerRequest1Stand_Sub {
     u8 pad[0x78];
@@ -250,7 +250,7 @@ struct playerRequestDispatch_StructGlobal {
     u16 mode;
 };
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequestDispatch_StructGlobal
 #undef playerRequest1Stand
@@ -264,7 +264,7 @@ struct playerRequestDispatch_StructGlobal {
 #undef playerRequest2Init
 #undef playerRequest5Init
 #undef playerRequest6Move
-#define D_801BBBF0 D_801BBBF0__playerRequestDispatch_82da9d88
+#define gGameWork gGameWork__playerRequestDispatch_82da9d88
 #define gobjSetMidProc gobjSetMidProc__playerRequestDispatch_82da9d88
 #define playerRequestDispatch_StructGlobal playerRequestDispatch_StructGlobal__playerRequestDispatch_82da9d88
 #define playerRequest1Stand playerRequest1Stand__playerRequestDispatch_82da9d88
@@ -282,7 +282,7 @@ struct playerRequestDispatch_StructGlobal {
 #define playerRequest5Init_StructArg playerRequest5Init_StructArg__playerRequestDispatch_82da9d88
 #define playerRequest5Init_StructInner playerRequest5Init_StructInner__playerRequestDispatch_82da9d88
 #define playerRequest6Move playerRequest6Move__playerRequestDispatch_82da9d88
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *a, void *b);
 extern void playerRequest1Stand();
 struct playerRequest1Stand_Sub {
@@ -355,7 +355,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
     arg0->unk44 = 0.0f;
     arg0->unk40 = 0.0f;
     arg0->unk48 = 0.0f;
-    g = (struct playerRequestDispatch_StructGlobal *)D_801BBBF0;
+    g = (struct playerRequestDispatch_StructGlobal *)gGameWork;
     g->timer = 0;
     g->mode = 2;
     switch (g->state) {
@@ -368,7 +368,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
     case 7: gobjSetMidProc(arg0, playerRequest7Stand); break;
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequestDispatch_StructGlobal
 #undef playerRequest1Stand
@@ -386,7 +386,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
 #undef playerRequest5Init_StructArg
 #undef playerRequest5Init_StructInner
 #undef playerRequest6Move
-#define D_801BBBF0 D_801BBBF0__playerRequestDispatch_23b117b8
+#define gGameWork gGameWork__playerRequestDispatch_23b117b8
 #define gobjSetMidProc gobjSetMidProc__playerRequestDispatch_23b117b8
 #define playerRequestDispatch_StructGlobal playerRequestDispatch_StructGlobal__playerRequestDispatch_23b117b8
 #define playerRequest1Stand playerRequest1Stand__playerRequestDispatch_23b117b8
@@ -400,7 +400,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
 #define playerRequest2Init playerRequest2Init__playerRequestDispatch_23b117b8
 #define playerRequest5Init playerRequest5Init__playerRequestDispatch_23b117b8
 #define playerRequest6Move playerRequest6Move__playerRequestDispatch_23b117b8
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequestDispatch_StructGlobal
 #undef playerRequest1Stand
@@ -414,7 +414,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
 #undef playerRequest2Init
 #undef playerRequest5Init
 #undef playerRequest6Move
-#define D_801BBBF0 D_801BBBF0__playerRequestDispatch
+#define gGameWork gGameWork__playerRequestDispatch
 #define gobjSetMidProc gobjSetMidProc__playerRequestDispatch
 #define playerRequest1Stand playerRequest1Stand__playerRequestDispatch
 #define playerRequest7Stand playerRequest7Stand__playerRequestDispatch
@@ -423,7 +423,7 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
 #define playerRequest2Init playerRequest2Init__playerRequestDispatch
 #define playerRequest5Init playerRequest5Init__playerRequestDispatch
 #define playerRequest6Move playerRequest6Move__playerRequestDispatch
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequest1Stand
 #undef playerRequest7Stand
@@ -433,10 +433,10 @@ void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1)
 #undef playerRequest5Init
 #undef playerRequest6Move
 
-#define D_801BBBF0 D_801BBBF0__playerRequest1Stand
+#define gGameWork gGameWork__playerRequest1Stand
 #define gobjSetMidProc gobjSetMidProc__playerRequest1Stand
 #define playerRequest1Run playerRequest1Run__playerRequest1Stand
-#define func_801E5010 func_801E5010__playerRequest1Stand
+#define playerMoveMain playerMoveMain__playerRequest1Stand
 /* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
 extern playerRequest3Init_StructB00 D_801E0B00;
 
@@ -459,17 +459,17 @@ struct playerRequest1Stand_Global {
     u16 unk190;
     u16 unk192;
 };
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc();
-extern void func_801E5010();
+extern void playerMoveMain();
 extern void playerRequest1Run();
 
 void playerRequest1Stand(struct playerRequest1Stand_Obj1B38 *arg0, s32 arg1) {
     playerRequest3Init_StructB00 *param = &D_801E0B00;
     struct playerRequest1Stand_Sub1B38 *inner = arg0->unk5C;
 
-    if (((struct playerRequest1Stand_Global *)D_801BBBF0)->unk192 == 7) {
-        gobjSetMidProc(arg0, func_801E5010);
+    if (((struct playerRequest1Stand_Global *)gGameWork)->unk192 == 7) {
+        gobjSetMidProc(arg0, playerMoveMain);
         return;
     }
     arg0->unk2C &= ~0x80;
@@ -477,7 +477,7 @@ void playerRequest1Stand(struct playerRequest1Stand_Obj1B38 *arg0, s32 arg1) {
     arg0->unk44 = 0.0f;
     arg0->unk40 = 0.0f;
     arg0->unk48 = 0.0f;
-    if (((struct playerRequest1Stand_Global *)D_801BBBF0)->unk190 == 4) {
+    if (((struct playerRequest1Stand_Global *)gGameWork)->unk190 == 4) {
         param->unk0 = 0x01680042;
         param->unk8 = 9.0f;
     } else {
@@ -489,21 +489,21 @@ void playerRequest1Stand(struct playerRequest1Stand_Obj1B38 *arg0, s32 arg1) {
     inner->unk78 = 1;
     gobjSetMidProc(arg0, playerRequest1Run);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef playerRequest1Run
-#undef func_801E5010
+#undef playerMoveMain
 
 extern void gobjSetMidProc();
-extern s32 func_80010550();
-extern u8 D_801BBBF0[];
-extern void func_801E5010();
+extern s32 motionPlay();
+extern u8 gGameWork[];
+extern void playerMoveMain();
 typedef struct playerRequest6Move_Struct388500 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } playerRequest6Move_Struct388500;
-extern s32 func_8012CE9C(s32, void *, playerRequest6Move_Struct388500, s32);
+extern s32 objMotionStep(s32, void *, playerRequest6Move_Struct388500, s32);
 
 typedef struct playerRequest1Run_StructDC {
     u8 pad0[0x2C];
@@ -539,7 +539,7 @@ typedef struct playerRequest1Run_StructVec {
 } playerRequest1Run_StructVec;
 
 extern void playerRequestDispatch();
-#define G ((playerRequest1Run_StructBBBF0 *)D_801BBBF0)
+#define G ((playerRequest1Run_StructBBBF0 *)gGameWork)
 
 void playerRequest1Run(playerRequest1Run_StructArg *arg0, s32 arg1) {
     void *t7;
@@ -548,23 +548,23 @@ void playerRequest1Run(playerRequest1Run_StructArg *arg0, s32 arg1) {
     t7 = arg0->unk5C;
     sp24 = t7;
     if (G->unk190 == 4) {
-        if (func_8012CE9C(arg1, t7, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xF) != 0) {
+        if (objMotionStep(arg1, t7, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xF) != 0) {
             return;
         }
         goto block_4;
     }
-    if (func_8012CE9C(arg1, sp24, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) != 0) {
+    if (objMotionStep(arg1, sp24, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) != 0) {
         return;
     }
 block_4:
-    func_80010550(arg1, sp24);
+    motionPlay(arg1, sp24);
     G->unk196 = 1;
     if (G->unk194 == 1) {
         gobjSetMidProc(arg0, playerRequestDispatch);
         return;
     }
     if (G->unk192 == 7) {
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
         return;
     }
     if (G->unk194 == 2) {
@@ -573,7 +573,7 @@ block_4:
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }
 
@@ -643,7 +643,7 @@ void playerRequest7Stand(struct playerRequest7Stand_Obj *arg0, s32 arg1) {
     D_801E0B00.unk6 = 0x1100;
     D_801E0B00.unk8 = 1.0f;
     temp_a1->unk78 = 1;
-    func_80010550(arg1, temp_a1, arg0, arg1);
+    motionPlay(arg1, temp_a1, arg0, arg1);
     gobjSetMidProc(arg0, &playerRequest7Run);
 }
 #undef D_801E0B00
@@ -667,7 +667,7 @@ void playerRequest7Run(playerRequest7Run_Arg0 *arg0, s32 arg1) {
     void *var_a1;
 
     var_a1 = arg0->unk5C;
-    func_80010550(arg1, var_a1, arg1);
+    motionPlay(arg1, var_a1, arg1);
     D_801BBD86 = 1;
     gobjSetMidProc(arg0, playerRequest7Wait);
 }
@@ -700,17 +700,17 @@ typedef struct playerRequest7Wait_StructArg {
 } playerRequest7Wait_StructArg;
 
 void playerRequest7Wait(void *arg0, s32 arg1) {
-    if (((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unk194 == 2) {
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unk18E = 3;
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unk190 = 0;
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkEF0 = ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkEF0 & 0xFFBF;
-        ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C = ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C | 0x40;
-        ((playerRequest7Wait_StructArg *) arg0)->unk54 = ((playerRequest7Wait_StructBBBF0 *) &D_801BBBF0)->unkEFC;
-        gobjSetMidProc(arg0, &func_801E5010);
+    if (((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unk194 == 2) {
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unk18E = 3;
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unk190 = 0;
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkEF0 = ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkEF0 & 0xFFBF;
+        ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkDC->unk2C = ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkDC->unk2C | 0x40;
+        ((playerRequest7Wait_StructArg *) arg0)->unk54 = ((playerRequest7Wait_StructBBBF0 *) &gGameWork)->unkEFC;
+        gobjSetMidProc(arg0, &playerMoveMain);
     }
 }
 
-#define D_801BBBF0 D_801BBBF0__playerRequest3Init
+#define gGameWork gGameWork__playerRequest3Init
 #define playerRequest3Motion playerRequest3Motion__playerRequest3Init
 
 typedef struct playerRequest3Init_StructInner {
@@ -736,14 +736,14 @@ typedef struct playerRequest3Init_StructBBBF0 {
 
 
 extern void playerRequest3Motion();
-extern playerRequest3Init_StructBBBF0 D_801BBBF0;
+extern playerRequest3Init_StructBBBF0 gGameWork;
 
 void playerRequest3Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
     playerRequest3Init_StructInner *inner;
     playerRequest3Init_StructBBBF0 *src;
     playerRequest3Init_StructB00 *dst;
 
-    src = &D_801BBBF0;
+    src = &gGameWork;
     inner = arg0->unk5C;
     dst = &D_801E0B00;
     dst->unk4 = 0;
@@ -753,7 +753,7 @@ void playerRequest3Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
     inner->unk78 = 1;
     gobjSetMidProc(arg0, playerRequest3Motion, src);
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef playerRequest3Motion
 
 
@@ -786,26 +786,26 @@ typedef struct playerRequest3Motion_StructBBBF0 {
 
 void playerRequest3Motion(playerRequest3Motion_StructArg *arg0, s32 arg1) {
     extern void playerRequestDispatch();
-    extern void func_801E5010();
+    extern void playerMoveMain();
     s32 temp_a1;
     s32 temp_a0;
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) == 0) {
-        func_80010550(arg1, temp_a1);
-        temp_a0 = ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unk194;
-        ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unk196 = 1;
+    if (objMotionStep(arg1, temp_a1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) == 0) {
+        motionPlay(arg1, temp_a1);
+        temp_a0 = ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unk194;
+        ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unk196 = 1;
         if (temp_a0 == 1) {
             gobjSetMidProc(arg0, playerRequestDispatch);
-            temp_a0 = ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unk194;
+            temp_a0 = ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unk194;
         }
         if (temp_a0 == 2) {
-            ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unk18E = 3;
-            ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unk190 = 0;
-            ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unkEF0 = ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unkEF0 & 0xFFBF;
-            ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unkDC->unk2C = ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unkDC->unk2C | 0x40;
-            arg0->unk54 = ((playerRequest3Motion_StructBBBF0 *)&D_801BBBF0)->unkEFC;
-            gobjSetMidProc(arg0, func_801E5010);
+            ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unk18E = 3;
+            ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unk190 = 0;
+            ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unkEF0 = ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unkEF0 & 0xFFBF;
+            ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unkDC->unk2C = ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unkDC->unk2C | 0x40;
+            arg0->unk54 = ((playerRequest3Motion_StructBBBF0 *)&gGameWork)->unkEFC;
+            gobjSetMidProc(arg0, playerMoveMain);
         }
     }
 }
@@ -818,7 +818,7 @@ void playerRequest4Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
     playerRequest3Init_StructBBBF0 *src;
     playerRequest3Init_StructInner *inner;
 
-    src = (playerRequest3Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerRequest3Init_StructBBBF0 *) gGameWork;
     inner = arg0->unk5C;
     D_801E0B00.unk4 = 0;
     D_801E0B00.unk0 = src->unkF10;
@@ -835,8 +835,8 @@ void playerRequest4Motion(playerRequest1Run_StructArg *arg0, s32 arg1) {
     extern void playerRequest1Stand();
 
     temp_a1 = arg0->unk5C;
-    if (func_8012CE9C(arg1, temp_a1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) == 0) {
-        if (func_80010550(arg1, temp_a1) != 0) {
+    if (objMotionStep(arg1, temp_a1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) == 0) {
+        if (motionPlay(arg1, temp_a1) != 0) {
             gobjSetMidProc(arg0, playerRequest1Stand);
         }
     }
@@ -850,7 +850,7 @@ void playerRequest2Init(playerRequest3Init_StructArg *arg0, s32 arg1) {
     playerRequest3Init_StructBBBF0 *src;
     playerRequest3Init_StructInner *inner;
 
-    src = (playerRequest3Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerRequest3Init_StructBBBF0 *) gGameWork;
     inner = arg0->unk5C;
     D_801E0B00.unk4 = 0;
     D_801E0B00.unk0 = src->unkF10;
@@ -888,20 +888,20 @@ typedef struct playerRequest2Walk_StructG {
     u8 pad4[4];
     u16 unkF0C;
 } playerRequest2Walk_StructG;
-extern s32 func_8012AE54(void *, s32, s32, f32);
-extern void func_8012AEE0(void *, f32);
+extern s32 objIsFartherXZ(void *, s32, s32, f32);
+extern void objSetVelFromYaw(void *, f32);
 extern void playerRequest1Stand();
-#define G2 ((playerRequest2Walk_StructG *)D_801BBBF0)
+#define G2 ((playerRequest2Walk_StructG *)gGameWork)
 
-extern s32 func_8012A7F4();
+extern s32 objTurnToPoint();
 void playerRequest2Walk(playerRequest2Walk_StructArg *arg0, s32 arg1) {
     playerRequest7Stand_StructInner *sp2C = arg0->unk5C;
 
     arg0->unk24->unk2C->unk12 += G2->unkF0C;
-    func_8012A7F4(arg0, G2->unk198, G2->unk1A0, 0x80);
-    func_8012AEE0(arg0, G2->unkF04);
+    objTurnToPoint(arg0, G2->unk198, G2->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, G2->unkF04);
     arg0->unk24->unk2C->unk12 -= G2->unkF0C;
-    if (func_8012AE54(arg0, G2->unk198, G2->unk1A0, 3.0f) == 0) {
+    if (objIsFartherXZ(arg0, G2->unk198, G2->unk1A0, 3.0f) == 0) {
         gobjSetMidProc(arg0, playerRequest1Stand);
         return;
     }
@@ -910,8 +910,8 @@ void playerRequest2Walk(playerRequest2Walk_StructArg *arg0, s32 arg1) {
         gobjSetMidProc(arg0, playerRequest1Stand);
         return;
     }
-    if (func_8012CE9C(arg1, sp2C, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
-        func_80010550(arg1, sp2C);
+    if (objMotionStep(arg1, sp2C, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
+        motionPlay(arg1, sp2C);
     }
 }
 
@@ -941,7 +941,7 @@ void playerRequest5Init(playerRequest5Init_StructArg *arg0, s32 arg1) {
     playerRequest5Init_StructInner *inner;
     playerRequest5Init_StructBBBF0 *src;
 
-    src = (playerRequest5Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerRequest5Init_StructBBBF0 *) gGameWork;
     inner = arg0->unk5C;
     D_801E0B00.unk4 = 0;
     D_801E0B00.unk0 = src->unkF10;
@@ -989,10 +989,10 @@ typedef struct playerRequest5Walk_StructGlobal {
 } playerRequest5Walk_StructGlobal;
 
 #undef G
-#define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
+#define G ((playerRequest5Walk_StructGlobal *)gGameWork)
 
 
-extern s32 func_8012A7F4();
+extern s32 objTurnToPoint();
 void playerRequest5Walk(playerRequest5Walk_StructObj *arg0, s32 arg1) {
     playerRequest7Stand_StructInner *temp_s1;
     playerRequest2Walk_StructInner *temp_v0;
@@ -1000,8 +1000,8 @@ void playerRequest5Walk(playerRequest5Walk_StructObj *arg0, s32 arg1) {
     temp_v0 = arg0->unk24->unk2C;
     temp_s1 = arg0->unk5C;
     temp_v0->unk12 += G->unkF0C;
-    func_8012A7F4(arg0, G->unk198, G->unk1A0, 0x80);
-    func_8012AEE0(arg0, G->unkF04);
+    objTurnToPoint(arg0, G->unk198, G->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, G->unkF04);
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk12 -= G->unkF0C;
     if (G->unk194 == 2) {
@@ -1010,15 +1010,15 @@ void playerRequest5Walk(playerRequest5Walk_StructObj *arg0, s32 arg1) {
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else if (G->unk194 == 1U) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerRequest1Stand);
-    } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
+    } else if (objIsFartherXZ(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerRequest6Move);
-    } else if (func_8012CE9C(arg1, temp_s1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
-        func_80010550(arg1, temp_s1);
+    } else if (objMotionStep(arg1, temp_s1, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
+        motionPlay(arg1, temp_s1);
     }
 }
 #undef playerRequest6Move
@@ -1048,7 +1048,7 @@ typedef struct playerRequest6Move_StructBBBF0 {
 } playerRequest6Move_StructBBBF0;
 
 
-extern void func_8012AAE8(void *, s32, s32, s32, f32);
+extern void objSetVelToPoint(void *, s32, s32, s32, f32);
 extern playerRequest6Move_Struct388500 D_80388500;
 
 void playerRequest6Move(playerRequest3Init_StructArg *arg0, s32 arg1) {
@@ -1056,12 +1056,12 @@ void playerRequest6Move(playerRequest3Init_StructArg *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk54 = 1;
-    func_8012AAE8(arg0, ((playerRequest6Move_StructBBBF0 *) &D_801BBBF0)->unk198, ((playerRequest6Move_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk8, ((playerRequest6Move_StructBBBF0 *) &D_801BBBF0)->unk1A0, 1.0f);
-    if (func_8012CE9C(arg1, sp2C, D_80388500, 0xA) == 0) {
-        func_80010550(arg1, sp2C);
-        if (func_8012A7F4(arg0, ((playerRequest6Move_StructBBBF0 *) &D_801BBBF0)->unkF14, ((playerRequest6Move_StructBBBF0 *) &D_801BBBF0)->unkF18, 0x100) == 0) {
+    objSetVelToPoint(arg0, ((playerRequest6Move_StructBBBF0 *) &gGameWork)->unk198, ((playerRequest6Move_StructBBBF0 *) &gGameWork)->unkE0->unk2C->unk8, ((playerRequest6Move_StructBBBF0 *) &gGameWork)->unk1A0, 1.0f);
+    if (objMotionStep(arg1, sp2C, D_80388500, 0xA) == 0) {
+        motionPlay(arg1, sp2C);
+        if (objTurnToPoint(arg0, ((playerRequest6Move_StructBBBF0 *) &gGameWork)->unkF14, ((playerRequest6Move_StructBBBF0 *) &gGameWork)->unkF18, 0x100) == 0) {
             sp2C->unk78 = 1;
-            ((playerRequest6Move_StructBBBF0 *) &D_801BBBF0)->unk196 = 1;
+            ((playerRequest6Move_StructBBBF0 *) &gGameWork)->unk196 = 1;
             gobjSetMidProc(arg0, playerRequest1Stand);
         }
     }

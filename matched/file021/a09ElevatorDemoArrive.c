@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 D_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern struct obj126StartScript_Struct D_801BBBF0;
+extern struct obj126StartScript_Struct gGameWork;
 extern u8 D_80256EB8[];
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_801C2F0C(u16, void *);
@@ -19,7 +19,7 @@ void a09ElevatorDemoArrive(struct a09ElevatorDemoArrive_Obj *arg0, s32 arg1) {
 
     if (arg0->unk3C == 1) {
         D_8011AAF4(D_80256EB8, 0x99, (s32)arg0, 0, 1, 0.0f, (-283.899994f), (-551.400024f), 605.200012f, 0.0f, -231.0f, (-585.0f), 511.0f, 0.0f, 35.0f, -1, -1);
-        b = (u8 *)&D_801BBBF0;
+        b = (u8 *)&gGameWork;
         b[0x434] = 1;
         ((struct a09ElevatorDemoArrive_Struct0 *)(*(u8 **)(b + 0xE0)))->unk2C->unk4 = -198.0f;
         ((struct a09ElevatorDemoArrive_Struct0 *)(*(u8 **)(b + 0xE0)))->unk2C->unk8 = -600.0f;

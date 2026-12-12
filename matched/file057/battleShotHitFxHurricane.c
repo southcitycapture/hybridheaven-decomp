@@ -39,7 +39,7 @@ extern f32 D_8038A0A0;
 extern f32 D_8038A0A4;
 
 extern void func_801CE1C8(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
-extern void func_80223B2C(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
+extern void battleFighterCalcEllipse(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
 void battleShotHitFxHurricane(battleShotHitFxHurricane_Arg *arg0, s32 arg1) {
     battleShotHitFxHurricane_Pos *sp9C;
     battleShotHitFxHurricane_Holder *h;
@@ -48,7 +48,7 @@ void battleShotHitFxHurricane(battleShotHitFxHurricane_Arg *arg0, s32 arg1) {
 
     h = arg0->unkC;
     sp9C = h->unk24->p;
-    func_80223B2C((s32)h, (battleItemFxRingEraser_Out *)&sp88, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->a, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->b);
+    battleFighterCalcEllipse((s32)h, (battleItemFxRingEraser_Out *)&sp88, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->a, *(battleItemFxRingEraser_Vec6 *)&h->unk5C->b);
     big = sp88.unkC < sp88.unk8 ? sp88.unk8 : sp88.unkC;
     big = (f32)((f64)big * 0.0018);
     if ((f64)big < 0.01) {
@@ -60,7 +60,7 @@ void battleShotHitFxHurricane(battleShotHitFxHurricane_Arg *arg0, s32 arg1) {
     func_801CE1C8(arg0, 0x28, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xC0, 0xFF, 0xFF, 0xFF, 0, 0x4D, 0x73, 0xA5, 0xFF, 0x4D, 0x73, 0xA5, 0, 6, 0x3C, big, 0.00999999978f, big, 0.0f, 4);
     func_801CE4D4(arg0, 0x2A, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x4D, 0x73, 0xA5, 0xFF, 0, 3, 0x32, 0.00999999978f, 5);
     func_801CE1C8(arg0, 0x29, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 2, 0x28, 0.0500000007f, 0.0500000007f, 0.0500000007f, 0.0f, 5);
-    func_802254F8(arg0, 0x3C, 4);
+    battleFighterRumblePlay(arg0, 0x3C, 4);
     arg0->unk3E = 0;
     gobjSetMidProc(arg0, battleShotHitFxHurricaneWait);
 }

@@ -1,8 +1,8 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 typedef struct battleShotMissPos_Obj { u8 pad[0x4C]; u8 unk4C; u8 pad2[0x5C-0x4D]; s32 unk5C; } battleShotMissPos_Obj;
 Vec3f battleShotMissPos(battleShotMissPos_Obj *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5);
 
@@ -32,7 +32,7 @@ typedef struct battleShotCreate_G {
     u8 pad1[0xEC - 0xE0];
     battleShotCreate_Struct *unkEC;
 } battleShotCreate_G;
-extern battleShotCreate_G D_801BBBF0;
+extern battleShotCreate_G gGameWork;
 extern u8 D_80385554[];
 extern battleShotCreate_Struct *D_8038CC10;
 extern void *gobjCreateChild(void *, void *);
@@ -44,13 +44,13 @@ void *battleShotCreate(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
     s32 sp4C;
     struct { Vec3f v; s32 w[2]; } sp38;
 
-    if (arg0 != D_801BBBF0.unkDC) {
-        s2 = D_801BBBF0.unkDC;
+    if (arg0 != gGameWork.unkDC) {
+        s2 = gGameWork.unkDC;
     } else {
-        s2 = D_801BBBF0.unkEC;
+        s2 = gGameWork.unkEC;
     }
     sp4C = s2->unk5C;
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         s1 = D_801BC03C;
     } else {
         s1 = D_801BC3D8;
@@ -63,9 +63,9 @@ void *battleShotCreate(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
         D_8038CC10->unk74 = v.z;
         gobjCollectDobjs(s2);
         if (s1[0x2DA] != 0) {
-            func_8013A334(&sp38.v,(s32)D_8008DA88, sp4C, 0x1A);
+            humanoidGetNodePos(&sp38.v,(s32)gProcDobjs, sp4C, 0x1A);
         } else {
-            sp38.v = battleShotMissPos((void *)s2, (s32)D_8008DA88, v.x, v.y, v.z);
+            sp38.v = battleShotMissPos((void *)s2, (s32)gProcDobjs, v.x, v.y, v.z);
         }
         gobjCollectDobjs(arg0);
         D_8038CC10->unk80 = sp38.v.x;

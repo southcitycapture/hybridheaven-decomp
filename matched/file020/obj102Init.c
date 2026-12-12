@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void objSetDobjKindModel(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct obj122Init_Struct_Quad {
     s32 unk0;
     s32 unk4;
@@ -12,7 +12,7 @@ typedef union obj122Init_Union_Quad {
 } obj122Init_Union_Quad;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern obj122Init_Union_Quad D_80164F40;
+extern obj122Init_Union_Quad gSdataModelDobjDesc;
 
 struct obj102Init_Inner {
     u8 pad0[4];
@@ -53,22 +53,22 @@ struct obj102Init_Arg0 {
 };
 void obj102Idle(s32 arg0, s32 arg1);
 void obj102WaitPlayer(void *arg0, s32 arg1);
-extern s32 func_80126CC0(void *, void *);
-extern s32 func_80133A24(s32);
-extern s32 func_8012C97C(s32, s32);
+extern s32 objStructStart(void *, void *);
+extern s32 evtFlagTest(s32);
+extern s32 kindGetAddr(s32, s32);
 extern u8 D_8017B608[];
 extern u8 D_8017B6C0[];
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 
 void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
     struct obj102Init_Quad sp38;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        if (func_80133A24(0x16E) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        if (evtFlagTest(0x16E) != 0) {
             gobjSetMidProc(arg0, obj102Idle);
             return;
         }
-        sp38 = *(struct obj102Init_Quad *)&D_80164F40;
+        sp38 = *(struct obj102Init_Quad *)&gSdataModelDobjDesc;
         sp38.unk4 = 0x80000300;
         dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000300;
@@ -78,7 +78,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         sp38.unk4 = 0x80000600;
         dobjCreate((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012C89C(arg0, 0, 0x284, 1);
+        objSetDobjKindModel(arg0, 0, 0x284, 1);
         arg1[0]->unk30->unk24 |= 0x100;
         arg1[0]->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
         arg1[0]->unk30->unk4 = 0.0f;
@@ -88,7 +88,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[0]->unk30->unk49 = 0xFF;
         arg1[0]->unk30->unk4A = 0xFF;
         arg1[0]->unk30->unk4B = 0xFF;
-        func_8012C89C(arg0, 1, 0x284, 2);
+        objSetDobjKindModel(arg0, 1, 0x284, 2);
         arg1[1]->unk30->unk24 |= 0x100;
         arg1[1]->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
         arg1[1]->unk30->unk4 = 0.0f;
@@ -98,7 +98,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[1]->unk30->unk49 = 0xFF;
         arg1[1]->unk30->unk4A = 0xFF;
         arg1[1]->unk30->unk4B = 0xFF;
-        func_8012C89C(arg0, 2, 0x28F, 4);
+        objSetDobjKindModel(arg0, 2, 0x28F, 4);
         arg1[2]->unk30->unk24 |= 0x100;
         arg1[2]->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
         arg1[2]->unk30->unk4 = 0.0f;
@@ -108,7 +108,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[2]->unk30->unk49 = 0xFF;
         arg1[2]->unk30->unk4A = 0xA6;
         arg1[2]->unk30->unk4B = 0xFF;
-        func_8012C89C(arg0, 3, 0x28F, 5);
+        objSetDobjKindModel(arg0, 3, 0x28F, 5);
         arg1[3]->unk30->unk24 |= 0x100;
         arg1[3]->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
         arg1[3]->unk30->unk4 = 0.0f;
@@ -119,7 +119,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[3]->unk30->unk4A = 0xFF;
         arg1[3]->unk30->unk4B = 0xFF;
         arg0->unk2C |= 0x800;
-        arg0->unk74 = func_8012C97C(0x284, 3);
+        arg0->unk74 = kindGetAddr(0x284, 3);
         arg0->unk78 = 0.0f;
         arg0->unk7C = 0.0f;
         arg0->unk80 = 0.0f;

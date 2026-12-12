@@ -15,7 +15,7 @@ typedef struct battleNoticeFlash_Obj {
     f32 unk74;
     u8 unk78;
 } battleNoticeFlash_Obj;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern u8 D_80387BD8[];
 
 void battleNoticeFlash(battleNoticeFlash_Struct *arg0, s32 arg1, u8 arg2) {
@@ -28,7 +28,7 @@ void battleNoticeFlash(battleNoticeFlash_Struct *arg0, s32 arg1, u8 arg2) {
 
     source = arg0->unk5C;
     part = 0x20;
-    func_8013A334(sp2C, arg1, source, part);
+    humanoidGetNodePos(sp2C, arg1, source, part);
     objDef = D_80387BD8;
     temp_v0 = gobjCreateChild(arg0, objDef);
     if (temp_v0 != NULL) {

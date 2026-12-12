@@ -2,13 +2,13 @@
 
 #define obj023Main obj023Main__obj023Init
 
-extern s32 func_80126CC0(s32, void *);
+extern s32 objStructStart(s32, void *);
 extern void gobjSetMidProc(s32, void *);
-extern u8 func_80126EAC[];
+extern u8 objCommonDestruct[];
 extern u8 obj023Main[];
 
 void obj023Init(s32 arg0, s32 arg1) {
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
         gobjSetMidProc(arg0, obj023Main);
     }
 }
@@ -54,7 +54,7 @@ const u8 D_8018D780[0x298] =
 #define obj023PulseAlpha obj023PulseAlpha__obj023Main
 #define obj023CycleY obj023CycleY__obj023Main
 #define obj023SpinY obj023SpinY__obj023Main
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void obj023Idle(s32 arg0, s32 arg1);
 typedef struct obj023Spin_Inner {
     u8 pad0[0x10];
@@ -275,17 +275,17 @@ typedef struct obj023Main_StructGlob {
     void *unk1044;
 } obj023Main_StructGlob;
 
-#define G ((obj023Main_StructGlob *)D_801BBBF0)
-extern void func_8001F74C(void *);
-extern void *func_80005F6C(s32, void *);
+#define G ((obj023Main_StructGlob *)gGameWork)
+extern void gobjSetPausable(void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(s32, s32);
-extern void func_8012C784(s32, s32, s32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern s32 func_8000C3B0(obj023Main_StructMid *);
+extern void objSetDobjFromPlacement(s32, s32);
+extern void objSetDobjOwnKindModel(s32, s32, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern s32 dobjFlagsToDisplayList(obj023Main_StructMid *);
 extern s32 resSegToAddr(u16, s32);
-extern obj023Main_StructPair D_80164F30;
-extern obj023Main_StructPair D_80164F40;
+extern obj023Main_StructPair gNdataModelDobjDesc;
+extern obj023Main_StructPair gSdataModelDobjDesc;
 
 extern obj023Main_StructTbl *gKindTable[];
 extern u8 D_3000210[];
@@ -302,39 +302,39 @@ extern u8 D_8017B5A8[];
 extern u8 D_8017B668[];
 extern u8 D_8017B6C0[];
 extern u8 D_8017B710[];
-extern u8 func_80127014[];
-extern u8 func_8012E5B0[];
-extern u8 func_8012E6BC[];
+extern u8 objCommonHumanDestruct[];
+extern u8 humanoidPre[];
+extern u8 humanoidAft[];
 
 void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
     obj023Main_StructPair sp48;
     obj023Main_StructPair sp38;
 
-    func_8001F74C(arg0);
-    sp48 = D_80164F30;
-    sp38 = D_80164F40;
+    gobjSetPausable(arg0);
+    sp48 = gNdataModelDobjDesc;
+    sp38 = gSdataModelDobjDesc;
     switch (arg0->unk38->unk10 >> 0x18) {
     case 0:
         sp38.unk4 = 0x80000C00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk14 >> 0x10) & 0xFF);
+        objSetDobjFromPlacement((s32)arg0, 0);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk14 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
         break;
     case 1:
         sp38.unk4 = 0x80000B00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B0F8 | 0x40000000);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 2:
         sp38.unk4 = 0x80000A00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B710 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -346,14 +346,14 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
         (*arg1)->unk30->unk4F = (u8) G->unkF35;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 3:
         G->unk1044 = arg0;
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B668 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -365,16 +365,16 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
         (*arg1)->unk30->unk4F = (u8) G->unkF35;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 4:
         sp38.unk4 = 0x80000A00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B148 | 0x40000000);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
@@ -382,13 +382,13 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         break;
     case 5:
         sp38.unk4 = 0x80000C00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
         if (((arg0->unk38->unk10 >> 8) & 0xFF) == 1) {
             (*arg1)->unk30->unk24 = 0x13;
-            (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
+            (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
             (*arg1)->unk30->unk4C = (u8) G->unkF32;
             (*arg1)->unk30->unk4D = (u8) G->unkF33;
             (*arg1)->unk30->unk4E = (u8) G->unkF34;
@@ -397,32 +397,32 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         arg0->unk90 = (s32) (s16) (arg0->unk38->unk14 >> 0x10);
         arg0->unk94 = (s16) (arg0->unk38->unk14 & 0xFFFF);
         arg0->unk98 = (s32) (s16) (arg0->unk38->unk18 >> 0x10);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk20 = 1.0f;
         (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C = (*arg1)->unk30->unk20;
         gobjSetMidProc((s32)arg0, obj023Spin);
         return;
     case 6:
-        arg0->unk18 = func_8012E5B0;
-        arg0->unk20 = func_8012E6BC;
-        arg0->unk8C = func_80127014;
-        func_8013B570((s32)arg0, arg0->unk38->unk2, 2, 4, obj023MotionTilt);
+        arg0->unk18 = humanoidPre;
+        arg0->unk20 = humanoidAft;
+        arg0->unk8C = objCommonHumanDestruct;
+        modelCreate((s32)arg0, arg0->unk38->unk2, 2, 4, obj023MotionTilt);
         return;
     case 7:
         sp38.unk4 = 0x80000C00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
         if (((arg0->unk38->unk10 >> 8) & 0xFF) == 1) {
             (*arg1)->unk30->unk24 = 0x13;
-            (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
+            (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
             (*arg1)->unk30->unk4C = (u8) G->unkF32;
             (*arg1)->unk30->unk4D = (u8) G->unkF33;
             (*arg1)->unk30->unk4E = (u8) G->unkF34;
             (*arg1)->unk30->unk4F = (u8) G->unkF35;
         }
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         if ((arg0->unk38->unk10 & 0xFF) == 0) {
             (*arg1)->unk30->unk20 = 1.0f;
             (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C = (*arg1)->unk30->unk20;
@@ -433,7 +433,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
     case 8: {
         f32 scale;
         sp38.unk4 = 0x80000C00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
         scale = 0.100000001f;
         arg0->unk24->unk30->unk0 = 0x73;
@@ -448,9 +448,9 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         return;
     }
     case 9:
-        func_80005F6C((s32)arg0, &D_80164F40);
+        dobjCreateWrapper((s32)arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         arg0->unk74 = resSegToAddr(*gKindTable[arg0->unk36]->unk0, gKindTable[arg0->unk36]->unk4[(arg0->unk38->unk10 >> 0x10) & 0xFF]);
         arg0->unk78 = (f32) arg0->unk24->unk2C->unk4;
         arg0->unk7C = (f32) arg0->unk24->unk2C->unk8;
@@ -462,9 +462,9 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         return;
     case 10:
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk24 = 0x80000600;
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B5A8 | 0x40000000);
@@ -472,19 +472,19 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk48 = arg0->unk38->unk10 & 0xFF;
         (*arg1)->unk30->unk49 = arg0->unk38->unk14 >> 0x18;
         (*arg1)->unk30->unk4A = (arg0->unk38->unk14 >> 0x10) & 0xFF;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         arg0->unk90 = (s8) ((arg0->unk38->unk14 >> 8) & 0xFF);
         arg0->unk94 = (s8) (arg0->unk38->unk14 & 0xFF);
         arg0->unk98 = (s32) (s8) (arg0->unk38->unk18 >> 0x18);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk20 = 1.0f;
         (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C = (*arg1)->unk30->unk20;
         gobjSetMidProc((s32)arg0, obj023Spin);
         return;
     case 11:
-        func_80005F6C((s32)arg0, &D_80164F40);
+        dobjCreateWrapper((s32)arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         arg0->unk74 = resSegToAddr(*gKindTable[arg0->unk36]->unk0, gKindTable[arg0->unk36]->unk4[(arg0->unk38->unk10 >> 0x10) & 0xFF]);
         arg0->unk2C = (s32) (arg0->unk2C | 0x800);
         arg0->unk78 = (f32) arg0->unk24->unk30->unk4;
@@ -496,12 +496,12 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         break;
     case 12:
         sp38.unk4 = 0x80000A00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B1A0 | 0x40000000);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
@@ -509,9 +509,9 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         break;
     case 13:
         sp38.unk4 = 0x80000A00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B6C0 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -523,30 +523,30 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
         (*arg1)->unk30->unk4F = (u8) G->unkF35;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 14:
         sp38.unk4 = 0x80000C00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
         (*arg1)->unk30->unk4F = (u8) G->unkF35;
-        func_8012C784((s32)arg0, 0, 4);
+        objSetDobjOwnKindModel((s32)arg0, 0, 4);
         (*arg1)->unk30->unk20 = 1.0f;
         (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C = (*arg1)->unk30->unk20;
         gobjSetMidProc((s32)arg0, obj023WaitBattleStart);
         return;
     case 16:
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AAB8 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -556,32 +556,32 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4C = (arg0->unk38->unk14 >> 8) & 0xFF;
         (*arg1)->unk30->unk4D = arg0->unk38->unk14 & 0xFF;
         (*arg1)->unk30->unk4E = arg0->unk38->unk18 >> 0x18;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 17:
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AB18 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 18:
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AB68 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         break;
     case 19:
-        func_80005F6C((s32)arg0, &D_80164F40);
+        dobjCreateWrapper((s32)arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         arg0->unk74 = resSegToAddr(*gKindTable[arg0->unk36]->unk0, gKindTable[arg0->unk36]->unk4[(arg0->unk38->unk10 >> 0x10) & 0xFF]);
         arg0->unk2C = (s32) (arg0->unk2C | 0x800);
         arg0->unk78 = (f32) arg0->unk24->unk30->unk4;
@@ -594,10 +594,10 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         return;
     case 25:
         sp38.unk4 = 0x80000C00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjFromPlacement((s32)arg0, 0);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk30 = (s32)D_8017AF38;
         (*arg1)->unk30->unk24 |= 0x400;
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
@@ -607,23 +607,23 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         break;
     case 20:
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017ABB8 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
         (*arg1)->unk30->unk48 = 0xFF;
         (*arg1)->unk30->unk49 = 0xFF;
         (*arg1)->unk30->unk4A = 0xFF;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         gobjSetMidProc((s32)arg0, obj023PulseAlpha);
         return;
     case 21:
         sp38.unk4 = 0x80000A00;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B710 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -635,14 +635,14 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
         (*arg1)->unk30->unk4E = (u8) G->unkF34;
         (*arg1)->unk30->unk4F = (u8) G->unkF35;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         gobjSetMidProc((s32)arg0, obj023PulseAlpha);
         return;
     case 22:
         sp38.unk4 = 0x80000400;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AAB8 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -652,14 +652,14 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4C = (arg0->unk38->unk14 >> 8) & 0xFF;
         (*arg1)->unk30->unk4D = arg0->unk38->unk14 & 0xFF;
         (*arg1)->unk30->unk4E = arg0->unk38->unk18 >> 0x18;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         gobjSetMidProc((s32)arg0, obj023CycleY);
         return;
     case 23:
         sp38.unk4 = 0x80000500;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AAB8 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -669,14 +669,14 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4C = arg0->unk38->unk18 >> 0x18;
         (*arg1)->unk30->unk4D = (arg0->unk38->unk18 >> 0x10) & 0xFF;
         (*arg1)->unk30->unk4E = (arg0->unk38->unk18 >> 8) & 0xFF;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         gobjSetMidProc((s32)arg0, obj023PulseAlpha);
         return;
     case 24:
         sp38.unk4 = 0x80000600;
-        func_80005F6C((s32)arg0, &sp38);
+        dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
-        func_8012636C((s32)arg0, 0);
+        objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AAB8 | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
@@ -686,7 +686,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         (*arg1)->unk30->unk4C = (arg0->unk38->unk14 >> 8) & 0xFF;
         (*arg1)->unk30->unk4D = arg0->unk38->unk14 & 0xFF;
         (*arg1)->unk30->unk4E = arg0->unk38->unk18 >> 0x18;
-        func_8012C784((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         gobjSetMidProc((s32)arg0, obj023SpinY);
         return;
     }
@@ -745,10 +745,10 @@ typedef struct obj023Spin_Arg0 {
 void obj023Spin(obj023Spin_Arg0 *arg0, obj023Spin_Mid **arg1) {
     obj023Spin_Inner *temp_v0;
 
-    (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*arg1)->unk30->unk4C = gGameWork[0xF32];
+    (*arg1)->unk30->unk4D = gGameWork[0xF33];
+    (*arg1)->unk30->unk4E = gGameWork[0xF34];
+    (*arg1)->unk30->unk4F = gGameWork[0xF35];
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk10 = (s16) (temp_v0->unk10 + arg0->unk90);
     temp_v0 = arg0->unk24->unk30;
@@ -760,7 +760,7 @@ void obj023Spin(obj023Spin_Arg0 *arg0, obj023Spin_Mid **arg1) {
 #undef obj023Spin_Inner
 #undef obj023Spin_Mid
 
-#define func_80010550 func_80010550__obj023MotionTilt
+#define motionPlay motionPlay__obj023MotionTilt
 #define obj023MotionTilt_StructData obj023MotionTilt_StructData__obj023MotionTilt
 #define obj023MotionTilt_StructInner obj023MotionTilt_StructInner__obj023MotionTilt
 #define obj023MotionTilt_StructMid obj023MotionTilt_StructMid__obj023MotionTilt
@@ -792,15 +792,15 @@ typedef struct obj023MotionTilt_StructObj {
     s32 unk5C;
 } obj023MotionTilt_StructObj;
 
-extern u16 func_80010550();
+extern u16 motionPlay();
 
 void obj023MotionTilt(obj023MotionTilt_StructObj *arg0, s32 arg1) {
     s32 temp = arg0->unk5C;
-    func_80010550(arg1, temp, arg0, arg1);
+    motionPlay(arg1, temp, arg0, arg1);
     arg0->unk24->unk2C->unk10 = (s16)((u32)arg0->unk38->unk14 >> 16);
     arg0->unk24->unk2C->unk14 = (s16)(arg0->unk38->unk14 & 0xFFFF);
 }
-#undef func_80010550
+#undef motionPlay
 #undef obj023MotionTilt_StructData
 #undef obj023MotionTilt_StructInner
 #undef obj023MotionTilt_StructMid
@@ -837,9 +837,9 @@ typedef struct obj023FollowPoint_Obj {
 
 
 void obj023FollowPoint(obj023FollowPoint_Obj *arg0, s32 arg1) {
-    arg0->unk24->unk30->unk4 = (f32) *(s16 *) (D_801BBBF0 + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x11E);
-    arg0->unk24->unk30->unk8 = (f32) *(s16 *) (D_801BBBF0 + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x130);
-    arg0->unk24->unk30->unkC = (f32) *(s16 *) (D_801BBBF0 + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x142);
+    arg0->unk24->unk30->unk4 = (f32) *(s16 *) (gGameWork + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x11E);
+    arg0->unk24->unk30->unk8 = (f32) *(s16 *) (gGameWork + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x130);
+    arg0->unk24->unk30->unkC = (f32) *(s16 *) (gGameWork + ((((u32) arg0->unk38->unk10 >> 0x10) & 0xFF) * 2) + 0x142);
 }
 #undef obj023FollowPoint_Inner
 #undef obj023FollowPoint_Mid
@@ -861,10 +861,10 @@ typedef struct obj023HideByEvtFlag_Struct {
     obj023HideByEvtFlag_Inner *unk38;
 } obj023HideByEvtFlag_Struct;
 
-extern s32 func_80133A24();
+extern s32 evtFlagTest();
 
 void obj023HideByEvtFlag(obj023HideByEvtFlag_Struct *arg0, s32 arg1) {
-    if (func_80133A24((u32) arg0->unk38->unk14 >> 0x10, arg0) != 0) {
+    if (evtFlagTest((u32) arg0->unk38->unk14 >> 0x10, arg0) != 0) {
         arg0->unk2C = arg0->unk2C | 0x800;
         return;
     }
@@ -893,13 +893,13 @@ typedef struct obj023WaitBattleStart_Obj {
     } *unk24;
 } obj023WaitBattleStart_Obj;
 
-extern s32 func_80126944();
+extern s32 battleIsActive();
 void obj023WaitBattleStart(obj023WaitBattleStart_Obj *arg0, s32 arg1) {
     obj023WaitBattleStart_Struct *temp_v0;
 
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk10 = temp_v0->unk10 - 4;
-    if (func_80126944() == 1) {
+    if (battleIsActive() == 1) {
         sndPlay(0x6B4);
         gobjSetMidProc((s32) arg0, obj023WaitBattleEnd);
     }
@@ -928,13 +928,13 @@ typedef struct obj023WaitBattleEnd_Obj {
 s32 musicTaskSet(s32, s32, s32);
 extern void obj023WaitBattleStart(obj023WaitBattleStart_Obj *arg0, s32 arg1);
 
-extern s32 func_80126944();
+extern s32 battleIsActive();
 void obj023WaitBattleEnd(obj023WaitBattleEnd_Obj *arg0, s32 arg1) {
     obj023WaitBattleEnd_Struct30 *temp_v0;
 
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk10 = temp_v0->unk10 - 4;
-    if (func_80126944() == 0) {
+    if (battleIsActive() == 0) {
         musicTaskSet(0x1F9, 3, 0);
         gobjSetMidProc((s32) arg0, &obj023WaitBattleStart);
     }
@@ -957,17 +957,17 @@ typedef struct obj023PickCollision_Obj {
     s32 unk74;
 } obj023PickCollision_Obj;
 
-s32 func_80126944();                                /* extern */
-s32 func_8012C97C(s32, s32);                        /* extern */
+s32 battleIsActive();                                /* extern */
+s32 kindGetAddr(s32, s32);                        /* extern */
 extern u8 D_801BCC21;
 
 void obj023PickCollision(obj023PickCollision_Obj *arg0, s32 arg1) {
     s32 var_v0;
 
-    if ((func_80126944() == 1 && D_801BCC21 == 0xE) || func_80126944() != 1) {
-        var_v0 = func_8012C97C(arg0->unk36 - 1, (arg0->unk38->unk14 >> 16) & 0xFF);
+    if ((battleIsActive() == 1 && D_801BCC21 == 0xE) || battleIsActive() != 1) {
+        var_v0 = kindGetAddr(arg0->unk36 - 1, (arg0->unk38->unk14 >> 16) & 0xFF);
     } else {
-        var_v0 = func_8012C97C(arg0->unk36 - 1, (arg0->unk38->unk14 >> 8) & 0xFF);
+        var_v0 = kindGetAddr(arg0->unk36 - 1, (arg0->unk38->unk14 >> 8) & 0xFF);
     }
     arg0->unk74 = var_v0;
 }

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 
 struct battlePartResultFlashDefense_Struct2 {
     u8 pad0[8];
@@ -22,12 +22,12 @@ struct battlePartResultFlashDefense_Struct {
 };
 
 #define ABSSIN(v, o) \
-    if (func_8001EAD0((s16)(o->unkB0 << 7)) < 0.0f) { \
-        v = -func_8001EAD0((s16)(o->unkB0 << 7)); \
+    if (mathSinTbl13((s16)(o->unkB0 << 7)) < 0.0f) { \
+        v = -mathSinTbl13((s16)(o->unkB0 << 7)); \
     } else { \
-        v = func_8001EAD0((s16)(o->unkB0 << 7)); \
+        v = mathSinTbl13((s16)(o->unkB0 << 7)); \
     }
-#define TBL ((struct battlePartResultFlashDefense_Struct1 **)D_8008DA88)
+#define TBL ((struct battlePartResultFlashDefense_Struct1 **)gProcDobjs)
 #define E1(o) TBL[1 + o->unkA9]->unk30
 #define E2(o) TBL[19 + o->unkA9 * 2]->unk30
 #define E3(o) TBL[20 + o->unkA9 * 2]->unk30

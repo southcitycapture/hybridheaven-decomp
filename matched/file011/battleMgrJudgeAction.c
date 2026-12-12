@@ -6,7 +6,7 @@ typedef struct battleMgrCountTime_Struct {
     u32 unk24;
 } battleMgrCountTime_Struct;
 extern battleMgrCountTime_Struct gBattleModeRecord;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_802176D0[];
@@ -38,7 +38,7 @@ extern void battleAwardStatBonus();
 
 extern s32 battleShowStatusMarks();
 extern void battleUseItem(void *, u8 *);
-extern void func_800208C4(s32);
+extern void sndPlayMusic(s32);
 extern u8 gPlayerParams[];
 
 typedef struct battleMgrJudgeAction_StructBits {
@@ -54,7 +54,7 @@ typedef struct battleMgrJudgeAction_StructGlobal {
     u8 pad4[0x818 - 0x7EC]; battleMgrJudgeAction_StructBits unk818;
     u8 pad5[0x1030 - 0x81C]; u8 unk1030; u8 unk1031; u8 unk1032;
 } battleMgrJudgeAction_StructGlobal;
-#define GLOBAL934 ((battleMgrJudgeAction_StructGlobal *)D_801BBBF0)
+#define GLOBAL934 ((battleMgrJudgeAction_StructGlobal *)gGameWork)
 
 void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
     s32 count;
@@ -114,7 +114,7 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
             return;
         }
         GLOBAL934->unk1031 = 0xC;
-        func_800208C4(0x6C7);
+        sndPlayMusic(0x6C7);
         gobjSetMidProc(arg0, battleVsResultMenu);
         return;
     }

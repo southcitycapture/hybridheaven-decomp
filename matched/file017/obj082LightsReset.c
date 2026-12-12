@@ -27,29 +27,29 @@ struct obj082LightsReset_Struct {
     u8 unkF35;
 };
 
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern f32 D_8025C79C;
 
 void obj082LightsReset(void) {
-    D_801BBBF0.unk29C = 5.0f;
-    D_801BBBF0.unkF23 = 0xFF;
-    D_801BBBF0.unkF20 = 0;
-    D_801BBBF0.unkF21 = 0;
-    D_801BBBF0.unkF22 = 0;
-    D_801BBBF0.unkF24 = 0xB4;
-    D_801BBBF0.unkF25 = 0xDC;
-    D_801BBBF0.unkF26 = 0x14;
-    D_801BBBF0.unkF27 = 0x1E;
-    D_801BBBF0.unkF28 = -0x1E;
-    D_801BBBF0.unkF29 = 0x14;
-    D_801BBBF0.unkF2A = 0xFA;
-    D_801BBBF0.unkF2B = 0x14;
-    D_801BBBF0.unkF2C = 0x6E;
-    D_801BBBF0.unkF2D = 0x50;
-    D_801BBBF0.unkF2E = -0x46;
-    D_801BBBF0.unkF32 = 0;
-    D_801BBBF0.unkF33 = 0;
-    D_801BBBF0.unkF34 = 0;
-    D_801BBBF0.unkF35 = 0xB9;
-    D_801BBBF0.unk2A0 = 1535.0f;
+    gGameWork.unk29C = 5.0f;
+    gGameWork.unkF23 = 0xFF;
+    gGameWork.unkF20 = 0;
+    gGameWork.unkF21 = 0;
+    gGameWork.unkF22 = 0;
+    gGameWork.unkF24 = 0xB4;
+    gGameWork.unkF25 = 0xDC;
+    gGameWork.unkF26 = 0x14;
+    gGameWork.unkF27 = 0x1E;
+    gGameWork.unkF28 = -0x1E;
+    gGameWork.unkF29 = 0x14;
+    gGameWork.unkF2A = 0xFA;
+    gGameWork.unkF2B = 0x14;
+    gGameWork.unkF2C = 0x6E;
+    gGameWork.unkF2D = 0x50;
+    gGameWork.unkF2E = -0x46;
+    gGameWork.unkF32 = 0;
+    gGameWork.unkF33 = 0;
+    gGameWork.unkF34 = 0;
+    gGameWork.unkF35 = 0xB9;
+    gGameWork.unk2A0 = 1535.0f;
 }

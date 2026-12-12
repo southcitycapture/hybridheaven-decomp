@@ -3,10 +3,10 @@
 void camEaseCurve(f32 arg0, f32 *arg1);
 
 extern f32 func_8002FC20(f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colLineTestCamAvoid(f32, f32, f32, f32, f32, f32);
 extern s32 colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
 extern void camGetViewAngles(s16 *, s16 *);
@@ -57,11 +57,11 @@ typedef struct camAvoidWallsRotate_StructGlobal {
     u8 pad368[0x380 - 0x368];
     f32 unk380, unk384, unk388;
 } camAvoidWallsRotate_StructGlobal;
-extern camAvoidWallsRotate_StructGlobal D_801BBBF0;
+extern camAvoidWallsRotate_StructGlobal gGameWork;
 
-#define G D_801BBBF0
-#define E0 (D_801BBBF0.unkE0->unk2C)
-#define E8 (D_801BBBF0.unkE8->unk2C)
+#define G gGameWork
+#define E0 (gGameWork.unkE0->unk2C)
+#define E8 (gGameWork.unkE8->unk2C)
 #define WRAP(a) (((a) & 0x1000) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define SQ(x) ((x) * (x))
@@ -70,8 +70,8 @@ extern camAvoidWallsRotate_StructGlobal D_801BBBF0;
 #define DPRINT(args) ((void)(args))
 #define SGN(a) ((WRAP(a) < 0) ? '-' : ' ')
 #define MAG(a) ABS(WRAP(a))
-#define COS func_8001EB64
-#define SIN func_8001EAD0
+#define COS mathCosTbl13
+#define SIN mathSinTbl13
 
 void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     f32 dx;
@@ -187,8 +187,8 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     dz = E0->unkC - E8->unk38;
     sp250 = func_8002FC20(SQ(dx) + SQ(dz));
     sp24C = func_8002FC20(SQ(dx) + SQ(dy) + SQ(dz));
-    s4 = yaw0 = func_8001EF38(dz, dx) & 0x1FFF;
-    s1 = pitch0 = WRAP(func_8001EF38(dy, sp250));
+    s4 = yaw0 = mathAtan2Tbl13(dz, dx) & 0x1FFF;
+    s1 = pitch0 = WRAP(mathAtan2Tbl13(dy, sp250));
     spC8 = func_8002FC20(SQ(E8->unk30 - E8->unk3C) + SQ(E8->unk34 - E8->unk40) + SQ(E8->unk38 - E8->unk44));
     dist0 = sp24C;
     cp = s1;
@@ -238,7 +238,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     }
     if ((sp138 != 0) && (((camAvoidWallsRotate_StructAnim *) s3)->unk1C == 0x01680053)) {
         G.unk35C = G.unk360 = G.unk364 = 0.0f;
-        func_8010843C(sp224, sp220, p4z, sp1D0, sp1CC, sp1C8);
+        colLineTest(sp224, sp220, p4z, sp1D0, sp1CC, sp1C8);
         vecCPx = G.unk35C;
         vecCPy = G.unk360;
         vecCPz = G.unk364;
@@ -246,7 +246,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
             DPRINT((vecCPx, vecCPy, vecCPz));
         }
         G.unk35C = G.unk360 = G.unk364 = 0.0;
-        func_8010843C(sp1D0, sp1CC, sp1C8, sp224, sp220, p4z);
+        colLineTest(sp1D0, sp1CC, sp1C8, sp224, sp220, p4z);
         vecPCx = G.unk35C;
         vecPCy = G.unk360;
         vecPCz = G.unk364;
@@ -254,9 +254,9 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
             DPRINT((vecPCx, vecPCy, vecPCz));
         }
         if (D_801636FC != 0) {
-            DPRINT(((func_8001EF38(G.unk364, G.unk35C) + 0x1000) & 0x1FFF));
+            DPRINT(((mathAtan2Tbl13(G.unk364, G.unk35C) + 0x1000) & 0x1FFF));
         }
-        spBE = ((s16) func_8001EF38(G.unk364, G.unk35C) + 0x1000) & 0x1FFF;
+        spBE = ((s16) mathAtan2Tbl13(G.unk364, G.unk35C) + 0x1000) & 0x1FFF;
         spBB = 1;
         s3 = 0;
     } else if ((sp14C != 0) && (sp140 == 0) && (sp138 == 0)) {
@@ -321,7 +321,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         if (D_801636FC != 0) {
             DPRINT((cnt, SGN(pitch0), MAG(pitch0), SGN(s1), MAG(s1)));
         }
-        pitch1 = WRAP(func_8001EF38(E8->unk40 - sp184, func_8002FC20(SQ(E8->unk3C - x) + SQ(E8->unk44 - z))));
+        pitch1 = WRAP(mathAtan2Tbl13(E8->unk40 - sp184, func_8002FC20(SQ(E8->unk3C - x) + SQ(E8->unk44 - z))));
         if (ABS(pitch1) >= 0x800) {
             sign = (pitch1 < 0) ? -1 : 1;
             pitch1 = sign * 0x7FF;
@@ -539,7 +539,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     if (D_801636FC != 0) {
         DPRINT((cnt, yaw0, yaw1, s4, SGN((s16) (s4 - yaw0)), MAG((s16) (s4 - yaw0))));
     }
-    s1 = func_8001EF38(E8->unk44 - z, E8->unk3C - x) & 0x1FFF;
+    s1 = mathAtan2Tbl13(E8->unk44 - z, E8->unk3C - x) & 0x1FFF;
     if (spBB == 0) {
         s1 = WRAP((s16) (s1 - spC6)) * 0.6666666666666666 + spC6;
     }

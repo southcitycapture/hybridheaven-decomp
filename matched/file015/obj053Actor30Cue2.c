@@ -18,6 +18,6 @@ void obj053Actor30Cue2(struct obj053Actor30Cue2_Struct *arg0, s32 arg1) {
     if (arg0->unk90++ >= 0x28) {
         gobjDestroy(D_8025A2A0);
         gobjDestroy(D_8025A2A4);
-        func_80133980(0x73);
+        evtFlagSet(0x73);
     }
 }

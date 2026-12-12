@@ -4,7 +4,7 @@ void plApplyGravity(plApplyGravity_Struct *arg0);
 void objApplySharedDelta(void *arg0);
 void plApplyStateDelta(plApplyStateDelta_A *arg0);
 extern void func_801C4A5C(void *, s32);
-s32 func_80126944(void);
+s32 battleIsActive(void);
 void humanoidBattleUpdate(struct humanoidBattleUpdate_StructA *arg0, s32 arg1);
 extern void humanoidFadeUpdate(void *, s32);
 typedef struct plAft_StructC { s32 pad; f32 unk4; f32 unk8; f32 unkC; } plAft_StructC;
@@ -24,12 +24,12 @@ extern s32 colPointTestMoving(f32, f32, s32);
 extern void plApplyLaunch(void *);
 extern void func_801C787C(void *);
 
-#define G ((plAft_StructG *)D_801BBBF0)
+#define G ((plAft_StructG *)gGameWork)
 
 void plAft(plAft_StructA *arg0, s32 arg1) {
     plAft_StructC *c;
     if (arg0->unk24 != 0) {
-        func_8012D7A8(arg0);
+        objTexAnimStep(arg0);
         if (!(G->unkEF0 & 0x10)) {
             humanoidBattleUpdate((void *)arg0, arg1);
             plApplyLaunch(arg0);
@@ -45,7 +45,7 @@ void plAft(plAft_StructA *arg0, s32 arg1) {
             }
             func_801C4A5C(arg0, 1);
             func_801C787C(arg0);
-            if (func_80126944() == 1) {
+            if (battleIsActive() == 1) {
                 if (G->unk1031 != 5 && G->unk1031 != 7 && G->unk1031 != 0xA && G->unk1031 != 0xB) {
                     return;
                 }

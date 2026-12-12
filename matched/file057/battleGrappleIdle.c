@@ -3,14 +3,14 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80385650[];
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 typedef struct battleGrappleBreakRecover_Copy {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } battleGrappleBreakRecover_Copy;
-extern s32 func_80011140(s32, s32, battleGrappleBreakRecover_Copy, s32);
-extern void func_802237B0(void *arg0, s32 arg1);
+extern s32 motionBlendToAll(s32, s32, battleGrappleBreakRecover_Copy, s32);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 extern void battleGrappleAlign();
 typedef struct battleGrappleAlign_StructF {
     u8 pad0[0x58];
@@ -33,8 +33,8 @@ typedef struct battleGrappleAlign_StructObj {
 } battleGrappleAlign_StructObj;
 extern void battleGrabEffect(void *, s32, s32);
 
-extern void func_800111E0(s32, void *);
-extern void func_8013A28C(s32, battleGrappleBreakRecover_Copy);
+extern void motionSetLoop(s32, void *);
+extern void humanoidSetBodyMotion(s32, battleGrappleBreakRecover_Copy);
 
 typedef struct battleGrappleIdle_Vec {
     u32 unk0;
@@ -97,10 +97,10 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
     case 0x19000C9:
     case 0x19000CA:
     case 0x1900154:
-        func_802237B0(arg0, 0);
-        func_80010550(arg1, (s32) sub);
+        battleFighterSetCamFollow(arg0, 0);
+        motionPlay(arg1, (s32) sub);
         battleGrappleAlign((battleGrappleAlign_StructObj *) arg0, 0);
-        func_800111E0(arg1, &v->unk6);
+        motionSetLoop(arg1, &v->unk6);
         if (!a->J) {
             b->I = 0;
             a->I = b->I;
@@ -125,8 +125,8 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
     case 0x19000A3:
     case 0x19000A4:
     case 0x19000A5:
-        func_802237B0(arg0, 1);
-        if (func_80010550(arg1, (s32) sub) != 0) {
+        battleFighterSetCamFollow(arg0, 1);
+        if (motionPlay(arg1, (s32) sub) != 0) {
             if (!a->J) {
                 b->I = 0;
                 a->I = b->I;
@@ -147,7 +147,7 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
             if (a->E == 3) {
                 v->unk6 ^= 0x10;
             }
-            func_8013A28C(arg1, *(battleGrappleBreakRecover_Copy *) v);
+            humanoidSetBodyMotion(arg1, *(battleGrappleBreakRecover_Copy *) v);
         } else if (a->I == 2) {
             battleGrappleAlign((battleGrappleAlign_StructObj *) arg0, 1);
         }
@@ -161,7 +161,7 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
                 sp38.unk0 = 0x19000CA;
             }
         }
-        func_80011140(arg1, (s32) sub, *(battleGrappleBreakRecover_Copy *) &sp38, 10);
+        motionBlendToAll(arg1, (s32) sub, *(battleGrappleBreakRecover_Copy *) &sp38, 10);
         break;
     }
 }

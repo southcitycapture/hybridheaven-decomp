@@ -46,16 +46,16 @@ s32 demo00Cut3Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_8038D88C);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x263, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x264, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x266, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x267, 0);
-    func_8012C89C(D_8038D8CC, 4, 0x268, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x269, 0);
-    func_8012C89C(D_8038D8CC, 6, 0x84, 0);
-    func_8012C89C(D_8038D8CC, 7, 0x84, 2);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x264, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x266, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x267, 0);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x268, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x269, 0);
+    objSetDobjKindModel(D_8038D8CC, 6, 0x84, 0);
+    objSetDobjKindModel(D_8038D8CC, 7, 0x84, 2);
     for (i = 0; i != 12; i++) {
-        func_8012C89C(D_8038D8CC, i + 8, 0x265, 0);
+        objSetDobjKindModel(D_8038D8CC, i + 8, 0x265, 0);
     }
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;

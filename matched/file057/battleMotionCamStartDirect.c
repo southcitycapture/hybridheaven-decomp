@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct battleMotionCamStart_StructCam {
     u8 pad0[0x30];
     f32 unk30;
@@ -70,8 +70,8 @@ typedef struct battleMotionCamStart_StructGlobal {
     u8 padF0[0x1118 - 0xF0];
     battleMotionCamStart_StructNew *unk1118;
 } battleMotionCamStart_StructGlobal;
-#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
-#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
+#define G ((battleMotionCamStart_StructGlobal *)gGameWork)
+#define NEW (*(battleMotionCamStart_StructNew **)(gGameWork + 0x1118))
 typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
     f32 unk4;

@@ -10,7 +10,7 @@ typedef struct battleGrappleBreakRecover_Copy {
     s32 unk4;
     s32 unk8;
 } battleGrappleBreakRecover_Copy;
-extern s32 func_80011140(s32, s32, battleGrappleBreakRecover_Copy, s32);
+extern s32 motionBlendToAll(s32, s32, battleGrappleBreakRecover_Copy, s32);
 
 typedef struct battleGrabPullIn_StructBF {
     u8 pad0[0x30];
@@ -59,19 +59,19 @@ void battleGrabPullIn(battleGrabPullIn_Arg0 *arg0, s32 arg1) {
     battleGrappleBreakRecover_Copy sp2C;
     u8 sp2B;
 
-    if (arg0 != ((battleGrappleBreakRecover_Globals *)D_801BBBF0)->unkDC) {
-        sp54 = ((battleGrappleBreakRecover_Globals *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleGrappleBreakRecover_Globals *)gGameWork)->unkDC) {
+        sp54 = ((battleGrappleBreakRecover_Globals *)gGameWork)->unkDC;
     } else {
-        sp54 = *(void **)(D_801BBBF0 + 0xEC);
+        sp54 = *(void **)(gGameWork + 0xEC);
     }
     temp_a1 = arg0->unk5C;
     sp4C = sp54->unk5C;
-    if (arg0 == ((battleGrappleBreakRecover_Globals *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleBreakRecover_Globals *)gGameWork)->unkDC) {
         var_v1 = D_801BC03C;
     } else {
         var_v1 = D_801BC3D8;
     }
-    if (arg0 == ((battleGrappleBreakRecover_Globals *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleBreakRecover_Globals *)gGameWork)->unkDC) {
         var_v0 = D_801BC03C;
     } else {
         var_v0 = D_801BC3D8;
@@ -81,18 +81,18 @@ void battleGrabPullIn(battleGrabPullIn_Arg0 *arg0, s32 arg1) {
     if ((((battleGrabPullIn_Hw *)var_v1)->unk2 <= 0) || (((battleGrabPullIn_StructBF *)var_v1)->bf2 != 0)) {
         battleFighterStartKnockOut(arg0, arg1);
         gobjCollectDobjs(sp54);
-        battleFighterStartBattleEnd(sp54, (s32)D_8008DA88);
+        battleFighterStartBattleEnd(sp54, (s32)gProcDobjs);
         gobjCollectDobjs(arg0);
         return;
     }
     if ((((battleGrabPullIn_Hw *)var_v0)->unk2 <= 0) || (((battleGrabPullIn_StructBF *)var_v0)->bf2 != 0)) {
         gobjCollectDobjs(sp54);
-        battleFighterStartKnockOut(sp54, D_8008DA88);
+        battleFighterStartKnockOut(sp54, gProcDobjs);
         gobjCollectDobjs(arg0);
         battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
-    if (((battleGrappleBreakRecover_Globals *)D_801BBBF0)->unk1031 != 0xF) {
+    if (((battleGrappleBreakRecover_Globals *)gGameWork)->unk1031 != 0xF) {
         if (!((battleGrabPullIn_StructBF *)var_v1)->flag) {
             sp38.unk0 = 0x019000B1;
             sp2C.unk0 = 0x019000B0;
@@ -103,9 +103,9 @@ void battleGrabPullIn(battleGrabPullIn_Arg0 *arg0, s32 arg1) {
         if (((battleGrabPullIn_StructBF *)var_v1)->bf1 == 3) {
             ((u16 *)&sp2C)[3] = ((u16 *)&sp38)[3] = ((u16 *)&sp2C)[3] ^ 0x10;
         }
-        sp2B = func_80011140(arg1, temp_a1, sp38, 3);
+        sp2B = motionBlendToAll(arg1, temp_a1, sp38, 3);
         gobjCollectDobjs(sp54);
-        sp2B += func_80011140((s32)D_8008DA88, sp4C, sp2C, 3);
+        sp2B += motionBlendToAll((s32)gProcDobjs, sp4C, sp2C, 3);
         battleGrappleAlign(sp54, 1);
         gobjCollectDobjs(arg0);
         if (sp2B == 2) {

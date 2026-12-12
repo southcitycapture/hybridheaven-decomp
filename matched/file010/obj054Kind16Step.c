@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -35,9 +35,9 @@ struct obj054Kind16Step_Struct_A0 {
     u8 padA0[8];
     s32 unkA8;
 };
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern f32 func_801FD780(u8);
+extern f32 obj054DamageForLevel(u8);
 s32 obj054Kind16Step(struct obj054Kind16Step_Struct_A0 *arg0, struct obj054Kind16Step_Struct_Out **arg1) {
     f32 dist;
     s32 sp38;
@@ -60,8 +60,8 @@ s32 obj054Kind16Step(struct obj054Kind16Step_Struct_A0 *arg0, struct obj054Kind1
         }
     }
     if (arg0->unkA8 != 0 && sp38 < 0x14) {
-        sp32 = func_8001EF38(arg0->unk40, arg0->unk48);
-        if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.2f, sp32, 1.5f, (0.4f), (u32)(func_801FD780(arg0->unk91) * (f32)arg0->unkA8)) != 0) {
+        sp32 = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
+        if (obj054HitPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, 0.2f, sp32, 1.5f, (0.4f), (u32)(obj054DamageForLevel(arg0->unk91) * (f32)arg0->unkA8)) != 0) {
             fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 2);
         }
     }

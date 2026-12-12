@@ -26,7 +26,7 @@ extern fileStreamBegin_Struct D_800892B0;
 
 extern s32 fileLoadAtHeapTopStep(u16);
 extern s32 fileLoadAllocStep(u16);
-extern s32 func_800045E8(u16);
+extern s32 fileLoadAlloc(u16);
 extern s32 fileFillTextures(u16, s32);
 extern s32 fileFillTexturesStep(u16, s32);
 extern s32 resFindFile(u16);
@@ -71,7 +71,7 @@ u16 fileEnsureLoaded(u16 arg0)
             case 0:
                 break;
             default:
-                D_800892B0.unk42C4 = func_800045E8(*id);
+                D_800892B0.unk42C4 = fileLoadAlloc(*id);
                 fileFillTextures(*id, D_800892B0.unk42C4);
                 return 1;
         }

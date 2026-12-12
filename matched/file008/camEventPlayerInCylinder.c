@@ -34,22 +34,22 @@ s32 camEventPlayerInCylinder(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
   f32 y;
   f32 d;
   new_var = 1;
-  if (((camEventPlayerInCylinder_Struct *) (&D_801BBBF0))->unk40->unk24 == 0)
+  if (((camEventPlayerInCylinder_Struct *) (&gGameWork))->unk40->unk24 == 0)
   {
     D_80164DE4 += new_var;
     return 0;
   }
-  if (((camEventPlayerInCylinder_Struct *) (&D_801BBBF0))->unkF5 == 0)
+  if (((camEventPlayerInCylinder_Struct *) (&gGameWork))->unkF5 == 0)
   {
     D_80164DE4 += new_var;
     return 0;
   }
   D_80164DE4 = 0;
-  dx = ((camEventPlayerInCylinder_Struct *) (&D_801BBBF0))->unkE0->unk2C->unk4 - arg0;
-  dz = ((camEventPlayerInCylinder_Struct *) (&D_801BBBF0))->unkE0->unk2C->unkC - arg2;
+  dx = ((camEventPlayerInCylinder_Struct *) (&gGameWork))->unkE0->unk2C->unk4 - arg0;
+  dz = ((camEventPlayerInCylinder_Struct *) (&gGameWork))->unkE0->unk2C->unkC - arg2;
   if (func_8002FC20((dx * dx) + (dz * dz)) < arg3)
   {
-    y = ((camEventPlayerInCylinder_Struct *) (&D_801BBBF0))->unkE0->unk2C->unk8;
+    y = ((camEventPlayerInCylinder_Struct *) (&gGameWork))->unkE0->unk2C->unk8;
     if (arg1 < y)
     {
       d = -(arg1 - y);

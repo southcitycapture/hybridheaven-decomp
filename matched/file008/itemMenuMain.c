@@ -3,7 +3,7 @@ extern u8 gItemTable[];
 extern u8 D_80181ABD[];
 extern s32 gItemPreviewDobj;
 extern s32 gItemPreviewHiDobj;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct gobjGetJointPos_S { u8 pad[0x5C]; s32 unk5C; } gobjGetJointPos_S;
 extern gobjGetJointPos_S *D_801BBCCC;
 extern s8 D_801BCC25;
@@ -14,8 +14,8 @@ typedef struct pauseMenuUpdateHighlight_Struct {
 extern pauseMenuUpdateHighlight_Struct *gPauseMenuFrames;
 extern void gobjSetMidProc(void *, void *);
 extern void dobjDestroy(s32);
-extern void func_80020744();
-extern s32 func_80126944(void);
+extern void sndPlay2();
+extern s32 battleIsActive(void);
 extern u8 itemGetCount(u8, s32);
 extern void dobjListDestroy(s32);
 void msgClearLines(u8 arg0);
@@ -97,7 +97,7 @@ void itemMenuApplyLightDir(void);
 extern void pauseMenuBuild();
 void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1);
 extern void pauseMenuClose();
-extern void func_801FBB20();
+extern void hudHpShow();
 extern s32 battleCmdDimmerClose(void);
 
 
@@ -135,7 +135,7 @@ typedef struct itemMenuMain_Struct {
     u8 pad9C[8];
     itemMenuMain_StructInput *unkA4;
 } itemMenuMain_Struct;
-extern void func_8001F75C(void *);
+extern void gobjClearPausable(void *);
 extern void battleItemSetEffective(void *);
 extern s32 itemAddCount(u8, s8, u8);
 extern void itemUse(void *, u8);
@@ -163,7 +163,7 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
     itemMenuBlinkCursor();
     itemMenuSpinPreview((void *)arg0, 0x80);
     if (var_a2 || var_a3) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         arg0->unk95 += var_a2;
         arg0->unk96 += var_a3;
         itemMenuWrapCursor((void *)arg0);
@@ -184,25 +184,25 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
     temp_v0 = sp2C->unk4;
     if (temp_v0 & 0x4000) {
         msgClearLinesFrom(2);
-        if (func_80126944() == 0) {
+        if (battleIsActive() == 0) {
             dobjListDestroy((s32)gPauseMenuFrames);
             itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuBuild, 2, 0);
             return;
         }
-        if (func_80126944() == 1) {
+        if (battleIsActive() == 1) {
             battleCmdDimmerClose();
             itemMenuClear((s32)arg0);
-            func_801FBB20();
+            hudHpShow();
             itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuClose, 2, 0);
         }
     } else {
-        if ((temp_v0 & 0x1000) && (func_80126944() == 0)) {
+        if ((temp_v0 & 0x1000) && (battleIsActive() == 0)) {
             itemMenuClear((s32)arg0);
             itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuClose, 2, 1);
             return;
         }
         m = sp2C->unk4;
-        if (sp28 == D_801BBBF0 + 0x44C) sp23 = 0;
+        if (sp28 == gGameWork + 0x44C) sp23 = 0;
         else sp23 = 1;
         if (m & 0x8000) {
             s32 k;
@@ -210,22 +210,22 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
             k = sp23;
             p = (itemMenuMain_StructRecord *)&gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6];
             if ((arg0->unk92 & p->mask) && itemGetCount(p->kind, k) && itemMenuSlotHasItem((void *)arg0) && itemMenuCanUse((void *)arg0)) {
-                func_8001F75C(D_801BBCCC);
+                gobjClearPausable(D_801BBCCC);
                 sp28[0x2D9] = D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6];
                 battleItemSetEffective(sp28);
                 itemAddCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], -1, sp23);
-                if (func_80126944() == 0) {
+                if (battleIsActive() == 0) {
                     itemUse(D_801BBCCC, D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]);
-                } else if (func_80126944() == 1) {
+                } else if (battleIsActive() == 1) {
                     arg0->unkC->unkAB = 1;
                     arg0->unkC->unkAA = arg0->unk91;
-                    D_801BCAE0 = *(u16 *)(D_801BBBF0 + 0xEF0) & 0xFFEF;
+                    D_801BCAE0 = *(u16 *)(gGameWork + 0xEF0) & 0xFFEF;
                 }
                 msgClearLines(0x1C);
                 D_801BCC25 = 2;
-                func_801FBB20();
-                func_80020744(4);
-                func_80020744(0x104);
+                hudHpShow();
+                sndPlay2(4);
+                sndPlay2(0x104);
                 gobjSetMidProc(arg0, itemMenuUseStart);
             }
         }

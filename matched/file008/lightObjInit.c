@@ -3,7 +3,7 @@
 extern void gobjSetMidProc(void *a0, void *a1);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern u8 D_8017B768[];
 extern u8 D_801815F0[];
 extern void lightObjIdle(s32 arg0, s32 arg1);
@@ -33,7 +33,7 @@ struct lightObjInit_Arg1 {
 void lightObjInit(struct lightObjInit_Arg0 *arg0, struct lightObjInit_Arg1 *arg1) {
     struct lightObjInit_Struct sp20;
 
-    sp20 = *(struct lightObjInit_Struct *) D_80164F40;
+    sp20 = *(struct lightObjInit_Struct *) gSdataModelDobjDesc;
     sp20.unk4 = arg0->unk90 + 1;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);

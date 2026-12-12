@@ -1,6 +1,6 @@
 #include "common.h"
 extern void gobjSetMidProc(s32, void *);
-extern void func_8001B204();
+extern void msgPrintf();
 extern s32 pakSelectedArea();
 struct titleContinueAreaHold_Struct {
     u8 pad[0x3C];
@@ -42,6 +42,6 @@ void titleContinueAreaFadeIn(titleContinueAreaFadeIn_StructArg *arg0, titleConti
     (*arg1)->inner->alpha = alpha;
     value = ((u8 *)&table)[pakSelectedArea()];
     if (value != 0) {
-        func_8001B204(0, 0x7D0, 0x55, D_801CED98, 0, alpha, value);
+        msgPrintf(0, 0x7D0, 0x55, D_801CED98, 0, alpha, value);
     }
 }

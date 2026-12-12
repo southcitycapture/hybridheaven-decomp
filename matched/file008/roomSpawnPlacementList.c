@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void (*gOverlayLoadPtr)(void);
 
 
@@ -65,13 +65,13 @@ u16 arg1;
         }
         else
         {
-          temp_v0 = D_8012C4D0(((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk3C, *B_801760C0[var_v0 - 1], arg0->unk4);
+          temp_v0 = D_8012C4D0(((roomSpawnPlacementList_G *) (&gGameWork))->unk3C, *B_801760C0[var_v0 - 1], arg0->unk4);
           if (temp_v0 != 0)
           {
             temp_v0->unk36 = arg0->unk2;
             temp_v0->unk38 = arg0;
-            temp_v0->unk35 = (s8) ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104;
-            ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104 = ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104 + 1;
+            temp_v0->unk35 = (s8) ((roomSpawnPlacementList_G *) (&gGameWork))->unk104;
+            ((roomSpawnPlacementList_G *) (&gGameWork))->unk104 = ((roomSpawnPlacementList_G *) (&gGameWork))->unk104 + 1;
           }
           else
           {

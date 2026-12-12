@@ -2,7 +2,7 @@
 typedef struct demoSelectEntryGo_Struct { u8 a; u8 p1; u16 b; u8 c; u8 d; u8 e; u8 p2; } demoSelectEntryGo_Struct;
 typedef struct demoSelectEntryGo_Struct2 { demoSelectEntryGo_Struct e[11]; } demoSelectEntryGo_Struct2;
 extern demoSelectEntryGo_Struct2 D_801CE384;
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 typedef struct demoSelectEntryGo_Arg { u8 pad[0x2C]; u8 unk2C; } demoSelectEntryGo_Arg;
 
 void demoSelectEntryGo(demoSelectEntryGo_Arg *arg0) {
@@ -12,5 +12,5 @@ void demoSelectEntryGo(demoSelectEntryGo_Arg *arg0) {
     sp = D_801CE384;
     i = arg0->unk2C;
     p = &sp.e[i];
-    func_8012FE50(p->a, p->b, p->c, p->d, p->e);
+    roomRequestChange(p->a, p->b, p->c, p->d, p->e);
 }

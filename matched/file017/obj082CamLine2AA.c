@@ -24,7 +24,7 @@ void obj082CamLine2AA(struct obj082CamLine2AA_S0 *arg0, struct obj082CamLine2AA_
   }
   if (sp5C >= 0xB4)
   {
-    func_8011AAF4(D_8025C404, 0x2AA, arg0, 0, 1, 0.0f, 235.0f, 250.0f, 405.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 55.0f, -1, -1);
+    camera_changeEX(D_8025C404, 0x2AA, arg0, 0, 1, 0.0f, 235.0f, 250.0f, 405.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 55.0f, -1, -1);
     arg1->p0->p30->f8 = -450.0f;
     ((struct obj082CamLine2AA_SE *) D_801BBCD0)->p2C->f8 = -450.0f;
     obj082LightsReset();

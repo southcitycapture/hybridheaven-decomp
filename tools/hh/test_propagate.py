@@ -109,7 +109,7 @@ class Literals(unittest.TestCase):
 class Bss(unittest.TestCase):
     TEXT = '''#include "common.h"
 u8 func_801D6514_bss_prefix[8];
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 u64 D_801E1708;
 extern u32 D_801E1710;
 static u32 D_801E1800;

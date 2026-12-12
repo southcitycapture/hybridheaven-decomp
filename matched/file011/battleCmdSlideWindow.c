@@ -26,7 +26,7 @@ extern u8 D_80240828[];
 extern void dobjDestroy(s32);
 extern void func_800317D0(void *, void *, s32);
 extern void msgClearLines();
-extern s32 func_8001B204(s32, s16, s16, void *, ...);
+extern s32 msgPrintf(s32, s16, s16, void *, ...);
 
 void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2) {
     s16 x;
@@ -73,7 +73,7 @@ void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1
         ((struct battleCmdPlaceArrowPair_StructNode **)D_80240870)[i]->unk30->unk0 += step;
         if ((u8)arg2 & 1) {
             ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk0 += step;
-            func_8001B204((u8)(i + 5), ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk0 + 1000,
+            msgPrintf((u8)(i + 5), ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk0 + 1000,
                           ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk2, D_80240550, 0x82, 4,
                           ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk4);
         }
@@ -97,7 +97,7 @@ void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1
             }
             if ((u8)arg2 & 2) {
                 ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk0 += step;
-                func_8001B204((u8)i, ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk0 + 1000,
+                msgPrintf((u8)i, ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk0 + 1000,
                               ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk2, D_80240558, 0x82, 4,
                               ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk4);
             }

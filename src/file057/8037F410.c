@@ -65,7 +65,7 @@ void battleSetFreeComboLength(struct battleSetFreeComboLength_Struct *arg0) {
     arg0->unk375 = 0;
 }
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_8038BC90[];
 extern u8 D_8038BCB4[];
 typedef struct { s32 *p; u8 pad[0x18]; } battleKeepComboMenuInit_Struct;
@@ -80,16 +80,16 @@ void battleKeepComboMenuAsk(struct battleKeepComboMenuAsk_Struct *arg0, s32 *arg
 void battleKeepComboMenuInit(struct battleKeepComboMenuAsk_Struct *arg0, s32 arg1) {
     s8 sp6F;
     u8 i;
-    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+    extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
     sp6F = 0;
     dobjCreateFillRect2(arg0, &sp6F, 0x3C, 0x54, 0xCE, 0x10, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
-    func_8001B204(1, 0x42, 0x57, D_8038BC90, 4, 0, D_801BBBF0[0x7C1] + 1);
-    for (i = 0; i < (D_801BBBF0[0x7C1] + 1); i++) {
-        func_8001B204((i + 3) & 0xFF, 0x4C, (s16)(i * 0xC + 0x68), D_8038BCB4, 4, 0, i + 1, *gTechTable[(D_801BBBF0 + i)[0x7C4]].p);
+    msgPrintf(1, 0x42, 0x57, D_8038BC90, 4, 0, gGameWork[0x7C1] + 1);
+    for (i = 0; i < (gGameWork[0x7C1] + 1); i++) {
+        msgPrintf((i + 3) & 0xFF, 0x4C, (s16)(i * 0xC + 0x68), D_8038BCB4, 4, 0, i + 1, *gTechTable[(gGameWork + i)[0x7C4]].p);
     }
     dobjCreateFillRect2(arg0, &sp6F, 0xBA, 0xB4, 0x50, 0x10, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
-    dobjCreateFillRect2(arg0, &sp6F, 0x46, 0x66, 0xC0, D_801BBBF0[0x7C1] * 0xC + 0x10, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
+    dobjCreateFillRect2(arg0, &sp6F, 0x46, 0x66, 0xC0, gGameWork[0x7C1] * 0xC + 0x10, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
     gobjCollectDobjs(arg0);
     ((s8 *)arg0)[0x91] = 0;
     joySetRepeat(0x03000000, 0xA, 3, 0);
@@ -118,7 +118,7 @@ void battleKeepComboMenuClose(struct battleKeepComboMenuClose_Struct *arg0, s32 
 void battleKeepComboMenuAsk(struct battleKeepComboMenuAsk_Struct *arg0, s32 *arg1) {
     s8 sp67;
     s32 a, b, c, d;
-    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+    extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
     sp67 = 0;
     if (*(u16 *)(D_801BBC8E + 0xA) & 0x200) {
@@ -132,14 +132,14 @@ void battleKeepComboMenuAsk(struct battleKeepComboMenuAsk_Struct *arg0, s32 *arg
     if (arg0->unk91 == 0) b = 0; else b = 3;
     if (arg0->unk91 == 1) c = 1; else c = 0;
     if (arg0->unk91 == 1) d = 0; else d = 3;
-    func_8001B204(2, 0xC0, 0xB5, D_8038BCC0, a, b, c, d);
+    msgPrintf(2, 0xC0, 0xB5, D_8038BCC0, a, b, c, d);
     if (*(u16 *)(D_801BBC8E + 2) & 0x8000) {
         if (arg0->unk91 == 0) {
             arg0->unk90 = 0;
             dobjDestroy(arg1[arg0->unk98 + 2]);
-            func_8001B204(6, 0, 0, D_8038BCD4);
-            func_8001B204(7, 0, 0, D_8038BCD8);
-            func_8001B204(1, 0x42, 0x57, D_8038BCDC, 4, 0);
+            msgPrintf(6, 0, 0, D_8038BCD4);
+            msgPrintf(7, 0, 0, D_8038BCD8);
+            msgPrintf(1, 0x42, 0x57, D_8038BCDC, 4, 0);
             dobjCreateFillRect2(arg0, &sp67, 0x3C, 0x78, 0xA8, 0x28, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
             joySetRepeat(0x0C000C00, 0xA, 3, 0);
             gobjSetMidProc((s32)arg0, battleKeepComboMenuPickSlot);
@@ -166,7 +166,7 @@ extern void D_8037F448();
 #define PAD (*(u16 *)&D_801BBC8E[0xA])
 void battleKeepComboMenuPickSlot(struct battleKeepComboMenuPickSlot_Struct *arg0, s32 arg1) {
     struct battleKeepComboMenuPickSlot_Pair sp48;
-    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+    extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
     extern void gobjSetMidProc();
 
     sp48 = D_80389794;
@@ -190,12 +190,12 @@ void battleKeepComboMenuPickSlot(struct battleKeepComboMenuPickSlot_Struct *arg0
     } else if (arg0->unk90 >= 3) {
         arg0->unk90 = 0;
     }
-    func_8001B204(3, 0x42, 0x79, D_8038BD3C, 1, (arg0->unk90 == 0 && arg0->unk91 == 0) ? 0 : 3, battleComboIconString(0, D_801BC03C));
-    func_8001B204(4, 0x42, 0x85, D_8038BD44, 1, (arg0->unk90 == 1 && arg0->unk91 == 0) ? 0 : 3, battleComboIconString(1, D_801BC03C));
-    func_8001B204(5, 0x42, 0x91, D_8038BD4C, 1, (arg0->unk90 == 2 && arg0->unk91 == 0) ? 0 : 3, battleComboIconString(2, D_801BC03C));
-    func_8001B204(6, 0x7A, 0x79, D_8038BD54, 1, (arg0->unk90 == 0 && arg0->unk91 == 0) ? 0 : 3, sp48.b);
-    func_8001B204(7, 0x7A, 0x85, D_8038BD60, 1, (arg0->unk90 == 1 && arg0->unk91 == 0) ? 0 : 3, sp48.b);
-    func_8001B204(8, 0x7A, 0x91, D_8038BD6C, 1, (arg0->unk90 == 2 && arg0->unk91 == 0) ? 0 : 3, sp48.b);
+    msgPrintf(3, 0x42, 0x79, D_8038BD3C, 1, (arg0->unk90 == 0 && arg0->unk91 == 0) ? 0 : 3, battleComboIconString(0, D_801BC03C));
+    msgPrintf(4, 0x42, 0x85, D_8038BD44, 1, (arg0->unk90 == 1 && arg0->unk91 == 0) ? 0 : 3, battleComboIconString(1, D_801BC03C));
+    msgPrintf(5, 0x42, 0x91, D_8038BD4C, 1, (arg0->unk90 == 2 && arg0->unk91 == 0) ? 0 : 3, battleComboIconString(2, D_801BC03C));
+    msgPrintf(6, 0x7A, 0x79, D_8038BD54, 1, (arg0->unk90 == 0 && arg0->unk91 == 0) ? 0 : 3, sp48.b);
+    msgPrintf(7, 0x7A, 0x85, D_8038BD60, 1, (arg0->unk90 == 1 && arg0->unk91 == 0) ? 0 : 3, sp48.b);
+    msgPrintf(8, 0x7A, 0x91, D_8038BD6C, 1, (arg0->unk90 == 2 && arg0->unk91 == 0) ? 0 : 3, sp48.b);
     if (*(u16 *)&D_801BBC8E[2] & 0x8000) {
         sndPlay(0x104);
         if (arg0->unk91 != 0) {
@@ -215,7 +215,7 @@ struct battleKeepComboMenuClose_Struct {
 
 extern void joyResetRepeat(s32);
 extern void gobjDestroy(void *);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern u8 D_8038BD78[];
 extern u8 D_8038BD7C[];
 extern u8 D_8038BD80[];
@@ -228,14 +228,14 @@ extern void battleMgrJudgeAction();
 
 void battleKeepComboMenuClose(struct battleKeepComboMenuClose_Struct *arg0, s32 arg1) {
     joyResetRepeat(0);
-    func_8001B204(1, 0, 0, D_8038BD78);
-    func_8001B204(2, 0, 0, D_8038BD7C);
-    func_8001B204(3, 0, 0, D_8038BD80);
-    func_8001B204(4, 0, 0, D_8038BD84);
-    func_8001B204(5, 0, 0, D_8038BD88);
-    func_8001B204(6, 0, 0, D_8038BD8C);
-    func_8001B204(7, 0, 0, D_8038BD90);
-    func_8001B204(8, 0, 0, D_8038BD94);
+    msgPrintf(1, 0, 0, D_8038BD78);
+    msgPrintf(2, 0, 0, D_8038BD7C);
+    msgPrintf(3, 0, 0, D_8038BD80);
+    msgPrintf(4, 0, 0, D_8038BD84);
+    msgPrintf(5, 0, 0, D_8038BD88);
+    msgPrintf(6, 0, 0, D_8038BD8C);
+    msgPrintf(7, 0, 0, D_8038BD90);
+    msgPrintf(8, 0, 0, D_8038BD94);
     gobjSetMidProc(arg0->unk94, battleMgrJudgeAction);
     gobjDestroy(arg0);
 }

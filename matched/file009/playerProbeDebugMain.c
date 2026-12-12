@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 
 struct playerProbeDebugMain_StructObj {
@@ -22,7 +22,7 @@ void playerProbeDebugMain(s32 arg0, struct playerProbeDebugMain_Node **arg1)
     u8 *temp_a2;
     u8 *base;
 
-    base = D_801BBBF0;
+    base = gGameWork;
     for (var_v0 = 0; var_v0 < 0x10; var_v0++) {
         temp_v1 = var_v0 * 4;
         temp_a0 = (struct playerProbeDebugMain_Node **) ((u8 *) arg1 + temp_v1);

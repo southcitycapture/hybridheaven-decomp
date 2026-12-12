@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void *D_8008DA88;
+extern void *gProcDobjs;
 
 
 s32 gobjCollectDobjs(struct gobjCollectDobjs_Struct *arg0) {
@@ -10,7 +10,7 @@ s32 gobjCollectDobjs(struct gobjCollectDobjs_Struct *arg0) {
     var_v0 = arg0->unk24;
     var_v1 = 0;
     if (var_v0 != NULL) {
-        void **var_a0 = &D_8008DA88;
+        void **var_a0 = &gProcDobjs;
         do {
             *var_a0 = var_v0;
             var_v0 = var_v0->unk10;

@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern s32 func_80133A24(s32);
-extern void func_80020744(s32);
+extern s32 evtFlagTest(s32);
+extern void sndPlay2(s32);
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern f32 D_80249AB0;
-extern struct obj018PlayerAct2_StructBBBF0 D_801BBBF0;
+extern struct obj018PlayerAct2_StructBBBF0 gGameWork;
 struct obj020Part0Lower_Self;
 struct obj020Part0Lower_Outer;
 void obj020Part0Lower(struct obj020Part0Lower_Self *arg0, struct obj020Part0Lower_Outer **arg1);
@@ -13,10 +13,10 @@ void obj020Main(u8 *arg0, void *arg1) {
     u8 *v0;
     u8 *v1;
 
-    if (func_80133A24(1) != 0) {
+    if (evtFlagTest(1) != 0) {
         *(s16 *)(arg0 + 0x90) = 0xF;
-        func_80020744(0x1C3);
-        v0 = (u8 *) &D_801BBBF0;
+        sndPlay2(0x1C3);
+        v0 = (u8 *) &gGameWork;
         v1 = *(u8 **)(v0 + 0xE0);
         *(s16 *)(v0 + 0x194) = 1;
         *(s16 *)(v0 + 0x192) = 6;

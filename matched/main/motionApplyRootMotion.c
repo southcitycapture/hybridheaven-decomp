@@ -27,8 +27,8 @@ typedef struct motionBlendRoot_Key {
     s32 unk8;
 } motionBlendRoot_Key;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 typedef struct motionApplyRootMotion_StructSub {
     u8 pad0[4];
@@ -152,8 +152,8 @@ zero:
     a->delta.x *= s1->sx;
     a->delta.y *= s1->sy;
     a->delta.z *= s1->sz;
-    sine = func_8001EAD0(s1->angle);
-    cosine = func_8001EB64(s1->angle);
+    sine = mathSinTbl13(s1->angle);
+    cosine = mathCosTbl13(s1->angle);
     z = a->delta.z;
     a->rotated.y = a->delta.y;
     a->rotated.x = z * sine + a->delta.x * cosine;

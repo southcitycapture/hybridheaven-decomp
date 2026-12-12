@@ -5,8 +5,8 @@ extern s8 D_801CFDE1;
 extern s8 D_801CFDE2;
 extern s16 D_801CFDE4;
 extern void gobjSetMidProc();
-extern void func_8001A804(u8, u8 *, ...);
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern void winSet(u8, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 void demoSelectChoose(s32 arg0, s32 arg1);
 
 extern u8 D_801CF674[];
@@ -20,8 +20,8 @@ void demoSelectMenu(s32 arg0, s32 arg1) {
     s32 d;
     s32 k;
     s32 t;
-    func_8001B204(0, 0x7D0, 0x50, D_801CF674, 4);
-    func_8001A804(0, D_801CF684, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
+    msgPrintf(0, 0x7D0, 0x50, D_801CF674, 4);
+    winSet(0, D_801CF684, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
     d = *(u8 *)&D_801CFDE2;
     k = d;
     t = -(*(u8 *)&D_801CFDE2 * 0xD);

@@ -11,7 +11,7 @@ typedef struct footstepFrameKind_Arg {
     f32 unk8;
 } footstepFrameKind_Arg;
 
-extern u16 func_80011590();
+extern u16 motionScaleFrames();
 extern footstepFrameKind_Struct D_801E17C0[];
 
 s32 footstepFrameKind(arg0)
@@ -25,9 +25,9 @@ s32 footstepFrameKind(arg0)
     if (p->key != 0) {
         do {
             if (k == p->key) {
-                if (a == func_80011590((u32)(p->b[0] * f) & 0xFFFF)) goto ret;
-                if (a == func_80011590((u32)(p->b[1] * f) & 0xFFFF)) goto ret;
-                if (a == func_80011590((u32)(p->b[2] * f) & 0xFFFF)) {
+                if (a == motionScaleFrames((u32)(p->b[0] * f) & 0xFFFF)) goto ret;
+                if (a == motionScaleFrames((u32)(p->b[1] * f) & 0xFFFF)) goto ret;
+                if (a == motionScaleFrames((u32)(p->b[2] * f) & 0xFFFF)) {
 ret:
                     return p->b[3];
                 }

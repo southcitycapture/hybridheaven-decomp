@@ -4,8 +4,8 @@ struct obj113WaitFlag140_Cfg {
     s32 unk4;
     s32 unk8;
 };
-s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
-extern s32 func_80010550();
+s32 objMotionStep(s32, void *, struct obj113WaitFlag140_Cfg, s32);
+extern s32 motionPlay();
 struct obj113BlendMotion2_Inner {
     u8 pad0[0x78];
     s16 unk78;
@@ -18,7 +18,7 @@ struct obj113BlendMotion2_Struct {
 };
 void obj113BlendMotion2(struct obj113BlendMotion2_Struct *arg0, s32 arg1);
 extern struct obj113WaitFlag140_Cfg D_80258DA4;
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 struct obj113BlendMotion_Leaf {
     u8 pad0[4];
     f32 unk4;
@@ -41,13 +41,13 @@ extern f32 D_8025BF5C;
 void obj113BlendMotion(struct obj113BlendMotion_Top *arg0, s32 arg1) {
     struct obj113BlendMotion2_Inner *p = arg0->unk5C;
     struct obj113BlendMotion_Leaf *l;
-    if (func_8012CE9C(arg1, p, D_80258DA4, 10) == 0) {
-        func_80010550(arg1, p);
+    if (objMotionStep(arg1, p, D_80258DA4, 10) == 0) {
+        motionPlay(arg1, p);
         if (arg0->unk94--) {
         } else {
             p->unk78 = 1;
             l = arg0->unk24->unk2C;
-            func_80127430(l->unk4, l->unk8, l->unkC, 0x668, 1.79999995f, 1.0f);
+            sndPlayPositional(l->unk4, l->unk8, l->unkC, 0x668, 1.79999995f, 1.0f);
             gobjSetMidProc(arg0, obj113BlendMotion2);
         }
     }

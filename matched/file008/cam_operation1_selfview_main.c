@@ -25,7 +25,7 @@ extern u8 D_801BBB92[];
 extern u8 D_801BBB98[];
 extern cam_operation1_selfview_main_StructA *D_801BBCD0;
 extern cam_operation1_selfview_main_StructA *D_801BBCD8;
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void camSelfviewEyeAt(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7);
 extern s32 camOperationPlayerBlend();
 extern void gobjSetMidProc();
@@ -45,7 +45,7 @@ void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
     sp80 = v->unk3C + (sp68 - v->unk3C) * 0.25;
     sp7C = v->unk40 + (sp64 - v->unk40) * 0.25;
     sp78 = v->unk44 + (sp60 - v->unk44) * 0.25;
-    func_8011AAF4(D_80189650, 0x1AD, arg0, 0, 1, 0.0f, sp8C, sp88, sp84, 0.0f, sp80, sp7C, sp78, 0.0f, v->unk1C, -1, -1);
+    camera_changeEX(D_80189650, 0x1AD, arg0, 0, 1, 0.0f, sp8C, sp88, sp84, 0.0f, sp80, sp7C, sp78, 0.0f, v->unk1C, -1, -1);
     if (camOperationPlayerBlend(arg0, arg1) == 0) {
         *(s16 *)D_801BBB90 = (s16)(0x800 - D_801BBCD0->unk2C->unk12) & 0x1FFF;
         *(s16 *)D_801BBB92 = 0;

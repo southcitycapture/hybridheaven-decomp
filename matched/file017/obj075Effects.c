@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void sndPlay(s32);
 extern s32 randInt(s32);
 struct obj075SetFlag131_Struct {
@@ -47,9 +47,9 @@ void obj075Effects(obj075Effects_Struct *arg0, s32 arg1) {
         sp48 = (f32)(1.0 + ((f64)randInt(0x64) / 100.0));
         t = (s32)sp4C;
         sp30 = (s16)t;
-        sp34 = func_8001EAD0((s16)t);
+        sp34 = mathSinTbl13((s16)t);
         sp38 = randInt(0x64);
-        z = func_8001EB64(*(s16 *)((u8 *)&sp30 + 2));
+        z = mathCosTbl13(*(s16 *)((u8 *)&sp30 + 2));
         x = (f32)((f64)(sp34 * sp48) + -143.0);
         y = (f32)(((f64)(f32)sp38 / 10.0) + 10.0f);
         z = (f32)((f64)(z * sp48) + -130.0);

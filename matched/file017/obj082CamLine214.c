@@ -62,13 +62,13 @@ typedef struct obj082CamLine214_StructCamOwner {
     obj082CamLine214_StructCam *unk2C;
 } obj082CamLine214_StructCamOwner;
 
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012CF8C(void *, void *, s32, s32);
-extern void func_801FBB30(void);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void kindGetSegAddr(void *, void *, s32, s32);
+extern void hudHpHide(void);
 extern void sndPlay(s32);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 void obj082LightsReset(void);
-extern struct obj082LightsReset_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct gGameWork;
 extern u8 D_8017AD28[];
 extern void obj082PlayerAct4();
 extern u8 D_8017AF90[];
@@ -90,15 +90,15 @@ extern f32 D_8025DDA0;
 extern f32 D_8025DDA4;
 extern f32 D_8025DDA8;
 
-#define GB(off) (((u8 *)&D_801BBBF0)[off])
-#define CAM (((obj082CamLine214_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
+#define GB(off) (((u8 *)&gGameWork)[off])
+#define CAM (((obj082CamLine214_StructCamOwner **)((u8 *)&gGameWork + 0xE0))[0]->unk2C)
 
 extern void func_801C3B2C(u16);
 extern void func_801C3B10(s32);
 void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_StructNode **arg1) {
     obj082CamLine214_StructCmd sp70;
 
-    sp70 = *(obj082CamLine214_StructCmd *)D_80164F40;
+    sp70 = *(obj082CamLine214_StructCmd *)gSdataModelDobjDesc;
     sp70.unk4 = 0x80000900;
     dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000900;
@@ -117,7 +117,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     dobjCreate(arg0, &sp70);
     gobjCollectDobjs(arg0);
 
-    func_8012C89C(arg0, 0, 0x303, 0);
+    objSetDobjKindModel(arg0, 0, 0x303, 0);
     arg1[0]->unk30->unk24 |= 0x400;
     arg1[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[0]->unk30->unk4 = 0.0f;
@@ -128,7 +128,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[0]->unk30->unk4E = GB(0xF34);
     arg1[0]->unk30->unk4F = GB(0xF35);
 
-    func_8012C89C(arg0, 1, 0x303, 1);
+    objSetDobjKindModel(arg0, 1, 0x303, 1);
     arg1[1]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[1]->unk30->unk24 |= 0x400;
     arg1[1]->unk30->unk4 = 0.0f;
@@ -139,7 +139,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[1]->unk30->unk4E = GB(0xF34);
     arg1[1]->unk30->unk4F = GB(0xF35);
 
-    func_8012C89C(arg0, 2, 0x303, 3);
+    objSetDobjKindModel(arg0, 2, 0x303, 3);
     arg1[2]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[2]->unk30->unk24 |= 0x400;
     arg1[2]->unk30->unk4 = 0.0f;
@@ -150,8 +150,8 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[2]->unk30->unk4E = GB(0xF34);
     arg1[2]->unk30->unk4F = GB(0xF35);
 
-    func_8012C89C(arg0, 3, 0x303, 4);
-    func_8012CF8C(arg0, arg1[3]->unk30->unk40, 0x2F8, 0xF);
+    objSetDobjKindModel(arg0, 3, 0x303, 4);
+    kindGetSegAddr(arg0, arg1[3]->unk30->unk40, 0x2F8, 0xF);
     arg1[3]->unk30->unk24 |= 0x4000;
     arg1[3]->unk30->unk30 = (s32)D_802585E8 | 0x40000000;
     arg1[3]->unk30->unk4 = 0.0f;
@@ -162,8 +162,8 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[3]->unk30->unk4E = 0xFF;
     arg1[3]->unk30->unk4F = 0xFF;
 
-    func_8012C89C(arg0, 4, 0x304, 0);
-    func_8012CF8C(arg0, arg1[4]->unk30->unk40, 0x2F8, 0x12);
+    objSetDobjKindModel(arg0, 4, 0x304, 0);
+    kindGetSegAddr(arg0, arg1[4]->unk30->unk40, 0x2F8, 0x12);
     arg1[4]->unk30->unk24 |= 0x4100;
     arg1[4]->unk30->unk30 = (s32)D_80258688 | 0x40000000;
     arg1[4]->unk30->unk4 = 0.0f;
@@ -178,7 +178,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[4]->unk30->unk4E = 0xFF;
     arg1[4]->unk30->unk4F = 0xFF;
 
-    func_8012C89C(arg0, 5, 0x2FA, 0xD);
+    objSetDobjKindModel(arg0, 5, 0x2FA, 0xD);
     arg1[5]->unk30->unk30 = (s32)D_8017AD28 | 0x40000000;
     arg1[5]->unk30->unk24 |= 0x400;
     arg1[5]->unk30->unk4 = 0.0f;
@@ -189,7 +189,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[5]->unk30->unk4E = GB(0xF34);
     arg1[5]->unk30->unk4F = GB(0xF35);
 
-    func_8012C89C(arg0, 6, 0x2FA, 9);
+    objSetDobjKindModel(arg0, 6, 0x2FA, 9);
     arg1[6]->unk30->unk30 = (s32)D_8017AD28 | 0x40000000;
     arg1[6]->unk30->unk24 |= 0x400;
     arg1[6]->unk30->unk4C = GB(0xF32);
@@ -198,7 +198,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[6]->unk30->unk4F = GB(0xF35);
     arg1[6]->unk22 = 0;
 
-    func_8012C89C(arg0, 7, 0x2FA, 0xB);
+    objSetDobjKindModel(arg0, 7, 0x2FA, 0xB);
     arg1[7]->unk30->unk24 |= 0x100;
     arg1[7]->unk30->unk30 = (s32)D_8017B5A8 | 0x40000000;
     arg1[7]->unk30->unk4 = 162.0f;
@@ -214,7 +214,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     D_8025DDA4 = (-2382.0f);
     D_8025DDA8 = 0.0f;
     arg0->unk2C = 0xC00;
-    arg0->unk74 = func_8012C97C(0x303, 2);
+    arg0->unk74 = kindGetAddr(0x303, 2);
     CAM->unk4 = -76.0f;
     CAM->unk8 = (-2382.0f);
     CAM->unkC = 0.0f;
@@ -224,9 +224,9 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg0->unk98 = 0;
     func_801C3B2C(2);
     func_801C3B10(1);
-    func_8011AAF4(D_8025C324, 0x214, arg0, 0, 1, 0.0f, -65.0f, (-2361.0f), 15.0f, 0.0f, -76.0f, (-2370.0f), 0.0f, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_8025C324, 0x214, arg0, 0, 1, 0.0f, -65.0f, (-2361.0f), 15.0f, 0.0f, -76.0f, (-2370.0f), 0.0f, 0.0f, 35.0f, -1, -1);
     obj082LightsReset();
-    func_801FBB30();
+    hudHpHide();
     sndPlay(0x194);
     sndPlay(0x6C6);
     gobjSetMidProc(arg0, obj082PlayerAct4);

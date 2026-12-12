@@ -24,13 +24,13 @@ void obj041Init(s32 arg0, s32 arg1) {
 
 
 extern s32 demoIsRunning(void);
-extern void func_8013B130(void);
+extern void modelsReset(void);
 extern void obj041RunTask4(s32 arg0, s32 arg1);
 
 void obj041Main(s32 arg0, s32 arg1) {
     D_801DAABC = 1;
     if (demoIsRunning() != 0) {
-        func_8013B130();
+        modelsReset();
         gobjSetMidProc(arg0, obj041RunTask4);
     }
 }
@@ -72,8 +72,8 @@ extern u8 D_801E0B38[];
 extern void func_800279F0(void *, s32);
 extern s32 demoFreeKindFiles(void *);
 extern s32 demoFreeKindFile(void *);
-extern u8 D_801BD980[];
-extern u8 D_801BEB00[];
+extern u8 gModels[];
+extern u8 gModelsUsed[];
 
 typedef struct demoTask4Cleanup_StructBuffer {
     u8 pad[0xE0];
@@ -119,8 +119,8 @@ s32 demoTask4Cleanup(void) {
     demoMotionBindReset();
     demoBlinkReset();
     for (k = 0; k < 20; k++) {
-        D_801BEB00[k] = 0;
-        func_800279F0(D_801BD980 + k * 0xE0, 0xE0);
+        gModelsUsed[k] = 0;
+        func_800279F0(gModels + k * 0xE0, 0xE0);
     }
     return 1;
 }
@@ -286,8 +286,8 @@ s32 demoBlinkAdd(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 
 #define D_801DAAF4 D_801DAAF4__demoBlinkStep
 #define gDemoBlinks gDemoBlinks__demoBlinkStep
-#define func_8012D844 func_8012D844__demoBlinkStep
-#define func_8012D894 func_8012D894__demoBlinkStep
+#define objSetSeg9FromKind objSetSeg9FromKind__demoBlinkStep
+#define objSetSeg10FromKind objSetSeg10FromKind__demoBlinkStep
 #define demoBlinkAdd_Struct demoBlinkAdd_Struct__demoBlinkStep
 #define demoBlinkEnable_Struct demoBlinkEnable_Struct__demoBlinkStep
 typedef struct demoBlinkAdd_Struct {
@@ -310,8 +310,8 @@ typedef struct demoBlinkAdd_Struct {
     s32 unk40;
 } demoBlinkAdd_Struct;
 extern demoBlinkAdd_Struct gDemoBlinks[];
-extern void func_8012D844(void *, s32, s32);
-extern void func_8012D894(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
+extern void objSetSeg10FromKind(void *, s32, s32);
 typedef struct demoBlinkEnable_Struct {
     u8 pad[0x24];
     s32 unk24;
@@ -351,9 +351,9 @@ void demoBlinkStep(s32 arg0) {
             s32 kind;
 
             if (s->unk24 == 1) {
-                callback = func_8012D844;
+                callback = objSetSeg9FromKind;
             } else {
-                callback = (s->unk24 == 2) ? func_8012D894 : callback;
+                callback = (s->unk24 == 2) ? objSetSeg10FromKind : callback;
             }
             kind = s->unk3C;
             switch (kind) {
@@ -381,14 +381,14 @@ void demoBlinkStep(s32 arg0) {
 }
 #undef D_801DAAF4
 #undef gDemoBlinks
-#undef func_8012D844
-#undef func_8012D894
+#undef objSetSeg9FromKind
+#undef objSetSeg10FromKind
 #undef demoBlinkAdd_Struct
 #undef demoBlinkEnable_Struct
 
 
-extern void func_8012D844(void *, s32, s32);
-extern void func_8012D894(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
+extern void objSetSeg10FromKind(void *, s32, s32);
 
 typedef struct demoBlinkEnable_Struct {
     u8 pad[0x24];
@@ -408,9 +408,9 @@ void demoBlinkEnable(s32 arg0, s32 arg1) {
         temp_a0 = temp_v0->unk24;
         var_v1 = NULL;
         if (temp_a0 == 1) {
-            var_v1 = func_8012D844;
+            var_v1 = objSetSeg9FromKind;
         } else if (temp_a0 == 2) {
-            var_v1 = func_8012D894;
+            var_v1 = objSetSeg10FromKind;
         }
         if (temp_v0->unk2C != 0) {
             var_v1(temp_a3, temp_v0->unk14, temp_v0->unk18);
@@ -439,9 +439,9 @@ void demoBlinkSetAlt(s32 arg0, s32 arg1) {
         temp_a0 = temp_v0->unk24;
         temp_v0->unk2C = arg1;
         if (temp_a0 == 1) {
-            var_v1 = func_8012D844;
+            var_v1 = objSetSeg9FromKind;
         } else if (temp_a0 == 2) {
-            var_v1 = func_8012D894;
+            var_v1 = objSetSeg10FromKind;
         }
         if (arg1 != 0) {
             var_v1(temp_a3, temp_v0->unk14, temp_v0->unk18);

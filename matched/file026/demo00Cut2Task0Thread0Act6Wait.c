@@ -13,7 +13,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
     u8 pad[0xE8];
     struct demo00Cut2Task0Thread0Act11CameraWait_Struct2 *unkE8;
 };
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
@@ -28,7 +28,7 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 };
 
 
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 #define LERP(t, a, b) ((t) * ((b) - (a)) + (a))
 
 s32 demo00Cut2Task0Thread0Act6Wait(s32 arg0, s32 arg1) {

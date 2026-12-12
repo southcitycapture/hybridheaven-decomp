@@ -5,7 +5,7 @@ typedef struct battleStrikeGuardedHit_StructGlobal {
     u8 padE0[0xC];
     s32 unkEC;
 } battleStrikeGuardedHit_StructGlobal;
-extern struct battleStrikeGuardedHit_StructGlobal D_801BBBF0;
+extern struct battleStrikeGuardedHit_StructGlobal gGameWork;
 typedef struct battleDamageMotionSet_StructAnim {
     u8 pad0[0xC];
     u16 unkC;
@@ -31,7 +31,7 @@ typedef struct battleDamageMotionSet_StructK {
 } battleDamageMotionSet_StructK;
 #define arg1 ((battleDamageMotionSet_StructA1 *)arg1_)
 
-extern s32 func_8013A334(void *, s32, s32, s32);
+extern s32 humanoidGetNodePos(void *, s32, s32, s32);
 #undef arg0
 #undef arg1
 
@@ -78,7 +78,7 @@ typedef struct battleSunglassesFlyOff_StructGlobal {
 } battleSunglassesFlyOff_StructGlobal;
 extern void *gobjCreateChild(void *, void *);
 extern u8 D_803868E8[];
-#define GL ((battleSunglassesFlyOff_StructGlobal *)&D_801BBBF0)
+#define GL ((battleSunglassesFlyOff_StructGlobal *)&gGameWork)
 extern f64 D_8038AA08;
 
 void battleSunglassesFlyOff(battleSunglassesFlyOff_StructArg *arg0, battleSunglassesFlyOff_StructArg *arg1) {
@@ -91,7 +91,7 @@ void battleSunglassesFlyOff(battleSunglassesFlyOff_StructArg *arg0, battleSungla
     sp34 = arg0->unk5C;
     sp30 = gobjCreateChild(arg0, D_803868E8);
     if (sp30 != NULL) {
-        func_8013A334(v, (s32)arg1, sp34, 0x13);
+        humanoidGetNodePos(v, (s32)arg1, sp34, 0x13);
         sp30->unk2C = v[0];
         sp30->unk30 = v[1];
         sp30->unk34 = v[2];

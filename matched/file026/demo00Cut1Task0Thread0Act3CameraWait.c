@@ -8,7 +8,7 @@ extern s32 demoSoundPlay(s32 arg0);
 extern f32 D_801FBD3C;
 extern f32 D_801FBD40;
 extern f32 D_801FBD44;
-extern u8 *D_8008DA88[];
+extern u8 *gProcDobjs[];
 extern s32 func_8038D8B8[];
 
 extern s32 gobjCollectDobjs(void *);
@@ -22,7 +22,7 @@ s32 demo00Cut1Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((-18.6f), 12.8f, 0.16);
         demoSoundPlay(0x694);
         gobjCollectDobjs(func_8038D8B8[5]);
-        D_8008DA88[6][0x22] = 0;
+        gProcDobjs[6][0x22] = 0;
         D_8038C158();
         return 4;
     }

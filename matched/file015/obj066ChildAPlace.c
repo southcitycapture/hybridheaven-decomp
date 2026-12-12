@@ -23,7 +23,7 @@ typedef struct obj066ChildAPlace_Outer {
 } obj066ChildAPlace_Outer;
 
 void obj066ChildAPlace(s32 arg0, s32 arg1) {
-    ((obj066ChildAPlace_Outer *) &D_801BBBF0)->unkE0->unk2C->unk4 = 38.0999985f;
-    ((obj066ChildAPlace_Outer *) &D_801BBBF0)->unkE0->unk2C->unkC = (-555.299988f);
+    ((obj066ChildAPlace_Outer *) &gGameWork)->unkE0->unk2C->unk4 = 38.0999985f;
+    ((obj066ChildAPlace_Outer *) &gGameWork)->unkE0->unk2C->unkC = (-555.299988f);
     gobjSetMidProc((void *) arg0, (void *) &obj066ChildAFade);
 }

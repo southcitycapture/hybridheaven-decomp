@@ -34,7 +34,7 @@ struct fadeEndHold_Struct {
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern s32 func_801302CC();
+extern s32 gfxIsHiResVariant1();
 
 
 typedef struct fadeInit_StructDraw {
@@ -47,10 +47,10 @@ extern fadeInit_StructDraw D_800448F4;
 extern s32 camera_create();
 
 struct fadeInStep_Struct;
-extern struct fadeEndHold_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct gGameWork;
 void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1);
 void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1);
-#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+#define S4C0 (*(fadeInit_StructState *)&gGameWork)
 typedef struct fadeInit_StructRect {
     s16 x, y, w, h;
     u8 r, g, b, a;
@@ -85,7 +85,7 @@ void fadeInit(s32 arg0, s32 arg1) {
     sp34 = S4C0.unk15A;
     sp35 = S4C0.unk15B;
     sp36 = S4C0.unk15C;
-    if (func_801302CC() && (sp34 || sp35 || sp36)) {
+    if (gfxIsHiResVariant1() && (sp34 || sp35 || sp36)) {
         sp2E = 45;
         sp32 = 150;
     }
@@ -104,7 +104,7 @@ void fadeInit(s32 arg0, s32 arg1) {
     else D_800448F4.flags = 4;
     if (mode) var_v0 = 128;
     else var_v0 = 4;
-    camera_create(var_v0 & 0xFFFF, &D_800448F4, &D_801BBBF0);
+    camera_create(var_v0 & 0xFFFF, &D_800448F4, &gGameWork);
     dobjCreate(arg0, &D_800448F4);
     state = S4C0.unk15D;
     if (S4C0.unk15D == 2) S4C0.unk158 = S4C0.unk154;

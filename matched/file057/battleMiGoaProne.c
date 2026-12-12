@@ -29,7 +29,7 @@ void battleMiGoaProne(void *arg0, s32 arg1) {
     battleMiGoaProne_S *v1;
     battleMiGoaProne_S *a2;
     s32 sp18;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
 
     t0 = ((battleMiGoaProne_Arg *)arg0)->unk68;
     if (arg0 == DA->unkDC) {
@@ -53,8 +53,8 @@ void battleMiGoaProne(void *arg0, s32 arg1) {
             return;
         }
         if (v1->b3 != 1 || a2->unk2 <= 0 || a2->b1 != 0) {
-            func_80224AC4(arg0, 0);
-            func_80010550(arg1, sp18);
+            battleFighterRotateToOpponent(arg0, 0);
+            motionPlay(arg1, sp18);
             if (!(t0->unk2 & 0x2000)) {
                 v1->b27 = 3;
             }

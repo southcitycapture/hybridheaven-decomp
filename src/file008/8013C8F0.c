@@ -7,7 +7,7 @@
 #define gCustomCombosP1 gCustomCombosP1__battleComboCanUse
 #define gCustomCombosP2 gCustomCombosP2__battleComboCanUse
 #define gTechTable gTechTable__battleComboCanUse
-#define D_801BBBF0 D_801BBBF0__battleComboCanUse
+#define gGameWork gGameWork__battleComboCanUse
 #define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboCanUse
 typedef struct battleComboFindMatch_Struct {
     u8 value;
@@ -16,7 +16,7 @@ typedef struct battleComboFindMatch_Struct {
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
 extern u8 gTechTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 
 extern u8 gPresetCombos2[][4];
@@ -47,7 +47,7 @@ typedef struct battleComboCanUse_Entry {
 #undef gCustomCombosP1
 #undef gCustomCombosP2
 #undef gTechTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef battleComboFindMatch_Struct
 #define gPresetCombos2 gPresetCombos2__battleComboCanUse_421c9fc0
 #define gPresetCombos3 gPresetCombos3__battleComboCanUse_421c9fc0
@@ -56,7 +56,7 @@ typedef struct battleComboCanUse_Entry {
 #define gCustomCombosP1 gCustomCombosP1__battleComboCanUse_421c9fc0
 #define gCustomCombosP2 gCustomCombosP2__battleComboCanUse_421c9fc0
 #define gTechTable gTechTable__battleComboCanUse_421c9fc0
-#define D_801BBBF0 D_801BBBF0__battleComboCanUse_421c9fc0
+#define gGameWork gGameWork__battleComboCanUse_421c9fc0
 #define battleComboCanUse_Entry battleComboCanUse_Entry__battleComboCanUse_421c9fc0
 #define battleComboCanUse_Struct battleComboCanUse_Struct__battleComboCanUse_421c9fc0
 #define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboCanUse_421c9fc0
@@ -71,7 +71,7 @@ typedef struct battleComboFindMatch_Struct {
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
 extern u8 gTechTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 #define DPRINT(args) ((void)(args))
 typedef struct battleComboCanUse_Struct {
@@ -121,14 +121,14 @@ c5:
         if (1) goto done;
     } else {
         owner = (u8 *)arg0 - 0x44C;
-        if (owner == D_801BBBF0) {
+        if (owner == gGameWork) {
             k = arg1 * 7;
             count = ((u8 *)gCustomCombosP1)[k - 14];
         } else {
             k = arg1 * 7;
             count = ((u8 *)gCustomCombosP2)[k - 14];
         }
-        if (owner == D_801BBBF0) {
+        if (owner == gGameWork) {
             ptr = k - 13 + (u8 *)gCustomCombosP1;
             if (1) goto done;
         } else {
@@ -181,7 +181,7 @@ done:
 #undef gCustomCombosP1
 #undef gCustomCombosP2
 #undef gTechTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef battleComboCanUse_Entry
 #undef battleComboCanUse_Struct
 #undef battleComboFindMatch_Struct
@@ -192,7 +192,7 @@ done:
 #define gCustomCombosP1 gCustomCombosP1__battleComboCanUse
 #define gCustomCombosP2 gCustomCombosP2__battleComboCanUse
 #define gTechTable gTechTable__battleComboCanUse
-#define D_801BBBF0 D_801BBBF0__battleComboCanUse
+#define gGameWork gGameWork__battleComboCanUse
 #define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboCanUse
 #undef gPresetCombos2
 #undef gPresetCombos3
@@ -201,7 +201,7 @@ done:
 #undef gCustomCombosP1
 #undef gCustomCombosP2
 #undef gTechTable
-#undef D_801BBBF0
+#undef gGameWork
 #undef battleComboFindMatch_Struct
 
 
@@ -213,7 +213,7 @@ typedef struct battleComboFindMatch_Struct {
 extern battleComboFindMatch_Struct gMatchCombos[];
 extern battleComboFindMatch_Struct gCustomCombosP1[];
 extern battleComboFindMatch_Struct gCustomCombosP2[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2) {
     u8 count = 0;
@@ -222,7 +222,7 @@ u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2) {
     u8 j;
     u8 value;
 
-    if (arg0 == D_801BBBF0 + 0x44C) {
+    if (arg0 == gGameWork + 0x44C) {
         data = gCustomCombosP1[arg2].data;
     } else {
         data = gCustomCombosP2[arg2].data;
@@ -338,12 +338,12 @@ s32 battleComboStart(battleComboStart_Struct *arg0, u8 arg1, u8 arg2) {
     s32 j;
     u8 n;
 
-    if (arg0 == (battleComboStart_Struct *)(D_801BBBF0 + 0x7E8) && arg1 >= 2) {
+    if (arg0 == (battleComboStart_Struct *)(gGameWork + 0x7E8) && arg1 >= 2) {
         idx = arg1;
     } else {
         idx = arg1;
     }
-    if (arg0 == (battleComboStart_Struct *)(D_801BBBF0 + 0x44C)) {
+    if (arg0 == (battleComboStart_Struct *)(gGameWork + 0x44C)) {
         tbl = &gCustomCombosP1[idx - 2];
     } else {
         tbl = &gCustomCombosP2[idx - 2];
@@ -514,7 +514,7 @@ u8 *battleComboIconString(u8 arg0, u8 *arg1) {
     u8 *p;
     u8 i;
 
-    if (arg1 == D_801BBBF0 + 0x44C) {
+    if (arg1 == gGameWork + 0x44C) {
         p = (u8 *)&gCustomCombosP1[arg0];
     } else {
         p = (u8 *)&gCustomCombosP2[arg0];

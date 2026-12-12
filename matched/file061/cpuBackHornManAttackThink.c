@@ -33,10 +33,10 @@ typedef struct cpuBackHornManAttackThink_StructC {
     u32 rest : 28;
 } cpuBackHornManAttackThink_StructC;
 
-extern cpuBackHornManAttackThink_StructB D_801BBBF0;
+extern cpuBackHornManAttackThink_StructB gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_8022B3E0();
+extern void battleCpuThinkCommitAtMain();
 extern s32 cpuBackHornManChooseAttack();
 extern void cpuBackHornManAttackThink();
 
@@ -44,12 +44,12 @@ void cpuBackHornManAttackThink(cpuBackHornManAttackThink_Struct *arg0, s32 arg1)
     cpuBackHornManAttackThink_StructC *a1;
     cpuBackHornManAttackThink_StructC *a2;
 
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         a1 = (cpuBackHornManAttackThink_StructC *)D_801BC03C;
     } else {
         a1 = (cpuBackHornManAttackThink_StructC *)D_801BC3D8;
     }
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         a2 = (cpuBackHornManAttackThink_StructC *)D_801BC3D8;
     } else {
         a2 = (cpuBackHornManAttackThink_StructC *)D_801BC03C;
@@ -59,13 +59,13 @@ void cpuBackHornManAttackThink(cpuBackHornManAttackThink_Struct *arg0, s32 arg1)
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->unk30.half & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((a1->unk30.half & 7) || gGameWork.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = (s32)cpuBackHornManAttackThink;
-        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)battleCpuThinkCommitAtMain);
         return;
     }
     if (((a2->unk30.word << 11) >> 30) == 0) {

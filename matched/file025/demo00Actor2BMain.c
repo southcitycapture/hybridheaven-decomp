@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801BC025[];
 extern s32 D_801DB164;
 extern s32 D_801DB168;
@@ -8,7 +8,7 @@ extern s32 D_801DB170;
 extern s32 D_801DB174;
 extern u8 D_801E1398;
 extern void gobjSetMidProc(void *, void (*)(void));
-extern s32 func_80010550(void *, void *);
+extern s32 motionPlay(void *, void *);
 extern s32 demoActorsWaiting();
 struct demo00Actor2BIsAtMotionFrame_Struct {
     s32 unk0;
@@ -16,8 +16,8 @@ struct demo00Actor2BIsAtMotionFrame_Struct {
 };
 struct demo00Actor2BMain_StructA { s32 a, b, c; };
 struct demo00Actor2BMain_StructB { s32 a, b; f32 c; };
-extern s32 func_80011140();
-extern void func_8013A28C();
+extern s32 motionBlendToAll();
+extern void humanoidSetBodyMotion();
 extern void demo00Actor2BFadeStep();
 extern s32 gobjCollectDobjs(void *);
 extern struct demo00Actor2BIsAtMotionFrame_Struct D_801E13A8;
@@ -29,7 +29,7 @@ struct demo00Actor2BMain_StructR { u8 pad[4]; struct demo00Actor2BMain_StructS *
 struct demo00Actor2BMain_StructT { u8 pad[0x5C]; struct demo00Actor2BMain_StructQ *u5C; };
 
 extern u8 D_801D182C[];
-extern s32 func_80129554(void *, s32, s32);
+extern s32 fxCreatureDissolve(void *, s32, s32);
 
 void demo00Actor2BMain(struct demo00Actor2BMain_StructT *arg0, struct demo00Actor2BMain_StructR *arg1) {
     struct demo00Actor2BMain_StructB *p;
@@ -41,18 +41,18 @@ void demo00Actor2BMain(struct demo00Actor2BMain_StructT *arg0, struct demo00Acto
     }
     if (D_801DB164 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct demo00Actor2BMain_StructA *)D_801DB164);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo00Actor2BMain_StructA *)D_801DB164);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DB164 = 0;
     }
     p = (struct demo00Actor2BMain_StructB *)D_801DB168;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
+        if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DB168 = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->u5C) != 0) {
+        if (motionPlay(arg1, arg0->u5C) != 0) {
             D_801DB16C = 1;
         } else {
             D_801DB16C = 0;
@@ -60,7 +60,7 @@ void demo00Actor2BMain(struct demo00Actor2BMain_StructT *arg0, struct demo00Acto
         *(struct demo00Actor2BMain_StructA *)&D_801E13A8 = *(struct demo00Actor2BMain_StructA *)&arg1->u4->u2C->u5C;
         *(struct demo00Actor2BMain_StructA *)&D_801E1398 = *(struct demo00Actor2BMain_StructA *)(D_801BC025 + 3);
     }
-    if (D_801DB170 != 0 && func_80129554(arg0, 0xFF, 0x6E) != 0) {
+    if (D_801DB170 != 0 && fxCreatureDissolve(arg0, 0xFF, 0x6E) != 0) {
         D_801DB170 = 0;
     }
     if (D_801DB174 != 0) {

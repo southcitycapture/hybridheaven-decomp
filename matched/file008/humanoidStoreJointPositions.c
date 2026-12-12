@@ -16,7 +16,7 @@ typedef struct humanoidStoreJointPositions_Struct {
 typedef struct humanoidStoreJointPositions_P {
     u8 pad[0xC]; u16 unkC; u8 pad2[0x96]; f32 unkA4, unkA8, unkAC;
 } humanoidStoreJointPositions_P;
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern void func_801DB868(s32, s32);
 extern u16 D_801BBC1C;
 
@@ -38,14 +38,14 @@ void humanoidStoreJointPositions(s32 arg0, s32 arg1) {
                 ((humanoidStoreJointPositions_B **)arg0)[i]->unk1C = 0;
             }
         } else {
-            func_8013A334((s32)A->unk24->unk2C + 0xA4, arg0, arg1, 0x1C);
-            func_8013A334((s32)A->unk30->unk2C + 0xA4, arg0, arg1, 0x1D);
-            func_8013A334((s32)A->unk3C->unk2C + 0xA4, arg0, arg1, 0x1E);
-            func_8013A334((s32)A->unk48->unk2C + 0xA4, arg0, arg1, 0x1F);
-            func_8013A334((s32)A->unk18->unk2C + 0xA4, arg0, arg1, 0x20);
-            func_8013A334((s32)A->unk4->unk2C + 0xA4, arg0, arg1, 0x19);
+            humanoidGetNodePos((s32)A->unk24->unk2C + 0xA4, arg0, arg1, 0x1C);
+            humanoidGetNodePos((s32)A->unk30->unk2C + 0xA4, arg0, arg1, 0x1D);
+            humanoidGetNodePos((s32)A->unk3C->unk2C + 0xA4, arg0, arg1, 0x1E);
+            humanoidGetNodePos((s32)A->unk48->unk2C + 0xA4, arg0, arg1, 0x1F);
+            humanoidGetNodePos((s32)A->unk18->unk2C + 0xA4, arg0, arg1, 0x20);
+            humanoidGetNodePos((s32)A->unk4->unk2C + 0xA4, arg0, arg1, 0x19);
             if (P->unkC >= 0x17) {
-                func_8013A334((s32)A->unk60->unk2C + 0xA4, arg0, arg1, 0x21);
+                humanoidGetNodePos((s32)A->unk60->unk2C + 0xA4, arg0, arg1, 0x21);
             }
             func_801DB868(arg0, arg1);
         }

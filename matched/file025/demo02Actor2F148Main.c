@@ -2,7 +2,7 @@
 
 extern s32 demoActorsWaiting();
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(void *, void *);
+extern s32 motionPlay(void *, void *);
 extern u8 D_801BC025[];
 extern u8 D_801D33EC[];
 struct demo02Actor2F148IsAtMotionFrame_Struct;
@@ -10,14 +10,14 @@ struct demo02Actor2F148CollapseStart_StructObject;
 struct demo02Actor2F148BobStep_StructA;
 extern struct demo02Actor2F148IsAtMotionFrame_Struct D_801E14B8;
 extern u8 D_801E14A8;
-extern struct demo02Actor2F148CollapseStart_StructObject *D_8008DA88[];
+extern struct demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
 extern s32 gobjCollectDobjs(void *);
 void demo02Actor2F148FadeStep(s32 arg0);
 void demo02Actor2F148BobStep(struct demo02Actor2F148BobStep_StructA *arg0);
 
 typedef struct { s32 unk0; s32 unk4; f32 unk8; } demo02Actor2F148Main_Struct0;
-extern s32 func_80011140(void *, void *, demo02Actor2F148Main_Struct0, u32);
-extern void func_8013A28C(void *, demo02Actor2F148Main_Struct0);
+extern s32 motionBlendToAll(void *, void *, demo02Actor2F148Main_Struct0, u32);
+extern void humanoidSetBodyMotion(void *, demo02Actor2F148Main_Struct0);
 struct demo02Actor2F148Main_Struct1 { u8 pad[0x5C]; demo02Actor2F148Main_Struct0 unk5C; };
 struct demo02Actor2F148Main_Struct3 { u8 pad[0x76]; u8 unk76; };
 struct demo02Actor2F148Main_Struct2 { u8 pad[0x5C]; struct demo02Actor2F148Main_Struct3 *unk5C; };
@@ -34,18 +34,18 @@ void demo02Actor2F148Main(struct demo02Actor2F148Main_Struct2 *arg0, struct demo
         }
         if (D_801DB374 != 0) {
             gobjCollectDobjs((s32)arg0);
-            func_8013A28C(D_8008DA88, *(demo02Actor2F148Main_Struct0 *)D_801DB374);
+            humanoidSetBodyMotion(gProcDobjs, *(demo02Actor2F148Main_Struct0 *)D_801DB374);
             q = arg0->unk5C;
             q->unk76 = 1;
             D_801DB374 = 0;
         }
         p = (demo02Actor2F148Main_Struct0 *)D_801DB378;
         if (p != 0) {
-            if (func_80011140(arg1, arg0->unk5C, *p, p->unk8) != 0) {
+            if (motionBlendToAll(arg1, arg0->unk5C, *p, p->unk8) != 0) {
                 D_801DB378 = 0;
             }
         } else {
-            if (func_80010550(arg1, arg0->unk5C) != 0) {
+            if (motionPlay(arg1, arg0->unk5C) != 0) {
                 D_801DB37C = 1;
             } else {
                 D_801DB37C = 0;

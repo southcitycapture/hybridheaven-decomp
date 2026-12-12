@@ -28,8 +28,8 @@ typedef struct battleShotCommandFire_State {
     u8 unk392;
 } battleShotCommandFire_State;
 
-extern void func_802237B0();
-extern s32 func_80011258();
+extern void battleFighterSetCamFollow();
+extern s32 motionClearLoop();
 extern void battleShotFireNodes6And32(void *, s32);
 extern void battleShotFireNodes12And9(void *, s32);
 extern void battleShotFireFromNode(void *, s32, u16);
@@ -40,14 +40,14 @@ typedef struct battleShotCommandFire_Vec {
 } battleShotCommandFire_Vec;
 
 extern battleShotCommandFire_Vec modelGetExtraMotion(void *);
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 extern void battleShotWaitEnd();
 
 void battleShotCommandFire(void *arg0, s32 arg1) {
     battleShotCommandFire_State *st;
     battleShotCommandFire_Obj *obj;
     battleShotCommandFire_Anim *a;
-    extern s32 func_80010550();
+    extern s32 motionPlay();
 
     if ((s32)arg0 == D_801BBCCC) {
         st = (battleShotCommandFire_State *)D_801BC03C;
@@ -57,12 +57,12 @@ void battleShotCommandFire(void *arg0, s32 arg1) {
     obj = ((battleShotCommandFire_Arg *)arg0)->unk5C;
     a = &obj->anim;
     st->unk392 = 0;
-    func_802237B0(arg0, 1, st);
-    if ((a->id == 0x3200064 && a->frame == func_80011590(a->speed * 4.0f)) ||
-        (a->id == 0x19100AF && a->frame == func_80011590(a->speed * (f32)2.0)) ||
-        (a->id != 0x3200064 && a->id != 0x19100AF && a->frame == func_80011590(a->speed * 16.0f))) {
+    battleFighterSetCamFollow(arg0, 1, st);
+    if ((a->id == 0x3200064 && a->frame == motionScaleFrames(a->speed * 4.0f)) ||
+        (a->id == 0x19100AF && a->frame == motionScaleFrames(a->speed * (f32)2.0)) ||
+        (a->id != 0x3200064 && a->id != 0x19100AF && a->frame == motionScaleFrames(a->speed * 16.0f))) {
         if (st->unk374 < ++st->unk32D) {
-            func_80011258(arg1, &a->flags, st);
+            motionClearLoop(arg1, &a->flags, st);
         }
         if (a->id == 0x1910004 || a->id == 0x19100A1) {
             battleShotFireNodes6And32(arg0, arg1);
@@ -73,9 +73,9 @@ void battleShotCommandFire(void *arg0, s32 arg1) {
         }
         sndPlay(0x3A6);
     }
-    if (func_80010550(arg1, obj) != 0) {
+    if (motionPlay(arg1, obj) != 0) {
         if (obj->unkC >= 0x16) {
-            func_8013A1B4(arg1, modelGetExtraMotion(arg0), 0x180000);
+            humanoidSetNodesMotion(arg1, modelGetExtraMotion(arg0), 0x180000);
         }
         gobjSetMidProc((s32)arg0, battleShotWaitEnd);
     }

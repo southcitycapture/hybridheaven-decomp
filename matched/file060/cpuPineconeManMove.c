@@ -1,6 +1,6 @@
 #include "common.h"
 struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
+extern struct cpuPineconeManAttackThink_StructG gGameWork;
 
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -72,17 +72,17 @@ struct cpuPineconeManMove_StructOut {
     s16 unk8;
 };
 
-#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&gGameWork)
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 battleAngleToOpponent(void *);
-extern u32 func_80228D90(void *);
-extern void func_80228FD0(void *, void *, s32);
-extern s32 func_802291FC(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern u32 battleCpuFacingOpponent(void *);
+extern void battleCpuStickSideways(void *, void *, s32);
+extern s32 battleCpuMashRInGrab(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
     s16 angles[2];
@@ -139,7 +139,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                         sp2C->unk4 = 0x8000;
                     }
                 } else {
-                    temp_v0_4 = func_802291FC(arg0, var_a1, sp2C, 0x1E);
+                    temp_v0_4 = battleCpuMashRInGrab(arg0, var_a1, sp2C, 0x1E);
                     if (temp_v0_4 == 2) {
                         arg0->unk92 = 4;
                         return;
@@ -157,12 +157,12 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                         if (temp_v0_5 == 1) {
                             temp_v0_6 = var_a1->unk6;
                             if ((temp_v0_6 >= 0x46) || (((s32) var_t0->unk388 < 6) && (temp_v0_6 >= 0x32))) {
-                                func_802292D0(sp2C, var_a1);
+                                battleCpuPadHoldTechButtons(sp2C, var_a1);
                                 arg0->unk91 = 1;
                                 arg0->unk92 = 2;
                                 return;
                             }
-                            func_80228FD0(arg0, sp2C, 4);
+                            battleCpuStickSideways(arg0, sp2C, 4);
                             return;
                         }
                         if (temp_v0_5 == 2) {
@@ -175,23 +175,23 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                         } else {
                             if (temp_v0_5 == 3) {
                                 if ((var_a1->unk6 >= 0x64) || ((s32) var_t0->unk388 < 6)) {
-                                    if (func_80228D90(arg0) != 0) {
+                                    if (battleCpuFacingOpponent(arg0) != 0) {
                                         var_a1->unk30.parts.byte = var_a1->unk30.parts.byte & 0xFFFC;
                                         sp2C->unk4 = 0x8000;
                                         arg0->unk91 = 0;
                                         return;
                                     }
                                 }
-                                func_80228FD0(arg0, sp2C, 4);
+                                battleCpuStickSideways(arg0, sp2C, 4);
                                 return;
                             }
                             if (temp_v0_5 == 4) {
                                 temp_v1_2 = (s16) (battleAngleToOpponent(arg0) + sp32) & 0x1FFF;
                                 angles[1] = temp_v1_2;
-                                trig_value = -func_8001EB64(temp_v1_2) * 80.0f;
+                                trig_value = -mathCosTbl13(temp_v1_2) * 80.0f;
                                 arg0 = (struct cpuPineconeManMove_StructArg *)(s32)*angle_ptr;
                                 sp2C->unk6 = (s16) (s32) trig_value;
-                                sp2C->unk8 = (s16) (s32) (func_8001EAD0((s32)arg0) * 80.0f);
+                                sp2C->unk8 = (s16) (s32) (mathSinTbl13((s32)arg0) * 80.0f);
                                 if ((f64) GLOBAL.unkB90 < 11.0) {
                                     sp2C->unk4 = 0x8000;
                                 }
@@ -209,8 +209,8 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                 }
                 if (((u32) (arg0->unk9C & 0x3F) < 0xAU) || (GLOBAL.unkB90 > 30.0f)) {
                     temp_v1_3 = battleAngleToOpponent(arg0) + sp32;
-                    sp2C->unk6 = (s16) (s32) (-func_8001EB64(temp_v1_3) * 80.0f);
-                    sp2C->unk8 = (s16) (s32) (func_8001EAD0(temp_v1_3) * 80.0f);
+                    sp2C->unk6 = (s16) (s32) (-mathCosTbl13(temp_v1_3) * 80.0f);
+                    sp2C->unk8 = (s16) (s32) (mathSinTbl13(temp_v1_3) * 80.0f);
                 }
             }
         }

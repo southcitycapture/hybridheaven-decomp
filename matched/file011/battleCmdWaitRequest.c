@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BBC06[];
 extern u8 D_801BCC20;
 extern s32 D_8023E3B8;
@@ -7,7 +7,7 @@ extern u8 D_8038CD70[];
 extern void (*D_80216D10[])(void *, s32);
 extern void joySetRepeat(s32, s32, s32, u8);
 extern void gobjSetMidProc();
-void func_80020744(s32);
+void sndPlay2(s32);
 extern s32 camera_create(u16);
 s32 battleCmdTryOpen(void);
 s32 gameFlag1ASet(void);
@@ -125,7 +125,7 @@ typedef struct battleCmdWaitRequest_Struct {
     u8 padAE[2];
     u8 *unkB0;
 } battleCmdWaitRequest_Struct;
-extern void func_8001F74C();
+extern void gobjSetPausable();
 extern s32 gameIsBattleMode(void);
 extern void battleCallCpuOverlay();
 extern void battleCmdCButtonInit();
@@ -141,7 +141,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
     sp2C = arg0->unk98;
     sp28 = arg0->unk9C;
     sp24 = arg0->unk90;
-    func_8001F74C(arg0);
+    gobjSetPausable(arg0);
     arg0->unkAC = 0;
     v = sp2C->u.h.low;
     a = v & 2;
@@ -151,9 +151,9 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
             camera_create(0x10);
             battleBuildTechList(sp2C);
             D_8023E3B8 = (s32)arg0;
-            *(s32 *)(D_801BBBF0 + 0x720) = 0;
-            *(s32 *)(D_801BBBF0 + 0xABC) = 0;
-            func_80020744(0x275);
+            *(s32 *)(gGameWork + 0x720) = 0;
+            *(s32 *)(gGameWork + 0xABC) = 0;
+            sndPlay2(0x275);
             if (gameIsBattleMode() != 0) {
                 D_801BBC06[4] = 0;
                 gobjSetMidProc(arg0, battleCmdCButtonInit);
@@ -178,7 +178,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
             } else if (hi != 0) {
                 arg0->unkB0 = D_8038CD70;
                 arg0->unkA2 = 0;
-                func_80020744(0x277);
+                sndPlay2(0x277);
                 gobjSetMidProc(arg0, battleCmdDefenseOpen);
             } else if (!sp28->u.h.low) {
                 sp2C->u.c.b31 &= ~7;

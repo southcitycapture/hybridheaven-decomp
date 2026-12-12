@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801BBCD0;
-extern f32 func_8001EAD0(s16);
-extern s32 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 
 struct a05Sound189Update3d_StructB {
@@ -31,10 +31,10 @@ void a05Sound189Update3d(f32 arg0, f32 arg1, f32 arg2) {
     s16 diff;
     s16 angle;
 
-    angle = func_8001EF38(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38);
-    diff = angle - func_8001EF38(arg0 - (*(struct a05Sound189Update3d_StructA **)&D_801BBCD0)->unk2C->unk4,
+    angle = mathAtan2Tbl13(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38);
+    diff = angle - mathAtan2Tbl13(arg0 - (*(struct a05Sound189Update3d_StructA **)&D_801BBCD0)->unk2C->unk4,
                                  arg2 - (*(struct a05Sound189Update3d_StructA **)&D_801BBCD0)->unk2C->unkC);
-    sndSetParam(0x189, 2, func_8001EAD0(diff & 0x1FFF) * 127.0f);
+    sndSetParam(0x189, 2, mathSinTbl13(diff & 0x1FFF) * 127.0f);
     x = arg0 - D_801BBCD8->unk2C->unk30;
     y = arg1 - D_801BBCD8->unk2C->unk34;
     z = arg2 - D_801BBCD8->unk2C->unk38;

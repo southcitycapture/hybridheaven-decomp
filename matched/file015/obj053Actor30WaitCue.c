@@ -7,8 +7,8 @@ struct obj053Actor30WaitCue_Obj {
     s16 unk90;
 };
 
-extern s32 func_80133A24(s32);
-extern void func_801339D0(s32);
+extern s32 evtFlagTest(s32);
+extern void evtFlagClear(s32);
 extern void obj053Actor30BlendMotion();
 extern void obj053Actor30Motion();
 extern struct obj053Actor30Place_Vec D_8025297C;
@@ -17,10 +17,10 @@ void obj053Actor30WaitCue(void *arg0, s32 arg1) {
     s32 temp;
 
     temp = ((struct obj053Actor30WaitCue_Obj *) arg0)->unk5C;
-    if (func_80010550(arg1, temp) != 0) {
-        if (func_80133A24(0x73) != 0) {
-            func_801339D0(0x73);
-            func_8013A1B4((void **) arg1, D_8025297C, 0xFFFFFF);
+    if (motionPlay(arg1, temp) != 0) {
+        if (evtFlagTest(0x73) != 0) {
+            evtFlagClear(0x73);
+            humanoidSetNodesMotion((void **) arg1, D_8025297C, 0xFFFFFF);
             gobjSetMidProc(arg0, obj053Actor30Motion);
             return;
         }

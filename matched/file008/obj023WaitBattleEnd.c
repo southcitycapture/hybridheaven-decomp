@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_80126944();
+extern s32 battleIsActive();
 
 typedef struct obj023WaitBattleEnd_Struct30 {
     u8 pad0[0x10];
@@ -24,7 +24,7 @@ void obj023WaitBattleEnd(obj023WaitBattleEnd_Obj *arg0, s32 arg1) {
 
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk10 = temp_v0->unk10 - 4;
-    if (func_80126944() == 0) {
+    if (battleIsActive() == 0) {
         musicTaskSet(0x1F9, 3, 0);
         gobjSetMidProc((s32) arg0, &obj023WaitBattleStart);
     }

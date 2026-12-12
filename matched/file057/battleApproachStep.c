@@ -25,10 +25,10 @@ struct battleGroundTechApproachSide_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_80010550();
+extern s32 motionPlay();
 extern f32 func_8002FC20(f32);
-extern void func_8013A28C(void *, struct AnimT);
-extern battleDownAttackTakeHit_Anim func_802256E4(s32, s32);
+extern void humanoidSetBodyMotion(void *, struct AnimT);
+extern battleDownAttackTakeHit_Anim battleFighterMotionRequestIdx(s32, s32);
 Vec3f battleApproachClampToWall(s32 arg1, f32 arg2, f32 arg3);
 extern s32 battleWalkDirMotion(s32, void *, f32, f32, f32);
 struct battleApproachStartWalk_Q {
@@ -65,13 +65,13 @@ s32 battleApproachStep(battleApproachStep_Arg *arg0, struct battleApproachStartW
     s = (*arg1)->unk2C;
     sp68 = battleApproachClampToWall((s32)arg0, arg2, arg3);
     sp78[0x32] = (sp78[0x32] & 0xFF1F) | 0x20;
-    sp5B = func_80010550(arg1, sp7C);
+    sp5B = motionPlay(arg1, sp7C);
     dx = sp68.x - s->unk4;
     dz = sp68.z - s->unkC;
     d = func_8002FC20(dx * dx + dz * dz);
     if (sp5B != 0) {
-        sp4C = func_802256E4(*(s32 *)&arg0, battleWalkDirMotion((s32)arg0, arg1, dx, dz, d) & 0xFF);
-        func_8013A28C(arg1, *(struct AnimT *)&sp4C);
+        sp4C = battleFighterMotionRequestIdx(*(s32 *)&arg0, battleWalkDirMotion((s32)arg0, arg1, dx, dz, d) & 0xFF);
+        humanoidSetBodyMotion(arg1, *(struct AnimT *)&sp4C);
     }
     if (d >= 2.0) {
         ret = randInt(5);

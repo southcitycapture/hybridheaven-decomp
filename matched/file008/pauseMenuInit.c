@@ -14,10 +14,10 @@ struct pauseMenuInit_Struct {
     void *unkA4;
 };
 
-extern s32 func_80126A0C(s32, u16, s32);                   /* extern */
+extern s32 fileLoadThrottled(s32, u16, s32);                   /* extern */
 extern s32 gameIsMode11();
-extern void func_801FBB30();
-extern void func_80020744();
+extern void hudHpHide();
+extern void sndPlay2();
 extern s32 camera_create(u16);
 extern s32 dobjCreateFillRect(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
 extern s32 gobjCollectDobjs();
@@ -30,12 +30,12 @@ void pauseMenuInit(struct pauseMenuInit_Struct *arg0, s32 *arg1) {
     u8 sp47;
 
     sp47 = 0;
-    if (func_80126A0C((s32)arg0, 0x113, 0) != 0) {
+    if (fileLoadThrottled((s32)arg0, 0x113, 0) != 0) {
         D_801BCC25 = 3;
         if (gameIsMode11() == 0) {
-            func_801FBB30();
+            hudHpHide();
         }
-        func_80020744(3);
+        sndPlay2(3);
         camera_create(0x200);
         camera_create(0x10);
         camera_create(0x800);

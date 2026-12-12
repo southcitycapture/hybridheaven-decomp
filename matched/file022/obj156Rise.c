@@ -19,7 +19,7 @@ typedef struct obj156Rise_Struct {
 extern f32 D_80252574;
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 void obj156Rise(obj156Rise_Struct *arg0, void *arg1) {
     f32 var_fv0;
     obj156Rise_Leaf *temp_v0;
@@ -28,7 +28,7 @@ void obj156Rise(obj156Rise_Struct *arg0, void *arg1) {
     temp_v0->unk8 = temp_v0->unk8 + 1.0f;
     var_fv0 = arg0->unk24->unk30->unk8;
     if (var_fv0 > 210.0f) {
-        func_80133980(0x1EE);
+        evtFlagSet(0x1EE);
         var_fv0 = arg0->unk24->unk30->unk8;
     }
     if (!(var_fv0 < 309.0f)) {

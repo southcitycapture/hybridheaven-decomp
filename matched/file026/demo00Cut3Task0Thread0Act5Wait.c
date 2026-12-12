@@ -10,7 +10,7 @@ extern f64 D_801FCD90;
 extern f64 D_801FCD98;
 extern f64 D_801FCDA0;
 
-#define DEST1994 ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define DEST1994 ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
 
 s32 demo00Cut3Task0Thread0Act5Wait(s32 arg0, s32 arg1) {
     f64 temp_fa0;

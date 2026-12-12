@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BCC21;
 struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
@@ -102,7 +102,7 @@ void battleGaugeUpdateFighter(void *arg0, void *arg1, void *arg2) {
     s8 sp2D;
     u8 *table;
 
-    if (arg2 == (void *)((s32) D_801BBBF0 + 0x44C)) {
+    if (arg2 == (void *)((s32) gGameWork + 0x44C)) {
         table = TABLE_80227D44;
         sp3C = list[table[1]];
         sp38 = list[table[2]];

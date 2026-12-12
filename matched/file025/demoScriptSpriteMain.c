@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 gDemoScriptSpriteOn[];
 extern void gobjDestroy(s32 arg0);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 
 
 typedef struct {
@@ -46,15 +46,15 @@ void demoScriptSpriteMain(demoScriptSpriteMain_Struct *object, demoScriptSpriteM
     switch (temp_t0) {
     case 0:
         (*arg1)->unk22 = 1;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[0]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[0]);
         break;
     case 1:
         (*arg1)->unk22 = 1;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[1]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[1]);
         break;
     case 2:
         (*arg1)->unk22 = 1;
-        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[2]);
+        kindGetSegAddr(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[2]);
         break;
     case 3:
         (*arg1)->unk22 = 0;

@@ -37,40 +37,40 @@ typedef struct func_802408F0_StructA {
 } func_802408F0_StructA;
 
 extern void gobjSetMidProc(void *, void *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C(void *, s32);
-extern void func_80126EAC(void *, s32);
-extern s32 func_80126CC0(void *, void *);
-extern void func_8001F74C();
+extern void objSetDobjFromPlacement(void *, s32);
+extern void objCommonDestruct(void *, s32);
+extern s32 objStructStart(void *, void *);
+extern void gobjSetPausable();
 extern void obj025Main();
-extern u8 D_80164F40[];
-extern u8 D_801BBBF0[];
+extern u8 gSdataModelDobjDesc[];
+extern u8 gGameWork[];
 extern s32 resSegToAddr();
-extern s32 func_8000C3B0(void *);
-extern void func_8012C784(void *, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
+extern void objSetDobjOwnKindModel(void *, s32, s32);
 extern func_802408F0_StructE *gKindTable[];
 
 void func_802408F0(func_802408F0_StructA *arg0, func_802408F0_StructD **arg1) {
     func_802408F0_StructE *temp;
 
-    func_8001F74C();
-    if (func_80126CC0(arg0, &func_80126EAC) != 0) {
-        func_80005F6C(arg0, &D_80164F40);
+    gobjSetPausable();
+    if (objStructStart(arg0, &objCommonDestruct) != 0) {
+        dobjCreateWrapper(arg0, &gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
-        func_8012636C(arg0, 0);
-        func_8012C784(arg0, 0, ((u32) arg0->unk38->unk10 >> 0x10) & 0xFF);
+        objSetDobjFromPlacement(arg0, 0);
+        objSetDobjOwnKindModel(arg0, 0, ((u32) arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
-        (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-        (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-        (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-        (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+        (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
+        (*arg1)->unk30->unk4C = gGameWork[0xF32];
+        (*arg1)->unk30->unk4D = gGameWork[0xF33];
+        (*arg1)->unk30->unk4E = gGameWork[0xF34];
+        (*arg1)->unk30->unk4F = gGameWork[0xF35];
         (*arg1)->unk30->unk18 = 1.0f;
         (*arg1)->unk30->unk1C = 1.0f;
         (*arg1)->unk30->unk20 = 1.0f;
         temp = gKindTable[arg0->unk36];
-        arg0->unk74 = resSegToAddr(*temp->unk0, temp->unk4[((u32) arg0->unk38->unk10 >> 8) & 0xFF], D_801BBBF0);
+        arg0->unk74 = resSegToAddr(*temp->unk0, temp->unk4[((u32) arg0->unk38->unk10 >> 8) & 0xFF], gGameWork);
         arg0->unk2C = 0xC00;
         gobjSetMidProc(arg0, &obj025Main);
     }

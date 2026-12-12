@@ -1,7 +1,7 @@
 #include "common.h"
 #include "common.h"
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 mathVecNormalize(f32 *);
 extern s32 mathVecToDirFrame(f32 *, f32 *, f32 *);
 
@@ -32,8 +32,8 @@ f32 camProjectView(camProjectView_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f3
     sp38[2] = arg3 - arg0->f38;
     mathVecNormalize(sp44);
     mathVecToDirFrame(sp38, sp2C, sp44);
-    sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
-    r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
+    sp24 = mathCosTbl13((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
+    r = (-sp2C[2] * mathSinTbl13((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
     if (r < 0.0f) {
         return r;
     }

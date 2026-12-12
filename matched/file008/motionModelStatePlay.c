@@ -16,15 +16,15 @@ typedef struct motionModelStatePlay_Struct {
     motionModelStatePlay_Vec unk98;
 } motionModelStatePlay_Struct;
 
-s32 func_80010550(s32, s32);
-extern s32 func_8013A1B4();
+s32 motionPlay(s32, s32);
+extern s32 humanoidSetNodesMotion();
 
 s32 motionModelStatePlay(motionModelStatePlay_Struct *arg0, s32 arg1) {
     if (arg0->unk90 & 2) {
-        func_8013A1B4(arg1, arg0->unk98, 0xFFFFFF);
+        humanoidSetNodesMotion(arg1, arg0->unk98, 0xFFFFFF);
         arg0->unk90 = (u8) (arg0->unk90 & 0xFFFD);
     }
-    if (func_80010550(arg1, arg0->unk5C) != 0) {
+    if (motionPlay(arg1, arg0->unk5C) != 0) {
         arg0->unk91 = 0;
         return 0;
     }

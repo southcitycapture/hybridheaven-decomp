@@ -11,7 +11,7 @@ typedef struct battleStrikeHitTiming_StructC {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u16 func_80011590();
+extern u16 motionScaleFrames();
 
 
 typedef struct battleStrikeHitTiming_StructA {
@@ -60,10 +60,10 @@ f32 battleStrikeHitTiming(battleStrikeHitTiming_Obj *arg0) {
         DPRINT((t0));
     }
     if (v1 == *a->unk10) {
-        if (b->unk4 < func_80011590((u32)((f32)a->unk4 * b->unk8) & 0xFFFF) - 1) {
+        if (b->unk4 < motionScaleFrames((u32)((f32)a->unk4 * b->unk8) & 0xFFFF) - 1) {
             c->unk2F4 = 0.0f;
         } else {
-            if (b->unk4 < func_80011590((u32)((f32)a->unk6 * b->unk8) & 0xFFFF)) {
+            if (b->unk4 < motionScaleFrames((u32)((f32)a->unk6 * b->unk8) & 0xFFFF)) {
                 if (a->unk6 - a->unk4 > 0) {
                     c->unk2F4 = ((f64)(f32)b->unk4 - (f64)((f32)a->unk4 * b->unk8) * ANIM_RATE) / (f64)(f32)((f64)((f32)(a->unk6 - a->unk4) * b->unk8) * ANIM_RATE);
                 } else {

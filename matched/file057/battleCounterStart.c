@@ -3,9 +3,9 @@ extern u8 gTechTable[];
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u16 func_80011590();
+extern u16 motionScaleFrames();
 typedef struct battleStrikeMotion1DTurn_Struct { int unk0; int unk4; int unk8; } battleStrikeMotion1DTurn_Struct;
-extern void func_8013A28C(s32, battleStrikeMotion1DTurn_Struct);
+extern void humanoidSetBodyMotion(s32, battleStrikeMotion1DTurn_Struct);
 void battleStrikeClearHitNodes(s32 arg0, s32 arg1);
 u8 battleOpponentAttackForm(s32 arg0);
 typedef struct battleCounterLimbBroken_Struct {
@@ -25,7 +25,7 @@ typedef struct battleCounterParry_Actor {
 void battleCounterParry(battleCounterParry_Actor *arg0, void **arg1);
 
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_802237B0(void *arg0, s32 arg1);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 
 typedef struct battleCounterStart_StructNode {
     s32 unk0;
@@ -120,15 +120,15 @@ void battleCounterStart(battleCounterStart_StructArg *arg0, s32 arg1) {
         selection.node = sub[0]->unk7C;
         selection.out = &sub[0]->unk1C;
         selection.out->unk0 = selection.node->unk0;
-        selection.out->unk4 = func_80011590(selection.node->unkC);
+        selection.out->unk4 = motionScaleFrames(selection.node->unkC);
         selection.out->unk6 = selection.node->unk4;
         selection.out->unk8 = s->unk10;
         if (s->f == 3) {
             selection.out->unk6 |= 0x10;
         }
-        func_8013A28C(arg1, *(battleStrikeMotion1DTurn_Struct *)selection.out);
+        humanoidSetBodyMotion(arg1, *(battleStrikeMotion1DTurn_Struct *)selection.out);
     }
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     gobjSetMidProc(arg0, battleCounterParry);
     }
 }

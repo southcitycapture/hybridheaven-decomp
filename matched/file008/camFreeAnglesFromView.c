@@ -9,7 +9,7 @@ typedef struct camFreeAnglesFromView_Struct2 {
     f32 f30, f34, f38, f3C, f40, f44;
 } camFreeAnglesFromView_Struct2;
 
-s32 func_8001EF38(f32, f32);
+s32 mathAtan2Tbl13(f32, f32);
 f32 func_8002FC20(f32);
 extern s16 gCamFreeYaw;
 extern s16 gCamFreePitch;
@@ -24,11 +24,11 @@ void camFreeAnglesFromView(void) {
     dy = D_801BBCD8->p->f40 - D_801BBCD8->p->f34;
     dz = D_801BBCD8->p->f44 - D_801BBCD8->p->f38;
     d = func_8002FC20(dx * dx + dz * dz);
-    gCamFreeYaw = func_8001EF38(dz, dx) & 0x1FFF;
-    if (func_8001EF38(dy, d) & 0x1000) {
-        gCamFreePitch = (func_8001EF38(dy, d) & 0x1FFF) - 0x2000;
+    gCamFreeYaw = mathAtan2Tbl13(dz, dx) & 0x1FFF;
+    if (mathAtan2Tbl13(dy, d) & 0x1000) {
+        gCamFreePitch = (mathAtan2Tbl13(dy, d) & 0x1FFF) - 0x2000;
     } else {
-        gCamFreePitch = func_8001EF38(dy, d) & 0x1FFF;
+        gCamFreePitch = mathAtan2Tbl13(dy, d) & 0x1FFF;
     }
     D_801637CC = d;
     gCamFreeDist = func_8002FC20(dx * dx + dy * dy + dz * dz);

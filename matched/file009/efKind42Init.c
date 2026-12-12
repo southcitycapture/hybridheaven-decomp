@@ -27,8 +27,8 @@ void efKind42Init(u8 *arg0, efKind42Init_StructA **arg1) {
         for (i = 0; i < arg0[0x94]; i++) {
             ang = (i << 13) / arg0[0x94];
             p = arg1[i]->unk30;
-            p->unk4 += func_8001EAD0(ang) * 5.0;
-            p->unkC += func_8001EB64(ang) * 5.0;
+            p->unk4 += mathSinTbl13(ang) * 5.0;
+            p->unkC += mathCosTbl13(ang) * 5.0;
             p->unk8 += randInt(200) / 10.0;
             p->unk20 *= randInt(2) + 1.0;
             p->unk1C = p->unk20;

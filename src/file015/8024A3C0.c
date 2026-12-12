@@ -7,13 +7,13 @@ extern f32 D_802592EC;
 extern f32 D_802592F0;
 extern f32 D_802592F4;
 extern f32 D_802592F8;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 D_801C2F0C(s32, void *);
 extern s32 D_8025A2C0;
 extern s32 gobjCreateChild(void *, void *);
-extern s32 func_80126CC0(void *, void *);
-extern s32 func_80133A24(s32);
+extern s32 objStructStart(void *, void *);
+extern s32 evtFlagTest(s32);
 extern s32 func_801C2FF8(void);
 extern s32 func_801C3B5C(void);
 extern s32 func_801C3D20(f32, f32, f32);
@@ -33,19 +33,19 @@ extern u8 obj060Actor30WaitMessage[];
 extern void *D_80253474;
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern void sndPlay(s32);
-extern void func_800208C4(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80126EAC(void *, s32);
-extern void func_80133980(s32);
-extern void func_801339D0(s32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void sndPlayMusic(s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void objCommonDestruct(void *, s32);
+extern void evtFlagSet(s32);
+extern void evtFlagClear(s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
-extern void func_801FBB20(void);
-extern void func_801FBB30(void);
+extern void hudHpShow(void);
+extern void hudHpHide(void);
 extern void obj060PlayerAct2(s32 arg0, s32 arg1);
 extern void obj060WaitCue(s32 arg0, s32 arg1);
 extern void obj060PlayerAct1();
@@ -54,8 +54,8 @@ extern void obj060Actor30Place();
 extern void obj060Actor30Message1(s32 arg0, s32 arg1);
 extern void obj060Actor30Message2();
 
-#define obj060WaitPlayer obj060WaitPlayer__func_8024A3C0
-#define obj060Idle obj060Idle__func_8024A3C0
+#define obj060WaitPlayer obj060WaitPlayer__obj060Init
+#define obj060Idle obj060Idle__obj060Init
 
 /* Forward declarations needed because this function sits before obj060WaitPlayer in the file. */
 struct obj060WaitPlayer_Arg;
@@ -63,17 +63,17 @@ void obj060WaitPlayer(struct obj060WaitPlayer_Arg *arg0, s32 arg1);
 
 extern void obj060Idle(s32 arg0, s32 arg1);
 
-typedef struct func_8024A3C0_Arg0 {
+typedef struct obj060Init_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
-} func_8024A3C0_Arg0;
-void func_8024A3C0(struct obj060WaitPlayer_Arg *arg0, s32 arg1) {
-    if (func_80126CC0(arg0, (void *)func_80126EAC) != 0) {
-        if (func_80133A24(0x76) != 0) {
+} obj060Init_Arg0;
+void obj060Init(struct obj060WaitPlayer_Arg *arg0, s32 arg1) {
+    if (objStructStart(arg0, (void *)objCommonDestruct) != 0) {
+        if (evtFlagTest(0x76) != 0) {
             gobjSetMidProc(arg0, (void *)obj060Idle);
             return;
         }
-        ((func_8024A3C0_Arg0 *)arg0)->unk3C = 0;
+        ((obj060Init_Arg0 *)arg0)->unk3C = 0;
         gobjSetMidProc(arg0, (void *)obj060WaitPlayer);
     }
 }
@@ -109,19 +109,19 @@ struct obj060WaitPlayer_StructBBF0 {
 };
 
 extern void obj060PlayerAct2(s32 arg0, s32 arg1);
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 
 void obj060WaitPlayer(struct obj060WaitPlayer_Arg *arg0, s32 arg1) {
     if (func_801C3D20(-380.0f, -540.0f, 40.0f) != 0) {
-        func_80133980(0x76);
-        func_801339D0(0x73);
+        evtFlagSet(0x76);
+        evtFlagClear(0x73);
         func_801C3B2C(2);
         func_801C3B10(1);
-        D_801BBBF0.unkDC->unk40 = 0.0f;
-        D_801BBBF0.unkDC->unk48 = 0.0f;
+        gGameWork.unkDC->unk40 = 0.0f;
+        gGameWork.unkDC->unk48 = 0.0f;
         D_8025A2C0 = gobjCreateChild(arg0, &D_80253474);
         arg0->unk3C = 0;
-        func_801FBB30();
+        hudHpHide();
         sndPlay(7);
         gobjSetMidProc(arg0, &obj060PlayerAct2);
     }
@@ -158,7 +158,7 @@ void obj060PlayerAct2(s32 arg0, s32 arg1) {
         sp18.unk18 = 0;
         sp18.unk1A = 0x5A;
         func_801C2F0C(2, &sp18.unk0);
-        func_800208C4(0x7C);
+        sndPlayMusic(0x7C);
         gobjSetMidProc((void *)arg0, obj060Message1);
     }
 }
@@ -221,7 +221,7 @@ void obj060Message1(obj060Message1_Obj *arg0, s32 arg1) {
         sp18.unk0C = 0x14;
         sp18.unk08 = 10.0f;
         func_801C2F0C(3, &sp18);
-        func_800179B0(D_802534DC);
+        msgStart(D_802534DC);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj060Delay);
     }
@@ -272,19 +272,19 @@ typedef struct {
     f32 unk1FC;
 } obj060CamLine143_StructG;
 
-#define GG ((obj060CamLine143_StructG *)&D_801BBBF0)
+#define GG ((obj060CamLine143_StructG *)&gGameWork)
 
 extern const f32 D_802592E4__load_obj060CamLine143;
 extern const f32 D_802592E8__load_obj060CamLine143;
 extern const f32 D_802592EC__load_obj060CamLine143;
 extern const f32 D_802592F0__load_obj060CamLine143;
 extern const f32 D_802592F4__load_obj060CamLine143;
-extern s32 func_800178E8(void);
+extern s32 msgIsDone(void);
 void obj060CamLine143(s32 arg0, s32 arg1) {
     struct { s16 unk00; s32 unk04; f32 unk08; u8 pad[0x14]; } sp;
 
-    if (func_800178E8() != 0) {
-        func_80133980(0x73);
+    if (msgIsDone() != 0) {
+        evtFlagSet(0x73);
         sp.unk00 = 0x1100;
         sp.unk04 = 0x0348007A;
         sp.unk08 = 10.0f;
@@ -295,7 +295,7 @@ void obj060CamLine143(s32 arg0, s32 arg1) {
         GG->unk1F4 = -75.0f;
         GG->unk1F8 = (D_802592F0__load_obj060CamLine143);
         GG->unk1FC = (D_802592F4__load_obj060CamLine143);
-        func_8011AAF4(D_802591F0, 0x143, (void *)arg0, 0, 1, 0.0f, GG->unk1E8, GG->unk1EC, GG->unk1F0, 0.0f, GG->unk1F4, GG->unk1F8, GG->unk1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802591F0, 0x143, (void *)arg0, 0, 1, 0.0f, GG->unk1E8, GG->unk1EC, GG->unk1F0, 0.0f, GG->unk1F4, GG->unk1F8, GG->unk1FC, 0.0f, 35.0f, -1, -1);
         gobjSetMidProc((void *)arg0, (void *)obj060WaitCue);
     }
 }
@@ -306,7 +306,7 @@ void obj060CamLine143(s32 arg0, s32 arg1) {
 extern void obj060PlayerAct1();
 
 void obj060WaitCue(s32 arg0, s32 arg1) {
-    if (func_80133A24(0x73) != 0) {
+    if (evtFlagTest(0x73) != 0) {
         sndPlay(7);
         gobjSetMidProc(arg0, obj060PlayerAct1);
     }
@@ -364,18 +364,18 @@ void obj060PlayerAct1(void *arg0, s32 arg1) {
     s32 status;
     f32 sine;
 
-    sine = func_8001EAD0(SUBJECT->s12);
+    sine = mathSinTbl13(SUBJECT->s12);
     status = func_801C3DC8(arg0, (f32)((f64)SUBJECT->f4 - (f64)sine * 30.0), SUBJECT->f8 + 20.0f,
-                      (f32)((f64)SUBJECT->fC - (f64)func_8001EB64(SUBJECT->s12) * 30.0),
+                      (f32)((f64)SUBJECT->fC - (f64)mathCosTbl13(SUBJECT->s12) * 30.0),
                       SUBJECT->f4, SUBJECT->f8 + 17.0f, SUBJECT->fC, D_802592F8, 35.0f);
     if (status == 0) {
-        func_8011AAF4(D_8025922C__load_obj060PlayerAct1, 0x15E, arg0, 2, 1, 0.0f, CAMERA->f30, CAMERA->f34, CAMERA->f38, 0.0f, CAMERA->f3C, CAMERA->f40, CAMERA->f44, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025922C__load_obj060PlayerAct1, 0x15E, arg0, 2, 1, 0.0f, CAMERA->f30, CAMERA->f34, CAMERA->f38, 0.0f, CAMERA->f3C, CAMERA->f40, CAMERA->f44, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, 0);
-        func_801FBB20();
-        func_800208C4(0x26);
-        func_800208C4(0x27);
-        func_800208C4(0x28);
-        func_800208C4(0x29);
+        hudHpShow();
+        sndPlayMusic(0x26);
+        sndPlayMusic(0x27);
+        sndPlayMusic(0x28);
+        sndPlayMusic(0x29);
         gobjSetMidProc(arg0, obj060Idle);
     }
 }
@@ -398,7 +398,7 @@ void obj060Idle(s32 arg0, s32 arg1) {
 extern void obj060Actor30Place();
 
 void obj060Actor30Init(s32 arg0, s32 arg1) {
-    func_8013B570(arg0, 0x30, 0, 4, obj060Actor30Place);
+    modelCreate(arg0, 0x30, 0, 4, obj060Actor30Place);
 }
 #undef obj060Actor30Place
 
@@ -435,17 +435,17 @@ void obj060Actor30Place(void *arg0, struct obj060Actor30Place_Obj **arg1) {
 extern obj060Actor30Message1_Struct D_802534A0;
 
 void obj060Actor30Message1(s32 arg0, s32 arg1) {
-    if (func_80133A24(0x73) != 0) {
-        func_801339D0(0x73);
-        func_8013A1B4(arg1, D_802534A0, 0xFFFFFF);
-        func_800179B0(D_80253524);
+    if (evtFlagTest(0x73) != 0) {
+        evtFlagClear(0x73);
+        humanoidSetNodesMotion(arg1, D_802534A0, 0xFFFFFF);
+        msgStart(D_80253524);
         gobjSetMidProc((void *) arg0, (void *) obj060Actor30Message2);
     }
 }
 
 
 
-#define D_801BBBF0 D_801BBBF0__obj060Actor30Message2
+#define gGameWork gGameWork__obj060Actor30Message2
 #define D_8024AC24 D_8024AC24__obj060Actor30Message2
 #define D_802534AC D_802534AC__obj060Actor30Message2
 #define D_8025360C D_8025360C__obj060Actor30Message2
@@ -456,9 +456,9 @@ void obj060Actor30Message1(s32 arg0, s32 arg1) {
 #define D_80259308 D_80259308__obj060Actor30Message2
 #define D_8025930C D_8025930C__obj060Actor30Message2
 #define gobjSetMidProc gobjSetMidProc__obj060Actor30Message2
-#define func_80010550 func_80010550__obj060Actor30Message2
-#define func_800178E8 func_800178E8__obj060Actor30Message2
-#define func_8013A1B4 func_8013A1B4__obj060Actor30Message2
+#define motionPlay motionPlay__obj060Actor30Message2
+#define msgIsDone msgIsDone__obj060Actor30Message2
+#define humanoidSetNodesMotion humanoidSetNodesMotion__obj060Actor30Message2
 #define obj060WaitPlayer_StructBBF0 obj060WaitPlayer_StructBBF0__obj060Actor30Message2
 struct obj060WaitPlayer_Sub {
     u8 pad[0x40];
@@ -470,7 +470,7 @@ struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
     struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 typedef struct obj049Actor30Message4_G {
     u8 pad[0x1E8];
     f32 unk1E8;
@@ -480,11 +480,11 @@ typedef struct obj049Actor30Message4_G {
     f32 unk1F8;
     f32 unk1FC;
 } obj049Actor30Message4_G;
-#define G_DD0 ((obj049Actor30Message4_G *)&D_801BBBF0)
+#define G_DD0 ((obj049Actor30Message4_G *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(s32, s32);
-extern s32 func_800178E8(void);
-extern void func_8013A1B4();
+extern s32 motionPlay(s32, s32);
+extern s32 msgIsDone(void);
+extern void humanoidSetNodesMotion();
 typedef struct obj049Actor30Message4_Arg {
     u8 pad[0x5C];
     s32 unk5C;
@@ -507,23 +507,23 @@ obj049Actor30Message4_Arg *arg0;
 s32 arg1;
 {
     s32 t = arg0->unk5C;
-    if (func_80010550(arg1, t) != 0) {
-        if (func_800178E8() != 0) {
-            func_8013A1B4(arg1, D_802534AC, 0xFFFFFF);
-            func_800179B0(D_8025360C);
+    if (motionPlay(arg1, t) != 0) {
+        if (msgIsDone() != 0) {
+            humanoidSetNodesMotion(arg1, D_802534AC, 0xFFFFFF);
+            msgStart(D_8025360C);
             G_DD0->unk1E8 = -110.5f;
             G_DD0->unk1EC = D_802592FC;
             G_DD0->unk1F0 = D_80259300;
             G_DD0->unk1F4 = D_80259304;
             G_DD0->unk1F8 = D_80259308;
             G_DD0->unk1FC = D_8025930C;
-            func_8011AAF4(D_80259268, 0x1B8, arg0, 0, 1, 0.0f, G_DD0->unk1E8, G_DD0->unk1EC, G_DD0->unk1F0, 0.0f, G_DD0->unk1F4, G_DD0->unk1F8, G_DD0->unk1FC, 0.0f, 35.0f, -1, -1);
+            camera_changeEX(D_80259268, 0x1B8, arg0, 0, 1, 0.0f, G_DD0->unk1E8, G_DD0->unk1EC, G_DD0->unk1F0, 0.0f, G_DD0->unk1F4, G_DD0->unk1F8, G_DD0->unk1FC, 0.0f, 35.0f, -1, -1);
             gobjSetMidProc(arg0, D_8024AC24);
         }
     }
 }
 #undef G_DD0
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8024AC24
 #undef D_802534AC
 #undef D_8025360C
@@ -534,9 +534,9 @@ s32 arg1;
 #undef D_80259308
 #undef D_8025930C
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_800178E8
-#undef func_8013A1B4
+#undef motionPlay
+#undef msgIsDone
+#undef humanoidSetNodesMotion
 #undef obj060WaitPlayer_StructBBF0
 
 typedef struct obj060Actor30Message3_Vec {
@@ -548,17 +548,17 @@ typedef struct obj060Actor30Message3_Struct {
 } obj060Actor30Message3_Struct;
 extern obj060Actor30Message3_Vec D_802534B8;
 
-extern u16 func_80010550(u32 **, void *);
-extern s32 func_800178E8(void);
+extern u16 motionPlay(u32 **, void *);
+extern s32 msgIsDone(void);
 void obj060Actor30Message3(arg0, arg1)
 obj060Actor30Message3_Struct *arg0;
 s32 arg1;
 {
     s32 t = arg0->unk5C;
-    if (func_80010550(arg1, t) != 0) {
-        if (func_800178E8() != 0) {
-            func_8013A1B4(arg1, D_802534B8, 0xFFFFFF);
-            func_800179B0(D_80253738);
+    if (motionPlay(arg1, t) != 0) {
+        if (msgIsDone() != 0) {
+            humanoidSetNodesMotion(arg1, D_802534B8, 0xFFFFFF);
+            msgStart(D_80253738);
             gobjSetMidProc(arg0, obj060Actor30Message4);
         }
     }
@@ -571,16 +571,16 @@ s32 arg1;
 #define D_802534C4 D_802534C4__obj060Actor30Message4
 #define D_80253800 D_80253800__obj060Actor30Message4
 #define gobjSetMidProc gobjSetMidProc__obj060Actor30Message4
-#define func_80010550 func_80010550__obj060Actor30Message4
-#define func_800178E8 func_800178E8__obj060Actor30Message4
-#define func_8013A1B4 func_8013A1B4__obj060Actor30Message4
+#define motionPlay motionPlay__obj060Actor30Message4
+#define msgIsDone msgIsDone__obj060Actor30Message4
+#define humanoidSetNodesMotion humanoidSetNodesMotion__obj060Actor30Message4
 #define obj060Actor30Message1_Struct obj060Actor30Message1_Struct__obj060Actor30Message4
 #define obj060Actor30Message5 obj060Actor30Message5__obj060Actor30Message4
 extern void obj060Actor30Message4();
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(s32, s32);
-extern s32 func_800178E8(void);
-extern void func_8013A1B4();
+extern s32 motionPlay(s32, s32);
+extern s32 msgIsDone(void);
+extern void humanoidSetNodesMotion();
 typedef struct obj049Actor30CamLine3B0_Arg {
     u8 pad[0x5C];
     s32 unk5C;
@@ -602,10 +602,10 @@ obj049Actor30CamLine3B0_Arg *arg0;
 s32 arg1;
 {
     s32 t = arg0->unk5C;
-    if (func_80010550(arg1, t) != 0) {
-        if (func_800178E8() != 0) {
-            func_8013A1B4(arg1, D_802534C4, 0xFFFFFF);
-            func_800179B0(D_80253800);
+    if (motionPlay(arg1, t) != 0) {
+        if (msgIsDone() != 0) {
+            humanoidSetNodesMotion(arg1, D_802534C4, 0xFFFFFF);
+            msgStart(D_80253800);
             gobjSetMidProc(arg0, obj060Actor30Message5);
         }
     }
@@ -613,26 +613,26 @@ s32 arg1;
 #undef D_802534C4
 #undef D_80253800
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_800178E8
-#undef func_8013A1B4
+#undef motionPlay
+#undef msgIsDone
+#undef humanoidSetNodesMotion
 #undef obj060Actor30Message1_Struct
 #undef obj060Actor30Message5
 #define obj060Actor30Message4 obj060Actor30Message4__decl
 
 struct obj060Actor30Message5_Vec { s32 a, b, c; };
 extern struct obj060Actor30Message5_Vec D_802534D0;
-extern u16 func_80010550(u32 **, void *);
-extern s32 func_800178E8(void);
+extern u16 motionPlay(u32 **, void *);
+extern s32 msgIsDone(void);
 void obj060Actor30Message5(arg0, arg1)
 struct obj060Actor30Message3_Struct *arg0;
 s32 arg1;
 {
     s32 t = arg0->unk5C;
-    if (func_80010550(arg1, t) != 0) {
-        if (func_800178E8() != 0) {
-            func_8013A1B4(arg1, D_802534D0, 0xFFFFFF);
-            func_800179B0(D_802538B8);
+    if (motionPlay(arg1, t) != 0) {
+        if (msgIsDone() != 0) {
+            humanoidSetNodesMotion(arg1, D_802534D0, 0xFFFFFF);
+            msgStart(D_802538B8);
             gobjSetMidProc(arg0, obj060Actor30WaitMessage);
         }
     }
@@ -650,12 +650,12 @@ const u8 D_802592A4[0x3C] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s07provdemo.c";
 
 #define D_8011AAF4 D_8011AAF4__obj060Actor30WaitMessage
-#define D_801BBBF0 D_801BBBF0__obj060Actor30WaitMessage
+#define gGameWork gGameWork__obj060Actor30WaitMessage
 #define D_8024AF34 D_8024AF34__obj060Actor30WaitMessage
 #define D_802592A4 D_802592A4__obj060Actor30WaitMessage
 #define gobjSetMidProc gobjSetMidProc__obj060Actor30WaitMessage
-#define func_80010550 func_80010550__obj060Actor30WaitMessage
-#define func_800178E8 func_800178E8__obj060Actor30WaitMessage
+#define motionPlay motionPlay__obj060Actor30WaitMessage
+#define msgIsDone msgIsDone__obj060Actor30WaitMessage
 #define obj060WaitPlayer_StructBBF0 obj060WaitPlayer_StructBBF0__obj060Actor30WaitMessage
 #define obj060WaitPlayer_Sub obj060WaitPlayer_Sub__obj060Actor30WaitMessage
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -669,10 +669,10 @@ struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
     struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(s32, s32);
-extern s32 func_800178E8(void);
+extern s32 motionPlay(s32, s32);
+extern s32 msgIsDone(void);
 
 
 struct obj060Actor30WaitMessage_Struct {
@@ -698,7 +698,7 @@ struct obj060Actor30WaitMessage_Glob {
     f32 unk1F8;
     f32 unk1FC;
 };
-#define GX ((struct obj060Actor30WaitMessage_Glob *)&D_801BBBF0)
+#define GX ((struct obj060Actor30WaitMessage_Glob *)&gGameWork)
 extern const u8 D_802592A4[];
 extern u8 D_8024AF34[];
 extern f32 D_80259310__load_obj060Actor30WaitMessage;
@@ -709,8 +709,8 @@ extern f32 D_80259320__load_obj060Actor30WaitMessage;
 
 void obj060Actor30WaitMessage(struct obj060Actor30WaitMessage_Struct *arg0, s32 arg1) {
     s32 t = arg0->unk5C;
-    if (func_80010550(arg1, t) != 0) {
-        if (func_800178E8() != 0) {
+    if (motionPlay(arg1, t) != 0) {
+        if (msgIsDone() != 0) {
             GX->unk1E8 = D_80259310__load_obj060Actor30WaitMessage;
             GX->unk1EC = D_80259314__load_obj060Actor30WaitMessage;
             GX->unk1F0 = D_80259318__load_obj060Actor30WaitMessage;
@@ -731,12 +731,12 @@ void obj060Actor30WaitMessage(struct obj060Actor30WaitMessage_Struct *arg0, s32 
 }
 #undef GX
 #undef D_8011AAF4
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_8024AF34
 #undef D_802592A4
 #undef gobjSetMidProc
-#undef func_80010550
-#undef func_800178E8
+#undef motionPlay
+#undef msgIsDone
 #undef obj060WaitPlayer_StructBBF0
 #undef obj060WaitPlayer_Sub
 #define obj060Actor30WaitMessage obj060Actor30WaitMessage__decl
@@ -753,7 +753,7 @@ struct obj060Actor30BlendMotion_V { s32 a, b, c; };
 struct obj060Actor30BlendMotion_B { u8 pad[0x12]; s16 unk12; };
 struct obj060Actor30BlendMotion_A { u8 pad[0x2C]; struct obj060Actor30BlendMotion_B *unk2C; };
 struct obj060Actor30BlendMotion_P { u8 pad[0x3C]; s16 unk3C; u8 pad2[0x1E]; s32 unk5C; };
-extern s32 func_80011140(void *, s32, struct obj060Actor30BlendMotion_V, s32);
+extern s32 motionBlendToAll(void *, s32, struct obj060Actor30BlendMotion_V, s32);
 extern struct obj060Actor30BlendMotion_V D_80253488;
 extern struct obj060Actor30BlendMotion_V D_80253494;
 
@@ -763,9 +763,9 @@ struct obj060Actor30BlendMotion_A **arg1;
 {
     s32 t = arg0->unk5C;
     (*arg1)->unk2C->unk12 += 0xB6;
-    if (func_80011140(arg1, t, D_80253488, 0x14) != 0) {
+    if (motionBlendToAll(arg1, t, D_80253488, 0x14) != 0) {
         if ((*arg1)->unk2C->unk12 >= 0x2400) {
-            func_8013A1B4(arg1, D_80253494, 0xFFFFFF);
+            humanoidSetNodesMotion(arg1, D_80253494, 0xFFFFFF);
             (*arg1)->unk2C->unk12 = 0x400;
             arg0->unk3C = 0;
             gobjSetMidProc(arg0, obj060Actor30Cue);
@@ -777,14 +777,14 @@ struct obj060Actor30BlendMotion_A **arg1;
 
 
 
-extern u16 func_80010550(u32 **, void *);
+extern u16 motionPlay(u32 **, void *);
 void obj060Actor30Cue(struct obj060Actor30Cue_Struct *arg0, s32 arg1) {
     s32 value;
 
     value = arg0->unk5C;
-    func_80010550(arg1, value);
+    motionPlay(arg1, value);
     if (arg0->unk3C++ == 0x3C) {
-        func_80133980(0x73);
+        evtFlagSet(0x73);
         gobjDestroy(arg0);
     }
 }

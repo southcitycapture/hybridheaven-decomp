@@ -15,7 +15,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 extern u8 D_8022560C(void *);
 
 
@@ -40,7 +40,7 @@ typedef struct battleOpponentAttackingNear_StructDev {
     f32 distance;
 } battleOpponentAttackingNear_StructDev;
 
-#define DEVICE ((battleOpponentAttackingNear_StructDev *)&D_801BBBF0)
+#define DEVICE ((battleOpponentAttackingNear_StructDev *)&gGameWork)
 
 s32 battleOpponentAttackingNear(battleOpponentAttackingNear_StructActor *actor)
 {

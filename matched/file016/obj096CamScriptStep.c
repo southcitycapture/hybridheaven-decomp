@@ -10,7 +10,7 @@ struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 gGameWork;
 
 
 typedef struct obj096CamScriptStep_StructEnt {
@@ -26,12 +26,12 @@ typedef struct obj096CamScriptStep_StructE8 {
     u8 pad0[0x2C];
     obj096CamScriptStep_StructPos *unk2C;
 } obj096CamScriptStep_StructE8;
-extern void func_8001A804();
+extern void winSet();
 extern void sndPlay(s32);
 extern f32 func_8002FC20(f32);
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80130264(void);
-extern s32 func_801302CC(void);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 gfxIsHiRes(void);
+extern s32 gfxIsHiResVariant1(void);
 extern u8 D_80249DD0[];
 extern const u8 D_8024F318[];
 extern const u8 D_8024F330[];
@@ -42,8 +42,8 @@ extern u8 D_8024F521;
 extern u16 D_8024F522;
 extern f32 D_8024F524;
 extern f32 D_8024F528;
-#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&D_801BBBF0 + 0xE8))
-#define BB_DC (*(s32 *)((u8 *)&D_801BBBF0 + 0xDC))
+#define BB_E8 (*(obj096CamScriptStep_StructE8 **)((u8 *)&gGameWork + 0xE8))
+#define BB_DC (*(s32 *)((u8 *)&gGameWork + 0xDC))
 
 void obj096CamScriptStep(void) {
     f32 x1, y1, z1, x2, y2, fcount, z2, dx, dy, dz, dx2, dy2, dz2;
@@ -61,14 +61,14 @@ void obj096CamScriptStep(void) {
         if (hi == 0x20) sndPlay(0x219);
         if (hi == 0x10) {
             if (D_8024F522 == 0) {
-                if (func_80130264() != 0 && func_801302CC() != 0) {
-                    func_8001A804(0, D_8024F318, 0x10, 0x2D, 0x120, 0x96, 0, 0x60, 0, 0x60);
+                if (gfxIsHiRes() != 0 && gfxIsHiResVariant1() != 0) {
+                    winSet(0, D_8024F318, 0x10, 0x2D, 0x120, 0x96, 0, 0x60, 0, 0x60);
                 } else {
-                    func_8001A804(0, D_8024F330, 0, 0, 0x140, 0xF0, 0, 0x60, 0, 0x60);
+                    winSet(0, D_8024F330, 0, 0, 0x140, 0xF0, 0, 0x60, 0, 0x60);
                 }
             }
         } else if (D_8024F522 == 0) {
-            func_8001A804(0, D_8024F348, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            winSet(0, D_8024F348, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         }
         mode = lo;
         if (mode == 0) return;
@@ -107,7 +107,7 @@ void obj096CamScriptStep(void) {
             D_8024F528 = 1.0f;
             D_8024F524 = 1.0f;
         }
-        if (func_8011AAF4(D_8024F380, 0x3E9, BB_DC, 0, mode, D_8024F524, x1, y1, z1, D_8024F528, x2, y2, z2, 0.0f, 35.0f, -1, -1) != 0) return;
+        if (camera_changeEX(D_8024F380, 0x3E9, BB_DC, 0, mode, D_8024F524, x1, y1, z1, D_8024F528, x2, y2, z2, 0.0f, 35.0f, -1, -1) != 0) return;
         D_8024F521 = 0;
         D_8024F520++;
         if (lo != 2) return;

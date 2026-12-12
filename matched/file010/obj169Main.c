@@ -12,14 +12,14 @@ struct obj169Main_Obj {
     s16 unk3C; u8 pad4[0x74 - 0x3E]; s32 unk74; f32 unk78; f32 unk7C; f32 unk80;
     s16 unk84; s16 unk86; s16 unk88;
 };
-extern s32 func_80126CC0(void *, void *);
+extern s32 objStructStart(void *, void *);
 struct obj169Main_V { s32 a, b, c, d; };
-extern void func_80126EAC();
+extern void objCommonDestruct();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012C97C(s32, s32);
-extern struct obj169Main_V D_80164F40;
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern s32 kindGetAddr(s32, s32);
+extern struct obj169Main_V gSdataModelDobjDesc;
 extern u8 D_80217978[];
 extern u8 D_802179D8[];
 extern void obj169Glow();
@@ -27,12 +27,12 @@ extern void obj169Glow();
 void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
     struct obj169Main_V sp20;
 
-    if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        sp20 = D_80164F40;
+    if (objStructStart(arg0, objCommonDestruct) != 0) {
+        sp20 = gSdataModelDobjDesc;
         sp20.b = 0x80000400;
         dobjCreate(arg0, &sp20);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x4DA, 0);
+        objSetDobjKindModel(arg0, 0, 0x4DA, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80217978 | 0x40000000;
         (*arg1)->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;
@@ -49,7 +49,7 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         (*arg1)->unk30->unk4D = (*arg1)->unk30->unk49;
         (*arg1)->unk30->unk4E = (*arg1)->unk30->unk4A;
         arg0->unk2C |= 0x800;
-        arg0->unk74 = func_8012C97C(0x4DA, 1);
+        arg0->unk74 = kindGetAddr(0x4DA, 1);
         arg0->unk78 = (f32)arg0->unk38->unk6 / 10.0;
         arg0->unk7C = (f32)arg0->unk38->unk8 / 10.0;
         arg0->unk80 = (f32)arg0->unk38->unkA / 10.0;

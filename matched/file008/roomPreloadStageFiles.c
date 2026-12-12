@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 u16 fileEnsureLoaded(u16 arg0);
 void kindPreloadFiles(s32 arg0);
 
@@ -83,7 +83,7 @@ void roomPreloadStageFiles(s32 arg0)
         fileEnsureLoaded(0xCC);
         fileEnsureLoaded(0x126);
         fileEnsureLoaded(0x1AE);
-        if (*(u16 *)(D_801BBBF0 + 0x2C) == 10) {
+        if (*(u16 *)(gGameWork + 0x2C) == 10) {
             if (*(u16 *)(gBattleModeRecord + 0x10) == 0) {
                 *(u16 *)(gBattleModeRecord + 0x10) = 0x29;
             }
@@ -93,30 +93,30 @@ void roomPreloadStageFiles(s32 arg0)
             }
             kindPreloadFiles(*(u16 *)(gBattleModeRecord + 0x12));
         } else {
-            switch (D_801BBBF0[0xF7]) {
+            switch (gGameWork[0xF7]) {
             case 0:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x11C);
                 } else {
                     kindPreloadFiles(0x29);
                 }
                 break;
             case 1:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x11B);
                 } else {
                     kindPreloadFiles(0x2C);
                 }
                 break;
             case 2:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x2D);
                 } else {
                     kindPreloadFiles(0x2D);
                 }
                 break;
             case 3:
-                if (D_801BBBF0[0xF4] != 0) {
+                if (gGameWork[0xF4] != 0) {
                     kindPreloadFiles(0x50);
                 } else {
                     kindPreloadFiles(0x50);

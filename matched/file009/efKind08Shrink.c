@@ -20,7 +20,7 @@ void efKind08Shrink(efKind08Shrink_Struct *arg0, efKind08Shrink_StructE **arg1) 
     s32 c;
 
     t = 1.0 - (((f64)(f32)arg0->unk92 + 1.0) / ((f64)arg0->unk90 + 1.0));
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     for (i = 0; i < arg0->unk94; i++) {
         v = arg1[i]->unk30;
         m = arg0->unk60 * t;
@@ -28,7 +28,7 @@ void efKind08Shrink(efKind08Shrink_Struct *arg0, efKind08Shrink_StructE **arg1) 
         v->unk1C = m;
         v->unk18 = m;
     }
-    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)((f64)v->unk4B * 0.8));
+    efSetAmbientBlend256(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)((f64)v->unk4B * 0.8));
     {
         i = 0;
         o = arg0->unk92;

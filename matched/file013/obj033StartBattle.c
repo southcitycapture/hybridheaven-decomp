@@ -1,6 +1,6 @@
 #include "common.h"
-extern s32 func_80010550(s32, void *);
-extern s32 func_8012CE9C(s32, void *, Vec3f, s32);
+extern s32 motionPlay(s32, void *);
+extern s32 objMotionStep(s32, void *, Vec3f, s32);
 
 
 typedef struct obj033StartBattle_Struct0 {
@@ -12,20 +12,20 @@ typedef struct obj033StartBattle_StructGlobal {
     u8 pad[0x12];
     s16 unk12, unk14;
 } obj033StartBattle_StructGlobal;
-extern s32 func_801268CC(u16);
-extern s32 func_801270C0(void *);
-extern obj033StartBattle_StructGlobal D_801BBBF0;
+extern s32 roomQueueStateMask(u16);
+extern s32 battleStartFromField(void *);
+extern obj033StartBattle_StructGlobal gGameWork;
 extern Vec3f D_80245E04;
 
 void obj033StartBattle(obj033StartBattle_Struct0 *arg0, s32 arg1) {
     void *temp_a1;
 
     temp_a1 = arg0->unk5C;
-    if ((func_8012CE9C(arg1, temp_a1, D_80245E04, 10) == 0) &&
-        (func_80010550(arg1, temp_a1) != 0) &&
-        (func_801270C0(arg0) != 0)) {
-        D_801BBBF0.unk12 = 0;
-        D_801BBBF0.unk14 = 0;
-        func_801268CC(0);
+    if ((objMotionStep(arg1, temp_a1, D_80245E04, 10) == 0) &&
+        (motionPlay(arg1, temp_a1) != 0) &&
+        (battleStartFromField(arg0) != 0)) {
+        gGameWork.unk12 = 0;
+        gGameWork.unk14 = 0;
+        roomQueueStateMask(0);
     }
 }

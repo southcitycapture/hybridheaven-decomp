@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -59,7 +59,7 @@ typedef struct {
     u8 pad376[0x392 - 0x376];
     u8 unk392;
 } battleFighterGuardHold_Struct;
-extern void func_80225540(s32);
+extern void battleFighterRumbleStop(s32);
 extern void battleKnockbackSlide();
 
 void battleFighterGuardHold(s32 arg0, s32 arg1) {
@@ -68,11 +68,11 @@ void battleFighterGuardHold(s32 arg0, s32 arg1) {
     battleFighterGuardHold_Struct *q;
     s32 kind;
 
-    id = D_801BBBF0.unkDC;
+    id = gGameWork.unkDC;
     p = (arg0 == id) ? (battleFighterGuardHold_Struct *)&D_801BC03C : (battleFighterGuardHold_Struct *)&D_801BC3D8;
     q = (arg0 != id) ? (battleFighterGuardHold_Struct *)&D_801BC03C : (battleFighterGuardHold_Struct *)&D_801BC3D8;
     p->unk392 = 0;
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         p->u30.b.d = 0;
         if (p->unk2 <= 0 || p->u30.f.b != 0) {
             gobjSetMidProc(arg0, battleFighterStartDown);
@@ -87,7 +87,7 @@ void battleFighterGuardHold(s32 arg0, s32 arg1) {
         } else if (q->u30.b.b0 & 1) {
             return;
         }
-        func_80225540(arg0);
+        battleFighterRumbleStop(arg0);
         if (p->u30.f.c == 0) {
             p->u30.b.mode = p->unk2F9 + 2;
         }

@@ -8,8 +8,6 @@ extern u8 D_80164EF0[];
 extern void creditsDrawLine();
 extern void demoSelectDrawLine();
 extern void demoSelectEntryGo();
-extern void func_8012E584();
-extern void func_8012E654();
 extern void obj005Main();
 extern void obj006Init();
 extern void obj007Init();
@@ -20,6 +18,8 @@ extern void obj167Init();
 extern void obj168Init();
 extern void obj172Init();
 extern void obj174Init();
+extern void objCommonAft();
+extern void objCommonPre();
 extern void titleBackdropInit();
 extern void titleBottomRowInit();
 extern void titleDataEditPanelsInit();
@@ -50,14 +50,14 @@ extern u32 D_801CCB98[];
 extern u32 D_801CCBA0[];
 
 u32 D_801CC7E0[0x1E] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj005Main,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj006Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)titleTilesInit, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)obj010Init, (u32)func_8012E654,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj007Init,
-    (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)obj081Init, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj005Main,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj006Init, (u32)objCommonAft, 0x00000000, (u32)D_80000000,
+    (u32)objCommonPre, (u32)titleTilesInit, (u32)objCommonAft, 0x00000000,
+    (u32)D_80000000, (u32)objCommonPre, (u32)obj010Init, (u32)objCommonAft,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj007Init,
+    (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
+    (u32)obj081Init, (u32)objCommonAft,
 };
 
 u32 D_801CC858[0x12] = {
@@ -479,8 +479,8 @@ u32 D_801CD1A0[0x25] = {
     0x0029002B, 0x00350142, 0x00360034, 0x00330032,
     0x01410031, 0x0030002F, 0x002E002D, 0x002C002A,
     0xFFFF0000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj172Init,
-    (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj172Init,
+    (u32)objCommonAft,
 };
 
 u32 D_801CD234[0x1] = {

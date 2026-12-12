@@ -12,8 +12,8 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17D;
     u8 unk17E;
 } baseWaitFadeIn_Struct;
-extern struct baseWaitFadeIn_Struct D_801BBBF0;
-typedef struct func_80123934_Struct {
+extern struct baseWaitFadeIn_Struct gGameWork;
+typedef struct baseLoadStage_Struct {
     u8 pad0[2];
     u16 unk2;
     u16 unk4;
@@ -21,8 +21,8 @@ typedef struct func_80123934_Struct {
     s32 unk20;
     u8 pad24[0x112C];
     s32 unk1150;
-} func_80123934_Struct;
-#define S (*(func_80123934_Struct *)&D_801BBBF0)
+} baseLoadStage_Struct;
+#define S (*(baseLoadStage_Struct *)&gGameWork)
 extern s32 gobjCreateChild();
 extern void gobjSetMidProc(s32, void *);
 
@@ -49,14 +49,14 @@ typedef struct baseCreateStageTasks_Struct {
     u8 x2B5;
 } baseCreateStageTasks_Struct;
 #undef S
-#define S (*(baseCreateStageTasks_Struct *)&D_801BBBF0)
+#define S (*(baseCreateStageTasks_Struct *)&gGameWork)
 #define HALF(p) (*(u16 *)((u8 *)(p) + 0x36))
 extern s32 roomRunScript(u16, u16);
 extern s32 demoJoyLoadData(void);
 extern void roomSpawnPlacements(u16, u16);
-extern s32 func_80126820(u16);
+extern s32 roomRequestGroupSpawn(u16);
 extern void baseSetPlayerTask(s32, s32);
-extern void func_8013B130(void);
+extern void modelsReset(void);
 extern u8 gRoomLightDesc[];
 extern u8 gRoomMarkerDesc[];
 extern u8 gRoomMarkerPosDescs[];
@@ -73,7 +73,7 @@ extern u16 D_8017DD8C;
 extern u16 D_8017DD8E;
 #define CREATE(x) gobjCreateChild(arg0,x)
 #define COMMON() CREATE(D_80044434); CREATE(D_800447F0); CREATE(D_80044220)
-#define FINISH() roomSpawnPlacements(S.x4,S.x2); func_80126820(S.x6); gobjSetMidProc(arg0,baseSetPlayerTask)
+#define FINISH() roomSpawnPlacements(S.x4,S.x2); roomRequestGroupSpawn(S.x6); gobjSetMidProc(arg0,baseSetPlayerTask)
 
 void baseCreateStageTasks(s32 arg0, s32 arg1) {
     u16 v;
@@ -99,7 +99,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 4:
-            func_8013B130();
+            modelsReset();
             S.x3C = arg0;
             if (!S.x298) {
                 v = 1;
@@ -119,7 +119,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(D_80044090); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 5: case 11:
-            func_8013B130();
+            modelsReset();
             S.x3C = arg0;
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
@@ -134,7 +134,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 10:
-            func_8013B130(); S.x3C = arg0;
+            modelsReset(); S.x3C = arg0;
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
             S.x2AD = 1;
@@ -153,7 +153,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             COMMON(); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 15:
-            func_8013B130(); S.x3C = arg0;
+            modelsReset(); S.x3C = arg0;
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
             CREATE(D_802170F8);

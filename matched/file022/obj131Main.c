@@ -21,21 +21,21 @@ typedef struct obj131Main_Obj {
     u16 *unk38;
 } obj131Main_Obj;
 
-extern s32 func_80126CC0(void *arg0, void *arg1);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern void func_80127014();
-extern void func_8012E5B0();
-extern void func_8012E6BC();
+extern s32 objStructStart(void *arg0, void *arg1);
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern void objCommonHumanDestruct();
+extern void humanoidPre();
+extern void humanoidAft();
 extern void obj131StartScript();
 
 void obj131Main(void *arg0, s32 arg1) {
-    obj131Main_Glob *g = (obj131Main_Glob *)&D_801BBBF0;
+    obj131Main_Glob *g = (obj131Main_Glob *)&gGameWork;
     obj131Main_Obj *obj = arg0;
 
     g->unkBA2 = 1;
-    if (g->unkDC->unk63 != 0 && func_80126CC0(arg0, func_80127014) != 0) {
-        obj->unk18 = func_8012E5B0;
-        obj->unk20 = func_8012E6BC;
-        func_8013B570(obj, obj->unk38[1], 2, 3, obj131StartScript);
+    if (g->unkDC->unk63 != 0 && objStructStart(arg0, objCommonHumanDestruct) != 0) {
+        obj->unk18 = humanoidPre;
+        obj->unk20 = humanoidAft;
+        modelCreate(obj, obj->unk38[1], 2, 3, obj131StartScript);
     }
 }

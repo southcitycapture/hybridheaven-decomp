@@ -51,7 +51,7 @@ typedef struct camChangeMain_StructState {
     Vec3f tpos;                                /* 0x3A8 */
 } camChangeMain_StructState;
 
-extern camChangeMain_StructState D_801BBBF0;
+extern camChangeMain_StructState gGameWork;
 extern u8 D_801636F0;
 extern u8 D_801636F4;
 extern u8 D_801636F8;
@@ -67,13 +67,13 @@ extern u8 gCamDescRail[];
 extern u8 gCamDescFixChase[];
 extern u8 gCamDescBattle2p[];
 extern u8 D_801BBF0A[];
-extern f32 func_8001EB64(s16);
-extern f32 func_8001EAD0(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathCosTbl13(s16);
+extern f32 mathSinTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern void camGetRoll(void *);
 extern void gobjReplace(void *, void *);
 
-#define S D_801BBBF0
+#define S gGameWork
 #define CAMNAME(v) ((v) == -1 ? 1 : (v) == 0 ? 2 : (v) == 1 ? 3 : (v) == 2 ? 4 : (v) == 3 ? 5 : \
     (v) == 4 ? 6 : (v) == 5 ? 7 : (v) == 6 ? 8 : (v) == 7 ? 9 : (v) == 8 ? 10 : 11)
 #define COPY_CURRENT() \
@@ -112,29 +112,29 @@ void camChangeMain(s32 arg0, s32 arg1)
             S.at[2][1] = S.pos.z;
             S.zoom[1] = 35.0f;
             if (S.target) {
-                hit = func_8010843C(S.pos.x, S.pos.y + 15.0, S.pos.z, S.tpos.x, S.pos.y + 15.0 + 2.0, S.tpos.z);
+                hit = colLineTest(S.pos.x, S.pos.y + 15.0, S.pos.z, S.tpos.x, S.pos.y + 15.0 + 2.0, S.tpos.z);
                 if (hit == 1) {
                     S.eye[0][1] = S.hit.x;
                     S.eye[1][1] = S.hit.y;
                     S.eye[2][1] = S.hit.z;
                 } else {
-                    S.eye[0][1] = func_8001EB64(angle) * (f32)2.0 + S.tpos.x;
+                    S.eye[0][1] = mathCosTbl13(angle) * (f32)2.0 + S.tpos.x;
                     S.eye[1][1] = S.pos.y + 25.0;
-                    S.eye[2][1] = func_8001EAD0(angle) * (f32)2.0 + S.tpos.z;
+                    S.eye[2][1] = mathSinTbl13(angle) * (f32)2.0 + S.tpos.z;
                 }
             } else {
-                sine = func_8001EB64(angle);
-                cosine = func_8001EAD0(angle);
-                hit = func_8010843C(S.at[0][1], S.at[1][1], S.at[2][1], S.pos.x - sine * 75.0, S.pos.y + 25.0, S.pos.z - cosine * 75.0);
+                sine = mathCosTbl13(angle);
+                cosine = mathSinTbl13(angle);
+                hit = colLineTest(S.at[0][1], S.at[1][1], S.at[2][1], S.pos.x - sine * 75.0, S.pos.y + 25.0, S.pos.z - cosine * 75.0);
                 if (hit == 1) {
                     S.eye[0][1] = S.hit.x;
                     S.eye[1][1] = S.hit.y;
                     S.eye[2][1] = S.hit.z;
                     S.collision = 1;
                 } else {
-                    S.eye[0][1] = S.pos.x - func_8001EB64(angle) * 75.0;
+                    S.eye[0][1] = S.pos.x - mathCosTbl13(angle) * 75.0;
                     S.eye[1][1] = S.pos.y + 25.0;
-                    S.eye[2][1] = S.pos.z - func_8001EAD0(angle) * 75.0;
+                    S.eye[2][1] = S.pos.z - mathSinTbl13(angle) * 75.0;
                 }
             }
         }

@@ -72,7 +72,7 @@ typedef struct battleGrabReach_Globals {
     u8 unk1031;
 } battleGrabReach_Globals;
 
-#define GL9 ((battleGrabReach_Globals *)D_801BBBF0)
+#define GL9 ((battleGrabReach_Globals *)gGameWork)
 #define W13(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
 extern battleGrabReach_Copy D_8038565C;
@@ -90,7 +90,7 @@ void battleGrabReach(battleGrabReach_Obj *arg0, battleGrabClearArmFlags_Struct *
     extern s32 battleFighterStartKnockOut();
     extern s32 battleFighterOpenDefenceCommand();
     extern void battleFighterStartBattleEnd();
-    extern void func_802237B0();
+    extern void battleFighterSetCamFollow();
     extern void battleGrabTry();
 
     sp54 = (s32)arg0->unk5C;
@@ -120,7 +120,7 @@ void battleGrabReach(battleGrabReach_Obj *arg0, battleGrabClearArmFlags_Struct *
             battleFighterOpenDefenceCommand(arg0);
             return;
         }
-        func_802237B0(arg0, 1, GL9, a3);
+        battleFighterSetCamFollow(arg0, 1, GL9, a3);
         if (((W13((s16)(a3 - t1)) < 0) ? -W13((s16)(a3 - t1)) : W13((s16)(a3 - t1))) >= 0x801) {
             v.d.unk0 = 0x019000AF;
         } else {
@@ -138,7 +138,7 @@ void battleGrabReach(battleGrabReach_Obj *arg0, battleGrabClearArmFlags_Struct *
         }
         t->G = 1;
         t->F = 1;
-        func_802237B0(arg0, 1);
+        battleFighterSetCamFollow(arg0, 1);
         if (D_80011140((s32)arg1, sp54, v.d, 3) != 0) {
             arg1->unk1C->unk2C->unk6C |= 0x200;
             arg1->unk20->unk2C->unk6C |= 0x200;

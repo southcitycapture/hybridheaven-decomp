@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
-extern void func_800179B0(void *);
-extern void func_80133980(s32);
+extern void msgStart(void *);
+extern void evtFlagSet(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
 typedef struct obj063WaitCue_Struct {
@@ -53,8 +53,8 @@ void obj063StartMessage(obj063StartMessage_Struct *arg0, s32 arg1) {
         sp20.unk8 = 10.0f;
         func_801C2F0C(4, &sp20.unk0);
         arg0->unk3C = 0;
-        func_800179B0(D_80252454);
-        func_80133980(0x73);
+        msgStart(D_80252454);
+        evtFlagSet(0x73);
         gobjSetMidProc(arg0, obj063WaitCue);
     }
 end:;

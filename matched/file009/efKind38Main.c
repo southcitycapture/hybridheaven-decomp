@@ -19,7 +19,7 @@ typedef struct efKind38Main_Object {
 } efKind38Main_Object;
 
 extern f32 func_8002FC20(f32);
-extern void func_801CD878(void *arg0, void **arg1);
+extern void efFadeColorsByAge(void *arg0, void **arg1);
 
 void efKind38Main(efKind38Main_Object *arg0, efKind38Main_Entry **arg1) {
     f64 var_fs2;
@@ -32,7 +32,7 @@ void efKind38Main(efKind38Main_Object *arg0, efKind38Main_Entry **arg1) {
     s32 temp_v1;
     efKind38PlaceDobj_StructB *temp_s0;
 
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     var_s2 = 0;
     if ((s32) arg0->unk94 > 0) {
         var_fs2 = 0.1;

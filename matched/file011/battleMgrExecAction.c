@@ -19,12 +19,12 @@ typedef struct battleMgrJudgeKo_Struct5 {
     battleMgrJudgeKo_Struct4 *unk0;
 } battleMgrJudgeKo_Struct5;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *obj, void *fn);
-void func_8021B790(void);
+void battleUpdateFighterDistance(void);
 void battleMgrWaitTechList(s32 arg0, s32 arg1);
 void battleMgrJudgeAction(u8 *arg0, s32 arg1);
 
@@ -57,7 +57,7 @@ typedef struct battleMgrExecAction_Glob {
     u8 pad6[0xAD0 - 0xAC7]; u8 unkAD0;
     u8 pad7[0x1030 - 0xAD1]; u8 unk1030; u8 unk1031;
 } battleMgrExecAction_Glob;
-#define GL ((battleMgrExecAction_Glob *)D_801BBBF0)
+#define GL ((battleMgrExecAction_Glob *)gGameWork)
 extern void battleSetStaminaDeficitPct();
 extern void battleLowerItemVulnerability();
 extern s32 battleGrowTechSkillOnUse();
@@ -69,7 +69,7 @@ extern s32 battleHitCheckItem();
 extern s32 battleHitCheckDefenseAnswer();
 extern u8 battleLearnOpponentTechnique();
 extern void battleCheckPartBreaks();
-extern u8 func_8037797C();
+extern u8 battleGainAttackPartExp();
 extern u8 battleGainDefensePartExp();
 extern void battleCountPartUse();
 extern u8 D_803896A0[];
@@ -95,7 +95,7 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         b = (battleMgrExecAction_Actor *)D_801BC03C;
     }
     val = 0;
-    func_8021B790();
+    battleUpdateFighterDistance();
     if (!(GL->unk47C & 1) && !(GL->unk818 & 1)) {
         GL->unkAD0 = 0;
         GL->unkAC6 = GL->unkAD0;
@@ -157,9 +157,9 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
             battleCheckPartBreaks(arg0, a);
             battleCheckPartBreaks(arg0, b);
             if (GL->unk1030 == 0) {
-                val = func_8037797C(a);
+                val = battleGainAttackPartExp(a);
             } else {
-                func_8037797C(a);
+                battleGainAttackPartExp(a);
                 if (b->unk9A != 0) {
                     val = battleGainDefensePartExp();
                 }

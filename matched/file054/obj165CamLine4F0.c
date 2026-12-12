@@ -1,11 +1,11 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
-#define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+extern u8 gGameWork[];
+#define G(o) (*(f32 *) ((u8 *) &gGameWork + (o)))
 extern s32 D_80248804;
 extern void gobjSetMidProc(void *, void (*)(void));
-extern void func_800179B0(void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8015115C(void *, void *);
+extern void msgStart(void *);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionModelPlay(void *, void *);
 typedef struct obj165FadeStartMessage_Struct {
     u8 pad[0x3C];
     u16 unk3C;
@@ -38,7 +38,7 @@ void obj165CamLine4F0(obj165FadeStartMessage_Struct *arg0, s32 arg1) {
     f32 a;
 
     t = arg0->unk3C++;
-    func_8011AAF4(D_80247C58, 0x4F0, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247C58, 0x4F0, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
     G(0x1E8) = G(0x1E8) + 0.0911111111111111;
     G(0x1EC) = G(0x1EC) + (-0.039999999999999994);
     G(0x1F0) = G(0x1F0) + 0.037777777777777764;
@@ -54,9 +54,9 @@ void obj165CamLine4F0(obj165FadeStartMessage_Struct *arg0, s32 arg1) {
         G(0x1F4) = a;
         G(0x1F8) = 18.1000004f;
         G(0x1FC) = 9.19999981f;
-        func_8011AAF4(D_80247C94, 0x506, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
-        func_8015115C(D_80248804, D_80246978);
-        func_800179B0(D_802470B0);
+        camera_changeEX(D_80247C94, 0x506, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
+        motionModelPlay(D_80248804, D_80246978);
+        msgStart(D_802470B0);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, (void (*)(void))obj165CamLine51A);
     }

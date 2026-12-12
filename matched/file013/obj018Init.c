@@ -35,22 +35,22 @@ struct obj018Init_Self {
     u8 pad[0x2C];
     s32 unk2C;
 };
-extern void func_801264D4(void *, s32, f32, f32, f32, s32);
+extern void objSetDobjPosYaw(void *, s32, f32, f32, f32, s32);
 extern u8 D_8017B7A0[], D_8017B850[], D_8017B8A0[];
 extern f32 D_80249ABC, D_80249AC0, D_80249AC4, D_80249AC8, D_80249ACC, D_80249AD0;
 
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 void obj018Init(struct obj018Init_Self *arg0, struct obj018Init_StructA *arg1)
 {
   f32 fs0;
-  func_80005F6C(arg0, D_80164F40);
-  func_80005F6C(arg0, D_80164F40);
-  func_80005F6C(arg0, D_80164F40);
+  dobjCreateWrapper(arg0, gSdataModelDobjDesc);
+  dobjCreateWrapper(arg0, gSdataModelDobjDesc);
+  dobjCreateWrapper(arg0, gSdataModelDobjDesc);
   gobjCollectDobjs(arg0);
   fs0 = 676.3f;
-  func_801264D4(arg0, 0, fs0, 15.0f, 339.0f, 0);
-  func_801264D4(arg0, 1, fs0, 15.0f, 339.0f, 0);
-  func_801264D4(arg0, 2, fs0, 15.0f, 339.0f, 0);
+  objSetDobjPosYaw(arg0, 0, fs0, 15.0f, 339.0f, 0);
+  objSetDobjPosYaw(arg0, 1, fs0, 15.0f, 339.0f, 0);
+  objSetDobjPosYaw(arg0, 2, fs0, 15.0f, 339.0f, 0);
   arg0->unk2C |= 0x20;
     arg1->unk0->unk24 = 0x80000600;
     arg1->unk0->unk30->unk24 |= 0x100;
@@ -89,6 +89,6 @@ void obj018Init(struct obj018Init_Self *arg0, struct obj018Init_StructA *arg1)
   arg1->unk8->unk30->unk4 = fs0;
   arg1->unk8->unk30->unk8 = 25.0f;
   arg1->unk8->unk30->unkC = 345.0f;
-  func_8012C89C(arg0, 2, 0x80, 5);
+  objSetDobjKindModel(arg0, 2, 0x80, 5);
   gobjSetMidProc(arg0, obj018Main);
 }

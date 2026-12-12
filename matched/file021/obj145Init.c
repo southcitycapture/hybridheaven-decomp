@@ -42,24 +42,24 @@ struct obj145Init_A {
 
 void obj145Init(struct obj145Init_A *arg0, struct obj145Init_Out **arg1) {
     u32 v;
-    func_8001F74C(arg0);
-    func_80005F6C(arg0, D_80164F40);
+    gobjSetPausable(arg0);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
     v = arg0->unk38->unk10 >> 24;
     if (v == 0) {
-        func_8012C89C(arg0, 0, 0x507, 3);
+        objSetDobjKindModel(arg0, 0, 0x507, 3);
         v = arg0->unk38->unk10 >> 24;
     }
     if (v == 1) {
-        func_8012C89C(arg0, 0, 0x507, 4);
+        objSetDobjKindModel(arg0, 0, 0x507, 4);
         v = arg0->unk38->unk10 >> 24;
     }
     if (v == 2) {
-        func_8012C89C(arg0, 0, 0x508, 2);
+        objSetDobjKindModel(arg0, 0, 0x508, 2);
         v = arg0->unk38->unk10 >> 24;
     }
     if (v == 3) {
-        func_8012C89C(arg0, 0, 0x508, 6);
+        objSetDobjKindModel(arg0, 0, 0x508, 6);
     }
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (u32)D_80250F40 | 0x40000000;

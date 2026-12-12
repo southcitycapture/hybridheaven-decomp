@@ -147,17 +147,17 @@ void battleSyncItemCounts(u8 *arg0, u8 arg1) {
     }
 }
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 u16 battleItemDamage(u8 *arg0, u16 arg1, u8 arg2, f32 arg3) {
     f32 k = 1.0f;
-    if ((D_801BBBF0[0x1033] & 8) && (arg0 == D_801BBBF0 + 0x7E8)) {
+    if ((gGameWork[0x1033] & 8) && (arg0 == gGameWork + 0x7E8)) {
         return 0;
     }
-    if ((arg0 == D_801BBBF0 + 0x7E8) && (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA)) {
-        if (D_801BBBF0[0x1D] == 1) {
+    if ((arg0 == gGameWork + 0x7E8) && (*(u16 *)(gGameWork + 0x2C) != 0xA)) {
+        if (gGameWork[0x1D] == 1) {
             k = 1.20000005f;
-        } else if (D_801BBBF0[0x1D] == 2) {
+        } else if (gGameWork[0x1D] == 2) {
             k = 1.5f;
         }
     }
@@ -273,7 +273,7 @@ extern u8 D_802176F0[];
 extern u8 D_803896DC[];
 
 extern void *gobjCreateChild(void *, void *);
-extern void func_8023011C(u16, void *);
+extern void battleSetHitReaction(u16, void *);
 
 u16 battleUseItem(void *arg0, battleUseItem_Struct *a)
 {
@@ -285,7 +285,7 @@ u16 battleUseItem(void *arg0, battleUseItem_Struct *a)
 extern void func_803796C8();
 
     out = NULL;
-    if ((D_801BBBF0 == (u8 *)a - 0x44C)) enemy = (battleUseItem_Struct *)D_801BC3D8;
+    if ((gGameWork == (u8 *)a - 0x44C)) enemy = (battleUseItem_Struct *)D_801BC3D8;
     else enemy = (battleUseItem_Struct *)D_801BC03C;
     factor = (enemy->state == 13) ? 0.6 : 1.0;
 
@@ -299,7 +299,7 @@ extern void func_803796C8();
         } else {
             out->amount = hp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -315,7 +315,7 @@ extern void func_803796C8();
         } else {
             out->amount = hp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -331,7 +331,7 @@ extern void func_803796C8();
         } else {
             out->amount = hp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -342,7 +342,7 @@ extern void func_803796C8();
         a->deltaHP = a->hpNow - a->hp;
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = -a->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -363,7 +363,7 @@ extern void func_803796C8();
         } else {
             out->amount = mp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -384,7 +384,7 @@ extern void func_803796C8();
         } else {
             out->amount = mp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -405,7 +405,7 @@ extern void func_803796C8();
         } else {
             out->amount = mp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -417,7 +417,7 @@ extern void func_803796C8();
         a->deltaMP = a->mpNow - a->mp;
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = a->mpNow - a->mp;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -435,7 +435,7 @@ extern void func_803796C8();
         } else {
             out->amount = hp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -452,7 +452,7 @@ extern void func_803796C8();
         } else {
             out->amount = mp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -471,7 +471,7 @@ extern void func_803796C8();
         } else {
             out->amount = hp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -488,7 +488,7 @@ extern void func_803796C8();
         } else {
             out->amount = mp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -507,7 +507,7 @@ extern void func_803796C8();
         } else {
             out->amount = hp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -524,7 +524,7 @@ extern void func_803796C8();
         } else {
             out->amount = mp;
         }
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -537,7 +537,7 @@ extern void func_803796C8();
         a->deltaMP = a->mpNow - a->mp;
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = a->hp - a->hpNow;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -546,7 +546,7 @@ extern void func_803796C8();
         a->mpTotal = a->mp;
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = a->mp - a->mpNow;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -566,7 +566,7 @@ extern void func_803796C8();
         a->deltaHP = a->hpNow - a->hp;
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = -a->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 0;
         } else {
             out->side = 1;
@@ -577,51 +577,51 @@ extern void func_803796C8();
         enemy->deltaHP = battleItemDamage((u8 *)a, 100, enemy->statA2, factor);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 21:
         enemy->deltaHP = battleItemDamage((u8 *)a, 100, enemy->statA2, factor);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 22:
         enemy->deltaHP = battleItemDamage((u8 *)a, 80, enemy->statA3, factor);
         battleItemStun((void *)enemy, 1, enemy->statA3, factor);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 23:
         enemy->deltaHP = battleItemDamage((u8 *)a, 70, enemy->statA3, factor);
         battleItemStun((void *)enemy, 3, enemy->statA3, factor);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 24:
     case 25:
@@ -640,49 +640,49 @@ extern void func_803796C8();
         enemy->deltaHP = battleItemDamage((u8 *)a, 250, enemy->statA5, factor);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 27:
         enemy->deltaHP = battleItemDamage((u8 *)a, 150, enemy->statA5, factor);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 28:
         enemy->deltaHP = battleItemDamage((u8 *)a, 400, 100, 1.0f);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 29:
         enemy->deltaHP = battleItemDamage((u8 *)a, 250, 100, 1.0f);
         out = gobjCreateChild(arg0, D_802176F0);
         out->amount = enemy->damage = enemy->deltaHP;
-        if (D_801BBBF0 == (u8 *)a - 0x44C) {
+        if (gGameWork == (u8 *)a - 0x44C) {
             out->side = 1;
         } else {
             out->side = 0;
         }
         out->kind = 0;
-        func_8023011C(out->amount, enemy);
+        battleSetHitReaction(out->amount, enemy);
         break;
     case 30:
         if (!(a->flags & 1)) {
@@ -783,7 +783,7 @@ void battleApplyVsSpecial(void *arg0, u8 *arg1) {
     f32 factor;
 extern void func_803796C8();
 
-    if (D_801BBBF0 == arg1 - 0x44C) {
+    if (gGameWork == arg1 - 0x44C) {
         enemy = (struct battleApplyVsSpecial_Struct *)D_801BC3D8;
     } else {
         enemy = (struct battleApplyVsSpecial_Struct *)D_801BC03C;
@@ -816,13 +816,13 @@ extern void func_803796C8();
     enemy->deltaHP = battleItemDamage(arg1, ((struct battleApplyVsSpecial_Struct *)arg1)->unk4E * 0.6, v, factor);
     out = (struct battleApplyVsSpecial_Struct *)gobjCreateChild(arg0, D_802176F0);
     out->amount = enemy->damage = enemy->deltaHP;
-    if (D_801BBBF0 == arg1 - 0x44C) {
+    if (gGameWork == arg1 - 0x44C) {
         out->side = 1;
     } else {
         out->side = 0;
     }
     out->kind = 0;
-    func_8023011C(out->amount, enemy);
+    battleSetHitReaction(out->amount, enemy);
 }
 #undef battleItemDamage
 #undef battleItemStun

@@ -21,15 +21,15 @@ void obj058Actor30MovePlayer(struct obj058Actor30MovePlayer_StructArg *arg0, s32
 
 void obj058Actor30CamLine3C4(obj058Actor30CamLine3C4_Arg *arg0, s32 arg1) {
     obj058Actor30CamLine3C4_Struct *s;
-    if (func_800178E8() != 0) {
-        s = (obj058Actor30CamLine3C4_Struct *)&D_801BBBF0;
+    if (msgIsDone() != 0) {
+        s = (obj058Actor30CamLine3C4_Struct *)&gGameWork;
         s->unk1E8 = (-47.2999992f);
         s->unk1EC = 13.1000004f;
         s->unk1F0 = 262.100006f;
         s->unk1F4 = (-71.1999969f);
         s->unk1F8 = 16.5f;
         s->unk1FC = 312.399994f;
-        func_8011AAF4(D_802584D0, 0x3C4, arg0, 0, 1, 0.0f, s->unk1E8, s->unk1EC, s->unk1F0, 0.0f, s->unk1F4, s->unk1F8, s->unk1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802584D0, 0x3C4, arg0, 0, 1, 0.0f, s->unk1E8, s->unk1EC, s->unk1F0, 0.0f, s->unk1F4, s->unk1F8, s->unk1FC, 0.0f, 35.0f, -1, -1);
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, obj058Actor30Delay);
     }

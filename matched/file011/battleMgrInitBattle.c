@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern void gobjSetMidProc(void *obj, void *fn);
 extern s32 demoGetMode(void);
@@ -50,7 +50,7 @@ typedef struct battleMgrInitBattle_StructO { u8 pad0[0x90],unk90,pad91[0xAE-0x91
 extern s32 battleModeCountCreatures(s32);
 extern u16 D_8017DDA4[];
 extern battleMgrInitBattle_StructL D_80240730;
-#define gg ((battleMgrInitBattle_StructG *)D_801BBBF0)
+#define gg ((battleMgrInitBattle_StructG *)gGameWork)
 void battleMgrInitBattle(battleMgrInitBattle_StructO *arg0, s32 arg1) {
     u8 i;
     s32 v;

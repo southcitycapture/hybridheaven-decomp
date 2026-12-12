@@ -15,7 +15,7 @@ typedef struct obj018PlayerAct2_StructBBBF0 {
     u8 pad3[0xF10 - 0xF0E];
     s32 unkF10;
 } obj018PlayerAct2_StructBBBF0;
-extern struct obj018PlayerAct2_StructBBBF0 D_801BBBF0;
+extern struct obj018PlayerAct2_StructBBBF0 gGameWork;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 void obj018PlayerAct2(u8 *arg0, s32 arg1);
 
@@ -33,12 +33,12 @@ void obj018PlayerAct4(struct obj018PlayerAct4_Struct *arg0, s32 arg1) {
     if (temp != 0) {
         return;
     } else {
-        D_801BBBF0.unk194 = 1;
-        D_801BBBF0.unk192 = 4;
-        D_801BBBF0.unkF10 = 0x03480010;
-        D_801BBBF0.unkF0C = 0;
-        D_801BBBF0.unkF00 = 0x1000;
-        D_801BBBF0.unkF08 = 4.0f;
+        gGameWork.unk194 = 1;
+        gGameWork.unk192 = 4;
+        gGameWork.unkF10 = 0x03480010;
+        gGameWork.unkF0C = 0;
+        gGameWork.unkF00 = 0x1000;
+        gGameWork.unkF08 = 4.0f;
         arg0->unk94 = 0x14;
         gobjSetMidProc(arg0, obj018PlayerAct2);
         return;

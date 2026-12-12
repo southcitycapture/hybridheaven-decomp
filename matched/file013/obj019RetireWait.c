@@ -7,7 +7,7 @@ struct obj019RetireWait_Self {
     f32 unk90;
 };
 
-extern s32 func_80126E88();
+extern s32 fileRelease();
 
 void obj019RetireWait(struct obj019RetireWait_Self *arg0, s32 arg1)
 {
@@ -22,7 +22,7 @@ void obj019RetireWait(struct obj019RetireWait_Self *arg0, s32 arg1)
   arg0->unk90 = arg0->unk90 - 1.0f;
   if (var_v0 == 0)
   {
-    func_80126E88(((*((u16 *) (*((void **) gKindTable[arg0->unk36])))) & 0x0FFFFFFF) & 0xFFFF, arg0);
+    fileRelease(((*((u16 *) (*((void **) gKindTable[arg0->unk36])))) & 0x0FFFFFFF) & 0xFFFF, arg0);
     gobjDestroy(arg0);
   }
 }

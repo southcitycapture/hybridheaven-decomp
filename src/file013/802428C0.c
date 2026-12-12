@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 func_80010550(s32, void *);
-extern s32 func_80126CC0(s32 arg0, void *arg1);
-extern s32 func_8012CE9C();
-extern s32 func_80133A24(s32 arg0);
+extern s32 motionPlay(s32, void *);
+extern s32 objStructStart(s32 arg0, void *arg1);
+extern s32 objMotionStep();
+extern s32 evtFlagTest(s32 arg0);
 extern void gobjDestroy(s32 arg0);
 extern void gobjSetMidProc();
-extern void func_80020744(s32);
-extern void func_80127014();
-extern void func_80133980(s32);
+extern void sndPlay2(s32);
+extern void objCommonHumanDestruct();
+extern void evtFlagSet(s32);
 extern void obj033Main();
 extern void obj033ModelReady();
 extern void obj033WaitFlag8();
@@ -23,15 +23,15 @@ void obj033Init(s32 arg0, s32 arg1) {
 }
 
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 
 void obj033Main(s32 arg0, s32 arg1) {
-    if (func_80133A24(8) != 0) {
+    if (evtFlagTest(8) != 0) {
         gobjDestroy(arg0);
         return;
     }
-    if (func_80126CC0(arg0, func_80127014) != 0) {
-        func_8013B570(arg0, 0x51, 2, 3, obj033ModelReady);
+    if (objStructStart(arg0, objCommonHumanDestruct) != 0) {
+        modelCreate(arg0, 0x51, 2, 3, obj033ModelReady);
     }
 }
 
@@ -80,9 +80,9 @@ void obj033WaitFlag8(obj033ModelReady_Struct0 *arg0, s32 arg1) {
     obj033ModelReady_Struct5C *sp24;
 
     sp24 = arg0->unk5C;
-    if (func_8012CE9C(arg1, sp24, *(Vec3f *)&D_80245DD4, 0xA) == 0) {
-        func_80010550(arg1, sp24);
-        if (func_80133A24(8) != 0) {
+    if (objMotionStep(arg1, sp24, *(Vec3f *)&D_80245DD4, 0xA) == 0) {
+        motionPlay(arg1, sp24);
+        if (evtFlagTest(8) != 0) {
             sp24->unk78 = 1;
             gobjSetMidProc((s32)arg0, obj033Enter);
         }
@@ -104,8 +104,8 @@ void obj033Enter(obj033ModelReady_Struct0 *arg0, s32 arg1) {
     if (temp_fv0 < 0.0f) {
         temp_v0->unk4 = temp_fv0 + 800.0f;
     }
-    if (func_8012CE9C(arg1, sp24, D_80245DE0, 10) == 0 &&
-        func_80010550(arg1, sp24) != 0) {
+    if (objMotionStep(arg1, sp24, D_80245DE0, 10) == 0 &&
+        motionPlay(arg1, sp24) != 0) {
         sp24->unk78 = 1;
         gobjSetMidProc((s32)arg0, obj033WaitFlags9And10);
     }
@@ -129,10 +129,10 @@ void obj033WaitFlags9And10(obj033WaitFlags9And10_Struct0 *arg0, s32 arg1) {
     obj033WaitFlags9And10_Struct5C *sp24;
 
     sp24 = arg0->unk5C;
-    func_80010550(arg1, sp24);
-    if ((func_80133A24(9) != 0) &&
-        (func_8012CE9C(arg1, sp24, (&D_80245DE0)[1], 10) == 0) &&
-        (func_80133A24(10) != 0)) {
+    motionPlay(arg1, sp24);
+    if ((evtFlagTest(9) != 0) &&
+        (objMotionStep(arg1, sp24, (&D_80245DE0)[1], 10) == 0) &&
+        (evtFlagTest(10) != 0)) {
         sp24->unk78 = 1;
         arg0->unk94 = 0x80;
         gobjSetMidProc((s32)arg0, (void (*)(void))obj033Countdown);
@@ -163,25 +163,25 @@ void obj033Countdown(obj033Countdown_StructObj *arg0, s32 arg1) {
     s16 temp_v1;
 
     sp24 = arg0->unk5C;
-    if (func_8012CE9C(arg1, sp24, D_80245DF8, 10) == 0) {
-        func_80010550(arg1, sp24);
+    if (objMotionStep(arg1, sp24, D_80245DF8, 10) == 0) {
+        motionPlay(arg1, sp24);
         temp_v1 = arg0->unk94;
         arg0->unk94 = temp_v1 - 1;
         if (temp_v1 == 0) {
-            func_80133980(11);
+            evtFlagSet(11);
             sp24->unk78 = 1;
-            func_80020744(0x338);
+            sndPlay2(0x338);
             gobjSetMidProc((s32)arg0, obj033StartBattle);
         }
     }
 }
 
-#define D_801BBBF0 D_801BBBF0__obj033StartBattle
+#define gGameWork gGameWork__obj033StartBattle
 #define D_80245E04 D_80245E04__obj033StartBattle
-#define func_801268CC func_801268CC__obj033StartBattle
-#define func_801270C0 func_801270C0__obj033StartBattle
-#define func_8012CE9C func_8012CE9C__obj033StartBattle
-extern s32 func_8012CE9C(s32, void *, Vec3f, s32);
+#define roomQueueStateMask roomQueueStateMask__obj033StartBattle
+#define battleStartFromField battleStartFromField__obj033StartBattle
+#define objMotionStep objMotionStep__obj033StartBattle
+extern s32 objMotionStep(s32, void *, Vec3f, s32);
 
 
 typedef struct obj033StartBattle_Struct0 {
@@ -193,28 +193,28 @@ typedef struct obj033StartBattle_StructGlobal {
     u8 pad[0x12];
     s16 unk12, unk14;
 } obj033StartBattle_StructGlobal;
-extern s32 func_801268CC(u16);
-extern s32 func_801270C0(void *);
-extern obj033StartBattle_StructGlobal D_801BBBF0;
+extern s32 roomQueueStateMask(u16);
+extern s32 battleStartFromField(void *);
+extern obj033StartBattle_StructGlobal gGameWork;
 extern Vec3f D_80245E04;
 
 void obj033StartBattle(obj033StartBattle_Struct0 *arg0, s32 arg1) {
     void *temp_a1;
 
     temp_a1 = arg0->unk5C;
-    if ((func_8012CE9C(arg1, temp_a1, D_80245E04, 10) == 0) &&
-        (func_80010550(arg1, temp_a1) != 0) &&
-        (func_801270C0(arg0) != 0)) {
-        D_801BBBF0.unk12 = 0;
-        D_801BBBF0.unk14 = 0;
-        func_801268CC(0);
+    if ((objMotionStep(arg1, temp_a1, D_80245E04, 10) == 0) &&
+        (motionPlay(arg1, temp_a1) != 0) &&
+        (battleStartFromField(arg0) != 0)) {
+        gGameWork.unk12 = 0;
+        gGameWork.unk14 = 0;
+        roomQueueStateMask(0);
     }
 }
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_80245E04
-#undef func_801268CC
-#undef func_801270C0
-#undef func_8012CE9C
+#undef roomQueueStateMask
+#undef battleStartFromField
+#undef objMotionStep
 
 void func_80242CF0(void) {
 }

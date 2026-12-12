@@ -13,7 +13,7 @@ struct cpuRedEyeChooseDefense_StructB {
     u8 unk333;
 };
 
-extern void func_8022A834();
+extern void battleCpuPickEvadeDir();
 
 void cpuRedEyeChooseDefense(struct cpuRedEyeChooseDefense_StructA *arg0, struct cpuRedEyeChooseDefense_StructB *arg1)
 {
@@ -43,7 +43,7 @@ void cpuRedEyeChooseDefense(struct cpuRedEyeChooseDefense_StructA *arg0, struct 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;
   case1:
-  func_8022A834();
+  battleCpuPickEvadeDir();
 
   arg1->unk333 = (u8) (arg1->unk333 + 1);
   return;

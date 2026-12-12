@@ -12,9 +12,9 @@ struct fadeReset_Struct {
 };
 
 void fadeReset(void) {
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk160 = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk15D = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk156 = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk154 = 0;
-    ((struct fadeReset_Struct *)&D_801BBBF0)->unk158 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk160 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk15D = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk156 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk154 = 0;
+    ((struct fadeReset_Struct *)&gGameWork)->unk158 = 0;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void gobjSetMidProc(s32, void *);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 typedef struct obj071Model9GrowY_Struct {
     u8 pad0[0x92];
     u16 unk92;
@@ -49,6 +49,6 @@ void obj071Model9GrowY(obj071Model9GrowY_Struct *arg0, obj071Model9GrowY_Struct2
         return;
     }
     arg0->unk92 = 0x14;
-    func_80020744(0x234);
+    sndPlay2(0x234);
     gobjSetMidProc((s32) arg0, &obj071Model9GrowXZ);
 }

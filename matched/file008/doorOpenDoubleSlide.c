@@ -11,29 +11,29 @@ typedef struct obj013Init_Struct_Table {
     u16 unk10;
     u8 pad12[2];
 } obj013Init_Struct_Table;
-extern obj013Init_Struct_Table D_8018294C[];
+extern obj013Init_Struct_Table gDoorKindTable[];
 typedef struct doorOpenSlide_Struct_Table {
     u8 pad[6];
     u16 limit;
     f32 speed;
     u8 padC[8];
 } doorOpenSlide_Struct_Table;
-#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)gDoorKindTable + (i) * 20))
 typedef struct doorOpenSlide_Struct_Speed {
     f32 speed;
     u8 pad[16];
 } doorOpenSlide_Struct_Speed;
 extern doorOpenSlide_Struct_Speed D_80182954[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct doorOpenSlide_Struct_G {
     u8 pad0[0x198];
     f32 unk198;
     u8 pad19C[4];
     f32 unk1A0;
 } doorOpenSlide_Struct_G;
-#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+#define GD ((doorOpenSlide_Struct_G *)gGameWork)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
@@ -170,10 +170,10 @@ s32 doorOpenDoubleSlide(doorOpenSlide_Struct *arg0, obj013Init_Struct_Sub **arg1
     return 1;
 state1:
     {
-        arg1[0]->unk30->unk4 += (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg1[0]->unk30->unkC -= (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg1[1]->unk30->unk4 -= (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg1[1]->unk30->unkC += (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
+        arg1[0]->unk30->unk4 += (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg1[0]->unk30->unkC -= (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg1[1]->unk30->unk4 -= (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg1[1]->unk30->unkC += (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
         table = &DTI(arg0->unk90);
         progress = arg0->unk94 + (f64)table->speed;
         arg0->unk94 = progress;
@@ -209,10 +209,10 @@ state2:
     goto end;
 state3:
     {
-        arg1[0]->unk30->unk4 -= (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg1[0]->unk30->unkC += (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg1[1]->unk30->unk4 += (f64)func_8001EB64(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
-        arg1[1]->unk30->unkC -= (f64)func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
+        arg1[0]->unk30->unk4 -= (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg1[0]->unk30->unkC += (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg1[1]->unk30->unk4 += (f64)mathCosTbl13(arg0->unk24->unk30->unk12) * (f64)D_80182954[arg0->unk90].speed;
+        arg1[1]->unk30->unkC -= (f64)mathSinTbl13(arg0->unk24->unk30->unk12) * (f64)DTI(arg0->unk90).speed;
         table = &DTI(arg0->unk90);
         progress = arg0->unk94 + (f64)table->speed;
         arg0->unk94 = progress;

@@ -23,8 +23,8 @@ void efKind12Init(efKind12Init_StructB *arg0, efKind12Init_StructA **arg1) {
             ang = randInt(0x2000);
             s0 = (efKind12Init_StructC *)arg1[i]->unk30;
             s0->unk8 += (f64)(f32)randInt(0xB4) / 10.0;
-            s0->unk4 += spd * func_8001EB64(ang);
-            s0->unkC += spd * func_8001EAD0(ang);
+            s0->unk4 += spd * mathCosTbl13(ang);
+            s0->unkC += spd * mathSinTbl13(ang);
             i = (i + 1) & 0xFF;
         } while (i < arg0->unk94);
     }

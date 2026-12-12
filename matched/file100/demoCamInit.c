@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern s32 D_8038D8EC;
 extern s32 D_8038D8F0;
 extern s32 D_8038DB48;
@@ -40,8 +40,8 @@ void demoCamInit(void) {
         (&D_8038E070)[i * 16 + 2] = 0;
         (&D_8038E070)[i * 16 + 3] = 0;
     }
-    *(f32 *)(D_801BBBF0 + 0x29C) = 10.0f;
-    *(f32 *)(D_801BBBF0 + 0x2A0) = 2000.0f;
+    *(f32 *)(gGameWork + 0x29C) = 10.0f;
+    *(f32 *)(gGameWork + 0x2A0) = 2000.0f;
     demoCamSetFov(33.3f);
     D_8038D8EC = 1;
 }

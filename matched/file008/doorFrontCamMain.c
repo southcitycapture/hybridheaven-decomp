@@ -1,12 +1,12 @@
 #ifndef GG
-float func_8001EAD0(short);
-float func_8001EB64(short);
+float mathSinTbl13(short);
+float mathCosTbl13(short);
 #endif
 #include "context.h"
 
 extern const u8 D_801904E8[];
 extern void gobjDestroy(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct doorFrontCamMain_Struct {
     u8 pad0[0x1E8];
@@ -27,7 +27,7 @@ typedef struct doorFrontCamMain_Struct {
     f32 unk348;
 } doorFrontCamMain_Struct;
 
-#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)gGameWork)
 
 void doorFrontCamMain(s32 arg0, s32 arg1) {
     f32 x;
@@ -48,7 +48,7 @@ void doorFrontCamMain(s32 arg0, s32 arg1) {
     S->unk1F8 = S->unk1F8 + (S->unk344 - S->unk1F8) * 0.5;
     c = S->unk1FC;
     S->unk1FC = c + (S->unk348 - c) * 0.5;
-    func_8011AAF4(D_801904E8, 0x88B, arg0, 0, 1, 0.0f, S->unk1E8, S->unk1EC, S->unk1F0, 0.0f, S->unk1F4, S->unk1F8, S->unk1FC, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_801904E8, 0x88B, arg0, 0, 1, 0.0f, S->unk1E8, S->unk1EC, S->unk1F0, 0.0f, S->unk1F4, S->unk1F8, S->unk1FC, 0.0f, 35.0f, -1, -1);
     x = S->unk1E8;
     if (x < S->unk334) {
         r = -(x - S->unk334);

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -11,14 +11,14 @@ struct obj054Kind06Step_StructPlayer {
     struct obj054Kind06Step_StructInner *inner;
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt();
 extern u16 roomGetStartRoom();
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
@@ -52,10 +52,10 @@ typedef struct {
     u8 unkB0;
 } obj054Kind24Step_Struct;
 extern void obj054DropItem(obj054Kind24Step_Struct *);
-extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FD260(s32, void *);
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054Spawn(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void obj054AdoptChild(s32, void *);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern s32 playerShotRemove(s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -111,8 +111,8 @@ struct obj054Kind00Step_Global {
     f32 unk364;
 };
 extern void sndPlay(s32);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80126944(void);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 battleIsActive(void);
 extern s32 mathAngleWithin(s16, s16, s32);
 extern u16 D_801BCAE0;
 
@@ -131,14 +131,14 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
     case 0:
         return 1;
     case 2:
-        arg0->unk40 += func_8001EAD0(arg0->unkA2) * 0.03;
-        arg0->unk48 += func_8001EB64(arg0->unkA2) * 0.03;
+        arg0->unk40 += mathSinTbl13(arg0->unkA2) * 0.03;
+        arg0->unk48 += mathCosTbl13(arg0->unkA2) * 0.03;
         if (arg0->unkAC & 1) {
             t = 0;
         } else {
-            ang = func_8001EF38(arg0->unk40, arg0->unk48);
-            t = func_8010843C(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0(ang) * 20.0f + arg0->unk94, arg0->unk98,
-                              func_8001EB64(ang) * 20.0f + arg0->unk9C);
+            ang = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
+            t = colLineTest(arg0->unk94, arg0->unk98, arg0->unk9C, mathSinTbl13(ang) * 20.0f + arg0->unk94, arg0->unk98,
+                              mathCosTbl13(ang) * 20.0f + arg0->unk9C);
         }
         b = arg0->unk3C == 0;
         a = arg0->unk3C;
@@ -186,20 +186,20 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
             arg1[2]->unk30->unk18 = 0.01f;
             arg1[2]->unk30->unk1C = 0.01f;
             arg1[2]->unk30->unk4B = 0;
-            if (func_80150584() == 0) {
-                t = func_801FD168(func_8001EAD0(arg0->unkA2) * 6.0 + arg0->unk94, arg1[2]->unk30->unk8 - 1.8,
-                                  func_8001EB64(arg0->unkA2) * 6.0 + arg0->unk9C,
-                                  func_8001EAD0(arg0->unkA2) * 4.5, -func_8001EAD0(arg0->unkA0) * 4.5,
-                                  func_8001EB64(arg0->unkA2) * 4.5,
+            if (doorIsPassing() == 0) {
+                t = obj054Spawn(mathSinTbl13(arg0->unkA2) * 6.0 + arg0->unk94, arg1[2]->unk30->unk8 - 1.8,
+                                  mathCosTbl13(arg0->unkA2) * 6.0 + arg0->unk9C,
+                                  mathSinTbl13(arg0->unkA2) * 4.5, -mathSinTbl13(arg0->unkA0) * 4.5,
+                                  mathCosTbl13(arg0->unkA2) * 4.5,
                                   arg0->unkA0, arg0->unkA2, arg0->unkA4, 2, 0, 0);
                 if (t != 0) {
-                    func_801FD260(t, arg0);
+                    obj054AdoptChild(t, arg0);
                 }
-                t = func_801FD168(func_8001EAD0(arg0->unkA2) * 2 + arg0->unk94, arg1[2]->unk30->unk8,
-                                  func_8001EB64(arg0->unkA2) * 2 + arg0->unk9C, 0.0f, 0.0f, 0.0f,
+                t = obj054Spawn(mathSinTbl13(arg0->unkA2) * 2 + arg0->unk94, arg1[2]->unk30->unk8,
+                                  mathCosTbl13(arg0->unkA2) * 2 + arg0->unk9C, 0.0f, 0.0f, 0.0f,
                                   arg0->unkA0, arg0->unkA2, arg0->unkA4, 4, 0, 0);
                 if (t != 0) {
-                    func_801FD260(t, arg0);
+                    obj054AdoptChild(t, arg0);
                 }
                 sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3CD);
             }
@@ -281,38 +281,38 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
     } else if (arg0->unk48 > 0.3) {
         arg0->unk48 = 0.3f;
     }
-    if ((arg0->unkAC & 1) || func_80126944() != 0) {
+    if ((arg0->unkAC & 1) || battleIsActive() != 0) {
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
     }
     if (func_801C3D20(arg0->unk94, arg0->unk9C, 4.0f) != 0) {
         if (arg0->unk98 - 18.0 <= D_801BBCD0->inner->y && D_801BBCD0->inner->y <= arg0->unk98 - 2.0) {
-            ang = (s16)(func_8001EF38(arg0->unk94 - D_801BBCD0->inner->x, arg0->unk9C - D_801BBCD0->inner->z) + 0x2D) & 0x1FFF;
-            dx = func_8001EAD0(ang);
+            ang = (s16)(mathAtan2Tbl13(arg0->unk94 - D_801BBCD0->inner->x, arg0->unk9C - D_801BBCD0->inner->z) + 0x2D) & 0x1FFF;
+            dx = mathSinTbl13(ang);
             arg0->unk40 = D_801BBCD0->inner->x + dx * 4.0 - arg0->unk94;
-            dx = func_8001EB64(ang);
+            dx = mathCosTbl13(ang);
             arg0->unk48 = D_801BBCD0->inner->z + dx * 4.0 - arg0->unk9C;
         }
     }
     if (0.0f != arg0->unk40 || 0.0f != arg0->unk44) {
-        ang = func_8001EF38(arg0->unk40, arg0->unk48);
+        ang = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
         d = func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40);
         if (d < 4.0) {
             d = 4.0f;
         }
-        if (func_8010843C(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0(ang) * d + arg0->unk94, arg0->unk98,
-                          func_8001EB64(ang) * d + arg0->unk9C) != 0) {
-            ang = func_8001EF38(((struct obj054Kind00Step_Global *)D_801BBBF0)->unk35C,
-                                ((struct obj054Kind00Step_Global *)D_801BBBF0)->unk364);
-            arg0->unk40 = (f64)func_8001EAD0(ang);
-            arg0->unk48 = (f64)func_8001EB64(ang);
+        if (colLineTest(arg0->unk94, arg0->unk98, arg0->unk9C, mathSinTbl13(ang) * d + arg0->unk94, arg0->unk98,
+                          mathCosTbl13(ang) * d + arg0->unk9C) != 0) {
+            ang = mathAtan2Tbl13(((struct obj054Kind00Step_Global *)gGameWork)->unk35C,
+                                ((struct obj054Kind00Step_Global *)gGameWork)->unk364);
+            arg0->unk40 = (f64)mathSinTbl13(ang);
+            arg0->unk48 = (f64)mathCosTbl13(ang);
         }
     }
     dx = D_801BBCD0->inner->x - arg0->unk94;
     dz = D_801BBCD0->inner->z - arg0->unk9C;
     dist = func_8002FC20(dx * dx + dz * dz);
     if (!(arg0->unkAC & 0x40) && !(D_801BCAE0 & 0x1000) && (arg0->unk90 == 2 || arg0->unk90 == 4)) {
-        ang = func_8001EF38(dx, dz);
+        ang = mathAtan2Tbl13(dx, dz);
         if (D_801BCAE0 & 0x100) {
             dx = 15.0f;
         } else {
@@ -331,15 +331,15 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
         D_801BBCD0->inner->y <= arg0->unk98) {
         arg0->unkAC &= 0xFFDF;
         arg1[3]->unk22 = 0;
-        t = func_801FD168(arg1[3]->unk30->unk4, arg1[3]->unk30->unk8, arg1[3]->unk30->unkC, 0.0f, 0.0f, 0.0f, 0, 0, 0,
+        t = obj054Spawn(arg1[3]->unk30->unk4, arg1[3]->unk30->unk8, arg1[3]->unk30->unkC, 0.0f, 0.0f, 0.0f, 0, 0, 0,
                           0x21, 0, roomGetStartRoom() / 10 * 20 + 20);
         if (t != 0) {
-            func_801FD260(t, arg0);
+            obj054AdoptChild(t, arg0);
         }
-        func_80129FB8(arg1[3]->unk30->unk4, arg1[3]->unk30->unk8, arg1[3]->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0,
+        fxSpawnParticle(arg1[3]->unk30->unk4, arg1[3]->unk30->unk8, arg1[3]->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0,
                       0xC8, 0xC8, 0xC8, 0x8C, -6, 0.03f, 1, 0);
     }
-    hit = func_801FD68C((obj054Kind24Step_Struct *)arg0);
+    hit = obj054CheckShotHit((obj054Kind24Step_Struct *)arg0);
     if (hit != 0) {
         if (arg0->unk90 != 7 && arg0->unk90 != 0) {
             arg0->unkB0--;
@@ -355,32 +355,32 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
                 arg1[2]->unk22 = 0;
                 fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
             }
-            func_801FDB3C(hit);
+            playerShotRemove(hit);
         }
     }
     if (arg0->unk90 != 9) {
         arg0->unkA6 = (s16)(arg0->unkA6 + 0xB6) & 0x1FFF;
     }
     arg1[0]->unk30->unk4 = arg0->unk94;
-    arg1[0]->unk30->unk8 = func_8001EAD0(arg0->unkA6) + arg0->unk98;
+    arg1[0]->unk30->unk8 = mathSinTbl13(arg0->unkA6) + arg0->unk98;
     arg1[0]->unk30->unkC = arg0->unk9C;
     arg1[0]->unk30->unk12 = arg0->unkA2;
     arg1[1]->unk30->unk4 = arg0->unk94;
     arg1[1]->unk30->unk8 = arg1[0]->unk30->unk8;
     arg1[1]->unk30->unkC = arg0->unk9C;
     arg1[1]->unk30->unk12 = (s16)(arg1[1]->unk30->unk12 + 0x5B) & 0x1FFF;
-    arg1[2]->unk30->unk4 = func_8001EAD0(arg0->unkA2) * 2 + arg0->unk94;
+    arg1[2]->unk30->unk4 = mathSinTbl13(arg0->unkA2) * 2 + arg0->unk94;
     arg1[2]->unk30->unk8 = arg1[0]->unk30->unk8;
-    arg1[2]->unk30->unkC = func_8001EB64(arg0->unkA2) * 2 + arg0->unk9C;
+    arg1[2]->unk30->unkC = mathCosTbl13(arg0->unkA2) * 2 + arg0->unk9C;
     arg1[2]->unk30->unk10 = arg0->unkA0;
     arg1[2]->unk30->unk12 = arg0->unkA2;
     if (arg0->unk90 == 0xA) {
-        arg1[1]->unk30->unk10 = (s16)(arg1[1]->unk30->unk10 + func_8001EAD0(arg0->unk3C * 4) * 682.0f) & 0x1FFF;
-        arg1[1]->unk30->unk12 = (s16)(arg1[1]->unk30->unk12 + func_8001EAD0(arg0->unk3C * 2) * 682.0f) & 0x1FFF;
-        arg1[1]->unk30->unk14 = (s16)(arg1[1]->unk30->unk14 + func_8001EAD0(arg0->unk3C * 8) * 682.0f) & 0x1FFF;
-        arg1[0]->unk30->unk10 = (s16)(arg1[0]->unk30->unk10 + func_8001EAD0(arg0->unk3C * 4) * 682.0f) & 0x1FFF;
-        arg1[0]->unk30->unk12 = (s16)(arg1[0]->unk30->unk12 + func_8001EAD0(arg0->unk3C * 2) * 682.0f) & 0x1FFF;
-        arg1[0]->unk30->unk14 = (s16)(arg1[0]->unk30->unk14 + func_8001EAD0(arg0->unk3C * 8) * 682.0f) & 0x1FFF;
+        arg1[1]->unk30->unk10 = (s16)(arg1[1]->unk30->unk10 + mathSinTbl13(arg0->unk3C * 4) * 682.0f) & 0x1FFF;
+        arg1[1]->unk30->unk12 = (s16)(arg1[1]->unk30->unk12 + mathSinTbl13(arg0->unk3C * 2) * 682.0f) & 0x1FFF;
+        arg1[1]->unk30->unk14 = (s16)(arg1[1]->unk30->unk14 + mathSinTbl13(arg0->unk3C * 8) * 682.0f) & 0x1FFF;
+        arg1[0]->unk30->unk10 = (s16)(arg1[0]->unk30->unk10 + mathSinTbl13(arg0->unk3C * 4) * 682.0f) & 0x1FFF;
+        arg1[0]->unk30->unk12 = (s16)(arg1[0]->unk30->unk12 + mathSinTbl13(arg0->unk3C * 2) * 682.0f) & 0x1FFF;
+        arg1[0]->unk30->unk14 = (s16)(arg1[0]->unk30->unk14 + mathSinTbl13(arg0->unk3C * 8) * 682.0f) & 0x1FFF;
     }
     if (arg0->unkAC & 0x20) {
         arg1[3]->unk30->unk4 = arg0->unk94;

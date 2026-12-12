@@ -32,14 +32,14 @@ struct padWalkerMove_StructH {
     s16 unk1CC;
     u16 unk1CE;
 };
-extern s16 func_8001EF38(f32, f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern struct debugObjMoveByPad_G D_800892B0;
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colPointTestMoving(f32, f32, f32);
 
-#define G ((struct padWalkerMove_StructG *)D_801BBBF0)
+#define G ((struct padWalkerMove_StructG *)gGameWork)
 #define H ((struct padWalkerMove_StructH *)&D_800892B0)
 
 void padWalkerMove(s32 arg0, s32 arg1) {
@@ -57,7 +57,7 @@ void padWalkerMove(s32 arg0, s32 arg1) {
     fv1 = G->unkE0->unk2C->unkC;
     sp3C = G->unkE0->unk2C->unk4;
     G->unkE0->unk2C->unk8 = fa1 - 2.0f;
-    if (func_8010843C(sp3C, fa1, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
+    if (colLineTest(sp3C, fa1, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
         G->unkE0->unk2C->unk4 = G->unk374;
         G->unkE0->unk2C->unk8 = G->unk378;
         G->unkE0->unk2C->unkC = G->unk37C;
@@ -68,14 +68,14 @@ void padWalkerMove(s32 arg0, s32 arg1) {
     G->unk230 = 0;
     if (H->unk1CE & 0xF00) {
         G->unk230 = 1;
-        arg0 = (s16)(func_8001EF38((f32)H->unk1CC, (f32)-H->unk1CA) - 0x800);
+        arg0 = (s16)(mathAtan2Tbl13((f32)H->unk1CC, (f32)-H->unk1CA) - 0x800);
         arg1 = G->unk232;
         arg1 = (arg0 + arg1) & 0x1FFF;
         G->unkE0->unk2C->unk12 = (u16)(0x800 - arg1) & 0x1FFF;
-        G->unkE0->unk2C->unk4 += func_8001EB64(arg1) * (f32)2.0;
-        G->unkE0->unk2C->unkC += func_8001EAD0(arg1) * (f32)2.0;
+        G->unkE0->unk2C->unk4 += mathCosTbl13(arg1) * (f32)2.0;
+        G->unkE0->unk2C->unkC += mathSinTbl13(arg1) * (f32)2.0;
     }
-    if (func_8010843C(sp3C, sp38, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
+    if (colLineTest(sp3C, sp38, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
         G->unkE0->unk2C->unk4 = G->unk374;
         G->unkE0->unk2C->unk8 = G->unk378;
         G->unkE0->unk2C->unkC = G->unk37C;

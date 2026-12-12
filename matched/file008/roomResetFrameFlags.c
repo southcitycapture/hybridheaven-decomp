@@ -10,13 +10,13 @@ typedef struct roomResetFrameFlags_Struct {
     u32 unk188;
 } roomResetFrameFlags_Struct;
 
-extern struct roomResetFrameFlags_Struct D_801BBBF0;
+extern struct roomResetFrameFlags_Struct gGameWork;
 
 void roomResetFrameFlags(void) {
-    D_801BBBF0.unk181 = 0;
-    D_801BBBF0.unk182 = 0;
-    D_801BBBF0.unk184 = 0;
-    D_801BBBF0.unk186 = 0;
-    D_801BBBF0.unk187 = 0;
-    D_801BBBF0.unk188 = 0;
+    gGameWork.unk181 = 0;
+    gGameWork.unk182 = 0;
+    gGameWork.unk184 = 0;
+    gGameWork.unk186 = 0;
+    gGameWork.unk187 = 0;
+    gGameWork.unk188 = 0;
 }

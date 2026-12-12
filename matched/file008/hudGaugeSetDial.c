@@ -23,7 +23,7 @@ typedef struct {
 } hudGaugeSetDial_Struct;
 
 extern f32 D_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathCosTbl13(s16);
 extern hudGaugeSetDial_Struct gHudGaugeDialVtx0[];
 extern hudGaugeSetDial_Struct gHudGaugeDialVtx1[];
 extern hudGaugeSetDial_Struct4 D_80181A94;
@@ -58,7 +58,7 @@ void hudGaugeSetDial(s16 ang, s8 arg1) {
             if (ang < 0) {
                 ang = -1;
             }
-            s = D_8001EAD0(ang), c = func_8001EB64(ang);
+            s = D_8001EAD0(ang), c = mathCosTbl13(ang);
             switch (i) {
             case 0:
                 r = s / c;

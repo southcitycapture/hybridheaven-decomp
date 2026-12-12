@@ -10,8 +10,8 @@ extern void D_8024CCC4();
 extern s32 D_8012C6B4(s32);
 extern void gobjSetMidProc(s32, void (*)());
 extern void sndPlay(s32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 extern void obj074Effects2();
 
@@ -41,9 +41,9 @@ void obj074Effects(obj074Effects_Struct *arg0) {
         sp48 = (f32)(1.0 + ((f64)D_8012C6B4(0x64) / 100.0));
         t = (s32)sp4C;
         sp30 = (s16)t;
-        sp34 = func_8001EAD0((s16)t);
+        sp34 = mathSinTbl13((s16)t);
         sp38 = D_8012C6B4(0x64);
-        fxPoolSpawn((f32)((f64)(sp34 * sp48) + -128.0), (f32)(((f64)(f32)sp38 / 10.0) + 10.0f), (f32)((f64)(func_8001EB64(*(s16 *)((u8 *)&sp30 + 2)) * sp48) + 150.0), 0.0f, 0.0f, 0.0f, 9);
+        fxPoolSpawn((f32)((f64)(sp34 * sp48) + -128.0), (f32)(((f64)(f32)sp38 / 10.0) + 10.0f), (f32)((f64)(mathCosTbl13(*(s16 *)((u8 *)&sp30 + 2)) * sp48) + 150.0), 0.0f, 0.0f, 0.0f, 9);
     }
     if (s >= 0x28) {
         arg0->unk3C = 0;

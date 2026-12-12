@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern s32 func_801C2F0C(u16, void *);
 
 typedef struct obj049Actor30Message1_Struct {
@@ -17,7 +17,7 @@ typedef struct obj049Actor30Message1_Locals {
     u8 pad36[0x10];
 } obj049Actor30Message1_Locals;
 
-extern s32 func_80010550(s32, s32);
+extern s32 motionPlay(s32, s32);
 void func_801C3C60(void *, f32);
 extern obj060Actor30Message1_Struct D_8025307C;
 extern u8 D_802530C4[];
@@ -28,14 +28,14 @@ void obj049Actor30Message1(obj049Actor30Message1_Struct *arg0, s32 arg1) {
     s32 temp;
 
     temp = arg0->unk5C;
-    if (func_80010550(arg1, temp) != 0) {
+    if (motionPlay(arg1, temp) != 0) {
         sp.unk28 = 0x1000;
         sp.unk2C = 0x01680041;
         sp.unk34 = 0xF;
         sp.unk30 = 1.0f;
         func_801C2F0C(3, &sp.unk28);
-        func_800179B0(D_802530C4);
-        func_8013A1B4(arg1, D_8025307C, 0xFFFFFF);
+        msgStart(D_802530C4);
+        humanoidSetNodesMotion(arg1, D_8025307C, 0xFFFFFF);
         arg0->unk9C = 0;
         gobjSetMidProc(arg0, obj049Actor30Message2);
         return;

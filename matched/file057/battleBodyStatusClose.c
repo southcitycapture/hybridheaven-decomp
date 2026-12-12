@@ -28,25 +28,25 @@ void battleBodyStatusClose(struct battleBodyStatusClose_StructA *arg0, s32 arg1)
     temp_v1 = arg0->unk94;
     i = 0;
     if (arg0->unkB0 < 0) {
-        if ((D_801BBBF0[0x1031] >= 0xA && D_801BBBF0[0x1031] != 0xF) ||
-            (temp_v1 == D_801BBBF0 + 0x7E8 && ((*(u32 *)(temp_v1 + 0x30) << 1) >> 30) == 3)) {
-            v = (temp_v1 == D_801BBBF0 + 0x44C) ? 1 : 2;
+        if ((gGameWork[0x1031] >= 0xA && gGameWork[0x1031] != 0xF) ||
+            (temp_v1 == gGameWork + 0x7E8 && ((*(u32 *)(temp_v1 + 0x30) << 1) >> 30) == 3)) {
+            v = (temp_v1 == gGameWork + 0x44C) ? 1 : 2;
             arg0->unkC[0x9B] ^= v;
-            gobjDestroy(arg0, D_801BBBF0);
+            gobjDestroy(arg0, gGameWork);
             return;
         }
-        dobjDestroy(((s32 *)&D_8008DA88)[5]);
-        dobjDestroy(((s32 *)&D_8008DA88)[4]);
-        dobjDestroy(((s32 *)&D_8008DA88)[3]);
-        dobjDestroy(((s32 *)&D_8008DA88)[2]);
-        dobjDestroy(((s32 *)&D_8008DA88)[1]);
-        dobjDestroy(((s32 *)&D_8008DA88)[0]);
-        v = (temp_v1 == D_801BBBF0 + 0x44C) ? 1 : 2;
+        dobjDestroy(((s32 *)&gProcDobjs)[5]);
+        dobjDestroy(((s32 *)&gProcDobjs)[4]);
+        dobjDestroy(((s32 *)&gProcDobjs)[3]);
+        dobjDestroy(((s32 *)&gProcDobjs)[2]);
+        dobjDestroy(((s32 *)&gProcDobjs)[1]);
+        dobjDestroy(((s32 *)&gProcDobjs)[0]);
+        v = (temp_v1 == gGameWork + 0x44C) ? 1 : 2;
         arg0->unkC[0x9B] ^= v;
         gobjSetMidProc(arg0, battleBodyStatusInit);
         return;
     }
-    tbl = (struct battleBodyStatusClose_StructB **)&D_8008DA88;
+    tbl = (struct battleBodyStatusClose_StructB **)&gProcDobjs;
     do {
         tbl[i]->unk30->unkB = (arg0->unkB0 * 0xFF) / 8;
         i++;

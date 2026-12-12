@@ -6,13 +6,13 @@ struct obj118WaitStage4_Struct {
     u16 unk90;
 };
 
-extern void func_80020744(s16 arg0);
+extern void sndPlay2(s16 arg0);
 extern void obj118Fall();
 
 void obj118WaitStage4(struct obj118WaitStage4_Struct *arg0, s32 arg1) {
     if ((u8) D_8025C6FB == 4) {
         arg0->unk90 = 4;
-        func_80020744(0x239);
+        sndPlay2(0x239);
         gobjSetMidProc(arg0, obj118Fall);
     }
 }

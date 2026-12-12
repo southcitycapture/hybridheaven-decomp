@@ -9,12 +9,12 @@ typedef struct func_80240DA4_SD { u8 pad[0x2C]; void *p2C; u8 pad30[4]; f32 f34,
 typedef struct func_80240DA4_SF { u8 pad[0xE8]; func_80240DA4_SG *pE8; u8 padEC[0x1118-0xEC]; func_80240DA4_SD *p1118; } func_80240DA4_SF;
 
 extern func_80240DA4_SD *gobjCreateChild();
-extern f32 func_8001EAD0();
-extern f32 func_8001EB64();
+extern f32 mathSinTbl13();
+extern f32 mathCosTbl13();
 extern s32 battleMotionCamCheckTrack();
 extern u8 D_80248DA8[];
 
-#define G ((func_80240DA4_SF *)D_801BBBF0)
+#define G ((func_80240DA4_SF *)gGameWork)
 
 void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
     func_80240DA4_SD *v;
@@ -29,8 +29,8 @@ void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
             G->p1118->f38 = t->f8;
             G->p1118->f3C = t->fC;
             G->p1118->s40 = t->s12;
-            G->p1118->f44 = func_8001EAD0(G->p1118->s40);
-            G->p1118->f48 = func_8001EB64(G->p1118->s40);
+            G->p1118->f44 = mathSinTbl13(G->p1118->s40);
+            G->p1118->f48 = mathCosTbl13(G->p1118->s40);
             G->p1118->b4C = 0;
             G->p1118->f50 = arg2;
             G->p1118->w54 = 0;

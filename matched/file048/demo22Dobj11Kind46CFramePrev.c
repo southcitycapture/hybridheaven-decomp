@@ -10,13 +10,13 @@ struct demo22Dobj11Kind46CFramePrev_Struct1 {
     struct demo22Dobj11Kind46CFramePrev_Struct2 *unk2C;
 };
 
-extern s32 func_8012CF8C(s32, s32, s32, s32);
+extern s32 kindGetSegAddr(s32, s32, s32, s32);
 extern s32 D_8038D8CC;
 extern s32 D_801E9F18;
 extern s32 D_801EA440[];
 
 void demo22Dobj11Kind46CFramePrev(void) {
-    func_8012CF8C(D_8038D8CC, ((struct demo22Dobj11Kind46CFramePrev_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40, 0x46C, D_801EA440[D_801E9F18]);
+    kindGetSegAddr(D_8038D8CC, ((struct demo22Dobj11Kind46CFramePrev_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40, 0x46C, D_801EA440[D_801E9F18]);
     D_801E9F18 = D_801E9F18 - 1;
     if (D_801E9F18 < 0) {
         D_801E9F18 = 7;

@@ -41,8 +41,8 @@ struct obj035Motion3_Obj {
     s16 unkA0;
 };
 extern void gobjSetMidProc(void *, s32);
-extern s32 func_8012A564(void *, f32);
-extern s32 func_8012CE9C();
+extern s32 objPlayerWithinXZ(void *, f32);
+extern s32 objMotionStep();
 extern s32 obj035CheckEvents();
 extern void obj035Think(struct obj035Think_Obj *arg0, s32 arg1);
 
@@ -50,8 +50,8 @@ extern struct obj035Think_Table D_802484F4;
 extern void obj035BlendMotion5();
 
 extern s32 obj035CheckEvents();
-extern s32 func_8012CE9C();
-extern s32 func_8012A564(void *, f32);
+extern s32 objMotionStep();
+extern s32 objPlayerWithinXZ(void *, f32);
 void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
     struct obj035Think_Child *s1;
     u32 f;
@@ -65,7 +65,7 @@ void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
             gobjSetMidProc(arg0, obj035BlendMotion5);
             return;
         }
-        if (func_8012CE9C(arg1, s1, D_802484F4, 1) == 0) {
+        if (objMotionStep(arg1, s1, D_802484F4, 1) == 0) {
             struct obj035Motion3_Obj *o = (struct obj035Motion3_Obj *)arg0;
             D_80010550(arg1, s1);
             if (o->unk94-- == 0) {
@@ -73,7 +73,7 @@ void obj035BlendMotion3(struct obj035Think_Obj *arg0, s32 arg1) {
                 gobjSetMidProc(arg0, obj035Think);
                 return;
             }
-            if (func_8012A564(arg0, 180.0f) == 0) {
+            if (objPlayerWithinXZ(arg0, 180.0f) == 0) {
                 s1->unk78 = 1;
                 gobjSetMidProc(arg0, obj035Think);
             }

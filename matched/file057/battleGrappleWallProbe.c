@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct battleGrappleMoveLandByTech_Struct {
     u8 pad0;
     u8 unk1;
@@ -39,12 +39,12 @@ typedef struct battleGrappleWallProbe_StructE {
     u32 pad38b:28;
 } battleGrappleWallProbe_StructE;
 
-extern f32 func_8001EAD0();
-extern f32 func_8001EB64(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13();
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern void *battleRotateOffsetXZ(void *, f32, f32, f32, f32);
 
-#define HIT(s) (func_8010843C(s->unk4, s->unk8, s->unkC, s->unk4 + sp54.x, s->unk8, s->unkC + sp54.z) != 0)
+#define HIT(s) (colLineTest(s->unk4, s->unk8, s->unkC, s->unk4 + sp54.x, s->unk8, s->unkC + sp54.z) != 0)
 
 u8 battleGrappleWallProbe(arg0)
 s32 arg0;
@@ -59,11 +59,11 @@ s32 arg0;
     battleGrappleWallProbe_StructC *s1;
     u8 r;
 
-    cur = (s32)((battleGrappleWallProbe_StructD *)D_801BBBF0)->unkDC;
+    cur = (s32)((battleGrappleWallProbe_StructD *)gGameWork)->unkDC;
     if (arg0 != cur) {
         other = (battleGrappleWallProbe_StructA *)cur;
     } else {
-        other = ((battleGrappleWallProbe_StructD *)D_801BBBF0)->unkEC;
+        other = ((battleGrappleWallProbe_StructD *)gGameWork)->unkEC;
     }
     if (arg0 == cur) {
         sp70 = (battleGrappleWallProbe_StructE *)&D_801BC03C;
@@ -72,8 +72,8 @@ s32 arg0;
     }
     s0 = ((battleGrappleWallProbe_StructA *)arg0)->unk24->unk2C;
     s1 = other->unk24->unk2C;
-    sp64 = func_8001EAD0(s0->unk12, arg0, D_801BBBF0);
-    sp60 = func_8001EB64(s0->unk12);
+    sp64 = mathSinTbl13(s0->unk12, arg0, gGameWork);
+    sp60 = mathCosTbl13(s0->unk12);
     r = 0;
     battleRotateOffsetXZ(&sp54, 0.0f, -20.0f, sp64, sp60);
     if (HIT(s0)) {

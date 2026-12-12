@@ -28,7 +28,7 @@ typedef struct winUpdate_StructEnt {
 
 extern winUpdate_StructEnt D_8008EEA0[];
 extern u8 D_801BBF8E;
-extern s32 func_801302CC();
+extern s32 gfxIsHiResVariant1();
 
 typedef struct winUpdate_StructIter {
     winUpdate_StructObj **arg1;
@@ -68,7 +68,7 @@ void winUpdate(s32 arg0, winUpdate_StructObj **a1) {
         (*iter.arg1)->out->b7 = 0;
         return;
     }
-    if (func_801302CC() == 0) {
+    if (gfxIsHiResVariant1() == 0) {
         (*iter.arg1)->out->x = 0xC5;
         (*iter.arg1)->out->y = 0x8F;
         (*iter.arg1)->out->w0C = 0x50;

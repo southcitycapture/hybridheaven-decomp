@@ -1,10 +1,10 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
-typedef struct func_802543F8_Obj {
+typedef struct obj078Main_Obj {
     u8 pad[0x90];
     s16 unk90;
     s16 unk92;
-} func_802543F8_Obj;
+} obj078Main_Obj;
 typedef struct obj078PlayerActs_StructM { s16 a; s32 b; f32 c; s16 d; s32 e; s32 f; s32 g; s32 h; } obj078PlayerActs_StructM;
 
 extern void obj078ChildACheckFlag13A();
@@ -12,7 +12,7 @@ extern s32 func_801C3044();
 extern s32 func_801C2F0C(u16, void *);
 extern void obj078ChildAMessage1();
 
-void obj078ChildAPlayerAct4(func_802543F8_Obj *arg0) {
+void obj078ChildAPlayerAct4(obj078Main_Obj *arg0) {
     obj078PlayerActs_StructM command;
 
     obj078ChildACheckFlag13A();

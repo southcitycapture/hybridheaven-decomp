@@ -20,7 +20,7 @@ struct cpuMachineMan1ChooseAttack_StructC {
     u32 f : 2;
     u32 pad30_1 : 19;
 };
-extern void func_802294BC(void *);
+extern void battleCpuPickCommand8Tech(void *);
 extern void battleCpuPickTechnique(void *, void *, s32);
 extern s32 battleRand(s32);
 
@@ -31,7 +31,7 @@ void cpuMachineMan1ChooseAttack(void *a0, void *a1, void *a2) {
     s32 v;
 
     if (arg2->f != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         arg0->unk9A |= 8;
     } else if ((arg1->unk38 >> 31) != 0) {
         arg1->unk2D8 = 2;

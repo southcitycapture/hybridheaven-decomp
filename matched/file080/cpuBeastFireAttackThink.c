@@ -37,11 +37,11 @@ struct cpuBeastFireAttackThink_StructGlobal {
     u8 unk1031;
 };
 
-extern struct cpuBeastFireAttackThink_StructGlobal D_801BBBF0;
-#define G D_801BBBF0
-extern s32 func_8022AB58();
+extern struct cpuBeastFireAttackThink_StructGlobal gGameWork;
+#define G gGameWork
+extern s32 battleCpuLimbBreakChanged();
 extern void D_8038D438();
-extern u8 func_8022B3E0[];
+extern u8 battleCpuThinkCommitAtMain[];
 
 void cpuBeastFireAttackThink(struct cpuBeastFireAttackThink_StructObj *arg0, void *arg1) {
     struct cpuBeastFireAttackThink_StructA *var_a1;
@@ -71,10 +71,10 @@ void cpuBeastFireAttackThink(struct cpuBeastFireAttackThink_StructObj *arg0, voi
     }
     if (G.unk1031 == 7) {
         arg0->unkB0 = D_8038D5D0;
-        gobjSetMidProc((s32) arg0, func_8022B3E0);
+        gobjSetMidProc((s32) arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
         D_8038D438(arg0, var_a1, var_a2, &G);
         return;

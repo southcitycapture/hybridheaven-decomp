@@ -23,7 +23,7 @@ typedef struct cpuAlienBoss2AttackThink_StructG {
     u8 unk1031;
 } cpuAlienBoss2AttackThink_StructG;
 
-extern cpuAlienBoss2AttackThink_StructG D_801BBBF0;
+extern cpuAlienBoss2AttackThink_StructG gGameWork;
 typedef struct cpuAlienBoss2AttackThink_StructB2 {
     u8 pad0[0x38];
     u32 flag:1;
@@ -31,30 +31,30 @@ typedef struct cpuAlienBoss2AttackThink_StructB2 {
     u32 b28:1;
 } cpuAlienBoss2AttackThink_StructB2;
 
-extern void func_8022B3E0();
+extern void battleCpuThinkCommitAtMain();
 extern void D_8038DA0C();
-extern s32 func_8022AB58();
+extern s32 battleCpuLimbBreakChanged();
 
 void cpuAlienBoss2AttackThink(cpuAlienBoss2AttackThink_StructO *arg0, void *arg1) {
     cpuAlienBoss2ChooseAttack_StructB *a1;
     cpuAlienBoss2ChooseAttack_StructC *a2;
     u32 t;
 
-    a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuAlienBoss2ChooseAttack_StructB *)&D_801BC03C : (cpuAlienBoss2ChooseAttack_StructB *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuAlienBoss2ChooseAttack_StructC *)&D_801BC3D8 : (cpuAlienBoss2ChooseAttack_StructC *)&D_801BC03C;
+    a1 = (gGameWork.unkDC == arg0->unkC) ? (cpuAlienBoss2ChooseAttack_StructB *)&D_801BC03C : (cpuAlienBoss2ChooseAttack_StructB *)&D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuAlienBoss2ChooseAttack_StructC *)&D_801BC3D8 : (cpuAlienBoss2ChooseAttack_StructC *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuAlienBoss2ChooseAttack((cpuAlienBoss2ChooseAttack_StructA *)arg0, a1, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((a1->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a1->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkAC = D_8038DA0C;
         arg0->unkB0 = D_8038DA0C;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
     if (a1->flag && !(arg0->unk9A & 2)) {
@@ -84,7 +84,7 @@ void cpuAlienBoss2AttackThink(cpuAlienBoss2AttackThink_StructO *arg0, void *arg1
         cpuAlienBoss2ChooseAttack((cpuAlienBoss2ChooseAttack_StructA *)arg0, a1, a2);
         return;
     }
-    if (func_8022AB58(arg0, a1, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
         cpuAlienBoss2ChooseAttack((cpuAlienBoss2ChooseAttack_StructA *)arg0, a1, a2);
     }

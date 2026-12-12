@@ -35,7 +35,7 @@ typedef struct battleItemFxDrainer_StructA {
 extern void battleItemFxDrainerHit();
 extern void battleItemFxDrainerEnd();
 
-extern void func_80223B2C(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
+extern void battleFighterCalcEllipse(s32, battleItemFxRingEraser_Out *, battleItemFxRingEraser_Vec6, battleItemFxRingEraser_Vec6);
 void battleItemFxDrainer(battleItemFxDrainer_StructD *arg0, s32 arg1) {
     f32 v;
     battleItemFxRingEraser_Out sp;
@@ -44,7 +44,7 @@ void battleItemFxDrainer(battleItemFxDrainer_StructD *arg0, s32 arg1) {
     battleItemFxDrainer_StructD *p;
 
     o = ((battleItemFxDrainer_StructA *)arg0)->unkC;
-    func_80223B2C((s32)o, &sp, o->unk5C->a, o->unk5C->b);
+    battleFighterCalcEllipse((s32)o, &sp, o->unk5C->a, o->unk5C->b);
     if (sp.unkC < sp.unk8) {
         v = sp.unk8;
     } else {

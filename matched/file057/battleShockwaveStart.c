@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern void func_80011198();
+extern void motionResetBlend();
 extern void gobjSetMidProc();
 extern void battleShockwaveWindup();
 
@@ -13,6 +13,6 @@ void battleShockwaveStart(battleShockwaveStart_Arg0 *arg0, void *arg1)
 {
     void *data = arg0->unk5C;
 
-    func_80011198(arg1, (s32)(u64)data, arg0, data);
+    motionResetBlend(arg1, (s32)(u64)data, arg0, data);
     gobjSetMidProc(arg0, battleShockwaveWindup);
 }

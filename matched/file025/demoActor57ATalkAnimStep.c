@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801E12F0;
 extern f64 func_80034C24();
-extern void func_8012D844(void *, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
 extern u64 demoTimeGetMicros();
 struct demoActor57ATalkAnim_Struct {
     u8 pad[0x80];
@@ -23,13 +23,13 @@ void demoActor57ATalkAnimStep(void *arg0) {
     if (D_801DAF48[IDX].time <= func_80034C24(d) / 1000000.0) {
         switch (D_801DAF48[IDX].type) {
         case 0:
-            func_8012D844(arg0, 0x57, 0);
+            objSetSeg9FromKind(arg0, 0x57, 0);
             break;
         case 1:
-            func_8012D844(arg0, 0x57, 1);
+            objSetSeg9FromKind(arg0, 0x57, 1);
             break;
         case 2:
-            func_8012D844(arg0, 0x57, 2);
+            objSetSeg9FromKind(arg0, 0x57, 2);
             break;
         }
         IDX += 1;

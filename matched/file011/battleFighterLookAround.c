@@ -8,7 +8,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } battleFighterLookAround_S3;
-extern void func_8013A28C();
+extern void humanoidSetBodyMotion();
 #endif
 extern void battleFighterControl();
 
@@ -72,7 +72,7 @@ struct battleFighterLookAround_Pair {
 extern struct battleFighterLookAround_Pair D_8023C290;
 extern s32 battleOpponentAttackingNear();
 extern s32 func_801DFE00();
-extern void func_80226710(s32, u16, f32, u8);
+extern void battlePlaySoundAtObj(s32, u16, f32, u8);
 extern void modelPlayVoiceResetExtra();
 extern void battleNoticeFlash();
 
@@ -121,15 +121,15 @@ void battleFighterLookAround(s32 arg0, s32 arg1) {
         }
         if (sp44->u.f.unk1C == 0x03480010 && sp44->u.f.unk24 != 4.0) {
             sp44->u.f.unk24 = 4.0f;
-            func_8013A28C(arg1, sp44->u.s);
+            humanoidSetBodyMotion(arg1, sp44->u.s);
         } else if (sp44->u.f.unk1C == 0x0410002B && sp44->u.f.unk24 != 5.0) {
             sp44->u.f.unk24 = 5.0f;
-            func_8013A28C(arg1, sp44->u.s);
+            humanoidSetBodyMotion(arg1, sp44->u.s);
         }
-        func_80010550(arg1, (s32)sp44);
+        motionPlay(arg1, (s32)sp44);
         sp34 = -t0->unk6 / 20.0;
         sp30 = t0->unk8 / 20.0;
-        if (func_802242D0(arg0) != 0 || battleOpponentAttackingNear((struct battleOpponentAttackingNear_Actor *)arg0) != 0) {
+        if (battleFighterFacingOpponent(arg0) != 0 || battleOpponentAttackingNear((struct battleOpponentAttackingNear_Actor *)arg0) != 0) {
             if (ACT->unk36 == 0x29 || ACT->unk36 == 0x2B || ACT->unk36 == 0x2C || ACT->unk36 == 0x11B || ACT->unk36 == 0x11C) {
                 sp20 = D_8023C290;
                 a3 = 0;
@@ -141,7 +141,7 @@ void battleFighterLookAround(s32 arg0, s32 arg1) {
                 if (ACT->unk36 == 0x11B || ACT->unk36 == 0x11C) {
                     a3 = 1;
                 }
-                func_80226710(arg0, sp20.u.h2[a3][w], 1.0f, a3);
+                battlePlaySoundAtObj(arg0, sp20.u.h2[a3][w], 1.0f, a3);
             } else {
                 modelPlayVoiceResetExtra(arg0, arg1, 1);
             }

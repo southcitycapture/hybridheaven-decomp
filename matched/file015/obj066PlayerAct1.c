@@ -8,7 +8,7 @@ struct obj066ChildACamReturn_Struct {
     f32 unk1F8;
     f32 unk1FC;
 };
-extern struct obj066ChildACamReturn_Struct D_801BBBF0;
+extern struct obj066ChildACamReturn_Struct gGameWork;
 typedef struct obj066ChildACamLine27D_Struct {
     u8 pad[0x1E8];
     f32 unk1E8;
@@ -28,9 +28,9 @@ typedef struct obj066ChildACamLine27D_Struct {
     u8 unkF27;
     u8 unkF28;
 } obj066ChildACamLine27D_Struct;
-#define G ((obj066ChildACamLine27D_Struct *)&D_801BBBF0)
+#define G ((obj066ChildACamLine27D_Struct *)&gGameWork)
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct obj066PlayerAct5_Struct {
     s16 unk0;
     s32 unk4;
@@ -62,12 +62,12 @@ typedef struct obj066PlayerAct1_StructArg {
     u8 pad[0x22];
     u8 flag;
 } obj066PlayerAct1_StructArg;
-extern void func_801FBB20(void);
+extern void hudHpShow(void);
 extern const u8 D_80259484[];
 extern const u8 D_802594C4[];
 extern f64 D_80259718;
 extern f64 D_80259720;
-#define G ((obj066PlayerAct1_StructGlobal *)&D_801BBBF0)
+#define G ((obj066PlayerAct1_StructGlobal *)&gGameWork)
 
 void obj066PlayerAct1(void *arg0, obj066PlayerAct1_StructArg **arg1) {
     f32 ty;
@@ -91,7 +91,7 @@ void obj066PlayerAct1(void *arg0, obj066PlayerAct1_StructArg **arg1) {
     G->ty = (f64)ty + (f64)((G->obj->pos->y + 17.0f) - ty) * factor;
     sp68 = G->tz;
     G->tz = (f64)sp68 + (f64)(G->obj->pos->z - sp68) * factor;
-    func_8011AAF4(D_80259484, 0x188, arg0, 0, 1, 0.0f, G->x, G->y, G->z, 0.0f, G->tx, G->ty, G->tz, 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80259484, 0x188, arg0, 0, 1, 0.0f, G->x, G->y, G->z, 0.0f, G->tx, G->ty, G->tz, 0.0f, 35.0f, -1, -1);
     x = G->obj->pos->x;
     if (x < G->x) {
         diff = -(x - G->x);
@@ -99,9 +99,9 @@ void obj066PlayerAct1(void *arg0, obj066PlayerAct1_StructArg **arg1) {
         diff = x - G->x;
     }
     if ((s32)diff == 0) {
-        func_8011AAF4(D_802594C4, 0x18E, arg0, 2, 1, 0.0f, G->x, G->y, G->z, 0.0f, G->tx, G->ty, G->tz, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_802594C4, 0x18E, arg0, 2, 1, 0.0f, G->x, G->y, G->z, 0.0f, G->tx, G->ty, G->tz, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, NULL);
-        func_801FBB20();
+        hudHpShow();
         (*arg1)->flag = 0;
         G->flag = 0;
         gobjSetMidProc(arg0, obj066Idle);

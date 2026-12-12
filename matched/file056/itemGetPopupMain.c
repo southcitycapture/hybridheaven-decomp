@@ -3,7 +3,7 @@ typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
 } playerItemEnd_Globals;
-extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemEnd_Globals gGameWork;
 extern s16 D_803889B4;
 extern s32 D_8038A90C;
 typedef struct itemGetPopupInit_StructB {
@@ -27,9 +27,9 @@ extern s32 D_8038A900;
 extern void gobjDestroy(void *);
 
 extern void dobjDestroy(s32);
-extern void func_8001B204(s32, s32, s32, void *);
+extern void msgPrintf(s32, s32, s32, void *);
 extern s32 camera_delete(u16);
-extern s32 func_80126E88(s32);
+extern s32 fileRelease(s32);
 extern void itemHighlightDestroy();
 
 
@@ -70,7 +70,7 @@ typedef struct itemGetPopupMain_CamB {
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_80379690[];
 #define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
-#define GB ((u8 *)&D_801BBBF0)
+#define GB ((u8 *)&gGameWork)
 #define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
 #define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
@@ -112,12 +112,12 @@ void itemGetPopupMain(s32 arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
     if (D_803889B4++ >= 0x47) {
-        func_8001B204(0xF, 0, 0, "");
+        msgPrintf(0xF, 0, 0, "");
         gobjDestroy(D_8038A90C);
         dobjDestroy((s32)D_8038A910);
         itemHighlightDestroy();
         camera_delete(0x10);
-        func_80126E88(0xC1);
+        fileRelease(0xC1);
         gobjDestroy(arg0);
     }
 }

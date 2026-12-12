@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u16 D_801BBC1C;
 extern f32 gHudGaugeEased[];
 extern u8 D_802407C8[];
@@ -28,7 +28,7 @@ typedef struct battleGaugeUpdatePowerStocks_Ent {
     u8 pad[0x22];
     u8 unk22;
 } battleGaugeUpdatePowerStocks_Ent;
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 D_802407D0[][5];
 #define T2 ((u8 (*)[4])D_802407C8)
 
@@ -40,7 +40,7 @@ void battleGaugeUpdatePowerStocks(u8 *arg0, battleGaugeUpdatePowerStocks_Ent **a
     u16 *sp4C;
     s8 i;
 
-    if (arg2 == (battleGaugeUpdatePowerStocks_Struct *)(D_801BBBF0 + 0x44C)) {
+    if (arg2 == (battleGaugeUpdatePowerStocks_Struct *)(gGameWork + 0x44C)) {
         s7 = ((u8 *)&gHudGaugeEased)[0x22];
         sp54 = arg0 + 0x98;
         sp50 = arg0 + 0x9A;
@@ -57,9 +57,9 @@ void battleGaugeUpdatePowerStocks(u8 *arg0, battleGaugeUpdatePowerStocks_Ent **a
     if (arg2->unk4C >= i * 0x64 + 0x64) {
         if (D_802407D0[s5][i] == 0) {
             if (s5 == 0) {
-                func_80020744(0x3BE);
+                sndPlay2(0x3BE);
             } else if (s5 == 1 && (D_801BBC1C == 0xA || D_801BBC1C == 0xB)) {
-                func_80020744(0x3BE);
+                sndPlay2(0x3BE);
             }
             D_802407D0[s5][i] = 1;
         }

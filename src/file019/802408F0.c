@@ -2,8 +2,8 @@
 
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
-extern s32 func_80133A24();
-extern void *func_801505AC();
+extern s32 evtFlagTest();
+extern void *doorGetByIndex();
 extern void obj133Main(s32 arg0, s32 arg1);
 
 typedef struct func_802408F0_Temp_v0 {
@@ -13,12 +13,12 @@ typedef struct func_802408F0_Temp_v0 {
 void func_802408F0(s32 arg0, s32 arg1) {
     func_802408F0_Temp_v0 *temp_v0;
 
-    func_80133A24(0x164);
-    func_80133A24(0x165);
-    func_80133A24(0x166);
-    func_80133A24(0x167);
-    if ((func_80133A24(0x164) != 0) && (func_80133A24(0x165) != 0) && (func_80133A24(0x166) != 0) && (func_80133A24(0x167) != 0)) {
-        temp_v0 = func_801505AC(0);
+    evtFlagTest(0x164);
+    evtFlagTest(0x165);
+    evtFlagTest(0x166);
+    evtFlagTest(0x167);
+    if ((evtFlagTest(0x164) != 0) && (evtFlagTest(0x165) != 0) && (evtFlagTest(0x166) != 0) && (evtFlagTest(0x167) != 0)) {
+        temp_v0 = doorGetByIndex(0);
         if (temp_v0 != NULL) {
             temp_v0->unkA5 = 1;
             gobjSetMidProc((void *)arg0, (void *)&obj133Main);
@@ -53,16 +53,16 @@ void obj173Init(obj173Init_Arg0 *arg0, s32 arg1) {
 typedef struct { u8 pad[4]; f32 v; } obj173Main_StructB;
 typedef struct { u8 pad[0x2C]; obj173Main_StructB *p; } obj173Main_StructA;
 typedef struct { u8 pad0[4]; u16 h; u8 pad1[0xDA]; obj173Main_StructA *a; } obj173Main_Struct;
-extern obj173Main_Struct D_801BBBF0;
+extern obj173Main_Struct gGameWork;
 void obj173Idle(s32 arg0, s32 arg1);
 extern void sndPlay(s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 
 void obj173Main(s32 arg0, s32 arg1) {
-    if (96.0f < D_801BBBF0.a->p->v) {
+    if (96.0f < gGameWork.a->p->v) {
         sndPlay(0xA);
-        D_801BBBF0.h = 0x1E;
-        func_8012FE50(0x10, D_801BBBF0.h, 1, 1, 0);
+        gGameWork.h = 0x1E;
+        roomRequestChange(0x10, gGameWork.h, 1, 1, 0);
         gobjSetMidProc((void *)arg0, obj173Idle);
     }
 }

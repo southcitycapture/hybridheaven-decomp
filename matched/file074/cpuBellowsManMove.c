@@ -21,7 +21,7 @@ struct cpuBellowsManMove_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct cpuBellowsManMove_StructG D_801BBBF0;
+extern struct cpuBellowsManMove_StructG gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleRand(s32);
@@ -79,14 +79,14 @@ struct cpuBellowsManMove_StructS {
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 battleAngleToOpponent(void *);
-extern s32 func_80228D90();
-extern void func_80228FD0(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 
 void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
     s16 sp56;
@@ -103,53 +103,53 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
     f32 cosVal;
     f32 sinVal;
 
-    sp54 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    sp50 = (arg0->unkC->unkC == (void *)D_801BBBF0.unkDC) ? D_801BBC8C : D_801BBCAC;
-    if (arg0->unkC->unkC == (void *)D_801BBBF0.unkDC) {
-        sp4C = D_801BBBF0.unkE0;
+    sp54 = (s16)(0x2800 - gGameWork.unk232) & 0x1FFF;
+    sp50 = (arg0->unkC->unkC == (void *)gGameWork.unkDC) ? D_801BBC8C : D_801BBCAC;
+    if (arg0->unkC->unkC == (void *)gGameWork.unkDC) {
+        sp4C = gGameWork.unkE0;
     } else {
-        sp4C = D_801BBBF0.unkF0;
+        sp4C = gGameWork.unkF0;
     }
-    if (arg0->unkC->unkC == (void *)D_801BBBF0.unkDC) {
+    if (arg0->unkC->unkC == (void *)gGameWork.unkDC) {
         a1 = (void *)D_801BC03C;
     } else {
         a1 = (void *)D_801BC3D8;
     }
-    if (arg0->unkC->unkC == (void *)D_801BBBF0.unkDC) {
+    if (arg0->unkC->unkC == (void *)gGameWork.unkDC) {
         t3 = (void *)D_801BC3D8;
     } else {
         t3 = (void *)D_801BC03C;
     }
-    if (arg0->unkC->unkC == (void *)D_801BBBF0.unkDC) {
-        sp40 = D_801BBBF0.unkDC->unk5C;
+    if (arg0->unkC->unkC == (void *)gGameWork.unkDC) {
+        sp40 = gGameWork.unkDC->unk5C;
     } else {
-        sp40 = D_801BBBF0.unkEC->unk5C;
+        sp40 = gGameWork.unkEC->unk5C;
     }
-    if ((arg0->unk91 == 1) && (D_801BBBF0.unk1031 == 7)) {
+    if ((arg0->unk91 == 1) && (gGameWork.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
     if (a1->fa == 0 || a1->mode == 1) {
         return;
     }
-    if (D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 >= 7 && gGameWork.unk1031 != 0xF) {
         arg0->unk92 = arg0->unk95 = 0;
     }
-    if (D_801BBBF0.unk1031 != 5) {
+    if (gGameWork.unk1031 != 5) {
         return;
     }
     if (a1->f13) {
         return;
     }
-    if (func_80229260(arg0, a1, sp50, 0xA) != 0) {
+    if (battleCpuMashRWhenGrabbed(arg0, a1, sp50, 0xA) != 0) {
         return;
     }
-    if (((f64)D_801BBBF0.unkB90 < 20.0 || arg0->unk95 == 1 || a1->unk38 != 0) && a1->unk6 >= 0x65) {
+    if (((f64)gGameWork.unkB90 < 20.0 || arg0->unk95 == 1 || a1->unk38 != 0) && a1->unk6 >= 0x65) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
             arg0->unk92 = 1;
             return;
         }
-        if ((f64)D_801BBBF0.unkB90 > 25.0) {
+        if ((f64)gGameWork.unkB90 > 25.0) {
             arg0->unk95 = arg0->unk92 = 0;
             return;
         }
@@ -169,13 +169,13 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                     return;
                 }
                 if (a1->unk6 >= 0x47) {
-                    func_802292D0(sp50, a1);
+                    battleCpuPadHoldTechButtons(sp50, a1);
                     sp40->unk9C = 3;
                     arg0->unk91 = 1;
                     arg0->unk92 = 2;
                     return;
                 }
-                func_80228FD0(arg0, sp50, 4);
+                battleCpuStickSideways(arg0, sp50, 4);
                 return;
             }
             if (arg0->unk92 == 2) {
@@ -200,7 +200,7 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                     arg0->unk92 = 1;
                 }
             } else if (arg0->unk92 == 4) {
-                if (a1->unk6 >= 0x64 && func_80228D90(arg0, a1) != 0 && sp40->unk9C == 0) {
+                if (a1->unk6 >= 0x64 && battleCpuFacingOpponent(arg0, a1) != 0 && sp40->unk9C == 0) {
                     sp40->unk9C = 3;
                     a1->b32 = 0;
                     *(u16 *)(sp50 + 4) = 0x8000;
@@ -212,7 +212,7 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                     if (sp40->unk9C == 2) {
                         sp40->unk9C = 3;
                     }
-                    func_80228FD0(arg0, sp50, 4);
+                    battleCpuStickSideways(arg0, sp50, 4);
                 }
             }
         }
@@ -227,46 +227,46 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
             sp40->unk9C = 1;
         }
         if (a1->unk6 < 0x64) {
-            if ((f64)D_801BBBF0.unkB90 < 30.0) {
-                sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
-                cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+            if ((f64)gGameWork.unkB90 < 30.0) {
+                sinVal = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+                cosVal = mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
                 p = sp4C->unk2C;
                 x = p->unk4;
                 y = p->unk8;
                 z = p->unkC;
-                if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
+                if (colLineTest(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
                     sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 + 0x1000) & 0x1FFF;
                 } else {
-                    sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
-                    cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
+                    sinVal = mathCosTbl13((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
+                    cosVal = mathSinTbl13((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
                     p = sp4C->unk2C;
                     x = p->unk4;
                     y = p->unk8;
                     z = p->unkC;
-                    if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
+                    if (colLineTest(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
                         sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 + 0xC00) & 0x1FFF;
                     } else {
-                        sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
-                        cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
+                        sinVal = mathCosTbl13((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
+                        cosVal = mathSinTbl13((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
                         p = sp4C->unk2C;
                         x = p->unk4;
                         y = p->unk8;
                         z = p->unkC;
-                        if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
+                        if (colLineTest(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
                             sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 - 0xC00) & 0x1FFF;
                         }
                     }
                 }
-                *(s16 *)(sp50 + 6) = (s32)(-func_8001EB64(sp56) * 80.0f);
-                *(s16 *)(sp50 + 8) = (s32)(func_8001EAD0(sp56) * 80.0f);
+                *(s16 *)(sp50 + 6) = (s32)(-mathCosTbl13(sp56) * 80.0f);
+                *(s16 *)(sp50 + 8) = (s32)(mathSinTbl13(sp56) * 80.0f);
             }
             if (arg0->unk9C == 0x1F) {
                 sp40->unk9C = 3;
             }
         } else {
             sp56 = (s16)(battleAngleToOpponent(arg0) + sp54) & 0x1FFF;
-            *(s16 *)(sp50 + 6) = (s32)(-func_8001EB64(sp56) * 80.0f);
-            *(s16 *)(sp50 + 8) = (s32)(func_8001EAD0(sp56) * 80.0f);
+            *(s16 *)(sp50 + 6) = (s32)(-mathCosTbl13(sp56) * 80.0f);
+            *(s16 *)(sp50 + 8) = (s32)(mathSinTbl13(sp56) * 80.0f);
             if (arg0->unk9C == 0x1F) {
                 sp40->unk9C = 3;
             }

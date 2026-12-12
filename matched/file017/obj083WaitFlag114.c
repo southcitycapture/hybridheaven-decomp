@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern void gobjSetMidProc();
-extern s32 func_80133A24();
-extern void *func_801505AC();
+extern s32 evtFlagTest();
+extern void *doorGetByIndex();
 extern void obj083IdleUpdate(void);
 
 typedef struct obj083WaitFlag114_Struct {
@@ -28,25 +28,25 @@ void obj083WaitFlag114(obj083WaitFlag114_Struct *arg0, void *arg1)
   {
     return;
   }
-  if (func_80133A24(0x114, arg0) != temp_v0)
+  if (evtFlagTest(0x114, arg0) != temp_v0)
   {
-    temp_v0_2 = func_801505AC(1);
+    temp_v0_2 = doorGetByIndex(1);
     temp_v0_2[0x91] = temp_v0_2[0x91] | 0x40;
   }
   new_var = arg0;
-  if (func_80133A24(0x115) != temp_v0)
+  if (evtFlagTest(0x115) != temp_v0)
   {
-    temp_v0_3 = func_801505AC(2);
+    temp_v0_3 = doorGetByIndex(2);
     temp_v0_3[0x91] = temp_v0_3[0x91] | 0x40;
   }
-  if (func_80133A24(0x116) != temp_v0)
+  if (evtFlagTest(0x116) != temp_v0)
   {
-    temp_v0_4 = func_801505AC(3);
+    temp_v0_4 = doorGetByIndex(3);
     temp_v0_4[0x91] = temp_v0_4[0x91] | 0x40;
   }
-  if (func_80133A24(0x117) != temp_v0)
+  if (evtFlagTest(0x117) != temp_v0)
   {
-    new_var2 = func_801505AC(4);
+    new_var2 = doorGetByIndex(4);
     temp_v0_5 = new_var2;
     temp_v0_5[0x91] = temp_v0_5[0x91] | 0x40;
   }

@@ -33,7 +33,7 @@ typedef struct obj022Kind2Setup_Global {
     s32 unk8;
 } obj022Kind2Setup_Global;
 
-extern s32 func_8013A1B4();
+extern s32 humanoidSetNodesMotion();
 extern void obj022FlagSet(s32);
 extern s16 obj022GetHeight();
 extern obj022Kind2Setup_Global D_80216ED0;
@@ -50,7 +50,7 @@ void obj022Kind2Setup(obj022Kind2Setup_Struct *arg0, s32 arg1) {
     arg0->unk3E = 3;
     arg0->unk94 = (f32) ((arg0->unk24->unk2C->unk8 - (f32) arg0->unk92) + 3.0f);
     D_80216ED0.unk6 = 1;
-    func_8013A1B4(arg1, D_80216ED0, 0x1FFFFF);
+    humanoidSetNodesMotion(arg1, D_80216ED0, 0x1FFFFF);
     arg0->unkB0 = obj022Kind2WaitBelow;
     obj022FlagSet(0);
 }

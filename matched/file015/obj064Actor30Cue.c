@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550(void **, s32, void **);
-extern void func_80133980(s32);
+extern s32 motionPlay(void **, s32, void **);
+extern void evtFlagSet(s32);
 typedef struct obj064Actor30BlendMotion3_Struct {
     u8 pad[0x5C];
     s32 unk5C;
@@ -10,7 +10,7 @@ typedef struct obj064Actor30BlendMotion3_Struct {
 } obj064Actor30BlendMotion3_Struct;
 void obj064Actor30BlendMotion3(obj064Actor30BlendMotion3_Struct *arg0, volatile s32 arg1);
 
-#undef func_80010550
+#undef motionPlay
 
 extern f32 D_8025A0D0;
 extern f32 D_8025A0D4;
@@ -46,9 +46,9 @@ void obj064Actor30Cue(obj064Actor30Cue_StructArg *arg0, obj064Actor30Cue_StructO
 
     state.objectId = arg0->unk5C;
     state.counter = arg0->unk90++;
-    func_80010550((void **)arg1, state.objectId, (void **)arg0);
+    motionPlay((void **)arg1, state.objectId, (void **)arg0);
     if (state.counter == 0) {
-        func_80133980(0x77);
+        evtFlagSet(0x77);
     }
     if (state.counter >= 0x78) {
         (*arg1)->unk2C->unk4 = (-175.3f);

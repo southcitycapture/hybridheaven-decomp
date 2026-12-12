@@ -43,8 +43,8 @@ typedef struct itemObjFindNear_StructQuery {
     itemObjFindNear_Entry *entry;
     itemObjFindNear_Elem **table;
 } itemObjFindNear_Query;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32);
 extern itemObjFindNear_Elem *gItemObjHitSpheres[];
 extern itemObjFindNear_Elem *gItemBoxHitSpheres[];
@@ -86,8 +86,8 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                 continue;
             }
             do {
-                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EB64(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EAD0(ang);
-                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EAD0(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EB64(ang);
+                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathCosTbl13(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathSinTbl13(ang);
+                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathSinTbl13(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathCosTbl13(ang);
                 o = query.entry->obj;
                 query.dx = query.x - (o->x + query.rotated_x);
                 query.dz = query.z - (o->z + query.rotated_z);
@@ -119,8 +119,8 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                 continue;
             }
             do {
-                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EB64(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EAD0(ang);
-                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * func_8001EAD0(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * func_8001EB64(ang);
+                query.rotated_z = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathCosTbl13(ang) - ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathSinTbl13(ang);
+                query.rotated_x = ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->z * mathSinTbl13(ang) + ((itemObjFindNear_Elem *)((u8 *)*query.table + i)) ->x * mathCosTbl13(ang);
                 o = query.entry->obj;
                 query.dx = query.x - (o->x + query.rotated_x);
                 query.dz = query.z - (o->z + query.rotated_z);

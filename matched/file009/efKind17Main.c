@@ -37,7 +37,7 @@ void efKind17Main(efKind17Main_Struct *arg0, efKind17Main_StructC **arg1) {
     x = arg0->unk6C;
     y = arg0->unk70;
     z = arg0->unk74;
-    func_801CD878(arg0, (void **)arg1);
+    efFadeColorsByAge(arg0, (void **)arg1);
     for (i = 0; i < arg0->unk94;) {
         v0 = arg1[i]->unk30;
         v0->unk4 = v0->unk4 + (v0->unk4 - x) / ((f64)arg0->unk92 + 1.0);

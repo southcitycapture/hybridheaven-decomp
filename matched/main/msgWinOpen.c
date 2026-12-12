@@ -23,7 +23,7 @@ extern u8 D_8008EE81;
 extern void gobjSetMidProc(void *, s32);
 extern void msgBeginLine(u8);
 void msgWinFadeIn(s32 arg0, s32 arg1);
-extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32);
+extern void winSet(s32, void *, s32, s32, s32, s32, s32);
 
 
 typedef struct msgWinOpen_Struct {
@@ -34,10 +34,10 @@ typedef struct msgWinOpen_Struct {
     u8 pad18[0xE];
 } msgWinOpen_Struct;
 #define E ((msgWinOpen_Struct *)&D_8008EC18[D_8008EBC2])
-#define SET_PARAMS func_8001A804
+#define SET_PARAMS winSet
 
 void msgWinOpen(s32 arg0, s32 arg1) {
-extern void func_8001A804();
+extern void winSet();
     u8 wr, wg, wb, fr, fg, fb;
     if ((s32)D_8008EBC2 < 8) {
         msgBeginLine(D_8008EE81);

@@ -1,8 +1,8 @@
 #include "common.h"
 extern s32 D_80010550(s32, s32);
 extern void gobjSetMidProc(void *, void *);
-extern void func_800179B0(void *);
-extern s32 func_8013A1B4();
+extern void msgStart(void *);
+extern s32 humanoidSetNodesMotion();
 typedef struct obj058Timeline_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } obj058Timeline_Node;
 typedef struct obj058Timeline_Mid { u8 pad0[0x2C]; obj058Timeline_Node *unk2C; } obj058Timeline_Mid;
 struct obj058Actor57Place_StructTriple { s32 a; s32 b; s32 c; };
@@ -29,8 +29,8 @@ void obj063Actor30Message3(obj063Actor30MoveEnd_Struct *state, s32 actor)
     if (state->unk90++ >= 30) {
         (*(obj058Timeline_Mid **)actor)->unk2C->unk12 += 0x3A;
         if (D_80010550(actor, temp)) {
-            func_8013A1B4(actor, D_8025240C, 0xFFFFFF);
-            func_800179B0(D_80252618);
+            humanoidSetNodesMotion(actor, D_8025240C, 0xFFFFFF);
+            msgStart(D_80252618);
             gobjSetMidProc(state, obj063Actor30Message4);
         }
     }

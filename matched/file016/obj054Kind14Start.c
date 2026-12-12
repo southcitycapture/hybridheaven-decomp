@@ -5,10 +5,10 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-void func_8012C89C(void *, s32, s32, s32);
+void objSetDobjKindModel(void *, s32, s32, s32);
 typedef struct obj054Kind08Start_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -68,7 +68,7 @@ typedef struct obj054Kind14Start_StructLocal {
     s32 unk4;
     obj110Init_Struct3 args;
 } obj054Kind14Start_StructLocal;
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 extern u8 D_80249A58[];
 extern f32 D_8024F0C8;
 
@@ -77,12 +77,12 @@ void obj054Kind14Start(obj054Kind08Start_Struct *arg0, obj054Kind14Start_StructO
     obj054Kind14Start_StructInner *temp_v0;
     f32 scale;
 
-    sp30.args = D_80164F40;
+    sp30.args = gSdataModelDobjDesc;
     sp30.args.unk4 = 0x80000600;
     dobjCreate(arg0, &sp30.args);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 0);
-    func_8012D918(arg0, 0x4B7, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 0);
+    dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     scale = 0.180000007f;
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk24 |= 0x60300;

@@ -20,8 +20,8 @@ void obj022LightPulse(obj022LightPulse_Struct *arg0, s32 arg1) {
     s16 temp_v0;
     s16 temp_v0_2;
 
-    sp26 = (u8) (u32) (((f64) (func_8001EB64(arg0->unk94) + 1.0f) * 0.5 * 60.0) + 50.0);
-    sp27 = (u8) (u32) (((f64) (func_8001EB64((s16) (arg0->unk94 + 0x1000)) + 1.0f) * 0.5 * 50.0) + 30.0);
+    sp26 = (u8) (u32) (((f64) (mathCosTbl13(arg0->unk94) + 1.0f) * 0.5 * 60.0) + 50.0);
+    sp27 = (u8) (u32) (((f64) (mathCosTbl13((s16) (arg0->unk94 + 0x1000)) + 1.0f) * 0.5 * 50.0) + 30.0);
     lightSetAmbient(0, 0x14, 0x14, sp26);
     lightSetColor(0, sp27, 0, 0);
     temp_v0 = arg0->unk94;

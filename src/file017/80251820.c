@@ -6,18 +6,18 @@ const u8 D_8025D5B0[0x30] =
     "\241\343\306\251\314\300\275\303\311\364\262\260\245\244\245\331\245\363\245\310\310\257\300\270\241\344\n";
 
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s16 D_801BBF90[];
-extern s16 func_80151478(s32);
+extern s16 motionModelGetRotY(s32);
 extern s32 D_8025DE10;
-extern s32 func_80126944(void);
-extern s32 func_8012C97C(s32, s32);
-extern s32 func_80133A24(s32);
-extern s32 func_801516CC(s32);
+extern s32 battleIsActive(void);
+extern s32 kindGetAddr(s32, s32);
+extern s32 evtFlagTest(s32);
+extern s32 motionModelGetPartCount(s32);
 extern u8 D_8017AF38[];
 extern u8 D_8017AF90[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BBDA0[];
 extern u8 D_802594B4[];
 extern u8 D_802594C0[];
@@ -34,22 +34,22 @@ extern u8 obj077StartBattle[];
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F74C(void *);
+extern void gobjSetPausable(void *);
 extern void sndPlay(s32);
-extern void func_80020744(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801268CC(u16);
-extern s32 func_80126968(void);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
-extern void func_80133980(s32);
-extern s32 func_8015115C(void *, void *);
+extern void sndPlay2(s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 roomQueueStateMask(u16);
+extern s32 sndBgmSave(void);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
+extern void evtFlagSet(s32);
+extern s32 motionModelPlay(void *, void *);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801C4058(void *, f32, f32, s32);
-extern void func_801FBB30(void);
+extern void hudHpHide(void);
 extern void obj074CreateChild(s32, s32);
-extern void func_80251E6C();
+extern void obj077Main();
 extern void obj077WaitBattle(s32 arg0);
 extern void obj077CamReturn();
 extern void obj077WaitFlag138B();
@@ -58,8 +58,8 @@ extern void obj077PartsAnimate();
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
-extern u8 D_80164F40__func_80251820[];
-typedef struct func_80251820_Inner {
+extern u8 gSdataModelDobjDesc__obj077Init[];
+typedef struct obj077Init_Inner {
     u8 pad0[8];
     f32 unk8;
     u8 padC[6];
@@ -82,27 +82,27 @@ typedef struct func_80251820_Inner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80251820_Inner;
+} obj077Init_Inner;
 
-typedef struct func_80251820_Node {
+typedef struct obj077Init_Node {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_80251820_Inner *unk30;
-} func_80251820_Node;
+    obj077Init_Inner *unk30;
+} obj077Init_Node;
 
-typedef struct func_80251820_Args {
-    func_80251820_Node *unk0;
-    func_80251820_Node *unk4;
-    func_80251820_Node *unk8;
-    func_80251820_Node *unkC;
-    func_80251820_Node *unk10;
-    func_80251820_Node *unk14;
-    func_80251820_Node *unk18;
-    func_80251820_Node *unk1C;
-} func_80251820_Args;
+typedef struct obj077Init_Args {
+    obj077Init_Node *unk0;
+    obj077Init_Node *unk4;
+    obj077Init_Node *unk8;
+    obj077Init_Node *unkC;
+    obj077Init_Node *unk10;
+    obj077Init_Node *unk14;
+    obj077Init_Node *unk18;
+    obj077Init_Node *unk1C;
+} obj077Init_Args;
 
-typedef struct func_80251820_Ctx {
+typedef struct obj077Init_Ctx {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -110,16 +110,16 @@ typedef struct func_80251820_Ctx {
     u8 pad78[0x18];
     u16 unk90;
     u16 unk92;
-} func_80251820_Ctx;
+} obj077Init_Ctx;
 
-typedef struct func_80251820_V { s32 w[4]; } func_80251820_V;
+typedef struct obj077Init_V { s32 w[4]; } obj077Init_V;
 
 
-void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
+void obj077Init(obj077Init_Ctx *arg0, obj077Init_Args *arg1) {
     s32 sp38[4];
 
     /* the 16-byte global at 0x80164F40; its type is only declared later in the file */
-    *(func_80251820_V *) sp38 = *(func_80251820_V *) D_80164F40__func_80251820;
+    *(obj077Init_V *) sp38 = *(obj077Init_V *) gSdataModelDobjDesc__obj077Init;
     sp38[1] = 0x80000900;
     dobjCreate(arg0, sp38);
     sp38[1] = 0x80000900;
@@ -137,40 +137,40 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     sp38[1] = 0x80000300;
     dobjCreate(arg0, sp38);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 0x302, 4);
+    objSetDobjKindModel(arg0, 0, 0x302, 4);
     arg1->unk0->unk30->unk24 = arg1->unk0->unk30->unk24 | 0x500;
     arg1->unk0->unk30->unk30 = (s32) D_802594D0 | 0x40000000;
     arg1->unk0->unk30->unk4B = 0xFF;
-    arg1->unk0->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->unk0->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->unk0->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->unk0->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C89C(arg0, 1, 0x302, 0xD);
+    arg1->unk0->unk30->unk4C = gGameWork[0xF32];
+    arg1->unk0->unk30->unk4D = gGameWork[0xF33];
+    arg1->unk0->unk30->unk4E = gGameWork[0xF34];
+    arg1->unk0->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjKindModel(arg0, 1, 0x302, 0xD);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
     arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
-    arg1->unk4->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->unk4->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->unk4->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->unk4->unk30->unk4F = D_801BBBF0[0xF35];
+    arg1->unk4->unk30->unk4C = gGameWork[0xF32];
+    arg1->unk4->unk30->unk4D = gGameWork[0xF33];
+    arg1->unk4->unk30->unk4E = gGameWork[0xF34];
+    arg1->unk4->unk30->unk4F = gGameWork[0xF35];
     arg1->unk4->unk22 = 0;
-    func_8012C89C(arg0, 2, 0x302, 0x2C);
+    objSetDobjKindModel(arg0, 2, 0x302, 0x2C);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x500;
     arg1->unk8->unk30->unk30 = (s32) D_80259520 | 0x40000000;
     arg1->unk8->unk30->unk4B = 0x60;
-    arg1->unk8->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->unk8->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->unk8->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->unk8->unk30->unk4F = D_801BBBF0[0xF35];
+    arg1->unk8->unk30->unk4C = gGameWork[0xF32];
+    arg1->unk8->unk30->unk4D = gGameWork[0xF33];
+    arg1->unk8->unk30->unk4E = gGameWork[0xF34];
+    arg1->unk8->unk30->unk4F = gGameWork[0xF35];
     arg1->unk8->unk22 = 0;
-    func_8012C89C(arg0, 3, 0x302, 0x18);
+    objSetDobjKindModel(arg0, 3, 0x302, 0x18);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
     arg1->unkC->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
-    arg1->unkC->unk30->unk4C = D_801BBBF0[0xF32];
-    arg1->unkC->unk30->unk4D = D_801BBBF0[0xF33];
-    arg1->unkC->unk30->unk4E = D_801BBBF0[0xF34];
-    arg1->unkC->unk30->unk4F = D_801BBBF0[0xF35];
-    func_8012C89C(arg0, 4, 0x302, 0x11);
-    func_8012CF8C(arg0, &arg1->unk10->unk30->unk40, 0x302, 0x12);
+    arg1->unkC->unk30->unk4C = gGameWork[0xF32];
+    arg1->unkC->unk30->unk4D = gGameWork[0xF33];
+    arg1->unkC->unk30->unk4E = gGameWork[0xF34];
+    arg1->unkC->unk30->unk4F = gGameWork[0xF35];
+    objSetDobjKindModel(arg0, 4, 0x302, 0x11);
+    kindGetSegAddr(arg0, &arg1->unk10->unk30->unk40, 0x302, 0x12);
     arg1->unk10->unk30->unk24 = arg1->unk10->unk30->unk24 | 0x4100;
     arg1->unk10->unk30->unk30 = (s32) D_80259570 | 0x40000000;
     arg1->unk10->unk30->unk8 = 0.0f;
@@ -183,8 +183,8 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     arg1->unk10->unk30->unk4E = 0xFF;
     arg1->unk10->unk30->unk4F = 0xFF;
     arg1->unk10->unk22 = 0;
-    func_8012C89C(arg0, 5, 0x302, 0x14);
-    func_8012CF8C(arg0, &arg1->unk14->unk30->unk40, 0x302, 0x12);
+    objSetDobjKindModel(arg0, 5, 0x302, 0x14);
+    kindGetSegAddr(arg0, &arg1->unk14->unk30->unk40, 0x302, 0x12);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x4100;
     arg1->unk14->unk30->unk30 = (s32) D_80259570 | 0x40000000;
     arg1->unk14->unk30->unk48 = 0xC8;
@@ -196,7 +196,7 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     arg1->unk14->unk30->unk4E = 0xFF;
     arg1->unk14->unk30->unk4F = 0xFF;
     arg1->unk14->unk22 = 0;
-    func_8012C89C(arg0, 6, 0x302, 0x2D);
+    objSetDobjKindModel(arg0, 6, 0x302, 0x2D);
     arg1->unk18->unk30->unk24 = arg1->unk18->unk30->unk24 | 0x100;
     arg1->unk18->unk30->unk30 = (s32) D_80259618 | 0x40000000;
     arg1->unk18->unk30->unk48 = 0;
@@ -204,7 +204,7 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     arg1->unk18->unk30->unk4A = 0;
     arg1->unk18->unk30->unk4B = 0xFF;
     arg1->unk18->unk30->unk12 = 0x1800;
-    func_8012C89C(arg0, 7, 3, 1);
+    objSetDobjKindModel(arg0, 7, 3, 1);
     arg1->unk1C->unk30->unk24 = arg1->unk1C->unk30->unk24 | 0x60100;
     arg1->unk1C->unk30->unk30 = (s32) D_80259668 | 0x40000000;
     arg1->unk1C->unk30->unk18 = 10.0f;
@@ -218,33 +218,33 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     arg0->unk90 = 0;
     arg0->unk92 = 0;
     arg0->unk2C = 0x800;
-    arg0->unk74 = func_8012C97C(0x302, 5);
-    func_8001F74C(arg0);
-    gobjSetMidProc(arg0, (void *) func_80251E6C);
+    arg0->unk74 = kindGetAddr(0x302, 5);
+    gobjSetPausable(arg0);
+    gobjSetMidProc(arg0, (void *) obj077Main);
 }
 
 
-extern void func_801339D0(s32);
+extern void evtFlagClear(s32);
 extern void obj077CamLine25C();
 
-typedef struct func_80251E6C_Inner {
+typedef struct obj077Main_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_80251E6C_Inner;
+} obj077Main_Inner;
 
-typedef struct func_80251E6C_Mid {
+typedef struct obj077Main_Mid {
     u8 pad0[0x30];
-    func_80251E6C_Inner *unk30;
-} func_80251E6C_Mid;
+    obj077Main_Inner *unk30;
+} obj077Main_Mid;
 
-typedef struct func_80251E6C_Args {
+typedef struct obj077Main_Args {
     u8 pad0[0x1C];
-    func_80251E6C_Mid *unk1C;
-} func_80251E6C_Args;
+    obj077Main_Mid *unk1C;
+} obj077Main_Args;
 
-typedef struct func_80251E6C_Obj {
+typedef struct obj077Main_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[0xC];
@@ -253,34 +253,34 @@ typedef struct func_80251E6C_Obj {
     s32 unk74;
     u8 pad3[0x20];
     u8 unk98;
-} func_80251E6C_Obj;
+} obj077Main_Obj;
 
-void func_80251E6C(func_80251E6C_Obj *arg0, func_80251E6C_Args *arg1) {
-    if (func_80126944() == 0) {
+void obj077Main(obj077Main_Obj *arg0, obj077Main_Args *arg1) {
+    if (battleIsActive() == 0) {
         arg0->unk2C = arg0->unk2C | 0x800;
     } else {
         arg0->unk2C = arg0->unk2C & ~0x800;
     }
-    if (func_80133A24(0x130) != 0) {
-        func_801339D0(0x130);
-        func_801FBB30();
+    if (evtFlagTest(0x130) != 0) {
+        evtFlagClear(0x130);
+        hudHpHide();
         func_801C3B2C(2);
         func_801C3B10(1);
         arg1->unk1C->unk30->unk4 = 150.0f;
         arg1->unk1C->unk30->unk8 = 0.0f;
         arg1->unk1C->unk30->unkC = 125.0f;
-        D_801BBBF0[0x204] = 0xFF;
-        D_801BBBF0[0x205] = 0xFF;
-        D_801BBBF0[0x206] = 0xFF;
-        D_801BBBF0[0x207] = 0xFF;
-        D_801BBBF0[0x208] = 0;
-        D_801BBBF0[0x209] = 0xFF;
-        D_801BBBF0[0x20A] = 0;
+        gGameWork[0x204] = 0xFF;
+        gGameWork[0x205] = 0xFF;
+        gGameWork[0x206] = 0xFF;
+        gGameWork[0x207] = 0xFF;
+        gGameWork[0x208] = 0;
+        gGameWork[0x209] = 0xFF;
+        gGameWork[0x20A] = 0;
         arg0->unk74 = 0;
         arg0->unk3C = 0;
         arg0->unk98 = 0;
-        func_801339D0(0x131);
-        func_801339D0(0x132);
+        evtFlagClear(0x131);
+        evtFlagClear(0x132);
         gobjSetMidProc(arg0, obj077CamLine25C);
     }
 }
@@ -311,22 +311,22 @@ typedef struct obj077CamLine25C_Struct { u8 pad[0x2C]; obj077CamLine25C_Struct2C
 typedef struct obj077CamLine25C_Glob { u8 pad[0xE0]; obj077CamLine25C_Struct *unkE0; u8 padE4[4]; obj077CamLine25C_Struct *unkE8; } obj077CamLine25C_Glob;
 
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern s32 func_8015105C(s32);
+extern s32 motionModelCreate(s32);
 extern s32 D_8001EF38(f32, f32);
-void obj077Sound(func_80251E6C_Obj *arg0, s32 arg1);
+void obj077Sound(obj077Main_Obj *arg0, s32 arg1);
 extern s32 func_801C3D20(f32, f32, f32);
 extern const u8 D_8025D5E0[];
 
-#define GG ((obj077CamLine25C_Glob *)D_801BBBF0)
+#define GG ((obj077CamLine25C_Glob *)gGameWork)
 
 #undef GG
 
-#define func_80251E6C_Obj func_80251E6C_Obj__obj077CamLine25C
+#define obj077Main_Obj obj077Main_Obj__obj077CamLine25C
 #define obj077CamLine25C_Glob obj077CamLine25C_Glob__obj077CamLine25C
 #define obj077CamLine25C_Struct obj077CamLine25C_Struct__obj077CamLine25C
 #define obj077CamLine25C_Struct2C obj077CamLine25C_Struct2C__obj077CamLine25C
 #define obj077Sound obj077Sound__obj077CamLine25C
-typedef struct func_80251E6C_Obj {
+typedef struct obj077Main_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[0xC];
@@ -335,7 +335,7 @@ typedef struct func_80251E6C_Obj {
     s32 unk74;
     u8 pad3[0x20];
     u8 unk98;
-} func_80251E6C_Obj;
+} obj077Main_Obj;
 
 
 typedef struct obj077CamLine25C_Struct2C {
@@ -353,58 +353,58 @@ typedef struct obj077CamLine25C_Struct2C {
 typedef struct obj077CamLine25C_Struct { u8 pad[0x2C]; obj077CamLine25C_Struct2C *unk2C; } obj077CamLine25C_Struct;
 typedef struct obj077CamLine25C_Glob { u8 pad[0xE0]; obj077CamLine25C_Struct *unkE0; u8 padE4[4]; obj077CamLine25C_Struct *unkE8; } obj077CamLine25C_Glob;
 
-void obj077Sound(func_80251E6C_Obj *arg0, s32 arg1);
+void obj077Sound(obj077Main_Obj *arg0, s32 arg1);
 
-#define GG ((obj077CamLine25C_Glob *)D_801BBBF0)
+#define GG ((obj077CamLine25C_Glob *)gGameWork)
 
-void obj077CamLine25C(func_80251E6C_Obj *arg0, s32 arg1) {
+void obj077CamLine25C(obj077Main_Obj *arg0, s32 arg1) {
     s16 sp66;
     s32 angle;
     f32 sp5C;
     obj077CamLine25C_Struct2C *p;
 
-    sp5C = func_8001EAD0(GG->unkE0->unk2C->unk12);
+    sp5C = mathSinTbl13(GG->unkE0->unk2C->unk12);
     if (D_801C3DC8(arg0, GG->unkE0->unk2C->unk4, GG->unkE0->unk2C->unk8 + 18.0f, GG->unkE0->unk2C->unkC,
                    sp5C * 40.0f + GG->unkE0->unk2C->unk4, GG->unkE0->unk2C->unk8 + 15.0f,
-                   func_8001EB64(GG->unkE0->unk2C->unk12) * 40.0f + GG->unkE0->unk2C->unkC, 0.1f, 35.0f) == 0
+                   mathCosTbl13(GG->unkE0->unk2C->unk12) * 40.0f + GG->unkE0->unk2C->unkC, 0.1f, 35.0f) == 0
         || func_801C3D20(GG->unkE8->unk2C->unk30, GG->unkE8->unk2C->unk38, 10.0f) != 0) {
         p = GG->unkE0->unk2C;
         sp66 = D_8001EF38(150.0 - p->unk4, 125.0 - p->unkC);
         angle = sp66;
-        sp5C = func_8001EAD0(angle);
-        func_8011AAF4(D_8025D5E0, 0x25C, arg0, 0, 1, 0.0f, 150.0 - sp5C * 70.0f,
+        sp5C = mathSinTbl13(angle);
+        camera_changeEX(D_8025D5E0, 0x25C, arg0, 0, 1, 0.0f, 150.0 - sp5C * 70.0f,
             GG->unkE0->unk2C->unk8 + 15.0f,
-            125.0 - func_8001EB64(sp66) * 70.0f, 0.0f, 150.0f, 14.0f, 125.0f, 0.0f, 35.0f, -1, -1);
+            125.0 - mathCosTbl13(sp66) * 70.0f, 0.0f, 150.0f, 14.0f, 125.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
-        D_8025DE10 = func_8015105C(0xFD);
+        D_8025DE10 = motionModelCreate(0xFD);
         gobjSetMidProc(arg0, obj077Sound);
     }
 }
 #undef GG
-#undef func_80251E6C_Obj
+#undef obj077Main_Obj
 #undef obj077CamLine25C_Glob
 #undef obj077CamLine25C_Struct
 #undef obj077CamLine25C_Struct2C
 #undef obj077Sound
-#define GG ((obj077CamLine25C_Glob *)D_801BBBF0)
+#define GG ((obj077CamLine25C_Glob *)gGameWork)
 #undef GG
 
 typedef struct obj077Sound_Struct2 { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } obj077Sound_Struct2;
 typedef struct obj077Sound_Struct1 { u8 pad[0x2C]; obj077Sound_Struct2 *unk2C; } obj077Sound_Struct1;
 typedef struct obj077Sound_Struct0 { u8 pad[0xE0]; obj077Sound_Struct1 *unkE0; } obj077Sound_Struct0;
 extern void obj074CreateChild2(f32, f32, f32);
-extern s16 func_8001EF38(f32, f32);
-extern s32 func_801512CC(void *, f32, f32, f32);
-extern s32 func_80151430(void *, s32);
-extern s32 func_801515B0(void *, s32, s32);
-extern s32 func_80151700(void *, u8, s32);
-extern s32 func_801517CC(s32);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern s32 motionModelSetPos(void *, f32, f32, f32);
+extern s32 motionModelSetRotY(void *, s32);
+extern s32 motionModelSetPartAlpha(void *, s32, s32);
+extern s32 motionModelSetPartDisplayList(void *, u8, s32);
+extern s32 motionModelIsValid(s32);
 
 extern u8 D_8017BAD8[];
 extern u8 obj077Effects[];
-#define G ((obj077Sound_Struct0 *)D_801BBBF0)
+#define G ((obj077Sound_Struct0 *)gGameWork)
 
-void obj077Sound(func_80251E6C_Obj *arg0, s32 arg1)
+void obj077Sound(obj077Main_Obj *arg0, s32 arg1)
 {
   obj077Sound_Struct2 *p;
   s32 i;
@@ -415,29 +415,29 @@ void obj077Sound(func_80251E6C_Obj *arg0, s32 arg1)
   if (c == 0)
   {
     obj074CreateChild2(150.0f, 0.100000001f, 125.0f);
-    p = ((obj077Sound_Struct0 *) D_801BBBF0)->unkE0->unk2C;
-    ((obj077Sound_Struct0 *) D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38(150.0 - ((obj077Sound_Struct0 *) D_801BBBF0)->unkE0->unk2C->unk4, 125.0 - ((obj077Sound_Struct0 *) D_801BBBF0)->unkE0->unk2C->unkC);
+    p = ((obj077Sound_Struct0 *) gGameWork)->unkE0->unk2C;
+    ((obj077Sound_Struct0 *) gGameWork)->unkE0->unk2C->unk12 = mathAtan2Tbl13(150.0 - ((obj077Sound_Struct0 *) gGameWork)->unkE0->unk2C->unk4, 125.0 - ((obj077Sound_Struct0 *) gGameWork)->unkE0->unk2C->unkC);
     sndPlay(0x182);
   }
-  if ((c >= 0x1E) && (func_801517CC(D_8025DE10) != 0))
+  if ((c >= 0x1E) && (motionModelIsValid(D_8025DE10) != 0))
   {
-    func_801512CC(D_8025DE10, 150.0f, 0.0f, 125.0f);
-    if (((obj077Sound_Struct0 *) D_801BBBF0)->unkE0->unk2C->unk4)
+    motionModelSetPos(D_8025DE10, 150.0f, 0.0f, 125.0f);
+    if (((obj077Sound_Struct0 *) gGameWork)->unkE0->unk2C->unk4)
     {
     }
-    p = ((obj077Sound_Struct0 *) D_801BBBF0)->unkE0->unk2C;
-    func_80151430(D_8025DE10, func_8001EF38(p->unk4 - 150.0, p->unkC - 125.0) & 0xFFFF);
+    p = ((obj077Sound_Struct0 *) gGameWork)->unkE0->unk2C;
+    motionModelSetRotY(D_8025DE10, mathAtan2Tbl13(p->unk4 - 150.0, p->unkC - 125.0) & 0xFFFF);
     i = 0;
-    if (func_801516CC(D_8025DE10) > 0)
+    if (motionModelGetPartCount(D_8025DE10) > 0)
     {
       do
       {
         t = i & 0xFF;
-        func_80151700(D_8025DE10, t, D_8017BAD8);
-        func_801515B0(D_8025DE10, t & 0xFF, 0);
+        motionModelSetPartDisplayList(D_8025DE10, t, D_8017BAD8);
+        motionModelSetPartAlpha(D_8025DE10, t & 0xFF, 0);
         i++;
       }
-      while (i < func_801516CC(D_8025DE10));
+      while (i < motionModelGetPartCount(D_8025DE10));
     }
     arg0->unk3C = 0;
     gobjSetMidProc(arg0, obj077Effects);
@@ -524,9 +524,9 @@ void obj077Effects(obj077Effects_Struct *arg0, s32 arg1) {
         sp48 = (f32)(1.0 + ((f64)randInt(0x64) / 100.0));
         t = (s32)sp4C;
         sp30 = (s16)t;
-        sp34 = func_8001EAD0((s16)t);
+        sp34 = mathSinTbl13((s16)t);
         sp38 = randInt(0x64);
-        fxPoolSpawn((f32)((f64)(sp34 * sp48) + 150.0), (f32)(((f64)(f32)sp38 / 10.0) + 10.0f), (f32)((f64)(func_8001EB64(*(s16 *)((u8 *)&sp30 + 2)) * sp48) + 125.0), 0.0f, 0.0f, 0.0f, 9);
+        fxPoolSpawn((f32)((f64)(sp34 * sp48) + 150.0), (f32)(((f64)(f32)sp38 / 10.0) + 10.0f), (f32)((f64)(mathCosTbl13(*(s16 *)((u8 *)&sp30 + 2)) * sp48) + 125.0), 0.0f, 0.0f, 0.0f, 9);
     }
     if (s >= 0x28) {
         arg0->unk3C = 0;
@@ -627,15 +627,15 @@ void obj077SetFlag131(obj077SetFlag131_Struct *arg0)
   func_801C4058(arg0, -0.02f, -0.15f, 0);
   if (((s32) temp_s0) >= 0x2D)
   {
-    func_80133980(0x131);
+    evtFlagSet(0x131);
     arg0->unk3C = 0;
- var_s0 = 1; if (func_801516CC(D_8025DE10) >= 2) { do {
+ var_s0 = 1; if (motionModelGetPartCount(D_8025DE10) >= 2) { do {
         obj074CreateChild(D_8025DE10, var_s0 & 0xFF);
         var_s0 += 1;
       }
-      while (var_s0 < func_801516CC(D_8025DE10));
+      while (var_s0 < motionModelGetPartCount(D_8025DE10));
     }
-    func_8015115C(D_8025DE10, D_802594B4);
+    motionModelPlay(D_8025DE10, D_802594B4);
     sndPlay(0x185);
     gobjSetMidProc(arg0, obj077SetFlag132);
   }
@@ -645,8 +645,8 @@ void obj077SetFlag131(obj077SetFlag131_Struct *arg0)
 
 #undef obj077SetFlag132
 #define gobjSetMidProc gobjSetMidProc__obj077SetFlag132
-#define func_80133980 func_80133980__obj077SetFlag132
-#define func_801516CC func_801516CC__obj077SetFlag132
+#define evtFlagSet evtFlagSet__obj077SetFlag132
+#define motionModelGetPartCount motionModelGetPartCount__obj077SetFlag132
 #define func_801C4058 func_801C4058__obj077SetFlag132
 #define obj077Effects3 obj077Effects3__obj077SetFlag132
 #define obj077LightFlicker_Struct obj077LightFlicker_Struct__obj077SetFlag132
@@ -670,9 +670,9 @@ struct obj077SetFlag132_Arg1 {
     struct obj077SetFlag132_Sub *unk1C;
 };
 extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
-extern void func_80133980(s32 arg0);
+extern void evtFlagSet(s32 arg0);
 extern void gobjSetMidProc(void *arg0, void *arg1);
-extern s32 func_801516CC(s32 arg0);
+extern s32 motionModelGetPartCount(s32 arg0);
 extern void obj077Effects3();
 
 void obj077SetFlag132(struct obj077SetFlag132_Struct *arg0, struct obj077SetFlag132_Arg1 *arg1) {
@@ -681,18 +681,18 @@ void obj077SetFlag132(struct obj077SetFlag132_Struct *arg0, struct obj077SetFlag
     obj077LightFlicker((obj077LightFlicker_Struct *)arg0, (s32)arg1);
     func_801C4058(arg0, -0.02f, -0.15f, 0);
     if (arg0->unk3C++ >= 0x5A) {
-        func_80133980(0x132);
+        evtFlagSet(0x132);
         arg0->unk3C = 0;
         arg1->unk1C->unk22 = 1;
-        for (var_s0 = 0; var_s0 < func_801516CC(D_8025DE10); var_s0++) {
-            func_80151700(D_8025DE10, var_s0, D_8017BAD8);
+        for (var_s0 = 0; var_s0 < motionModelGetPartCount(D_8025DE10); var_s0++) {
+            motionModelSetPartDisplayList(D_8025DE10, var_s0, D_8017BAD8);
         }
         gobjSetMidProc(arg0, obj077Effects3);
     }
 }
 #undef gobjSetMidProc
-#undef func_80133980
-#undef func_801516CC
+#undef evtFlagSet
+#undef motionModelGetPartCount
 #undef func_801C4058
 #undef obj077Effects3
 #undef obj077LightFlicker_Struct
@@ -772,11 +772,11 @@ void obj077Effects3(obj077Effects3_Obj *arg0, obj077Effects3_A *arg1) {
         arg0->unk98 += 4;
     }
     i = 0;
-    if (func_801516CC(D_8025DE10) > 0) {
+    if (motionModelGetPartCount(D_8025DE10) > 0) {
         do {
-            func_801515B0(D_8025DE10, i & 0xFF, arg0->unk98);
+            motionModelSetPartAlpha(D_8025DE10, i & 0xFF, arg0->unk98);
             i += 1;
-        } while (i < func_801516CC(D_8025DE10));
+        } while (i < motionModelGetPartCount(D_8025DE10));
     }
     if (sp38 >= 0x34) {
         if (sp38 == 0x34) {
@@ -792,29 +792,29 @@ void obj077Effects3(obj077Effects3_Obj *arg0, obj077Effects3_A *arg1) {
             arg1->unk10->unk22 = 1;
             arg1->unk14->unk22 = 1;
             arg1->unk8->unk22 = 1;
-            ((obj077Effects3_G *)D_801BBBF0)->unkE0->unk2C->unk4 += func_8001EAD0(((obj077Effects3_G *)D_801BBBF0)->unkE0->unk2C->unk12) * 20.0f;
-            ((obj077Effects3_G *)D_801BBBF0)->unkE0->unk2C->unkC += func_8001EB64(((obj077Effects3_G *)D_801BBBF0)->unkE0->unk2C->unk12) * 20.0f;
-            D_801BBBF0[0xF20] = 0x32;
-            D_801BBBF0[0xF21] = 0x3E;
-            D_801BBBF0[0xF22] = 0x1E;
-            D_801BBBF0[0xF23] = 1;
-            D_801BBBF0[0xF24] = 0x6E;
-            D_801BBBF0[0xF25] = 1;
-            D_801BBBF0[0xF26] = 6;
-            ((s8 *)D_801BBBF0)[0xF27] = -0x7D;
-            ((s8 *)D_801BBBF0)[0xF28] = -0xA;
-            D_801BBBF0[0xF29] = 0xC8;
-            D_801BBBF0[0xF2A] = 0xC8;
-            D_801BBBF0[0xF2B] = 0xC8;
-            D_801BBBF0[0xF2C] = 0xF;
-            D_801BBBF0[0xF2D] = 0x51;
-            ((s8 *)D_801BBBF0)[0xF2E] = -0x40;
-            D_801BBBF0[0xF32] = 0;
-            D_801BBBF0[0xF33] = 0;
-            D_801BBBF0[0xF34] = 0;
-            D_801BBBF0[0xF35] = 0xB9;
-            *(f32 *)&D_801BBBF0[0x29C] = 5.0f;
-            *(f32 *)&D_801BBBF0[0x2A0] = 200.0f;
+            ((obj077Effects3_G *)gGameWork)->unkE0->unk2C->unk4 += mathSinTbl13(((obj077Effects3_G *)gGameWork)->unkE0->unk2C->unk12) * 20.0f;
+            ((obj077Effects3_G *)gGameWork)->unkE0->unk2C->unkC += mathCosTbl13(((obj077Effects3_G *)gGameWork)->unkE0->unk2C->unk12) * 20.0f;
+            gGameWork[0xF20] = 0x32;
+            gGameWork[0xF21] = 0x3E;
+            gGameWork[0xF22] = 0x1E;
+            gGameWork[0xF23] = 1;
+            gGameWork[0xF24] = 0x6E;
+            gGameWork[0xF25] = 1;
+            gGameWork[0xF26] = 6;
+            ((s8 *)gGameWork)[0xF27] = -0x7D;
+            ((s8 *)gGameWork)[0xF28] = -0xA;
+            gGameWork[0xF29] = 0xC8;
+            gGameWork[0xF2A] = 0xC8;
+            gGameWork[0xF2B] = 0xC8;
+            gGameWork[0xF2C] = 0xF;
+            gGameWork[0xF2D] = 0x51;
+            ((s8 *)gGameWork)[0xF2E] = -0x40;
+            gGameWork[0xF32] = 0;
+            gGameWork[0xF33] = 0;
+            gGameWork[0xF34] = 0;
+            gGameWork[0xF35] = 0xB9;
+            *(f32 *)&gGameWork[0x29C] = 5.0f;
+            *(f32 *)&gGameWork[0x2A0] = 200.0f;
             arg0->unk3C = 0;
             gobjSetMidProc(arg0, obj077CamLine355);
         }
@@ -878,11 +878,11 @@ void obj077CamLine355(obj077CamLine355_A0 *arg0, obj077CamLine355_A1 *arg1) {
     obj077PartsAnimate(arg0, arg1);
     if (n >= 0x14) {
         if (n == 0x14) {
-            a = func_80151478(D_8025DE10);
-            s = func_8001EAD0(a);
-            t = func_8001EB64(a);
-            func_8011AAF4(D_8025D628, 0x355, arg0, 0, 1, 0.0f, s * 100.0f + 150.0, 45.0f, t * 100.0f + 125.0, 0.0f, 150.0f, 12.0f, 125.0f, 0.0f, 35.0f, -1, -1);
-            func_8015115C(D_8025DE10, D_802594C0);
+            a = motionModelGetRotY(D_8025DE10);
+            s = mathSinTbl13(a);
+            t = mathCosTbl13(a);
+            camera_changeEX(D_8025D628, 0x355, arg0, 0, 1, 0.0f, s * 100.0f + 150.0, 45.0f, t * 100.0f + 125.0, 0.0f, 150.0f, 12.0f, 125.0f, 0.0f, 35.0f, -1, -1);
+            motionModelPlay(D_8025DE10, D_802594C0);
             sndPlay(0x228);
         } else {
             func_801C4058(arg0, -0.15f, -0.25f, 0);
@@ -897,10 +897,10 @@ void obj077CamLine355(obj077CamLine355_A0 *arg0, obj077CamLine355_A1 *arg1) {
 }
 
 #undef obj077StartBattle
-#define func_801270C0 func_801270C0__obj077StartBattle
+#define battleStartFromField battleStartFromField__obj077StartBattle
 #define randInt randInt__obj077StartBattle
 #define func_801C2F0C func_801C2F0C__obj077StartBattle
-#define func_801FA2E0 func_801FA2E0__obj077StartBattle
+#define encounterBannerShow encounterBannerShow__obj077StartBattle
 #define obj077Sound2 obj077Sound2__obj077StartBattle
 #define LP(p, l) LQ(p, l)
 #define LQ(p, l) p##_##l
@@ -911,8 +911,8 @@ typedef struct obj077StartBattle_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 } obj077StartBattle_Struct;
-extern s32 func_801270C0(s32);
-extern s32 func_801FA2E0(void);
+extern s32 battleStartFromField(s32);
+extern s32 encounterBannerShow(void);
 extern void obj077Sound2();
 
 void obj077StartBattle(obj077StartBattle_Struct *arg0, void *arg1) {
@@ -925,25 +925,25 @@ void obj077StartBattle(obj077StartBattle_Struct *arg0, void *arg1) {
     if (s < 0x3C && !(s % 2)) {
         sp44 = randInt(0x2000);
         sp40 = (f32)((f64)randInt(0x1E) / 10.0 + 2.0);
-        fxPoolSpawn((f32)((f64)(func_8001EAD0((s16)sp44) * sp40) + 150.0), 14.0f, (f32)((f64)(func_8001EB64((s16)sp44) * sp40) + 125.0), 0.0f, 0.400000006f, 0.0f, 5);
+        fxPoolSpawn((f32)((f64)(mathSinTbl13((s16)sp44) * sp40) + 150.0), 14.0f, (f32)((f64)(mathCosTbl13((s16)sp44) * sp40) + 125.0), 0.0f, 0.400000006f, 0.0f, 5);
     }
     if (s < 0x78) {
         func_801C4058(arg0, -0.15f, -0.25f, 0);
     }
     if (s == 0x78) {
-        func_801FA2E0();
+        encounterBannerShow();
     }
-    if (s >= 0x96 && func_801270C0(D_8025DE10) != 0) {
+    if (s >= 0x96 && battleStartFromField(D_8025DE10) != 0) {
         func_801C2F0C(1, NULL);
         gobjSetMidProc(arg0, obj077Sound2);
     }
 }
 #undef LP
 #undef LQ
-#undef func_801270C0
+#undef battleStartFromField
 #undef randInt
 #undef func_801C2F0C
-#undef func_801FA2E0
+#undef encounterBannerShow
 #undef obj077Sound2
 #define obj077StartBattle obj077StartBattle__decl
 
@@ -954,10 +954,10 @@ extern void gobjSetMidProc(void *, void *);
 extern void obj077WaitBattle(s32 arg0);
 
 void obj077Sound2(s32 arg0, s32 arg1) {
-    func_80126968();
+    sndBgmSave();
     D_801BBF90[2] = 0x136;
-    func_801268CC(0);
-    func_80020744(0xA);
+    roomQueueStateMask(0);
+    sndPlay2(0xA);
     gobjSetMidProc(arg0, obj077WaitBattle);
 }
 #undef gobjSetMidProc
@@ -969,11 +969,11 @@ extern void gobjSetMidProc(void *, void *);
 
 void obj077WaitBattle(s32 arg0) {
     obj077PartsAnimate();
-    if (func_80133A24(0x136) != 0) {
-        if (func_80126944() != 1) {
+    if (evtFlagTest(0x136) != 0) {
+        if (battleIsActive() != 1) {
             func_801C3B2C(2);
             func_801C3B10(1);
-            func_801FBB30();
+            hudHpHide();
             gobjSetMidProc(arg0, obj077CamReturn);
         }
     }
@@ -986,10 +986,10 @@ extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 
 extern void obj077PlayerActs();
 
-void obj077CamReturn(func_80251E6C_Obj *arg0) {
+void obj077CamReturn(obj077Main_Obj *arg0) {
     extern void obj077PartsAnimate();
     obj077PartsAnimate();
-    func_801C42DC(0xFF, 0xFF, 0xFF, D_801BBBF0[0xF23], D_801BBBF0[0xF24], D_801BBBF0[0xF25], (s8)D_801BBBF0[0xF26], (s8)D_801BBBF0[0xF27], (s8)D_801BBBF0[0xF28], D_801BBBF0[0xF29], D_801BBBF0[0xF2A], D_801BBBF0[0xF2B], (s8)D_801BBBF0[0xF2C], (s8)D_801BBBF0[0xF2D], (s8)D_801BBBF0[0xF2E], D_801BBBF0[0xF32], D_801BBBF0[0xF33], D_801BBBF0[0xF34], D_801BBBF0[0xF35], *(f32 *)&D_801BBBF0[0x29C], *(f32 *)&D_801BBBF0[0x2A0], 2, 0.0f);
+    func_801C42DC(0xFF, 0xFF, 0xFF, gGameWork[0xF23], gGameWork[0xF24], gGameWork[0xF25], (s8)gGameWork[0xF26], (s8)gGameWork[0xF27], (s8)gGameWork[0xF28], gGameWork[0xF29], gGameWork[0xF2A], gGameWork[0xF2B], (s8)gGameWork[0xF2C], (s8)gGameWork[0xF2D], (s8)gGameWork[0xF2E], gGameWork[0xF32], gGameWork[0xF33], gGameWork[0xF34], gGameWork[0xF35], *(f32 *)&gGameWork[0x29C], *(f32 *)&gGameWork[0x2A0], 2, 0.0f);
     if (func_801C3DC8(arg0, 190.0f, 75.0f, 160.0f, -5.0f, 180.0f, 140.0f, 0.100000001f, 35.0f) == 0) {
         arg0->unk3C = 0;
         sndPlay(0x150);
@@ -1145,10 +1145,10 @@ void obj077PlayerActs(obj077PlayerActs_Struct *a0, obj077PlayerActs_StructArgs *
         arg1->unkC->unk22 = 0;
         arg1->unk0->unk30->unk30 = (u32)D_80259520 | 0x40000000;
         sndPlay(0x18A);
-        sp24 = func_80133A24(0x135) == 0;
-        sp28 = func_80133A24(0x134) == 0;
-        sp2C = func_80133A24(0x133) == 0;
-        arg0->unk99 = (((4 - (func_80133A24(0x136) == 0)) - sp2C) - sp28) - sp24;
+        sp24 = evtFlagTest(0x135) == 0;
+        sp28 = evtFlagTest(0x134) == 0;
+        sp2C = evtFlagTest(0x133) == 0;
+        arg0->unk99 = (((4 - (evtFlagTest(0x136) == 0)) - sp2C) - sp28) - sp24;
         if (arg0->unk99 == 1) goto L1;
         if (arg0->unk99 == 2) goto L2;
         if (arg0->unk99 == 3) goto L3;
@@ -1188,8 +1188,8 @@ void obj077PlayerActs(obj077PlayerActs_Struct *a0, obj077PlayerActs_StructArgs *
 
 
 #define D_8025D718 D_8025D718__obj077PlayerAct5
-#define func_80126880 func_80126880__obj077PlayerAct5
-#define func_801505AC func_801505AC__obj077PlayerAct5
+#define roomBroadcastSignal roomBroadcastSignal__obj077PlayerAct5
+#define doorGetByIndex doorGetByIndex__obj077PlayerAct5
 #define func_801C2F0C func_801C2F0C__obj077PlayerAct5
 #define func_801C3044 func_801C3044__obj077PlayerAct5
 #define obj077PlayerAct1 obj077PlayerAct1__obj077PlayerAct5
@@ -1254,21 +1254,21 @@ typedef struct obj077PlayerAct5_StructEntity {
     s32 state;
 } obj077PlayerAct5_StructEntity;
 extern s32 func_801C3044(s32, void *);
-extern s32 func_80126880(u16);
-extern obj077PlayerAct5_StructEntity *func_801505AC(s32);
+extern s32 roomBroadcastSignal(u16);
+extern obj077PlayerAct5_StructEntity *doorGetByIndex(s32);
 extern u8 D_8025D718[];
 
-#define GLOBAL ((obj077PlayerAct5_StructGlobal *)D_801BBBF0)
+#define GLOBAL ((obj077PlayerAct5_StructGlobal *)gGameWork)
 
 #undef GLOBAL
-#undef func_80126880
-#undef func_801505AC
+#undef roomBroadcastSignal
+#undef doorGetByIndex
 #undef func_801C2F0C
 #undef func_801C3044
 #undef obj077PlayerAct1
 #undef obj077PlayerAct1_StructArg
-#define func_80126880 func_80126880__obj077PlayerAct5_cdb80060
-#define func_801505AC func_801505AC__obj077PlayerAct5_cdb80060
+#define roomBroadcastSignal roomBroadcastSignal__obj077PlayerAct5_cdb80060
+#define doorGetByIndex doorGetByIndex__obj077PlayerAct5_cdb80060
 #define func_801C2F0C func_801C2F0C__obj077PlayerAct5_cdb80060
 #define func_801C3044 func_801C3044__obj077PlayerAct5_cdb80060
 #define obj077PlayerAct5_StructCamera obj077PlayerAct5_StructCamera__obj077PlayerAct5_cdb80060
@@ -1339,10 +1339,10 @@ typedef struct obj077PlayerAct5_StructEntity {
     s32 state;
 } obj077PlayerAct5_StructEntity;
 extern s32 func_801C3044();
-extern s32 func_80126880(u16);
-extern obj077PlayerAct5_StructEntity *func_801505AC(s32);
+extern s32 roomBroadcastSignal(u16);
+extern obj077PlayerAct5_StructEntity *doorGetByIndex(s32);
 
-#define GLOBAL ((obj077PlayerAct5_StructGlobal *)D_801BBBF0)
+#define GLOBAL ((obj077PlayerAct5_StructGlobal *)gGameWork)
 
 void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_StructArgs *arg1) {
     u32 alpha;
@@ -1373,13 +1373,13 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
         }
     }
     angle = (f32)((s16)((arg0->timer * 0x2D) + GLOBAL->camera->position->angle) & 0x1FFF);
-    GLOBAL->x = GLOBAL->camera->position->x - (func_8001EAD0(angle) * 15.0);
+    GLOBAL->x = GLOBAL->camera->position->x - (mathSinTbl13(angle) * 15.0);
     GLOBAL->y = GLOBAL->camera->position->y;
-    GLOBAL->z = GLOBAL->camera->position->z - (func_8001EB64(angle) * 15.0);
+    GLOBAL->z = GLOBAL->camera->position->z - (mathCosTbl13(angle) * 15.0);
     GLOBAL->tx = GLOBAL->camera->position->x;
     GLOBAL->ty = GLOBAL->camera->position->y + 20.0f;
     GLOBAL->tz = GLOBAL->camera->position->z;
-    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x455, arg0, 0, 1,
+    camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x455, arg0, 0, 1,
                   0.0f, GLOBAL->x, GLOBAL->y, GLOBAL->z, 0.0f, GLOBAL->tx, GLOBAL->ty, GLOBAL->tz, 0.0f, 35.0f, -1, -1);
     func_801C42DC(GLOBAL->unkF36, GLOBAL->unkF37, GLOBAL->unkF38, GLOBAL->unkF39,
                   GLOBAL->unkF3A, GLOBAL->unkF3B, GLOBAL->unkF3C, GLOBAL->unkF3D,
@@ -1397,20 +1397,20 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
         arg1->unk8->unk22 = 0;
         arg1->unk14->unk22 = 0;
         arg1->unk4->unk22 = 1;
-        entity = func_801505AC(3);
+        entity = doorGetByIndex(3);
         entity->node->unk22 = 0;
         entity->state = 0;
-        entity = func_801505AC(4);
+        entity = doorGetByIndex(4);
         entity->node->unk22 = 0;
         entity->state = 0;
-        func_80126880(0x10);
+        roomBroadcastSignal(0x10);
         arg0->flags &= ~0x800;
         gobjSetMidProc(arg0, obj077PlayerAct1);
     }
 }
 #undef GLOBAL
-#undef func_80126880
-#undef func_801505AC
+#undef roomBroadcastSignal
+#undef doorGetByIndex
 #undef func_801C2F0C
 #undef func_801C3044
 #undef obj077PlayerAct5_StructCamera
@@ -1421,17 +1421,17 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
 #undef obj077PlayerAct5_StructPosition
 #undef obj077PlayerAct1
 #undef obj077PlayerAct1_StructArg
-#define GLOBAL ((obj077PlayerAct5_StructGlobal *)D_801BBBF0)
-#define func_80126880 func_80126880__obj077PlayerAct5
-#define func_801505AC func_801505AC__obj077PlayerAct5
+#define GLOBAL ((obj077PlayerAct5_StructGlobal *)gGameWork)
+#define roomBroadcastSignal roomBroadcastSignal__obj077PlayerAct5
+#define doorGetByIndex doorGetByIndex__obj077PlayerAct5
 #define func_801C2F0C func_801C2F0C__obj077PlayerAct5
 #define func_801C3044 func_801C3044__obj077PlayerAct5
 #define obj077PlayerAct1 obj077PlayerAct1__obj077PlayerAct5
 #define obj077PlayerAct1_StructArg obj077PlayerAct1_StructArg__obj077PlayerAct5
 #undef GLOBAL
 #undef D_8025D718
-#undef func_80126880
-#undef func_801505AC
+#undef roomBroadcastSignal
+#undef doorGetByIndex
 #undef func_801C2F0C
 #undef func_801C3044
 #undef obj077PlayerAct1
@@ -1472,7 +1472,7 @@ extern obj077PlayerAct1_StructOuter *D_801BBCD0;
 extern obj077PlayerAct1_StructOuter *D_801BBCD8;
 extern u8 D_8025D758[];
 
-extern void func_801FBB20(void);
+extern void hudHpShow(void);
 
 #undef obj077WaitFlag138
 #undef obj077WaitFlag138_Struct
@@ -1569,17 +1569,17 @@ void obj077PlayerAct1(obj077PlayerAct1_StructArg *arg0, s32 arg1) {
     s32 result;
     f32 sine;
 
-    sine = func_8001EAD0(D_801BBCD0->inner->angle);
+    sine = mathSinTbl13(D_801BBCD0->inner->angle);
     result = D_801C3DC8(arg0, D_801BBCD0->inner->x - sine * 40.0, D_801BBCD0->inner->y + 20.0f,
-            D_801BBCD0->inner->z - func_8001EB64(D_801BBCD0->inner->angle) * 40.0,
+            D_801BBCD0->inner->z - mathCosTbl13(D_801BBCD0->inner->angle) * 40.0,
             D_801BBCD0->inner->x, D_801BBCD0->inner->y + 17.0f, D_801BBCD0->inner->z, 0.200000003f, 35.0f);
     if (result == 0) {
-        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x485, arg0, 2, 1, 0.0f,
+        camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x485, arg0, 2, 1, 0.0f,
             D_801BBCD8->inner->a, D_801BBCD8->inner->b, D_801BBCD8->inner->c, 0.0f,
             D_801BBCD8->inner->d, D_801BBCD8->inner->e, D_801BBCD8->inner->f, 0.0f, 35.0f, -1, -1);
         arg0->state = 0;
         func_801C2F0C(1, NULL);
-        func_801FBB20();
+        hudHpShow();
         gobjSetMidProc(arg0, obj077WaitFlag138);
     }
 }
@@ -1634,7 +1634,7 @@ struct obj077WaitFlag138_Struct {
 extern void obj077WaitFlag138B();
 
 void obj077WaitFlag138(s32 arg0, struct obj077WaitFlag138_Struct *arg1) {
-    if (func_80133A24(0x138) != 0) {
+    if (evtFlagTest(0x138) != 0) {
         arg1->unk4->unk22 = 0;
         gobjSetMidProc(arg0, obj077WaitFlag138B);
     }
@@ -1655,7 +1655,7 @@ typedef struct obj077WaitFlag138B_Struct {
 
 
 void obj077WaitFlag138B(s32 arg0, obj077WaitFlag138B_Struct *arg1) {
-    if (func_80133A24(0x138) != 0) {
+    if (evtFlagTest(0x138) != 0) {
         arg1->unk4->unk22 = 0;
     }
 }
@@ -1674,8 +1674,8 @@ void obj077LightFlicker(obj077LightFlicker_Struct *arg0, s32 arg1) {
     sp1C = arg0->unk96;
     temp_v0 = sp1C;
     arg0->unk96 = temp_v0 + 1;
-    D_801BBDA0[0x56] = (u32)(((f64)func_8001EB64((s16)(temp_v0 * 0x64) & 0x1FFF) * 25.5) + 229.5);
-    D_801BBDA0[0x59] = (u32)(((f64)func_8001EB64((s16)(sp1C * 0x6E) & 0x1FFF) * 25.5) + 229.5);
+    D_801BBDA0[0x56] = (u32)(((f64)mathCosTbl13((s16)(temp_v0 * 0x64) & 0x1FFF) * 25.5) + 229.5);
+    D_801BBDA0[0x59] = (u32)(((f64)mathCosTbl13((s16)(sp1C * 0x6E) & 0x1FFF) * 25.5) + 229.5);
 }
 
 

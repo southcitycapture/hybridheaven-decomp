@@ -1,8 +1,8 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_802237B0(void *arg0, s32 arg1);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 extern void battleGrappleIdle();
 
 
@@ -48,14 +48,14 @@ typedef struct battleGrappleStick_G {
     s16 unkB98;
 } battleGrappleStick_G;
 
-#define GS ((battleGrappleStick_G *)D_801BBBF0)
+#define GS ((battleGrappleStick_G *)gGameWork)
 /* compiled-out debug print */
 #ifndef DPRINT
 #define DPRINT(args) ((void)(args))
 #endif
 extern void battleGrappleStep();
 /* atan2-like: two float arguments only (the file's earlier 3-argument prototype passes a stray pointer) */
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 
 void battleGrappleStick(battleGrappleStick_O *arg0, battleGrappleStick_Top *arg1) {
     battleGrappleStick_V *ent;
@@ -91,8 +91,8 @@ void battleGrappleStick(battleGrappleStick_O *arg0, battleGrappleStick_Top *arg1
     sqy = fy * fy;
     dist = sqx + sqy;
     if (dist > 1.0 && (ent->b3 == 0 || (ent->b3 == 1 && ent->b4 == 1))) {
-        func_802237B0(arg0, 1);
-        battleGrappleStep(arg0, arg1, (s16)(func_8001EF38(fx, fy) + cam));
+        battleFighterSetCamFollow(arg0, 1);
+        battleGrappleStep(arg0, arg1, (s16)(mathAtan2Tbl13(fx, fy) + cam));
         return;
     }
     battleGrappleIdle(arg0, arg1);

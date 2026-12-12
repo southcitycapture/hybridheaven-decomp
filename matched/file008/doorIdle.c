@@ -12,13 +12,13 @@ typedef struct obj013Init_Struct_Table {
     u16 unk10;
     u8 pad12[2];
 } obj013Init_Struct_Table;
-extern obj013Init_Struct_Table D_8018294C[];
-extern u8 D_801BBBF0[];
+extern obj013Init_Struct_Table gDoorKindTable[];
+extern u8 gGameWork[];
 extern s32 gDoorCameraBusy;
 extern s32 D_801C3B5C(void);
 void gobjSetMidProc();
-float func_8001EAD0(short);
-float func_8001EB64(short);
+float mathSinTbl13(short);
+float mathCosTbl13(short);
 typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
@@ -94,7 +94,7 @@ typedef struct doorIdle_Struct_Table {
     u16 value;
     u8 pad[18];
 } doorIdle_Struct_Table;
-#define FG ((doorIdle_Struct_G *)D_801BBBF0)
+#define FG ((doorIdle_Struct_G *)gGameWork)
 
 void doorIdle(doorIdle_Struct_Arg *arg0) {
     s16 angle;
@@ -110,8 +110,8 @@ void doorIdle(doorIdle_Struct_Arg *arg0) {
     extern const f64 D_80190670;
     extern const f64 D_80190678;
     extern s32 gDoorCameraBusy;
-extern s16 func_8001EF38(f32, f32);
-extern s32 func_80126944(void);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern s32 battleIsActive(void);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B70(void);
@@ -122,24 +122,24 @@ extern s32 func_801C3D20(f32, f32, f32);
 extern s32 func_801C3B88();
 extern void func_801C3B7C(s32);
 extern s32 doorIsPlayerTarget(s32 arg0);
-extern float func_8001EAD0(short);
-extern float func_8001EB64(short);
+extern float mathSinTbl13(short);
+extern float mathCosTbl13(short);
 extern void doorCodePrompt();
 extern void doorRequestRoomLoad();
 
-    callback = gDoorIdleProcs[D_8018294C[arg0->index].unk4];
+    callback = gDoorIdleProcs[gDoorKindTable[arg0->index].unk4];
     if (callback != NULL) {
         callback();
     }
     pos = arg0->pos;
-    if (func_801C3D20((f32)pos->x / 10.0, (f32)pos->z / 10.0, (f32)(u32)*(u16 *)D_8018294C[arg0->index].pad6 + 12.0f) &&
+    if (func_801C3D20((f32)pos->x / 10.0, (f32)pos->z / 10.0, (f32)(u32)*(u16 *)gDoorKindTable[arg0->index].pad6 + 12.0f) &&
         (playerHeight = FG->obj->data->y, height = (f32)arg0->pos->y / 10.0, height - 5.0 <= playerHeight) &&
-        playerHeight < height + 40.0 && func_80126944() == 0) {
+        playerHeight < height + 40.0 && battleIsActive() == 0) {
         arg0->flags |= 0x800;
     } else {
         arg0->flags &= ~0x800;
     }
-    if (doorIsPlayerTarget((s32)arg0) != 0 && func_80126944() != 1) {
+    if (doorIsPlayerTarget((s32)arg0) != 0 && battleIsActive() != 1) {
         func_801C3B88();
         func_801C3B7C(0);
         if (arg0->flags91 & 0x40) {
@@ -149,7 +149,7 @@ extern void doorRequestRoomLoad();
         FG->flags |= 1;
         FG->id = arg0->id;
         arg0->value = 0.0f;
-        type = D_8018294C[arg0->index].unk4;
+        type = gDoorKindTable[arg0->index].unk4;
         if (type == 0 || type == 0x22) {
             arg0->state = 2;
         } else {
@@ -167,17 +167,17 @@ extern void doorRequestRoomLoad();
             } else {
                 angle = arg0->sub->unk30->unk12;
             }
-            trig = func_8001EAD0(angle);
+            trig = mathSinTbl13(angle);
             FG->x = (((f32)(u32)D_80182958[arg0->index].value * 0.5 + 22.0) * trig) + arg0->sub->unk30->unk4;
-            trig = func_8001EB64(angle);
+            trig = mathCosTbl13(angle);
             FG->z = (((f32)(u32)D_80182958[arg0->index].value * 0.5 + 22.0) * trig) + arg0->sub->unk30->unkC;
             FG->y = arg0->sub->unk30->unk8;
             data = FG->obj->data;
-            FG->obj->data->angle = func_8001EF38(FG->x - data->x, FG->z - data->z);
-            trig = func_8001EAD0(angle);
+            FG->obj->data->angle = mathAtan2Tbl13(FG->x - data->x, FG->z - data->z);
+            trig = mathSinTbl13(angle);
             FG->cx = (((f32)(u32)D_80182958[arg0->index].value * 0.5 + 5.0 + D_80190670) * trig) + (f32)arg0->pos->x / 10.0;
             FG->cy = (f32)arg0->pos->y / 10.0 + 17.0;
-            trig = func_8001EB64(angle);
+            trig = mathCosTbl13(angle);
             FG->cz = (((f32)(u32)D_80182958[arg0->index].value * 0.5 + 5.0 + D_80190678) * trig) + (f32)arg0->pos->z / 10.0;
         }
         if (arg0->flags91 & 0x20) {

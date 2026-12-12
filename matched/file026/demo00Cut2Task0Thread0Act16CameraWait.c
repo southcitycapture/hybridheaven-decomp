@@ -25,7 +25,7 @@ s32 demo00Cut2Task0Thread0Act16CameraWait(s32 arg0, s32 arg1) {
         D_801FB394 = 0;
         return 0x11;
     }
-#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)
+#define P ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)gGameWork.unkE8->unk2C)
     P->unk30 += (-0.022666667f);
     P->unk34 += (-0.0026666666f);
     P->unk38 += 0.148f;

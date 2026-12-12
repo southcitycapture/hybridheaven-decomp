@@ -20,7 +20,7 @@ void pauseComboShowPreset(struct pauseComboShowPreset_Obj *arg0, s32 arg1) {
         var_a2 = 1;
     }
     if (var_a2 != 0) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
         arg0->unk91 = arg0->unk91 + var_a2;
         msgClearLinesFrom(3);
         dobjListDestroy((s32)D_8038A9C0);

@@ -226,8 +226,8 @@ extern void D_8038BA70(void);
 extern void D_8038BD88(f32, f32, f32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012CF8C(s32, void *, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
+extern void kindGetSegAddr(s32, void *, s32, s32);
 extern s32 demoCopyTask(s32, void *);
 extern s32 demoTask4ModelsAdd(void);
 extern s32 demoMotionBindSet(s32, s32);
@@ -947,7 +947,7 @@ extern struct demo04Cut0Task2Thread0Act1_StructP *func_8038D854;
 s32 demo04Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x489, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x489, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -1073,14 +1073,14 @@ s32 demo04Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     }
     dobjCreate(D_8038D8CC, D_8038D88C);
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x48A, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x48A, 1);
-    func_8012C89C(D_8038D8CC, 2, 0x48A, 2);
-    func_8012CF8C(D_8038D8CC, (u8 *)OBJ3BAC[2]->unk30 + 0x40, 0x48A, 4);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x48A, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x48A, 1);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x48A, 2);
+    kindGetSegAddr(D_8038D8CC, (u8 *)OBJ3BAC[2]->unk30 + 0x40, 0x48A, 4);
     OBJ3BAC[2]->unk30->unk30 = (s32)D_801EB6D0 | 0x40000000;
-    func_8012C89C(D_8038D8CC, 3, 0x48A, 3);
-    func_8012C89C(D_8038D8CC, 4, 0x2D7, 0);
-    func_8012C89C(D_8038D8CC, 5, 0x2D2, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x48A, 3);
+    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
+    objSetDobjKindModel(D_8038D8CC, 5, 0x2D2, 0);
     OBJ3BAC[0]->unk30->unk4 = 0.0f;
     OBJ3BAC[0]->unk30->unk8 = 0.0f;
     OBJ3BAC[0]->unk30->unkC = -42.0f;
@@ -3959,7 +3959,7 @@ struct demo04Cut1Task2Thread0Act1_StructP {
 s32 demo04Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
-    func_8012C89C(func_8038D850, 0, 0x489, 0);
+    objSetDobjKindModel(func_8038D850, 0, 0x489, 0);
     func_8038D854->unk0->unk2C->unk4 = 0.0f;
     func_8038D854->unk0->unk2C->unk8 = 0.0f;
     func_8038D854->unk0->unk2C->unkC = 0.0f;
@@ -4019,8 +4019,8 @@ s32 demo04Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(HANDLE, func_8038D830 + 0x5C);
     }
     gobjCollectDobjs(HANDLE);
-    func_8012C89C(HANDLE, 0, 0x48A, 0);
-    func_8012C89C(HANDLE, 1, 0x2D2, 0);
+    objSetDobjKindModel(HANDLE, 0, 0x48A, 0);
+    objSetDobjKindModel(HANDLE, 1, 0x2D2, 0);
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = -42.0f;

@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_80126944(void);
-extern void func_8012D844(void *, u16, u16);
+extern s32 battleIsActive(void);
+extern void objSetSeg9FromKind(void *, u16, u16);
 extern f64 D_8018E288;
 extern f64 D_8018E290;
 extern void *D_801BBCCC;
@@ -16,7 +16,7 @@ void modelFaceByHp(void *arg0, u16 *arg1) {
     struct modelFaceByHp_Struct *ptr;
     s32 index;
 
-    if (func_80126944() != 1) {
+    if (battleIsActive() != 1) {
         index = 2;
     } else {
         ptr = (arg0 == D_801BBCCC) ? &D_801BC03C : &D_801BC3D8;
@@ -28,5 +28,5 @@ void modelFaceByHp(void *arg0, u16 *arg1) {
             index = 5;
         }
     }
-    func_8012D844(arg0, *arg1, arg1[index]);
+    objSetSeg9FromKind(arg0, *arg1, arg1[index]);
 }

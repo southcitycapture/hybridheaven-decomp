@@ -9,14 +9,14 @@ struct musicTaskDelayPlay_Struct {
     u16 unk228;
 };
 
-extern void func_800208C4(u16);
-extern struct musicTaskDelayPlay_Struct D_801BBBF0;
+extern void sndPlayMusic(u16);
+extern struct musicTaskDelayPlay_Struct gGameWork;
 
 void musicTaskDelayPlay(s32 arg0) {
-    D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
-    if (D_801BBBF0.unk226 == 0) {
-        func_800208C4(D_801BBBF0.unk228);
-        D_801BBBF0.unk224 = 0;
-        D_801BBBF0.unk21C = 0;
+    gGameWork.unk226 = gGameWork.unk226 - 1;
+    if (gGameWork.unk226 == 0) {
+        sndPlayMusic(gGameWork.unk228);
+        gGameWork.unk224 = 0;
+        gGameWork.unk21C = 0;
     }
 }

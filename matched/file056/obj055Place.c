@@ -1,6 +1,6 @@
 #include "context.h"
 extern void obj055WaitPlayer();
-extern s32 func_80010550();
+extern s32 motionPlay();
 
 struct obj055Place_Sub {
     u8 pad0[0x4];
@@ -44,7 +44,7 @@ struct obj055Place_Ptrs {
 };
 
 extern s32 resSegToAddr(u16, s32);
-extern void func_8012636C(void *, s32);
+extern void objSetDobjFromPlacement(void *, s32);
 extern struct obj055Place_Ptrs *D_8017201C;
 
 void obj055Place(struct obj055Place_Struct *arg0, s32 arg1) {
@@ -52,8 +52,8 @@ void obj055Place(struct obj055Place_Struct *arg0, s32 arg1) {
     struct obj055Place_Mid *temp_v1;
 
     sp24 = arg0->unk5C;
-    func_80010550(arg1, sp24);
-    func_8012636C(arg0, 0);
+    motionPlay(arg1, sp24);
+    objSetDobjFromPlacement(arg0, 0);
     sp24->unk78 = 1;
     arg0->unk2C = arg0->unk2C | 0xC00;
     arg0->unk74 = resSegToAddr(*D_8017201C->unk0, *D_8017201C->unk4);

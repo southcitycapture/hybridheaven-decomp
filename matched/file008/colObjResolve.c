@@ -3,7 +3,7 @@ typedef struct colObjCalcProbes_StructEntry {
     u16 flag, index;
 } colObjCalcProbes_StructEntry;
 extern colObjCalcProbes_StructEntry gColProbeTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct colObjCalcProbes_StructVec {
     u8 pad[4];
     f32 x, y, z;
@@ -40,7 +40,7 @@ typedef struct colObjResolve_StructData {
     u32 o30, o34, o38;
     s32 o3C;
 } colObjResolve_StructData;
-#define B (*(colObjResolve_StructData *)D_801BBBF0)
+#define B (*(colObjResolve_StructData *)gGameWork)
 s32 colObjResolve(colObjCalcProbes_StructArg *arg0)
 {
     f32 *coords[7];

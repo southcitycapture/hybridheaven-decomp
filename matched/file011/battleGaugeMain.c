@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_80236BA4();
+extern s32 battleIsOutsideItemScreen();
 extern void dobjListSetVisible(s32, s32);
 extern s32 gameIsBattleMode();
 extern void battleGaugeShowPowerStocks(u8 *, u8 *);
@@ -18,7 +18,7 @@ void battleGaugeMain(battleGaugeMain_Struct *arg0, u8 *arg1)
   arg0->u94 = arg0->u94 + 1;
   arg0->u96 = arg0->u96 + 1;
   battleGaugeUpdate(arg0, (void *) arg1);
-  if (func_80236BA4() == 0)
+  if (battleIsOutsideItemScreen() == 0)
   {
     dobjListSetVisible(arg0->u24, 0);
     battleGaugeSetShown(0);

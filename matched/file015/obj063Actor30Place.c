@@ -3,7 +3,7 @@
 #define obj058Actor30Message6_StructGlobal struct obj058Actor57Place_StructTriple
 extern struct obj058Actor57Place_StructTriple D_80252400;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8013A1B4();
+extern s32 humanoidSetNodesMotion();
 void obj063Actor30WaitCue(void *arg0, s32 volatile arg1, s32 arg2);
 typedef struct obj063Actor57Place_StructArg {
     u8 pad0[0x90];
@@ -32,7 +32,7 @@ void obj063Actor30Place(void *arg0, void **arg1) {
     ((obj063Actor57Place_StructOuter *)*arg1)->unk2C->unk8 = 0.0f;
     ((obj063Actor57Place_StructOuter *)*arg1)->unk2C->unkC = 274.0f;
     ((obj063Actor57Place_StructOuter *)*arg1)->unk2C->unk12 = 0x1C00;
-    func_8013A1B4(arg1, D_80252400, 0xFFFFFF);
+    humanoidSetNodesMotion(arg1, D_80252400, 0xFFFFFF);
     ((obj063Actor57Place_StructArg *)arg0)->unk90 = 0;
     gobjSetMidProc(arg0, (void *)obj063Actor30WaitCue);
 }

@@ -8,8 +8,8 @@ struct doorGetPassingSide_Struct {
 s32 doorGetPassingSide(void) {
     struct doorGetPassingSide_Struct *obj;
 
-    if (func_80150584() != 0) {
-        obj = (struct doorGetPassingSide_Struct *)func_801505AC(doorGetPassingIndex() & 0xFFFF);
+    if (doorIsPassing() != 0) {
+        obj = (struct doorGetPassingSide_Struct *)doorGetByIndex(doorGetPassingIndex() & 0xFFFF);
         if (obj->unk92 == 1) {
             return 1;
         }

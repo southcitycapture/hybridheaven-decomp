@@ -3,7 +3,7 @@ extern f32 D_801FD070, D_801FD074, D_801FD078, D_801FD07C, D_801FD080, D_801FD08
 struct demo00Cut3Task0Thread0Act16CameraWait_Struct2 { u8 pad[0x2C]; struct demo00Cut3Task0Thread0Act16CameraWait_Struct3 *unk2C; };
 struct demo00Cut3Task0Thread0Act16CameraWait_Struct3 { u8 pad[0x30]; f32 f[6]; };
 struct demo00Cut3Task0Thread0Act16CameraWait_Struct1 { u8 pad[0xE8]; struct demo00Cut3Task0Thread0Act16CameraWait_Struct2 *unkE8; };
-#define Q ((struct demo00Cut3Task0Thread0Act16CameraWait_Struct1 *)&D_801BBBF0)
+#define Q ((struct demo00Cut3Task0Thread0Act16CameraWait_Struct1 *)&gGameWork)
 
 s32 demo00Cut3Task0Thread0Act16CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0422738A) != 0) {

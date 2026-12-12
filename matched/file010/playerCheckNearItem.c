@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -11,7 +11,7 @@ struct obj054Kind06Step_StructPlayer {
     struct obj054Kind06Step_StructInner *inner;
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
-extern s16 func_8001EF38(f32, f32);
+extern s16 mathAtan2Tbl13(f32, f32);
 
 
 struct playerCheckNearItem_Struct2 {
@@ -20,7 +20,7 @@ struct playerCheckNearItem_Struct2 {
 };
 extern s32 itemGetCount(u8);
 extern s32 itemObjGetKind(u16);
-extern s32 func_8014B4A0(u16, void *);
+extern s32 itemObjGetPos(u16, void *);
 extern s32 itemObjFindNear(f32, f32, f32, f32);
 extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxIsMoving(u16);
@@ -46,14 +46,14 @@ s32 playerCheckNearItem(void) {
     v = itemObjFindNear(o->x, o->y, o->z, 5.0f);
     h = v;
     if (v != 0) {
-        ((struct playerCheckNearItem_Struct2 *)D_801BBBF0)->unk244 = h;
-        k = itemObjGetKind(((struct playerCheckNearItem_Struct2 *)D_801BBBF0)->unk244);
+        ((struct playerCheckNearItem_Struct2 *)gGameWork)->unk244 = h;
+        k = itemObjGetKind(((struct playerCheckNearItem_Struct2 *)gGameWork)->unk244);
         if (k != 0) {
-        func_8014B4A0(h, pos);
+        itemObjGetPos(h, pos);
         o = D_801BBCD0->inner;
         r = ABS(o->y - pos[1]);
         if (r < 3.0) {
-            ang = (s16)(0x1800 - func_8001EF38(o->z - pos[2], o->x - pos[0])) & 0x1FFF;
+            ang = (s16)(0x1800 - mathAtan2Tbl13(o->z - pos[2], o->x - pos[0])) & 0x1FFF;
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;
             if (itemObjIsBox(h) != 0) {
@@ -82,18 +82,18 @@ s32 playerCheckNearItem(void) {
     v = itemObjFindNear(o->x, o->y, o->z, 8.0f);
     h = v;
     if (v != 0) {
-        *(u16 *)(D_801BBBF0 + 0x244) = h;
-        farKind = itemObjGetKind(*(u16 *)(D_801BBBF0 + 0x244));
+        *(u16 *)(gGameWork + 0x244) = h;
+        farKind = itemObjGetKind(*(u16 *)(gGameWork + 0x244));
         if ((farKind & 0xFF) != 0) {
             if (itemObjIsBox(h) != 0) {
                 farType = itemObjBoxGetStyle(h);
                 if (farType == 2) {
                     if (itemObjBoxIsMoving(h) == 0) {
-        func_8014B4A0(h, pos);
+        itemObjGetPos(h, pos);
         o = D_801BBCD0->inner;
         farDistance = ABS(o->y - pos[1]);
         if (farDistance < 3.0) {
-            ang = (s16)(0x1800 - func_8001EF38(o->z - pos[2], o->x - pos[0]));
+            ang = (s16)(0x1800 - mathAtan2Tbl13(o->z - pos[2], o->x - pos[0]));
             ang = ang & 0x1FFF;
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;

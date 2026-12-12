@@ -10,18 +10,18 @@ struct obj165RequestNextRoom_Struct {
     u8 unk3A7;
 };
 
-extern s32 func_8012FE50();
-extern struct obj165RequestNextRoom_Struct D_801BBBF0;
+extern s32 roomRequestChange();
+extern struct obj165RequestNextRoom_Struct gGameWork;
 
 void obj165RequestNextRoom(void) {
 
-    if (D_801BBBF0.unk34D == 0) {
-        D_801BBBF0.unk3A6 = 0xF;
-        D_801BBBF0.unk3A7 = 2;
-        D_801BBBF0.unk4 = 0x4B;
-        func_8012FE50(0xF, D_801BBBF0.unk4, 1, 6, 2);
+    if (gGameWork.unk34D == 0) {
+        gGameWork.unk3A6 = 0xF;
+        gGameWork.unk3A7 = 2;
+        gGameWork.unk4 = 0x4B;
+        roomRequestChange(0xF, gGameWork.unk4, 1, 6, 2);
         return;
     }
-    D_801BBBF0.unk4 = 0xC2;
-    func_8012FE50(0xF, D_801BBBF0.unk4, 1, 6, 0);
+    gGameWork.unk4 = 0xC2;
+    roomRequestChange(0xF, gGameWork.unk4, 1, 6, 0);
 }

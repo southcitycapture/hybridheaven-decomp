@@ -23,9 +23,9 @@ typedef struct obj079Place_Struct_Global {
 
 extern void obj079Idle(s32 arg0, s32 arg1);
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 void obj079Place(obj079Place_Struct_Arg0 *arg0, obj079Place_Struct_Arg1 **arg1) {
-    obj079Place_Struct_Global *g = (obj079Place_Struct_Global *) D_801BBBF0;
+    obj079Place_Struct_Global *g = (obj079Place_Struct_Global *) gGameWork;
 
     g->unkE0->unk2C->unk4 = -76.0f;
     g->unkE0->unk2C->unkC = 0.0f;

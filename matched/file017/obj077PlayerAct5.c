@@ -54,11 +54,11 @@ typedef struct obj077PlayerAct5_StructEntity {
 } obj077PlayerAct5_StructEntity;
 
 extern s32 func_801C3044();
-extern s32 func_80126880(u16);
-extern obj077PlayerAct5_StructEntity *func_801505AC(s32);
+extern s32 roomBroadcastSignal(u16);
+extern obj077PlayerAct5_StructEntity *doorGetByIndex(s32);
 extern f32 D_8025D838;
 
-#define GLOBAL ((obj077PlayerAct5_StructGlobal *)D_801BBBF0)
+#define GLOBAL ((obj077PlayerAct5_StructGlobal *)gGameWork)
 
 void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_StructArgs *arg1) {
     u32 alpha;
@@ -89,13 +89,13 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
         }
     }
     angle = (f32)((s16)((arg0->timer * 0x2D) + GLOBAL->camera->position->angle) & 0x1FFF);
-    GLOBAL->x = GLOBAL->camera->position->x - (func_8001EAD0(angle) * 15.0);
+    GLOBAL->x = GLOBAL->camera->position->x - (mathSinTbl13(angle) * 15.0);
     GLOBAL->y = GLOBAL->camera->position->y;
-    GLOBAL->z = GLOBAL->camera->position->z - (func_8001EB64(angle) * 15.0);
+    GLOBAL->z = GLOBAL->camera->position->z - (mathCosTbl13(angle) * 15.0);
     GLOBAL->tx = GLOBAL->camera->position->x;
     GLOBAL->ty = GLOBAL->camera->position->y + 20.0f;
     GLOBAL->tz = GLOBAL->camera->position->z;
-    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x455, arg0, 0, 1,
+    camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x455, arg0, 0, 1,
                   0.0f, GLOBAL->x, GLOBAL->y, GLOBAL->z, 0.0f, GLOBAL->tx, GLOBAL->ty, GLOBAL->tz, 0.0f, 35.0f, -1, -1);
     func_801C42DC(GLOBAL->unkF36, GLOBAL->unkF37, GLOBAL->unkF38, GLOBAL->unkF39,
                   GLOBAL->unkF3A, GLOBAL->unkF3B, GLOBAL->unkF3C, GLOBAL->unkF3D,
@@ -113,13 +113,13 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
         arg1->unk8->unk22 = 0;
         arg1->unk14->unk22 = 0;
         arg1->unk4->unk22 = 1;
-        entity = func_801505AC(3);
+        entity = doorGetByIndex(3);
         entity->node->unk22 = 0;
         entity->state = 0;
-        entity = func_801505AC(4);
+        entity = doorGetByIndex(4);
         entity->node->unk22 = 0;
         entity->state = 0;
-        func_80126880(0x10);
+        roomBroadcastSignal(0x10);
         arg0->flags &= ~0x800;
         gobjSetMidProc(arg0, obj077PlayerAct1);
     }

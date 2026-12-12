@@ -42,7 +42,7 @@ void demoCamShakeUpdate(void) {
         temp_v0 = demoCamShakeStep();
         var_fv0 = 1.0f;
         if (D_8038DB48 != 0) {
-            glob = (struct demoCamShakeUpdate_StructG *) &D_801BBBF0;
+            glob = (struct demoCamShakeUpdate_StructG *) &gGameWork;
             temp_v1 = glob->unkE8->unk2C;
             temp_fv1 = temp_v1->unk3C - temp_v1->unk30;
             temp_fa0 = temp_v1->unk40 - temp_v1->unk34;
@@ -50,7 +50,7 @@ void demoCamShakeUpdate(void) {
             var_fv0 = ((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1)) / 400.0f;
         }
         if (temp_v0 != NULL) {
-            glob = (struct demoCamShakeUpdate_StructG *) &D_801BBBF0;
+            glob = (struct demoCamShakeUpdate_StructG *) &gGameWork;
             glob->unkE8->unk2C->unk30 = glob->unkE8->unk2C->unk30 + (temp_v0->unk4 * var_fv0);
             glob->unkE8->unk2C->unk34 = glob->unkE8->unk2C->unk34 + (temp_v0->unk8 * var_fv0);
             glob->unkE8->unk2C->unk38 = glob->unkE8->unk2C->unk38 + (temp_v0->unkC * var_fv0);

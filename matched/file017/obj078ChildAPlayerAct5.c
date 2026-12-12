@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void obj078ChildACheckFlag13A();
-extern s32 func_800178E8(void);
+extern s32 msgIsDone(void);
 extern s32 func_801C2F0C(u16, void *);
 extern void obj078ChildAPlayerAct4B(void *arg0);
 
@@ -17,7 +17,7 @@ void obj078ChildAPlayerAct5(s16 *arg0) {
     obj078ChildAPlayerAct5_Struct sp18;
 
     obj078ChildACheckFlag13A();
-    if (func_800178E8() != 0) {
+    if (msgIsDone() != 0) {
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x03480027;
         sp18.unkC = 0xA;

@@ -235,16 +235,16 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #define D_8017DCDE D_8017DCDE__func_80244410
 #define D_8017DD8A D_8017DD8A__func_80244410
 #define D_8017DD8B D_8017DD8B__func_80244410
-#define D_801BBBF0 D_801BBBF0__func_80244410
-#define func_8022C5AC func_8022C5AC__func_80244410
+#define gGameWork gGameWork__func_80244410
+#define battleFighterResetParts battleFighterResetParts__func_80244410
 #define func_80244174 func_80244174__func_80244410
 extern s32 func_80244174(s32, u8, s8);
-extern void func_8022C5AC();
+extern void battleFighterResetParts();
 extern u8 gPlayerParams[];
 extern u8 D_8017DCDE[];
 extern s8 D_8017DD8A;
 extern s8 D_8017DD8B;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct {
     s16 f0;
@@ -266,24 +266,24 @@ typedef struct {
 #undef D_8017DCDE
 #undef D_8017DD8A
 #undef D_8017DD8B
-#undef D_801BBBF0
-#undef func_8022C5AC
+#undef gGameWork
+#undef battleFighterResetParts
 #undef func_80244174
 #define gPlayerParams gPlayerParams__func_80244410_3cbd4f9f
 #define D_8017DCDE D_8017DCDE__func_80244410_3cbd4f9f
 #define D_8017DD8A D_8017DD8A__func_80244410_3cbd4f9f
 #define D_8017DD8B D_8017DD8B__func_80244410_3cbd4f9f
-#define D_801BBBF0 D_801BBBF0__func_80244410_3cbd4f9f
-#define func_8022C5AC func_8022C5AC__func_80244410_3cbd4f9f
+#define gGameWork gGameWork__func_80244410_3cbd4f9f
+#define battleFighterResetParts battleFighterResetParts__func_80244410_3cbd4f9f
 #define func_80244174 func_80244174__func_80244410_3cbd4f9f
 #define func_80244410_Struct func_80244410_Struct__func_80244410_3cbd4f9f
 s32 func_80244174(u8 arg0, u8 arg1, s8 arg2);
-extern void func_8022C5AC();
+extern void battleFighterResetParts();
 extern u8 gPlayerParams[];
 extern u8 D_8017DCDE[];
 extern s8 D_8017DD8A;
 extern s8 D_8017DD8B;
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct {
     s16 f0;
@@ -322,22 +322,22 @@ void func_80244410(func_80244410_Struct *arg0) {
     u8 *other;
     u8 side;
 
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         amount = D_8017DD8A;
     } else {
         amount = D_8017DD8B;
     }
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         self = gPlayerParams;
     } else {
         self = D_8017DCDE;
     }
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         other = D_8017DCDE;
     } else {
         other = gPlayerParams;
     }
-    if (base == D_801BBBF0) {
+    if (base == gGameWork) {
         side = 0;
     } else {
         side = 1;
@@ -360,29 +360,29 @@ void func_80244410(func_80244410_Struct *arg0) {
             func_80244410_ADD_STAT(arg0->f8E[i], amount / 2);
         }
     }
-    func_8022C5AC(arg0);
+    battleFighterResetParts(arg0);
 }
 #undef func_80244410_ADD_STAT
 #undef gPlayerParams
 #undef D_8017DCDE
 #undef D_8017DD8A
 #undef D_8017DD8B
-#undef D_801BBBF0
-#undef func_8022C5AC
+#undef gGameWork
+#undef battleFighterResetParts
 #undef func_80244174
 #undef func_80244410_Struct
 #define gPlayerParams gPlayerParams__func_80244410
 #define D_8017DCDE D_8017DCDE__func_80244410
 #define D_8017DD8A D_8017DD8A__func_80244410
 #define D_8017DD8B D_8017DD8B__func_80244410
-#define D_801BBBF0 D_801BBBF0__func_80244410
-#define func_8022C5AC func_8022C5AC__func_80244410
+#define gGameWork gGameWork__func_80244410
+#define battleFighterResetParts battleFighterResetParts__func_80244410
 #define func_80244174 func_80244174__func_80244410
 #undef gPlayerParams
 #undef D_8017DCDE
 #undef D_8017DD8A
 #undef D_8017DD8B
-#undef D_801BBBF0
-#undef func_8022C5AC
+#undef gGameWork
+#undef battleFighterResetParts
 #undef func_80244174
 

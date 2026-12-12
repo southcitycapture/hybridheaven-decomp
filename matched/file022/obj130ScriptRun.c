@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(void *, void *);
 
 typedef struct obj130ScriptRun_StructVec {
@@ -27,17 +27,17 @@ typedef struct obj130ScriptRun_StructGlob {
     s32 unk1060;
 } obj130ScriptRun_StructGlob;
 
-#define GLOB (*(obj130ScriptRun_StructGlob *)D_801BBBF0)
-extern s32 func_802039B0();
-extern void func_801269C0(void *arg0);
+#define GLOB (*(obj130ScriptRun_StructGlob *)gGameWork)
+extern s32 kugutuScriptRun();
+extern void sndBgmRestore(void *arg0);
 extern void obj130Idle();
 
 void obj130ScriptRun(obj130ScriptRun_StructOuter *arg0) {
     GLOB.unk1058 = arg0->unk24->unk2C->unk4 * 1000.0f;
     GLOB.unk105C = arg0->unk24->unk2C->unk8 * 1000.0f;
     GLOB.unk1060 = arg0->unk24->unk2C->unkC * 1000.0f;
-    if (func_802039B0() != 0) {
-        func_801269C0(arg0);
+    if (kugutuScriptRun() != 0) {
+        sndBgmRestore(arg0);
         gobjSetMidProc(arg0, obj130Idle);
     }
 }

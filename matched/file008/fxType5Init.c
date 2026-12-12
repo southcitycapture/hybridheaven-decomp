@@ -38,18 +38,18 @@ typedef struct fxType5Init_Arg0 {
     u8 unk90;
 } fxType5Init_Arg0;
 
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D844(void *, s32, s32);
-extern s32 func_8000C3B0(void *);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void objSetSeg9FromKind(void *, s32, s32);
+extern s32 dobjFlagsToDisplayList(void *);
 extern void gobjSetMidProc(void *, void *);
 extern void fxType5Main();
 
 void fxType5Init(fxType5Init_Arg0 *arg0, fxType5Init_StructW **arg1) {
     arg0->unk90 = 0xF8;
-    func_8012C89C(arg0, 0, 3, 2);
-    func_8012D844(arg0, 1, 0);
+    objSetDobjKindModel(arg0, 0, 3, 2);
+    objSetSeg9FromKind(arg0, 1, 0);
     arg0->unk24->unk30->unk24 = 0x6000F;
-    (*arg1)->unk30->unk30 = func_8000C3B0(arg0->unk24);
+    (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(arg0->unk24);
     arg0->unk24->unk30->unk4B = 0x80;
     arg0->unk24->unk30->unk48 = 0;
     arg0->unk24->unk30->unk49 = 0;

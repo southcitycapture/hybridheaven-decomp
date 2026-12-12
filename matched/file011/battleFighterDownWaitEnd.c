@@ -7,7 +7,7 @@ struct battleFighterStartCommand11_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -38,7 +38,7 @@ typedef struct {
     u8 d : 3;
     u8 pad32 : 5;
 } battleFighterStartDown_Struct;
-extern void func_802237B0(s32, s32);
+extern void battleFighterSetCamFollow(s32, s32);
 
 
 void battleFighterDownIdle(s32 arg0, s32 arg1);
@@ -67,7 +67,7 @@ typedef struct battleFighterDownWaitEnd_StructActor {
     battleFighterDownWaitEnd_StructSub *unk5C;
 } battleFighterDownWaitEnd_StructActor;
 
-#define DV ((battleFighterDownWaitEnd_StructDev *)&D_801BBBF0)
+#define DV ((battleFighterDownWaitEnd_StructDev *)&gGameWork)
 
 void battleFighterDownWaitEnd(battleFighterDownWaitEnd_StructActor *arg0, s32 arg1) {
     s32 firstActor;
@@ -87,7 +87,7 @@ void battleFighterDownWaitEnd(battleFighterDownWaitEnd_StructActor *arg0, s32 ar
     if (DV->unk1031 == 0xF || DV->unk1031 < 0xA) {
         return;
     }
-    func_802237B0((s32)arg0, 0);
+    battleFighterSetCamFollow((s32)arg0, 0);
     humanoidSetNode22To24Motion((s32)arg0, arg1, 0);
     modelPlayVoiceResetExtra((s32)arg0, arg1, 3);
     if (DV->unk2C != 0xA) {

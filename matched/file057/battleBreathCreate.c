@@ -8,7 +8,7 @@ typedef struct battleHitPatternEffect_StructGlobal {
     f32 unk103C;
     f32 unk1040;
 } battleHitPatternEffect_StructGlobal;
-extern battleHitPatternEffect_StructGlobal D_801BBBF0;
+extern battleHitPatternEffect_StructGlobal gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 D_8038CC10;
@@ -62,9 +62,9 @@ typedef struct battleBreathCreate_StructResult {
     battleBreathCreate_StructArg *unk8C;
     s32 unk90;
 } battleBreathCreate_StructResult;
-extern f32 func_8001EAD0(s32);
-extern f32 func_8001EB64(s32);
-extern s32 func_8035A3D8();
+extern f32 mathSinTbl13(s32);
+extern f32 mathCosTbl13(s32);
+extern s32 battleSpecialShotElement();
 extern s32 D_8013A334(f32 *, s32, s32, s32);
 extern u8 D_80387C3C[];
 
@@ -86,9 +86,9 @@ void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     u8 idx;
     u8 sp26;
 
-    sp6C = ((s32)arg0 != D_801BBBF0.unkDC) ? D_801BBBF0.unkDC : ((battleBreathCreate_StructGlobal *)&D_801BBBF0)->unkEC;
+    sp6C = ((s32)arg0 != gGameWork.unkDC) ? gGameWork.unkDC : ((battleBreathCreate_StructGlobal *)&gGameWork)->unkEC;
     sp68 = arg0->unk5C;
-    sp60 = (battleBreathCreate_StructData *)(((s32)arg0 == D_801BBBF0.unkDC) ? D_801BC03C : D_801BC3D8);
+    sp60 = (battleBreathCreate_StructData *)(((s32)arg0 == gGameWork.unkDC) ? D_801BC03C : D_801BC3D8);
     sp5C = ((battleBreathCreate_StructSource *)*arg1)->unk2C;
     D_8013A334(&sp44.x, (s32)arg1, sp68, 6);
     D_8013A334(&sp38.x, (s32)arg1, sp68, 0x20);
@@ -103,10 +103,10 @@ void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     if (sp28 < 20.0) {
         sp28 = 20.0f;
     }
-    sp50 = func_8001EAD0((s16)sp5C->unk12) * sp28 + sp2C;
-    sp58 = func_8001EB64((s16)sp5C->unk12) * sp28 + sp34;
+    sp50 = mathSinTbl13((s16)sp5C->unk12) * sp28 + sp2C;
+    sp58 = mathCosTbl13((s16)sp5C->unk12) * sp28 + sp34;
     idx = sp60->unk2D9;
-    sp26 = (u8)func_8035A3D8(idx);
+    sp26 = (u8)battleSpecialShotElement(idx);
     D_8038CC10 = (s32)D_80005670(arg0, D_80387C3C);
     if (D_8038CC10 != 0) {
         ((battleBreathCreate_StructResult *)D_8038CC10)->unk40 = sp26;

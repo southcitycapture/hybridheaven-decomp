@@ -13,8 +13,8 @@ extern playerDamageKnockback_StructG *D_801BBCD0;
 typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
 extern playerDamageGetUpEnd_Struct D_80388A5C;
 void gobjSetMidProc(void *, void *);
-extern u16 func_80010550();
-extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern u16 motionPlay();
+extern u16 motionBlendToAll(s32, s32, playerDamageGetUpEnd_Struct, s32);
 typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
@@ -52,9 +52,9 @@ void playerDamageDir12Turn(playerDamageSlide_StructO *arg0, s32 arg1) {
         cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
     }
     saved = p;
-    result = func_80010550(arg1, (s32)*pp, (s32)p);
+    result = motionPlay(arg1, (s32)*pp, (s32)p);
     if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0 && result != 0) {
-        func_80011140(arg1, (s32)saved, D_80388A5C, 10);
+        motionBlendToAll(arg1, (s32)saved, D_80388A5C, 10);
         gobjSetMidProc(arg0, playerDamageDir12Rise);
     }
 }

@@ -10,23 +10,23 @@ struct objAngleToPlayer2_Obj {
     struct objAngleToPlayer2_Vec *vec;
 };
 extern struct objAngleToPlayer2_Obj *D_801BBCD0;
-struct func_801C3C60_Node {
+struct objApplySharedDeltaWithin_Node {
     u8 pad[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
 };
-struct func_801C3C60_Mid {
+struct objApplySharedDeltaWithin_Mid {
     u8 pad[0x2C];
-    struct func_801C3C60_Node *unk2C;
+    struct objApplySharedDeltaWithin_Node *unk2C;
 };
-struct func_801C3C60_Actor {
+struct objApplySharedDeltaWithin_Actor {
     u8 pad[0x24];
-    struct func_801C3C60_Mid *unk24;
+    struct objApplySharedDeltaWithin_Mid *unk24;
 };
 
 
-s32 objIsNearPlayerXZ(struct func_801C3C60_Actor *arg0, f32 arg1) {
+s32 objIsNearPlayerXZ(struct objApplySharedDeltaWithin_Actor *arg0, f32 arg1) {
     f32 d;
 
     d = ((arg0->unk24->unk2C->unk4 - D_801BBCD0->vec->x) * (arg0->unk24->unk2C->unk4 - D_801BBCD0->vec->x)) +

@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801BCCC0;
 extern void gobjSetMidProc(s32, void *);
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 typedef struct obj071Model9FadeOut_Struct0 {
     u8 pad[0x92];
     u16 unk92;
@@ -41,7 +41,7 @@ void obj071Model9Rise(obj071Model9Rise_S0 *arg0, obj071Model9Rise_S2 **arg1) {
         }
         ((obj071Model9Rise_S0 *)D_801BCCC0)->unk92 = 1;
         arg0->unk92 = 0x14;
-        func_80020744(0x64F);
+        sndPlay2(0x64F);
         gobjSetMidProc((s32)arg0, (void *)obj071Model9FadeOut);
     }
 }

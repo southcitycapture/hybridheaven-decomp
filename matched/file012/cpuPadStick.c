@@ -3,7 +3,7 @@ struct func_80242D80_Struct {
     u8 pad[4];
     u16 unk4;
 };
-extern struct func_80242D80_Struct D_801BBBF0;
+extern struct func_80242D80_Struct gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -60,7 +60,7 @@ u16 arg1;
     output = arg0->unk34;
     arg1 = arg0->unk3C;
     state = arg0->unk38;
-    if (state == (struct cpuPadStick_StructState *)((u8 *)&D_801BBBF0 + 0x44C)) {
+    if (state == (struct cpuPadStick_StructState *)((u8 *)&gGameWork + 0x44C)) {
         other = (struct cpuPadStick_StructOther *)D_801BC3D8;
     } else {
         other = (struct cpuPadStick_StructOther *)D_801BC03C;

@@ -21,7 +21,7 @@ void obj165CamLine69E(struct obj165CamLine678_Arg0 *arg0, s32 arg1) {
     f64 k2;
 
     sp5C = arg0->unk3C++;
-    func_8011AAF4(D_80247E74, 0x69E, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
+    camera_changeEX(D_80247E74, 0x69E, arg0, 0, 1, 0.0f, F(0x1E8), F(0x1EC), F(0x1F0), 0.0f, F(0x1F4), F(0x1F8), F(0x1FC), 0.0f, 35.0f, -1, -1);
     k1 = (-0.023076923076923078);
     k2 = (-0.046153846153846156);
     F(0x1E8) = F(0x1E8) + 0.035384615384615396;
@@ -31,7 +31,7 @@ void obj165CamLine69E(struct obj165CamLine678_Arg0 *arg0, s32 arg1) {
     F(0x1F8) = F(0x1F8) + k1;
     F(0x1FC) = F(0x1FC) + k2;
     if (sp5C == 0x1E) {
-        func_8015115C(D_80248800, D_802468A0);
+        motionModelPlay(D_80248800, D_802468A0);
     }
     if (sp5C == 0x41) {
         F(0x1E8) = 17.8999996f;
@@ -40,8 +40,8 @@ void obj165CamLine69E(struct obj165CamLine678_Arg0 *arg0, s32 arg1) {
         F(0x1F4) = 7.19999981f;
         F(0x1F8) = 17.5f;
         F(0x1FC) = (-142.199997f);
-        func_800179B0(D_8024712C);
-        func_8015115C(D_80248800, D_80246894);
+        msgStart(D_8024712C);
+        motionModelPlay(D_80248800, D_80246894);
         obj165SpriteLoopSpawn(3.0f, 19.0f, 85.0f, 0.4f);
         obj165SpriteLoopSpawn(-18.0f, 21.0f, 86.0f, 0.4f);
         obj165SpriteLoopSpawn(1.0f, 31.0f, 88.0f, 0.4f);

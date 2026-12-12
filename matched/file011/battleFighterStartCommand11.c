@@ -9,7 +9,7 @@ struct battleFighterStartCommand11_Struct {
     u8 unk1031;
 };
 
-extern struct battleFighterStartCommand11_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct gGameWork;
 extern void gobjSetMidProc(s32, void *);
 extern void battleItemUseStart(s32);
 extern void battleFighterWaitResume();
@@ -17,12 +17,12 @@ extern void battleFighterWaitResume();
 void battleFighterStartCommand11(s32 arg0) {
     s32 sp1C;
 
-    if (arg0 != D_801BBBF0.unkDC) {
-        sp1C = D_801BBBF0.unkDC;
+    if (arg0 != gGameWork.unkDC) {
+        sp1C = gGameWork.unkDC;
     } else {
-        sp1C = D_801BBBF0.unkEC;
+        sp1C = gGameWork.unkEC;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         battleItemUseStart(arg0);
         gobjSetMidProc(sp1C, battleFighterWaitResume);
     }

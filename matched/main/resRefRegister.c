@@ -1,5 +1,5 @@
 #include "common.h"
-unsigned short func_80017014(int);
+unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 extern s32 D_80016EAC(u16, s32);
 extern u16 D_800892B0[];

@@ -15,11 +15,11 @@ typedef struct obj034ScriptRun_StructC {
     u16 timer;
 } obj034ScriptRun_StructC;
 
-extern void func_800208C4(s32);
-extern s32 func_802039B0(void *, void *);
+extern void sndPlayMusic(s32);
+extern s32 kugutuScriptRun(void *, void *);
 
 void obj034ScriptRun(obj034ScriptRun_StructC *arg0, s32 arg1) {
-    u8 *temp_v0 = (u8 *)&D_801BBBF0;
+    u8 *temp_v0 = (u8 *)&gGameWork;
     u16 temp_t8;
     s32 temp_v1;
 
@@ -31,8 +31,8 @@ void obj034ScriptRun(obj034ScriptRun_StructC *arg0, s32 arg1) {
         temp_t8 = temp_v1 - 1;
         arg0->timer = temp_t8;
         if (!(temp_t8 & 0xFFFF)) {
-            func_800208C4(0x63);
+            sndPlayMusic(0x63);
         }
     }
-    func_802039B0(arg0, arg1);
+    kugutuScriptRun(arg0, arg1);
 }

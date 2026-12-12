@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801E5010();
+extern void playerMoveMain();
 extern void playerEvent6Move(void *arg0, s32 arg1);
 
 typedef struct playerEvent5Walk_StructObj {
@@ -34,10 +34,10 @@ typedef struct playerEvent5Walk_StructGlobal {
     u16 unkF0C;
 } playerEvent5Walk_StructGlobal;
 
-#define G ((playerEvent5Walk_StructGlobal *)D_801BBBF0)
+#define G ((playerEvent5Walk_StructGlobal *)gGameWork)
 
-extern s32 func_8012A7F4();
-extern void func_8012AEE0(void *, f32);
+extern s32 objTurnToPoint();
+extern void objSetVelFromYaw(void *, f32);
 void playerEvent5Walk(playerEvent5Walk_StructObj *arg0, s32 arg1) {
     struct playerEvent1Stand_Sub *temp_s1;
     playerEvent2Walk_StructRot *temp_v0;
@@ -45,8 +45,8 @@ void playerEvent5Walk(playerEvent5Walk_StructObj *arg0, s32 arg1) {
     temp_v0 = arg0->unk24->unk2C;
     temp_s1 = arg0->unk5C;
     temp_v0->unk12 += G->unkF0C;
-    func_8012A7F4(arg0, G->unk198, G->unk1A0, 0x80);
-    func_8012AEE0(arg0, G->unkF04);
+    objTurnToPoint(arg0, G->unk198, G->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, G->unkF04);
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk12 -= G->unkF0C;
     if (G->unk1DA == 2) {
@@ -55,14 +55,14 @@ void playerEvent5Walk(playerEvent5Walk_StructObj *arg0, s32 arg1) {
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else if (G->unk1DA == 1U) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerEvent1Stand);
-    } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
+    } else if (objIsFartherXZ(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         temp_s1->unk78 = 1;
         gobjSetMidProc(arg0, playerEvent6Move);
-    } else if (func_8012CE9C(arg1, (s32)temp_s1, D_801E0B20, 10) == 0) {
-        func_80010550(arg1, temp_s1);
+    } else if (objMotionStep(arg1, (s32)temp_s1, D_801E0B20, 10) == 0) {
+        motionPlay(arg1, temp_s1);
     }
 }

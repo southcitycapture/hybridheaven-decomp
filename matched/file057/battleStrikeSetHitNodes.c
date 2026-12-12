@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct battleComboStrikeMain_StructFlags {
     u8 pad0[2];
     u16 unk2;
@@ -43,7 +43,7 @@ typedef struct battleComboStrikeMain_StructGlobals {
     u8 pad1031[0x1118 - 0x1031];
     battleComboStrikeMain_StructEffect *unk1118;
 } battleComboStrikeMain_StructGlobals;
-#define G ((battleComboStrikeMain_StructGlobals *)D_801BBBF0)
+#define G ((battleComboStrikeMain_StructGlobals *)gGameWork)
 typedef struct battleStrikeHitQuadrant_Struct {
     s32 unk0;
     s32 unk4;

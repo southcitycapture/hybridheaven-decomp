@@ -228,7 +228,7 @@ typedef struct demo16Cut0Task3Thread0Act1_Struct3 {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 D_8038D89C[];
 extern s32 D_8038D8CC;
 extern u8 D_801D9040[];
@@ -244,10 +244,10 @@ s32 demo16Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_801E4E2C);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x263, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x267, 0);
-    func_8012C89C(D_8038D8CC, 2, 0x264, 0);
-    func_8012C89C(D_8038D8CC, 3, 0x449, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
+    objSetDobjKindModel(D_8038D8CC, 1, 0x267, 0);
+    objSetDobjKindModel(D_8038D8CC, 2, 0x264, 0);
+    objSetDobjKindModel(D_8038D8CC, 3, 0x449, 0);
 #define S(n) ((demo16Cut0Task3Thread0Act1_Struct3 *)D_8038D8D0)->a[n]->unk30
     S(0)->unk4 = 0.0f;
     S(0)->unk8 = -32.0f;

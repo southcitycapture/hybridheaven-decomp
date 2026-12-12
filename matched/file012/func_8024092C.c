@@ -29,8 +29,8 @@ typedef struct func_8024092C_StructC {
     s32 param;
 } func_8024092C_StructC;
 extern s32 randInt(s32);
-extern void func_8013A28C(s32, func_8024092C_StructB);
-extern u32 func_8000E634(func_8024092C_StructB *);
+extern void humanoidSetBodyMotion(s32, func_8024092C_StructB);
+extern u32 motionGetLength(func_8024092C_StructB *);
 
 void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
 {
@@ -103,8 +103,8 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
     local.f = entry->f;
     local.y = 0;
     local.x = 0;
-    func_8013A28C(arg1, local);
-    time = func_8000E634(&local);
+    humanoidSetBodyMotion(arg1, local);
+    time = motionGetLength(&local);
     func_80240DA4((func_80240DA4_SC *) arg0, entry->param, time / 10.0, 10);
     gobjSetMidProc(arg0, func_80240BD4);
 }

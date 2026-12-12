@@ -5,7 +5,7 @@ typedef struct battleStrikeReturn_Arg { char pad[0x5C]; battleStrikeReturn_Inner
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_802237B0(void *arg0, s32 arg1);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 extern void battleFighterReturnToReady(void *arg0, s32 arg1, u16 arg2, void *arg3);
 
 typedef struct battleStrikeReturn_Struct {
@@ -31,7 +31,7 @@ void battleStrikeReturn(battleStrikeReturn_Arg *arg0, s32 arg1)
   {
     var_v0 = (battleStrikeReturn_Struct *) D_801BC3D8;
   }
-  func_802237B0(arg0, 0);
+  battleFighterSetCamFollow(arg0, 0);
   var_v0->unk38_7 = 0;
   var_v0->unk38_56 = 0;
   value = ((u16 *) temp_a3->unk7C)[3];

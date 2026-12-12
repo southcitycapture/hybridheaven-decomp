@@ -7,15 +7,15 @@ typedef struct playerRequest3Init_StructB00 {
 } playerRequest3Init_StructB00;
 extern void gobjSetMidProc();
 extern playerRequest3Init_StructB00 D_801E0B00;
-extern s32 func_80010550();
-extern u8 D_801BBBF0[];
-extern void func_801E5010();
+extern s32 motionPlay();
+extern u8 gGameWork[];
+extern void playerMoveMain();
 typedef struct playerRequest6Move_Struct388500 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } playerRequest6Move_Struct388500;
-extern s32 func_8012CE9C(s32, void *, playerRequest6Move_Struct388500, s32);
+extern s32 objMotionStep(s32, void *, playerRequest6Move_Struct388500, s32);
 
 typedef struct playerRequest1Run_StructDC {
     u8 pad0[0x2C];
@@ -51,7 +51,7 @@ typedef struct playerRequest1Run_StructVec {
 } playerRequest1Run_StructVec;
 
 extern void playerRequestDispatch();
-#define G ((playerRequest1Run_StructBBBF0 *)D_801BBBF0)
+#define G ((playerRequest1Run_StructBBBF0 *)gGameWork)
 
 void playerRequest1Run(playerRequest1Run_StructArg *arg0, s32 arg1) {
     void *t7;
@@ -60,23 +60,23 @@ void playerRequest1Run(playerRequest1Run_StructArg *arg0, s32 arg1) {
     t7 = arg0->unk5C;
     sp24 = t7;
     if (G->unk190 == 4) {
-        if (func_8012CE9C(arg1, t7, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xF) != 0) {
+        if (objMotionStep(arg1, t7, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xF) != 0) {
             return;
         }
         goto block_4;
     }
-    if (func_8012CE9C(arg1, sp24, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) != 0) {
+    if (objMotionStep(arg1, sp24, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 0xA) != 0) {
         return;
     }
 block_4:
-    func_80010550(arg1, sp24);
+    motionPlay(arg1, sp24);
     G->unk196 = 1;
     if (G->unk194 == 1) {
         gobjSetMidProc(arg0, playerRequestDispatch);
         return;
     }
     if (G->unk192 == 7) {
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
         return;
     }
     if (G->unk194 == 2) {
@@ -85,6 +85,6 @@ block_4:
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     }
 }

@@ -11,7 +11,7 @@ typedef struct titleNewGameStart_Struct {
     u8 pad4[0xEF2 - 0x3A4];
     u16 unkEF2;
 } titleNewGameStart_Struct;
-extern titleNewGameStart_Struct D_801BBBF0;
+extern titleNewGameStart_Struct gGameWork;
 
 typedef struct titleInitGwBytes17_Struct {
     u8 pad[0x17];
@@ -24,7 +24,7 @@ typedef struct titleInitGwBytes17_Struct {
 } titleInitGwBytes17_Struct;
 
 void titleInitGwBytes17(void) {
-    titleInitGwBytes17_Struct *p = (titleInitGwBytes17_Struct *)&D_801BBBF0;
+    titleInitGwBytes17_Struct *p = (titleInitGwBytes17_Struct *)&gGameWork;
 
     p->unk17 = 0;
     p->unk18 = 1;

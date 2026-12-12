@@ -26,16 +26,16 @@ typedef struct doorCodeStepBack_StructC {
     u8 pad1C[0x4];
 } doorCodeStepBack_StructC;
 
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
 extern void *D_801BBCD0;
 extern void doorCodeEnd();
 
 void doorCodeStepBack(s32 arg0, s32 arg1) {
     doorCodeStepBack_StructC sp20;
 
-    sp20.unk0 = ((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk4 - (func_8001EAD0(((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
-    sp20.unk4 = ((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unkC - (func_8001EB64(((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
+    sp20.unk0 = ((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk4 - (mathSinTbl13(((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
+    sp20.unk4 = ((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unkC - (mathCosTbl13(((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
     sp20.unkC = 0x1102;
     sp20.unk10 = 0x01680003;
     sp20.unk18 = 0x1000;

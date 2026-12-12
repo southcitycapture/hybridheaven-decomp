@@ -2,7 +2,7 @@
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 typedef struct demo18Sprite733AInit_StructD {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
@@ -50,7 +50,7 @@ typedef struct demo26Sprite1137Init_StructDisplacement {
     f32 z;
     f32 x;
 } demo26Sprite1137Init_StructDisplacement;
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern demo18Sprite733AInit_StructE *D_801BBCD8;
 extern u8 D_801D9B60[];
@@ -67,7 +67,7 @@ void demo26Sprite1137Init(demo26Sprite1137Init_StructP *arg0, demo26Sprite1137In
   arg1->unk0->unk30->unk28 = (s32) D_801D9B60;
   *((s16 *) arg1->unk0->unk30) = 0;
   arg1->unk0->unk30->unk2C = 0;
-  func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
+  kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
   arg1->unk0->unk30->unk4 = arg0->unk90;
   arg1->unk0->unk30->unk8 = arg0->unk94;
   arg1->unk0->unk30->unkC = arg0->unk98;
@@ -76,9 +76,9 @@ void demo26Sprite1137Init(demo26Sprite1137Init_StructP *arg0, demo26Sprite1137In
   arg1->unk0->unk30->unk20 = arg0->unkA4;
   displacement.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
   displacement.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
-  yaw = func_8001EF38(displacement.x, displacement.z);
+  yaw = mathAtan2Tbl13(displacement.x, displacement.z);
   arg1->unk0->unk30->unk12 = (yaw + 0x1000) & 0x1FFF;
-  arg1->unk0->unk30->unk10 = func_8001EF38((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
+  arg1->unk0->unk30->unk10 = mathAtan2Tbl13((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
   arg1->unk0->unk30->unk24 |= 0x300;
   arg1->unk0->unk30->unk48 = 0xFF;
   arg1->unk0->unk30->unk49 = 0xFF;

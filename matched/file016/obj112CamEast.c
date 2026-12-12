@@ -2,7 +2,7 @@
 extern s32 B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 D_801BBCD0;
 void gobjSetMidProc(void *, void *);
-extern s32 func_80150584();
+extern s32 doorIsPassing();
 extern void func_801BF1B0(s32);
 extern s32 func_801C3D20(f32, f32, f32);
 void obj112CamMiddle(void *arg0, void *arg1);
@@ -30,7 +30,7 @@ void obj112CamEast(s32 arg0, s32 arg1) {
     if (func_801C3D20(342.0f, 125.0f, 19.0f) != 0) {
         gobjSetMidProc((void *)arg0, obj112CamMiddle);
     }
-    if (func_80150584() != 0) {
+    if (doorIsPassing() != 0) {
         func_801BF1B0(1);
         gobjSetMidProc((void *)arg0, obj112Idle);
     }

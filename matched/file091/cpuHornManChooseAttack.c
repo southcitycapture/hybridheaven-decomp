@@ -15,12 +15,12 @@ typedef struct cpuHornManChooseAttack_Arg1 {
     u8 unk2D9;
 } cpuHornManChooseAttack_Arg1;
 
-extern void func_802294BC(void *a);
+extern void battleCpuPickCommand8Tech(void *a);
 extern void battleCpuPickTechnique(void *a, void *b, s32 c);
 
 void cpuHornManChooseAttack(void *arg0, void *arg1, void *arg2) {
     if (((u32) (((u32 *) arg2)[12] << 0xB) >> 0x1E) != 0) {
-        func_802294BC(arg1);
+        battleCpuPickCommand8Tech(arg1);
         ((cpuHornManChooseAttack_Struct *) arg0)->unk9A = (s16) (((cpuHornManChooseAttack_Struct *) arg0)->unk9A | 8);
     } else if ((*(f32 *) (D_801BC3D8 + 0x3A8) > 25.0) && (((cpuHornManChooseAttack_Struct *) arg0)->unk98 != 0)) {
         ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D8 = 0x13;

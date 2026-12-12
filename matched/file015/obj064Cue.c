@@ -1,6 +1,6 @@
 #include "context.h"
 extern void gobjSetMidProc(void *, void *);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 
 typedef struct obj064Cue_Struct {
     u8 pad[0x3C];
@@ -17,7 +17,7 @@ void obj064Cue(obj064Cue_Struct *arg0, s32 arg1) {
     cond = arg0->unk3C > 0x13;
     arg0->unk3C = temp_v0 + 1;
     if (cond != 0) {
-        func_80133980(0x73);
+        evtFlagSet(0x73);
         gobjSetMidProc(arg0, &obj064PlayerAct5D);
     }
 }

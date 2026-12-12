@@ -10,7 +10,7 @@ typedef struct vsModelCreate_Struct {
 typedef struct vsModelCreate_StructCopy {
     u16 data[57];
 } vsModelCreate_StructCopy;
-extern s32 func_80126A0C(void *, u16, s32);
+extern s32 fileLoadThrottled(void *, u16, s32);
 extern void *modelCreateEx(void *, u16, u8, u8, void *, u16);
 extern u16 battleModeGetCreature(u8, u8);
 extern u16 **gKindTable[];
@@ -27,7 +27,7 @@ void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
     u16 saved;
 
     saved = D_801CFDAC[arg0->unk90] = battleModeGetCreature(arg0->unk90, D_801CFDA8[arg0->unk90]);
-    ok = func_80126A0C(arg0, **gKindTable[saved], 0);
+    ok = fileLoadThrottled(arg0, **gKindTable[saved], 0);
     if (ok) {
         modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], vsModelOnCreate, D_801CD0C0[arg0->unk90]);
     }

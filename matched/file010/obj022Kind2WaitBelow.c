@@ -16,21 +16,21 @@ struct obj022Kind2WaitBelow_Sub {
     u8 unk22;
 };
 extern u8 obj022Kind2DropCam[];
-extern s32 func_8012A94C(s32, s16);
+extern s32 objTurnToPlayer(s32, s16);
 
 void obj022Kind2WaitBelow(struct obj022Kind2WaitBelow_Struct *arg0, s32 arg1) {
     void *sp2C;
     f32 sp20[3];
 
     sp2C = arg0->unk5C;
-    func_80010550(arg1, sp2C);
+    motionPlay(arg1, sp2C);
     if (func_801C3B3C() == 0) {
         if (obj022CheckContactBelow((void *)arg0, (f32)arg0->unkAE) != 0) {
             ((struct obj022Kind2WaitBelow_Sub *)arg0->unk24)->unk22 = 1;
             arg0->unk92 = obj022GetHeight(arg0);
             arg0->unk94 = (arg0->unk24->unk2C->unk8 - (f32)arg0->unk92) + 3.0f;
             obj022EncounterStart((void *)arg0);
-            func_8013A334(sp20, arg1, sp2C, 1);
+            humanoidGetNodePos(sp20, arg1, sp2C, 1);
             if (obj022IsHigh((void *)arg0) != 0) {
                 obj022Kind2PlayMotion();
             }
@@ -38,5 +38,5 @@ void obj022Kind2WaitBelow(struct obj022Kind2WaitBelow_Struct *arg0, s32 arg1) {
             return;
         }
     }
-    func_8012A94C(arg0, 0x40);
+    objTurnToPlayer(arg0, 0x40);
 }

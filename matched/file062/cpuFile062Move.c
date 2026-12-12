@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -62,14 +62,14 @@ typedef struct {
     s16 unk8;
 } cpuFile062Move_StructP;
 
-#define G ((cpuFile062Move_StructG *)D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+#define G ((cpuFile062Move_StructG *)gGameWork)
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s16 battleAngleToOpponent(void *, void *);
-extern s32 func_80228D90();
-extern void func_80228FD0(void *, void *, s32);
-extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern s32 battleCpuFacingOpponent();
+extern void battleCpuStickSideways(void *, void *, s32);
+extern s32 battleCpuMashRWhenGrabbed(void *, void *, void *, s32);
+extern void battleCpuPadHoldTechButtons(void *, void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
@@ -103,7 +103,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
     if (G->unk1031 >= 7 && G->unk1031 != 15) {
         arg0->unk92 = arg0->unk95 = 0;
     }
-    if (G->unk1031 != 5 || a1->bf != 0 || func_80229260(arg0, a1, sp2C, 10) != 0) {
+    if (G->unk1031 != 5 || a1->bf != 0 || battleCpuMashRWhenGrabbed(arg0, a1, sp2C, 10) != 0) {
         return;
     }
     if (G->unkB90 < 15.0 || arg0->unk95 == 1) {
@@ -132,12 +132,12 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
                     return;
                 }
                 if (a1->unk6 >= 0x47) {
-                    func_802292D0(sp2C, a1);
+                    battleCpuPadHoldTechButtons(sp2C, a1);
                     arg0->unk91 = 1;
                     arg0->unk92 = 2;
                     return;
                 }
-                func_80228FD0(arg0, sp2C, 4);
+                battleCpuStickSideways(arg0, sp2C, 4);
             } else if (arg0->unk92 == 2) {
                 if (a1->c31) {
                     arg0->unk92 = 3;
@@ -160,14 +160,14 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
                     }
                 }
             } else if (arg0->unk92 == 4) {
-                if (a1->unk6 >= 100 && func_80228D90(arg0, a1) != 0) {
+                if (a1->unk6 >= 100 && battleCpuFacingOpponent(arg0, a1) != 0) {
                     a1->bh = 0;
                     sp2C->unk4 = 0x8000;
                     arg0->unk91 = 0;
                     arg0->unk92 = 5;
                     return;
                 }
-                func_80228FD0(arg0, sp2C, 4);
+                battleCpuStickSideways(arg0, sp2C, 4);
             } else if (arg0->unk92 == 5 && G->unk1031 == 5) {
                 arg0->unk95 = 0;
                 arg0->unk92 = 0;
@@ -186,8 +186,8 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
         }
         if ((arg0->unk9C & 0x1F) < 10) {
             ang = battleAngleToOpponent(arg0, a1) + sp32;
-            sp2C->unk6 = -func_8001EB64(ang) * 80.0f;
-            sp2C->unk8 = func_8001EAD0(ang) * 80.0f;
+            sp2C->unk6 = -mathCosTbl13(ang) * 80.0f;
+            sp2C->unk8 = mathSinTbl13(ang) * 80.0f;
         }
     }
 }

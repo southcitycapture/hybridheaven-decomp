@@ -52,7 +52,7 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
-extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern cam_battle_2p_init1_StructA gGameWork;
 extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 extern void cam_battle_2p_main();
 
@@ -67,7 +67,7 @@ typedef struct cam_battle_2p_init2_StructState {
     f32 f388;
 } cam_battle_2p_init2_StructState;
 
-#define STATE (*(cam_battle_2p_init2_StructState *)&D_801BBBF0)
+#define STATE (*(cam_battle_2p_init2_StructState *)&gGameWork)
 #define OLD_ANGLE (*(s16 *)D_801BBB40)
 
 extern volatile s32 D_801636F4[];
@@ -79,10 +79,10 @@ extern f32 D_801BBB50;
 extern f32 D_801BBB54;
 extern f32 D_801BBB58;
 extern f32 func_8002FC20(f32);
-extern s32 func_8001EF38(f32, f32);
-extern f32 func_8001EB64(s16);
-extern f32 func_8001EAD0(s16);
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern f32 mathCosTbl13(s16);
+extern f32 mathSinTbl13(s16);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 #define ANGLE(a) (((a) & 0x1000) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ANGLE_SIGN(a, s) ((s) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ABS(a) (((a) < 0) ? -(a) : (a))
@@ -104,17 +104,17 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
     u8 mode;
     cam_battle_2p_init1_StructC *p;
 
-    if (D_801BBBF0.unkE0 != NULL && D_801BBBF0.unkF0 != 0 && D_801BBBF0.unkF5 != 0) {
+    if (gGameWork.unkE0 != NULL && gGameWork.unkF0 != 0 && gGameWork.unkF5 != 0) {
         if (STATE.flag230 == 0) {
             D_801BBB44 = D_801BBB5C;
             D_801BBB48 = D_801BBB60;
             D_801BBB4C = D_801BBB64;
         } else {
-            D_801BBB5C = D_801BBBF0.unkE0->p2C->x;
+            D_801BBB5C = gGameWork.unkE0->p2C->x;
             D_801BBB44 = D_801BBB5C;
-            D_801BBB60 = D_801BBBF0.unkE0->p2C->y;
+            D_801BBB60 = gGameWork.unkE0->p2C->y;
             D_801BBB48 = D_801BBB60;
-            D_801BBB64 = D_801BBBF0.unkE0->p2C->z;
+            D_801BBB64 = gGameWork.unkE0->p2C->z;
             D_801BBB4C = D_801BBB64;
         }
         if (STATE.flag231 == 0) {
@@ -122,29 +122,29 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             D_801BBB54 = D_801BBB6C;
             D_801BBB58 = D_801BBB70;
         } else {
-            D_801BBB68 = (*D_801BBBF0.unk448)->p24->p2C->x;
+            D_801BBB68 = (*gGameWork.unk448)->p24->p2C->x;
             D_801BBB50 = D_801BBB68;
-            D_801BBB6C = (*D_801BBBF0.unk448)->p24->p2C->y;
+            D_801BBB6C = (*gGameWork.unk448)->p24->p2C->y;
             D_801BBB54 = D_801BBB6C;
-            D_801BBB70 = (*D_801BBBF0.unk448)->p24->p2C->z;
+            D_801BBB70 = (*gGameWork.unk448)->p24->p2C->z;
             D_801BBB58 = D_801BBB70;
         }
         dx = D_801BBB50 - D_801BBB44;
         dy = D_801BBB54 - D_801BBB48;
         dz = D_801BBB58 - D_801BBB4C;
         distance = func_8002FC20(dx * dx + dz * dz);
-        heading = func_8001EF38(dz, dx);
-        D_801BBBF0.unkE8->p2C->f3C = (D_801BBB44 + D_801BBB50) * 0.5;
-        D_801BBBF0.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;
-        D_801BBBF0.unkE8->p2C->f44 = (D_801BBB4C + D_801BBB58) * 0.5;
-        D_80163C20 = D_801BBBF0.unkE8->p2C->f3C;
-        D_80163C24 = D_801BBBF0.unkE8->p2C->f40;
-        D_80163C28 = D_801BBBF0.unkE8->p2C->f44;
+        heading = mathAtan2Tbl13(dz, dx);
+        gGameWork.unkE8->p2C->f3C = (D_801BBB44 + D_801BBB50) * 0.5;
+        gGameWork.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;
+        gGameWork.unkE8->p2C->f44 = (D_801BBB4C + D_801BBB58) * 0.5;
+        D_80163C20 = gGameWork.unkE8->p2C->f3C;
+        D_80163C24 = gGameWork.unkE8->p2C->f40;
+        D_80163C28 = gGameWork.unkE8->p2C->f44;
         if (D_801636F4[0] != 0) {
             DPRINT((dx, dy, dz, distance, heading));
         }
 
-        mode = D_801BBBF0.unk1031;
+        mode = gGameWork.unk1031;
         if (mode == 0 || mode == 1 || mode == 2 || mode == 3) {
             angle = (s16)(heading - 0x800U) & 0x1FFF;
             oldAngle = OLD_ANGLE;
@@ -169,7 +169,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
                     DPRINT((dx, dy, dz, heading, angle));
                 }
             } else {
-                D_801BBBF0.unk299 = 1;
+                gGameWork.unk299 = 1;
                 gobjSetMidProc(arg0, cam_battle_2p_main);
             }
         } else {
@@ -181,17 +181,17 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
         } else {
             radius = 55.0f;
         }
-        dx = func_8001EB64(angle);
-        p = D_801BBBF0.unkE8->p2C;
+        dx = mathCosTbl13(angle);
+        p = gGameWork.unkE8->p2C;
         p->f30 = p->f3C - dx * radius;
-        D_801BBBF0.unkE8->p2C->f34 = (D_801BBB48 + D_801BBB54) * 0.5 + 35.0;
-        dz = func_8001EAD0(angle);
-        p = D_801BBBF0.unkE8->p2C;
+        gGameWork.unkE8->p2C->f34 = (D_801BBB48 + D_801BBB54) * 0.5 + 35.0;
+        dz = mathSinTbl13(angle);
+        p = gGameWork.unkE8->p2C;
         p->f38 = p->f44 - dz * radius;
-        p = D_801BBBF0.unkE8->p2C;
-        if (func_8010843C(p->f3C, p->f40, p->f44, p->f30, p->f34, p->f38) == 1) {
-            D_801BBBF0.unkE8->p2C->f30 = STATE.f380;
-            D_801BBBF0.unkE8->p2C->f38 = STATE.f388;
+        p = gGameWork.unkE8->p2C;
+        if (colLineTest(p->f3C, p->f40, p->f44, p->f30, p->f34, p->f38) == 1) {
+            gGameWork.unkE8->p2C->f30 = STATE.f380;
+            gGameWork.unkE8->p2C->f38 = STATE.f388;
         }
         OLD_ANGLE = angle;
     }

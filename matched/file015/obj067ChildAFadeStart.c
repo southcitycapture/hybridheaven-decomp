@@ -5,7 +5,7 @@ typedef struct obj067ChildAFadeStart_Struct {
     u16 unk90;
 } obj067ChildAFadeStart_Struct;
 
-extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void fadeStart(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s16 D_80089354;
 extern void obj067ChildACamLine26B();
 
@@ -22,7 +22,7 @@ void obj067ChildAFadeStart(obj067ChildAFadeStart_Struct *arg0, s32 arg1)
   if (cond != 0)
   {
     D_80089354 = 0;
-    func_8001E978(arg0, temp_v0, temp_v0, temp_v0, 0x14, 0, 1, 0);
+    fadeStart(arg0, temp_v0, temp_v0, temp_v0, 0x14, 0, 1, 0);
     arg0->unk90 = 0;
     gobjSetMidProc(new_var, obj067ChildACamLine26B);
   }

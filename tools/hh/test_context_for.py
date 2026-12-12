@@ -9,15 +9,15 @@ HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 
 class Helpers(unittest.TestCase):
     def test_kr_header(self):
-        lines = ["s32 func_80016EAC(arg0, arg1)", "u16 arg0;", "s32 arg1;", "{", "    return 0;", "}"]
-        self.assertEqual(srcbuild.kr_definition_header(lines, 0), ("s32 func_80016EAC()", 3))
+        lines = ["s32 resPush(arg0, arg1)", "u16 arg0;", "s32 arg1;", "{", "    return 0;", "}"]
+        self.assertEqual(srcbuild.kr_definition_header(lines, 0), ("s32 resPush()", 3))
 
     def test_ansi_is_not_kr(self):
-        self.assertIsNone(srcbuild.kr_definition_header(["s32 func_80016EAC(s32 a) {", "}"], 0))
+        self.assertIsNone(srcbuild.kr_definition_header(["s32 resPush(s32 a) {", "}"], 0))
 
     def test_ctx_idiom(self):
-        t = "#define func_80020744 func_80020744_ctx\n#include \"context.h\"\n#undef func_80020744\nextern void func_80020744(s32);\n"
-        self.assertEqual(srcbuild.without_ctx_idiom(t), "#include \"context.h\"\nextern void func_80020744(s32);\n")
+        t = "#define sndPlay2 sndPlay2_ctx\n#include \"context.h\"\n#undef sndPlay2\nextern void sndPlay2(s32);\n"
+        self.assertEqual(srcbuild.without_ctx_idiom(t), "#include \"context.h\"\nextern void sndPlay2(s32);\n")
 
 
 @unittest.skipUnless(os.path.isdir(os.path.join(HH, "asm/nonmatchings/main")), "needs make setup")

@@ -15,15 +15,15 @@ void demo27Sprite1140Init(demo27Sprite1139Init_Struct *arg0, demo27Sprite1139Ini
   (*arg1)->unk30->unk28 = D_801D9908;
   (*arg1)->unk30->unk0 = 0;
   (*arg1)->unk30->unk2C = 0;
-  func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x474, 0);
+  kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x474, 0);
   (*arg1)->unk30->unk4 = arg0->unk90;
   (*arg1)->unk30->unk8 = arg0->unk94;
   (*arg1)->unk30->unkC = arg0->unk98;
   t = D_801BBCD8->unk2C;
   sp28 = t->unk3C - t->unk30;
   sp24 = t->unk44 - t->unk38;
-  (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20((sp28 * sp28) + (sp24 * sp24))) & 0x1FFF;
-  new_var = func_8001EF38(sp28, sp24);
+  (*arg1)->unk30->unk10 = mathAtan2Tbl13(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34, func_8002FC20((sp28 * sp28) + (sp24 * sp24))) & 0x1FFF;
+  new_var = mathAtan2Tbl13(sp28, sp24);
   (*arg1)->unk30->unk12 = (new_var + 0x1000) & 0x1FFF;
   (*arg1)->unk30->unk18 = arg0->unk9C;
   (*arg1)->unk30->unk1C = arg0->unkA0;

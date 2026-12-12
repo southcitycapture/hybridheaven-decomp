@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 D_80246C64[];
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern s32 motionPlay();
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
 extern s32 randInt();
 void obj045ToggleBit10(void *, void *);
 typedef struct obj045PlayerNear_StructB {
@@ -99,8 +99,8 @@ typedef struct obj045Walk_Struct {
     u8 pad9A[6];
     s16 unkA0;
 } obj045Walk_Struct;
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_801475C8(void *);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern s32 plVecNormalize(void *);
 void obj045Walk(obj045Walk_Struct *arg0, s32 arg1) {
     obj045Walk_StructP *sp44;
     obj045Walk_Vec d;
@@ -111,7 +111,7 @@ void obj045Walk(obj045Walk_Struct *arg0, s32 arg1) {
     v1 = arg0->unk94;
     if ((v1 % 70) == 0) {
         v = arg0->unk24->unk2C;
-        func_80127430(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65E, (1.2f), 1.0f);
+        sndPlayPositional(v->unk4, v->unk8, *(s32 *)&v->unkC, 0x65E, (1.2f), 1.0f);
         v1 = arg0->unk94;
     }
     arg0->unk94 = v1 - 1;
@@ -123,17 +123,17 @@ void obj045Walk(obj045Walk_Struct *arg0, s32 arg1) {
     d.x = arg0->unk24->unk2C->unk4;
     d.y = arg0->unk24->unk2C->unk8;
     d.z = arg0->unk24->unk2C->unkC;
-    func_80010550(arg1, sp44);
+    motionPlay(arg1, sp44);
     d.x = arg0->unk24->unk2C->unk4 - d.x;
     d.y = arg0->unk24->unk2C->unk8 - d.y;
     d.z = arg0->unk24->unk2C->unkC - d.z;
-    func_801475C8((f32 *)&d);
+    plVecNormalize((f32 *)&d);
     arg0->unkA0 = arg0->unkA0 - 1;
     if (arg0->unkA0 < 0) {
         arg0->unkA0 = 0;
     }
     v = arg0->unk24->unk2C;
-    if (func_8010843C(v->unk4, v->unk8, v->unkC, v->unk4 + d.x * 20.0f, v->unk8 + d.y * 20.0f, v->unkC + d.z * 20.0f) != 0) {
+    if (colLineTest(v->unk4, v->unk8, v->unkC, v->unk4 + d.x * 20.0f, v->unk8 + d.y * 20.0f, v->unkC + d.z * 20.0f) != 0) {
         arg0->unk96 = 0;
         sp44->unk78 = 1;
         arg0->unk98 = (s32)arg0->unk24->unk2C->unk4;

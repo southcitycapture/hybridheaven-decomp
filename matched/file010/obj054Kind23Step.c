@@ -10,15 +10,15 @@ struct obj054Kind06Step_StructPlayer {
     struct obj054Kind06Step_StructInner *inner;
 };
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern u16 roomGetStartRoom();
 extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 extern s32 obj054OutOfRange(f32, f32, f32);
-extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
+extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -49,9 +49,9 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern s32 func_801FD68C(obj054Kind24Step_Struct *);
-extern f32 func_801FD780(u8);
-extern s32 func_801FDB3C(s32);
+extern s32 obj054CheckShotHit(obj054Kind24Step_Struct *);
+extern f32 obj054DamageForLevel(u8);
+extern s32 playerShotRemove(s32);
 struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -135,11 +135,11 @@ state_nine:
         arg0->unk44 = (f64) arg0->unk44 * 0.8;
         if (sp48 < 60) {
             temp_v0_2 = D_801BBCD0->inner;
-            temp_v0_3 = func_8001EF38(temp_v0_2->x - arg0->unk94, temp_v0_2->z - arg0->unk9C);
+            temp_v0_3 = mathAtan2Tbl13(temp_v0_2->x - arg0->unk94, temp_v0_2->z - arg0->unk9C);
             sp52 = temp_v0_3;
             temp_v0_3 = (s16)temp_v0_3;
-            arg0->unk40 += func_8001EAD0(temp_v0_3) * 0.1;
-            arg0->unk48 += func_8001EB64(sp52) * 0.1;
+            arg0->unk40 += mathSinTbl13(temp_v0_3) * 0.1;
+            arg0->unk48 += mathCosTbl13(sp52) * 0.1;
         }
         if (sp48 >= 150) {
             k = 1.1;
@@ -149,8 +149,8 @@ state_nine:
     }
 state_done:
     if (obj054OutOfRange(arg0->unk94, arg0->unk98, arg0->unk9C)) return 0;
-    arg0->unkA0 = (s16)(0x2000 - func_8001EF38(arg0->unk44, func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40))) & 0x1FFF;
-    arg0->unkA2 = func_8001EF38(arg0->unk40, arg0->unk48);
+    arg0->unkA0 = (s16)(0x2000 - mathAtan2Tbl13(arg0->unk44, func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40))) & 0x1FFF;
+    arg0->unkA2 = mathAtan2Tbl13(arg0->unk40, arg0->unk48);
     if (arg0->unk92 >= 4) {
         temp_fa1 = arg0->unk98;
         temp_fa0 = arg0->unk94;
@@ -162,9 +162,9 @@ state_done:
             return 0;
         }
     }
-    temp_v0_4 = func_801FD68C((void *)arg0);
+    temp_v0_4 = obj054CheckShotHit((void *)arg0);
     if (temp_v0_4) {
-        func_801FDB3C(temp_v0_4);
+        playerShotRemove(temp_v0_4);
         if (--arg0->unkB0 == 0) {
             fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
             obj054NextSoundIndex(A28(arg0));
@@ -178,10 +178,10 @@ state_done:
         arg0->unk48 = (f64) arg0->unk48 * k;
     }
     sp4C = func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40);
-    sp34 = func_8001EAD0(arg0->unkA2);
-    sp38 = func_8001EB64(arg0->unkA2);
+    sp34 = mathSinTbl13(arg0->unkA2);
+    sp38 = mathCosTbl13(arg0->unkA2);
     sp3C = roomGetStartRoom();
-    if (func_801FD644(sp34 * sp4C + arg0->unk94, arg0->unk98, sp38 * sp4C + arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * (f32)(((s32)sp3C / 10) * 10 + 20)))) {
+    if (obj054HitPlayer(sp34 * sp4C + arg0->unk94, arg0->unk98, sp38 * sp4C + arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(obj054DamageForLevel(arg0->unk91) * (f32)(((s32)sp3C / 10) * 10 + 20)))) {
         fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
         obj054NextSoundIndex(A28(arg0));
         sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)obj054GetSoundIndex(A28(arg0)) % 4]);

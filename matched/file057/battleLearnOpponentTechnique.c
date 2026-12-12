@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 
 
@@ -41,7 +41,7 @@ typedef struct battleLearnOpponentTechnique_Struct {
     u8 unk1030;
 } battleLearnOpponentTechnique_Struct;
 
-#define g ((battleLearnOpponentTechnique_Struct *)D_801BBBF0)
+#define g ((battleLearnOpponentTechnique_Struct *)gGameWork)
 #define ENT(i) ((battleLearnOpponentTechnique_StructEnt *)((u8 *)tab + (i) * sizeof(battleLearnOpponentTechnique_StructEnt)))
 
 s32 battleLearnOpponentTechnique(void) {

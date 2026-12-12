@@ -14,17 +14,17 @@ typedef struct obj063WaitCue_StackLocals {
     u8 pad2[0x12];
 } obj063WaitCue_StackLocals;
 
-extern s32 func_800178E8();
-extern s32 func_80133A24(s32);
-extern void func_801339D0(s32);
+extern s32 msgIsDone();
+extern s32 evtFlagTest(s32);
+extern void evtFlagClear(s32);
 extern void obj063ActSequence();
 
 extern s32 func_801C2F0C(u16, void *);
 void obj063WaitCue(obj063WaitCue_Struct *arg0, s32 arg1) {
     obj063WaitCue_StackLocals loc;
 
-    if ((func_800178E8() != 0) && (func_80133A24(0x73) != 0)) {
-        func_801339D0(0x73);
+    if ((msgIsDone() != 0) && (evtFlagTest(0x73) != 0)) {
+        evtFlagClear(0x73);
         loc.sp18 = 0x1010;
         loc.sp1C = 0x04100028;
         loc.sp24 = 0xA;

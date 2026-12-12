@@ -10,12 +10,12 @@ typedef struct obj059Main_Struct {
     u8 pad[0xDC];
     obj059Main_Inner *inner;
 } obj059Main_Struct;
-extern obj059Main_Struct D_801BBBF0;
+extern obj059Main_Struct gGameWork;
 struct obj059WaitPlayerAct_StructState {
     u8 pad[0x1E8];
     f32 a, b, c, d, e, f;
 };
-#define S ((struct obj059WaitPlayerAct_StructState *)&D_801BBBF0)
+#define S ((struct obj059WaitPlayerAct_StructState *)&gGameWork)
 void gobjSetMidProc(s32, void *);
 s32 func_801C3044();
 struct obj059WaitPlayerAct_StructParams {

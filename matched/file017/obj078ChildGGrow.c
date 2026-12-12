@@ -1,9 +1,9 @@
 #include "common.h"
 #include "common.h"
-typedef struct func_80251820_Ctx func_80251820_Ctx;
-typedef struct func_80251820_Args func_80251820_Args;
-typedef struct func_80251820_Node func_80251820_Node;
-extern u8 D_801BBBF0[];
+typedef struct obj077Init_Ctx obj077Init_Ctx;
+typedef struct obj077Init_Args obj077Init_Args;
+typedef struct obj077Init_Node obj077Init_Node;
+extern u8 gGameWork[];
 extern u8 *D_8025DE20;
 typedef struct obj078ChildEInit_StructA {
     u8 pad0[0x90];
@@ -52,12 +52,12 @@ void obj078ChildGGrow(obj078ChildEInit_StructA *arg0, obj078ChildEInit_StructM *
         inner = (*arg1)->unk30;
     }
     inner->unk8 = (f32) (*(f32 *) (D_8025DE20 + 0x9C) + 45.0f);
-    (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
-    (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
-    (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
-    (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
+    (*arg1)->unk30->unk48 = gGameWork[0x204];
+    (*arg1)->unk30->unk49 = gGameWork[0x205];
+    (*arg1)->unk30->unk4A = gGameWork[0x206];
+    (*arg1)->unk30->unk4C = gGameWork[0x208];
+    (*arg1)->unk30->unk4D = gGameWork[0x209];
+    (*arg1)->unk30->unk4E = gGameWork[0x20A];
     inner = (*arg1)->unk30;
     if ((f64) inner->unk18 < 0.1) {
         f64 step;

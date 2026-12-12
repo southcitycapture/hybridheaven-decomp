@@ -38,8 +38,8 @@ typedef struct {
 } colAnyHitTreeBoth_Arg;
 s32 colAnyHitTreeBoth(colAnyHitTreeBoth_Arg *arg0);
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 struct colLineAnyHitSided_StructTransform {
     u8 pad[4];
     f32 x, y, z;
@@ -100,14 +100,14 @@ s32 colLineAnyHitSided(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) 
                 colLineAnyHitSided_TRANSLATE(first, px, py, pz);
             } else {
                 t = -rx;
-                sa = func_8001EAD0(t);
-                ca = func_8001EB64(t);
+                sa = mathSinTbl13(t);
+                ca = mathCosTbl13(t);
                 t = -ry;
-                sb = func_8001EAD0(t);
-                cb = func_8001EB64(t);
+                sb = mathSinTbl13(t);
+                cb = mathCosTbl13(t);
                 t = -rz;
-                sc = func_8001EAD0(t);
-                cc = func_8001EB64(t);
+                sc = mathSinTbl13(t);
+                cc = mathCosTbl13(t);
                 m00 = cc * cb;
                 m22 = cb * ca;
                 m01 = -sc * cb;

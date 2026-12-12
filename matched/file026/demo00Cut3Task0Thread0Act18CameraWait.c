@@ -1,7 +1,7 @@
 #include "context.h"
 extern f32 D_801FD0B0, D_801FD0B4, D_801FD0B8, D_801FD0BC, D_801FD0C0, D_801FD0C4, D_801FD0C8;
 extern f32 D_801FD0CC, D_801FD0D0, D_801FD0D4, D_801FD0D8, D_801FD0DC, D_801FD0E0;
-#define PP(o) (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)D_801BBBF0.unkE8 + 0x2C))
+#define PP(o) (*(struct demo00Cut0Task0Thread0Act1CameraWait_Struct **)((u8 *)gGameWork.unkE8 + 0x2C))
 
 s32 demo00Cut3Task0Thread0Act18CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x452C555)) {

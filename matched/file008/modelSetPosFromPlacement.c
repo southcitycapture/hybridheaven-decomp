@@ -32,14 +32,14 @@ struct modelSetPosFromPlacement_Outer {
     struct modelSetPosFromPlacement_Mid *unkC;
 };
 
-extern struct modelSetPosFromPlacement_Obj *D_8008DA88[];
+extern struct modelSetPosFromPlacement_Obj *gProcDobjs[];
 
 void modelSetPosFromPlacement(struct modelSetPosFromPlacement_Outer *arg0, s32 arg1) {
     struct modelSetPosFromPlacement_Inner *temp_v0;
 
     temp_v0 = arg0->unkC->unk38;
-    D_8008DA88[arg1]->unk2C->unk4 = (f32) ((f64) (f32) temp_v0->unk6 / 10.0);
-    D_8008DA88[arg1]->unk2C->unk8 = (f32) ((f64) (f32) temp_v0->unk8 / 10.0);
-    D_8008DA88[arg1]->unk2C->unkC = (f32) ((f64) (f32) temp_v0->unkA / 10.0);
-    D_8008DA88[arg1]->unk2C->unk12 = temp_v0->unkC;
+    gProcDobjs[arg1]->unk2C->unk4 = (f32) ((f64) (f32) temp_v0->unk6 / 10.0);
+    gProcDobjs[arg1]->unk2C->unk8 = (f32) ((f64) (f32) temp_v0->unk8 / 10.0);
+    gProcDobjs[arg1]->unk2C->unkC = (f32) ((f64) (f32) temp_v0->unkA / 10.0);
+    gProcDobjs[arg1]->unk2C->unk12 = temp_v0->unkC;
 }

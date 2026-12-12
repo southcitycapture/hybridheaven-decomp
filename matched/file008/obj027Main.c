@@ -11,12 +11,12 @@ struct obj027Main_Struct {
     u8 unk4E;
 };
 
-extern void *func_8013B570(void *, u16, s32, s32, s32);
+extern void *modelCreate(void *, u16, s32, s32, s32);
 
 void obj027Main(struct obj027Main_Struct *arg0, s32 arg1) {
     arg0->unk2C = 0;
     arg0->unk4C = 0xA;
     arg0->unk4D = 0x12;
     arg0->unk4E = 0xA;
-    func_8013B570(arg0, arg0->unk36, 2, 4, 0);
+    modelCreate(arg0, arg0->unk36, 2, 4, 0);
 }

@@ -34,16 +34,16 @@ typedef struct obj106Main_Global {
     u8 unkF47;
     u8 unkF48;
 } obj106Main_Global;
-extern obj106Main_Global D_801BBBF0;
+extern obj106Main_Global gGameWork;
 typedef struct obj106Main_Step {
     u8 unk0;
     u8 unk1;
     u16 unk2;
 } obj106Main_Step;
 extern obj106Main_Step D_80249958[20];
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 randInt(s32);
-extern s32 func_80150584(void);
+extern s32 doorIsPassing(void);
 extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
 typedef struct obj106Main_StructSub {
@@ -83,31 +83,31 @@ void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     case 0:
         if (sp8C >= 0xF) {
             arg0->unk94 = 1;
-            x = D_801BBBF0.unkE0->unk2C->unk4;
+            x = gGameWork.unkE0->unk2C->unk4;
             if (x > 180.0f) {
                 x = 180.0f;
             }
-            func_8011AAF4(D_8024EB98, 0x22C, arg0, 0, 1, 0.0f, 180.1f, 110.0f, -295.0f, 0.0f,
+            camera_changeEX(D_8024EB98, 0x22C, arg0, 0, 1, 0.0f, 180.1f, 110.0f, -295.0f, 0.0f,
                           x, 20.0f, -295.0f, 0.0f, 35.0f, -1, -1);
         }
         break;
     case 1:
         func_801C42DC(0x62, 0x32, 0, 0x32, 0xA, 0xA, 0x1E, 0x40, -0x1E, 0xFA, 0x64, 0x5A, -0x1E, -0x40, 0x1E, 0x51, 0x2A, 0xA, 0x60, 5.0f, 1800.0f, 6, 7.0f);
-        if (func_80150584() == 0) {
+        if (doorIsPassing() == 0) {
             arg0->unk94 = 2;
         }
         break;
     case 2:
-        x = D_801BBBF0.unkE0->unk2C->unk4;
+        x = gGameWork.unkE0->unk2C->unk4;
         if (x < 180.0f) {
             func_801C3DC8(arg0, 180.1f, 110.0f, -295.0f, x, 20.0f, -295.0f, 0.2f, 35.0f);
         }
-        if (func_80150584() != 0) {
+        if (doorIsPassing() != 0) {
             arg0->unk94 = 3;
         }
         break;
     case 3:
-        func_801C42DC(D_801BBBF0.unkF36, D_801BBBF0.unkF37, D_801BBBF0.unkF38, D_801BBBF0.unkF39, D_801BBBF0.unkF3A, D_801BBBF0.unkF3B, D_801BBBF0.unkF3C, D_801BBBF0.unkF3D, D_801BBBF0.unkF3E, D_801BBBF0.unkF3F, D_801BBBF0.unkF40, D_801BBBF0.unkF41, D_801BBBF0.unkF42, D_801BBBF0.unkF43, D_801BBBF0.unkF44, D_801BBBF0.unkF45, D_801BBBF0.unkF46, D_801BBBF0.unkF47, D_801BBBF0.unkF48, D_801BBBF0.unk2A4, D_801BBBF0.unk2A8, 4, 6.0f);
+        func_801C42DC(gGameWork.unkF36, gGameWork.unkF37, gGameWork.unkF38, gGameWork.unkF39, gGameWork.unkF3A, gGameWork.unkF3B, gGameWork.unkF3C, gGameWork.unkF3D, gGameWork.unkF3E, gGameWork.unkF3F, gGameWork.unkF40, gGameWork.unkF41, gGameWork.unkF42, gGameWork.unkF43, gGameWork.unkF44, gGameWork.unkF45, gGameWork.unkF46, gGameWork.unkF47, gGameWork.unkF48, gGameWork.unk2A4, gGameWork.unk2A8, 4, 6.0f);
         break;
     }
     (*arg1)->unk30->unk4D = sp8C * 0.5;

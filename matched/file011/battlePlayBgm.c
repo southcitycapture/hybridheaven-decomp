@@ -5,8 +5,8 @@ void battlePlayBgm(void) {
     struct battleItemSetEffective_Struct *e;
     u32 v;
 
-    e = *(struct battleItemSetEffective_Struct **)(D_801BBBF0 + 0xEC);
-    v = *(u16 *)(D_801BBBF0 + 0x2C);
+    e = *(struct battleItemSetEffective_Struct **)(gGameWork + 0xEC);
+    v = *(u16 *)(gGameWork + 0x2C);
     if (v == 0xA || v == 0xB) {
         sndPlay(0x5E);
         return;

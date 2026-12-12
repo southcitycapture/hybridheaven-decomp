@@ -11,14 +11,14 @@ typedef struct camOperationClaim_Struct {
     u16 unk1DC;
 } camOperationClaim_Struct;
 
-extern camOperationClaim_Struct D_801BBBF0;
+extern camOperationClaim_Struct gGameWork;
 
 s32 camOperationClaim(s32 arg0) {
-    if (D_801BBBF0.unk18E == 0) {
-        D_801BBBF0.unk18E = 1;
-        D_801BBBF0.unk190 = 3;
-        D_801BBBF0.unk1D8 = 1;
-        D_801BBBF0.unk1DC = 0;
+    if (gGameWork.unk18E == 0) {
+        gGameWork.unk18E = 1;
+        gGameWork.unk190 = 3;
+        gGameWork.unk1D8 = 1;
+        gGameWork.unk1DC = 0;
         return 1;
     }
     return 0;
@@ -106,7 +106,7 @@ typedef struct camOperationClaim_Struct {
 } camOperationClaim_Struct;
 extern f32 func_8002FC20(f32);
 
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern void dbgPrintf(s32, s32, s32, void *, s32, s32, s32, s32);
 extern const u8 D_80189540[];
 
@@ -132,18 +132,18 @@ void camDebugWallDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
     sp58 = 0.0f;
     sp48 = arg3 - arg0;
     sp44 = arg5 - arg2;
-    if (func_8010843C(arg0, arg1, arg2, (sp48 / d) * 100.0f + arg0, ((arg4 - arg1) / d) * 100.0f + arg1, (sp44 / d) * 100.0f + arg2) != 0) {
-        x = arg0 - *(f32 *)((u8 *)&D_801BBBF0 + 0x380);
-        y = arg1 - *(f32 *)((u8 *)&D_801BBBF0 + 0x384);
-        w = arg2 - *(f32 *)((u8 *)&D_801BBBF0 + 0x388);
+    if (colLineTest(arg0, arg1, arg2, (sp48 / d) * 100.0f + arg0, ((arg4 - arg1) / d) * 100.0f + arg1, (sp44 / d) * 100.0f + arg2) != 0) {
+        x = arg0 - *(f32 *)((u8 *)&gGameWork + 0x380);
+        y = arg1 - *(f32 *)((u8 *)&gGameWork + 0x384);
+        w = arg2 - *(f32 *)((u8 *)&gGameWork + 0x388);
         sp58 = func_8002FC20(x * x + y * y + w * w);
     }
     d = func_8002FC20(sp50 + sp4C);
     sp54 = 0.0f;
-    if (func_8010843C(arg0, arg1, arg2, (sp48 / d) * 100.0f + arg0, arg1, (sp44 / d) * 100.0f + arg2) != 0) {
-        x = arg0 - *(f32 *)((u8 *)&D_801BBBF0 + 0x380);
-        y = arg1 - *(f32 *)((u8 *)&D_801BBBF0 + 0x384);
-        w = arg2 - *(f32 *)((u8 *)&D_801BBBF0 + 0x388);
+    if (colLineTest(arg0, arg1, arg2, (sp48 / d) * 100.0f + arg0, arg1, (sp44 / d) * 100.0f + arg2) != 0) {
+        x = arg0 - *(f32 *)((u8 *)&gGameWork + 0x380);
+        y = arg1 - *(f32 *)((u8 *)&gGameWork + 0x384);
+        w = arg2 - *(f32 *)((u8 *)&gGameWork + 0x388);
         sp54 = func_8002FC20(x * x + y * y + w * w);
     }
     dbgPrintf(9, 0x14, 0x78, D_80189540, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
@@ -151,58 +151,58 @@ void camDebugWallDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
 #undef camOperationClaim_Struct
 
 
-typedef struct func_801178E4_StructB {
+typedef struct camDefaultEyeAt_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801178E4_StructB;
-typedef struct func_801178E4_StructA {
+} camDefaultEyeAt_StructB;
+typedef struct camDefaultEyeAt_StructA {
     u8 pad0[0x2C];
-    func_801178E4_StructB *unk2C;
-} func_801178E4_StructA;
-typedef struct func_801178E4_Struct {
+    camDefaultEyeAt_StructB *unk2C;
+} camDefaultEyeAt_StructA;
+typedef struct camDefaultEyeAt_Struct {
     u8 pad0[0xE0];
-    func_801178E4_StructA *unkE0;
+    camDefaultEyeAt_StructA *unkE0;
     u8 pad1[0x320 - 0xE4];
     f32 unk320;
     u8 pad2[0x374 - 0x324];
     f32 unk374;
     f32 unk378;
     f32 unk37C;
-} func_801178E4_Struct;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+} camDefaultEyeAt_Struct;
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 
-void func_801178E4(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
-    *arg0 = (f32) ((f64) ((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unk4 - ((f64) func_8001EAD0(((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unk12) * 75.0));
-    *arg1 = (f32) ((f64) ((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unk8 + 25.0 + (f64) ((func_801178E4_Struct *) &D_801BBBF0)->unk320);
-    *arg2 = (f32) ((f64) ((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unkC - ((f64) func_8001EB64(((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unk12) * 75.0));
-    *arg3 = ((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unk4;
-    *arg4 = (f32) ((f64) ((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unk8 + 15.0);
-    *arg5 = ((func_801178E4_Struct *) &D_801BBBF0)->unkE0->unk2C->unkC;
-    if (func_801084C4(*arg3, *arg4, *arg5, *arg0, *arg1, *arg2) != 0) {
-        *arg0 = ((func_801178E4_Struct *) &D_801BBBF0)->unk374;
-        *arg1 = ((func_801178E4_Struct *) &D_801BBBF0)->unk378;
-        *arg2 = ((func_801178E4_Struct *) &D_801BBBF0)->unk37C;
+void camDefaultEyeAt(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
+    *arg0 = (f32) ((f64) ((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unk4 - ((f64) mathSinTbl13(((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unk12) * 75.0));
+    *arg1 = (f32) ((f64) ((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unk8 + 25.0 + (f64) ((camDefaultEyeAt_Struct *) &gGameWork)->unk320);
+    *arg2 = (f32) ((f64) ((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unkC - ((f64) mathCosTbl13(((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unk12) * 75.0));
+    *arg3 = ((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unk4;
+    *arg4 = (f32) ((f64) ((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unk8 + 15.0);
+    *arg5 = ((camDefaultEyeAt_Struct *) &gGameWork)->unkE0->unk2C->unkC;
+    if (colLineTestCamera(*arg3, *arg4, *arg5, *arg0, *arg1, *arg2) != 0) {
+        *arg0 = ((camDefaultEyeAt_Struct *) &gGameWork)->unk374;
+        *arg1 = ((camDefaultEyeAt_Struct *) &gGameWork)->unk378;
+        *arg2 = ((camDefaultEyeAt_Struct *) &gGameWork)->unk37C;
     }
 }
 
 
 s32 camEyeAtForYaw(s16 arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6) {
-    *arg1 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk4 - ((f64) func_8001EB64(arg0) * 75.0));
-    *arg2 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk8 + 25.0 + (f64) ((func_801178E4_Struct *)&D_801BBBF0)->unk320);
-    *arg3 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unkC - ((f64) func_8001EAD0(arg0) * 75.0));
-    *arg4 = ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk4;
-    *arg5 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk8 + 15.0);
-    *arg6 = ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unkC;
-    if (func_801084C4(*arg4, *arg5, *arg6, *arg1, *arg2, *arg3) != 0) {
-        *arg1 = ((func_801178E4_Struct *)&D_801BBBF0)->unk374;
-        *arg2 = ((func_801178E4_Struct *)&D_801BBBF0)->unk378;
-        *arg3 = ((func_801178E4_Struct *)&D_801BBBF0)->unk37C;
+    *arg1 = (f32) ((f64) ((camDefaultEyeAt_Struct *)&gGameWork)->unkE0->unk2C->unk4 - ((f64) mathCosTbl13(arg0) * 75.0));
+    *arg2 = (f32) ((f64) ((camDefaultEyeAt_Struct *)&gGameWork)->unkE0->unk2C->unk8 + 25.0 + (f64) ((camDefaultEyeAt_Struct *)&gGameWork)->unk320);
+    *arg3 = (f32) ((f64) ((camDefaultEyeAt_Struct *)&gGameWork)->unkE0->unk2C->unkC - ((f64) mathSinTbl13(arg0) * 75.0));
+    *arg4 = ((camDefaultEyeAt_Struct *)&gGameWork)->unkE0->unk2C->unk4;
+    *arg5 = (f32) ((f64) ((camDefaultEyeAt_Struct *)&gGameWork)->unkE0->unk2C->unk8 + 15.0);
+    *arg6 = ((camDefaultEyeAt_Struct *)&gGameWork)->unkE0->unk2C->unkC;
+    if (colLineTestCamera(*arg4, *arg5, *arg6, *arg1, *arg2, *arg3) != 0) {
+        *arg1 = ((camDefaultEyeAt_Struct *)&gGameWork)->unk374;
+        *arg2 = ((camDefaultEyeAt_Struct *)&gGameWork)->unk378;
+        *arg3 = ((camDefaultEyeAt_Struct *)&gGameWork)->unk37C;
     }
 }
 
@@ -210,11 +210,11 @@ s32 camEyeAtForYaw(s16 arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *ar
 const u8 D_80189558[0x44] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/camera/cam_operation.c\000\000\000";
 
-#define func_801178E4 func_801178E4__camChangeToDefault
+#define camDefaultEyeAt camDefaultEyeAt__camChangeToDefault
 
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern struct camChangeToYaw_Struct0 *D_801BBCD8;
-extern void func_801178E4(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+extern void camDefaultEyeAt(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern const u8 D_80189558[];
 
 struct camChangeToDefault_Struct1 {
@@ -235,10 +235,10 @@ void camChangeToDefault(s32 arg0) {
     f32 sp54;
     f32 sp50;
 
-    func_801178E4(&sp64, &sp60, &sp5C, &sp58, &sp54, &sp50);
-    func_8011AAF4(D_80189558, 0xE6, arg0, 2, 1, 0.0f, sp64, sp60, sp5C, 0.0f, sp58, sp54, sp50, 0.0f, ((struct camChangeToDefault_Struct0 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
+    camDefaultEyeAt(&sp64, &sp60, &sp5C, &sp58, &sp54, &sp50);
+    camera_changeEX(D_80189558, 0xE6, arg0, 2, 1, 0.0f, sp64, sp60, sp5C, 0.0f, sp58, sp54, sp50, 0.0f, ((struct camChangeToDefault_Struct0 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
 }
-#undef func_801178E4
+#undef camDefaultEyeAt
 
 /* Readonly diagnostics, formerly _ro_camChangeToYaw.s. */
 const u8 D_8018959C[0x44] =
@@ -268,7 +268,7 @@ void camChangeToYaw(s32 arg0, s16 arg1) {
     f32 sp50;
 
     camEyeAtForYaw(arg1, &sp64, &sp60, &sp5C, &sp58, &sp54, &sp50);
-    func_8011AAF4(D_8018959C, 0xFB, arg0, 2, 1, 0.0f, sp64, sp60, sp5C, 0.0f, sp58, sp54, sp50, 0.0f, D_801BBCD8->unk2C->unk1C, -1, -1);
+    camera_changeEX(D_8018959C, 0xFB, arg0, 2, 1, 0.0f, sp64, sp60, sp5C, 0.0f, sp58, sp54, sp50, 0.0f, D_801BBCD8->unk2C->unk1C, -1, -1);
 }
 #undef camEyeAtForYaw
 
@@ -289,7 +289,7 @@ typedef struct camOperationPlayerBlend_Struct2 {
     s32 unk8;
 } camOperationPlayerBlend_Struct2;
 
-extern s32 func_80011140(s32, s32, camOperationPlayerBlend_Struct2, s32);
+extern s32 motionBlendToAll(s32, s32, camOperationPlayerBlend_Struct2, s32);
 extern s16 D_80216BF8;
 extern camOperationPlayerBlend_Struct2 D_80216B90;
 
@@ -301,17 +301,17 @@ s32 arg1;
     s32 flags;
 
     sp24 = arg0->unk5C;
-    flags = ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0;
+    flags = ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0;
     if (flags & 0x2000) {
         D_80216BF8 -= 1;
         if (D_80216BF8 <= 0) {
             D_80216BF8 = 0;
-            ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
+            ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0 = flags & 0xDFFF;
         }
     } else {
         D_80216BF8 = 0;
     }
-    if (func_80011140(arg1, sp24, D_80216B90, 5) != 0) {
+    if (motionBlendToAll(arg1, sp24, D_80216B90, 5) != 0) {
         return 0;
     }
     return 1;
@@ -378,28 +378,28 @@ typedef struct camOperationPlayerMotion_Struct1 {
     u32 unk1C;
 } camOperationPlayerMotion_Struct1;
 
-extern u16 func_80010550(u32 **, void *);
+extern u16 motionPlay(u32 **, void *);
 
 void camOperationPlayerMotion(camOperationPlayerMotion_Struct0 *arg0, s32 arg1) {
     camOperationPlayerMotion_Struct1 *sp24;
     s32 flags;
 
     sp24 = arg0->unk5C;
-    flags = ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0;
+    flags = ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0;
     if (flags & 0x2000) {
         D_80216BF8 -= 1;
         if (D_80216BF8 <= 0) {
             D_80216BF8 = 0;
-            ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
+            ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0 = flags & 0xDFFF;
         }
     } else {
         D_80216BF8 = 0;
     }
     if (sp24->unk1C == 0x01680041) {
-        func_80010550(arg1, sp24);
+        motionPlay(arg1, sp24);
         return;
     }
-    func_80011140(arg1, (s32) sp24, D_80216B90, 5);
+    motionBlendToAll(arg1, (s32) sp24, D_80216B90, 5);
 }
 
 /* Readonly diagnostics, formerly _ro_cam_operation1_selfview_init.s. */
@@ -434,7 +434,7 @@ typedef struct cam_operation1_selfview_init_Struct {
 } cam_operation1_selfview_init_Struct;
 extern const u8 D_801895E0[];
 
-#define H ((cam_operation1_selfview_init_Struct *)&D_801BBBF0)
+#define H ((cam_operation1_selfview_init_Struct *)&gGameWork)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 #define DPRINT (void)
@@ -465,21 +465,21 @@ extern void dbgPrintf();
 #undef camOperationClaim_Struct
 
 
-#define G ((func_801178E4_Struct *)&D_801BBBF0)
+#define G ((camDefaultEyeAt_Struct *)&gGameWork)
 
 void camSelfviewEyeAt(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7) {
     f32 t;
 
-    t = func_8001EB64(arg1);
-    *arg2 = G->unkE0->unk2C->unk4 - (func_8001EB64(arg0) * (3.0 * t));
-    *arg3 = (G->unkE0->unk2C->unk8 + 18.0) - (func_8001EAD0(arg1) * 3.0);
-    t = func_8001EB64(arg1);
-    *arg4 = G->unkE0->unk2C->unkC - (func_8001EAD0(arg0) * (3.0 * t));
-    t = func_8001EB64(arg1);
-    *arg5 = ((f64)func_8001EB64(arg0) * (f64)t) + G->unkE0->unk2C->unk4;
-    *arg6 = func_8001EAD0(arg1) + (G->unkE0->unk2C->unk8 + 18.0);
-    t = func_8001EB64(arg1);
-    *arg7 = ((f64)func_8001EAD0(arg0) * (f64)t) + G->unkE0->unk2C->unkC;
+    t = mathCosTbl13(arg1);
+    *arg2 = G->unkE0->unk2C->unk4 - (mathCosTbl13(arg0) * (3.0 * t));
+    *arg3 = (G->unkE0->unk2C->unk8 + 18.0) - (mathSinTbl13(arg1) * 3.0);
+    t = mathCosTbl13(arg1);
+    *arg4 = G->unkE0->unk2C->unkC - (mathSinTbl13(arg0) * (3.0 * t));
+    t = mathCosTbl13(arg1);
+    *arg5 = ((f64)mathCosTbl13(arg0) * (f64)t) + G->unkE0->unk2C->unk4;
+    *arg6 = mathSinTbl13(arg1) + (G->unkE0->unk2C->unk8 + 18.0);
+    t = mathCosTbl13(arg1);
+    *arg7 = ((f64)mathSinTbl13(arg0) * (f64)t) + G->unkE0->unk2C->unkC;
 }
 
 /* Readonly diagnostics, formerly _ro_cam_operation1_selfview_main.s. */
@@ -566,7 +566,7 @@ void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
     sp80 = v->unk3C + (sp68 - v->unk3C) * 0.25;
     sp7C = v->unk40 + (sp64 - v->unk40) * 0.25;
     sp78 = v->unk44 + (sp60 - v->unk44) * 0.25;
-    func_8011AAF4(D_80189650, 0x1AD, arg0, 0, 1, 0.0f, sp8C, sp88, sp84, 0.0f, sp80, sp7C, sp78, 0.0f, v->unk1C, -1, -1);
+    camera_changeEX(D_80189650, 0x1AD, arg0, 0, 1, 0.0f, sp8C, sp88, sp84, 0.0f, sp80, sp7C, sp78, 0.0f, v->unk1C, -1, -1);
     if (camOperationPlayerBlend(arg0, arg1) == 0) {
         *(s16 *)D_801BBB90 = (s16)(0x800 - D_801BBCD0->unk2C->unk12) & 0x1FFF;
         *(s16 *)D_801BBB92 = 0;
@@ -640,10 +640,10 @@ extern const u8 D_80189758[];
 extern void D_80117F64();
 extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
 extern void cam_operation1_selfview_init(void *, void *);
-extern u8 func_801E5010[];
+extern u8 playerMoveMain[];
 extern u8 playerDamageStart[];
 
-#define G_80118768 ((cam_operation2_init_Struct3 *) &D_801BBBF0)
+#define G_80118768 ((cam_operation2_init_Struct3 *) &gGameWork)
 #define YAW_80118768 (*(s16 *) D_801BBB90)
 #define PITCH_80118768 (*(s16 *) D_801BBB92)
 
@@ -663,19 +663,19 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
         gobjSetMidProc(arg0, playerDamageStart);
         return;
     }
-    if (!(G_80118768->unk9E & 4) || (D_801BBBF0.unk18E != 0) || !(arg0->unk30 & 4)) {
+    if (!(G_80118768->unk9E & 4) || (gGameWork.unk18E != 0) || !(arg0->unk30 & 4)) {
         arg0->unk24->unk22 = 1;
         camChangeToDefault((s32) arg0);
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
         return;
     }
     D_80117F64(arg0);
     cam_operation1_selfview_init(D_801BBB90, D_801BBB92);
     camSelfviewEyeAt(YAW_80118768, PITCH_80118768, &sp84, &sp80, &sp7C, &sp78, &sp74, &sp70);
-    sp6C = 7.5 * func_8001EB64(PITCH_80118768) * func_8001EB64(YAW_80118768) + sp84;
-    sp68 = (f32) (((f64) func_8001EAD0(PITCH_80118768) * 7.5) + (f64) sp80);
-    sp64 = 7.5 * func_8001EB64(PITCH_80118768) * func_8001EAD0(YAW_80118768) + sp7C;
-    if (func_801084C4(sp84, sp80, sp7C, sp6C, sp68, sp64) != 0) {
+    sp6C = 7.5 * mathCosTbl13(PITCH_80118768) * mathCosTbl13(YAW_80118768) + sp84;
+    sp68 = (f32) (((f64) mathSinTbl13(PITCH_80118768) * 7.5) + (f64) sp80);
+    sp64 = 7.5 * mathCosTbl13(PITCH_80118768) * mathSinTbl13(YAW_80118768) + sp7C;
+    if (colLineTestCamera(sp84, sp80, sp7C, sp6C, sp68, sp64) != 0) {
         sp84 += G_80118768->unk380 - sp6C;
         sp80 += G_80118768->unk384 - sp68;
         sp7C += G_80118768->unk388 - sp64;
@@ -692,7 +692,7 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
     sp8C = sp74;
     sp88 = sp70;
     camDebugWallDistance(sp9C, sp80, sp94, sp78, sp74, sp70);
-    func_8011AAF4(D_80189758, 0x20B, (s32) arg0, 0, 1, 10.0f, sp9C, sp98, sp94, 10.0f, sp90, sp8C, sp88, 0.0f, ((struct camChangeToDefault_Struct0 *) D_801BBCD8)->unk2C->unk1C, -1, -1);
+    camera_changeEX(D_80189758, 0x20B, (s32) arg0, 0, 1, 10.0f, sp9C, sp98, sp94, 10.0f, sp90, sp8C, sp88, 0.0f, ((struct camChangeToDefault_Struct0 *) D_801BBCD8)->unk2C->unk1C, -1, -1);
     ((cam_operation2_init_Struct1 *) D_801BBCD0)->unk2C->unk12 = (s16) (0x800 - YAW_80118768) & 0x1FFF;
 }
 #undef camDebugWallDistance
@@ -776,7 +776,7 @@ typedef struct cam_operation3_main_Struct3 {
     u8 pad38C[0xEF0 - 0x38C];
     u16 unkEF0;
 } cam_operation3_main_Struct3;
-#define G ((cam_operation3_main_Struct3 *)&D_801BBBF0)
+#define G ((cam_operation3_main_Struct3 *)&gGameWork)
 #define PITCH (*(s16 *)D_801BBB92)
 #define YAW (*(s16 *)D_801BBB90)
 typedef struct cam_operation3_main_Struct4 {
@@ -825,31 +825,31 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
     arg0->unk44 = 0.0f;
     arg0->unk48 = 0.0f;
     if (G->unkEF0 & 0x1000) {
-        func_8011AAF4(D_801897E4, 0x235, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
+        camera_changeEX(D_801897E4, 0x235, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
         if (D_801636F4 != 0) {
             DPRINT(D_801897E4 + 0x44); /* "process(cam_operation2_main damage_end)\n" */
         }
         gobjSetMidProc(arg0, playerDamageStart);
-    } else if (!(G->unk9E & 1) || ((camOperationClaim_Struct *)&D_801BBBF0)->unk18E != 0 || !(arg0->unk30 & 4)) {
-        func_8011AAF4(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
+    } else if (!(G->unk9E & 1) || ((camOperationClaim_Struct *)&gGameWork)->unk18E != 0 || !(arg0->unk30 & 4)) {
+        camera_changeEX(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
         if (D_801636F4 != 0) {
             DPRINT(D_80189854 + 0x44); /* "process(cam_operation2_main normal_end)\n" */
         }
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
     } else {
         camOperationPlayerMotion((camOperationPlayerMotion_Struct0 *)arg0, arg1);
         cam_operation1_selfview_init(D_801BBB90, D_801BBB92);
-        sp84 = (sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (D_801BBBB4 * sp68) + D_801BBB9C;
-        sp80 = (func_8001EAD0(PITCH) * D_801BBBB4) + D_801BBBA0;
-        a = (sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (D_801BBBB4 * sp68) + D_801BBBA4;
+        sp84 = (sp68 = mathCosTbl13(PITCH), mathCosTbl13(YAW)) * (D_801BBBB4 * sp68) + D_801BBB9C;
+        sp80 = (mathSinTbl13(PITCH) * D_801BBBB4) + D_801BBBA0;
+        a = (sp68 = mathCosTbl13(PITCH), mathSinTbl13(YAW)) * (D_801BBBB4 * sp68) + D_801BBBA4;
         c = (cam_operation2_main_Struct *)G->unkE8->unk2C;
         sp90 = (f32)((f64)c->unk3C + ((f64)(sp84 - c->unk3C) * 0.25));
         sp8C = sp80;
         sp88 = (f32)((f64)c->unk44 + ((f64)(a - c->unk44) * 0.25));
-        sp78 = (f32)(((f64)(sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBB9C);
-        sp74 = (f32)(((f64)func_8001EAD0(PITCH) * 8.5) + (f64)D_801BBBA0);
-        sp70 = (f32)(((f64)(sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBBA4);
-        if (func_801084C4(D_801BBB9C, D_801BBBA0, D_801BBBA4, sp78, sp74, sp70) != 0) {
+        sp78 = (f32)(((f64)(sp68 = mathCosTbl13(PITCH), mathCosTbl13(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBB9C);
+        sp74 = (f32)(((f64)mathSinTbl13(PITCH) * 8.5) + (f64)D_801BBBA0);
+        sp70 = (f32)(((f64)(sp68 = mathCosTbl13(PITCH), mathSinTbl13(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBBA4);
+        if (colLineTestCamera(D_801BBB9C, D_801BBBA0, D_801BBBA4, sp78, sp74, sp70) != 0) {
             if (D_801636F4 != 0) {
                 DPRINT(D_80189854 + 0x70); /* "補正中" (correcting), EUC-JP in the ROM */
             }
@@ -863,7 +863,7 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
         }
         c = (cam_operation2_main_Struct *)G->unkE8->unk2C;
         camDebugWallDistance(c->unk30, c->unk34, c->unk38, sp90, sp8C, sp88);
-        func_8011AAF4(D_801898CC, 0x26D, (s32)arg0, 0, 1, 0.0f, sp9C, sp98, sp94, 0.0f, sp90, sp8C, sp88, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
+        camera_changeEX(D_801898CC, 0x26D, (s32)arg0, 0, 1, 0.0f, sp9C, sp98, sp94, 0.0f, sp90, sp8C, sp88, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
         camGetViewAngles(&sp6E, &sp6C);
         c = (cam_operation2_main_Struct *)G->unkE8->unk2C;
         camUpFromRoll(sp6E, sp6C, *(s16 *)D_801BBB94, &c->unk48, &c->unk4C, &c->unk50);
@@ -881,7 +881,7 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
 #undef cam_operation3_main_Struct3
 #undef cam_operation3_main_Struct4
 #undef camUpFromRoll
-#define G ((func_801178E4_Struct *)&D_801BBBF0)
+#define G ((camDefaultEyeAt_Struct *)&gGameWork)
 
 #define camOperationPlayerBlend camOperationPlayerBlend__camOperation3Start
 #define camOperationSaveView camOperationSaveView__camOperation3Start
@@ -968,7 +968,7 @@ typedef struct cam_operation3_main_Struct3 {
     u16 unkEF0;
 } cam_operation3_main_Struct3;
 
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
 extern void cam_operation1_selfview_init(void *, void *);
 extern void camUpFromRoll(s16, s16, s16, void *, void *, void *);
@@ -977,10 +977,10 @@ extern const u8 D_80189A14[];
 
 extern cam_operation3_main_Struct1 *D_801BBCD0;
 
-#define G ((cam_operation3_main_Struct3 *)&D_801BBBF0)
+#define G ((cam_operation3_main_Struct3 *)&gGameWork)
 #define YAW (*(s16 *)D_801BBB90)
 #define PITCH (*(s16 *)D_801BBB92)
-#define CALC() func_8001EF38(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
+#define CALC() mathAtan2Tbl13(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
 
 #undef CALC
 #undef D_801BBCD0
@@ -989,14 +989,14 @@ extern cam_operation3_main_Struct1 *D_801BBCD0;
 #undef YAW
 #undef camDebugWallDistance
 #undef cam_operation1_selfview_init
-#define D_801BBBF0 D_801BBBF0__cam_operation3_main_6c1b8323
+#define gGameWork gGameWork__cam_operation3_main_6c1b8323
 #define D_801BBCD0 D_801BBCD0__cam_operation3_main_6c1b8323
 #define D_801BBCD8 D_801BBCD8__cam_operation3_main_6c1b8323
 #define camOperationClaim_Struct camOperationClaim_Struct__cam_operation3_main_6c1b8323
 #define camDebugWallDistance camDebugWallDistance__cam_operation3_main_6c1b8323
-#define func_801178E4_Struct func_801178E4_Struct__cam_operation3_main_6c1b8323
-#define func_801178E4_StructA func_801178E4_StructA__cam_operation3_main_6c1b8323
-#define func_801178E4_StructB func_801178E4_StructB__cam_operation3_main_6c1b8323
+#define camDefaultEyeAt_Struct camDefaultEyeAt_Struct__cam_operation3_main_6c1b8323
+#define camDefaultEyeAt_StructA camDefaultEyeAt_StructA__cam_operation3_main_6c1b8323
+#define camDefaultEyeAt_StructB camDefaultEyeAt_StructB__cam_operation3_main_6c1b8323
 #define camChangeToYaw camChangeToYaw__cam_operation3_main_6c1b8323
 #define camChangeToYaw_Struct0 camChangeToYaw_Struct0__cam_operation3_main_6c1b8323
 #define camChangeToYaw_Struct1 camChangeToYaw_Struct1__cam_operation3_main_6c1b8323
@@ -1008,8 +1008,8 @@ extern cam_operation3_main_Struct1 *D_801BBCD0;
 #define cam_operation3_main_Struct2 cam_operation3_main_Struct2__cam_operation3_main_6c1b8323
 #define cam_operation3_main_Struct3 cam_operation3_main_Struct3__cam_operation3_main_6c1b8323
 #define cam_operation3_main_Struct4 cam_operation3_main_Struct4__cam_operation3_main_6c1b8323
-#define CALC() func_8001EF38(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
-#define G ((cam_operation3_main_Struct3 *)&D_801BBBF0)
+#define CALC() mathAtan2Tbl13(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
+#define G ((cam_operation3_main_Struct3 *)&gGameWork)
 #define PITCH (*(s16 *)D_801BBB92)
 #define YAW (*(s16 *)D_801BBB90)
 typedef struct cam_operation3_main_Struct0 cam_operation3_main_Struct0;
@@ -1022,7 +1022,7 @@ typedef struct camOperationClaim_Struct {
     u8 pad2[2];
     u16 unk1DC;
 } camOperationClaim_Struct;
-extern camOperationClaim_Struct D_801BBBF0;
+extern camOperationClaim_Struct gGameWork;
 struct camChangeToYaw_Struct1 {
     u8 pad[0x1C];
     f32 unk1C;
@@ -1032,29 +1032,29 @@ struct camChangeToYaw_Struct0 {
     struct camChangeToYaw_Struct1 *unk2C;
 };
 extern struct camChangeToYaw_Struct0 *D_801BBCD8;
-typedef struct func_801178E4_StructB {
+typedef struct camDefaultEyeAt_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801178E4_StructB;
-typedef struct func_801178E4_StructA {
+} camDefaultEyeAt_StructB;
+typedef struct camDefaultEyeAt_StructA {
     u8 pad0[0x2C];
-    func_801178E4_StructB *unk2C;
-} func_801178E4_StructA;
-typedef struct func_801178E4_Struct {
+    camDefaultEyeAt_StructB *unk2C;
+} camDefaultEyeAt_StructA;
+typedef struct camDefaultEyeAt_Struct {
     u8 pad0[0xE0];
-    func_801178E4_StructA *unkE0;
+    camDefaultEyeAt_StructA *unkE0;
     u8 pad1[0x320 - 0xE4];
     f32 unk320;
     u8 pad2[0x374 - 0x324];
     f32 unk374;
     f32 unk378;
     f32 unk37C;
-} func_801178E4_Struct;
-#define G ((func_801178E4_Struct *)&D_801BBBF0)
+} camDefaultEyeAt_Struct;
+#define G ((camDefaultEyeAt_Struct *)&gGameWork)
 void camChangeToYaw(s32 arg0, s16 arg1);
 typedef struct camOperationPlayerMotion_Struct0 {
     u8 pad0[0x5C];
@@ -1118,10 +1118,10 @@ extern void cam_operation1_selfview_init(void *, void *);
 
 extern cam_operation3_main_Struct1 *D_801BBCD0;
 
-#define G ((cam_operation3_main_Struct3 *)&D_801BBBF0)
+#define G ((cam_operation3_main_Struct3 *)&gGameWork)
 #define YAW (*(s16 *)D_801BBB90)
 #define PITCH (*(s16 *)D_801BBB92)
-#define CALC() func_8001EF38(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
+#define CALC() mathAtan2Tbl13(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
 
 void cam_operation3_main(cam_operation3_main_Struct0 *arg0) {
     f32 spC4;
@@ -1150,10 +1150,10 @@ void cam_operation3_main(cam_operation3_main_Struct0 *arg0) {
         gobjSetMidProc(arg0, playerDamageStart);
         return;
     }
-    if (!(G->unk9E & 2) || (((camOperationClaim_Struct *)&D_801BBBF0)->unk18E != 0) || !(arg0->unk30 & 4)) {
+    if (!(G->unk9E & 2) || (((camOperationClaim_Struct *)&gGameWork)->unk18E != 0) || !(arg0->unk30 & 4)) {
         arg0->unk24->unk22 = 1;
         camChangeToYaw((s32)arg0, YAW);
-        gobjSetMidProc(arg0, func_801E5010);
+        gobjSetMidProc(arg0, playerMoveMain);
         return;
     }
     {
@@ -1167,34 +1167,34 @@ extern void camOperationPlayerMotion();
     if (PITCH < -0x600) {
         PITCH = -0x600;
     }
-    spC4 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk3C - ((sp9C = func_8001EB64(PITCH), func_8001EB64(YAW)) * (D_801BBBB4 * sp9C));
-    spC0 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk40 - (func_8001EAD0(PITCH) * D_801BBBB4);
-    spBC = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk44 - ((sp9C = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (D_801BBBB4 * sp9C));
+    spC4 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk3C - ((sp9C = mathCosTbl13(PITCH), mathCosTbl13(YAW)) * (D_801BBBB4 * sp9C));
+    spC0 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk40 - (mathSinTbl13(PITCH) * D_801BBBB4);
+    spBC = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk44 - ((sp9C = mathCosTbl13(PITCH), mathSinTbl13(YAW)) * (D_801BBBB4 * sp9C));
     spB8 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk3C + (D_801BBCD0->unk2C->unk4 - ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk3C) * 0.25;
     spB4 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk40 + ((D_801BBCD0->unk2C->unk8 + 15.0) - ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk40) * 0.25;
     spB0 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk44 + (D_801BBCD0->unk2C->unkC - ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk44) * 0.25;
     if (D_801636F4 != 0) {
         dx = spC4 - spB8;
         dz = spBC - spB0;
-        if (func_8001EF38(spB4 - spC0, func_8002FC20(dx * dx + dz * dz)) & 0x1000) {
+        if (mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx * dx + dz * dz)) & 0x1000) {
             dx1 = spC4 - spB8;
             dz1 = spBC - spB0;
-            func_8001EF38(spB4 - spC0, func_8002FC20(dx1 * dx1 + dz1 * dz1));
+            mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx1 * dx1 + dz1 * dz1));
         } else {
             dx2 = spC4 - spB8;
             dz2 = spBC - spB0;
-            func_8001EF38(spB4 - spC0, func_8002FC20(dx2 * dx2 + dz2 * dz2));
+            mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx2 * dx2 + dz2 * dz2));
         }
         dx3 = spC4 - spB8;
         dz3 = spBC - spB0;
-        if (func_8001EF38(spB4 - spC0, func_8002FC20(dx3 * dx3 + dz3 * dz3)) & 0x1000) {
+        if (mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx3 * dx3 + dz3 * dz3)) & 0x1000) {
             dx4 = spC4 - spB8;
             dz4 = spBC - spB0;
-            v1 = (func_8001EF38(spB4 - spC0, func_8002FC20(dx4 * dx4 + dz4 * dz4)) & 0x1FFF) - 0x2000;
+            v1 = (mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx4 * dx4 + dz4 * dz4)) & 0x1FFF) - 0x2000;
         } else {
             dx5 = spC4 - spB8;
             dz5 = spBC - spB0;
-            v1 = func_8001EF38(spB4 - spC0, func_8002FC20(dx5 * dx5 + dz5 * dz5)) & 0x1FFF;
+            v1 = mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx5 * dx5 + dz5 * dz5)) & 0x1FFF;
         }
         if (v1 < 0) {
             if (CALC() & 0x1000) {
@@ -1211,10 +1211,10 @@ extern void camOperationPlayerMotion();
         }
     }
     camFitEyeAt(YAW, PITCH, &spC4, &spC0, &spBC, &spB8, &spB4, &spB0);
-    spAC = (sp9C = func_8001EB64(PITCH), func_8001EB64(YAW)) * (6.5 * sp9C) + spC4;
-    spA8 = func_8001EAD0(PITCH) * 6.5 + spC0;
-    spA4 = (sp9C = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (6.5 * sp9C) + spBC;
-    if (func_801084C4(spC4, spC0, spBC, spAC, spA8, spA4) != 0) {
+    spAC = (sp9C = mathCosTbl13(PITCH), mathCosTbl13(YAW)) * (6.5 * sp9C) + spC4;
+    spA8 = mathSinTbl13(PITCH) * 6.5 + spC0;
+    spA4 = (sp9C = mathCosTbl13(PITCH), mathSinTbl13(YAW)) * (6.5 * sp9C) + spBC;
+    if (colLineTestCamera(spC4, spC0, spBC, spAC, spA8, spA4) != 0) {
         spC4 += G->unk380 - spAC;
         spC0 += G->unk384 - spA8;
         spBC += G->unk388 - spA4;
@@ -1222,7 +1222,7 @@ extern void camOperationPlayerMotion();
     spC4 = G->unkE8->unk2C->unk30 + (spC4 - G->unkE8->unk2C->unk30) * 0.25;
     spBC = G->unkE8->unk2C->unk38 + (spBC - G->unkE8->unk2C->unk38) * 0.25;
     camDebugWallDistance(spC4, spC0, spBC, spB8, spB4, spB0);
-    func_8011AAF4(D_80189A14, 0x310, (s32)arg0, 0, 1, 0.0f, spC4, spC0, spBC, 0.0f, spB8, spB4, spB0, 0.0f, ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
+    camera_changeEX(D_80189A14, 0x310, (s32)arg0, 0, 1, 0.0f, spC4, spC0, spBC, 0.0f, spB8, spB4, spB0, 0.0f, ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
     if (func_8002FC20((spC4 - D_801BBCD0->unk2C->unk4) * (spC4 - D_801BBCD0->unk2C->unk4) + (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) * (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) + (spBC - D_801BBCD0->unk2C->unkC) * (spBC - D_801BBCD0->unk2C->unkC)) < 8.6) {
         arg0->unk24->unk22 = 0;
     } else if (func_8002FC20((spC4 - D_801BBCD0->unk2C->unk4) * (spC4 - D_801BBCD0->unk2C->unk4) + (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) * (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) + (spBC - D_801BBCD0->unk2C->unkC) * (spBC - D_801BBCD0->unk2C->unkC)) > 12.0) {
@@ -1235,14 +1235,14 @@ extern void camOperationPlayerMotion();
 #undef G
 #undef PITCH
 #undef YAW
-#undef D_801BBBF0
+#undef gGameWork
 #undef D_801BBCD0
 #undef D_801BBCD8
 #undef camOperationClaim_Struct
 #undef camDebugWallDistance
-#undef func_801178E4_Struct
-#undef func_801178E4_StructA
-#undef func_801178E4_StructB
+#undef camDefaultEyeAt_Struct
+#undef camDefaultEyeAt_StructA
+#undef camDefaultEyeAt_StructB
 #undef camChangeToYaw
 #undef camChangeToYaw_Struct0
 #undef camChangeToYaw_Struct1
@@ -1254,9 +1254,9 @@ extern void camOperationPlayerMotion();
 #undef cam_operation3_main_Struct2
 #undef cam_operation3_main_Struct3
 #undef cam_operation3_main_Struct4
-#define CALC() func_8001EF38(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
+#define CALC() mathAtan2Tbl13(spB4 - spC0, func_8002FC20((spC4 - spB8) * (spC4 - spB8) + (spBC - spB0) * (spBC - spB0)))
 #define D_801BBCD0 D_801BBCD0__cam_operation3_main
-#define G ((cam_operation3_main_Struct3 *)&D_801BBBF0)
+#define G ((cam_operation3_main_Struct3 *)&gGameWork)
 #define PITCH (*(s16 *)D_801BBB92)
 #define YAW (*(s16 *)D_801BBB90)
 #define camDebugWallDistance camDebugWallDistance__cam_operation3_main
@@ -1300,10 +1300,10 @@ extern u8 D_80163878;
 extern void cam_danjon_main();
 
 void cam_operationA_end(s32 arg0, s32 arg1) {
-    if (D_801BBBF0.unk1DC == 1) {
-        *(u16 *)((u8 *)&D_801BBBF0 + 0x1DA) = 2;
+    if (gGameWork.unk1DC == 1) {
+        *(u16 *)((u8 *)&gGameWork + 0x1DA) = 2;
         D_80163870 = D_80163874 = D_80163878 = 0;
-        gobjSetMidProc(arg0, cam_danjon_main, &D_801BBBF0);
+        gobjSetMidProc(arg0, cam_danjon_main, &gGameWork);
     }
 }
 

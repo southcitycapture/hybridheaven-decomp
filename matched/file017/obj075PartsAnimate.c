@@ -2,7 +2,7 @@
 
 extern f64 D_8025D2F0;
 
-void obj075PartsAnimate(func_8024D030_Ctx *arg0, func_8024D030_Args *arg1) {
+void obj075PartsAnimate(obj075Init_Ctx *arg0, obj075Init_Args *arg1) {
     f64 k;
     k = 0.4;
     arg1->unkC->unk30->unk4D = (u32)(arg0->unk92 * k);

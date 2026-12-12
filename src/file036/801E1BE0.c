@@ -557,7 +557,7 @@ typedef struct demo10Cut0Task2Thread0Act1_StructQ {
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 
 extern s32 D_8038D850;
 extern s32 D_8038D854;
@@ -568,7 +568,7 @@ s32 demo10Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
 
     dobjCreate(D_8038D850, D_8038D88C);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0xA1, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0xA1, 0);
     pp = (demo10Cut0Task2Thread0Act1_StructQ ***)&D_8038D854;
     (**pp)->unk30->unk4 = 0.0f;
     (**pp)->unk30->unk8 = (-53.2999992f);
@@ -647,7 +647,7 @@ typedef struct demo10Cut0Task3Thread0Act1_Struct1 {
     demo10Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo10Cut0Task3Thread0Act1_Struct1;
 
-extern void func_8012CF8C(s32, void *, s32, s32);
+extern void kindGetSegAddr(s32, void *, s32, s32);
 extern u8 D_8038D830[];
 extern u8 D_8038D8B8[];
 extern demo10Cut0Task3Thread0Act1_Struct1 **D_8038D8D0;
@@ -655,7 +655,7 @@ extern demo10Cut0Task3Thread0Act1_Struct1 **D_8038D8D0;
 s32 demo10Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(*(s32 *)(D_8038D8B8 + 0x14), D_8038D830 + 0x5C);
     gobjCollectDobjs(*(s32 *)(D_8038D8B8 + 0x14));
-    func_8012C89C(*(s32 *)(D_8038D8B8 + 0x14), 0, 0xA2, 0);
+    objSetDobjKindModel(*(s32 *)(D_8038D8B8 + 0x14), 0, 0xA2, 0);
     (*D_8038D8D0)->unk30->unk4 = 0.0f;
     (*D_8038D8D0)->unk30->unk8 = 0.0f;
     (*D_8038D8D0)->unk30->unkC = 0.0f;
@@ -663,7 +663,7 @@ s32 demo10Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     (*D_8038D8D0)->unk30->unk18 = 1.0f;
     (*D_8038D8D0)->unk30->unk1C = 1.0f;
     (*D_8038D8D0)->unk30->unk20 = 1.0f;
-    func_8012CF8C(*(s32 *)(D_8038D8B8 + 0x14), (u8 *)(*D_8038D8D0)->unk30 + 0x40, 0x442, 0);
+    kindGetSegAddr(*(s32 *)(D_8038D8B8 + 0x14), (u8 *)(*D_8038D8D0)->unk30 + 0x40, 0x442, 0);
     return 2;
 }
 
@@ -683,10 +683,10 @@ void demo10Part0TexBlinkStep(void) {
         D_801E4D0C = 0;
         D_801E4D10 ^= 1;
         if (D_801E4D10 != 0) {
-            func_8012CF8C(*(s32 *)(D_8038D8B8 + 0x14), (u8 *)(*D_8038D8D0)->unk30 + 0x40, 0x442, 1);
+            kindGetSegAddr(*(s32 *)(D_8038D8B8 + 0x14), (u8 *)(*D_8038D8D0)->unk30 + 0x40, 0x442, 1);
             return;
         }
-        func_8012CF8C(*(s32 *)(D_8038D8B8 + 0x14), (u8 *)(*D_8038D8D0)->unk30 + 0x40, 0x442, 0);
+        kindGetSegAddr(*(s32 *)(D_8038D8B8 + 0x14), (u8 *)(*D_8038D8D0)->unk30 + 0x40, 0x442, 0);
         return;
     }
     D_801E4D0C += 1;

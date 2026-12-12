@@ -1,7 +1,7 @@
 #include "context.h"
 void *vsColorSeqCreate(s32 arg0, s32 arg1);
 void obj177Idle(s32 arg0, s32 arg1);
-extern struct obj180Main_Struct D_801BBBF0;
+extern struct obj180Main_Struct gGameWork;
 
 extern u8 D_80248E3C[];
 
@@ -19,7 +19,7 @@ typedef struct obj178Init_Struct {
 void obj178Init(s32 arg0, s32 arg1)
 {
   obj178Init_Struct *g;
-  g = (obj178Init_Struct *) (&D_801BBBF0);
+  g = (obj178Init_Struct *) (&gGameWork);
  g->unkF26 = 0x40; g->unkF28 = -0x1A;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;

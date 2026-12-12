@@ -9,8 +9,8 @@ struct obj044MovePlayer_StructArg0;
 void obj044MovePlayer(struct obj044MovePlayer_StructArg0 *arg0, s32 arg1);
 struct obj044Pause_StructObj;
 extern struct obj044Pause_StructObj *D_801BBCD0;
-extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80133980(s32);
+extern s32 camera_changeEX(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void evtFlagSet(s32);
 extern void obj044PlayerAct2();
 extern void obj044CamReturn();
 extern void gobjSetMidProc(void *, void *);
@@ -32,11 +32,11 @@ void obj044Main(struct obj044Main_StructArg *arg0, s32 arg1) {
         func_801C3B2C(2);
         func_801C3B10(1);
         arg0->unk3C = 0;
-        g = (struct obj044Main_StructG *)&D_801BBBF0;
+        g = (struct obj044Main_StructG *)&gGameWork;
         g->unkDC->unk40 = 0.0f;
         g->unkDC->unk48 = 0.0f;
-        func_8011AAF4(D_8024A3B4, 0xFD, (s32)arg0, 0, 1, 0.0f, 20.0f, 5.0f, 270.0f, 0.0f, g->unkE0->unk2C->unk4, g->unkE0->unk2C->unk8 + 15.0f, g->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
-        func_80133980(0x6A);
+        camera_changeEX(D_8024A3B4, 0xFD, (s32)arg0, 0, 1, 0.0f, 20.0f, 5.0f, 270.0f, 0.0f, g->unkE0->unk2C->unk4, g->unkE0->unk2C->unk8 + 15.0f, g->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
+        evtFlagSet(0x6A);
         gobjSetMidProc(arg0, (void *)obj044MovePlayer);
     }
 }

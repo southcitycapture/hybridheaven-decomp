@@ -95,24 +95,24 @@ typedef struct battleGrabTry_Globals {
     u8 unk1031;
 } battleGrabTry_Globals;
 
-#define GL ((battleGrabTry_Globals *)D_801BBBF0)
+#define GL ((battleGrabTry_Globals *)gGameWork)
 #define WRAP13(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
 extern s32 battleFighterStartKnockOut();
-extern void func_802237B0(void *arg0, s32 arg1);
+extern void battleFighterSetCamFollow(void *arg0, s32 arg1);
 extern s32 battleFighterOpenDefenceCommand();
 extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
-extern s32 func_80010550(s32, s32);
-extern s32 func_80232008(void *);
-extern void func_802264D0(void *, s32);
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 motionPlay(s32, s32);
+extern s32 battleNoExcludedKind(void *);
+extern void battleFighterPlaySound(void *, s32);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 extern void battleGrabEffect(void *, s32, s32);
 extern void battleGrabPullIn();
 extern void battleGrabMiss();
 extern void battleGrabbedWait();
 
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_800113D0(s32 *, u16 *);
+extern s32 motionClearHold(s32 *, u16 *);
 void battleGrabTry(battleGrabTry_Obj *arg0, s32 arg1) {
     battleGrabTry_Obj *other;
     battleGrabTry_Sub *sub;
@@ -122,8 +122,8 @@ void battleGrabTry(battleGrabTry_Obj *arg0, s32 arg1) {
     battleGrabTry_Copy *copy;
     s16 angA;
     s16 angB;
-    extern void func_80011198();
-    extern void func_8013A28C();
+    extern void motionResetBlend();
+    extern void humanoidSetBodyMotion();
 
     other = (arg0 != GL->unkDC) ? GL->unkDC : GL->unkEC;
     sub = arg0->unk5C;
@@ -147,15 +147,15 @@ void battleGrabTry(battleGrabTry_Obj *arg0, s32 arg1) {
     if (ent->B == 5) {
         battleFighterOpenDefenceCommand(arg0);
     } else {
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     if (copy->unk4 == 2) {
         ent->unk2DE = 1;
     }
-    if (func_80010550(arg1, (s32)sub) != 0) {
-        if (ent->unk2E8 >= 2 && func_80232008(ent) != 0) {
-            func_802264D0(arg0, 0x3BD);
-            func_802254F8(other, 20, 5);
-            func_802254F8(arg0, 5, 7);
+    if (motionPlay(arg1, (s32)sub) != 0) {
+        if (ent->unk2E8 >= 2 && battleNoExcludedKind(ent) != 0) {
+            battleFighterPlaySound(arg0, 0x3BD);
+            battleFighterRumblePlay(other, 20, 5);
+            battleFighterRumblePlay(arg0, 5, 7);
             battleGrabEffect(arg0, arg1, 0);
             opp->L = 0;
             if (opp->C == 3) {
@@ -187,10 +187,10 @@ void battleGrabTry(battleGrabTry_Obj *arg0, s32 arg1) {
                 opp->J = 1;
                 ent->J = opp->J;
             }
-            func_80011198(arg1, sub);
+            motionResetBlend(arg1, sub);
             gobjCollectDobjs(other);
-            func_80011198(D_8008DA88, otherSub);
-            func_800113D0(D_8008DA88, &otherSub->unk1C.unk6);
+            motionResetBlend(gProcDobjs, otherSub);
+            motionClearHold(gProcDobjs, &otherSub->unk1C.unk6);
             gobjCollectDobjs(arg0);
             gobjSetMidProc(arg0, battleGrabPullIn);
             gobjSetMidProc(other, battleGrabbedWait);
@@ -212,7 +212,7 @@ void battleGrabTry(battleGrabTry_Obj *arg0, s32 arg1) {
             if (ent->E == 3) {
                 copy->unk6 ^= 0x10;
             }
-            func_8013A28C(arg1, *(battleGrabTry_Words *)copy);
+            humanoidSetBodyMotion(arg1, *(battleGrabTry_Words *)copy);
             ent->E ^= 1;
             gobjSetMidProc(arg0, battleGrabMiss);
             ent->unk2E8 = 0;

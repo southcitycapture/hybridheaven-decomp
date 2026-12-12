@@ -20,11 +20,11 @@ typedef struct obj114BlendMotion16_StructGlobal {
 extern obj114BlendMotion16_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80010550();
-extern s32 func_8001EF38(f32, f32);
-extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
+extern s32 motionPlay();
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
+extern s32 objTurnToPlayer(s32, s16);
+extern s32 objMotionStep(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -98,19 +98,19 @@ void obj114BlendMotion9(obj114BlendMotion9_Struct *arg0, s32 arg1) {
         D_8025C708 = 0;
         delta.x = D_801BBCD0->unk2C->unk4 - arg0->unk24->unk2C->unk4;
         delta.z = D_801BBCD0->unk2C->unkC - *(f32 *)&arg0->unk24->unk2C->unkC;
-        facing.targetAngle = func_8001EF38(delta.x, delta.z);
+        facing.targetAngle = mathAtan2Tbl13(delta.x, delta.z);
         facing.relativeAngle = (u16)((arg0->unk24->unk2C->unk12 - facing.targetAngle) & 0x1FFF);
         if (facing.relativeAngle < 0x200 || (facing.relativeAngle >= 0x1E01 && facing.relativeAngle < 0x1FFF)) {
             facing.inner->unk78 = 1;
             position.x = arg0->unk24->unk2C->unk4;
             position.y = arg0->unk24->unk2C->unk8;
             position.z = arg0->unk24->unk2C->unkC;
-            func_80127430(position.x, position.y, position.z, 0x66A, 1.8f, 1.0f);
+            sndPlayPositional(position.x, position.y, position.z, 0x66A, 1.8f, 1.0f);
             gobjSetMidProc(arg0, facing.next);
         }
-        if (func_8012CE9C(arg1, facing.inner, *facing.range, 0xA) == 0) {
-            func_80010550(arg1, facing.inner);
-            func_8012A94C(arg0, 0x40);
+        if (objMotionStep(arg1, facing.inner, *facing.range, 0xA) == 0) {
+            motionPlay(arg1, facing.inner);
+            objTurnToPlayer(arg0, 0x40);
         }
     }
 }

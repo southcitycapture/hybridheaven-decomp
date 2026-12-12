@@ -1,7 +1,7 @@
 #include "common.h"
 extern struct a05S08DemoWaitBattle_StructGlobal *D_8025DDD0;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80133A24(u16);
+extern s32 evtFlagTest(u16);
 extern void a05S08DemoIdle(s32 arg0, s32 arg1);
 
 
@@ -14,15 +14,15 @@ typedef struct a05S08DemoWaitBattle_StructObj {
     u8 pad[0x3C];
     u16 unk3C;
 } a05S08DemoWaitBattle_StructObj;
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 
 void a05S08DemoWaitBattle(a05S08DemoWaitBattle_StructObj *arg0, s32 arg1)
 {
-  if (func_80133A24(D_8025DDD0->unkA2) == 0)
+  if (evtFlagTest(D_8025DDD0->unkA2) == 0)
   {
     return;
   }
-  if (func_80126944() == 1)
+  if (battleIsActive() == 1)
   {
     return;
   }

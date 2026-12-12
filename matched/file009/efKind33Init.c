@@ -3,7 +3,7 @@
 extern void efKind33Main();
 struct efKind34Init_StructObj;
 extern void efRandomBonePoint(f32 *, void *, struct efKind34Init_StructObj **);
-extern struct efKind34Init_StructObj *D_8008DA88[];
+extern struct efKind34Init_StructObj *gProcDobjs[];
 
 typedef struct efKind33Init_StructObj {
     u8 pad0[0x22];
@@ -54,16 +54,16 @@ void efKind33Init(efKind33Init_Struct *arg0, s32 arg1) {
         if (arg0->unk94 > 0) {
             do {
                 gobjCollectDobjs(s6);
-                efRandomBonePoint(sp5C, s6, D_8008DA88);
+                efRandomBonePoint(sp5C, s6, gProcDobjs);
                 gobjCollectDobjs(arg0);
-                s0 = ((efKind33Init_StructObj *)D_8008DA88[i])->unk30;
+                s0 = ((efKind33Init_StructObj *)gProcDobjs[i])->unk30;
                 s0->unk4 = sp5C[0];
                 s0->unk8 = sp5C[1];
                 s0->unkC = sp5C[2];
                 s0->unk18 = s0->unk1C = s0->unk20 = (((f64)randInt(0xA) + 5.0) * arg0->unk60) / 10.0;
                 s0->unk3B = randInt(8);
                 if (i >= 2) {
-                    ((efKind33Init_StructObj *)D_8008DA88[i])->unk22 = 0;
+                    ((efKind33Init_StructObj *)gProcDobjs[i])->unk22 = 0;
                 }
                 i++;
             } while (i < arg0->unk94);

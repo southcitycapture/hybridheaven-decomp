@@ -3,7 +3,7 @@ typedef struct obj048ShortIntro_StructLoc { short unk0; short pad; int unk4; flo
 struct obj058Actor57Place_StructTriple { int a; int b; int c; };
 typedef struct obj058Actor30Message6_StructGlobal obj058Actor30Message6_StructGlobal;
 #include "context.h"
-extern void func_8013A1B4();
+extern void humanoidSetNodesMotion();
 
 typedef struct obj063Actor57Place_StructInner {
     u8 pad0[4];
@@ -34,7 +34,7 @@ void obj063Actor57Place(obj063Actor57Place_StructArg *arg0, void **arg1) {
     ((obj063Actor57Place_StructOuter *) *arg1)->unk2C->unk8 = 0.0f;
     ((obj063Actor57Place_StructOuter *) *arg1)->unk2C->unkC = 279.100006f;
     ((obj063Actor57Place_StructOuter *) *arg1)->unk2C->unk12 = 0x1C00;
-    func_8013A1B4(arg1, D_80252448, 0xFFFFFF);
+    humanoidSetNodesMotion(arg1, D_80252448, 0xFFFFFF);
     arg0->unk90 = 0;
     gobjSetMidProc(arg0, obj063Actor57Animate);
 }

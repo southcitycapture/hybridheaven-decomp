@@ -13,7 +13,7 @@ struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
     struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 typedef struct obj049PlayerActs_S3 {
     u8 pad0[4];
     f32 f4;
@@ -36,13 +36,13 @@ typedef struct obj049PlayerActs_G {
     u8 pad200[4];
     u8 b204, b205, b206, b207, b208, b209, b20A;
 } obj049PlayerActs_G;
-#define GG ((obj049PlayerActs_G *)&D_801BBBF0)
+#define GG ((obj049PlayerActs_G *)&gGameWork)
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 fxSpawnParticle(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
 extern s32 func_801DFAA4(void *, u8);
@@ -84,7 +84,7 @@ void obj049PlayerActs(obj049PlayerActs_A0 *arg0, obj049PlayerActs_A1 *arg1) {
         arg1->unk4->unk30->h10 += 0x111;
         arg1->unk4->unk30->h14 += 0x2D;
         if (!(t % 8)) {
-            func_80129FB8(arg1->unk4->unk30->f4, arg1->unk4->unk30->f8, arg1->unk4->unk30->fC, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x50, -2, 0.300000012f, 0xC, 0);
+            fxSpawnParticle(arg1->unk4->unk30->f4, arg1->unk4->unk30->f8, arg1->unk4->unk30->fC, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x50, -2, 0.300000012f, 0xC, 0);
         }
     }
     if (arg1->unk8->unk30->f8 > -300.0f) {
@@ -93,11 +93,11 @@ void obj049PlayerActs(obj049PlayerActs_A0 *arg0, obj049PlayerActs_A1 *arg1) {
         arg1->unk8->unk30->h10 -= 0x111;
         arg1->unk8->unk30->h14 -= 0x2D;
         if (t % 8 == 4) {
-            func_80129FB8(arg1->unk8->unk30->f4, arg1->unk8->unk30->f8, arg1->unk8->unk30->fC, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x50, -2, randInt(0xA) / 100.0 + 0.2, 0xC, 0);
+            fxSpawnParticle(arg1->unk8->unk30->f4, arg1->unk8->unk30->f8, arg1->unk8->unk30->fC, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x50, -2, randInt(0xA) / 100.0 + 0.2, 0xC, 0);
         }
     }
     if (t == 0) {
-        func_80129FB8(100.0f, -170.0f, -260.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0xD4, 0x18, 0xDC, -8, 1.79999995f, 3, 0);
+        fxSpawnParticle(100.0f, -170.0f, -260.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0xD4, 0x18, 0xDC, -8, 1.79999995f, 3, 0);
         fxPoolSpawn(100.0f, -170.0f, -260.0f, 0.0f, 0.0f, 0.0f, 0xF);
         GG->b204 = 0;
         GG->b205 = 0;
@@ -121,7 +121,7 @@ void obj049PlayerActs(obj049PlayerActs_A0 *arg0, obj049PlayerActs_A1 *arg1) {
         GG->f1F4 = GG->unkE0->unk2C->f4;
         GG->f1F8 = GG->unkE0->unk2C->f8 + 13.0f;
         GG->f1FC = GG->unkE0->unk2C->fC;
-        func_8011AAF4(D_80258F10, 0x282, arg0, 0, 1, 0.0f, GG->f1E8, GG->f1EC, GG->f1F0, 0.0f, GG->f1F4, GG->f1F8, GG->f1FC, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_80258F10, 0x282, arg0, 0, 1, 0.0f, GG->f1E8, GG->f1EC, GG->f1F0, 0.0f, GG->f1F4, GG->f1F8, GG->f1FC, 0.0f, 35.0f, -1, -1);
         l.a = 0;
         l.b = 0x0410002A;
         l.c = 2.0f;
@@ -140,8 +140,8 @@ void obj049PlayerActs(obj049PlayerActs_A0 *arg0, obj049PlayerActs_A1 *arg1) {
         if (t != 0x3B && func_801C3044() == 0) {
             arg1->unk4->b22 = 0;
             arg1->unk8->b22 = 0;
-            func_8011AAF4(D_80258F50, 0x2A0, arg0, 2, 1, 0.0f, GG->f1E8, GG->f1EC, GG->f1F0, 0.0f, GG->f1F4, GG->f1F8, GG->f1FC, 0.0f, 35.0f, -1, -1);
-            func_80133980(0x72);
+            camera_changeEX(D_80258F50, 0x2A0, arg0, 2, 1, 0.0f, GG->f1E8, GG->f1EC, GG->f1F0, 0.0f, GG->f1F4, GG->f1F8, GG->f1FC, 0.0f, 35.0f, -1, -1);
+            evtFlagSet(0x72);
             l.a = 0;
             l.b = 0x01680041;
             l.d = 0xF;

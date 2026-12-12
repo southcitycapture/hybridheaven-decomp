@@ -1,10 +1,10 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
-typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 1 of 458 fields this function uses (full type: include/types/main.h) */
+extern u8 gGameWork[];
+typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 1 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x1126];
-} T_D_801BBBF0;
+} T_gGameWork;
 s32 battleSetActive(s32 arg0);
 
 extern s32 fileLoadOverlay(s32);
@@ -17,8 +17,8 @@ void roomLoadStageOverlays(u16 arg0)
 {
 
     gOverlayLoadPtr = func_801BF1A0;
-    ((T_D_801BBBF0 *)D_801BBBF0)->unk2C = gRoomStageKind[arg0];
-    switch (((T_D_801BBBF0 *)D_801BBBF0)->unk2C) {
+    ((T_gGameWork *)gGameWork)->unk2C = gRoomStageKind[arg0];
+    switch (((T_gGameWork *)gGameWork)->unk2C) {
     case 1: case 2: case 3: case 7: case 8:
         fileLoadOverlay(9);
         fileLoadOverlay(10);

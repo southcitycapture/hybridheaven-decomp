@@ -21,15 +21,15 @@ struct obj049CamLine169_Arg {
     u8 pad2[0xC];
     u16 unk3C;
 };
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct obj049WaitFlag71_Arg;
 void obj049WaitFlag71(struct obj049WaitFlag71_Arg *arg0, s32 arg1);
 extern void gobjSetMidProc(void *, void *);
-extern void func_801339D0(s32);
-s32 func_80133A24(s32);
+extern void evtFlagClear(s32);
+s32 evtFlagTest(s32);
 extern void *D_8025A2B0;
 struct obj060WaitPlayer_StructBBF0;
-extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 gGameWork;
 extern u8 D_80253044[];
 extern const u8 D_80258D80[];
 
@@ -37,9 +37,9 @@ extern void *gobjCreateChild(void *, s32 *);
 void obj049CamLine169(struct obj049CamLine169_Arg *arg0, s32 arg1) {
     struct obj049CamLine169_Node *n;
     struct obj049CamLine169_Struct *g;
-    if (func_80133A24(0x70) != 0) {
+    if (evtFlagTest(0x70) != 0) {
         D_8025A2B0 = (void *)gobjCreateChild(arg0, D_80253044);
-        g = (struct obj049CamLine169_Struct *)&D_801BBBF0;
+        g = (struct obj049CamLine169_Struct *)&gGameWork;
         n = g->unkE8;
         g->unk1E8 = n->unk2C[0xC];
         g->unk1EC = n->unk2C[0xD];
@@ -47,8 +47,8 @@ void obj049CamLine169(struct obj049CamLine169_Arg *arg0, s32 arg1) {
         g->unk1F4 = n->unk2C[0xF];
         g->unk1F8 = n->unk2C[0x10];
         g->unk1FC = n->unk2C[0x11];
-        func_8011AAF4(D_80258D80, 0x169, arg0, 0, 1, 0.0f, g->unk1E8, g->unk1EC, g->unk1F0, 0.0f, g->unk1F4, g->unk1F8, g->unk1FC, 0.0f, 35.0f, -1, -1);
-        func_801339D0(0x73);
+        camera_changeEX(D_80258D80, 0x169, arg0, 0, 1, 0.0f, g->unk1E8, g->unk1EC, g->unk1F0, 0.0f, g->unk1F4, g->unk1F8, g->unk1FC, 0.0f, 35.0f, -1, -1);
+        evtFlagClear(0x73);
         arg0->unk3C = 0;
         arg0->unk2C |= 0x800;
         gobjSetMidProc(arg0, obj049WaitFlag71);

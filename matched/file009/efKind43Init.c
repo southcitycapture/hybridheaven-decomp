@@ -26,8 +26,8 @@ typedef struct efKind43Init_StructA {
     u8 unk94;
 } efKind43Init_StructA;
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern u8 efKind43Main[];
 
 void efKind43Init(efKind43Init_StructA *arg0, efKind43Init_StructC **arg1) {
@@ -43,8 +43,8 @@ void efKind43Init(efKind43Init_StructA *arg0, efKind43Init_StructC **arg1) {
             do {
                 v = randInt(0x2000);
                 p = arg1[i]->unk30;
-                p->unk4 = func_8001EAD0(v) * 5.0 + arg0->unk6C;
-                p->unkC = func_8001EB64(v) * 5.0 + arg0->unk74;
+                p->unk4 = mathSinTbl13(v) * 5.0 + arg0->unk6C;
+                p->unkC = mathCosTbl13(v) * 5.0 + arg0->unk74;
                 p->unk8 = ((randInt(0xF) - 7.0) / 10.0 + arg0->unk70) + (u32)i;
                 p->unk3E |= 1;
                 p->unk3D = (arg0->unk94 * 10) / 24;

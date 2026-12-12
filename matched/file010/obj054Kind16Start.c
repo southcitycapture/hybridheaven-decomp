@@ -37,7 +37,7 @@ struct obj054Kind16Start_Struct3 {
     struct obj054Kind15Start_Local a;
     s32 b;
 };
-extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
+extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
 extern s32 randInt(s32);
 extern u8 D_80217B00[];
 extern f64 D_8021A808;
@@ -47,12 +47,12 @@ void obj054Kind16Start(struct obj054Kind16Start_Struct2 *arg0, struct obj054Kind
     struct obj054Kind15Start_Local sp30;
     struct obj054Kind16Start_Struct1 *v1;
 
-    sp30 = D_80164F40;
+    sp30 = gSdataModelDobjDesc;
     sp30.unk4 = 0x80000300;
     dobjCreate(arg0, &sp30);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 4);
-    func_8012D8C8(arg0, 1, 3, 2.0f, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 4);
+    objTexAnimStart(arg0, 1, 3, 2.0f, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

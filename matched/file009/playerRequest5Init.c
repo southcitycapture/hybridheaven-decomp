@@ -25,7 +25,7 @@ void playerRequest5Init(playerRequest5Init_StructArg *arg0, s32 arg1) {
     playerRequest5Init_StructInner *inner;
     playerRequest5Init_StructBBBF0 *src;
 
-    src = (playerRequest5Init_StructBBBF0 *) D_801BBBF0;
+    src = (playerRequest5Init_StructBBBF0 *) gGameWork;
     inner = arg0->unk5C;
     D_801E0B00.unk4 = 0;
     D_801E0B00.unk0 = src->unkF10;

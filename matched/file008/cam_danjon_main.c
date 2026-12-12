@@ -91,9 +91,9 @@ typedef struct cam_danjon_main_StructG {
     u8 pad324[0x5C];
     f32 unk380; f32 unk384; f32 unk388;
 } cam_danjon_main_G;
-/* context.h declares D_801BBBF0 as bytes; this function reads it as the game-state struct. */
-extern cam_danjon_main_G D_801BBBF0;
-#define GG (&D_801BBBF0)
+/* context.h declares gGameWork as bytes; this function reads it as the game-state struct. */
+extern cam_danjon_main_G gGameWork;
+#define GG (&gGameWork)
 #define PL (GG->unkE0->unk2C)
 #define CAM (GG->unkE8->unk2C)
 #define SQ(x) ((x) * (x))
@@ -119,11 +119,11 @@ extern cam_danjon_main_G D_801BBBF0;
 #define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
 #define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
 extern void dbgPrintf(u8, s16, s16, u8 *, ...);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
 extern void camDanjonMotionSwitchStub(void);
 extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
 /* context.h declares three parameters for camGetViewAngles; this function passes two. */
@@ -310,8 +310,8 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
             sp1BC = CAM->unk40 - CAM->unk34;
             sp1B8 = CAM->unk44 - CAM->unk38;
             sp1B4 = func_8002FC20(SQ(sp1C0) + SQ(sp1B8));
-            sp1D6 = func_8001EF38(sp1B8, sp1C0) & 0x1FFF;
-            sp1D4 = WRAP(func_8001EF38(sp1BC, sp1B4));
+            sp1D6 = mathAtan2Tbl13(sp1B8, sp1C0) & 0x1FFF;
+            sp1D4 = WRAP(mathAtan2Tbl13(sp1BC, sp1B4));
             sp1CE = WRAP((s16) ((sp1D0 - sp1D6) - D_80163888));
             DP((0)); /* 211 */
             f2 = 0;
@@ -398,7 +398,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     if ((f64) sp138 > 0.3) {
                         if (D_80163934 != 0) {
                             sp124 = func_8002FC20((f32) (SQ((f64) sp144 / 2.0) + SQ((f64) sp140 / 2.0) + SQ((f64) sp13C / 2.0)));
-                            if (func_801084C4(CAM->unk3C - sp144, CAM->unk40 - sp140, CAM->unk44 - sp13C, CAM->unk3C, CAM->unk40, CAM->unk44) != 0) {
+                            if (colLineTestCamera(CAM->unk3C - sp144, CAM->unk40 - sp140, CAM->unk44 - sp13C, CAM->unk3C, CAM->unk40, CAM->unk44) != 0) {
                                 DP((0)); /* 127 */
                                 hitDist = func_8002FC20(SQ((GG->unk380 - (sp144 / sp138)) - CAM->unk3C) + SQ((GG->unk384 - (sp140 / sp138)) - CAM->unk40) + SQ((GG->unk388 - (sp13C / sp138)) - CAM->unk44));
                             } else {
@@ -439,8 +439,8 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     if (D_80163934 != 0) {
                         sp1D6 = (f32) sp1D6 + ((f32) sp1CE * sp158);
                         DP((0)); /* MODOSU 1 */
-                        CAM->unk30 = CAM->unk3C - (func_8001EB64(sp1D6) * D_801BBAE4);
-                        CAM->unk38 = CAM->unk44 - (func_8001EAD0(sp1D6) * D_801BBAE4);
+                        CAM->unk30 = CAM->unk3C - (mathCosTbl13(sp1D6) * D_801BBAE4);
+                        CAM->unk38 = CAM->unk44 - (mathSinTbl13(sp1D6) * D_801BBAE4);
                     } else {
                         DP((sp1D6, sp1CE, sp158)); /* 136 */
                         if (((f64) ABS(sp1CE) * 0.125 * (f64) sp158) > 128.0) {
@@ -450,18 +450,18 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                             DP((((sp1D6 + (s16) ((f64) sp1CE * 0.125 * (f64) sp158)) < 0) ? '-' : ' ', ABS((sp1D6 + (s32) ((f64) sp1CE * 0.125 * (f64) sp158))))); /* MODOSU 3 */
                             sp1D6 = (f64) sp1D6 + ((f64) sp1CE * 0.125 * (f64) sp158);
                         }
-                        CAM->unk30 = CAM->unk3C - (func_8001EB64(sp1D6) * sp1B4);
-                        CAM->unk38 = CAM->unk44 - (func_8001EAD0(sp1D6) * sp1B4);
+                        CAM->unk30 = CAM->unk3C - (mathCosTbl13(sp1D6) * sp1B4);
+                        CAM->unk38 = CAM->unk44 - (mathSinTbl13(sp1D6) * sp1B4);
                     }
                     if (D_80163934 == 0) {
-                        sp11C = (f64) CAM->unk3C - ((f64) func_8001EB64(sp1D6) * ((f64) sp1B4 + 5.0));
-                        sp114 = (f64) CAM->unk44 - ((f64) func_8001EAD0(sp1D6) * ((f64) sp1B4 + 5.0));
+                        sp11C = (f64) CAM->unk3C - ((f64) mathCosTbl13(sp1D6) * ((f64) sp1B4 + 5.0));
+                        sp114 = (f64) CAM->unk44 - ((f64) mathSinTbl13(sp1D6) * ((f64) sp1B4 + 5.0));
                         if (D_801636F4 != 0) {
                             behindDist = func_8002FC20(SQ(sp11C - CAM->unk3C) + SQ(sp114 - CAM->unk44));
                             DPRINT((behindDist));
                         }
 
-                        if (func_801084C4(CAM->unk3C, CAM->unk40, CAM->unk44, sp11C, CAM->unk34, sp114) != 0) {
+                        if (colLineTestCamera(CAM->unk3C, CAM->unk40, CAM->unk44, sp11C, CAM->unk34, sp114) != 0) {
                             wallDist = func_8002FC20(SQ(sp11C - GG->unk380) + SQ(sp114 - GG->unk388));
                             if ((f64) wallDist < 5.0) {
                                 sp1B4 = (((f64) wallDist * ((f64) sp1B0 + 0.5)) + ((5.0 - (f64) wallDist) * (f64) sp1B4)) / 5.0;
@@ -470,8 +470,8 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                             } else {
                                 sp1B4 = 75.0f;
                             }
-                            CAM->unk30 = CAM->unk3C - (func_8001EB64(sp1D6) * sp1B4);
-                            CAM->unk38 = CAM->unk44 - (func_8001EAD0(sp1D6) * sp1B4);
+                            CAM->unk30 = CAM->unk3C - (mathCosTbl13(sp1D6) * sp1B4);
+                            CAM->unk38 = CAM->unk44 - (mathSinTbl13(sp1D6) * sp1B4);
                         }
                     }
                     if (D_80163934 != 0) {
@@ -593,7 +593,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     arg1->f8->f30->f4 = CAM->unk3C;
                     arg1->f8->f30->f8 = CAM->unk40;
                     arg1->f8->f30->fC = CAM->unk44;
-                    spEC = (f64) func_8001EB64((s16) ((sp1D0 - sp1D6) + 0x800)) * (18.0 * ((f64) sp1B4 / 75.0));
+                    spEC = (f64) mathCosTbl13((s16) ((sp1D0 - sp1D6) + 0x800)) * (18.0 * ((f64) sp1B4 / 75.0));
                     camRotateXZ((s16) (0x800 - sp1D6), spEC, 0.0f, &spE4, &spE0);
                     ox = PL->unk4 + spE4;
                     oz = PL->unkC + spE0;
@@ -632,14 +632,14 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                         DPRINT((0)); /* 62 */
                         D_80163884 += halfDf;
                     }
-                    D_8016392C = func_8001EB64((s16) (sp1D6 - 0x800)) * D_80163884;
-                    D_80163930 = func_8001EAD0((s16) (sp1D6 - 0x800)) * D_80163884;
+                    D_8016392C = mathCosTbl13((s16) (sp1D6 - 0x800)) * D_80163884;
+                    D_80163930 = mathSinTbl13((s16) (sp1D6 - 0x800)) * D_80163884;
                     CAM->unk3C = ((f64) ((PL->unk4 + D_8016392C) - arg0->unk9C) * 0.25) + (f64) arg0->unk9C;
                     CAM->unk44 = ((f64) ((PL->unkC + D_80163930) - arg0->unkA4) * 0.25) + (f64) arg0->unkA4;
                     sp1C0 = CAM->unk3C - CAM->unk30;
                     sp1B8 = CAM->unk44 - CAM->unk38;
                     sp1B4 = func_8002FC20(SQ(sp1C0) + SQ(sp1B8));
-                    sp1D6 = func_8001EF38(sp1B8, sp1C0) & 0x1FFF;
+                    sp1D6 = mathAtan2Tbl13(sp1B8, sp1C0) & 0x1FFF;
                     sp1CE = WRAP((s16) (sp1D0 - sp1D6));
                     DPRINT((sp1B4)); /* 63 dr(1) */
                     if ((f64) sp1B4 > 97.5) {
@@ -676,15 +676,15 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                         if (ABS(sp1CE) >= 0x801) {
                             if (sp1CE > 0) {
                                 DPRINT((0)); /* 68 YOKERU 1 */
-                                cs = func_8001EB64(sp1D0 + 0x800);
+                                cs = mathCosTbl13(sp1D0 + 0x800);
                                 sp1A0 = ((f32) (ABS(sp1CE) - 0x800) / 2048) * cs * sp1C8 * D_8016393C;
-                                sn = func_8001EAD0(sp1D0 + 0x800);
+                                sn = mathSinTbl13(sp1D0 + 0x800);
                                 sp19C = ((f32) (ABS(sp1CE) - 0x800) / 2048) * sn * sp1C8 * D_8016393C;
                             } else {
                                 DPRINT((0)); /* 69 YOKERU 2 */
-                                cs = func_8001EB64(sp1D0 - 0x800);
+                                cs = mathCosTbl13(sp1D0 - 0x800);
                                 sp1A0 = ((f32) (ABS(sp1CE) - 0x800) / 2048) * cs * sp1C8 * D_8016393C;
-                                sn = func_8001EAD0(sp1D0 - 0x800);
+                                sn = mathSinTbl13(sp1D0 - 0x800);
                                 sp19C = ((f32) (ABS(sp1CE) - 0x800) / 2048) * sn * sp1C8 * D_8016393C;
                             }
                             CAM->unk30 += sp1A0;
@@ -705,15 +705,15 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                             {
                                 if (sp1CE >= 0x11) {
                                     DPRINT((0)); /* 70 MODOSU 1 */
-                                    cs = func_8001EB64(sp1D0 + 0x800);
+                                    cs = mathCosTbl13(sp1D0 + 0x800);
                                     sp1A0 = (f32) ((0x800 - ABS(sp1CE)) / 2048) * cs * sp1C8 * D_8016393C;
-                                    sn = func_8001EAD0(sp1D0 + 0x800);
+                                    sn = mathSinTbl13(sp1D0 + 0x800);
                                     sp19C = (f32) ((0x800 - ABS(sp1CE)) / 2048) * sn * sp1C8 * D_8016393C;
                                 } else if (sp1CE < -0x10) {
                                     DPRINT((0)); /* 71 MODOSU 2 */
-                                    cs = func_8001EB64(sp1D0 - 0x800);
+                                    cs = mathCosTbl13(sp1D0 - 0x800);
                                     sp1A0 = (f32) ((0x800 - ABS(sp1CE)) / 2048) * cs * sp1C8 * D_8016393C;
-                                    sn = func_8001EAD0(sp1D0 - 0x800);
+                                    sn = mathSinTbl13(sp1D0 - 0x800);
                                     sp19C = (f32) ((0x800 - ABS(sp1CE)) / 2048) * sn * sp1C8 * D_8016393C;
                                 }
                                 CAM->unk30 -= sp1A0;
@@ -751,11 +751,11 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                 spBC = CAM->unk40;
                 spB8 = CAM->unk44;
                 camFitEyeAt(sp1D6, sp1D4, &spCC, &spC8, &spC4, &spC0, &spBC, &spB8);
-                spB4 = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EB64(sp1D6)) + (f64) spCC);
-                spB0 = (f32) (((f64) func_8001EAD0(sp1D4) * 6.5) + (f64) spC8);
-                boomZ = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EAD0(sp1D6)) + (f64) spC4);
+                spB4 = (f32) ((6.5 * (f64) mathCosTbl13(sp1D4) * (f64) mathCosTbl13(sp1D6)) + (f64) spCC);
+                spB0 = (f32) (((f64) mathSinTbl13(sp1D4) * 6.5) + (f64) spC8);
+                boomZ = (f32) ((6.5 * (f64) mathCosTbl13(sp1D4) * (f64) mathSinTbl13(sp1D6)) + (f64) spC4);
                 spAC = boomZ;
-                if (func_801084C4(spCC, spC8, spC4, spB4, spB0, boomZ) != 0) {
+                if (colLineTestCamera(spCC, spC8, spC4, spB4, spB0, boomZ) != 0) {
                     spCC += GG->unk380 - spB4;
                     spC8 += GG->unk384 - spB0;
                     spC4 += GG->unk388 - spAC;
@@ -811,7 +811,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     }
                 }
             }
-            camYaw = func_8001EF38(CAM->unk38 - arg0->unk98, CAM->unk30 - arg0->unk90);
+            camYaw = mathAtan2Tbl13(CAM->unk38 - arg0->unk98, CAM->unk30 - arg0->unk90);
             DP((camYaw, SGN((s16) (camYaw - D_801BBAEC)), MAG((s16) (camYaw - D_801BBAEC)))); /* 189 */
             if (ABS(WRAP((s16) (camYaw - D_801BBAEC))) >= 0x801) {
                 D_80163958 += 1;

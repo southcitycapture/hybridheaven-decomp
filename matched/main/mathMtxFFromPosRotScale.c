@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 
 #define M(o) (((f32 *)arg0)[(o) / 4])
 
@@ -9,12 +9,12 @@ void mathMtxFFromPosRotScale(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s
     f32 sx, cx, sy, cy, sz, cz;
     f32 t2;
 
-    sx = func_8001EAD0(arg4);
-    cx = func_8001EB64(arg4);
-    sy = func_8001EAD0(arg5);
-    cy = func_8001EB64(arg5);
-    sz = func_8001EAD0(arg6);
-    cz = func_8001EB64(arg6);
+    sx = mathSinTbl13(arg4);
+    cx = mathCosTbl13(arg4);
+    sy = mathSinTbl13(arg5);
+    cy = mathCosTbl13(arg5);
+    sz = mathSinTbl13(arg6);
+    cz = mathCosTbl13(arg6);
     M(0x0) = cy * cz;
     M(0x4) = cy * sz;
     M(0x8) = -sy;

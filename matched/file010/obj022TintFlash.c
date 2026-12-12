@@ -4,7 +4,7 @@ extern void (*D_80216D10[])(void *, s32);
 extern s32 D_8012A94C(void *, s32);
 extern s16 D_8021B0C0;
 void gobjSetMidProc(void *, s32);                    /* extern */
-f32 func_8001EAD0(s16);
+f32 mathSinTbl13(s16);
 extern s32 randInt(s32);
 extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 struct obj022TintFade_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
@@ -22,8 +22,8 @@ struct obj022TintFade_In {
 };
 struct obj022TintFade_Struct { u8 pad0[0xC]; struct obj022TintFade_In *unkC; u8 pad1[0x3C - 0x10]; u16 unk3C; };
 void obj022TintFade(struct obj022TintFade_Struct *arg0, s32 arg1);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
-extern void func_801FCAE0(f32, f32, f32, s32);
+extern void sndSetVolByDist(f32, f32, f32, f32, s32);
+extern void sndSetPanByDir(f32, f32, f32, s32);
 
 extern s16 B_8021B0C0;
 
@@ -41,7 +41,7 @@ void obj022TintFlash(struct obj022TintFade_Struct *arg0, s32 arg1) {
     sp39 = randInt(0xA0);
     sp38 = randInt(0xA0);
     sp37 = randInt(0xA0);
-    temp_ft4 = (f64)(func_8001EAD0(D_8021B0C0) + 1.0f) * 0.5;
+    temp_ft4 = (f64)(mathSinTbl13(D_8021B0C0) + 1.0f) * 0.5;
     arg0->unkC->unk24->unk22 = 1;
     gobjSetDobjsRGBA(arg0->unkC, sp39, sp38, sp37, (u32)(temp_ft4 * (255.0)));
     B_8021B0C0 = D_8021B0C0 + 0x44;
@@ -50,8 +50,8 @@ void obj022TintFlash(struct obj022TintFade_Struct *arg0, s32 arg1) {
     fa0 = arg0->unkC->unk24->unk2C->unk4;
     fa1 = arg0->unkC->unk24->unk2C->unk8;
     effectId = 0x1D8;
-    func_801FCA4C(fa0, fa1, fv0, 300.0f, effectId);
-    func_801FCAE0(fa0, fa1, fv0, effectId);
+    sndSetVolByDist(fa0, fa1, fv0, 300.0f, effectId);
+    sndSetPanByDir(fa0, fa1, fv0, effectId);
     if (--arg0->unk3C == 0x2A) {
         obj022GlowStart(sp3C);
         return;

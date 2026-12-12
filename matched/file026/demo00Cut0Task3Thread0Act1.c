@@ -24,13 +24,13 @@ struct demo00Cut0Task3Thread0Act1_Struct0 {
 };
 
 extern void *dobjCreate(s32, void *);
-extern void func_8012C89C(s32 a, s32 b, s32 c, s32 d);
+extern void objSetDobjKindModel(s32 a, s32 b, s32 c, s32 d);
 extern u8 func_8038D830[];
 
 s32 demo00Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D8B8[5], func_8038D830 + 0x5C);
     gobjCollectDobjs(func_8038D8B8[5]);
-    func_8012C89C(func_8038D8B8[5], 0, 0xA1, 0);
+    objSetDobjKindModel(func_8038D8B8[5], 0, 0xA1, 0);
     ((struct demo00Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)->unk0->unk30->unk4 = 0.0f;
     ((struct demo00Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)->unk0->unk30->unk8 = 0.0f;
     ((struct demo00Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)->unk0->unk30->unkC = 0.0f;

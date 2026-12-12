@@ -7,7 +7,7 @@ struct cpuPineconeManAttackThinkInit_Struct {
 
 struct cpuPineconeManAttackThink_StructA;
 void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s32 arg1);
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern s32 D_801BBCCC;
 
 void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *arg0, void *arg1) {
@@ -25,7 +25,7 @@ void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *
     } else {
         var_a2 = &D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuPineconeManChooseAttack((void *)arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuPineconeManAttackThink);
 }

@@ -26,20 +26,20 @@ typedef struct playerRequest2Walk_StructG {
     u8 pad4[4];
     u16 unkF0C;
 } playerRequest2Walk_StructG;
-extern s32 func_8012AE54(void *, s32, s32, f32);
-extern void func_8012AEE0(void *, f32);
+extern s32 objIsFartherXZ(void *, s32, s32, f32);
+extern void objSetVelFromYaw(void *, f32);
 extern void playerRequest1Stand();
-#define G2 ((playerRequest2Walk_StructG *)D_801BBBF0)
+#define G2 ((playerRequest2Walk_StructG *)gGameWork)
 
-extern s32 func_8012A7F4();
+extern s32 objTurnToPoint();
 void playerRequest2Walk(playerRequest2Walk_StructArg *arg0, s32 arg1) {
     playerRequest7Stand_StructInner *sp2C = arg0->unk5C;
 
     arg0->unk24->unk2C->unk12 += G2->unkF0C;
-    func_8012A7F4(arg0, G2->unk198, G2->unk1A0, 0x80);
-    func_8012AEE0(arg0, G2->unkF04);
+    objTurnToPoint(arg0, G2->unk198, G2->unk1A0, 0x80);
+    objSetVelFromYaw(arg0, G2->unkF04);
     arg0->unk24->unk2C->unk12 -= G2->unkF0C;
-    if (func_8012AE54(arg0, G2->unk198, G2->unk1A0, 3.0f) == 0) {
+    if (objIsFartherXZ(arg0, G2->unk198, G2->unk1A0, 3.0f) == 0) {
         gobjSetMidProc(arg0, playerRequest1Stand);
         return;
     }
@@ -48,7 +48,7 @@ void playerRequest2Walk(playerRequest2Walk_StructArg *arg0, s32 arg1) {
         gobjSetMidProc(arg0, playerRequest1Stand);
         return;
     }
-    if (func_8012CE9C(arg1, sp2C, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
-        func_80010550(arg1, sp2C);
+    if (objMotionStep(arg1, sp2C, *(playerRequest6Move_Struct388500 *)&D_801E0B00, 10) == 0) {
+        motionPlay(arg1, sp2C);
     }
 }

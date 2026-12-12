@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8012D918(s32, s32, s32, s32, s32);
+extern void dobjSetSegFromKind(s32, s32, s32, s32, s32);
 
 struct obj088CheckFlag11C_Target {
     u8 pad[0x4C];
@@ -30,14 +30,14 @@ void obj088CheckFlag11C(s32 arg0, struct obj088CheckFlag11C_Args *arg1) {
     temp_v1->unk4C = temp_v1->unk4C + 2;
     temp_a2 = arg1->unkC->unk30;
     temp_a2->unk4C = temp_a2->unk4C - 2;
-    if (func_80133A24(0x11C) == 0) {
-        func_8012D918(arg0, 0x2F8, 1, 4, 0);
+    if (evtFlagTest(0x11C) == 0) {
+        dobjSetSegFromKind(arg0, 0x2F8, 1, 4, 0);
     } else {
-        func_8012D918(arg0, 0x2F8, 0, 4, 0);
+        dobjSetSegFromKind(arg0, 0x2F8, 0, 4, 0);
     }
-    if (func_80133A24(0x11D) == 0) {
-        func_8012D918(arg0, 0x2F8, 1, 5, 0);
+    if (evtFlagTest(0x11D) == 0) {
+        dobjSetSegFromKind(arg0, 0x2F8, 1, 5, 0);
         return;
     }
-    func_8012D918(arg0, 0x2F8, 0, 5, 0);
+    dobjSetSegFromKind(arg0, 0x2F8, 0, 5, 0);
 }

@@ -2,7 +2,7 @@
 extern void *D_8025A2A4;
 extern void gobjSetMidProc(void *, s32);
 extern void sndPlay(s32);
-extern void func_80133980(s32);
+extern void evtFlagSet(s32);
 
 
 typedef struct obj053Cue2_StructObj {
@@ -63,7 +63,7 @@ void obj053Cue2(obj053Cue2_StructState *arg0, obj053Cue2_StructObj **arg1) {
         if (count >= 60) {
             arg1[0]->flag = 0;
             arg0->count = 0;
-            func_80133980(115);
+            evtFlagSet(115);
             gobjSetMidProc(arg0, obj053WaitCue);
         }
     }

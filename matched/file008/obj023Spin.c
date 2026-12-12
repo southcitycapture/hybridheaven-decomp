@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 
 typedef struct obj023Spin_Inner {
     u8 pad0[0x10];
@@ -31,10 +31,10 @@ typedef struct obj023Spin_Arg0 {
 void obj023Spin(obj023Spin_Arg0 *arg0, obj023Spin_Mid **arg1) {
     obj023Spin_Inner *temp_v0;
 
-    (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
-    (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
-    (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
-    (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
+    (*arg1)->unk30->unk4C = gGameWork[0xF32];
+    (*arg1)->unk30->unk4D = gGameWork[0xF33];
+    (*arg1)->unk30->unk4E = gGameWork[0xF34];
+    (*arg1)->unk30->unk4F = gGameWork[0xF35];
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk10 = (s16) (temp_v0->unk10 + arg0->unk90);
     temp_v0 = arg0->unk24->unk30;

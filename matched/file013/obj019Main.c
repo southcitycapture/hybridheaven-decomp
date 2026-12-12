@@ -24,24 +24,24 @@ struct obj019Main_StructP {
     struct obj019Main_StructX *unk4;
 };
 extern void *gobjCreateChild(void *, s32 *);
-extern void *func_80005F6C(s32, void *);
+extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012636C();
+extern void objSetDobjFromPlacement();
 struct obj019WaitPlayerNear_Struct;
 extern void obj019WaitPlayerNear(struct obj019WaitPlayerNear_Struct *arg0, s32 arg1);
 extern s32 D_801BBC30[];
 extern s32 D_801BBC40;
-extern u8 D_80245D68[], D_80245D7C[], D_80245DA4[], D_80164F40[], D_8017B388[], D_8017B7F8[];
+extern u8 D_80245D68[], D_80245D7C[], D_80245DA4[], gSdataModelDobjDesc[], D_8017B388[], D_8017B7F8[];
 
 void obj019Main(s32 arg0, struct obj019Main_StructP *arg1) {
     gobjCreateChild(D_801BBC30[1], D_80245D7C);
     gobjCreateChild(D_801BBC30[1], D_80245D68);
     gobjCreateChild(D_801BBC40, D_80245DA4);
-    func_80005F6C(arg0, D_80164F40);
-    func_80005F6C(arg0, D_80164F40);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
+    dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    func_8012636C(arg0, 0);
-    func_8012636C(arg0, 1);
+    objSetDobjFromPlacement(arg0, 0);
+    objSetDobjFromPlacement(arg0, 1);
     arg1->unk0->unk30->unk24 |= 0x100;
     arg1->unk0->unk30->unk30 = (u32)D_8017B7F8 | 0x40000000;
     arg1->unk0->unk30->unk48 = 0;
@@ -56,11 +56,11 @@ void obj019Main(s32 arg0, struct obj019Main_StructP *arg1) {
     arg1->unk4->unk30->unk49 = 0xFF;
     arg1->unk4->unk30->unk4A = 0;
     arg1->unk4->unk30->unk8 = -55.0f;
-    func_8012C89C((void *)arg0, 0, 0x80, 4);
-    func_8012C89C((void *)arg0, 1, 0x80, 3);
+    objSetDobjKindModel((void *)arg0, 0, 0x80, 4);
+    objSetDobjKindModel((void *)arg0, 1, 0x80, 3);
     {
-        extern void func_80133980();
-        func_80133980(4);
+        extern void evtFlagSet();
+        evtFlagSet(4);
     }
     gobjSetMidProc((void *)arg0, (void *)obj019WaitPlayerNear);
 }

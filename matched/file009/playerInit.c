@@ -5,15 +5,15 @@ struct playerInit_StructActor {
     u8 unk35;
     u16 unk36;
 };
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern u8 D_801E0960[];
 extern void *gobjCreateChild(void *, void *);
 void playerModelReady();
 void playerInitStartPose();
 
-#define F4 (*(u8 *)((u8 *)&D_801BBBF0 + 0xF4))
-#define F7 (*(u8 *)((u8 *)&D_801BBBF0 + 0xF7))
-#define C104 (*(u16 *)((u8 *)&D_801BBBF0 + 0x104))
+#define F4 (*(u8 *)((u8 *)&gGameWork + 0xF4))
+#define F7 (*(u8 *)((u8 *)&gGameWork + 0xF7))
+#define C104 (*(u16 *)((u8 *)&gGameWork + 0x104))
 
 void playerInit(struct playerInit_StructActor *arg0, s32 arg1) {
     s32 state;
@@ -43,7 +43,7 @@ e2:
 c3:
     arg0->unk36 = F4 ? 0x50 : 0x50;
 done:
-    func_8013B570(arg0, arg0->unk36, 0, 0, playerModelReady);
+    modelCreate(arg0, arg0->unk36, 0, 0, playerModelReady);
     playerInitStartPose((void *)arg0, arg1);
     gobjCreateChild(arg0, D_801E0960);
 }

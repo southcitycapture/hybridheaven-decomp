@@ -7,13 +7,13 @@ struct obj022EncounterStart_StructD {
     s16 unk190;
     s16 unk192;
 };
-extern struct obj022EncounterStart_StructD D_801BBBF0;
+extern struct obj022EncounterStart_StructD gGameWork;
 extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
 void gobjSetMidProc(void *, s32);                    /* extern */
-extern s32 func_80010550();
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 motionPlay();
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 randInt(s32);
 struct obj022EncounterStart_StructB {
     u8 pad0[0x78];
@@ -55,15 +55,15 @@ void obj022LandCamHold(struct obj022EncounterStart_StructArg *arg0, s32 arg1) {
 
     sp5C = arg0->unk5C;
     D_8013A334((f32 *)&sp50, arg1, sp5C, 1);
-    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x986, arg0, 0, 1, 3.0f,
-        ((struct obj022LandCamHold_StructGlobal *)&D_801BBBF0)->unkE0->unk2C->unk4,
-        ((struct obj022LandCamHold_StructGlobal *)&D_801BBBF0)->unkE0->unk2C->unk8 + 20.0f,
-        ((struct obj022LandCamHold_StructGlobal *)&D_801BBBF0)->unkE0->unk2C->unkC, 3.0f,
-        ((struct obj022LandCamHold_StructGlobal *)&D_801BBBF0)->unkE8->unk2C->unk3C,
-        ((struct obj022LandCamHold_StructGlobal *)&D_801BBBF0)->unkE8->unk2C->unk40,
-        ((struct obj022LandCamHold_StructGlobal *)&D_801BBBF0)->unkE8->unk2C->unk44,
+    camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x986, arg0, 0, 1, 3.0f,
+        ((struct obj022LandCamHold_StructGlobal *)&gGameWork)->unkE0->unk2C->unk4,
+        ((struct obj022LandCamHold_StructGlobal *)&gGameWork)->unkE0->unk2C->unk8 + 20.0f,
+        ((struct obj022LandCamHold_StructGlobal *)&gGameWork)->unkE0->unk2C->unkC, 3.0f,
+        ((struct obj022LandCamHold_StructGlobal *)&gGameWork)->unkE8->unk2C->unk3C,
+        ((struct obj022LandCamHold_StructGlobal *)&gGameWork)->unkE8->unk2C->unk40,
+        ((struct obj022LandCamHold_StructGlobal *)&gGameWork)->unkE8->unk2C->unk44,
         0.0f, 35.0f, -1, -1);
-    if (func_80010550(arg1, sp5C) != 0) {
+    if (motionPlay(arg1, sp5C) != 0) {
         D_8021B028 = (f32)(randInt(10) - 5);
         D_8021B02C = (f32)randInt(20);
         D_8021B030 = (f32)(randInt(10) - 5);

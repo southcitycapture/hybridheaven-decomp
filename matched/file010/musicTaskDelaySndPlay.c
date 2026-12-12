@@ -10,13 +10,13 @@ struct musicTaskDelaySndPlay_Struct {
 };
 
 extern void sndPlay(s32);
-extern struct musicTaskDelaySndPlay_Struct D_801BBBF0;
+extern struct musicTaskDelaySndPlay_Struct gGameWork;
 
 void musicTaskDelaySndPlay(s32 arg0) {
-    D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
-    if (D_801BBBF0.unk226 == 0) {
-        sndPlay(D_801BBBF0.unk228);
-        D_801BBBF0.unk224 = 0;
-        D_801BBBF0.unk21C = 0;
+    gGameWork.unk226 = gGameWork.unk226 - 1;
+    if (gGameWork.unk226 == 0) {
+        sndPlay(gGameWork.unk228);
+        gGameWork.unk224 = 0;
+        gGameWork.unk21C = 0;
     }
 }

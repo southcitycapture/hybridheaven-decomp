@@ -3,7 +3,7 @@
 #define demo10Actor142WaitBuilt demo10Actor142WaitBuilt__demo10Actor142Init
 
 extern s32 demoBlinkAdd(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern void demo10Actor142WaitBuilt();
 extern s32 D_801DBA24;
 extern s32 D_801DBA28;
@@ -19,7 +19,7 @@ void demo10Actor142Init(s32 arg0, s32 arg1) {
     D_801DBA2C = 1;
     D_801E1774 = 0;
     D_801DBA34 = demoBlinkAdd(arg0, 0x140, 0, 0x140, 1, 0x140, 2, 0x140, 1, 1, 1, 0);
-    func_8013B570(arg0, 0x142, 0, 4, (void *) demo10Actor142WaitBuilt);
+    modelCreate(arg0, 0x142, 0, 4, (void *) demo10Actor142WaitBuilt);
 }
 #undef demo10Actor142WaitBuilt
 
@@ -31,14 +31,14 @@ struct demo10Actor142WaitBuilt_Struct {
 };
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_8012D844(void *, u16, s32);
-extern void func_8012D894(void *, u16, s32);
+extern void objSetSeg9FromKind(void *, u16, s32);
+extern void objSetSeg10FromKind(void *, u16, s32);
 extern void demo10Actor142Main();
 
 void demo10Actor142WaitBuilt(struct demo10Actor142WaitBuilt_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_8012D844(arg0, 0x140, 0);
-        func_8012D894(arg0, 0x140, 3);
+        objSetSeg9FromKind(arg0, 0x140, 0);
+        objSetSeg10FromKind(arg0, 0x140, 3);
         gobjSetMidProc(arg0, demo10Actor142Main);
     }
 }
@@ -55,12 +55,12 @@ struct demo10Actor142Main_StructS { u8 pad[0x2C]; struct demo10Actor142Main_Stru
 struct demo10Actor142Main_StructT { u8 pad[0x5C]; struct demo10Actor142Main_StructQ *u5C; };
 extern s32 gobjCollectDobjs(void *);
 extern s32 demoActorsWaiting();
-extern s32 func_80010550(void *, void *);
-extern s32 func_80011140(void *, void *, struct demo10Actor142Main_StructB, u32);
-extern void func_8013A28C(void *, struct demo10Actor142Main_StructA);
+extern s32 motionPlay(void *, void *);
+extern s32 motionBlendToAll(void *, void *, struct demo10Actor142Main_StructB, u32);
+extern void humanoidSetBodyMotion(void *, struct demo10Actor142Main_StructA);
 extern void demoBlinkStep(s32);
 extern void demo10Actor142FaceAnimStep(void *);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801D6D98[];
 extern u8 D_801BC025[];
 
@@ -73,18 +73,18 @@ void demo10Actor142Main(struct demo10Actor142Main_StructT *arg0, struct demo10Ac
     }
     if (D_801DBA24 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct demo10Actor142Main_StructA *)D_801DBA24);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo10Actor142Main_StructA *)D_801DBA24);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DBA24 = 0;
     }
     p = (struct demo10Actor142Main_StructB *)D_801DBA28;
     if (p != 0) {
-        if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
+        if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DBA28 = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->u5C) != 0) {
+        if (motionPlay(arg1, arg0->u5C) != 0) {
             D_801DBA2C = 1;
         } else {
             D_801DBA2C = 0;
@@ -153,7 +153,7 @@ void demo10Actor142SetFaceAnim(s32 arg0) {
         D_801E17A0 = 0;
         return;
     }
-    func_8012D894((void *)D_801E1770, 0x140, 6);
+    objSetSeg10FromKind((void *)D_801E1770, 0x140, 6);
 }
 #undef D_801DBA30
 #undef D_801E17A0
@@ -164,8 +164,8 @@ extern void demoBlinkSetAlt(s32, s32);
 
 void demo10Actor142SetAltFace(s32 arg0) {
     if (arg0 != 0) {
-        func_8012D844(D_801E1770, 0x140, 2);
-        func_8012D894(D_801E1770, 0x140, 6);
+        objSetSeg9FromKind(D_801E1770, 0x140, 2);
+        objSetSeg10FromKind(D_801E1770, 0x140, 6);
     }
     demoBlinkSetAlt(D_801DBA34, arg0);
 }
@@ -211,13 +211,13 @@ void demo10Actor142FaceAnimStep(void *arg0) {
     if ((f64)D_801DBA38[D_801E17A0].unk0 <= func_80034C24(d) / (1e+06)) {
         switch (D_801DBA38[D_801E17A0].unk4) {
         case 0:
-            func_8012D894(arg0, 0x140, 6);
+            objSetSeg10FromKind(arg0, 0x140, 6);
             break;
         case 1:
-            func_8012D894(arg0, 0x140, 4);
+            objSetSeg10FromKind(arg0, 0x140, 4);
             break;
         case 2:
-            func_8012D894(arg0, 0x140, 5);
+            objSetSeg10FromKind(arg0, 0x140, 5);
             break;
         }
         if (++D_801E17A0 >= 0x10) {

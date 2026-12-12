@@ -35,13 +35,13 @@ void titleBackdropInit(s32 arg0, titleBackdropInit_Obj **arg1) {
     u8 i;
     f32 k;
 
-    sp60 = D_80164F40;
+    sp60 = gSdataModelDobjDesc;
     for (i = 0, k = (0.10000000149011612f); i < 3; i++) {
         dobjCreate((void *)arg0, &sp60);
         gobjCollectDobjs((void *)arg0);
-        func_8012C89C(arg0, i, 0x228, 0x2A);
+        objSetDobjKindModel(arg0, i, 0x228, 0x2A);
         arg1[i]->unk30->unk24 = 0x15;
-        arg1[i]->unk30->unk30 = func_8000C3B0(arg1[i]);
+        arg1[i]->unk30->unk30 = dobjFlagsToDisplayList(arg1[i]);
         arg1[i]->unk30->unk4 = 0.0f;
         arg1[i]->unk30->unk8 = -(i * 0xA0);
         arg1[i]->unk30->unkC = 0.0f;
@@ -51,9 +51,9 @@ void titleBackdropInit(s32 arg0, titleBackdropInit_Obj **arg1) {
         arg1[i]->unk30->unk10 = 0;
         arg1[i]->unk30->unk12 = 0;
         arg1[i]->unk30->unk14 = 0;
-        arg1[i]->unk30->unk4C = ((u8 *)&D_801BBBF0)[0xF32];
-        arg1[i]->unk30->unk4D = ((u8 *)&D_801BBBF0)[0xF33];
-        arg1[i]->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
+        arg1[i]->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
+        arg1[i]->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
+        arg1[i]->unk30->unk4E = ((u8 *)&gGameWork)[0xF34];
         arg1[i]->unk30->unk4F = 0x61;
     }
     gobjSetMidProc(arg0, titleBackdropScroll);

@@ -12,7 +12,7 @@ void battleShotHitFxFlame(struct battleShotHitFxFlame_S0 *arg0, s32 arg1) {
     if (((u8 *)D_8038CC14)[0x31] == 1) {
         sndPlay(0x105);
         arg0->f3E = 1;
-        func_802254F8(arg0, 0x32, 2);
+        battleFighterRumblePlay(arg0, 0x32, 2);
         ((u8 *)D_8038CC14)[0x31] = 2;
     }
     if (arg0->f3E == 0) {

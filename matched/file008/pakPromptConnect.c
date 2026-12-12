@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern void func_800179B0(void *);
+extern void msgStart(void *);
 extern u8 D_80180280[];
 
 void pakPromptConnect(void) {
-    func_800179B0(D_80180280);
+    msgStart(D_80180280);
 }

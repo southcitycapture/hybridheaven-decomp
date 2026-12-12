@@ -49,7 +49,7 @@ typedef struct demo10FallSpriteMain_E {
 } demo10FallSpriteMain_E;
 
 extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 void demo10FallSpriteRespawn(void *arg0, void **arg1);
 #define G ((demo10FallSpriteMain_E *)D_801BBCD8)
@@ -70,8 +70,8 @@ void demo10FallSpriteMain(demo10FallSpriteMain_Arg *arg0, demo10FallSpriteMain_O
     (*arg1)->unk30->unk20 = K->f14;
     sp2C = G->unk2C->unk3C - G->unk2C->unk30;
     sp28 = G->unk2C->unk44 - G->unk2C->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(sp2C, sp28) + 0x1000) & 0x1FFF;
-    (*arg1)->unk30->unk10 = func_8001EF38(G->unk2C->unk40 - G->unk2C->unk34, func_8002FC20(sp2C * sp2C + sp28 * sp28)) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(sp2C, sp28) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(G->unk2C->unk40 - G->unk2C->unk34, func_8002FC20(sp2C * sp2C + sp28 * sp28)) & 0x1FFF;
     if ((*arg1)->unk30->unk8 < 0.200000003f) {
         gobjSetMidProc((s32)arg0, (void (*)(void))demo10FallSpriteRespawn);
         return;

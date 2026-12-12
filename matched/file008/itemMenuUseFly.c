@@ -10,7 +10,7 @@ typedef struct pauseMenuUpdateHighlight_Struct {
 } pauseMenuUpdateHighlight_Struct;
 extern pauseMenuUpdateHighlight_Struct *gPauseMenuFrames;
 extern s32 gobjCollectDobjs();
-extern s32 func_80126944(void);
+extern s32 battleIsActive(void);
 extern void dobjListDestroy(s32);
 typedef struct itemMenuCreatePreview_Struct {
     u8 pad0[0x90];
@@ -79,10 +79,10 @@ void itemMenuUseFly(s32 arg0, s32 arg1) {
     sp54 = 160.0f;
     sp50 = 120.0f;
     sp30 = ((itemMenuCreatePreview_Struct *)arg0)->unk98;
-    mode = func_80126944();
+    mode = battleIsActive();
     if (mode == 0) {
         sp34 = gobjGetJointPos(D_801BBCCC, 3);
-    } else if (func_80126944() == 1) {
+    } else if (battleIsActive() == 1) {
         if (D_801BCC20 != 0) {
             if (itemTargetsOther(sp30[0x2D9]) != 0) {
                 sp34 = gobjGetJointPos(D_801BBCCC, 3);
@@ -124,7 +124,7 @@ void itemMenuUseFly(s32 arg0, s32 arg1) {
         if ((ft5 < 0.0f ? -ft5 : ft5) < 1.0f) {
             dobjListDestroy((s32)gPauseMenuFrames);
             D_801BCC25 = 1;
-            if (func_80126944() == 0) {
+            if (battleIsActive() == 0) {
                 joyResetRepeat(0);
             }
             itemMenuSetProcDelayed((itemMenuSetProcDelayed_Struct *)arg0, (s32)itemMenuUseEnd, 2, 1);

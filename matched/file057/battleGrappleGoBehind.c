@@ -1,13 +1,13 @@
 #include "common.h"
-extern u8 D_8008DA88[];
-extern u8 D_801BBBF0[];
+extern u8 gProcDobjs[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc();
 extern s32 gobjCollectDobjs(void *);
 typedef struct battleStrikeMotion1DTurn_Struct { int unk0; int unk4; int unk8; } battleStrikeMotion1DTurn_Struct;
-extern void func_8013A28C(s32, battleStrikeMotion1DTurn_Struct);
-extern void func_802237B0();
+extern void humanoidSetBodyMotion(s32, battleStrikeMotion1DTurn_Struct);
+extern void battleFighterSetCamFollow();
 typedef struct battleGrabTry_Obj { u8 pad[0x5C]; s32 unk5C; } battleGrabTry_Obj;
 void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1);
 
@@ -86,30 +86,30 @@ void battleGrappleGoBehind(battleGrappleGoBehind_StructObj *arg0, s32 arg1)
     s16 heading;
     s16 diff;
 
-    if (arg0 != ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkDC) {
-        other = ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkDC;
+    if (arg0 != ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkDC) {
+        other = ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkDC;
     } else {
-        other = ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkEC;
+        other = ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkEC;
     }
     sub = arg0->unk5C;
     anim = &sub->anim;
-    if (arg0 == ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkDC) {
         state = (battleGrappleGoBehind_StructState *)D_801BC03C;
     } else {
         state = (battleGrappleGoBehind_StructState *)D_801BC3D8;
     }
-    if (arg0 != ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkDC) {
+    if (arg0 != ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkDC) {
         otherState = (battleGrappleGoBehind_StructState *)D_801BC03C;
     } else {
         otherState = (battleGrappleGoBehind_StructState *)D_801BC3D8;
     }
-    angle = (s16)((s16)(0x2800 - ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unk232) & 0x1FFF);
-    if (arg0 == ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkDC) {
+    angle = (s16)((s16)(0x2800 - ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unk232) & 0x1FFF);
+    if (arg0 == ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkDC) {
         side = 0;
     } else {
         side = 0x1000;
     }
-    bearing = (s16)(side + ((battleGrappleGoBehind_StructGlobals *)D_801BBBF0)->unkB98) & 0xFFFF;
+    bearing = (s16)(side + ((battleGrappleGoBehind_StructGlobals *)gGameWork)->unkB98) & 0xFFFF;
     *(battleGrappleGoBehind_StructPair *)table1 = D_8038568C;
     *(battleGrappleGoBehind_StructPair *)table2 = D_80385694;
     heading = state->unk32A + angle;
@@ -132,12 +132,12 @@ void battleGrappleGoBehind(battleGrappleGoBehind_StructObj *arg0, s32 arg1)
         anim->unk6 ^= 0x10;
     }
     anim->unk8 = 1.0f;
-    func_8013A28C(arg1, *(battleStrikeMotion1DTurn_Struct *)anim);
+    humanoidSetBodyMotion(arg1, *(battleStrikeMotion1DTurn_Struct *)anim);
     state->flags32 = 3;
     state->flag38b = 1;
     state->flag38d = 1;
     state->unk328 = 4;
-    func_802237B0(arg0, 1);
+    battleFighterSetCamFollow(arg0, 1);
     state->unk44 += 10;
     gobjSetMidProc(arg0, battleGrappleGoBehindEnd);
     sub = other->unk5C;
@@ -150,10 +150,10 @@ void battleGrappleGoBehind(battleGrappleGoBehind_StructObj *arg0, s32 arg1)
     }
     anim->unk8 = 1.0f;
     gobjCollectDobjs(other);
-    func_8013A28C((s32)D_8008DA88, *(battleStrikeMotion1DTurn_Struct *)anim);
+    humanoidSetBodyMotion((s32)gProcDobjs, *(battleStrikeMotion1DTurn_Struct *)anim);
     otherState->flags32 = 0;
     otherState->flag38b = 1;
     otherState->flag38d = 2;
-    func_802237B0(other, 1);
+    battleFighterSetCamFollow(other, 1);
     gobjSetMidProc(other, battleGrappleGoBehindEnd);
 }

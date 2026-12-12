@@ -5,7 +5,7 @@ typedef struct battleMiGoaStandUpWait_StructA {
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 } battleMiGoaStandUpWait_StructA;
-extern struct battleMiGoaStandUpWait_StructA D_801BBBF0;
+extern struct battleMiGoaStandUpWait_StructA gGameWork;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 battleFighterStartKnockOut();
@@ -33,7 +33,7 @@ typedef struct battleSpecialModeDispatch_Struct {
 void battleSpecialModeDispatch(void *arg0, s32 arg1) {
     battleSpecialModeDispatch_Struct *state;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         state = (battleSpecialModeDispatch_Struct *)D_801BC03C;
     } else {
         state = (battleSpecialModeDispatch_Struct *)D_801BC3D8;
@@ -42,7 +42,7 @@ void battleSpecialModeDispatch(void *arg0, s32 arg1) {
         battleFighterStartKnockOut(arg0, arg1);
         return;
     }
-    if (D_801BBBF0.unk1031 != 0xF) {
+    if (gGameWork.unk1031 != 0xF) {
         switch (state->unk390) {
         case 1:
             battleShockwaveStart(arg0, (void *)arg1);

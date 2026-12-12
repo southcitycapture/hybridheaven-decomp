@@ -15,7 +15,7 @@ f32 D_801E17D8[3];
 
 #define demo25Actor11DWaitBuilt demo25Actor11DWaitBuilt__demo25Actor11DInit
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void *modelCreate(void *, u16, u8, u8, s32);
 extern s32 D_801DBAD4;
 extern s32 D_801DBAD8;
 extern s32 D_801DBADC;
@@ -34,7 +34,7 @@ void demo25Actor11DInit(s32 arg0, s32 arg1) {
     D_801DBAE4 = 0;
     D_801DBAE8 = 0;
     D_801DBAEC = 0;
-    func_8013B570(arg0, 0x11D, 0, 4, demo25Actor11DWaitBuilt);
+    modelCreate(arg0, 0x11D, 0, 4, demo25Actor11DWaitBuilt);
 }
 #undef demo25Actor11DWaitBuilt
 
@@ -54,7 +54,7 @@ void demo25Actor11DWaitBuilt(struct demo25Actor11DWaitBuilt_Struct *arg0, s32 ar
 #undef demo25Actor11DMain
 
 #define demo25Actor11DFadeStep demo25Actor11DFadeStep__demo25Actor11DMain
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 
 struct demo25Actor11DMain_StructA { s32 a, b, c; };
 struct demo25Actor11DMain_StructB { s32 a, b; f32 c; };
@@ -68,9 +68,9 @@ extern s32 demoActorsWaiting();
 extern s32 gobjSetMidProc();
 extern s32 gobjCollectDobjs(void *);
 void demo25Actor11DFadeStep(s32 arg0);
-extern void func_8013A2E0(void *, struct demo25Actor11DMain_StructA);
-extern s32 func_80011140();
-extern s32 func_80010550();
+extern void humanoidSetAllMotion(void *, struct demo25Actor11DMain_StructA);
+extern s32 motionBlendToAll();
+extern s32 motionPlay();
 extern u8 D_801BC025[];
 extern u8 D_801D7314[];
 extern struct demo25Actor11DMain_StructA *D_801DBAD4_p;
@@ -84,18 +84,18 @@ void demo25Actor11DMain(struct demo25Actor11DMain_StructP *arg0, struct demo25Ac
         }
         if (D_801DBAD4 != 0) {
             gobjCollectDobjs((s32)arg0);
-            func_8013A2E0(D_8008DA88, *(struct demo25Actor11DMain_StructA *)D_801DBAD4);
+            humanoidSetAllMotion(gProcDobjs, *(struct demo25Actor11DMain_StructA *)D_801DBAD4);
             p = (struct demo25Actor11DMain_StructB *)arg0->u5C;
             ((struct demo25Actor11DMain_StructQ *)p)->u76 = 1;
             D_801DBAD4 = 0;
         }
         p = (struct demo25Actor11DMain_StructB *)D_801DBAD8;
         if (p != 0) {
-            if (func_80011140(arg1, arg0->u5C, *(struct demo25Actor11DMain_StructA *)p, (u32)p->c) != 0) {
+            if (motionBlendToAll(arg1, arg0->u5C, *(struct demo25Actor11DMain_StructA *)p, (u32)p->c) != 0) {
                 D_801DBAD8 = 0;
             }
         } else {
-            if (func_80010550(arg1, arg0->u5C) != 0) {
+            if (motionPlay(arg1, arg0->u5C) != 0) {
                 D_801DBADC = 1;
             } else {
                 D_801DBADC = 0;
@@ -174,7 +174,7 @@ s32 demo25Actor11DIsAtMotionFrame(s32 arg0, u16 arg1) {
     return D_801E17C8.unk4 == arg1;
 }
 
-#define D_8008DA88 D_8008DA88__demo25Actor11DAssembleStart
+#define gProcDobjs gProcDobjs__demo25Actor11DAssembleStart
 
 typedef struct demo25Actor11DAssembleStart_StructState {
     u8 pad[0x24];
@@ -198,7 +198,7 @@ typedef struct demo25Actor11DAssembleStart_StructRoot {
     u8 pad[0x5C];
     demo25Actor11DAssembleStart_StructList *list;
 } demo25Actor11DAssembleStart_StructRoot;
-extern demo25Actor11DAssembleStart_StructObject *D_8008DA88[];
+extern demo25Actor11DAssembleStart_StructObject *gProcDobjs[];
 extern u8 D_801D9360[];
 extern u8 D_801D93B8[];
 extern s32 D_801DBAF0;
@@ -213,7 +213,7 @@ void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
   D_801E17D8[0] = arg0;
   D_801E17D8[1] = arg1;
   D_801E17D8[2] = arg2;
- gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
+ gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) gProcDobjs) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
           state->address = ((s32) D_801D9360) | 0x40000000;
         }
         else
@@ -232,7 +232,7 @@ void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
   }
   D_801DBAF0 = 0;
 }
-#undef D_8008DA88
+#undef gProcDobjs
 
 /* Readonly objects, formerly D_801DD5F0.s. */
 /* the steps demo25Actor11DAssembleStep interpolates through: { duration, value } */
@@ -292,9 +292,9 @@ struct demo25Actor11DMtxDecompose_Struct;
 void demo25Actor11DMtxDecompose(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3, u16 *arg4, u16 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, struct demo25Actor11DMtxDecompose_Struct *arg9);
 
 #define ROOT ((demo25Actor11DAssembleStep_StructObject *)D_801E17B0)
-#define OBJS ((demo25Actor11DAssembleStep_StructObject **)D_8008DA88)
-#define OBJB0 (*(demo25Actor11DAssembleStep_StructObject **)(D_8008DA88 + i0))
-#define OBJB(n) (*(demo25Actor11DAssembleStep_StructObject **)(D_8008DA88 + (n) * 4))
+#define OBJS ((demo25Actor11DAssembleStep_StructObject **)gProcDobjs)
+#define OBJB0 (*(demo25Actor11DAssembleStep_StructObject **)(gProcDobjs + i0))
+#define OBJB(n) (*(demo25Actor11DAssembleStep_StructObject **)(gProcDobjs + (n) * 4))
 
 
 
@@ -484,7 +484,7 @@ s32 demo25Actor11DAssembleStep(void)
 
 extern s32 D_801DA138;
 
-#define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(D_8008DA88 + i * 4))
+#define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(gProcDobjs + i * 4))
 
 void demo25Actor11DSetWhiteAlpha(u8 arg0) {
     s32 entries;
@@ -610,22 +610,22 @@ struct demo25Actor11DMtxToRot_Struct {
     f32 unk28;
 };
 
-u16 func_8001EF38(f32, f32);
+u16 mathAtan2Tbl13(f32, f32);
 
 void demo25Actor11DMtxToRot(u16 *arg0, u16 *arg1, u16 *arg2, f32 arg3, struct demo25Actor11DMtxToRot_Struct *arg4) {
-    *arg1 = func_8001EF38(-arg4->unk8, arg3);
+    *arg1 = mathAtan2Tbl13(-arg4->unk8, arg3);
     if (arg3 < 0.00100000005f) {
         if ((arg3 > 0.0f) || ((arg3 == 0.0f) && (*arg0 & 0x200))) {
             *arg0 = 0;
-            *arg2 = func_8001EF38(-arg4->unk10, arg4->unk14);
+            *arg2 = mathAtan2Tbl13(-arg4->unk10, arg4->unk14);
             return;
         }
         *arg0 = 0x200;
-        *arg2 = func_8001EF38(arg4->unk10, -arg4->unk14);
+        *arg2 = mathAtan2Tbl13(arg4->unk10, -arg4->unk14);
         return;
     }
-    *arg0 = func_8001EF38(arg4->unk18 / arg3, arg4->unk28 / arg3);
-    *arg2 = func_8001EF38(arg4->unk4 / arg3, arg4->unk0 / arg3);
+    *arg0 = mathAtan2Tbl13(arg4->unk18 / arg3, arg4->unk28 / arg3);
+    *arg2 = mathAtan2Tbl13(arg4->unk4 / arg3, arg4->unk0 / arg3);
 }
 #undef demo25Actor11DMtxToRot_Struct
 

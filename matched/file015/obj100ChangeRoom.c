@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct obj066ChildACamReturn_Struct D_801BBBF0;
+extern struct obj066ChildACamReturn_Struct gGameWork;
 struct obj066ChildACamReturn_Struct {
     u8 pad[0x1E8];
     s32 unk1E8;
@@ -10,10 +10,10 @@ struct obj066ChildACamReturn_Struct {
     f32 unk1FC;
 };
 
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern void sndPlay(s32);
-extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 
 typedef struct obj100ChangeRoom_StructState {
     u8 pad[0x3C];
@@ -48,13 +48,13 @@ void obj100ChangeRoom(obj100ChangeRoom_StructState *arg0, obj100ChangeRoom_Struc
     arg0->unk3C = temp_v0 + 1;
     if ((s32)temp_v0 >= 0xF) {
         if (temp_v0 == 0xF) {
-            ((obj100ChangeRoom_StructGlobal *)&D_801BBBF0)->unk3A6 = 1;
-            ((obj100ChangeRoom_StructGlobal *)&D_801BBBF0)->unk4 = 0x108;
-            func_8012FE50(0x10, ((obj100ChangeRoom_StructGlobal *)&D_801BBBF0)->unk4, 0, 1, 0);
+            ((obj100ChangeRoom_StructGlobal *)&gGameWork)->unk3A6 = 1;
+            ((obj100ChangeRoom_StructGlobal *)&gGameWork)->unk4 = 0x108;
+            roomRequestChange(0x10, ((obj100ChangeRoom_StructGlobal *)&gGameWork)->unk4, 0, 1, 0);
             sndPlay(0x122);
             sndPlay(0xA);
         }
-        (*arg1)->unk30->unk4 += (f64)func_8001EB64((*arg1)->unk30->unk12) * 1.5;
-        (*arg1)->unk30->unkC -= (f64)func_8001EAD0((*arg1)->unk30->unk12) * 1.5;
+        (*arg1)->unk30->unk4 += (f64)mathCosTbl13((*arg1)->unk30->unk12) * 1.5;
+        (*arg1)->unk30->unkC -= (f64)mathSinTbl13((*arg1)->unk30->unk12) * 1.5;
     }
 }

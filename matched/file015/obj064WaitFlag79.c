@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_801505AC();
+extern s32 doorGetByIndex();
 
 typedef struct obj064WaitFlag79_StructV { s32 w[4]; } obj064WaitFlag79_StructV;
 typedef struct obj064WaitFlag79_StructI {
@@ -13,44 +13,44 @@ typedef struct obj064WaitFlag79_StructS { u8 pad[0x3C]; s16 unk3C; } obj064WaitF
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_801FBB30(void);
-extern obj064WaitFlag79_StructV D_80164F40;
+extern void objSetDobjKindModel(void *, s32, s32, s32);
+extern void hudHpHide(void);
+extern obj064WaitFlag79_StructV gSdataModelDobjDesc;
 extern void obj064CreateChild(s32, s32);
 extern void gobjSetMidProc(void *, void *);
-extern void func_801339D0(s32);
+extern void evtFlagClear(s32);
 extern u8 D_80254B78[];
 extern u8 D_80254BC8[];
 
 void obj064WaitFlag79(obj064WaitFlag79_StructS *arg0, obj064WaitFlag79_StructA *arg1) {
     struct { s32 w[5]; } sp24;
-    if (func_80133A24(0x79) != 0) {
-        func_801FBB30();
-        *(obj064WaitFlag79_StructV *)&sp24 = D_80164F40;
+    if (evtFlagTest(0x79) != 0) {
+        hudHpHide();
+        *(obj064WaitFlag79_StructV *)&sp24 = gSdataModelDobjDesc;
         sp24.w[1] = 0x80000C00;
         dobjCreate(arg0, &sp24);
         sp24.w[1] = 0x80000300;
         dobjCreate(arg0, &sp24);
         gobjCollectDobjs(arg0);
-        func_8012C89C(arg0, 0, 0x28C, 0);
+        objSetDobjKindModel(arg0, 0, 0x28C, 0);
         arg1->a->p->flags24 |= 0x100;
         arg1->a->p->ptr30 = (u32)D_80254B78 | 0x40000000;
         arg1->a->p->x4 = 0.0f;
         arg1->a->p->x8 = 0.0f;
         arg1->a->p->xC = 0.0f;
         arg1->a->p->b4B = 0;
-        func_8012C89C(arg0, 1, 0x28C, 1);
+        objSetDobjKindModel(arg0, 1, 0x28C, 1);
         arg1->b->p->flags24 |= 0x100;
         arg1->b->p->ptr30 = (u32)D_80254BC8 | 0x40000000;
         arg1->b->p->x4 = 0.0f;
         arg1->b->p->x8 = 0.0f;
         arg1->b->p->xC = 0.0f;
         arg1->b->p->b4B = 0;
-        func_801339D0(0x73);
-        func_801339D0(0x77);
-        func_801339D0(0x7B);
+        evtFlagClear(0x73);
+        evtFlagClear(0x77);
+        evtFlagClear(0x7B);
         arg0->unk3C = 0;
-        ((obj064WaitFlag79_StructR *)func_801505AC(1))->unkA6 = 0xFF;
+        ((obj064WaitFlag79_StructR *)doorGetByIndex(1))->unkA6 = 0xFF;
         gobjSetMidProc(arg0, (void *)obj064CreateChild);
     }
 }

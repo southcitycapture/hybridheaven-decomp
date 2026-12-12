@@ -11,7 +11,7 @@ struct obj075PlayerActs_Struct {
     u8 unk99;
 };
 
-void obj075PlayerActs(struct obj075PlayerActs_Struct *ctx, func_8024D030_Args *arg1) {
+void obj075PlayerActs(struct obj075PlayerActs_Struct *ctx, obj075Init_Args *arg1) {
     struct obj075PlayerActs_Struct *arg0 = ctx;
     struct obj075PlayerActs_StructMsg { s16 a; s32 b; f32 c; u8 pad[0x10]; } sp;
     s32 t;
@@ -19,7 +19,7 @@ void obj075PlayerActs(struct obj075PlayerActs_Struct *ctx, func_8024D030_Args *a
     s32 c, b, a;
 
     t = arg0->unk3C++;
-    obj075PartsAnimate((func_8024D030_Ctx *)arg0, arg1);
+    obj075PartsAnimate((obj075Init_Ctx *)arg0, arg1);
     if (t < 0x79) {
         arg1->unk8->unk30->unk4 += (-0.33666666666666667);
         arg1->unk8->unk30->unk8 += (0.24166666666666667);
@@ -32,11 +32,11 @@ void obj075PlayerActs(struct obj075PlayerActs_Struct *ctx, func_8024D030_Args *a
         arg1->unk10->unk30->unk30 = (u32)D_802590C0 | 0x40000000;
         arg1->unkC->unk30->unk30 = (u32)D_802590C0 | 0x40000000;
         sndPlay(0x18A);
-        a = func_80133A24(0x135) == 0;
-        b = func_80133A24(0x134) == 0;
-        c = func_80133A24(0x133) == 0;
+        a = evtFlagTest(0x135) == 0;
+        b = evtFlagTest(0x134) == 0;
+        c = evtFlagTest(0x133) == 0;
         k = 4;
-        arg0->unk99 = k - (func_80133A24(0x136) == 0) - c - b - a;
+        arg0->unk99 = k - (evtFlagTest(0x136) == 0) - c - b - a;
         if (arg0->unk99 == 1) goto c1;
         if (arg0->unk99 == 2) goto c2;
         if (arg0->unk99 == 3) goto c3;

@@ -24,7 +24,7 @@ typedef struct cpuItemManChooseAttack_StructA2 {
     u8 unk2D1;
 } cpuItemManChooseAttack_StructA2;
 
-extern void func_80229404(void *a);
+extern void battleCpuPickTechByFacing(void *a);
 extern void battleCpuPickTechnique(void *a, void *b, s32 c);
 extern s32 battleRand(s32 a);
 
@@ -42,7 +42,7 @@ void cpuItemManChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else {
         temp_v0 = a2->unk30;
         if (((((u32) (temp_v0 << 0xB) >> 0x1E) != 0) || (((u32) (temp_v0 * 8) >> 0x1C) == 2)) && ((s32) a2->unk2D1 >= 5)) {
-            func_80229404(a1);
+            battleCpuPickTechByFacing(a1);
             a0->unk9A = 8;
         } else if (battleRand(2) == 0) {
             a1->unk2D8 = 0U;

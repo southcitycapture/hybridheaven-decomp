@@ -67,7 +67,6 @@ extern u8 D_8038F800[];
 extern u8 D_80400000[];
 extern void dbgTextInit();
 extern void fadeInit();
-extern void func_801BF1A0();
 extern void func_802408F0();
 extern void func_8038D9F0();
 extern void func_8038DA40();
@@ -75,6 +74,7 @@ extern void func_8038DBA0();
 extern void msgInit();
 extern void msgLinesInit();
 extern void msgLinesInitCam();
+extern void playerDemoCamSetMode();
 extern void sndCmdBank();
 extern void sndCmdDetune();
 extern void sndCmdEnd();
@@ -568,16 +568,16 @@ u32 gFileRamRangeTable[0x4E1] = {
     0x03000000, 0x03001000, (u32)D_800CE9C0, (u32)D_800F41C0,
     0x80700000, 0x80796000, (u32)D_800F41C0, (u32)D_800F51C0,
     (u32)D_8038F800, (u32)D_80400000, (u32)D_80400000, 0x80700000,
-    (u32)D_800F51C0, (u32)D_80107830, (u32)D_80107830, (u32)func_801BF1A0,
-    (u32)func_801BF1A0, 0x801E4AA0, 0x801E4AA0, 0x8021B150,
+    (u32)D_800F51C0, (u32)D_80107830, (u32)D_80107830, (u32)playerDemoCamSetMode,
+    (u32)playerDemoCamSetMode, 0x801E4AA0, 0x801E4AA0, 0x8021B150,
     0x8021B150, (u32)func_802408F0, (u32)func_802408F0, 0x80249510,
     (u32)func_802408F0, 0x80249B70, (u32)func_802408F0, 0x8024AB50,
     (u32)func_802408F0, 0x8025A310, (u32)func_802408F0, 0x8024F530,
     (u32)func_802408F0, 0x8025DE30, (u32)func_802408F0, 0x8025C7F0,
     (u32)func_802408F0, 0x80242A90, (u32)func_802408F0, 0x80246C80,
     (u32)func_802408F0, 0x80257160, (u32)func_802408F0, 0x80252920,
-    (u32)func_802408F0, 0x80242900, (u32)func_801BF1A0, 0x801CFE10,
-    (u32)func_801BF1A0, 0x801E1BE0, 0x801E1BE0, 0x801FD4C0,
+    (u32)func_802408F0, 0x80242900, (u32)playerDemoCamSetMode, 0x801CFE10,
+    (u32)playerDemoCamSetMode, 0x801E1BE0, 0x801E1BE0, 0x801FD4C0,
     0x801E1BE0, 0x801F5A80, 0x801E1BE0, 0x80208E40,
     0x801E1BE0, 0x801E6B40, 0x801E1BE0, 0x801EC780,
     0x801E1BE0, 0x801E2E30, 0x801E1BE0, 0x801EB9C0,

@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct func_8022B4A4_StructBase D_801BBBF0;
+extern struct battleCpuThinkAft_StructBase gGameWork;
 
 typedef struct battleAngleToOpponent_StructPos {
     u8 pad0[4];
@@ -36,7 +36,7 @@ typedef struct battleAngleToOpponent_StructArg {
     battleAngleToOpponent_StructArgC *unkC;
 } battleAngleToOpponent_StructArg;
 
-s16 func_8001EF38(f32, f32);
+s16 mathAtan2Tbl13(f32, f32);
 
 s32 battleAngleToOpponent(arg0)
 battleAngleToOpponent_StructArg *arg0;
@@ -44,13 +44,13 @@ battleAngleToOpponent_StructArg *arg0;
     battleAngleToOpponent_StructPos *temp_v0;
     battleAngleToOpponent_StructPos *temp_v1;
 
-    if (arg0->unkC->unkC == ((battleAngleToOpponent_StructGlobal *)&D_801BBBF0)->unkDC) {
-        temp_v0 = (*((battleAngleToOpponent_StructGlobal *)&D_801BBBF0)->unk448)->unk24->unk2C;
-        temp_v1 = ((battleAngleToOpponent_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
-        return func_8001EF38(temp_v0->unkC - temp_v1->unkC, temp_v0->unk4 - temp_v1->unk4);
+    if (arg0->unkC->unkC == ((battleAngleToOpponent_StructGlobal *)&gGameWork)->unkDC) {
+        temp_v0 = (*((battleAngleToOpponent_StructGlobal *)&gGameWork)->unk448)->unk24->unk2C;
+        temp_v1 = ((battleAngleToOpponent_StructGlobal *)&gGameWork)->unkE0->unk2C;
+        return mathAtan2Tbl13(temp_v0->unkC - temp_v1->unkC, temp_v0->unk4 - temp_v1->unk4);
     } else {
-        temp_v1 = ((battleAngleToOpponent_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
-        temp_v0 = (*((battleAngleToOpponent_StructGlobal *)&D_801BBBF0)->unk448)->unk24->unk2C;
-        return func_8001EF38(temp_v1->unkC - temp_v0->unkC, temp_v1->unk4 - temp_v0->unk4);
+        temp_v1 = ((battleAngleToOpponent_StructGlobal *)&gGameWork)->unkE0->unk2C;
+        temp_v0 = (*((battleAngleToOpponent_StructGlobal *)&gGameWork)->unk448)->unk24->unk2C;
+        return mathAtan2Tbl13(temp_v1->unkC - temp_v0->unkC, temp_v1->unk4 - temp_v0->unk4);
     }
 }

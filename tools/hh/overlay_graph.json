@@ -204,7 +204,7 @@
   {
    "from": "file011",
    "names": [
-    "func_8037797C",
+    "battleGainAttackPartExp",
     "D_803896A0"
    ],
    "to": "file057",
@@ -213,9 +213,9 @@
   {
    "from": "file008",
    "names": [
-    "func_801E5010",
+    "playerMoveMain",
     "playerGetFloorType",
-    "func_801FCA4C",
+    "sndSetVolByDist",
     "sndPlayAtRange"
    ],
    "to": "file010",

@@ -35,7 +35,7 @@ typedef struct pakSaveSelectedSlot_StructG {
     u8 unk1D;
 } pakSaveSelectedSlot_StructG;
 
-#define G ((pakSaveSelectedSlot_StructG *)&D_801BBBF0)
+#define G ((pakSaveSelectedSlot_StructG *)&gGameWork)
 #define P1 ((pakSaveSelectedSlot_StructData *)(gPakDir1 + (u8)gPakCursorLeft * 8))
 #define P2 ((pakSaveSelectedSlot_StructData *)(gPakDir2 + (u8)gPakCursorLeft * 8))
 
@@ -73,7 +73,7 @@ s32 pakSaveSelectedSlot(void) {
         if (v == 0) {
             P2->unk4 = 1;
             P2->unk5 = 1;
-            if (*(u8 *)&D_801BBBF0 == 0) {
+            if (*(u8 *)&gGameWork == 0) {
                 P2->unk6 = roomGetAreaRoomCode() >> 8;
             } else {
                 P2->unk6 = 0xFF;

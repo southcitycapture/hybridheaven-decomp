@@ -7,7 +7,7 @@ typedef struct battleShotElement_Struct {
 } battleShotElement_Struct;
 
 extern s32 battleShotItemElement();
-s32 func_8035A3D8(u8, void *);
+s32 battleSpecialShotElement(u8, void *);
 
 s32 battleShotElement(void *arg0) {
     battleShotElement_Struct *s = arg0;
@@ -16,7 +16,7 @@ s32 battleShotElement(void *arg0) {
         return battleShotItemElement(s->unk2D9, arg0);
     }
     if (s->unk2D8 == 0x13) {
-        return func_8035A3D8(s->unk2D9, arg0);
+        return battleSpecialShotElement(s->unk2D9, arg0);
     }
     return 0;
 }

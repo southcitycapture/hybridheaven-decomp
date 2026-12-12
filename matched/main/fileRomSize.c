@@ -1,5 +1,5 @@
 #include "common.h"
-s32 func_8000511C(u16 arg0);
+s32 fileRomStart(u16 arg0);
 s32 fileRomEnd(u16 arg0);
 
 extern u16 gSubFileArchives[];
@@ -23,7 +23,7 @@ u32 fileRomSize(s32 arg0, s32 arg1) {
         }
         i -= 2;
 #define entry (&gSubFileArchives[i])
-        sp34 = func_8000511C(entry[1]);
+        sp34 = fileRomStart(entry[1]);
         end = fileRomEnd(entry[1]);
 #define data ((s32 *)((u32)arg0 * 4 + 0xFFFE0000 + (u32)gSubFileOffsets))
         address = (data[0] & 0xFFFFFF) + sp34;
@@ -38,12 +38,12 @@ u32 fileRomSize(s32 arg0, s32 arg1) {
         return end;
     }
     if (arg1 != 0) {
-        *(s32 *)arg1 = func_8000511C(arg0);
+        *(s32 *)arg1 = fileRomStart(arg0);
     }
     {
         u16 id;
 
         id = arg0;
-        return fileRomEnd(id) - func_8000511C(id);
+        return fileRomEnd(id) - fileRomStart(id);
     }
 }

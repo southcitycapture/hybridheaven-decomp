@@ -143,14 +143,14 @@ done:
 #undef camCreateFieldCopy_StructB
 #undef camCreateFieldCopy_StructC
 
-#define D_801BBBF0 D_801BBBF0__camera_delete
+#define gGameWork gGameWork__camera_delete
 #define gobjSetMidProc gobjSetMidProc__camera_delete
 #define dobjDestroy dobjDestroy__camera_delete
 #define camFieldCopyUpdate_StructB camFieldCopyUpdate_StructB__camera_delete
 #define camFieldCopyUpdate_StructC camFieldCopyUpdate_StructC__camera_delete
 #define camFieldCopyUpdate_StructG camFieldCopyUpdate_StructG__camera_delete
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
+extern u8 gGameWork[];
 typedef struct camFieldCopyUpdate_StructB {
     s16 h0; s16 h2; s16 h4; s16 h6;
     s32 w8; s32 wC; s32 w10; s32 w14;
@@ -169,25 +169,25 @@ typedef struct {
     u8 pad1[0x258 - 0xEC];
     camFieldCopyUpdate_StructC *arr[1];
 } camFieldCopyUpdate_StructG;
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
 extern void gobjSetMidProc(s32 a, void (*f)(s32, s32));
 extern void dobjDestroy(void *);
 
-#undef D_801BBBF0
+#undef gGameWork
 #undef G
 #undef gobjSetMidProc
 #undef dobjDestroy
 #undef camFieldCopyUpdate_StructB
 #undef camFieldCopyUpdate_StructC
 #undef camFieldCopyUpdate_StructG
-#define D_801BBBF0 D_801BBBF0__camera_delete_94512358
+#define gGameWork gGameWork__camera_delete_94512358
 #define gobjSetMidProc gobjSetMidProc__camera_delete_94512358
 #define dobjDestroy dobjDestroy__camera_delete_94512358
 #define camFieldCopyUpdate_StructB camFieldCopyUpdate_StructB__camera_delete_94512358
 #define camFieldCopyUpdate_StructC camFieldCopyUpdate_StructC__camera_delete_94512358
 #define camFieldCopyUpdate_StructG camFieldCopyUpdate_StructG__camera_delete_94512358
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
-extern u8 D_801BBBF0[];
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
+extern u8 gGameWork[];
 typedef struct camFieldCopyUpdate_StructB {
     s16 h0; s16 h2; s16 h4; s16 h6;
     s32 w8; s32 wC; s32 w10; s32 w14;
@@ -206,7 +206,7 @@ typedef struct {
     u8 pad1[0x258 - 0xEC];
     camFieldCopyUpdate_StructC *arr[1];
 } camFieldCopyUpdate_StructG;
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
 extern void gobjSetMidProc(s32 a, void (*f)(s32, s32));
 extern void dobjDestroy();
 
@@ -223,7 +223,7 @@ fail:
     }
     if (arg0 == 4 || arg0 == 0x10 || arg0 == 0x20 || arg0 == 0x40 || arg0 == 8 || arg0 == 0x80 || arg0 == 0x100 || arg0 == 0x200 || arg0 == 0x400 || arg0 == 1 || arg0 == 2) goto call;
 call:
-    dobjDestroy(G.arr[idx], idx, D_801BBBF0);
+    dobjDestroy(G.arr[idx], idx, gGameWork);
     G.arr[idx] = 0;
     if (0x40 == arg0) {
         gobjSetMidProc(D_801BBE40, 0);
@@ -231,21 +231,21 @@ call:
     return 0;
 }
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef dobjDestroy
 #undef camFieldCopyUpdate_StructB
 #undef camFieldCopyUpdate_StructC
 #undef camFieldCopyUpdate_StructG
-#define D_801BBBF0 D_801BBBF0__camera_delete
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
+#define gGameWork gGameWork__camera_delete
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
 #define gobjSetMidProc gobjSetMidProc__camera_delete
 #define dobjDestroy dobjDestroy__camera_delete
 #define camFieldCopyUpdate_StructB camFieldCopyUpdate_StructB__camera_delete
 #define camFieldCopyUpdate_StructC camFieldCopyUpdate_StructC__camera_delete
 #define camFieldCopyUpdate_StructG camFieldCopyUpdate_StructG__camera_delete
 #undef G
-#undef D_801BBBF0
+#undef gGameWork
 #undef gobjSetMidProc
 #undef dobjDestroy
 #undef camFieldCopyUpdate_StructB
@@ -294,14 +294,14 @@ typedef struct {
     camCreateFieldCopy_StructC *e8;
 } camCreateFieldCopy_StructG;
 
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(s32 a, void (*f)(s32, s32));
 void camFieldCopyUpdate(s32 arg0, s32 arg1);
 
 s32 camCreateFieldCopy(s32 arg0) {
     camCreateFieldCopy_StructC *v = dobjCreate();
     gobjSetMidProc(arg0, camFieldCopyUpdate);
-    arg0 = (s32)D_801BBBF0;
+    arg0 = (s32)gGameWork;
     v->p->h0 = ((camCreateFieldCopy_StructG *)arg0)->e8->p->h0;
     v->p->h2 = ((camCreateFieldCopy_StructG *)arg0)->e8->p->h2;
     v->p->h4 = ((camCreateFieldCopy_StructG *)arg0)->e8->p->h4;
@@ -351,7 +351,7 @@ typedef struct {
     camFieldCopyUpdate_StructC *arr[1];
 } camFieldCopyUpdate_StructG;
 
-#define G (*(camFieldCopyUpdate_StructG *)D_801BBBF0)
+#define G (*(camFieldCopyUpdate_StructG *)gGameWork)
 
 void camFieldCopyUpdate(s32 arg0, s32 arg1) {
     camFieldCopyUpdate_StructB *d = G.arr[camBitIndex(0x40)]->p;

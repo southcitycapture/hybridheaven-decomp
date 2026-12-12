@@ -17,7 +17,7 @@ struct roomGetAreaRoomCode_StructC {
     u8 pad6[0x4A];
     struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern struct roomGetAreaRoomCode_StructC gGameWork;
 extern s32 roomGetStartRoom();
 
 s32 roomGetAreaRoomCode(void)
@@ -27,7 +27,7 @@ s32 roomGetAreaRoomCode(void)
   s32 s1;
   u8 *p;
   gColRoomMesh = 0;
-  s0 = D_801BBBF0.f50->head;
+  s0 = gGameWork.f50->head;
   a0 = 0;
   if (s0 != 0)
   {
@@ -41,7 +41,7 @@ s32 roomGetAreaRoomCode(void)
           gColRoomMesh = (s32) s0;
           s1 = roomGetStartRoom(a0) & 0xFFFF;
           a0 = (((roomGetStartRoom() % 10) + ((s1 / 10) << 8)) + 0x101) & 0xFFFF;
-          if (D_801BBBF0.f4 >= 0x64)
+          if (gGameWork.f4 >= 0x64)
           {
             a0 = 0;
           }

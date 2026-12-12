@@ -25,7 +25,7 @@ typedef struct battleHitPatternEffect_StructObj {
     f32 unk88;
 } battleHitPatternEffect_StructObj;
 
-extern battleHitPatternEffect_StructGlobal D_801BBBF0;
+extern battleHitPatternEffect_StructGlobal gGameWork;
 extern u8 D_80387BB0[];
 extern void *gobjCreateChild();
 
@@ -34,12 +34,12 @@ void battleHitPatternEffect(s32 arg0, Vec3f arg1, u8 arg4) {
     u8 *var_a2;
     battleHitPatternEffect_StructObj *temp_v0;
 
-    if (arg0 == D_801BBBF0.unkDC) {
+    if (arg0 == gGameWork.unkDC) {
         var_v1 = D_801BC03C;
     } else {
         var_v1 = D_801BC3D8;
     }
-    if (arg0 != D_801BBBF0.unkDC) {
+    if (arg0 != gGameWork.unkDC) {
         var_a2 = D_801BC03C;
     } else {
         var_a2 = D_801BC3D8;
@@ -55,9 +55,9 @@ void battleHitPatternEffect(s32 arg0, Vec3f arg1, u8 arg4) {
             temp_v0->unk79 = 0;
             temp_v0->unk7A = 0;
             temp_v0->unk7B = 0;
-            temp_v0->unk7C = D_801BBBF0.unk1038;
-            temp_v0->unk80 = D_801BBBF0.unk103C;
-            temp_v0->unk84 = D_801BBBF0.unk1040;
+            temp_v0->unk7C = gGameWork.unk1038;
+            temp_v0->unk80 = gGameWork.unk103C;
+            temp_v0->unk84 = gGameWork.unk1040;
             temp_v0->unk88 = *(f32 *)(var_a2 + 0x2F4);
         }
     }

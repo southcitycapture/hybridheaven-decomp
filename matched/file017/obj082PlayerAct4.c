@@ -1,7 +1,7 @@
 #include "common.h"
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 struct obj082CamLine286_StructE { u8 pad[0x3C]; s16 unk3C; };
 void obj082CamLine286(struct obj082CamLine286_StructE *arg0, s32 arg1);
@@ -30,7 +30,7 @@ void obj082PlayerAct4(u8 *arg0, u8 *arg1) {
         func_801C2F0C(4, &sp60);
     }
     if (sp5C >= 0x96) {
-        func_8011AAF4(D_8025C35C, 0x258, arg0, 0, 1, 0.0f, 55.0f, (-667.0f), 84.0f, 0.0f, -35.0f, (-982.0f), -39.0f, 0.0f, 55.0f, -1, -1);
+        camera_changeEX(D_8025C35C, 0x258, arg0, 0, 1, 0.0f, 55.0f, (-667.0f), 84.0f, 0.0f, -35.0f, (-982.0f), -39.0f, 0.0f, 55.0f, -1, -1);
         *(u8 *)(*(u8 **)(arg1 + 0x14) + 0x22) = 0;
         *(u16 *)(arg0 + 0x3C) = 0;
         sp60.a = 0x1100;

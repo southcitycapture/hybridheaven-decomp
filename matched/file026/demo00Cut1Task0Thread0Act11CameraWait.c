@@ -60,7 +60,7 @@ extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct1;
-extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
+extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 gGameWork;
 
 extern f64 D_801FBE28;
 extern f64 D_801FBE30;
@@ -104,7 +104,7 @@ extern f32 D_801FBF58;
 extern f32 D_801FBF5C;
 extern f32 D_801FBF60;
 
-#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&D_801BBBF0)
+#define S (*(demo00Cut1Task0Thread0Act11CameraWait_Struct1 *)&gGameWork)
 #define LERP(from, to, t) ((t) * ((to) - (from)) + (from))
 
 typedef struct {

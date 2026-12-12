@@ -24,7 +24,7 @@ typedef struct efKind34Init_Struct {
 extern s32 gobjCollectDobjs(void *);
 extern void efRandomBonePoint(f32 *, void *, efKind34Init_StructObj **);
 extern void efKind34Main();
-extern efKind34Init_StructObj *D_8008DA88[];
+extern efKind34Init_StructObj *gProcDobjs[];
 
 void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
     s32 i;
@@ -42,14 +42,14 @@ void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
         if ((s32)arg0->unk94 > 0) {
             do {
                 gobjCollectDobjs(inner);
-                efRandomBonePoint(&pos.x, inner, D_8008DA88);
+                efRandomBonePoint(&pos.x, inner, gProcDobjs);
                 gobjCollectDobjs(arg0);
-                dest = D_8008DA88[i]->unk30;
+                dest = gProcDobjs[i]->unk30;
                 dest->x = pos.x;
                 dest->y = pos.y;
                 dest->z = pos.z;
                 if (arg1 >= 2) {
-                    D_8008DA88[i]->unk22 = 0;
+                    gProcDobjs[i]->unk22 = 0;
                 }
                 i = (i + 1) & 0xFF;
                 arg1 = i;

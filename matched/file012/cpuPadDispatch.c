@@ -59,7 +59,7 @@ struct cpuPadDispatch_Struct {
     u8 pad40[2];
     u8 unk42;
 };
-extern s32 func_802242D0(s32);
+extern s32 battleFighterFacingOpponent(s32);
 extern void cpuPadStick(arg0, arg1);
 
 void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
@@ -85,7 +85,7 @@ void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
             gobjSetMidProc((s32)arg0, (void *)cpuPadWaitTopMenu);
             return;
         default:
-            if (func_802242D0(arg0->unkC) != 0) {
+            if (battleFighterFacingOpponent(arg0->unkC) != 0) {
                 gobjSetMidProc((s32)arg0, (void *)cpuPadOpenList);
                 return;
             }

@@ -19,9 +19,9 @@ struct obj054DropItem_Struct {
     u8 padA0[2];
     s16 unkA2;
 };
-extern void func_80133980(s32);
-extern s32 func_80133A24();
-extern s32 func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
+extern void evtFlagSet(s32);
+extern s32 evtFlagTest();
+extern s32 itemObjSpawn(f32, f32, f32, s32, s32, s32, s32);
 extern s32 itemObjMarkRemove(s32);
 
 void obj054DropItem(struct obj054DropItem_Struct *arg0) {
@@ -48,17 +48,17 @@ void obj054DropItem(struct obj054DropItem_Struct *arg0) {
         }
         pad = sp;
         if ((arg0->unk38->unk10 & 0xFF) &&
-            (sp == 0 || func_80133A24(sp, arg0) == 0 || !((u16)(arg0->unk38->unk10 >> 16) & 8)) &&
+            (sp == 0 || evtFlagTest(sp, arg0) == 0 || !((u16)(arg0->unk38->unk10 >> 16) & 8)) &&
             a3 >= D_801BBC0D + 1) {
             lo = arg0->unk38->unk18 & 0xFFFF;
             if (lo == 0) {
-                itemObjMarkRemove(func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, 0, arg0->unk38->unk10 & 0xFF, 3) & 0xFFFF);
+                itemObjMarkRemove(itemObjSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, 0, arg0->unk38->unk10 & 0xFF, 3) & 0xFFFF);
             } else {
-                func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, lo, arg0->unk38->unk10 & 0xFF, 0);
+                itemObjSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, lo, arg0->unk38->unk10 & 0xFF, 0);
             }
         }
         if (pad) {
-            func_80133980(pad);
+            evtFlagSet(pad);
         }
     }
 }

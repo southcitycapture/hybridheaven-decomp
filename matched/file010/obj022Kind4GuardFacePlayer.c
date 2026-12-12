@@ -15,7 +15,7 @@ void obj022Kind4GuardFacePlayer(struct obj022Kind4Stand_Struct *arg0, s32 arg1)
             return;
         }
     }
-    func_8012A94C(arg0, 0x100);
+    objTurnToPlayer(arg0, 0x100);
     if (D_8012CE9C(arg1, (s32)sp2C, *(obj022Kind4Chase_Struct3 *)&D_8021B018, 10) == 0) {
         sp2C->unk78 = 1;
         gobjSetMidProc(arg0, (s32)obj022Kind4Guard);

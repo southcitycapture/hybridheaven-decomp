@@ -19,9 +19,9 @@ struct obj117Lower_Struct {
 
 void obj117Lower(struct obj117Lower_Struct *arg0, s32 arg1) {
     struct obj117Lower_Inner *temp_v0;
-    extern s32 func_80133A24();
+    extern s32 evtFlagTest();
 
-    if (func_80133A24(0x146, arg0) == 0) {
+    if (evtFlagTest(0x146, arg0) == 0) {
         if (arg0->unk90 != 0) {
             arg0->unk90 = arg0->unk90 - 1;
             temp_v0 = arg0->unk24->unk30;

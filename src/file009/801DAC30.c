@@ -1,8 +1,8 @@
 #include "common.h"
 
 
-extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern u8 D_801BBBF0[];
+extern void *modelCreate(void *, u16, u8, u8, s32);
+extern u8 gGameWork[];
 extern void padWalkerSetup();
 
 typedef struct padWalkerInit_Arg0 {
@@ -10,9 +10,9 @@ typedef struct padWalkerInit_Arg0 {
     s8 unk35;
 } padWalkerInit_Arg0;
 void padWalkerInit(padWalkerInit_Arg0 *arg0, s32 arg1) {
-    arg0->unk35 = *(u16 *)(D_801BBBF0 + 0x104);
-    *(u16 *)(D_801BBBF0 + 0x104) = *(u16 *)(D_801BBBF0 + 0x104) + 1;
-    func_8013B570(arg0, 0x29, 0, 0, padWalkerSetup);
+    arg0->unk35 = *(u16 *)(gGameWork + 0x104);
+    *(u16 *)(gGameWork + 0x104) = *(u16 *)(gGameWork + 0x104) + 1;
+    modelCreate(arg0, 0x29, 0, 0, padWalkerSetup);
 }
 
 /* Original EUC-JP diagnostic strings and alignment bytes. */
@@ -209,7 +209,7 @@ void padWalkerPlace(s32 a0, s32 a1) {
     struct padWalkerPlace_StructA *a;
 
     D_801E4A90 = 0;
-    a = (struct padWalkerPlace_StructA *) D_801BBBF0;
+    a = (struct padWalkerPlace_StructA *) gGameWork;
     a->unkE0->unk2C->unk4 = a->unk198;
     a->unkE0->unk2C->unk8 = a->unk19C;
     a->unkE0->unk2C->unkC = a->unk1A0;
@@ -251,14 +251,14 @@ struct padWalkerMove_StructH {
     s16 unk1CC;
     u16 unk1CE;
 };
-extern s16 func_8001EF38(f32, f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern struct debugObjMoveByPad_G D_800892B0;
-extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colPointTestMoving(f32, f32, f32);
 
-#define G ((struct padWalkerMove_StructG *)D_801BBBF0)
+#define G ((struct padWalkerMove_StructG *)gGameWork)
 #define H ((struct padWalkerMove_StructH *)&D_800892B0)
 
 void padWalkerMove(s32 arg0, s32 arg1) {
@@ -276,7 +276,7 @@ void padWalkerMove(s32 arg0, s32 arg1) {
     fv1 = G->unkE0->unk2C->unkC;
     sp3C = G->unkE0->unk2C->unk4;
     G->unkE0->unk2C->unk8 = fa1 - 2.0f;
-    if (func_8010843C(sp3C, fa1, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
+    if (colLineTest(sp3C, fa1, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
         G->unkE0->unk2C->unk4 = G->unk374;
         G->unkE0->unk2C->unk8 = G->unk378;
         G->unkE0->unk2C->unkC = G->unk37C;
@@ -287,14 +287,14 @@ void padWalkerMove(s32 arg0, s32 arg1) {
     G->unk230 = 0;
     if (H->unk1CE & 0xF00) {
         G->unk230 = 1;
-        arg0 = (s16)(func_8001EF38((f32)H->unk1CC, (f32)-H->unk1CA) - 0x800);
+        arg0 = (s16)(mathAtan2Tbl13((f32)H->unk1CC, (f32)-H->unk1CA) - 0x800);
         arg1 = G->unk232;
         arg1 = (arg0 + arg1) & 0x1FFF;
         G->unkE0->unk2C->unk12 = (u16)(0x800 - arg1) & 0x1FFF;
-        G->unkE0->unk2C->unk4 += func_8001EB64(arg1) * (f32)2.0;
-        G->unkE0->unk2C->unkC += func_8001EAD0(arg1) * (f32)2.0;
+        G->unkE0->unk2C->unk4 += mathCosTbl13(arg1) * (f32)2.0;
+        G->unkE0->unk2C->unkC += mathSinTbl13(arg1) * (f32)2.0;
     }
-    if (func_8010843C(sp3C, sp38, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
+    if (colLineTest(sp3C, sp38, fv1, G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
         G->unkE0->unk2C->unk4 = G->unk374;
         G->unkE0->unk2C->unk8 = G->unk378;
         G->unkE0->unk2C->unkC = G->unk37C;
@@ -314,7 +314,7 @@ static const u8 hh_strings_801E3B00[] = {
     0x58, 0x20, 0x20, 0x70, 0x6F, 0x73, 0x69, 0x20, 0x25, 0x64, 0x00, 0x00,
     0x5A, 0x20, 0x20, 0x70, 0x6F, 0x73, 0x69, 0x20, 0x25, 0x64, 0x00, 0x00,
 };
-extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 struct debugObjMoveByPad_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };
 extern u8 D_801E3B00[];
 extern u8 D_801E3B0C[];
@@ -356,23 +356,23 @@ void debugObjMoveByPad(void) {
         P->unk12 -= 1;
     }
     if (BTN & 1) {
-        P->unk4 += func_8001EAD0(P->unk12);
-        P->unkC -= func_8001EB64(P->unk12);
+        P->unk4 += mathSinTbl13(P->unk12);
+        P->unkC -= mathCosTbl13(P->unk12);
     }
     if (BTN & 2) {
-        P->unk4 -= func_8001EAD0(P->unk12);
-        P->unkC += func_8001EB64(P->unk12);
+        P->unk4 -= mathSinTbl13(P->unk12);
+        P->unkC += mathCosTbl13(P->unk12);
     }
     if (BTN & 8) {
-        P->unk4 += func_8001EAD0(P->unk12);
-        P->unkC += func_8001EB64(P->unk12);
+        P->unk4 += mathSinTbl13(P->unk12);
+        P->unkC += mathCosTbl13(P->unk12);
     }
     if (BTN & 4) {
-        P->unk4 -= func_8001EAD0(P->unk12);
-        P->unkC -= func_8001EB64(P->unk12);
+        P->unk4 -= mathSinTbl13(P->unk12);
+        P->unkC -= mathCosTbl13(P->unk12);
     }
-    func_8001B204(0x14, 0x64, 0x64, D_801E3B00, P->unk12);
-    func_8001B204(0x15, 0x64, 0x6C, D_801E3B0C, (s32)P->unk4);
-    func_8001B204(0x16, 0x64, 0x74, D_801E3B18, (s32)P->unkC);
+    msgPrintf(0x14, 0x64, 0x64, D_801E3B00, P->unk12);
+    msgPrintf(0x15, 0x64, 0x6C, D_801E3B0C, (s32)P->unk4);
+    msgPrintf(0x16, 0x64, 0x74, D_801E3B18, (s32)P->unkC);
 }
 

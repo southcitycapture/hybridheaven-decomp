@@ -15,7 +15,7 @@ struct obj117Rise_Struct {
     u16 unk90;
 };
 
-extern void func_80020744(s16 arg0);
+extern void sndPlay2(s16 arg0);
 extern void obj117Lower();
 
 void obj117Rise(struct obj117Rise_Struct *arg0, s32 arg1) {
@@ -30,6 +30,6 @@ void obj117Rise(struct obj117Rise_Struct *arg0, s32 arg1) {
         return;
     }
     arg0->unk90 = 0x30;
-    func_80020744(0x6CE);
+    sndPlay2(0x6CE);
     gobjSetMidProc(arg0, &obj117Lower);
 }

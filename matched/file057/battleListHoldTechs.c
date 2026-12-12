@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 gTechTable[];
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 s32 battleOpponentYawNearLine(s32 arg0);
@@ -60,12 +60,12 @@ void battleListHoldTechs(void *a0) {
 
     count = 0;
     self = (u8 *)arg0 - 0x44C;
-    if (self == D_801BBBF0) {
-        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)D_801BBBF0)->unkEC;
+    if (self == gGameWork) {
+        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)gGameWork)->unkEC;
     } else {
-        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)D_801BBBF0)->unkDC;
+        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)gGameWork)->unkDC;
     }
-    out = (battleListDownAttackTechs_StructOutput *)((self == D_801BBBF0) ? &D_801BC3D8 : &D_801BC03C);
+    out = (battleListDownAttackTechs_StructOutput *)((self == gGameWork) ? &D_801BC3D8 : &D_801BC03C);
     if (((battleListHoldTechs_StructBf *)out)->mode == 1) {
         if (battleOpponentYawNearLine((s32)arg0) != 0) {
             type = 9;
@@ -95,7 +95,7 @@ void battleListHoldTechs(void *a0) {
         D_8038CEC0 = count;
         for (i = 0, n = count, out = D_8038CEC4; i < n; i++) {
             out->entry = entries.items[i];
-            if (arg0->value >= entries.items[i]->value && *(f32 *)(D_801BBBF0 + 0xB94) < 20.0f && *(u16 *)(ra + 0x36) != 0xF4 && *(u16 *)(ra + 0x36) != 0xF5 && *(u16 *)(ra + 0x36) != 0xF6) {
+            if (arg0->value >= entries.items[i]->value && *(f32 *)(gGameWork + 0xB94) < 20.0f && *(u16 *)(ra + 0x36) != 0xF4 && *(u16 *)(ra + 0x36) != 0xF5 && *(u16 *)(ra + 0x36) != 0xF6) {
                 out->enabled = 1;
             } else {
                 out->enabled = 0;

@@ -1,7 +1,7 @@
 #include "context.h"
-extern a10ScriptFadeInClear_Struct D_801BBBF0;
+extern a10ScriptFadeInClear_Struct gGameWork;
 extern void gobjSetMidProc();
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 
 typedef struct obj132Init_Struct {
     u8 pad0[0x40];
@@ -10,8 +10,8 @@ typedef struct obj132Init_Struct {
     s32 unk10A0;
 } obj132Init_Struct;
 
-extern void func_8001F74C();
-extern void func_80203830(s32, void *);
+extern void gobjSetPausable();
+extern void kugutuScriptInit(s32, void *);
 extern void obj132Main();
 extern u8 D_8024E67C[];
 
@@ -19,12 +19,12 @@ void obj132Init(s32 arg0, s32 arg1)
 {
   obj132Init_Struct *p;
   s32 temp;
-  func_80133A24(0x1F3);
-  if (func_80133A24(0x1F3 & 0xFFFFFFFFu) != 0)
+  evtFlagTest(0x1F3);
+  if (evtFlagTest(0x1F3 & 0xFFFFFFFFu) != 0)
   {
-    func_8001F74C(arg0);
-    func_80203830(arg0, D_8024E67C);
-    p = (obj132Init_Struct *) (&D_801BBBF0);
+    gobjSetPausable(arg0);
+    kugutuScriptInit(arg0, D_8024E67C);
+    p = (obj132Init_Struct *) (&gGameWork);
     temp = p->unk40 & 0xFFFFFFFFFFFFFFFF;
     p->unk10A0 = temp;
     gobjSetMidProc((void *) arg0, obj132Main);

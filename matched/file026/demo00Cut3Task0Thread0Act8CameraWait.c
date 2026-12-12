@@ -26,7 +26,7 @@ extern f32 D_801FCE7C;
 extern f32 D_801FCE80;
 
 s32 demo00Cut3Task0Thread0Act8CameraWait(s32 arg0, s32 arg1) {
-    u32 base = (u32)&D_801BBBF0;
+    u32 base = (u32)&gGameWork;
     struct demo00Cut3Task0Thread0Act8CameraWait_Struct1 *p;
 
     if (demoTimeElapsed(0x01BC07DF) != 0) {

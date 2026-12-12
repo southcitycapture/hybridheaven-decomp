@@ -37,9 +37,9 @@ struct cpuCloneFemaleAttackThink_StructGlobal {
     u8 unk1031;
 };
 
-extern s32 func_8022AB58();
-extern struct cpuCloneFemaleAttackThink_StructGlobal D_801BBBF0;
-extern u8 func_8022B3E0[];
+extern s32 battleCpuLimbBreakChanged();
+extern struct cpuCloneFemaleAttackThink_StructGlobal gGameWork;
+extern u8 battleCpuThinkCommitAtMain[];
 extern u8 D_8038DA4C[];
 
 void cpuCloneFemaleAttackThink(struct cpuCloneFemaleAttackThink_StructObj *arg0, void *arg1) {
@@ -49,12 +49,12 @@ void cpuCloneFemaleAttackThink(struct cpuCloneFemaleAttackThink_StructObj *arg0,
     s16 temp_v0_2;
     u32 temp_v0_3;
 
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         var_a1 = (struct cpuCloneFemaleAttackThink_StructA *) &D_801BC03C;
     } else {
         var_a1 = (struct cpuCloneFemaleAttackThink_StructA *) &D_801BC3D8;
     }
-    if (D_801BBBF0.unkDC == arg0->unkC) {
+    if (gGameWork.unkDC == arg0->unkC) {
         var_a2 = (struct cpuCloneFemaleAttackThink_StructB *) &D_801BC3D8;
     } else {
         var_a2 = (struct cpuCloneFemaleAttackThink_StructB *) &D_801BC03C;
@@ -64,21 +64,21 @@ void cpuCloneFemaleAttackThink(struct cpuCloneFemaleAttackThink_StructObj *arg0,
         arg0->unkA8 = 0;
         return;
     }
-    if ((var_a1->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((var_a1->unk30 & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038DA4C;
-        gobjSetMidProc(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
         cpuCloneFemaleChooseAttack(arg0, var_a1, var_a2);
         return;
     }
-    if (D_801BBBF0.unkB90 > 35.0f) {
+    if (gGameWork.unkB90 > 35.0f) {
         temp_v0 = arg0->unk9A;
         if (temp_v0 == 0) {
             arg0->unk9A = (s16) (temp_v0 | 0x100);
@@ -86,7 +86,7 @@ void cpuCloneFemaleAttackThink(struct cpuCloneFemaleAttackThink_StructObj *arg0,
             return;
         }
     }
-    if (D_801BBBF0.unkB90 <= 30.0f) {
+    if (gGameWork.unkB90 <= 30.0f) {
         temp_v0_2 = arg0->unk9A;
         if (temp_v0_2 & 0x100) {
             arg0->unk9A = (s16) (temp_v0_2 ^ 0x100);

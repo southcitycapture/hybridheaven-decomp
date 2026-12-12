@@ -4,11 +4,11 @@ typedef struct { s32 a, b, c; } demo02Actor30Main_Struct3;
 typedef struct { u8 pad[0x76]; u8 unk76; } demo02Actor30Main_StructB;
 typedef struct { u8 pad[0x5C]; demo02Actor30Main_StructB *p; } demo02Actor30Main_StructA;
 extern s32 demoActorsWaiting();
-extern s32 func_80010550(s32, void *);
-extern s32 func_80011140(s32, void *, Vec3f, u32);
-extern void func_8013A28C(void *, demo02Actor30Main_Struct3);
+extern s32 motionPlay(s32, void *);
+extern s32 motionBlendToAll(s32, void *, Vec3f, u32);
+extern void humanoidSetBodyMotion(void *, demo02Actor30Main_Struct3);
 extern void demo02Actor30FaceAnimStep(void *);
-extern u8 D_8008DA88[];
+extern u8 gProcDobjs[];
 extern u8 D_801BC025[];
 extern u8 D_801D47B8[];
 extern void gobjSetMidProc(void *, void (*)(void));
@@ -24,18 +24,18 @@ void demo02Actor30Main(demo02Actor30Main_StructA *arg0, s32 arg1) {
     }
     if (D_801DB5A8 != 0) {
         gobjCollectDobjs(arg0);
-        func_8013A28C(D_8008DA88, *(demo02Actor30Main_Struct3 *)D_801DB5A8);
+        humanoidSetBodyMotion(gProcDobjs, *(demo02Actor30Main_Struct3 *)D_801DB5A8);
         f = arg0->p;
         ((demo02Actor30Main_StructB *)f)->unk76 = 1;
         D_801DB5A8 = 0;
     }
     f = (void *)D_801DB5AC;
     if (f != 0) {
-        if (func_80011140(arg1, arg0->p, *(Vec3f *)f, (u32)((Vec3f *)f)->z) != 0) {
+        if (motionBlendToAll(arg1, arg0->p, *(Vec3f *)f, (u32)((Vec3f *)f)->z) != 0) {
             D_801DB5AC = 0;
         }
     } else {
-        if (func_80010550(arg1, arg0->p) != 0) {
+        if (motionPlay(arg1, arg0->p) != 0) {
             D_801DB5B4 = 1;
         } else {
             D_801DB5B4 = 0;

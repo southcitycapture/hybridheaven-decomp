@@ -247,7 +247,7 @@ class Built(unittest.TestCase):
 
     def test_play_expand(self):
         import shift_play
-        S = {"D_801BBBF0": 0x801BBBF0, "D_X": 0x80001000}
+        S = {"gGameWork": 0x801BBBF0, "D_X": 0x80001000}
         t = shift_play.expand("# c\nnondet 20,30\nevery 10 30 10 A for 6\nwarp 50 0x104\npeek 5 @D_X+0x10 2\nend 60\n", S)
         L = t.split("\n")
         self.assertEqual(L[:2], ["10 A for 6", "20 A for 6"])

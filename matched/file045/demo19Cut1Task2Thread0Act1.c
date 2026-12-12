@@ -5,7 +5,7 @@ extern s32 D_8038D850;
 extern struct demo19Cut0Task2Thread0Act1_Node *D_8038D854;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 
 struct demo19Cut1Task2Thread0Act1_Data {
     u8 pad0[0x4];
@@ -37,7 +37,7 @@ s32 demo19Cut1Task2Thread0Act1(s32 arg0, s32 arg1) {
 
     dobjCreate(D_8038D850, D_8038D840);
     gobjCollectDobjs(D_8038D850);
-    func_8012C89C(D_8038D850, 0, 0x463, 0);
+    objSetDobjKindModel(D_8038D850, 0, 0x463, 0);
     v = &D_8038D854;
     (*v)->unk0->unk2C->unk4 = 0.0f;
     (*v)->unk0->unk2C->unk8 = 0.0f;

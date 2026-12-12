@@ -31,7 +31,7 @@ extern f32 D_801BBB14;
 extern f32 D_801BBB18;
 extern f32 D_801BBB1C;
 extern f32 D_801BBB20;
-extern cam_battle_init1_Struct D_801BBBF0;
+extern cam_battle_init1_Struct gGameWork;
 extern u8 cam_battle_main[];
 extern void cam_battle_init2(s32 arg0, s32 arg1);
 
@@ -39,14 +39,14 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
     s16 sp56;
 
     dobjCreate(arg0, D_801639DC);
-    D_801BBBF0.unkE8 = (D_801BBBF0.unkE4 = D_801BBBF0.unk54 = arg0)->unk24;
-    if (D_801BBBF0.unkE0 != NULL && D_801BBBF0.unkF0 != 0 && D_801BBBF0.unkF5 != 0) {
-        D_801BBB0C = D_801BBBF0.unkE0->unk2C[1];
-        D_801BBB10 = D_801BBBF0.unkE0->unk2C[2];
-        D_801BBB14 = D_801BBBF0.unkE0->unk2C[3];
-        D_801BBB18 = (*D_801BBBF0.unk448)->unk24->unk2C[1];
-        D_801BBB1C = (*D_801BBBF0.unk448)->unk24->unk2C[2];
-        D_801BBB20 = (*D_801BBBF0.unk448)->unk24->unk2C[3];
+    gGameWork.unkE8 = (gGameWork.unkE4 = gGameWork.unk54 = arg0)->unk24;
+    if (gGameWork.unkE0 != NULL && gGameWork.unkF0 != 0 && gGameWork.unkF5 != 0) {
+        D_801BBB0C = gGameWork.unkE0->unk2C[1];
+        D_801BBB10 = gGameWork.unkE0->unk2C[2];
+        D_801BBB14 = gGameWork.unkE0->unk2C[3];
+        D_801BBB18 = (*gGameWork.unk448)->unk24->unk2C[1];
+        D_801BBB1C = (*gGameWork.unk448)->unk24->unk2C[2];
+        D_801BBB20 = (*gGameWork.unk448)->unk24->unk2C[3];
     } else {
         camBattleGetPlayerStart(&D_801BBB0C, &D_801BBB10, &D_801BBB14, &sp56);
         camBattleGetEnemyStart(&D_801BBB18, &D_801BBB1C, &D_801BBB20, &sp56);
@@ -57,19 +57,19 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
     if (D_801636F4 != 0) {
         camBattleActionSwitchStub();
     }
-    if (D_801BBBF0.unk1031 == 0) {
-        camBattleFrameFighters(D_801BBB0C, D_801BBB10, *(s32 *)&D_801BBB14, *(s32 *)&D_801BBB18, D_801BBB1C, D_801BBB20, D_801BBBF0.unkE8->unk2C + 12, D_801BBBF0.unkE8->unk2C + 13, D_801BBBF0.unkE8->unk2C + 14, D_801BBBF0.unkE8->unk2C + 15, D_801BBBF0.unkE8->unk2C + 16, D_801BBBF0.unkE8->unk2C + 17, D_801BBAF0);
+    if (gGameWork.unk1031 == 0) {
+        camBattleFrameFighters(D_801BBB0C, D_801BBB10, *(s32 *)&D_801BBB14, *(s32 *)&D_801BBB18, D_801BBB1C, D_801BBB20, gGameWork.unkE8->unk2C + 12, gGameWork.unkE8->unk2C + 13, gGameWork.unkE8->unk2C + 14, gGameWork.unkE8->unk2C + 15, gGameWork.unkE8->unk2C + 16, gGameWork.unkE8->unk2C + 17, D_801BBAF0);
     } else {
         camera_set_position(0);
     }
-    D_80163980 = D_801BBBF0.unkE8->unk2C[15];
-    D_80163984 = D_801BBBF0.unkE8->unk2C[16];
-    D_80163988 = D_801BBBF0.unkE8->unk2C[17];
+    D_80163980 = gGameWork.unkE8->unk2C[15];
+    D_80163984 = gGameWork.unkE8->unk2C[16];
+    D_80163988 = gGameWork.unkE8->unk2C[17];
     camChangeFinishInstant();
-    D_801BBBF0.unk299 = 0;
-    D_801BBBF0.unkE8->unk2C[9] = D_801BBBF0.unk29C;
-    D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
-    if (D_801BBBF0.unk1031 == 0) {
+    gGameWork.unk299 = 0;
+    gGameWork.unkE8->unk2C[9] = gGameWork.unk29C;
+    gGameWork.unkE8->unk2C[10] = gGameWork.unk2A0;
+    if (gGameWork.unk1031 == 0) {
         gobjSetMidProc(arg0, cam_battle_main);
         return;
     }

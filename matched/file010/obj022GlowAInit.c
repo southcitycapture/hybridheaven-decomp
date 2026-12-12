@@ -16,11 +16,11 @@ struct obj022GlowAInit_Obj {
     u8 pad0[0x72]; u16 unk72; u8 pad74[0x92 - 0x74]; s16 unk92;
 };
 
-extern s32 func_80126B14(void *, void *, u16, s32);
-extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
+extern s32 objStructStartSelfSet(void *, void *, u16, s32);
+extern void objTexAnimStart(void *, s32, s32, f32, s32, s32);
 extern void dobjResetPulsePhases(s32);
 extern u8 D_80216F30[];
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void dobjSetPaletteColors(s32, s32, s32);
 struct obj022GlowAIdle_Struct;
 void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1);
@@ -28,14 +28,14 @@ void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1);
 void obj022GlowAInit(struct obj022GlowAInit_Obj *arg0, struct obj022GlowAInit_Outer **arg1) {
     struct obj120Init_Local sp28;
 
-    sp28 = D_80164F40;
-    if (func_80126B14(arg0, func_80126EAC,arg0->unk72, 0x227) != 0) {
-        func_8001F74C(arg0);
+    sp28 = gSdataModelDobjDesc;
+    if (objStructStartSelfSet(arg0, objCommonDestruct,arg0->unk72, 0x227) != 0) {
+        gobjSetPausable(arg0);
         sp28.unk4 =0x80000600;
         dobjCreate(arg0, &sp28);
         gobjCollectDobjs(arg0);
-        func_8012C89C((s32)arg0, 0, 0x227, 2);
-        func_8012D8C8(arg0, 0x227, 1, 0.1f, 1, 0);
+        objSetDobjKindModel((s32)arg0, 0, 0x227, 2);
+        objTexAnimStart(arg0, 0x227, 1, 0.1f, 1, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
         (*arg1)->unk30->unk4 = ((struct obj022GlowAInit_G *)D_802170B0)->unk24->unk30->unk4;

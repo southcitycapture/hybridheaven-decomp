@@ -15,7 +15,7 @@ struct modelDefaultNextProc_Obj {
     u8 pad58[4];
     struct modelDefaultNextProc_Struct *unk5C;
 };
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 modelDebugMain[];
 extern u8 battleFighterInit[];
 extern void gobjSetMidProc(void *, void *);
@@ -23,10 +23,10 @@ void modelDefaultNextProc(struct modelDefaultNextProc_Obj *arg0, s32 arg1) {
     struct modelDefaultNextProc_Struct *s = arg0->unk5C;
     s->unk9D = 2;
     if ((s->unk18 & 0x3000) == 0x1000) {
-        if (*(void **)(D_801BBBF0 + 0xDC) == (void *)arg0) {
+        if (*(void **)(gGameWork + 0xDC) == (void *)arg0) {
             arg0->unk3F = 0;
             arg0->unk4F = 1;
-            arg0->unk54 = *(s32 *)(D_801BBBF0 + 0xEFC) = 0xE7F;
+            arg0->unk54 = *(s32 *)(gGameWork + 0xEFC) = 0xE7F;
         }
         gobjSetMidProc(arg0, battleFighterInit);
         return;

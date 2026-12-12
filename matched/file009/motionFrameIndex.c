@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u16 func_80011590();
+extern u16 motionScaleFrames();
 
 typedef struct motionFrameIndex_Struct0 {
     s32 unk0;
@@ -28,13 +28,13 @@ s32 motionFrameIndex(s32 a0, void *a1) {
     if (E->unk0 != 0) {
         do {
             if (key == E->unk0) {
-                if (id == func_80011590((u16)(u32)(E->unk4 * scale))) {
+                if (id == motionScaleFrames((u16)(u32)(E->unk4 * scale))) {
                     return 1;
                 }
-                if (id == func_80011590((u16)(u32)(E->unk5 * scale))) {
+                if (id == motionScaleFrames((u16)(u32)(E->unk5 * scale))) {
                     return 2;
                 }
-                if (id == func_80011590((u16)(u32)(E->unk6 * scale))) {
+                if (id == motionScaleFrames((u16)(u32)(E->unk6 * scale))) {
                     return 3;
                 }
                 return 0;

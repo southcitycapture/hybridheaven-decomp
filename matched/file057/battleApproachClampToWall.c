@@ -19,10 +19,10 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 extern f32 func_8002FC20(f32);
-s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_802237B0(void *, s32);
+s32 colLineTest(f32, f32, f32, f32, f32, f32);
+extern void battleFighterSetCamFollow(void *, s32);
 
 typedef struct battleApproachClampToWall_StructB { u8 pad[0x68]; f32 unk68; } battleApproachClampToWall_StructB;
 typedef struct battleApproachClampToWall_StructA { u8 pad0[0x24]; struct battleApproachClampToWall_StructQ *unk24; u8 pad1[0x5C - 0x28]; battleApproachClampToWall_StructB *unk5C; } battleApproachClampToWall_StructA;
@@ -42,10 +42,10 @@ Vec3f battleApproachClampToWall(s32 arg1, f32 arg2, f32 arg3) {
     f32 sp54;
     u8 sp53;
 
-    if ((struct battleGroundTechApproachSide_Obj1 *)arg1 != D_801BBBF0.unkDC) {
-        sp84 = D_801BBBF0.unkDC;
+    if ((struct battleGroundTechApproachSide_Obj1 *)arg1 != gGameWork.unkDC) {
+        sp84 = gGameWork.unkDC;
     } else {
-        sp84 = D_801BBBF0.unkEC;
+        sp84 = gGameWork.unkEC;
     }
     s0 = ((battleApproachClampToWall_StructA *)sp84)->unk24->unk2C;
     sp7C = ((battleApproachClampToWall_StructA *)arg1)->unk5C;
@@ -66,22 +66,22 @@ Vec3f battleApproachClampToWall(s32 arg1, f32 arg2, f32 arg3) {
 #define qx (sp48 * sp54)
         sp54 = (f32)((f64)sp7C->unk68 * 4.0);
         sp48 = arg2 / len;
-        func_802237B0((void *)arg1, 1);
+        battleFighterSetCamFollow((void *)arg1, 1);
         sp44 = arg3 / len;
 #define px (sp6C + arg2)
-        if (func_8010843C(sp6C, fs0, sp64, px + qx, fs0, pz + qz)) {
+        if (colLineTest(sp6C, fs0, sp64, px + qx, fs0, pz + qz)) {
             s0->x = (f32)((f64)s0->x - (f64)sp48 * 0.5);
             s0->z = (f32)((f64)s0->z - (f64)sp44 * 0.5);
-        } else if (func_8010843C(sp6C, fs0, sp64, px + qz, fs0, pz - qx)) {
+        } else if (colLineTest(sp6C, fs0, sp64, px + qz, fs0, pz - qx)) {
             s0->x = (f32)((f64)s0->x - (f64)sp44 * 0.5);
             s0->z = (f32)((f64)s0->z + (f64)sp48 * 0.5);
-        } else if (func_8010843C(sp6C, fs0, sp64, px - qz, fs0, pz + qx)) {
+        } else if (colLineTest(sp6C, fs0, sp64, px - qz, fs0, pz + qx)) {
             s0->x = (f32)((f64)s0->x + (f64)sp44 * 0.5);
             s0->z = (f32)((f64)s0->z - (f64)sp48 * 0.5);
         } else {
             sp53 = 0;
         }
-        func_802237B0(sp84, sp53);
+        battleFighterSetCamFollow(sp84, sp53);
         sp70.x = s0->x + arg2;
         sp70.z = s0->z + arg3;
         sp70.y = s0->y;

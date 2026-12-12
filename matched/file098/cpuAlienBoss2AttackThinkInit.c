@@ -11,7 +11,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 extern void cpuAlienBoss2AttackThink();
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern s32 cpuAlienBoss2ChooseAttack(cpuAlienBoss2ChooseAttack_StructA *arg0, cpuAlienBoss2ChooseAttack_StructB *arg1, cpuAlienBoss2ChooseAttack_StructC *arg2);
 extern void gobjSetMidProc(void *a, void *b);
 
@@ -29,7 +29,7 @@ void cpuAlienBoss2AttackThinkInit(cpuAlienBoss2AttackThinkInit_Struct *arg0, voi
     } else {
         var_a2 = &D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     arg0->unkA0 = 99;
     cpuAlienBoss2ChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuAlienBoss2AttackThink);

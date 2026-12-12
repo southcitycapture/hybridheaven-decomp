@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 obj058Actor30CamLine3C4[];
 extern const u8 D_80258490[];
 extern u8 D_80252244[];
@@ -28,17 +28,17 @@ void obj058Actor30Message4(obj058Actor30Message4_Struct *arg0, s32 arg1) {
     obj058Actor30Message4_StructG *g;
     s32 t = arg0->unk5C;
 
-    if (func_80010550(arg1, t, arg1) != 0) {
-        if (func_800178E8() != 0) {
-            g = (obj058Actor30Message4_StructG *)&D_801BBBF0;
+    if (motionPlay(arg1, t, arg1) != 0) {
+        if (msgIsDone() != 0) {
+            g = (obj058Actor30Message4_StructG *)&gGameWork;
             g->unk1E8 = (-56.0999985f);
             g->unk1EC = 16.6000004f;
             g->unk1F0 = 301.299988f;
             g->unk1F4 = -61.5f;
             g->unk1F8 = 16.5f;
             g->unk1FC = 312.700012f;
-            func_8011AAF4(D_80258490, 0x3AD, arg0, 0, 1, 0.0f, g->unk1E8, g->unk1EC, g->unk1F0, 0.0f, g->unk1F4, g->unk1F8, g->unk1FC, 0.0f, 35.0f, -1, -1);
-            func_800179B0(D_80252244);
+            camera_changeEX(D_80258490, 0x3AD, arg0, 0, 1, 0.0f, g->unk1E8, g->unk1EC, g->unk1F0, 0.0f, g->unk1F4, g->unk1F8, g->unk1FC, 0.0f, 35.0f, -1, -1);
+            msgStart(D_80252244);
             gobjSetMidProc(arg0, obj058Actor30CamLine3C4);
         }
     }

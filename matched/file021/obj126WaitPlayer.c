@@ -1,8 +1,8 @@
 #include "context.h"
 struct obj126StartScript_Struct;
-extern struct obj126StartScript_Struct D_801BBBF0;
+extern struct obj126StartScript_Struct gGameWork;
 extern void gobjSetMidProc(void *, void *);
-extern s32 func_80133A24(s32);
+extern s32 evtFlagTest(s32);
 struct obj126WaitPlayer_Pos { u8 pad0[4]; f32 x; f32 y; f32 z; };
 struct obj126WaitPlayer_A { u8 pad0[0x63]; u8 f63; };
 struct obj126WaitPlayer_B { u8 pad0[0x2C]; struct obj126WaitPlayer_Pos *pos; };
@@ -30,21 +30,21 @@ struct obj126WaitPlayer_G {
 extern f32 D_80256F7C;
 extern f32 D_80256F80;
 extern f32 D_80256F84;
-extern s32 func_801268F4(s32);
+extern s32 camRequestOperation1(s32);
 void obj126StartScript(s32 arg0, s32 arg1);
 
-#define G ((struct obj126WaitPlayer_G *)&D_801BBBF0)
+#define G ((struct obj126WaitPlayer_G *)&gGameWork)
 
 void obj126WaitPlayer(void *arg0, s32 arg1) {
     struct obj126WaitPlayer_Pos *p;
     f32 dx, dy, dz;
-    if (G->a->f63 != 0 && func_80133A24(0x1A1) == 0) {
+    if (G->a->f63 != 0 && evtFlagTest(0x1A1) == 0) {
         p = G->b->pos;
         dx = 430.0f - p->x;
         dy = -500.0f - p->y;
         dz = 128.0f - p->z;
         if (!(9604.0f < dx * dx + dy * dy + dz * dz)) {
-            func_801268F4(0);
+            camRequestOperation1(0);
             G->f192 = 5;
             G->f198 = 399.0f;
             G->f1A0 = 177.0f;

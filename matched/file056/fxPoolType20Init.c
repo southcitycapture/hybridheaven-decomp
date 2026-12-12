@@ -1,8 +1,8 @@
 #include "common.h"
-extern u8 D_80164F40[];
+extern u8 gSdataModelDobjDesc[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
+extern void objSetDobjKindModel(void *, s32, s32, s32);
 struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
 struct fxPoolType6Init_StructIn {
     u8 pad0[0x4];
@@ -37,11 +37,11 @@ struct fxPoolType20Init_Struct { u8 pad0_[0x3C]; s16 unk3C; u8 pad3E[0x56]; f32 
 
 void fxPoolType20Init(struct fxPoolType20Init_Struct *arg0, struct fxPoolType6Init_StructOut **arg1) {
     struct { struct fxPoolType6Init_Struct16 a; } sp;
-    sp.a = *(struct fxPoolType6Init_Struct16 *)D_80164F40;
+    sp.a = *(struct fxPoolType6Init_Struct16 *)gSdataModelDobjDesc;
     sp.a.b =0x80000300;
     dobjCreate(arg0, &sp.a);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 3);
+    objSetDobjKindModel(arg0, 0, 3, 3);
     
     (*arg1)->unk30->unk24 = 0x300;
     (*arg1)->unk30->unk30 = (u32)D_80388E98 | 0x40000000;

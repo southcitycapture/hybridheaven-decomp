@@ -14,7 +14,7 @@ struct demo00Cut2Task0Thread0Act7CameraWait_Struct1 {
 };
 extern f32 D_801FC218, D_801FC21C, D_801FC280, D_801FC284;
 extern f64 D_801FC220, D_801FC228, D_801FC230, D_801FC238, D_801FC240, D_801FC248, D_801FC250, D_801FC258, D_801FC260, D_801FC268, D_801FC270, D_801FC278;
-#define GG ((struct demo00Cut2Task0Thread0Act7CameraWait_Struct1 *)&D_801BBBF0)
+#define GG ((struct demo00Cut2Task0Thread0Act7CameraWait_Struct1 *)&gGameWork)
 
 extern const f32 D_801FC218__load_demo00Cut2Task0Thread0Act7CameraWait;
 extern const f32 D_801FC21C__load_demo00Cut2Task0Thread0Act7CameraWait;

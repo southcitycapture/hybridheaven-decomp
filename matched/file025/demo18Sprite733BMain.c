@@ -11,9 +11,9 @@ typedef struct demo18Sprite733AInit_StructE {
 } demo18Sprite733AInit_StructE;
 extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
 extern void gobjDestroy(s32 arg0);
-extern s32 func_8001EF38(f32, f32);
+extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
-extern void func_8012CF8C(void *, s32 *, s32, s32);
+extern void kindGetSegAddr(void *, s32 *, s32, s32);
 typedef struct demo15Sprite733Create_Struct {
     u8 pad[0x90];
     f32 unk90;
@@ -71,14 +71,14 @@ void demo18Sprite733BMain(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     demo18Sprite733AInit_StructD *cam;
 
     count = arg0->unkB0++ % 20U;
-    func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DA960[count]);
+    kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, D_801DA960[count]);
     cam = D_801BBCD8->unk2C;
     dx = cam->unk3C - cam->unk30;
     dz = cam->unk44 - cam->unk38;
-    (*arg1)->unk30->unk12 = (s16)(func_8001EF38(dx, dz) + 0x1000) & 0x1FFF;
+    (*arg1)->unk30->unk12 = (s16)(mathAtan2Tbl13(dx, dz) + 0x1000) & 0x1FFF;
     length = func_8002FC20(dx * dx + dz * dz);
     dy = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34;
-    (*arg1)->unk30->unk10 = func_8001EF38(dy, length) & 0x1FFF;
+    (*arg1)->unk30->unk10 = mathAtan2Tbl13(dy, length) & 0x1FFF;
     if ((s32)arg0->unkB2 < (s32)arg0->unkB0) {
         gobjDestroy((s32)arg0);
     }

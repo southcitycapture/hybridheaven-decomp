@@ -4,15 +4,15 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 typedef struct battleGrappleBreakRecover_Copy { s32 unk0; s32 unk4; s32 unk8; } battleGrappleBreakRecover_Copy;
-extern s32 func_80011140(s32, s32, battleGrappleBreakRecover_Copy, s32);
-extern s32 func_80224AC4();
-extern s32 func_80224F5C(s32, s32);
+extern s32 motionBlendToAll(s32, s32, battleGrappleBreakRecover_Copy, s32);
+extern s32 battleFighterRotateToOpponent();
+extern s32 battleFighterFaceOpponentStep(s32, s32);
 typedef struct battleStrikeMotion1DTurn_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } battleStrikeMotion1DTurn_Struct;
-extern void *func_802256E4(s32, s32, s32);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 void *battleStrikeEntryByTech(u8 arg0);
 extern void *battleGetStrikeEntry(void *arg0);
 typedef struct battleStrikeHitQuadrant_Struct {
@@ -93,7 +93,7 @@ extern void battleStrikeSetHitNodes(s32, void *, u8);
 extern void battleStrikeMain();
 extern void battleComboStrikeMain();
 
-extern void *func_802256E4(s32, s32, s32);
+extern void *battleFighterMotionRequestIdx(s32, s32, s32);
 void battleStrikePrepare(battleStrikePrepare_Arg *arg0, s32 arg1) {
     battleStrikePrepare_Sub *sub;
     battleStrikePrepare_State *s;
@@ -114,8 +114,8 @@ void battleStrikePrepare(battleStrikePrepare_Arg *arg0, s32 arg1) {
         s = (battleStrikePrepare_State *)D_801BC3D8;
     }
     if (s->f == 0) {
-        func_802256E4((battleStrikeMotion1DTurn_Struct *)&pos, (s32)arg0, 0);
-        ret = func_80011140(arg1, (s32)sub, pos, 0xA);
+        battleFighterMotionRequestIdx((battleStrikeMotion1DTurn_Struct *)&pos, (s32)arg0, 0);
+        ret = motionBlendToAll(arg1, (s32)sub, pos, 0xA);
         ok = ret;
         if (ret != 0) {
             if (s->f == 0) {
@@ -123,7 +123,7 @@ void battleStrikePrepare(battleStrikePrepare_Arg *arg0, s32 arg1) {
             }
         } else if (arg0->unk36 == 0x11D) {
         } else {
-            func_80224AC4(arg0, 0);
+            battleFighterRotateToOpponent(arg0, 0);
         }
     } else {
         ok = 1;
@@ -132,7 +132,7 @@ void battleStrikePrepare(battleStrikePrepare_Arg *arg0, s32 arg1) {
         if (arg0->unk36 == 0x11D) {
             res = 0;
         } else {
-            res = func_80224F5C((s32)arg0, arg1);
+            res = battleFighterFaceOpponentStep((s32)arg0, arg1);
         }
         if (res == 0) {
             if (s->f == 0) {

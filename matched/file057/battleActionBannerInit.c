@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
@@ -59,7 +59,7 @@ void battleActionBannerInit(struct battleActionBannerInit_Struct *arg0, s32 arg1
     u8 t;
     s32 side;
 
-    side = D_801BBBF0[0x1030];
+    side = gGameWork[0x1030];
     if (side == 0) {
         a = (struct battleActionBannerInit_StructT *)D_801BC3D8;
     } else {
@@ -81,13 +81,13 @@ void battleActionBannerInit(struct battleActionBannerInit_Struct *arg0, s32 arg1
     arg0->unkAC = a->unk2DB;
     arg0->unkAD = arg0->unkC->unk98;
     arg0->unkB0 = 0;
-    if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB) {
+    if (*(u16 *)(gGameWork + 0x2C) != 0xA && *(u16 *)(gGameWork + 0x2C) != 0xB) {
         sp2E = 0xC6;
     } else {
         sp2E = 0xAA;
     }
     if (b->unk2D8 == 0xA) {
-        if ((s32)b == (s32)D_801BBBF0 + 0x44C) {
+        if ((s32)b == (s32)gGameWork + 0x44C) {
             t = b->unk375;
             sp34 = t * 8 - 0x14;
             sp32 = 0x3C;

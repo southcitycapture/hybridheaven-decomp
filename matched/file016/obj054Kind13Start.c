@@ -5,11 +5,11 @@ typedef struct obj110Init_Struct3 {
     s32 unk8;
     s32 unkC;
 } obj110Init_Struct3;
-extern obj110Init_Struct3 D_80164F40;
+extern obj110Init_Struct3 gSdataModelDobjDesc;
 extern u8 D_80249A58[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-void func_8012C89C(void *, s32, s32, s32);
+void objSetDobjKindModel(void *, s32, s32, s32);
 void a04SoundPlayByCameraDist(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 
 extern f32 D_8024F0B8;
@@ -48,18 +48,18 @@ typedef struct obj054Kind13Start_StructColor {
     s32 full;
     s32 dim;
 } obj054Kind13Start_StructColor;
-extern void func_8012D918(void *, s32, s32, s32, s32);
+extern void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 
 void obj054Kind13Start(obj054Kind13Start_StructP *arg0, obj054Kind13Start_StructA **arg1) {
     obj110Init_Struct3 sp;
     f32 k;
     obj054Kind13Start_StructColor color;
-    sp = D_80164F40;
+    sp = gSdataModelDobjDesc;
     sp.unk4 = 0x80000600;
     dobjCreate(arg0, &sp);
     gobjCollectDobjs(arg0);
-    func_8012C89C(arg0, 0, 3, 0);
-    func_8012D918(arg0, 0x4B7, 0, 0, 0);
+    objSetDobjKindModel(arg0, 0, 3, 0);
+    dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     k = 0.0299999993f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;

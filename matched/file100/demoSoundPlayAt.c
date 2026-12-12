@@ -14,9 +14,9 @@ struct demoSoundPlayAt_StructA {
     struct demoSoundPlayAt_StructB *p;
 };
 extern struct demoSoundPlayAt_StructA *D_801BBCD8;
-extern f32 func_8001EAD0(s16, s32);
-extern s16 func_8001EF38(f32, f32);
-extern void func_800207D0(u16, s32, u8);
+extern f32 mathSinTbl13(s16, s32);
+extern s16 mathAtan2Tbl13(f32, f32);
+extern void sndRequest(u16, s32, u8);
 extern f32 func_8002FC20(f32);
 void demoSoundPlayAt(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
     s32 close_volume;
@@ -46,13 +46,13 @@ void demoSoundPlayAt(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5)
         volume = (u32)level;
     }
     p = D_801BBCD8->p;
-    bearing = func_8001EF38(arg2 - p->z, arg0 - p->x);
+    bearing = mathAtan2Tbl13(arg2 - p->z, arg0 - p->x);
     p = D_801BBCD8->p;
-    relative_angle = bearing - func_8001EF38(p->u44 - p->z, p->u3C - p->x);
+    relative_angle = bearing - mathAtan2Tbl13(p->u44 - p->z, p->u3C - p->x);
     if (relative_angle & 0x1000) {
         a = (relative_angle & 0x1FFF) - 0x2000;
     } else {
         a = relative_angle & 0x1FFF;
     }
-    func_800207D0(arg3, (u32)((f64)func_8001EAD0(a, a) * 63.0 + 64.0) & 0xFF, volume);
+    sndRequest(arg3, (u32)((f64)mathSinTbl13(a, a) * 63.0 + 64.0) & 0xFF, volume);
 }

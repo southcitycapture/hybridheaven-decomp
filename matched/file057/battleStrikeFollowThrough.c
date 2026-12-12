@@ -1,10 +1,10 @@
-extern u8 D_801BBBF0__battleStrikeFollowThrough[];
+extern u8 gGameWork__battleStrikeFollowThrough[];
 #include "common.h"
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_80360588(s32, s32);
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 typedef struct battleComboStrikeMain_StructFlags {
     u8 pad0[2];
     u16 unk2;
@@ -48,9 +48,9 @@ typedef struct battleComboStrikeMain_StructGlobals {
     u8 pad1031[0x1118 - 0x1031];
     battleComboStrikeMain_StructEffect *unk1118;
 } battleComboStrikeMain_StructGlobals;
-#define G ((battleComboStrikeMain_StructGlobals *)D_801BBBF0)
+#define G ((battleComboStrikeMain_StructGlobals *)gGameWork)
 extern void gobjSetMidProc();
-extern s32 func_802254F8(s32, u16, u8);
+extern s32 battleFighterRumblePlay(s32, u16, u8);
 void battleStrikeOnHitStub(s32 arg0);
 extern void *battleGetStrikeEntry(void *arg0);
 typedef struct battleStrikePlaySwingSound_Struct0 {
@@ -197,7 +197,7 @@ void battleStrikeFollowThrough(battleComboStrikeMain_StructActor *obj, s32 arg1)
         if (self->unk2E8 >= 2 && self->unk32C == 0) {
             self->unk32C = 1;
             battleStrikeHitCheckEnd((s32)obj,arg1,(void *)self);
-            func_802254F8(obj,5,(u8)(battleStrikeHitTiming((void *)obj)*7.0f));
+            battleFighterRumblePlay(obj,5,(u8)(battleStrikeHitTiming((void *)obj)*7.0f));
             humanoidSetHandModels(obj,arg1,0);
             battleStrikeOnHitStub((s32)obj);
             other->unk320 = D_80360588((s32)obj,arg1);
@@ -218,7 +218,7 @@ void battleStrikeFollowThrough(battleComboStrikeMain_StructActor *obj, s32 arg1)
             battleStrikePlaySwingSound((void *)obj,(void *)self);
             ((battleStrikeHitTiming_StructC *)self)->unk2F4 = 0.0f;
             if (other->unk2D8 == 9 || other->unk2D8 == 10) {
-#define SECOND ((battleComboStrikeMain_StructGlobals *)(u32)D_801BBBF0__battleStrikeFollowThrough)
+#define SECOND ((battleComboStrikeMain_StructGlobals *)(u32)gGameWork__battleStrikeFollowThrough)
                 if (obj != SECOND->unkDC) SECOND->unk1030 = 0;
                 else SECOND->unk1030 = 1;
                 self->unk2D8 = 15;

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern u8 D_8025C7E8;
 
 typedef struct obj114ChildLaunchSound_Struct {
@@ -16,16 +16,16 @@ void obj114ChildLaunchSound(obj114ChildLaunchSound_Struct *arg0) {
         if (arg0->unk98 != 3) return;
         goto case3a;
 case0a:
-        func_80020744(0x5C8);
+        sndPlay2(0x5C8);
         return;
 case1a:
-        func_80020744(0x5C9);
+        sndPlay2(0x5C9);
         return;
 case2a:
-        func_80020744(0x5CA);
+        sndPlay2(0x5CA);
         return;
 case3a:
-        func_80020744(0x5CB);
+        sndPlay2(0x5CB);
         return;
     } else {
         if (arg0->unk98 == 0) goto case0b;
@@ -34,16 +34,16 @@ case3a:
         if (arg0->unk98 != 3) return;
         goto case3b;
 case0b:
-        func_80020744(0x6CA);
+        sndPlay2(0x6CA);
         return;
 case1b:
-        func_80020744(0x6CB);
+        sndPlay2(0x6CB);
         return;
 case2b:
-        func_80020744(0x6CC);
+        sndPlay2(0x6CC);
         return;
 case3b:
-        func_80020744(0x6CD);
+        sndPlay2(0x6CD);
         return;
     }
 }

@@ -1,12 +1,12 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern u8 gGameWork[];
 extern void gobjSetMidProc(s32, void (*)());
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
+extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
-typedef struct func_8024A610_Inner {
+typedef struct obj074Init_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -31,22 +31,22 @@ typedef struct func_8024A610_Inner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8024A610_Inner;
-typedef struct func_8024A610_Node {
+} obj074Init_Inner;
+typedef struct obj074Init_Node {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_8024A610_Inner *unk30;
-} func_8024A610_Node;
-typedef struct func_8024A610_Args {
-    func_8024A610_Node *unk0;
-    func_8024A610_Node *unk4;
-    func_8024A610_Node *unk8;
-    func_8024A610_Node *unkC;
-    func_8024A610_Node *unk10;
-    func_8024A610_Node *unk14;
-    func_8024A610_Node *unk18;
-} func_8024A610_Args;
+    obj074Init_Inner *unk30;
+} obj074Init_Node;
+typedef struct obj074Init_Args {
+    obj074Init_Node *unk0;
+    obj074Init_Node *unk4;
+    obj074Init_Node *unk8;
+    obj074Init_Node *unkC;
+    obj074Init_Node *unk10;
+    obj074Init_Node *unk14;
+    obj074Init_Node *unk18;
+} obj074Init_Args;
 typedef struct obj074PlayerAct1_StructArg {
     u8 pad0[0x74];
     s32 state;
@@ -100,16 +100,16 @@ typedef struct obj074PlayerAct5_StructEffect {
 
 typedef struct obj074PlayerAct5_StructResult {
     u8 pad0[0x24];
-    func_8024A610_Node *node;
+    obj074Init_Node *node;
     u8 pad28[0x4C];
     s32 unk74;
 } obj074PlayerAct5_StructResult;
 extern s32 func_801C3044();
-extern obj074PlayerAct5_StructResult *func_801505AC(s32);
-extern s32 func_80126880(u16);
-#define BF7C_G ((obj074PlayerAct5_StructGlobal *) D_801BBBF0)
+extern obj074PlayerAct5_StructResult *doorGetByIndex(s32);
+extern s32 roomBroadcastSignal(u16);
+#define BF7C_G ((obj074PlayerAct5_StructGlobal *) gGameWork)
 
-void obj074PlayerAct5(obj074PlayerAct5_StructArg0 *arg0, func_8024A610_Args *arg1) {
+void obj074PlayerAct5(obj074PlayerAct5_StructArg0 *arg0, obj074Init_Args *arg1) {
     f32 angle;
     obj074PlayerAct5_StructResult *result;
     obj074PlayerAct5_StructEffect effect;
@@ -135,13 +135,13 @@ void obj074PlayerAct5(obj074PlayerAct5_StructArg0 *arg0, func_8024A610_Args *arg
         }
     }
     angle = (f32) ((s16) (arg0->unk3C * 45 + BF7C_G->node->pos->angle) & 0x1FFF);
-    BF7C_G->x1 = BF7C_G->node->pos->x - func_8001EAD0(angle) * 15.0;
+    BF7C_G->x1 = BF7C_G->node->pos->x - mathSinTbl13(angle) * 15.0;
     BF7C_G->y1 = BF7C_G->node->pos->y;
-    BF7C_G->z1 = BF7C_G->node->pos->z - func_8001EB64(angle) * 15.0;
+    BF7C_G->z1 = BF7C_G->node->pos->z - mathCosTbl13(angle) * 15.0;
     BF7C_G->x2 = BF7C_G->node->pos->x;
     BF7C_G->y2 = BF7C_G->node->pos->y + 20.0f;
     BF7C_G->z2 = BF7C_G->node->pos->z;
-    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10icedemo.c", 0x481, arg0, 0, 1, 0.0f, BF7C_G->x1, BF7C_G->y1, BF7C_G->z1, 0.0f, BF7C_G->x2, BF7C_G->y2, BF7C_G->z2, 0.0f, 35.0f, -1, -1);
+    camera_changeEX("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10icedemo.c", 0x481, arg0, 0, 1, 0.0f, BF7C_G->x1, BF7C_G->y1, BF7C_G->z1, 0.0f, BF7C_G->x2, BF7C_G->y2, BF7C_G->z2, 0.0f, 35.0f, -1, -1);
     func_801C42DC(BF7C_G->f36, BF7C_G->f37, BF7C_G->f38, BF7C_G->f39, BF7C_G->f3A, BF7C_G->f3B, BF7C_G->f3C, BF7C_G->f3D, BF7C_G->f3E, BF7C_G->f3F, BF7C_G->f40, BF7C_G->f41, BF7C_G->f42, BF7C_G->f43, BF7C_G->f44, BF7C_G->f45, BF7C_G->f46, BF7C_G->f47, BF7C_G->f48, BF7C_G->unk2A4, BF7C_G->unk2A8, 2, 6.0f);
     if (timer < 90) {
         arg1->unk0->unk30->unk4B = (u32) (255.0f - (f32) timer * (2.8444445f));
@@ -150,13 +150,13 @@ void obj074PlayerAct5(obj074PlayerAct5_StructArg0 *arg0, func_8024A610_Args *arg
         arg1->unk0->unk22 = 0;
         arg1->unk8->unk22 = 0;
         arg1->unk4->unk22 = 1;
-        result = func_801505AC(1);
+        result = doorGetByIndex(1);
         result->node->unk22 = 0;
         result->unk74 = 0;
-        result = func_801505AC(2);
+        result = doorGetByIndex(2);
         result->node->unk22 = 0;
         result->unk74 = 0;
-        func_80126880(2);
+        roomBroadcastSignal(2);
         arg0->unk2C &= ~0x800;
         gobjSetMidProc((s32) arg0, (void (*)()) obj074PlayerAct1);
     }

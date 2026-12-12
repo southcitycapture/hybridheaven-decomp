@@ -3,7 +3,7 @@ extern u16 gExpansionPak;
 extern u8 D_801BBC0D;
 extern u8 gTitleCursor;
 extern void gobjSetMidProc(s32, void *);
-extern void func_8001B204();
+extern void msgPrintf();
 extern void sndPlay(s32);
 s32 titlePadPressed(void);
 u16 titleStickPressed(void);
@@ -38,7 +38,7 @@ s32 arg1;
 
     if (D_801BBD54 == 0) {
         if (((D_800892B0[0xE3] & 0xF) == 0xF) && ((D_800892B0[0xF3] & 0xF) == 0xF) && ((D_800892B0[0x103] & 0xF) == 0xF)) {
-            func_8001B204(0xA, 0x14, 0x14, D_801CECEC);
+            msgPrintf(0xA, 0x14, 0x14, D_801CECEC);
         }
         if (titleStickPressed() & 0x800) {
             if (gTitleCursor == 0) {
@@ -56,7 +56,7 @@ s32 arg1;
             }
             arg0->unk3C = 0x384;
         }
-        func_8001B204(0, 0x7D0, (s16) ((gTitleCursor * 10) + 0x76), D_801CECFC);
+        msgPrintf(0, 0x7D0, (s16) ((gTitleCursor * 10) + 0x76), D_801CECFC);
         if (titlePadPressed() & 0xB000) {
             switch (gTitleCursor) {
             case 0:
@@ -82,7 +82,7 @@ s32 arg1;
             case 5:
                 var_s0 = 0;
                 do {
-                    func_8001B204(var_s0 & 0xFF, 0, 0, D_801CED0C);
+                    msgPrintf(var_s0 & 0xFF, 0, 0, D_801CED0C);
                     var_s0++;
                 } while (var_s0 != 6);
                 func_801BF1A0();

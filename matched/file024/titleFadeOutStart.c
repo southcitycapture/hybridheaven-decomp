@@ -11,13 +11,13 @@ struct titleFadeOutStart_Struct {
 extern struct titleFadeOutStart_Struct D_801CC9D0;
 extern s32 D_801BBC2C;
 extern s32 gTitleFadeObj;
-s32 func_8012C4D0(s32, struct titleFadeOutStart_Struct, s32);
+s32 objCreate(s32, struct titleFadeOutStart_Struct, s32);
 
 s32 titleFadeOutStart(arg0)
 s8 arg0;
 {
     if (gTitleFadeObj == 0) {
-        gTitleFadeObj = func_8012C4D0(D_801BBC2C, D_801CC9D0, 3);
+        gTitleFadeObj = objCreate(D_801BBC2C, D_801CC9D0, 3);
         if (gTitleFadeObj != 0) {
             ((s8 *)gTitleFadeObj)[0x90] = arg0;
             return 1;

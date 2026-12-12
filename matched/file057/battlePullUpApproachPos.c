@@ -2,9 +2,9 @@
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } battleDownAttackTakeHit_Anim;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-f32 func_8001EAD0(s16);
-f32 func_8001EB64(s16);
-extern void func_802237B0(void *, s32);
+f32 mathSinTbl13(s16);
+f32 mathCosTbl13(s16);
+extern void battleFighterSetCamFollow(void *, s32);
 struct battleGroundTechApproachSide_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -25,7 +25,7 @@ struct battleGroundTechApproachSide_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct battleGroundTechApproachSide_Struct D_801BBBF0;
+extern struct battleGroundTechApproachSide_Struct gGameWork;
 
 typedef struct battlePullUpApproachPos_Info {
     u8 pad0[0x50];
@@ -69,19 +69,19 @@ Vec3f battlePullUpApproachPos(s32 arg1) {
     s16 dir;
     s16 angle;
 
-    if ((void *)arg1 != D_801BBBF0.unkDC) {
-        other = (battlePullUpApproachPos_Obj *)D_801BBBF0.unkDC;
+    if ((void *)arg1 != gGameWork.unkDC) {
+        other = (battlePullUpApproachPos_Obj *)gGameWork.unkDC;
     } else {
-        other = (battlePullUpApproachPos_Obj *)D_801BBBF0.unkEC;
+        other = (battlePullUpApproachPos_Obj *)gGameWork.unkEC;
     }
     info = ((battlePullUpApproachPos_Obj *)arg1)->unk5C;
     otherInfo = other->unk5C;
-    state = (void *)arg1 != D_801BBBF0.unkDC ? (battlePullUpApproachPos_State *)D_801BC03C : (battlePullUpApproachPos_State *)D_801BC3D8;
+    state = (void *)arg1 != gGameWork.unkDC ? (battlePullUpApproachPos_State *)D_801BC03C : (battlePullUpApproachPos_State *)D_801BC3D8;
     angle = other->unk24->unk2C->unk12;
-    sine = func_8001EAD0(angle);
-    cosine = func_8001EB64(angle);
-    dir = (s16)((((void *)arg1 != D_801BBBF0.unkDC ? 0 : 0x1000) + D_801BBBF0.unkB98)) & 0x1FFF;
-    func_802237B0((void *)arg1, 1);
+    sine = mathSinTbl13(angle);
+    cosine = mathCosTbl13(angle);
+    dir = (s16)((((void *)arg1 != gGameWork.unkDC ? 0 : 0x1000) + gGameWork.unkB98)) & 0x1FFF;
+    battleFighterSetCamFollow((void *)arg1, 1);
     f = (f64)otherInfo->unk68 * 1.7 + (f64)(info->unk50 - info->unk60) * 0.8;
     zero = 0.0f;
     if (state->c == 1) {

@@ -1,6 +1,6 @@
 #include "common.h"
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 mathSinTbl13(s16);
+extern f32 mathCosTbl13(s16);
 extern s32 obj054OutOfRange(f32, f32, f32);
 
 
@@ -63,9 +63,9 @@ s32 obj054Kind31Step(arg0, arg1, incoming, increment)
     increment = 0.003;
     (*arg1)->unk30->unk18 += increment;
     (*arg1)->unk30->unk1C += increment;
-    (*arg1)->unk30->unk4C = (u32)(func_8001EAD0(angle) * 127.0f + 128.0f);
-    (*arg1)->unk30->unk4D = (u32)(func_8001EAD0(angle) * 64.0f + 64.0f);
-    (*arg1)->unk30->unk4E = (u32)(func_8001EB64(angle) * 127.0f + 128.0f);
+    (*arg1)->unk30->unk4C = (u32)(mathSinTbl13(angle) * 127.0f + 128.0f);
+    (*arg1)->unk30->unk4D = (u32)(mathSinTbl13(angle) * 64.0f + 64.0f);
+    (*arg1)->unk30->unk4E = (u32)(mathCosTbl13(angle) * 127.0f + 128.0f);
     (*arg1)->unk30->unk48 = ((*arg1)->unk30->unk4C + 255) / 2;
     (*arg1)->unk30->unk49 = ((*arg1)->unk30->unk4D + 255) / 2;
     (*arg1)->unk30->unk4A = ((*arg1)->unk30->unk4E + 255) / 2;

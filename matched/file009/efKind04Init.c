@@ -13,14 +13,14 @@ typedef struct efKind04Main_Slot {
     u8 pad23[0xD];
     efKind04Main_Obj *unk30;
 } efKind04Main_Slot;
-typedef struct func_801CE1C8_StructA {
+typedef struct efSpawn_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
-} func_801CE1C8_StructA;
+} efSpawn_StructA;
 typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
-    func_801CE1C8_StructA *unkC;
+    efSpawn_StructA *unkC;
     u8 pad10[0x3C];
     u16 unk4C;
     u16 unk4E;

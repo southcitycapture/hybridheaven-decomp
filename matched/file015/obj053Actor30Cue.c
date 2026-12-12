@@ -13,9 +13,9 @@ void obj053Actor30Cue(obj053Actor30Cue_Struct *arg0, s32 arg1) {
     s32 a3 = arg0->f5C;
 
     if (arg0->f90++ >= 5) {
-        if (func_80010550(arg1, a3) != 0) {
-            func_80133980(0x73);
-            func_80011198(arg1, a3);
+        if (motionPlay(arg1, a3) != 0) {
+            evtFlagSet(0x73);
+            motionResetBlend(arg1, a3);
             sndPlay(0x667);
             gobjSetMidProc(arg0, obj053Actor30WaitCue3);
         }

@@ -28,9 +28,9 @@ u16 motionModelGetPartAlpha(void *arg0, u8 arg1) {
     u8 sp1B;
 
     sp1C = ((motionModelGetPartAlpha_StructObject *)arg0)->unk5C;
-    if ((func_801517CC(arg0) != 0) && ((s32)arg1 < (s32)sp1C->unkC)) {
+    if ((motionModelIsValid(arg0) != 0) && ((s32)arg1 < (s32)sp1C->unkC)) {
         gobjCollectDobjs(arg0);
-        sp1B = ((motionModelGetPartAlpha_StructMid **)D_8008DA88)[arg1]->unk2C->unk4B;
+        sp1B = ((motionModelGetPartAlpha_StructMid **)gProcDobjs)[arg1]->unk2C->unk4B;
         gobjCollectDobjs(D_8008D5D4);
         return sp1B;
     }

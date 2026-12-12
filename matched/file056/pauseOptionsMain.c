@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_8038A950[];
-extern void func_80020744(s32);
+extern void sndPlay2(s32);
 extern void dobjListDestroy(s32 a0);
 extern void msgClearLinesFrom(s32 a0);
 extern void itemMenuClear(void *a0);
@@ -45,17 +45,17 @@ void pauseOptionsMain(pauseOptionsMain_Obj *arg0, s32 arg1) {
         arg0->unk96++;
     } else if (f & 0x100) {
         if (D_8038A950[arg0->unk96] == 1) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         D_8038A950[arg0->unk96] = 2;
     } else if (f & 0x200) {
         if (D_8038A950[arg0->unk96] == 2) {
-            func_80020744(0x300);
+            sndPlay2(0x300);
         }
         D_8038A950[arg0->unk96] = 1;
     }
     if (sp21 != arg0->unk96) {
-        func_80020744(0x300);
+        sndPlay2(0x300);
     }
     pauseOptionsDrawMarks(arg0);
     pauseOptionsDrawText(arg0);

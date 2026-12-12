@@ -39,9 +39,9 @@ typedef struct cpuHorseManAttackThink_StructP {
     } unk38;
 } cpuHorseManAttackThink_StructP;
 
-extern cpuHorseManAttackThink_StructG D_801BBBF0;
-extern s32 func_8022AB58();
-extern void func_8022B3E0();
+extern cpuHorseManAttackThink_StructG gGameWork;
+extern s32 battleCpuLimbBreakChanged();
+extern void battleCpuThinkCommitAtMain();
 extern u8 D_8038DA8C[];
 
 #define CALL() cpuHorseManChooseAttack((cpuHorseManChooseAttack_StructA *)arg0, (cpuHorseManChooseAttack_StructC *)a3, (cpuHorseManChooseAttack_StructB *)a2)
@@ -50,23 +50,23 @@ void cpuHorseManAttackThink(cpuHorseManAttackThink_StructO *arg0, s32 arg1) {
     cpuHorseManAttackThink_StructP *a3;
     cpuHorseManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC03C : (cpuHorseManAttackThink_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC3D8 : (cpuHorseManAttackThink_StructP *)&D_801BC03C;
+    a3 = (gGameWork.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC03C : (cpuHorseManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (gGameWork.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC3D8 : (cpuHorseManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
         return;
     }
-    if ((a3->unk30.h & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((a3->unk30.h & 7) || (gGameWork.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
+    if (gGameWork.unk1031 == 7) {
         arg0->unkB0 = D_8038DA8C;
-        gobjSetMidProc((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, battleCpuThinkCommitAtMain);
         return;
     }
-    if (func_8022AB58(arg0, a3, a2) != 0) {
+    if (battleCpuLimbBreakChanged(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
         CALL();
         return;

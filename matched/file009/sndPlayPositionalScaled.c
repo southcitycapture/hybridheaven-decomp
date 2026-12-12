@@ -1,5 +1,5 @@
 #include "common.h"
-extern f32 func_8001EAD0(s16);
+extern f32 mathSinTbl13(s16);
 
 typedef struct sndPlayPositionalScaled_StructPos {
     u8 pad[0x30];
@@ -10,8 +10,8 @@ typedef struct sndPlayPositionalScaled_StructMid {
     sndPlayPositionalScaled_StructPos *unk2C;
 } sndPlayPositionalScaled_StructMid;
 extern sndPlayPositionalScaled_StructMid *D_801BBCD8;
-extern s32 func_8001EF38(f32, f32);
-extern void func_800207D0(u16, s32, s32);
+extern s32 mathAtan2Tbl13(f32, f32);
+extern void sndRequest(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 
 void sndPlayPositionalScaled(Vec3f pos, u16 arg3, f32 arg4) {
@@ -44,15 +44,15 @@ void sndPlayPositionalScaled(Vec3f pos, u16 arg3, f32 arg4) {
             m = 255.0f;
         }
         p = D_801BBCD8->unk2C;
-        angle = func_8001EF38(pos.z - p->unk38, pos.x - p->unk30);
+        angle = mathAtan2Tbl13(pos.z - p->unk38, pos.x - p->unk30);
         p = D_801BBCD8->unk2C;
-        other = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
+        other = mathAtan2Tbl13(p->unk44 - p->unk38, p->unk3C - p->unk30);
         if ((s16)(angle - other) & 0x1000) {
             angle = ((s16)(angle - other) & 0x1FFF) - 0x2000;
         } else {
             angle = (s16)(angle - other) & 0x1FFF;
         }
-        pan = (u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0);
-        func_800207D0(arg3, pan, (s32)m & 0xFF);
+        pan = (u32)((f64)mathSinTbl13(angle) * 63.0 + 64.0);
+        sndRequest(arg3, pan, (s32)m & 0xFF);
     }
 }

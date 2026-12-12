@@ -18,8 +18,8 @@ struct obj113Motion_Struct {
 };
 struct obj113Motion_Cfg { s32 a; s32 b; s32 c; };
 struct obj113Motion_Node { u8 pad0[0x18]; struct { u8 pad0[0x2C]; struct { u8 pad0[0x6A]; u8 unk6A; } *unk2C; } *unk18; };
-extern u16 func_80010454(u32 **, void *, u32);
-extern s32 func_8012CF10(void *, void *, struct obj113Motion_Cfg, s32, s32);
+extern u16 motionPlayMasked(u32 **, void *, u32);
+extern s32 objMotionStepEx(void *, void *, struct obj113Motion_Cfg, s32, s32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern struct obj113Motion_Cfg D_80258DC8;
 extern f32 D_8025BF68;
@@ -27,7 +27,7 @@ extern f32 D_8025BF6C;
 extern s16 D_8025C6E2;
 extern void obj113BlendMotion8();
 extern void obj113BlendMotion12();
-extern void *func_8013A334(void *, void *, void *, u16);
+extern void *humanoidGetNodePos(void *, void *, void *, u16);
 extern s32 D_80242714(void *);
 extern void D_80243B94();
 
@@ -45,7 +45,7 @@ void obj113Motion(struct obj113Motion_Struct *arg0, void *arg1) {
         if (arg0->unk30 & 0x10) {
             sp54->unk78 = 1;
             l = arg0->unk24->unk2C;
-            func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x337, 1.20000005f, 1.0f);
+            sndPlayPositional(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x337, 1.20000005f, 1.0f);
             gobjSetMidProc(arg0, obj113BlendMotion12);
             arg0->unk9C = arg0->unk30;
             return;
@@ -58,7 +58,7 @@ void obj113Motion(struct obj113Motion_Struct *arg0, void *arg1) {
         }
     }
     arg0->unk9C = arg0->unk30;
-    func_8013A334(v, arg1, sp54, 0xC);
+    humanoidGetNodePos(v, arg1, sp54, 0xC);
     if (arg0->unk94 != 0) {
         q = (*(struct obj113Motion_Mid **)&D_801BBCD0__obj113Motion)->unk2C;
         if (q->unk8 < v[1]) dy = -(q->unk8 - v[1]); else dy = q->unk8 - v[1];
@@ -67,14 +67,14 @@ void obj113Motion(struct obj113Motion_Struct *arg0, void *arg1) {
         if (dz * 1.0f + (dx + dy) < 30.0f) {
             arg0->unk94 = 0;
             l = arg0->unk24->unk2C;
-            func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x6BD, 1.20000005f, 1.0f);
+            sndPlayPositional(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x6BD, 1.20000005f, 1.0f);
             playerDamageRequestAngle(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C6E2);
         }
     }
-    func_80010454(arg1, sp54, 0xE3F001);
-    if (func_8012CF10(arg1, sp54, D_80258DC8, 0xA, 0x1C0FFE) == 0) {
-        func_80010454(arg1, sp54, 0x1C0FFE);
-        func_80010550(arg1, sp54);
+    motionPlayMasked(arg1, sp54, 0xE3F001);
+    if (objMotionStepEx(arg1, sp54, D_80258DC8, 0xA, 0x1C0FFE) == 0) {
+        motionPlayMasked(arg1, sp54, 0x1C0FFE);
+        motionPlay(arg1, sp54);
         if (((struct obj113Motion_Node *)arg1)->unk18->unk2C->unk6A != 0) {
             sp54->unk78 = 1;
             arg0->unk94 = randInt(0x40) + 0x10;

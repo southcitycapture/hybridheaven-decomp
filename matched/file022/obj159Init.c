@@ -33,25 +33,25 @@ typedef struct obj159Init_StructArg {
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj159Init(obj159Init_StructArg *arg0, s32 arg1) {
     extern u16 randInt();
-    if ((((obj159Init_StructGlobal *)&D_801BBBF0)->unk4 == 0x5A) || (func_80133A24(0x1F4) != 0)) {
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF22 = 0xA;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF23 = 0xFF;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF24 = 0xC8;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF25 = 0xB4;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF20 = 0;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF21 = 0;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF26 = 0x1F;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF27 = 0x3C;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF28 = 0x48;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF29 = 0x96;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2A = 0x5A;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2B = 0x32;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2C = -0x1F;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2D = -0x7D;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2E = 0x7D;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF35 = 0xC4;
-        ((obj159Init_StructGlobal *)&D_801BBBF0)->unk2A0 = 1800.0f;
+    if ((((obj159Init_StructGlobal *)&gGameWork)->unk4 == 0x5A) || (evtFlagTest(0x1F4) != 0)) {
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF22 = 0xA;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF23 = 0xFF;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF24 = 0xC8;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF25 = 0xB4;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF20 = 0;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF21 = 0;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF26 = 0x1F;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF27 = 0x3C;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF28 = 0x48;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF29 = 0x96;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2A = 0x5A;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2B = 0x32;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2C = -0x1F;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2D = -0x7D;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF2E = 0x7D;
+        ((obj159Init_StructGlobal *)&gGameWork)->unkF35 = 0xC4;
+        ((obj159Init_StructGlobal *)&gGameWork)->unk2A0 = 1800.0f;
         arg0->unk90 = randInt(0x32);
-        gobjSetMidProc((s32)arg0, func_802428B8);
+        gobjSetMidProc((s32)arg0, obj159Main);
     }
 }

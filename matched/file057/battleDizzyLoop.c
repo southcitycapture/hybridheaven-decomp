@@ -30,32 +30,32 @@ void battleDizzyLoop(battleDizzyStart_StructArg *arg0, s32 arg1) {
     s32 a2;
 
     a2 = (s32)arg0->unk5C;
-    if ((s32)arg0 == ((battleDizzyLoop_G *)&D_801BBBF0)->unkDC) {
+    if ((s32)arg0 == ((battleDizzyLoop_G *)&gGameWork)->unkDC) {
         v0 = (battleDizzyLoop_Struct *)D_801BC03C;
     } else {
         v0 = (battleDizzyLoop_Struct *)D_801BC3D8;
     }
-    if ((s32)arg0 != ((battleDizzyLoop_G *)&D_801BBBF0)->unkDC) {
+    if ((s32)arg0 != ((battleDizzyLoop_G *)&gGameWork)->unkDC) {
         a0 = (battleDizzyLoop_Struct *)D_801BC03C;
     } else {
         a0 = (battleDizzyLoop_Struct *)D_801BC3D8;
     }
     v0->unk392 = 0;
-    if (((battleDizzyLoop_G *)&D_801BBBF0)->unk1031 != 0xF) {
+    if (((battleDizzyLoop_G *)&gGameWork)->unk1031 != 0xF) {
         if (v0->unk2 <= 0 || v0->f1 != 0) {
             battleFighterStartKnockOut(arg0, arg1, a2);
             return;
         }
         if (v0->request == 5U) {
-            battleFighterOpenDefenceCommand(arg0, ((battleDizzyLoop_G *)&D_801BBBF0)->unk1031, a2);
+            battleFighterOpenDefenceCommand(arg0, ((battleDizzyLoop_G *)&gGameWork)->unk1031, a2);
             return;
         }
         if (v0->f2 != 1 || a0->unk2 <= 0 || a0->f1 != 0) {
             battleFighterReturnToReady(arg0, arg1, 5);
             return;
         }
-        if (((battleDizzyLoop_G *)&D_801BBBF0)->unk1031 == 5) {
-            func_80010550(arg1, a2);
+        if (((battleDizzyLoop_G *)&gGameWork)->unk1031 == 5) {
+            motionPlay(arg1, a2);
         }
     }
 }

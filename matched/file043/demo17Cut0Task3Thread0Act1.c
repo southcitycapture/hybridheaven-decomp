@@ -24,7 +24,7 @@ extern struct demo17Cut0Task3Thread1Act1Wait_Struct3 *D_8038D8D0;
 extern u8 D_801E96C0[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(s32, s32, s32, s32);
+extern void objSetDobjKindModel(s32, s32, s32, s32);
 
 #define OBJ(i) ((*(demo17Cut0Task3Thread0Act1_StructA ***)&D_8038D8D0)[i])
 #define SETUP(i, x, y, z) \
@@ -45,9 +45,9 @@ s32 demo17Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         dobjCreate(D_8038D8CC, D_801E96C0);
     }
     gobjCollectDobjs(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x449, 0);
+    objSetDobjKindModel(D_8038D8CC, 0, 0x449, 0);
     for (i = 1; i < 5; i++) {
-        func_8012C89C(D_8038D8CC, i, 0xA6, 0);
+        objSetDobjKindModel(D_8038D8CC, i, 0xA6, 0);
     }
     OBJ(0)->unk30->unk4 = 0.0f;
     OBJ(0)->unk30->unk8 = 0.0f;

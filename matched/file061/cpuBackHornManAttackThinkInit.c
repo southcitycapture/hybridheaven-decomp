@@ -6,7 +6,7 @@ struct cpuBackHornManAttackThinkInit_Struct {
 };
 
 extern void gobjSetMidProc();
-extern void func_80229500();
+extern void battleCpuMoveReset();
 extern s32 cpuBackHornManChooseAttack();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -27,7 +27,7 @@ void cpuBackHornManAttackThinkInit(struct cpuBackHornManAttackThinkInit_Struct *
     } else {
         var_a2 = D_801BC03C;
     }
-    func_80229500(arg0, var_a1, var_a2);
+    battleCpuMoveReset(arg0, var_a1, var_a2);
     cpuBackHornManChooseAttack(arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuBackHornManAttackThink);
 }
